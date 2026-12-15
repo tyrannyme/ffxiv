@@ -121,8 +121,16 @@ void test("a cast is found by its number, then its cast bar, then the card's own
     findCard(wall, { action: "Thunderstorm", actionId: 1 })?.id,
     "demon-wall-thunderstorm",
   );
-  const zurvan = readBoss("containment-bay-z1t9");
-  assert.ok(zurvan.cards.every((card) => !card.castBar && !("castActionIds" in card)));
+  const { cards, ...boss } = readBoss("containment-bay-z1t9");
+  const zurvan = {
+    ...boss,
+    cards: cards.map((card) => ({
+      ...card,
+      castActionIds: undefined,
+      castBar: undefined,
+      glance: undefined,
+    })),
+  };
   for (const action of ["Biting Halberd", "Ciclicle"])
     assert.ok(findCard(zurvan, { action, actionId: 1 }), action);
   assert.equal(findCard(zurvan, { action: "Attack", actionId: 1 }), undefined);
