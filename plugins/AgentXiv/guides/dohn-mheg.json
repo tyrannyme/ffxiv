@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,6 +52,21 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "community"]
+            },
+            "glance": {
+              "see": "A Fuath casts with a line to another enemy.",
+              "do": "Interrupt the Fuath.",
+              "say": "It’s a slow cast. If it goes through, the other enemy hits a lot harder.",
+              "roles": {
+                "tank": {
+                  "do": "Use Interject on the Fuath.",
+                  "say": "It’s a slow cast, so you have time to pick the right one. Otherwise the other enemy hits a lot harder."
+                },
+                "ranged": {
+                  "do": "Use Head Graze if the tank doesn’t.",
+                  "say": "If the cast goes through, the other enemy hits a lot harder."
+                }
+              }
             }
           }
         ]
@@ -72,6 +88,27 @@
         },
         "cards": [
           {
+            "id": "lingering-gaze-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Stack Marker",
+            "command": "Stand together with the marked player.",
+            "see": "A stack marker appears on one player",
+            "detail": "The boss jumps on the marked player, and everyone there shares the hit. The circle is small, so stand close.",
+            "cues": ["stack"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A stack marker appears on one player.",
+              "do": "Stand close to that player.",
+              "say": "The boss jumps on them, and all of you share the hit. The circle is small, so get right on top of each other."
+            }
+          },
+          {
             "id": "landsblood-geysers",
             "type": "lead",
             "placement": "lead",
@@ -90,6 +127,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Water circles appear and slowly get darker.",
+              "do": "Get off the darkest circle.",
+              "say": "They burst one set after another, and getting hit stuns you. Everyone takes steady damage meanwhile."
             }
           }
         ]
@@ -117,7 +159,7 @@
             "mechanicName": "Fodder",
             "command": "Stand in the sapling tethers before they reach Griaule.",
             "see": "Painted Saplings tethering toward Griaule after Fodder",
-            "detail": "Each tether needs a player to intercept it. A tether left on Griaule gives him Growing; intercepting prevents that but can bind the player, so resolve it before other attacks force movement.",
+            "detail": "Each tether needs a player to intercept it. A tether left on Griaule gives him Growing, and five of those make his next party hit deadly. A player who takes the tether gets stronger instead.",
             "cues": ["adds", "sequence"],
             "castActionIds": [8897, 8899],
             "castBar": {
@@ -129,6 +171,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Saplings appear with lines to Griaule.",
+              "do": "Stand between a sapling and the boss.",
+              "say": "You take the power instead of the boss, and it makes you stronger. With all five, its next big hit kills everyone."
+            }
+          },
+          {
+            "id": "coiling-ivy",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Coiling Ivy",
+            "command": "Kill the root that holds you.",
+            "see": "A root grows at each player's feet",
+            "detail": "You can't move until your root is dead. Free yourself first and then help the others, because a wide cone from the boss comes later.",
+            "cues": ["adds"],
+            "castActionIds": [8901],
+            "castBar": {
+              "abilityName": "Coiling Ivy",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A root grabs each of you.",
+              "do": "Kill your root.",
+              "say": "You can’t move until it’s dead. Free yourself first, then help the others. The boss’s cone is much worse when you’re stuck."
             }
           }
         ]
@@ -168,6 +242,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss moves back and a chasm opens.",
+              "do": "Follow the narrow path across.",
+              "say": "Walk it carefully. If you fall, you’re back at the start and stunned for a moment, and the boss is casting all the while."
+            }
+          },
+          {
+            "id": "finale-liars-lyre",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Finale",
+            "command": "Cross over and destroy the Liar's Lyre.",
+            "see": "The boss and a lyre stand in a barrier with a long cast",
+            "detail": "The lyre only takes damage from inside the barrier. Destroying it stops the cast. If the cast goes through, only players inside the barrier survive.",
+            "cues": ["adds", "raidwide"],
+            "castActionIds": [13520, 15723],
+            "castBar": {
+              "abilityName": "Finale",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The boss and a lyre cast for a whole minute.",
+              "do": "Reach the barrier and destroy the lyre.",
+              "say": "You can only hurt the lyre from inside the barrier. If time runs out, everyone outside of it dies, so get in either way."
             }
           },
           {
@@ -189,6 +295,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss casts Imp Choir.",
+              "do": "Look away from the boss.",
+              "say": "If you’re facing it, you turn into an imp for a few seconds and can’t do anything."
             }
           },
           {
@@ -210,6 +321,63 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss turns toward one of you.",
+              "do": "Get out of its front.",
+              "say": "The cone is wide and nothing shows on the floor. If it hits, you’re a toad for a few seconds and can’t do anything."
+            }
+          },
+          {
+            "id": "corrosive-bile",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Corrosive Bile",
+            "command": "Get behind the boss and stay there.",
+            "see": "The boss is a monster and breathes in front of it",
+            "detail": "The wide cone hits several times in a row and isn't shown on the floor. Wait until it stops before you go back to the front.",
+            "cues": ["cleave"],
+            "castActionIds": [13547],
+            "castBar": {
+              "abilityName": "Corrosive Bile",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The monster is about to breathe to its front.",
+              "do": "Get behind it and stay there.",
+              "say": "The breath is wide and keeps going for a few seconds. Nothing shows on the floor, so wait until it stops."
+            }
+          },
+          {
+            "id": "flailing-tentacles",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Flailing Tentacles",
+            "command": "Stand between the tentacles.",
+            "see": "The boss is a monster and raises its four tentacles",
+            "detail": "The tentacles slam down in a cross that runs diagonally from the boss. Directly in front, behind or beside it is safe.",
+            "cues": ["cleave"],
+            "castActionIds": [13952],
+            "castBar": {
+              "abilityName": "Flailing Tentacles",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The monster raises its four tentacles.",
+              "do": "Stand between two tentacles.",
+              "say": "They slam down diagonally, one to each corner. Straight in front, behind or beside it is safe. A hit keeps hurting."
             }
           }
         ]
@@ -219,17 +387,19 @@
       {
         "id": "cgwiki",
         "title": "Dohn Mheg",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Dohn_Mheg",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Dohn_Mheg?oldid=1599469",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599469"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Dohn Mheg encounter modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Shadowbringers/Dungeon/D02DohnMheg",
+        "title": "BossMod: Dohn Mheg",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Dungeon/D02DohnMheg",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "community",
@@ -237,6 +407,15 @@
         "url": "https://www.reddit.com/r/ffxiv/comments/cfm34d/spoiler_psa_to_tanks_and_head_graze_capable_melee/",
         "kind": "community",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Dohn Mheg",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/dungeon/dohn_mheg.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

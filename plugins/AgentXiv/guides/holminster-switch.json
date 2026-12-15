@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -62,6 +63,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "cgwiki", "twinfinite", "bossmod"]
+            },
+            "glance": {
+              "see": "Four orbs appear around the room.",
+              "do": "Stand in the gap between the lines.",
+              "say": "The orbs fire crossing lines twice. The boss also charges at the gap, so keep an eye on it too.",
+              "cases": [
+                {
+                  "casts": [15817],
+                  "see": "The boss calls four orbs.",
+                  "do": "Look for the gap between the orbs.",
+                  "say": "They fire crossing lines, and the boss charges at the free spot. Be ready to move again."
+                },
+                {
+                  "casts": [15822, 15819],
+                  "see": "Lines appear on the floor from each orb.",
+                  "do": "Stand in the gap between the lines.",
+                  "say": "First come crosses, then single lines, so check the floor again after the first hit."
+                },
+                {
+                  "casts": [15814],
+                  "see": "The boss aims a wide line at the edge.",
+                  "do": "Get out of its way.",
+                  "say": "It charges to the end of that line. Often a huge cone back into the room comes next."
+                },
+                {
+                  "casts": [15815],
+                  "see": "From the edge, the boss aims a huge cone.",
+                  "do": "Get to the side of the boss.",
+                  "say": "The cone covers the whole middle. The floor right beside the boss is the closest safe spot."
+                }
+              ]
             }
           }
         ]
@@ -101,6 +133,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "cgwiki", "twinfinite", "bossmod"]
+            },
+            "glance": {
+              "see": "Everyone gets a number from 1 to 4.",
+              "do": "Spread out around her.",
+              "say": "She charges each of you in that order and hits whoever is in between. Stand on different sides of her and stay there."
             }
           },
           {
@@ -110,7 +147,7 @@
             "mechanicName": "Exorcise",
             "command": "Stack together in the open edge of the arena",
             "see": "One player receives a stack marker as four center circles appear",
-            "detail": "Share the line stack while avoiding the four circles. The impacts leave Bleeding puddles, so choose a clear edge and move out afterward.",
+            "detail": "Share the stack while avoiding the four circles. The impacts leave Bleeding puddles, so choose a clear edge and move out afterward.",
             "cues": ["stack", "poison"],
             "castActionIds": [15826, 15827, 15828],
             "castBar": {
@@ -122,6 +159,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "twinfinite", "bossmod"]
+            },
+            "glance": {
+              "see": "A stack marker, and four circles near the middle.",
+              "do": "Stack at the edge, clear of the circles.",
+              "say": "Share the hit, then step out right away. All five spots turn into puddles that make you bleed."
             }
           }
         ]
@@ -162,6 +204,58 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A crosshair marks a player, who then gets chained.",
+              "do": "Break the chain.",
+              "say": "The chained player can’t move, and a huge cone is aimed right at them. If the chain holds, they die.",
+              "cases": [
+                {
+                  "casts": [17052],
+                  "see": "A crosshair marks a player.",
+                  "do": "Hit the chain as soon as it appears.",
+                  "say": "The player will be stuck, and a huge cone comes right at them."
+                },
+                {
+                  "casts": [15848],
+                  "see": "Philia charges a cone at the chained player.",
+                  "do": "Break the chain, then leave the cone.",
+                  "say": "If the chain holds, the player dies. The cone keeps hitting for a moment, so don’t run back in."
+                }
+              ]
+            }
+          },
+          {
+            "id": "philia-pendulum",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Pendulum",
+            "command": "Get far from the marked tank, and from the middle.",
+            "see": "A marker appears on the tank",
+            "detail": "Philia jumps on the marked tank and then back into the middle. Both hits get weaker the farther away you are.",
+            "cues": ["proximity"],
+            "castActionIds": [16777],
+            "castBar": {
+              "abilityName": "Pendulum",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A marker appears on the tank.",
+              "do": "Go to the far edge.",
+              "say": "It jumps on the tank and then back into the middle. Both hurt less the farther away you are, so stay at the edge.",
+              "roles": {
+                "tank": {
+                  "do": "Take the marker to the edge.",
+                  "say": "It jumps on you and then back into the middle. Both hit less from far away, so stay away from the others and from the middle."
+                }
+              }
             }
           },
           {
@@ -184,6 +278,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Philia raises one arm.",
+              "do": "Go to the side of the other arm.",
+              "say": "It hits more than half of the room, and stuns. The other arm comes right after, so be ready to switch."
             }
           },
           {
@@ -201,6 +300,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "twinfinite", "bossmod"]
+            },
+            "glance": {
+              "see": "Philia goes to the middle and starts to turn.",
+              "do": "Stay at its side, and turn with it.",
+              "say": "Circles roll out in front of it, and the tail sweeps behind it. After each hit it turns a bit. Stay out of the puddle under it."
             }
           }
         ]
@@ -213,15 +317,15 @@
         "url": "https://ffxiv.guide/shb/holminster-switch",
         "kind": "community",
         "revision": "accessed 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Holminster Switch",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Holminster_Switch",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Holminster_Switch?oldid=1488077",
         "kind": "wiki",
-        "revision": "accessed 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1488077",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "twinfinite",
@@ -234,12 +338,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Holminster Switch modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Shadowbringers/Dungeon/D01Holminster",
+        "title": "BossMod: Holminster Switch",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Dungeon/D01Holminster",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -248,6 +352,15 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Holminster Switch",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/dungeon/holminster_switch.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -43,6 +44,100 @@
         },
         "cards": [
           {
+            "id": "aegis-unit-beam-cannons",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Maneuver: Beam Cannons",
+            "command": "Stand right beside the thinnest beam.",
+            "see": "Five glowing cones cover the whole floor and slowly shrink",
+            "detail": "The cones shrink at different speeds, and floor is left open on both sides of the thinnest one. A hit throws you outwards; close to the boss you stay on the platform.",
+            "cues": ["cleave", "knockback"],
+            "castActionIds": [20595],
+            "castBar": {
+              "abilityName": "Maneuver: Beam Cannons",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Glowing beams cover the whole floor and shrink.",
+              "do": "Stand right beside the thinnest beam.",
+              "say": "That is where the floor clears. A hit throws you outwards and off the edge, so stay close to the boss."
+            }
+          },
+          {
+            "id": "aegis-unit-surface-laser",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Firing Order: Surface Laser",
+            "command": "Marked: run from the others, drop it, leave.",
+            "see": "A red arrow hangs over a player in each party",
+            "detail": "The laser locks on where the marked player stands and strikes that spot ten times. Drop it away from the party and walk out at once.",
+            "cues": ["spread"],
+            "castActionIds": [20622],
+            "castBar": {
+              "abilityName": "Firing Order: Surface Laser",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A red arrow hangs over a player.",
+              "do": "Marked? Drop it far from the others.",
+              "say": "When the arrow goes, leave the spot at once. Ten shots land there, and they can easily kill you."
+            }
+          },
+          {
+            "id": "aegis-unit-refraction-cannons",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Maneuver: Refraction Cannons",
+            "command": "Stand behind a wing, away from its cannons.",
+            "see": "The wings show cannons and lean to one side",
+            "detail": "Five cones fire from the wings to one side, and nothing on the floor shows them. Go to the other side of the wing.",
+            "cues": ["cleave"],
+            "castActionIds": [20607, 20608],
+            "castBar": {
+              "abilityName": "Maneuver: Refraction Cannons",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The wings show cannons and lean to one side.",
+              "do": "Stand behind a wing, not in front.",
+              "say": "The cones have no mark on the floor, so look which way the wings point.",
+              "cases": [
+                {
+                  "casts": [20608],
+                  "see": "The wings lean and show their cannons.",
+                  "do": "Step left, behind the wing.",
+                  "say": "Left as you look at the boss. The cones fire to the other side, and no mark on the floor shows them."
+                },
+                {
+                  "casts": [20607],
+                  "see": "The wings lean and show their cannons.",
+                  "do": "Step right, behind the wing.",
+                  "say": "Right as you look at the boss. The cones fire to the other side, and no mark on the floor shows them."
+                }
+              ]
+            }
+          },
+          {
             "id": "aegis-unit-saturation-bombing",
             "type": "lead",
             "placement": "lead",
@@ -61,6 +156,63 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A Flight Unit lands on your platform and casts.",
+              "do": "Kill your Flight Unit.",
+              "say": "Each alliance has its own. If one finishes its cast, it blows up and hits everyone hard."
+            }
+          },
+          {
+            "id": "aegis-unit-high-powered-laser",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Firing Order: High-powered Laser",
+            "command": "Stack with your own party.",
+            "see": "A stack marker appears on one player of each party",
+            "detail": "There is one for each alliance, so share it with your own people.",
+            "cues": ["stack"],
+            "castActionIds": [20623],
+            "castBar": {
+              "abilityName": "Firing Order: High-powered Laser",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A stack marker appears on one of your party.",
+              "do": "Stack with your party.",
+              "say": "Each alliance has its own one to share. Finish the Flight Unit again right after."
+            }
+          },
+          {
+            "id": "aegis-unit-lifes-last-song",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Life's Last Song",
+            "command": "Stand where the ring has a gap.",
+            "see": "Golden rings of runes grow out from the boss, with three gaps",
+            "detail": "When a ring reaches the edge, everything explodes except the three narrow strips behind its gaps. More rings follow with other gaps: move only after the hit.",
+            "cues": ["sequence", "cleave"],
+            "castActionIds": [21427],
+            "castBar": {
+              "abilityName": "Life's Last Song",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Golden rings with three gaps grow from the boss.",
+              "do": "Stand where the ring has a gap.",
+              "say": "When the ring reaches the edge, only the strips behind its gaps are safe. Wait for the hit, then go to the next ring’s gap."
             }
           }
         ]
@@ -88,7 +240,7 @@
             "mechanicName": "Maneuver: Volt Array",
             "command": "Interrupt Volt Array on every light artillery unit.",
             "see": "A light artillery unit casts Maneuver: Volt Array",
-            "detail": "This is an interrupt assignment, not a heal check. Missed casts apply Paralysis to the whole alliance; coordinate stuns only if an interrupt is unavailable.",
+            "detail": "This is an interrupt assignment, not a heal check. A missed cast hits the whole alliance, so every tank stops their own unit.",
             "cues": ["adds", "raidwide"],
             "castActionIds": [21009],
             "castBar": {
@@ -104,6 +256,21 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "bossmod"]
+            },
+            "glance": {
+              "see": "A light artillery unit casts Volt Array.",
+              "do": "Interrupt it.",
+              "say": "If the cast finishes, it hits the whole raid. There are three units, one for each tank.",
+              "roles": {
+                "tank": {
+                  "do": "Use Interject on your unit.",
+                  "say": "If the cast finishes, it hits the whole raid. There are three units, one for each tank."
+                },
+                "ranged": {
+                  "do": "Use Head Graze on it.",
+                  "say": "If the cast finishes, it hits the whole raid. Each alliance stops its own unit."
+                }
+              }
             }
           }
         ]
@@ -137,11 +304,21 @@
             "see": "Your party receives Shield Protocol A, B, or C",
             "detail": "While shielded, each unit takes drastically reduced damage from players without its matching protocol. Finish your assigned unit first; once it dies, its party can help the remaining units.",
             "cues": ["adds"],
+            "castActionIds": [20390, 20391, 20392],
+            "castBar": {
+              "abilityName": "Apply Shield Protocol",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A line ties you to one of the three units.",
+              "do": "Attack the unit you are tied to.",
+              "say": "You barely hurt the other two until yours is dead. After that, help the others."
             }
           },
           {
@@ -153,11 +330,90 @@
             "see": "An orange line-stack marker appears in each party",
             "detail": "Each hit applies Magic Vulnerability Up. Keep the three party lines separated so no player is struck by another alliance's laser.",
             "cues": ["line-stack", "stack"],
+            "castActionIds": [20404],
+            "castBar": {
+              "abilityName": "Maneuver: High-powered Laser",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "twinfinite", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A stack line points at someone in your party.",
+              "do": "Share the line, and aim it outwards.",
+              "say": "Keep it clear of the other two alliances. The hit leaves a debuff, and a second line on top of it kills."
+            }
+          },
+          {
+            "id": "superior-flight-units-sharp-turn",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sharp Turn",
+            "command": "Swords out: go inside. Swords in: go outside.",
+            "see": "The units form a triangle and hold out their swords to one side",
+            "detail": "They dash along the sides of the triangle and cut everything on the side of their sword. Nothing on the floor shows it.",
+            "cues": ["cleave", "lane"],
+            "castActionIds": [20395, 20393, 20394, 21777, 21778, 21779, 21780],
+            "castBar": {
+              "abilityName": "Sharp Turn",
+              "alternateAbilityNames": ["Formation: Sharp Turn"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The units form a triangle and hold out their swords.",
+              "do": "Go to the side without the swords.",
+              "say": "They dash along the triangle. Swords in the right hand: the inside is safe. Swords in the left hand: the outside is safe.",
+              "cases": [
+                {
+                  "casts": [20393, 21777, 21779],
+                  "see": "The swords are in the right hand.",
+                  "do": "Go inside the triangle.",
+                  "say": "They cut everything outside of it when they dash. No mark on the floor shows it."
+                },
+                {
+                  "casts": [20394, 21778, 21780],
+                  "see": "The swords are in the left hand.",
+                  "do": "Get outside the triangle, to a corner.",
+                  "say": "They cut the whole inside when they dash. No mark on the floor shows it."
+                }
+              ]
+            }
+          },
+          {
+            "id": "superior-flight-units-sliding-swipe",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sliding Swipe",
+            "command": "Leave the fire, then stand opposite each sword.",
+            "see": "The units leave, and line up along one side with their swords out",
+            "detail": "Huge fire circles burn the rest of the floor first, so go to the part where the units are. Then they dash one after the other, two seconds apart, and each cuts the half on the side of its sword. There is one dash for each unit that is still alive. Stay near the line between the halves so that you can switch.",
+            "cues": ["sequence", "cleave"],
+            "castActionIds": [20398, 20396, 20397, 21773, 21774, 21775, 21776],
+            "castBar": {
+              "abilityName": "Sliding Swipe",
+              "alternateAbilityNames": ["Formation: Sliding Swipe"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "gamerescape"]
+            },
+            "glance": {
+              "see": "The units line up, swords out to one side.",
+              "do": "Go to them, opposite each sword.",
+              "say": "Fire burns the rest of the floor. Each unit then cuts the half on its sword’s side, two seconds apart. Stay near the middle line to switch."
             }
           }
         ]
@@ -179,6 +435,73 @@
         },
         "cards": [
           {
+            "id": "heavy-artillery-unit-laser-turret",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Operation: Activate Laser Turret",
+            "command": "Stand at the wall in front of the upper lasers.",
+            "see": "Lasers charge in the middle: some sets are high, some low",
+            "detail": "The lower lasers fill their slice at once. The upper ones go out in three waves and reach the wall last. Before that, step into a slice where the lower lasers have just stopped.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [20461],
+            "castBar": {
+              "abilityName": "Operation: Activate Laser Turret",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Lasers charge in the middle, some high, some low.",
+              "do": "Go to the wall before the high lasers.",
+              "say": "The low ones hit at once. The high ones reach the wall last, so then step over to where the low ones have just stopped."
+            }
+          },
+          {
+            "id": "heavy-artillery-unit-impact-crusher",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Maneuver: Impact Crusher",
+            "command": "Dodge three jumps, then run to where the last one landed.",
+            "see": "Three circles appear one after the other, and the boss jumps on each",
+            "detail": "After the third jump it fires at once over the whole room. Only the floor close around the boss is safe.",
+            "cues": ["sequence", "donut"],
+            "castActionIds": [20477, 20480],
+            "castBar": {
+              "abilityName": "Maneuver: Impact Crusher",
+              "followupAbilityNames": ["Maneuver: Revolving Laser"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The boss jumps on three circles, one by one.",
+              "do": "After the third jump, get close to it.",
+              "say": "Stay out of the circles first. Then it fires over the whole room, and only the floor around it is safe.",
+              "cases": [
+                {
+                  "casts": [20477],
+                  "see": "Three circles appear, and the boss jumps on each.",
+                  "do": "Stay out, and follow the third jump.",
+                  "say": "After the last jump only the floor around the boss is safe, so stay near where it lands."
+                },
+                {
+                  "casts": [20480],
+                  "see": "The boss charges after its third jump.",
+                  "do": "Get close to the boss.",
+                  "say": "It fires over the whole room. Only the floor around its feet is safe."
+                }
+              ]
+            }
+          },
+          {
             "id": "heavy-artillery-unit-compound-towers",
             "type": "lead",
             "placement": "lead",
@@ -187,11 +510,120 @@
             "see": "Screens tether to yellow tower circles on the floor",
             "detail": "A tower turns blue when adequately soaked. Split across the room instead of overfilling one: any underfilled tower damages the entire alliance.",
             "cues": ["stack", "raidwide"],
+            "castActionIds": [20460],
+            "castBar": {
+              "abilityName": "Operation: Synthesize Compound",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "twinfinite", "bossmod"]
+            },
+            "glance": {
+              "see": "Yellow circles appear, tied to the screens.",
+              "do": "Help fill a circle until it turns blue.",
+              "say": "Each one needs at least three people, so don’t all stand in the same one. If one has too few, it hits everyone."
+            }
+          }
+        ]
+      },
+      {
+        "id": "the-compound",
+        "order": 45,
+        "kind": "boss",
+        "name": "The Compound",
+        "bossNameId": 9646,
+        "watch": {
+          "enterWhen": [
+            {
+              "type": "target",
+              "names": ["The Compound"],
+              "nameIds": [9646]
+            }
+          ]
+        },
+        "cards": [
+          {
+            "id": "the-compound-mechanical-dissection",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mechanical Dissection",
+            "command": "Go to the side of it, out of the line.",
+            "see": "The Compound spins upright, with red lasers out of two sides",
+            "detail": "It hits a long, wide line through itself, and nothing on the floor shows where. Stand well off to one side.",
+            "cues": ["lane"],
+            "castActionIds": [20915],
+            "castBar": {
+              "abilityName": "Mechanical Dissection",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The orb spins, with a red laser standing upright.",
+              "do": "Get to the side of the orb.",
+              "say": "It hits a long line right through itself. Nothing on the floor shows it, so stand well away from where the lasers point."
+            }
+          },
+          {
+            "id": "the-compound-mechanical-decapitation",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mechanical Decapitation",
+            "command": "Get right under the Compound.",
+            "see": "Red lasers reach out flat from the Compound in all directions",
+            "detail": "The hit covers the whole room except the floor right under the Compound, and nothing on the floor shows it.",
+            "cues": ["donut"],
+            "castActionIds": [20916],
+            "castBar": {
+              "abilityName": "Mechanical Decapitation",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Red lasers reach out flat all around the orb.",
+              "do": "Get right under the orb.",
+              "say": "Everything else in the room gets hit, and it can kill you at full health. Nothing on the floor shows it."
+            }
+          },
+          {
+            "id": "the-compound-incongruous-spin",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Incongruous Spin",
+            "command": "Stand where the gaps of the two orbs cross.",
+            "see": "Two orbs appear at two edges of the room and split open",
+            "detail": "Each orb dashes across the room, and its red beams hit everything that isn’t in the gap between its halves. The gaps of the two cross in one spot, and only that spot is safe from both.",
+            "cues": ["lane"],
+            "castActionIds": [20913, 20914],
+            "castBar": {
+              "abilityName": "Incongruous Spin",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "gamerescape"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two orbs split open at the edges of the room.",
+              "do": "Stand where their two gaps cross.",
+              "say": "Both dash across the room, and their red beams kill. Only the spot that is in the gap of both orbs is safe."
             }
           }
         ]
@@ -213,19 +645,231 @@
         },
         "cards": [
           {
+            "id": "compound-2p-prime-blade",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Prime Blade",
+            "command": "Sword in the floor: in. To the side: out. Overhead: behind.",
+            "see": "Compound 2P takes one of three poses with her sword",
+            "detail": "Nothing on the floor shows it. A slow one is done where the line with the sparks leads, not where she stands, and she turns when she jumps. Her copies repeat what she did, and they can jump as well.",
+            "cues": ["donut", "cleave"],
+            "castActionIds": [21535, 21536, 21537, 20888, 20889, 20890],
+            "castBar": {
+              "abilityName": "Prime Blade",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "2P holds her sword in one of three ways.",
+              "do": "In the floor: in. At her side: out.",
+              "say": "Overhead: get behind her. Nothing on the floor shows it. If a line with sparks leads from her, she strikes where it ends.",
+              "cases": [
+                {
+                  "casts": [21537],
+                  "see": "She stabs her sword into the floor.",
+                  "do": "Get right under her.",
+                  "say": "Only the floor at her feet is safe. When copies do it, go under one of them after her own hit."
+                },
+                {
+                  "casts": [21535],
+                  "see": "She holds her sword to the side.",
+                  "do": "Run far away from her.",
+                  "say": "The circle is very big. If copies do it, stay away from them too."
+                },
+                {
+                  "casts": [21536],
+                  "see": "She holds her sword over her head.",
+                  "do": "Get behind her.",
+                  "say": "She cuts a very wide strip in front of her, all the way across the room."
+                },
+                {
+                  "casts": [20890],
+                  "see": "Sword in the floor, and lines to gold circles.",
+                  "do": "Go to a gold circle with sparks.",
+                  "say": "She or her copies jump there before they strike, and only the floor right at such a circle is safe. A line without sparks is a trick."
+                },
+                {
+                  "casts": [20888],
+                  "see": "Sword at the side, and lines to gold circles.",
+                  "do": "Get far from every circle with sparks.",
+                  "say": "She or her copies jump there and hit a very big circle around them. Circles without sparks explode too, but only close by."
+                },
+                {
+                  "casts": [20889],
+                  "see": "Sword overhead, and a line to a gold circle.",
+                  "do": "Get behind her where the sparks lead.",
+                  "say": "She jumps there before she strikes, and turns as she does. See which way she faces there, and get behind her."
+                }
+              ]
+            }
+          },
+          {
+            "id": "compound-2p-three-parts-disdain",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Three Parts Disdain",
+            "command": "Stack for three hits, with floor behind you.",
+            "see": "A stack marker appears on one player",
+            "detail": "She hits the same group three times, and each hit pushes everyone away from her. Stay together, and don't start near the wall.",
+            "cues": ["stack", "knockback"],
+            "castActionIds": [20891],
+            "castBar": {
+              "abilityName": "Three Parts Disdain",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A stack marker appears on one player.",
+              "do": "Stack, with a lot of floor behind you.",
+              "say": "She hits three times, and each hit pushes you back. Stay together until the third one, and don’t end up in the wall."
+            }
+          },
+          {
+            "id": "compound-2p-r012-laser",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Compound Pod: R012",
+            "command": "Spread: circles on six players and all three tanks.",
+            "see": "Four pods appear, then circles on players and on the floor",
+            "detail": "The tanks get a harder hit, also as a circle. Nobody should stand in two.",
+            "cues": ["spread", "tankbuster"],
+            "castActionIds": [20907, 20909, 20910, 20911],
+            "castBar": {
+              "abilityName": "Compound Pod: R012",
+              "alternateAbilityNames": ["R012: Laser"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Four pods appear, then circles on players.",
+              "do": "Spread out.",
+              "say": "Six players and all three tanks get a circle. More circles land on the floor, so keep looking down.",
+              "roles": {
+                "tank": {
+                  "do": "Take your circle away from everyone.",
+                  "say": "All three tanks get hit hard, each with a circle around them. Use a cooldown."
+                }
+              }
+            }
+          },
+          {
+            "id": "compound-2p-four-parts-resolve",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Four Parts Resolve",
+            "command": "Numbered: stand alone. Everyone else: keep away from them.",
+            "see": "Four players get the numbers 1 to 4",
+            "detail": "She jumps on 1, cuts a line through 2, jumps on 3 and cuts a line through 4. The hits are very hard.",
+            "cues": ["sequence", "spread"],
+            "castActionIds": [20894],
+            "castBar": {
+              "abilityName": "Four Parts Resolve",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Four players get a number from 1 to 4.",
+              "do": "Keep away from the numbered players.",
+              "say": "She jumps on 1 and 3, and cuts a long line through 2 and 4. With a number on you, stand still and alone."
+            }
+          },
+          {
             "id": "compound-2p-energy-compression",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Energy Compression",
             "command": "Take an empty tower; cover the next set too.",
             "see": "Six tower circles appear across the arena",
-            "detail": "One player in each tower prevents the first detonation. A second set follows, so leave promptly and claim another unoccupied circle rather than stacking on a filled tower.",
+            "detail": "One player in each tower prevents the first detonation. A second set follows, and Forced Transfer moves two of those towers before they go off: stand where the sparks on their line lead.",
             "cues": ["stack", "raidwide"],
+            "castActionIds": [20902],
+            "castBar": {
+              "abilityName": "Energy Compression",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["twinfinite", "bossmod"]
+            },
+            "glance": {
+              "see": "Six circles appear on the floor.",
+              "do": "Stand in a circle that is empty.",
+              "say": "Each one needs a player, or it hits everyone. A second set follows, and two of those jump somewhere else first."
+            }
+          },
+          {
+            "id": "compound-2p-forced-transfer",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Forced Transfer",
+            "command": "Follow the line with the sparks.",
+            "see": "Lines tie towers or copies to golden circles",
+            "detail": "What is tied jumps to the golden circle that its sparks run to. A golden circle without sparks explodes instead.",
+            "cues": ["sequence"],
+            "castActionIds": [20898],
+            "castBar": {
+              "abilityName": "Forced Transfer",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Lines tie towers or copies to golden circles.",
+              "do": "Follow the line with the sparks.",
+              "say": "The tower or copy jumps to where the sparks run, so be ready for it there. A circle without sparks explodes."
+            }
+          },
+          {
+            "id": "compound-2p-r011-laser",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Compound Pod: R011",
+            "command": "Stand in the lane of a pod that jumps away.",
+            "see": "Pods line up on two sides of the room and charge lasers",
+            "detail": "Six wide lasers cross the room, and two of the pods jump to another place just before they fire. The lane that such a pod leaves is free; then find the gap between the lasers from the other side.",
+            "cues": ["lane"],
+            "castActionIds": [20900, 20901, 21562],
+            "castBar": {
+              "abilityName": "Compound Pod: R011",
+              "alternateAbilityNames": ["R011: Laser"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "gamerescape"]
+            },
+            "glance": {
+              "see": "Pods on two sides charge lasers across the room.",
+              "do": "Stand in front of a pod that jumps away.",
+              "say": "Two pods are tied to gold circles and fire from there instead. Their old lane stays free. Watch the lasers from the other side too."
             }
           }
         ]
@@ -235,9 +879,10 @@
       {
         "id": "cgwiki",
         "title": "The Puppets' Bunker",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Puppets%27_Bunker",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Puppets%27_Bunker?oldid=1498410",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1498410"
       },
       {
         "id": "gamerescape",
@@ -246,7 +891,7 @@
         "kind": "article",
         "author": "Gamer Escape",
         "revision": "2020-08-14",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "twinfinite",
@@ -268,12 +913,42 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Puppets' Bunker alliance modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Shadowbringers/Alliance",
+        "title": "BossMod: The Puppets' Bunker",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Alliance",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Puppets' Bunker",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/alliance/the_puppets_bunker.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "twinfinite-2",
+        "title": "twinfinite.net: The Puppets' Bunker",
+        "url": "https://web.archive.org/web/2023/https://twinfinite.net/2020/08/ffxiv-puppets-bunker-alliance-raid-guide/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "digitaltrends",
+        "title": "digitaltrends.com: The Puppets' Bunker",
+        "url": "https://www.digitaltrends.com/gaming/ffxiv-5-3-puppets-bunker-raid-guide-all-strats/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "us-millenium",
+        "title": "us.millenium.gg: The Puppets' Bunker",
+        "url": "https://us.millenium.gg/guide/19648.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

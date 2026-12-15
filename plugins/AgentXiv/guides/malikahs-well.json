@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -62,6 +63,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss is about to slam into the middle.",
+              "do": "Run to the edge, then to the middle.",
+              "say": "The slam hurts less from far away. Right after it, a ring hits the whole outside, so come back in quickly.",
+              "cases": [
+                {
+                  "casts": [15593],
+                  "see": "The boss is about to slam into the middle.",
+                  "do": "Run to the edge.",
+                  "say": "It hurts less from far away. Turn around right after it lands, because a ring hits the outside next."
+                },
+                {
+                  "casts": [15929],
+                  "see": "A ring covers the outside of the room.",
+                  "do": "Run back to the middle.",
+                  "say": "It comes right after the slam. The middle of the room is safe."
+                }
+              ]
             }
           },
           {
@@ -69,9 +89,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Head Toss → Right Round",
-            "command": "Stack, then move away from the boss",
+            "command": "Stack, then move away from the boss and its flail",
             "see": "A party stack marker appears, then the boss begins a close spin",
-            "detail": "Right Round is an untelegraphed point-blank knockback immediately after the stack resolves.",
+            "detail": "The boss throws its flail at the stack and then goes after it. Right Round is an untelegraphed knockback around it, about five seconds after the stack.",
             "cues": ["stack", "knockback"],
             "castActionIds": [15590, 15591, 15592],
             "castBar": {
@@ -84,6 +104,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A stack marker appears on one player.",
+              "do": "Share the hit, then move away.",
+              "say": "The boss throws its flail at you and then jumps after it. It spins there and knocks away everyone close by.",
+              "cases": [
+                {
+                  "casts": [15590],
+                  "see": "A stack marker appears on one player.",
+                  "do": "Stand together and share the hit.",
+                  "say": "The boss throws its flail at you. It jumps after it next, so be ready to leave that spot."
+                },
+                {
+                  "casts": [15591, 15592],
+                  "see": "The boss jumps to its flail and spins.",
+                  "do": "Get away from the flail and the boss.",
+                  "say": "The floor doesn’t show it. If you’re close, it hits you and throws you back."
+                }
+              ]
             }
           }
         ]
@@ -113,7 +152,7 @@
             "see": "Wellbore leaves four persistent waterspouts around the arena",
             "detail": "High Pressure pushes everyone away from Talos. Use a clear lane between geysers, or cancel the push with Arm's Length or Surecast.",
             "cues": ["knockback", "poison"],
-            "castActionIds": [15597, 15596],
+            "castActionIds": [15597, 15598, 15596],
             "castBar": {
               "abilityName": "Wellbore",
               "followupAbilityNames": ["High Pressure"],
@@ -124,6 +163,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss hits around itself and leaves waterspouts.",
+              "do": "Keep a clear path behind you.",
+              "say": "After the waterspouts, the boss pushes everyone straight away from it. Line up between them so you don’t fly into one.",
+              "cases": [
+                {
+                  "casts": [15597],
+                  "see": "A big circle grows around the boss.",
+                  "do": "Go to the edge.",
+                  "say": "Four smaller circles come right after, and they leave waterspouts behind. A push follows, so keep moving."
+                },
+                {
+                  "casts": [15598],
+                  "see": "Four circles appear near the edge.",
+                  "do": "Step between the circles.",
+                  "say": "A waterspout stays in each of them. The next thing is a push away from the boss."
+                },
+                {
+                  "casts": [15596],
+                  "see": "The boss pushes everyone away from it.",
+                  "do": "Stand so no waterspout is behind you.",
+                  "say": "You fly straight away from the boss. Arm’s Length or Surecast keeps you where you are."
+                }
+              ]
             }
           },
           {
@@ -145,6 +209,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Arrows around the boss show which way it turns.",
+              "do": "Get behind it and turn with it.",
+              "say": "It sprays six times in one full turn, and the floor doesn’t show it. A hit also throws you back."
             }
           }
         ]
@@ -166,6 +235,47 @@
         },
         "cards": [
           {
+            "id": "storge-fork-and-wheel",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Heretic's Fork or Breaking Wheel",
+            "command": "Square: stand at a corner. Ring: stand inside.",
+            "see": "A square or a glowing ring appears around Storge",
+            "detail": "The square sends a long line out of each of its four sides. The ring hits everything outside of it, so stand right at the boss.",
+            "cues": ["cleave", "donut"],
+            "castActionIds": [15602, 15605],
+            "castBar": {
+              "abilityName": "Heretic's Fork",
+              "alternateAbilityNames": ["Breaking Wheel"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "A square or a ring of light surrounds Storge.",
+              "do": "Square: go to a corner. Ring: go inside.",
+              "say": "The square fires out of its four sides. The ring hits the whole room except right under the boss.",
+              "cases": [
+                {
+                  "casts": [15602],
+                  "see": "A square of light surrounds Storge.",
+                  "do": "Stand off one of the corners.",
+                  "say": "A long line fires out of each side of the square, and the floor doesn’t show it. The diagonals are safe."
+                },
+                {
+                  "casts": [15605],
+                  "see": "A ring of light surrounds Storge.",
+                  "do": "Stand inside the ring, under the boss.",
+                  "say": "Everything outside the ring gets hit, and the floor doesn’t show it."
+                }
+              ]
+            }
+          },
+          {
             "id": "storge-censure-nail-sequence",
             "type": "lead",
             "placement": "lead",
@@ -174,7 +284,7 @@
             "see": "Rhapsodic Nails light up one at a time after Crystal Nail",
             "detail": "Each nail repeats Storge's last pattern clockwise, then Storge repeats it. For Breaking Wheel, stand inside its ring; for Heretic's Fork, stand diagonal to its square.",
             "cues": ["sequence", "adds"],
-            "castActionIds": [15927, 15608],
+            "castActionIds": [15927, 15608, 15609, 15610, 15886, 15887],
             "castBar": {
               "abilityName": "Censure",
               "sourceIds": ["thonky", "bossmod"]
@@ -184,6 +294,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "The four nails (they look like wings) light up in turn.",
+              "do": "Go to the nail that lights up.",
+              "say": "They repeat what the boss just did, going around clockwise. Square: stand off a corner. Ring: stand inside. The boss goes last.",
+              "cases": [
+                {
+                  "casts": [15608, 15609, 15886],
+                  "see": "Squares of light appear on the nails in turn.",
+                  "do": "Stay off a corner of each square.",
+                  "say": "Lines fire out of its four sides. It goes around clockwise, one nail every few seconds, and the boss goes last."
+                },
+                {
+                  "casts": [15927, 15610, 15887],
+                  "see": "Rings of light appear on the nails in turn.",
+                  "do": "Stand inside the ring that is lit.",
+                  "say": "Everything outside it gets hit. Run clockwise from nail to nail, one every 5 seconds, and end under the boss."
+                }
+              ]
             }
           }
         ]
@@ -193,9 +322,10 @@
       {
         "id": "cgwiki",
         "title": "Malikah's Well",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Malikah%27s_Well",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Malikah%27s_Well?oldid=1599479",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599479"
       },
       {
         "id": "thonky",
@@ -208,12 +338,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Malikah's Well modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Shadowbringers/Dungeon/D04MalikahsWell",
+        "title": "BossMod: Malikah's Well",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Dungeon/D04MalikahsWell",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -222,6 +352,15 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Malikah's Well",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/dungeon/malikahs_well.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

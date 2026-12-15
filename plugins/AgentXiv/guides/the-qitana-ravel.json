@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -60,6 +61,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Some statues along the walls light up.",
+              "do": "Hide behind a short wall.",
+              "say": "They fire straight across the room, and the floor doesn’t show it. Check each glowing statue, so that a wall is between you and all of them."
             }
           }
         ]
@@ -87,7 +93,7 @@
             "mechanicName": "Heat Up → Lozatl's Fury",
             "command": "Find the statue-safe half, then avoid the glowing arm.",
             "see": "A purple statue glows as one of Lozatl's arms heats up",
-            "detail": "The statue soon strikes its half of the arena. Lozatl then faces a player and slams the half on the side of the glowing arm, so take the remaining overlap-safe space.",
+            "detail": "The statue strikes the half it faces, and the arm strikes the side of Lozatl it is on, after he turns. At first they come one at a time. Later both land almost together, so find the space that is safe from both.",
             "cues": ["cleave", "sequence"],
             "castActionIds": [15499, 15501, 15502, 15503, 15504],
             "castBar": {
@@ -100,6 +106,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "digital-trends", "mmosumo", "bossmod"]
+            },
+            "glance": {
+              "see": "A statue glows, or one of the boss’s arms does.",
+              "do": "Stay away from whatever glows.",
+              "say": "The statue hits the half it faces, and the arm hits that side of the boss. When both glow, find the piece that is safe from both.",
+              "cases": [
+                {
+                  "casts": [15499],
+                  "see": "Everyone takes a hit, then a statue lights up.",
+                  "do": "Go to the half the statue isn’t facing.",
+                  "say": "The hit comes after a few seconds, and the floor doesn’t show it. If an arm glows too, stay clear of both."
+                },
+                {
+                  "casts": [15501, 15502],
+                  "see": "One of the boss’s arms heats up.",
+                  "do": "Remember the arm, and wait for the turn.",
+                  "say": "The boss turns first and then hits the whole side of the glowing arm. If a statue lights up too, stay clear of both."
+                },
+                {
+                  "casts": [15503, 15504],
+                  "see": "The boss has turned and raises the hot arm.",
+                  "do": "Go to the side of its other arm.",
+                  "say": "It hits the whole half on the glowing side, and the floor doesn’t show it. If a statue glows, stay out of its half too."
+                }
+              ]
             }
           }
         ]
@@ -127,7 +158,7 @@
             "mechanicName": "Subsonics",
             "command": "Dodge falling rocks; move clear of the pillars after.",
             "see": "Repeated stomps drop circular rock markers across the arena",
-            "detail": "Large impacts leave pillars. At the next Soundwave, each remaining pillar topples in a lethal narrow cone, so leave room to get away from its fall line.",
+            "detail": "Large impacts leave pillars. At the next Soundwave, each remaining pillar topples and hits hard in a narrow cone, so leave room to get away from its fall line.",
             "cues": ["sequence", "lane"],
             "castActionIds": [15507, 15509, 15510, 15511, 15506, 15512],
             "castBar": {
@@ -140,6 +171,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "digital-trends", "mmosumo", "bossmod"]
+            },
+            "glance": {
+              "see": "Rocks fall, and the biggest ones stay as pillars.",
+              "do": "Dodge the rocks, then avoid the pillars.",
+              "say": "Each pillar tips over later and hits hard where it falls. Watch the tops, and stand on the side it leans away from.",
+              "cases": [
+                {
+                  "casts": [15507, 15509, 15510, 15511],
+                  "see": "The boss stomps and rocks fall everywhere.",
+                  "do": "Keep stepping out of the circles.",
+                  "say": "Everyone takes steady damage meanwhile, so don’t add to it. The biggest rocks stay behind as pillars."
+                },
+                {
+                  "casts": [15506, 15512],
+                  "see": "The boss screams. If there are pillars, they tip over.",
+                  "do": "Stay out of the way of the pillars.",
+                  "say": "Watch the tops, and stand on the side they lean away from. With only two, the far side of the room works too."
+                }
+              ]
             }
           }
         ]
@@ -161,6 +211,32 @@
         },
         "cards": [
           {
+            "id": "eros-hound-tether",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hound out of Heaven",
+            "command": "If you are tethered, run far away from Eros.",
+            "see": "A tether connects Eros to one player",
+            "detail": "Eros charges at the tethered player. The tether turns purple when you are far enough away. Too close, the hit is harder and leaves Vulnerability Up.",
+            "cues": ["proximity"],
+            "castActionIds": [15514],
+            "castBar": {
+              "abilityName": "Hound out of Heaven",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "A line connects Eros to one of you.",
+              "do": "If it’s you, run as far as you can.",
+              "say": "Eros charges at you. The line turns purple when you’re far enough. Too close, and you take more damage for a while."
+            }
+          },
+          {
             "id": "eros-poison-knockback",
             "type": "lead",
             "placement": "lead",
@@ -180,6 +256,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "digital-trends", "ravens-reminders", "bossmod"]
+            },
+            "glance": {
+              "see": "Poison circles appear, and Eros jumps to one end.",
+              "do": "Find a lane without poison.",
+              "say": "First it pulls everyone in, then it blows everyone straight across the room. Line up so that neither trip crosses a puddle.",
+              "cases": [
+                {
+                  "casts": [15516, 15517, 15518],
+                  "see": "Poison circles appear, sometimes one on a player.",
+                  "do": "If it’s on you, drop it at the side.",
+                  "say": "It leaves a puddle where you stand. Keep the long lanes free, because a pull and a push come next."
+                },
+                {
+                  "casts": [17168],
+                  "see": "Eros breathes in and pulls everyone to it.",
+                  "do": "Have no puddle between you and Eros.",
+                  "say": "You get dragged in a straight line. Right after that it blows you back across the room."
+                },
+                {
+                  "casts": [15520, 16923],
+                  "see": "Eros blows everyone across the room.",
+                  "do": "Line up with a lane free of poison.",
+                  "say": "You fly straight to the other end. Arm’s Length or Surecast keeps you where you are."
+                }
+              ]
             }
           },
           {
@@ -201,6 +302,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "ravens-reminders", "bossmod"]
+            },
+            "glance": {
+              "see": "Eros’s middle head glows, or both side heads do.",
+              "do": "Stay out of the way of what glows.",
+              "say": "Side heads glow: all together in front of the middle head. Middle head glows: go to its sides, and marked players keep apart.",
+              "cases": [
+                {
+                  "casts": [15521, 15522, 15523],
+                  "see": "The middle head glows with fire.",
+                  "do": "Go to the sides of Eros.",
+                  "say": "The fire goes straight down the middle, and the floor doesn’t show it. Two of you are marked, so take different sides."
+                },
+                {
+                  "casts": [15524, 15525, 15526, 15527],
+                  "see": "Both side heads glow with lightning.",
+                  "do": "Stack in front of the middle head.",
+                  "say": "Lightning hits both sides, and the floor doesn’t show it. One of you is marked, so share that hit in the middle."
+                }
+              ]
             }
           }
         ]
@@ -217,9 +337,10 @@
       {
         "id": "cgwiki",
         "title": "The Qitana Ravel",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Qitana_Ravel",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Qitana_Ravel?oldid=1599477",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599477"
       },
       {
         "id": "digital-trends",
@@ -251,11 +372,21 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Qitana Ravel encounter modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Shadowbringers/Dungeon/D03QitanaRavel",
+        "title": "BossMod: The Qitana Ravel",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Dungeon/D03QitanaRavel",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Qitana Ravel",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/dungeon/qitana_ravel.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

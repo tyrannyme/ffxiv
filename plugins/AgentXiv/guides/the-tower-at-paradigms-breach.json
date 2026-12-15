@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -46,15 +47,26 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Copied Knaves",
-            "command": "Use a block to stop the copied Knaves' knockback.",
-            "see": "Copies appear at the arena edge and begin their charge",
-            "detail": "Keep the spawned blocks between you and the charging Knave. The knockback otherwise throws players from the platform.",
+            "command": "Stand with your back against a block.",
+            "see": "The Knave winds up Lunge, and its copy does the same after it",
+            "detail": "Stand so that a block is right behind you, seen from the charging Knave. The push carries you across the whole floor and off it if nothing stops you. New blocks rise after the first charge: find one that is behind you for the copy's side, about 10 seconds later. From the second time on, the Knave hits the middle or both sides right after the copy's push, so the block also has to be out of that.",
             "cues": ["knockback", "sequence"],
+            "castActionIds": [24241],
+            "castBar": {
+              "abilityName": "Lunge",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The Knave winds up to charge the whole room.",
+              "do": "Put your back against a block.",
+              "say": "Only a block behind you keeps you in the room. The copy does it 10 seconds later. Later, the Knave then hits the middle or the sides: pick a block outside that."
             }
           }
         ]
@@ -86,11 +98,162 @@
             "roleNotes": {
               "tank": "Keep one boss each, separated, and face the shielded boss toward the party."
             },
+            "castActionIds": [23656, 23658],
+            "castBar": {
+              "abilityName": "Upgraded Lance",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "bossmod"]
+            },
+            "glance": {
+              "see": "The two bosses come close, and a line joins them.",
+              "do": "Keep the two bosses far apart.",
+              "say": "Joined together, both get the shield and the lance. If a tank falls, take that boss away from the other one.",
+              "roles": {
+                "tank": {
+                  "do": "Take one boss each, and stay apart.",
+                  "say": "Joined together, both get the shield and the lance. Turn the front of the one with the shield to the party, because only its front can be hit."
+                }
+              }
+            }
+          },
+          {
+            "id": "hansel-and-gretel-upgraded-shield",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Upgraded Shield",
+            "command": "Attack the other twin, or only the front of this one.",
+            "see": "One of the twins raises a shield around its back and sides",
+            "detail": "Hits on the shielded sides come back to you. The front stays open.",
+            "cues": ["sequence"],
+            "castActionIds": [23657, 23659],
+            "castBar": {
+              "abilityName": "Upgraded Shield",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One twin puts up a shield.",
+              "do": "Hit the twin without the shield.",
+              "say": "From the back and the sides your own hits come back at you. Only the front of the shielded one is open.",
+              "cases": [
+                {
+                  "casts": [23657],
+                  "see": "Gretel puts up a shield.",
+                  "do": "Attack Hansel.",
+                  "say": "From the back and the sides, your own hits on Gretel come back at you. Only her front is open."
+                },
+                {
+                  "casts": [23659],
+                  "see": "Hansel puts up a shield.",
+                  "do": "Attack Gretel.",
+                  "say": "From the back and the sides, your own hits on Hansel come back at you. Only his front is open."
+                }
+              ]
+            }
+          },
+          {
+            "id": "hansel-and-gretel-bloody-sweep",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Bloody Sweep",
+            "command": "Halberds inside: go far across. Outside: go between them.",
+            "see": "Both stand at one edge with burning halberds",
+            "detail": "The side of the burning halberds is hit, and nothing on the floor shows it. If a line of arrows joins them, they swap places first, and the safe spot is the other one.",
+            "cues": ["cleave"],
+            "castActionIds": [25016, 25017, 23636, 23637, 23638, 23639],
+            "castBar": {
+              "abilityName": "Bloody Sweep",
+              "alternateAbilityNames": ["Tandem Assault: Bloody Sweep"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Both stand at the edge with burning halberds.",
+              "do": "Stand away from the burning halberds.",
+              "say": "Halberds on the inside: go far across. On the outside: go between them. If arrows join the two, they swap first, so go to the other spot.",
+              "cases": [
+                {
+                  "casts": [23636, 23637],
+                  "see": "The twins hold up burning halberds.",
+                  "do": "Stand away from the burning halberds.",
+                  "say": "Halberds on the inside: go to the far side of the room. On the outside: go right between the twins."
+                },
+                {
+                  "casts": [23638, 23639],
+                  "see": "Arrows join the twins and their burning halberds.",
+                  "do": "Go where it looks dangerous now.",
+                  "say": "They swap places before they strike. Halberds inside now: go between the twins. Outside now: go to the far side."
+                }
+              ]
+            }
+          },
+          {
+            "id": "hansel-and-gretel-riot-of-magic",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Riot of Magic / Seed of Magic Alpha",
+            "command": "Circle on you: move out. No circle: stack.",
+            "see": "Four players get a circle and a fifth gets a stack marker",
+            "detail": "Both go off together. The four with a circle stay out of the stack, and everyone else shares it.",
+            "cues": ["stack", "spread"],
+            "castActionIds": [23674, 23675, 23649, 23651],
+            "castBar": {
+              "abilityName": "Riot of Magic",
+              "alternateAbilityNames": ["Seed of Magic Alpha"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Circles on four players, a stack marker on another.",
+              "do": "No circle on you? Go and stack.",
+              "say": "With a circle, stay away from everyone and above all from the stack. Both go off at the same time."
+            }
+          },
+          {
+            "id": "hansel-and-gretel-passing-lance",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Passing Lance",
+            "command": "Stand at the side, level with the gap in the orbs.",
+            "see": "The twins lock halberds at the edge, and a row of orbs appears in front of them",
+            "detail": "They charge down the middle, and every orb sets off a strip across the room. Only the row without an orb is safe, outside of the charge.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [25020, 25021, 23652, 23653],
+            "castBar": {
+              "abilityName": "Passing Lance",
+              "alternateAbilityNames": ["Tandem Assault: Passing Lance"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "gamer-escape"]
+            },
+            "glance": {
+              "see": "A row of orbs with a gap appears before the twins.",
+              "do": "Stand at the side, level with the gap.",
+              "say": "The twins charge down the middle, and every orb burns a strip right across the room. Only the row without an orb stays free."
             }
           },
           {
@@ -105,11 +268,27 @@
             "roleNotes": {
               "healer": "Use raid mitigation and recovery until the remaining twin dies."
             },
+            "castActionIds": [23667, 23668],
+            "castBar": {
+              "abilityName": "Lamentation",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "bossmod"]
+            },
+            "glance": {
+              "see": "One twin is down, and the other casts.",
+              "do": "Kill the other twin quickly.",
+              "say": "It hits everyone hard, over and over, until it dies. It helps to bring both down at the same time.",
+              "roles": {
+                "healer": {
+                  "do": "Keep healing the whole group.",
+                  "say": "It hits everyone hard, over and over, until the second twin dies."
+                }
+              }
             }
           }
         ]
@@ -130,6 +309,135 @@
         },
         "cards": [
           {
+            "id": "red-girl-generate-barrier",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Generate: Barrier",
+            "command": "Stand behind a wall of the same color as the lance.",
+            "see": "Black and white walls rise, and then colored lances point across the room",
+            "detail": "A lance stops only at a wall of its own color. It breaks walls of the other color and goes on. In the first phase, orange floor at the edge and in the middle kills, and not every set of walls brings lances.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [24580, 24581],
+            "castBar": {
+              "abilityName": "Generate: Barrier",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Black and white walls rise from the floor.",
+              "do": "Hide behind the same color.",
+              "say": "White lances stop at white walls, black ones at black walls. They break every other wall and hit you behind it.",
+              "cases": [
+                {
+                  "casts": [24580],
+                  "see": "Walls rise, and the floor may be orange.",
+                  "do": "Stay off the orange floor.",
+                  "say": "It kills, at the edge and in the middle. If a colored lance points across the room, hide behind a wall of its color."
+                }
+              ]
+            }
+          },
+          {
+            "id": "red-girl-shockwave",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shockwave",
+            "command": "Circle on you: keep apart, and break a wall of the other color.",
+            "see": "Black or white circles with a timer appear on some players",
+            "detail": "White circles break black walls, and black circles break white ones. That opens the way to the spot that hides everyone. Too many circles on one spot kill.",
+            "cues": ["spread", "sequence"],
+            "castActionIds": [24590],
+            "castBar": {
+              "abilityName": "Shockwave",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Black or white circles appear on players.",
+              "do": "Circle on you? Keep away from everyone.",
+              "say": "If there are walls, stand at one of the other color to break it open. Several circles on one player kill."
+            }
+          },
+          {
+            "id": "red-girl-recreate-meteor",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Recreate Meteor",
+            "command": "Hide behind a wall of the meteor's color.",
+            "see": "A black or white meteor appears over the room",
+            "detail": "Only a wall of the same color stops it. The first one comes inside a box of walls: break a way out first. Later there are two at once, and the spot has to hide you from both.",
+            "cues": ["sequence", "raidwide"],
+            "castActionIds": [24903, 24588, 24589],
+            "castBar": {
+              "abilityName": "Recreate Meteor",
+              "alternateAbilityNames": ["Wipe: White", "Wipe: Black"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "gamer-escape"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A black or white meteor appears.",
+              "do": "Hide behind a wall of its color.",
+              "say": "It hits the whole room and kills in one hit. With two meteors, find the spot that hides you from both.",
+              "cases": [
+                {
+                  "casts": [24588],
+                  "see": "A white meteor comes down.",
+                  "do": "Hide behind a white wall.",
+                  "say": "It kills in one hit. Is there a black one too? Then you also need a black wall between you and it."
+                },
+                {
+                  "casts": [24589],
+                  "see": "A black meteor comes down.",
+                  "do": "Hide behind a black wall.",
+                  "say": "It kills in one hit. Is there a white one too? Then you also need a white wall between you and it."
+                }
+              ]
+            }
+          },
+          {
+            "id": "red-girl-replicate",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Replicate",
+            "command": "Pick one copy, stand behind it, and turn with it.",
+            "see": "Small copies appear, each with a cone and an arrow around it",
+            "detail": "Each copy cuts a third of the circle around it six times and turns on each time. The floor shows only the first cut. After the hacking, chains drag some of the copies to another place after two cuts, and they go on there.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [24586, 24587, 24611],
+            "castBar": {
+              "abilityName": "Replicate",
+              "alternateAbilityNames": ["Diffuse Energy"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "gamer-escape"]
+            },
+            "glance": {
+              "see": "Small copies appear, each with a round arrow.",
+              "do": "Stand behind one, and turn with it.",
+              "say": "It turns a third after each cut, the way its arrow shows. The floor shows only the first cut. If chains drag a copy to you, turn with that one."
+            }
+          },
+          {
             "id": "red-girl-hacking-colors",
             "type": "lead",
             "placement": "lead",
@@ -138,7 +446,7 @@
             "see": "You become a hacking program and the Red Sphere appears",
             "detail": "Swap color before Wave: White or Wave: Black resolves, then destroy opposite-colored walls and pylons. Pylons block damage to the Red Sphere; failing your alliance's hack can wipe that party and delay recovery.",
             "cues": ["adds", "sequence"],
-            "castActionIds": [24973, 24974],
+            "castActionIds": [24973, 24974, 24615],
             "castBar": {
               "abilityName": "Wave: White",
               "alternateAbilityNames": ["Wave: Black"],
@@ -149,6 +457,59 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You are a small triangle in front of a red sphere.",
+              "do": "Take the wave’s color.",
+              "say": "You are safe from a wave of your own color. Shoot pylons and walls with the other color. If the sphere isn’t dead in time, your alliance dies.",
+              "cases": [
+                {
+                  "casts": [24973],
+                  "see": "The sphere casts Wave: White.",
+                  "do": "Switch to white.",
+                  "say": "You are safe from a wave of your own color. In between, shoot black pylons and the sphere."
+                },
+                {
+                  "casts": [24974],
+                  "see": "The sphere casts Wave: Black.",
+                  "do": "Switch to black.",
+                  "say": "You are safe from a wave of your own color. In between, shoot white pylons and the sphere."
+                },
+                {
+                  "casts": [24615],
+                  "see": "A pylon charges an explosion.",
+                  "do": "Shoot it with the other color.",
+                  "say": "White breaks black pylons, and black breaks white ones. The sphere can only be hurt when they are gone."
+                }
+              ]
+            }
+          },
+          {
+            "id": "red-girl-childs-play",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Child's Play",
+            "command": "Chained: stand so that the forced walk ends on safe floor.",
+            "see": "Chains tie players to Red Girl, with arrows around her hand",
+            "detail": "You walk about half the room the way the arrows point. The orange floor at the edges and in the middle kills. The circles on the floor go off only after the walk. When the chains go to the small copies, the copies are dragged that way instead, and nobody walks.",
+            "cues": ["sequence"],
+            "castActionIds": [24612, 24613],
+            "castBar": {
+              "abilityName": "Child's Play",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Chains tie players to her, with arrows at her hand.",
+              "do": "Chained? Leave floor free that way.",
+              "say": "You walk half the room as the arrows point. Orange floor kills, and circles hit after the walk. If the small copies are chained, they move and not you."
             }
           },
           {
@@ -163,11 +524,27 @@
             "roleNotes": {
               "healer": "Top the alliance before control changes to the hacking program."
             },
+            "castActionIds": [25098],
+            "castBar": {
+              "abilityName": "Sublime Transcendence",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "bossmod"]
+            },
+            "glance": {
+              "see": "Red Girl casts Sublime Transcendence.",
+              "do": "Heal up now.",
+              "say": "It hits everyone, and right after it you become a small triangle that nobody can heal.",
+              "roles": {
+                "healer": {
+                  "do": "Heal everyone full, fast.",
+                  "say": "It hits everyone, and right after it nobody can be healed until the hacking is over."
+                }
+              }
             }
           }
         ]
@@ -188,19 +565,189 @@
         },
         "cards": [
           {
+            "id": "false-idol-made-magic",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Made Magic",
+            "command": "Go to the side the wheel turns away from.",
+            "see": "A red wheel turns in front of the boss",
+            "detail": "The wheel rolls over most of the room in the direction it turns. The strip on the other side is safe.",
+            "cues": ["cleave"],
+            "castActionIds": [23510, 23511],
+            "castBar": {
+              "abilityName": "Made Magic",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A red wheel turns in front of the boss.",
+              "do": "Go to the side it turns away from.",
+              "say": "If it turns to the left, go right, and the other way round. It rolls over more than half of the room, and nothing on the floor shows it."
+            }
+          },
+          {
+            "id": "false-idol-lighter-note",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Lighter Note",
+            "command": "Marked: carry the circle to the edge, then leave its line.",
+            "see": "Circles with arrows follow three players",
+            "detail": "When a circle stops, blasts run from it in both directions of its arrows, right across the room.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [23512, 23564],
+            "castBar": {
+              "abilityName": "Lighter Note",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Circles with arrows follow three players.",
+              "do": "Marked? Carry it to the edge.",
+              "say": "When it stops, blasts run the way its arrows point, across the whole room. Get off that line, and watch the other two."
+            }
+          },
+          {
+            "id": "false-idol-rhythm-rings",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Rhythm Rings",
+            "command": "Start where the orb is highest, then step into a lane that has fired.",
+            "see": "Rings line one side, and orbs sink towards them",
+            "detail": "When an orb touches its ring, a laser fires down that whole lane. Nothing on the floor shows it.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [23508, 23563],
+            "castBar": {
+              "abilityName": "Rhythm Rings",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Rings line one side, and orbs sink towards them.",
+              "do": "Start at the ring whose orb is last.",
+              "say": "Each orb that reaches its ring fires a laser down that lane. Then step into a lane that has just fired."
+            }
+          },
+          {
+            "id": "false-idol-recreate-structure",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Recreate Structure",
+            "command": "Look through the floor, and get off the building below.",
+            "see": "The floor turns clear, and a long building lies under it",
+            "detail": "The building shoots up through the floor and throws everyone above it off the platform.",
+            "cues": ["lane"],
+            "castActionIds": [23521],
+            "castBar": {
+              "abilityName": "Recreate Structure",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The floor turns clear, with a building below.",
+              "do": "Get off the part above the building.",
+              "say": "It shoots up and throws you off the platform, and that kills. It is longer than the platform, so step off to its side."
+            }
+          },
+          {
+            "id": "false-idol-mixed-signals",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mixed Signals",
+            "command": "Stand on a track with a red light.",
+            "see": "Train tracks cross the floor, each with a light",
+            "detail": "Trains come through where the light is green. With a single track outside of the floor, Red Girls get off a train instead and shoot slow orbs: dodge those.",
+            "cues": ["lane"],
+            "castActionIds": [23524],
+            "castBar": {
+              "abilityName": "Mixed Signals",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Tracks cross the floor, each with a light.",
+              "do": "Stand on a track with a red light.",
+              "say": "Trains run over the green ones. If there is only one track, outside of the floor, dodge the orbs of the Red Girls instead."
+            }
+          },
+          {
+            "id": "false-idol-final-song",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Distortion / The Final Song",
+            "command": "Black ring: face the middle. White ring: turn your back.",
+            "see": "You get a ring that is black in front and white at the back",
+            "detail": "Rings fall on the middle one after the other. The half of your own ring that points to the middle has to have the color of the falling one.",
+            "cues": ["sequence"],
+            "castActionIds": [23529, 24664, 23530],
+            "castBar": {
+              "abilityName": "The Final Song",
+              "alternateAbilityNames": ["Distortion"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "You get a ring, black in front and white behind.",
+              "do": "Turn the matching half to the middle.",
+              "say": "Black ring falling: look at the middle. White ring: turn your back to it. Several fall, so check each color."
+            }
+          },
+          {
             "id": "false-idol-pillar-impact",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Pillar Impact",
-            "command": "Take the first knockback toward the second pillar.",
+            "command": "Stand right next to the first pillar, toward the second.",
             "see": "Two giant pillars appear in sequence",
-            "detail": "Stand in front of the first pillar so its knockback sends you toward the second, then reverse for the next hit. Being pushed off the transformed platform is fatal.",
+            "detail": "The circle under each pillar kills, and the push is very long: from the middle it throws you off the platform, and that kills too. Stand just outside the first circle, on the side of the second pillar. Then do the same at the second pillar, on the side of the first.",
             "cues": ["knockback", "sequence"],
+            "castActionIds": [23536, 23538, 23537],
+            "castBar": {
+              "abilityName": "Pillar Impact",
+              "followupAbilityNames": ["Shockwave"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two giant pillars come down, one after the other.",
+              "do": "Stand right next to the first pillar.",
+              "say": "Not in its circle, which kills, but just outside, toward the second one. It throws you over there. Do the same at the second pillar, toward the first."
             }
           },
           {
@@ -210,13 +757,24 @@
             "mechanicName": "Towerfall",
             "command": "Move clear of the pillars' falling direction.",
             "see": "The two pillars begin to tilt after Pillar Impact",
-            "detail": "Use the pillars' visible lean, not their shadows, to choose a clear lane.",
+            "detail": "Each pillar falls the way it leans, across the whole platform. Choose a lane that neither of them leans over.",
             "cues": ["lane"],
+            "castActionIds": [23539, 23540],
+            "castBar": {
+              "abilityName": "Towerfall",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Both pillars start to lean.",
+              "do": "Get out of the way they lean.",
+              "say": "Each one falls across the whole platform and kills whoever is under it. Nothing on the floor shows where."
             }
           }
         ]
@@ -234,25 +792,42 @@
       {
         "id": "cgwiki",
         "title": "The Tower at Paradigm's Breach",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Tower_at_Paradigm%27s_Breach",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Tower_at_Paradigm%27s_Breach?oldid=1498804",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1498804"
       },
       {
         "id": "gamer-escape",
         "title": "The Tower at Paradigm's Breach",
         "url": "https://ffxiv.gamerescape.com/wiki/The_Tower_at_Paradigm%27s_Breach",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Tower at Paradigm's Breach modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Shadowbringers/Alliance",
+        "title": "BossMod: The Tower at Paradigm's Breach",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Alliance",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Tower at Paradigm's Breach",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/alliance/the_tower_at_paradigms_breach.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "digitaltrends",
+        "title": "digitaltrends.com: The Tower at Paradigm's Breach",
+        "url": "https://www.digitaltrends.com/gaming/ffxiv-5-5-tower-paradigms-breach-raid-guide-all-strats/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
