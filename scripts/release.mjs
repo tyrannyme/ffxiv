@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-import { parseTag, readNotes, readText, REPOSITORY } from "./plugins.mjs";
+import { manifestLinks, parseTag, readNotes, readText, REPOSITORY } from "./plugins.mjs";
 
 const [step, tag] = process.argv.slice(2);
 const { plugin, version } = parseTag(tag);
@@ -19,6 +19,14 @@ const steps = {
     if (built !== `${version}.0`)
       throw new Error(`The project has version ${built}, not ${version}.0.`);
     readNotes(plugin, version);
+    // The width and height in the header of a PNG.
+    const icon = readFileSync(new URL(`../plugins/${plugin}/images/icon.png`, import.meta.url));
+    if (
+      icon.toString("latin1", 1, 4) !== "PNG" ||
+      icon.readUInt32BE(16) !== 512 ||
+      icon.readUInt32BE(20) !== 512
+    )
+      throw new Error("images/icon.png isn't a PNG of 512×512.");
   },
 
   pack() {
@@ -38,6 +46,10 @@ const steps = {
     if (unexpected.length > 0) throw new Error(`Not meant for players: ${unexpected.join(", ")}`);
     for (const needed of [`${plugin}.dll`, `${plugin}.json`, "LICENSE", "THIRD_PARTY_NOTICES.md"])
       if (!files.includes(needed)) throw new Error(`${needed} is missing.`);
+    const manifest = JSON.parse(run("unzip", ["-p", zip, `${plugin}.json`]));
+    for (const [link, url] of Object.entries(manifestLinks(plugin)))
+      if (manifest[link] !== url)
+        throw new Error(`${plugin}.json has ${link} ${manifest[link]}, not ${url}.`);
     // Libraries have paths of their own authors, and ours may have none.
     for (const file of files.filter((name) => name.startsWith("web/") || name.startsWith(plugin))) {
       const content = execFileSync("unzip", ["-p", zip, file], { maxBuffer: 256 * 1024 * 1024 });

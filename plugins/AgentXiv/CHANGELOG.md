@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Ask how to get an item and where: crafts, shops, quests, duties and drops, with a link to the source.
+- Ask what an item sells for on your world, data center or region.
+- The icon shows in the plugin list after you install it.
+
 ## 0.1.0
 
 The first early version.

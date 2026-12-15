@@ -1,9 +1,17 @@
 import { readFileSync } from "node:fs";
 
 /** The plugins that players can install, by internal name. */
-export const PLUGINS = ["AgentXiv", "XivNtfy", "AgentBridge"];
+export const PLUGINS = ["AgentXiv", "XivNtfy"];
 
 export const REPOSITORY = "tyrannyme/ffxiv";
+
+const SITE = "https://ffxiv.tyranny.me";
+
+/** Links that Dalamud needs in the manifest. For an installed plugin it reads them only from the download. */
+export const manifestLinks = (plugin) => ({
+  RepoUrl: `https://github.com/${REPOSITORY}`,
+  IconUrl: `${SITE}/icons/${plugin}.png`,
+});
 
 const root = new URL("../", import.meta.url);
 

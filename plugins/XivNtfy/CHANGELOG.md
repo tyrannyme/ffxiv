@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- The icon shows in the plugin list after you install it.
+
 ## 0.1.0
 
 The first release.

@@ -75,8 +75,8 @@ Nothing here can test a plugin inside the game, so do that yourself and say in t
 ## Adding a plugin
 
 1. Create `plugins/Tyr<What it does>/`, for example `plugins/TyrRetainers/`.
-2. Copy `XivNtfy.csproj` and `XivNtfy.json` from [XIV ntfy](plugins/XivNtfy), rename both to match the folder, and change the texts. Keep the name once people use it: Dalamud stores settings under it.
-3. Add a 512×512 `images/icon.png`.
+2. Copy `XivNtfy.csproj` and `XivNtfy.json` from [XIV ntfy](plugins/XivNtfy), rename both to match the folder, and change the texts and `IconUrl`. Keep the name once people use it: Dalamud stores settings under it.
+3. Add a 512×512 `images/icon.png`. The site serves it at the address in `IconUrl`.
 4. Add the project to [`plugins/plugins.slnx`](plugins/plugins.slnx).
 5. Write a short `README.md` for players: what it does, how to set it up and what it can't do. Technical details go in a file of their own.
 6. Add a `CHANGELOG.md`, and the name of the plugin to [`scripts/plugins.mjs`](scripts/plugins.mjs).

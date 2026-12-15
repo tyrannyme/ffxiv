@@ -13,9 +13,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { parseTag, PLUGINS, REPOSITORY } from "./plugins.mjs";
+import { manifestLinks, parseTag, PLUGINS, REPOSITORY } from "./plugins.mjs";
 
-const SITE = "https://ffxiv.tyranny.me";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const dist = join(root, "site/dist");
 
@@ -69,8 +68,7 @@ async function describe(plugin, releases) {
     throw new Error(`${asset.name} has no API level.`);
   return {
     ...manifest,
-    RepoUrl: `https://github.com/${REPOSITORY}`,
-    IconUrl: `${SITE}/icons/${plugin}.png`,
+    ...manifestLinks(plugin),
     Changelog: release.body.trim(),
     LastUpdate: Math.floor(Date.parse(release.published_at) / 1000),
     DownloadCount: asset.download_count,

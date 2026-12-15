@@ -143,7 +143,6 @@ button:hover {
   text-decoration: none;
 }
 .plugins,
-.bridge,
 section,
 footer {
   border-top: 1px solid var(--line);
@@ -189,30 +188,12 @@ article a {
   justify-self: start;
 }
 .note,
-.bridge p,
 footer {
   font-size: 0.92rem;
   color: #505973;
 }
 .note {
   margin: 0 0 0.3rem;
-}
-.bridge {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 2rem 0;
-}
-.bridge h2 {
-  font-size: 1.45rem;
-}
-.bridge p {
-  margin: 0.2rem 0 0;
-}
-.bridge a {
-  grid-area: auto;
-  align-self: center;
 }
 section {
   padding: 2.5rem 0 1.5rem;
@@ -332,14 +313,6 @@ footer {
     grid-template-columns: 1fr;
     gap: 2rem;
     padding-block: 2rem;
-  }
-  .bridge {
-    grid-template-columns: auto 1fr;
-    align-items: start;
-    gap: 0.4rem 1rem;
-  }
-  .bridge a {
-    grid-column: 2;
   }
   .address {
     padding: 0.9rem;
