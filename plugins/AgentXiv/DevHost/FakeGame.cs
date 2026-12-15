@@ -152,7 +152,7 @@ public sealed class FakeGame(
             .Select(one => new WornItem(
                 Array.IndexOf(SlotNames, one.Groups["slot"].Value), one.Groups["name"].Value, int.Parse(one.Groups["level"].Value, CultureInfo.InvariantCulture),
                 one.Groups["stats"] is { Success: true } stats ? stats.Value.Trim() : null, one.Groups["materia"] is { Success: true } materia ? materia.Value.Trim() : null));
-        return Task.FromResult<Belongings?>(new(files.FindJob(job)!.Id, [.. worn], items.ToDictionary(item => item, Count), level, world, Stand()));
+        return Task.FromResult<Belongings?>(new(files.FindJob(job)!.Id, [.. worn], items.ToDictionary(item => item, Count), level, world, Stand()) { Kept = bags is null ? null : Kept.From(bags.Now) });
 
         Standing? Stand()
         {

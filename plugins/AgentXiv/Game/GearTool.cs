@@ -113,8 +113,11 @@ public sealed class GearTool(GameFiles files, HttpClient http, ILiveGame? game)
         var owned = new JsonObject();
         foreach (var item in sets.SelectMany(set => set.Gear.Values).Where(item => item.Id is not null).DistinctBy(item => item.Id))
         {
+            var kept = mine.Kept?.Items.GetValueOrDefault(item.Id!.Value);
             if (mine.Worn.FirstOrDefault(worn => worn.Name == item.Name) is { } worn)
-                owned[item.Name] = $"wears it{((worn.Stats ?? worn.Materia) is { } put ? $" with {put}" : "")}";
+                owned[item.Name] = $"wears it{((worn.Stats ?? worn.Materia) is { } put ? $" with {put}" : "")}{(kept is null ? "" : $", and has another {kept}")}";
+            else if (kept is not null)
+                owned[item.Name] = kept;
             else if (mine.Have.GetValueOrDefault(item.Id!.Value) > 0)
                 owned[item.Name] = item.RelicStats is null ? "in the bags or armoury chest" : "in the bags or armoury chest, with stats that aren't known here";
         }
@@ -122,7 +125,7 @@ public sealed class GearTool(GameFiles files, HttpClient http, ILiveGame? game)
         return new JsonObject
         {
             ["items"] = owned,
-            ["about"] = "This looked at what they wear, their bags and their armoury chest. It did not look in the saddlebag, at retainers or in the glamour dresser. So never say that they don't have an item: say that it isn't in those three, and that you didn't look in the saddlebag.",
+            ["about"] = (mine.Kept ?? Kept.From(null)).Unseen,
         };
     }
 }

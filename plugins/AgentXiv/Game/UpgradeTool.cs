@@ -55,7 +55,7 @@ public sealed class UpgradeTool(GameFiles files, HttpClient http, ItemCards card
 
         var reading = cards.DescribeAsync(better, ct);
         var pricing = ReadPricesAsync([.. better.Where(item => item.CanTrade).Select(item => item.Id)], player.World, ct);
-        var choosing = player.Level >= files.HighestLevel ? ReadBestAsync(job, place.InSet, ct) : Task.FromResult<(JsonArray?, string?)>((null, null));
+        var choosing = player.Level >= files.HighestLevel ? ReadBestAsync(job, place.InSet, player.Kept, ct) : Task.FromResult<(JsonArray?, string?)>((null, null));
         var (described, mine) = await reading.ConfigureAwait(false);
         var prices = await pricing.ConfigureAwait(false);
         var (best, set) = await choosing.ConfigureAwait(false);
@@ -79,11 +79,13 @@ public sealed class UpgradeTool(GameFiles files, HttpClient http, ItemCards card
             var price = prices.GetValueOrDefault(id);
             var ways = ItemTools.List(card["ways"]).OfType<JsonObject>().Select(way => (Way: way, Now: ItemCards.CanPay(way)
                 || ((string?)way["how"] is "market" && (price.World <= gil || price.DataCenter <= gil)))).OrderBy(way => way.Now ? 0 : 1).ToArray();
-            var has = mine?.Have.GetValueOrDefault(id) > 0;
+            var kept = mine?.Kept?.Items.GetValueOrDefault(id);
+            var has = kept is not null || mine?.Have.GetValueOrDefault(id) > 0;
             return (Has: has, Now: ways.Any(way => way.Now), How: (string?)ways.FirstOrDefault().Way?["how"], Item: ItemTools.Tidy(new JsonObject
             {
                 ["item"] = card["name"]!.DeepClone(),
                 ["itemLevel"] = card["itemLevel"]?.DeepClone(),
+                ["hasOne"] = kept,
                 ["card"] = $"/item/{id}",
                 ["ways"] = has ? null : new JsonArray([.. ways.Take(MostWays).Select(way => DescribeWay(way.Way, price, zones))]),
                 ["note"] = card["note"]?.DeepClone(),
@@ -106,6 +108,7 @@ public sealed class UpgradeTool(GameFiles files, HttpClient http, ItemCards card
             ["later"] = List(found.Where(one => one is { Has: false, Now: false }).GroupBy(one => one.How).Select(kind => kind.First())
                 .OrderByDescending(one => ItemTools.Number(one.Item["itemLevel"]))),
             ["bestInSlot"] = best,
+            ["notSeen"] = mine is null ? null : (mine.Kept ?? Kept.From(null)).Unseen,
             ["source"] = found.Length == 0 ? set : "https://www.garlandtools.org/",
         });
 
@@ -150,7 +153,7 @@ public sealed class UpgradeTool(GameFiles files, HttpClient http, ItemCards card
             ItemTools.Number(item["hq"]?["minListing"]?[where]?["price"]) ?? ItemTools.Number(item["nq"]?["minListing"]?[where]?["price"]);
     }
 
-    private async Task<(JsonArray? Best, string? Source)> ReadBestAsync(JobMatch job, string[] inSet, CancellationToken ct)
+    private async Task<(JsonArray? Best, string? Source)> ReadBestAsync(JobMatch job, string[] inSet, Kept? kept, CancellationToken ct)
     {
         GearSheet? sheet = null;
         try
@@ -164,9 +167,14 @@ public sealed class UpgradeTool(GameFiles files, HttpClient http, ItemCards card
 
         if (sheet is null)
             return (null, null);
-        var choices = sheet.Sets.SelectMany(set => inSet.Where(set.Gear.ContainsKey).Select(slot => (Set: set.Name, Gear: $"{set.Gear[slot]}")))
+        var choices = sheet.Sets.SelectMany(set => inSet.Where(set.Gear.ContainsKey).Select(slot => (Set: set.Name, Gear: set.Gear[slot])))
             .GroupBy(one => one.Gear)
-            .Select(one => (JsonNode?)new JsonObject { ["item"] = one.Key, ["inSets"] = string.Join(" / ", one.Select(choice => choice.Set).Distinct()) });
+            .Select(one => (JsonNode?)ItemTools.Tidy(new JsonObject
+            {
+                ["item"] = one.Key.ToString(),
+                ["inSets"] = string.Join(" / ", one.Select(choice => choice.Set).Distinct()),
+                ["hasOne"] = one.Key.Id is { } id ? kept?.Items.GetValueOrDefault(id) : null,
+            }));
         return (new JsonArray([.. choices]), sheet.Source);
     }
 }

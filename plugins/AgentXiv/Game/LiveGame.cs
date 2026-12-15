@@ -37,6 +37,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     private readonly RunRecorder? recorder;
     private readonly OpenTasksReader openTasks;
     private readonly TeleportService teleport;
+    private readonly LiveBags bags;
     private volatile bool disposed;
 
     public LiveGame(
@@ -83,7 +84,8 @@ public sealed class LiveGame : ILiveGame, IDisposable
         Quests = new QuestService(data, Zones, log);
         Camera = new Camera(textures, readback, framework);
         var kinds = new ItemKinds(() => data.GameData);
-        Organizer = new Organizer(new LiveBags(this, kinds, playerState, condition, config, data), new ItemNotes(pluginInterface.ConfigDirectory.FullName));
+        bags = new LiveBags(this, kinds, playerState, condition, config, data);
+        Organizer = new Organizer(bags, new ItemNotes(pluginInterface.ConfigDirectory.FullName));
         Tools = new GameTools(this).Create();
     }
 
@@ -195,7 +197,22 @@ public sealed class LiveGame : ILiveGame, IDisposable
     public Task<JsonObject?> TeleportAsync(uint aetheryte, bool go, CancellationToken ct) =>
         RunAsync(() => !playerState.IsLoaded ? null : go ? teleport.Teleport(aetheryte) : teleport.Describe(aetheryte), ct);
 
-    public Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct) => RunAsync(
+    public async Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct)
+    {
+        if (await ReadBelongingsAsync(items, ct).ConfigureAwait(false) is not { } mine)
+            return null;
+        try
+        {
+            return mine with { Kept = Kept.From(await bags.ReadAsync(ct).ConfigureAwait(false)) };
+        }
+        catch (InvalidOperationException)
+        {
+            // The rest is still right without it.
+            return mine;
+        }
+    }
+
+    private Task<Belongings?> ReadBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct) => RunAsync(
         () =>
         {
             if (!playerState.IsLoaded)

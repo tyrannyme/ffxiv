@@ -18,7 +18,11 @@ public sealed record Standing(uint Zone, uint Map, double X, double Z);
 /// <summary>What a card needs from the running game.</summary>
 /// <param name="Job">Its number, because its letters differ between languages.</param>
 /// <param name="Have">How many the player has of each item that was asked for.</param>
-public sealed record Belongings(uint Job, IReadOnlyList<WornItem> Worn, IReadOnlyDictionary<uint, long> Have, int Level = 0, string? World = null, Standing? At = null);
+public sealed record Belongings(uint Job, IReadOnlyList<WornItem> Worn, IReadOnlyDictionary<uint, long> Have, int Level = 0, string? World = null, Standing? At = null)
+{
+    /// <summary>Their gear and items that they don't wear. Null when nobody looked.</summary>
+    public Kept? Kept { get; init; }
+}
 
 /// <summary>
 /// The card of an item in an answer. The AI only names the item: every number here is from the game's files, the running
