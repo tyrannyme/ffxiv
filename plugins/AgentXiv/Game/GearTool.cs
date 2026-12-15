@@ -32,7 +32,7 @@ public sealed class GearTool(GameFiles files, HttpClient http)
                 var page = await Sites.ReadAsync(http, $"https://staticbis.xivgear.app/{job.Short.ToLowerInvariant()}/current.json", ct).ConfigureAwait(false);
                 return (page is JsonObject sheet
                     ? Describe(sheet, job, files)
-                    : new JsonObject { ["problem"] = $"xivgear.app has no current best-in-slot set for {job.Name}. Look on the web, and check the patch it was made for." }).ToJsonString();
+                    : new JsonObject { ["problem"] = $"xivgear.app has no current best-in-slot set for {job.Name}. Look on the web, and tell the player where the set is from and which patch it is for." }).ToJsonString();
             }),
     ];
 

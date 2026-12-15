@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="ga-gold" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0" stop-color="#fff4c2" stop-opacity="1"/>
+<stop offset="0.28" stop-color="#f6cf6b" stop-opacity="1"/>
+<stop offset="0.52" stop-color="#b87a22" stop-opacity="1"/>
+<stop offset="0.74" stop-color="#f3c65c" stop-opacity="1"/>
+<stop offset="1" stop-color="#8a5413" stop-opacity="1"/>
+</linearGradient>
+<radialGradient id="ga-glow" cx="0.5" cy="0.62" r="0.6">
+<stop offset="0" stop-color="#9ff3ff" stop-opacity="0.95"/>
+<stop offset="0.5" stop-color="#3d9bff" stop-opacity="0.45"/>
+<stop offset="1" stop-color="#1a4fc0" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="ga-table" x1="0" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#5fb4ff" stop-opacity="1"/>
+<stop offset="0.45" stop-color="#1f63d8" stop-opacity="1"/>
+<stop offset="1" stop-color="#0f3590" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="ga-shine" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff" stop-opacity="0.75"/>
+<stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M158 42H354L470 150V268L354 376H262L128 482L146 365L42 268V150Z" fill="#3b230a" stroke="#3b230a" stroke-width="44" stroke-linejoin="round"/>
+<path d="M158 42H354L470 150V268L354 376H262L128 482L146 365L42 268V150Z" fill="url(#ga-gold)" stroke="url(#ga-gold)" stroke-width="32" stroke-linejoin="round"/>
+<path d="M158 42H354L470 150V268L354 376H262L128 482L146 365L42 268V150Z" fill="#0b1f55" stroke="#4a2c0c" stroke-width="6" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="ga-t1" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#2a6fe0" stop-opacity="1"/>
+<stop offset="1" stop-color="#0f2f86" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="150,368 262,376 128,482" fill="url(#ga-t1)" stroke="url(#ga-t1)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="ga-t2" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#6fc0ff" stop-opacity="1"/>
+<stop offset="1" stop-color="#2a6fe0" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="150,368 196,376 128,482" fill="url(#ga-t2)" stroke="url(#ga-t2)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="ga-f0" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#e4fbff" stop-opacity="1"/>
+<stop offset="1" stop-color="#7fd4ff" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="158,42 354,42 322,112 190,112" fill="url(#ga-f0)" stroke="url(#ga-f0)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="ga-f1" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#7cc7ff" stop-opacity="1"/>
+<stop offset="1" stop-color="#3a8df0" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="354,42 470,150 396,180 322,112" fill="url(#ga-f1)" stroke="url(#ga-f1)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="ga-f2" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#3f8df0" stop-opacity="1"/>
+<stop offset="1" stop-color="#1c55c4" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="470,150 470,268 396,238 396,180" fill="url(#ga-f2)" stroke="url(#ga-f2)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="ga-f3" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#2a66d6" stop-opacity="1"/>
+<stop offset="1" stop-color="#12378f" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="470,268 354,376 322,306 396,238" fill="url(#ga-f3)" stroke="url(#ga-f3)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="ga-f4" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#1b49a8" stop-opacity="1"/>
+<stop offset="1" stop-color="#0e2768" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="354,376 158,376 190,306 322,306" fill="url(#ga-f4)" stroke="url(#ga-f4)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="ga-f5" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#215cc8" stop-opacity="1"/>
+<stop offset="1" stop-color="#143f9c" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="158,376 42,268 116,238 190,306" fill="url(#ga-f5)" stroke="url(#ga-f5)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="ga-f6" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#58a7fb" stop-opacity="1"/>
+<stop offset="1" stop-color="#2667d4" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="42,268 42,150 116,180 116,238" fill="url(#ga-f6)" stroke="url(#ga-f6)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="ga-f7" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#b9ecff" stop-opacity="1"/>
+<stop offset="1" stop-color="#57aefa" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="42,150 158,42 190,112 116,180" fill="url(#ga-f7)" stroke="url(#ga-f7)" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="190,112 322,112 396,180 396,238 322,306 190,306 116,238 116,180" fill="url(#ga-table)"/>
+<polygon points="190,112 322,112 396,180 396,238 322,306 190,306 116,238 116,180" fill="url(#ga-glow)"/>
+<polygon points="190,112 322,112 250,200 116,212 116,180" fill="url(#ga-shine)" opacity=".55"/>
+<polygon points="256,114 275.09,190.90 352,210 275.09,229.09 256,306 236.90,229.09 160,210.00 236.90,190.90" fill="#fff"/>
+<polygon points="256,114 275,191 352,210 256,210" fill="#bdeaff" opacity=".7"/>
+<path d="M158 42H354L322 112H190Z" fill="url(#ga-shine)" opacity=".5"/>
+</svg>

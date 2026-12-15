@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gb-gold" x1="0" y1="0" x2="0.8" y2="1">
+<stop offset="0" stop-color="#fff4c2" stop-opacity="1"/>
+<stop offset="0.28" stop-color="#f6cf6b" stop-opacity="1"/>
+<stop offset="0.52" stop-color="#b87a22" stop-opacity="1"/>
+<stop offset="0.74" stop-color="#f3c65c" stop-opacity="1"/>
+<stop offset="1" stop-color="#8a5413" stop-opacity="1"/>
+</linearGradient>
+<radialGradient id="gb-glow" cx="0.46" cy="0.6" r="0.5">
+<stop offset="0" stop-color="#ffd0a0" stop-opacity="0.85"/>
+<stop offset="0.6" stop-color="#ff5a4a" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#a01028" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="gb-shine" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff" stop-opacity="0.8"/>
+<stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<circle cx="256" cy="58" r="38" fill="#3b230a"/>
+<circle cx="256" cy="58" r="31" fill="url(#gb-gold)"/>
+<circle cx="256" cy="58" r="13" fill="#3b230a"/>
+<circle cx="256" cy="440" r="46" fill="#3b230a"/>
+<circle cx="256" cy="440" r="38" fill="url(#gb-gold)"/>
+<path d="M256 96L178 128L140 214L128 318L52 400H460L384 318L372 214L334 128Z" fill="#3b230a" stroke="#3b230a" stroke-width="42" stroke-linejoin="round"/>
+<path d="M256 96L178 128L140 214L128 318L52 400H460L384 318L372 214L334 128Z" fill="url(#gb-gold)" stroke="url(#gb-gold)" stroke-width="30" stroke-linejoin="round"/>
+<path d="M256 96L178 128L140 214L128 318L52 400H460L384 318L372 214L334 128Z" fill="#5c0d1c" stroke="#4a1a0c" stroke-width="5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="gb-1" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#ffd9c4" stop-opacity="1"/>
+<stop offset="1" stop-color="#ff8a6c" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="256,96 178,128 196,214 256,214" fill="url(#gb-1)" stroke="url(#gb-1)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="gb-2" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#ffb79c" stop-opacity="1"/>
+<stop offset="1" stop-color="#e8473f" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="178,128 140,214 128,318 182,318 196,214" fill="url(#gb-2)" stroke="url(#gb-2)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="gb-3" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#ff7a5e" stop-opacity="1"/>
+<stop offset="1" stop-color="#d52a3a" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="196,214 256,214 256,318 182,318" fill="url(#gb-3)" stroke="url(#gb-3)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="gb-4" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#ffa283" stop-opacity="1"/>
+<stop offset="1" stop-color="#d7303c" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="128,318 182,318 256,318 256,400 52,400" fill="url(#gb-4)" stroke="url(#gb-4)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="gb-5" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#ff8a70" stop-opacity="1"/>
+<stop offset="1" stop-color="#d8343c" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="256,96 334,128 316,214 256,214" fill="url(#gb-5)" stroke="url(#gb-5)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="gb-6" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#b81f36" stop-opacity="1"/>
+<stop offset="1" stop-color="#6f0c22" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="334,128 372,214 384,318 330,318 316,214" fill="url(#gb-6)" stroke="url(#gb-6)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="gb-7" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#e2393f" stop-opacity="1"/>
+<stop offset="1" stop-color="#a3152f" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="316,214 256,214 256,318 330,318" fill="url(#gb-7)" stroke="url(#gb-7)" stroke-width="1.5" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="gb-8" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#cf2c3b" stop-opacity="1"/>
+<stop offset="1" stop-color="#7a0e25" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<polygon points="384,318 330,318 256,318 256,400 460,400" fill="url(#gb-8)" stroke="url(#gb-8)" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M256 96L178 128L140 214L128 318L52 400H460L384 318L372 214L334 128Z" fill="url(#gb-glow)"/>
+<polygon points="256,96 178,128 150,192 236,150" fill="url(#gb-shine)" opacity=".7"/>
+<polygon points="128,318 160,318 92,392 60,392" fill="#fff" opacity=".35"/>
+</svg>

@@ -9,6 +9,7 @@
 - It knows the time on your clock, and when the resets, Fashion Report, ocean fishing and the Jumbo Cactpot are.
 - Ask for the best gear for your job, with materia and food, for the current patch.
 - Ask about maintenance, events and patch news. It reads the Lodestone as it is now.
+- A new icon.
 - The pages an answer is based on are listed below it.
 
 ## 0.1.1
