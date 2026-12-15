@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,11 +52,55 @@
             "see": "A line cleaves the arena while Fatebreaker glows red or blue",
             "detail": "Red fire adds a knockback after the line, so start near its edge to stay on-platform. Blue lightning makes the follow-up blast wider, so begin farther from the line. Later, yellow light leaves an AoE under every player: move out and spread.",
             "cues": ["knockback", "lane"],
+            "castActionIds": [22060, 22061, 22062, 22063, 22064, 22065, 22085, 22086, 22083, 22084],
+            "castBar": {
+              "abilityName": "Burnt Strike",
+              "followupAbilityNames": ["Blastburn", "Burnout", "Shining Blade"],
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "gamepur", "primagames"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A long line lights up. He glows red, blue or yellow.",
+              "do": "Red: right beside it. Blue: far away.",
+              "say": "Red pushes you off the line, far enough to fall if you start wide. Blue hits again twice as wide. Yellow puts circles under everyone.",
+              "cases": [
+                {
+                  "casts": [22060, 22061],
+                  "see": "He glows red and a long line lights up.",
+                  "do": "Stand right beside the line, mid-floor.",
+                  "say": "Just after the line he pushes everyone 12 yalms away from it. Start wide or near the end of the line and you fall off."
+                },
+                {
+                  "casts": [22062, 22063],
+                  "see": "He glows blue and a long line lights up.",
+                  "do": "Get far away from the line.",
+                  "say": "It hits a second time, twice as wide, and there is no time to walk out after the first."
+                },
+                {
+                  "casts": [22064, 22065],
+                  "see": "He glows yellow and a long line lights up.",
+                  "do": "Off the line, then leave your circle.",
+                  "say": "After the line a circle appears under every player. Walk out of yours, and not into the next one."
+                },
+                {
+                  "casts": [22085, 22086],
+                  "see": "A blue clone at the edge lights up a line.",
+                  "do": "Get far away from the blue line.",
+                  "say": "It hits again, twice as wide. A red clone fires second, and its line pushes, so go to that one right after."
+                },
+                {
+                  "casts": [22083, 22084],
+                  "see": "A red clone at the edge lights up a line.",
+                  "do": "Right beside the red line, mid-floor.",
+                  "say": "The blue line goes off first, so wait for its second hit. Then the red one pushes you 12 yalms, and you fall if you start wide."
+                }
+              ]
             }
           },
           {
@@ -63,15 +108,51 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Bound of Faith",
-            "command": "Fire: stack on the tethered player · Lightning: heal them hard",
-            "see": "Fatebreaker tethers to one player while glowing red or blue",
-            "detail": "The fire version is shared damage on the tethered player. The lightning version leaves that player with a heavy damage-over-time effect, so healers should prioritize them until it ends.",
+            "command": "Fire: stack on the tethered player · Lightning: heal them hard · Light: keep away from them",
+            "see": "Fatebreaker tethers to one player while glowing red, blue or yellow",
+            "detail": "The fire version is shared damage on the tethered player. The lightning version leaves that player with a heavy damage-over-time effect, so healers should prioritize them until it ends. The light version, later in the fight, explodes around that player: they go away from the group. A few seconds later a blast from that player hits everyone, so stay apart until then.",
             "cues": ["stack"],
+            "castActionIds": [19224, 19225, 19227],
+            "castBar": {
+              "abilityName": "Bound of Faith",
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "gamepur", "hungrychad"]
+            },
+            "glance": {
+              "see": "He is tethered to one player and glows in a colour.",
+              "do": "Red: stack. Yellow: keep away.",
+              "say": "Red is a hit that everyone shares. Yellow explodes around that player. Blue leaves them bleeding badly, so heal them.",
+              "cases": [
+                {
+                  "casts": [19224],
+                  "see": "He glows red, tethered to one player.",
+                  "do": "Stack on the tethered player.",
+                  "say": "Everyone shares this hit. He holds the tethered player in place, so the group has to come to them."
+                },
+                {
+                  "casts": [19225],
+                  "see": "He glows blue, tethered to one player.",
+                  "do": "Nothing to dodge. Heal that player.",
+                  "say": "Only the tethered player is hit, and it keeps hurting them badly for a while.",
+                  "roles": {
+                    "healer": {
+                      "do": "Heal the tethered player hard.",
+                      "say": "The hit leaves strong damage over time on them. Keep healing until it runs out."
+                    }
+                  }
+                },
+                {
+                  "casts": [19227],
+                  "see": "He glows yellow, tethered to one player.",
+                  "do": "Keep away from the tethered player.",
+                  "say": "If it is you, leave the group before he grabs you. A few seconds after the hit you explode again and it hits everyone, so stay apart and heal up."
+                }
+              ]
             }
           },
           {
@@ -83,11 +164,36 @@
             "see": "Nine red and blue halos appear as Fatebreaker channels an element",
             "detail": "Every halo is hazardous, but halos matching his current fire or lightning aura expand into an additional AoE. Use the space between the opposite-color halos without standing beneath one.",
             "cues": ["sequence"],
+            "castActionIds": [22073, 22074, 22075, 22076],
+            "castBar": {
+              "abilityName": "Turn of the Heavens",
+              "followupAbilityNames": ["Brightfire"],
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["hungrychad", "primagames"]
+            },
+            "glance": {
+              "see": "Red and blue rings cover the floor, and he glows.",
+              "do": "Go to the other colour, between rings.",
+              "say": "The rings in his own colour blow up twice as big. Never stand inside a ring, whatever colour it has.",
+              "cases": [
+                {
+                  "casts": [22073],
+                  "see": "He glows red over red and blue rings.",
+                  "do": "Go between the blue rings.",
+                  "say": "The red rings blow up twice as big. The blue ones stay small, so stand near them, but not inside."
+                },
+                {
+                  "casts": [22074],
+                  "see": "He glows blue over red and blue rings.",
+                  "do": "Go between the red rings.",
+                  "say": "The blue rings blow up twice as big. The red ones stay small, so stand near them, but not inside."
+                }
+              ]
             }
           },
           {
@@ -99,6 +205,11 @@
             "see": "The tank takes a heavy hit and gains a timed debuff",
             "detail": "The debuff ends in a large AoE around the tank. The off-tank can take the boss after the first hit while the marked tank separates for the delayed blast.",
             "cues": ["tankbuster"],
+            "castActionIds": [22094],
+            "castBar": {
+              "abilityName": "Powder Mark",
+              "sourceIds": ["cactbot"]
+            },
             "roleNotes": {
               "tank": "Use mitigation; the marked tank leaves the group for the delayed AoE."
             },
@@ -107,6 +218,82 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "gamepur"]
+            },
+            "glance": {
+              "see": "He casts Powder Mark on the main tank.",
+              "do": "Stay away from that tank.",
+              "say": "The tank explodes about 14 seconds later, in the middle of the next attack. The blast is wide, so keep your distance.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Use a defensive, then leave the group.",
+                  "say": "It hits hard, and about 14 seconds later you explode in a wide circle. Be away from everyone by then."
+                }
+              }
+            }
+          },
+          {
+            "id": "shifting-sky-knockback-snake",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shifting Sky",
+            "command": "Middle for the push, then get behind the snake.",
+            "see": "Fatebreaker leaps away and a push marker fills the floor",
+            "detail": "The landing pushes everyone 15 yalms away from the middle. Then the snake in the middle hits three quarters of the floor, and only its back is safe. Two clones follow with a lightning and then a fire Burnt Strike.",
+            "cues": ["knockback", "cleave", "sequence"],
+            "castActionIds": [22079, 22091, 22093],
+            "castBar": {
+              "abilityName": "Shifting Sky",
+              "followupAbilityNames": ["Resounding Crack"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He leaps away and arrows point out from the middle.",
+              "do": "Stand in the middle.",
+              "say": "The landing throws you 15 yalms out, and you fall if you start near the edge. Then run behind the snake that has landed there.",
+              "cases": [
+                {
+                  "casts": [22093],
+                  "see": "A snake in the middle aims a huge cone.",
+                  "do": "Run behind the snake.",
+                  "say": "It hits three quarters of the floor. Only the part behind it is safe. Two clones with lines come next, the blue one first."
+                }
+              ]
+            }
+          },
+          {
+            "id": "prismatic-deception-hidden-lines",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Prismatic Deception",
+            "command": "Run along the edge, find the clones, stand beside their lines.",
+            "see": "He and his clones vanish in fog",
+            "detail": "Three hidden clones at the edge each fire a line 16 yalms wide across the floor. You only see them from close by. Run along the edge until you find them, then stand well to the outer side of the first or the last one.",
+            "cues": ["lane"],
+            "castActionIds": [22077, 22097],
+            "castBar": {
+              "abilityName": "Prismatic Deception",
+              "followupAbilityNames": ["Blasting Zone"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He vanishes with his clones, and fog covers the floor.",
+              "do": "Run along the edge and find the clones.",
+              "say": "Three hide there, and you only see them up close. Each fires a wide line across the floor. Stand well outside the first or last one."
             }
           }
         ]
@@ -116,9 +303,10 @@
       {
         "id": "consolegameswiki",
         "title": "Eden's Promise: Anamorphosis",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Promise%3A_Anamorphosis",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Promise:_Anamorphosis?oldid=1581457",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1581457"
       },
       {
         "id": "gamepur",
@@ -127,7 +315,7 @@
         "kind": "article",
         "author": "Chanel Ferguson",
         "revision": "2020-12-15",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "primagames",
@@ -136,7 +324,7 @@
         "kind": "article",
         "author": "Tim McDonald",
         "revision": "2020-12-14",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hungrychad",
@@ -145,7 +333,7 @@
         "kind": "community",
         "author": "Chad",
         "revision": "2020-12-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -154,6 +342,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Eden's Promise: Anamorphosis",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Raid/E11Fatebreaker.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Eden's Promise: Anamorphosis",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/raid/e11n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

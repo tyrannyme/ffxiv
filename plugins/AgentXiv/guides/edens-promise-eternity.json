@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,6 +52,7 @@
             "see": "A colored primal crystal tethers to Eden's Promise",
             "detail": "Leviathan: center. Garuda: intercardinal. Ramuh: move out. Ifrit: stand at the boss's left or right. The tether, not a fixed rotation, tells you the upcoming attack.",
             "cues": ["sequence", "cleave"],
+            "castActionIds": [22619, 22620, 22621, 22622, 22623],
             "castBar": {
               "abilityName": "Cast",
               "sourceIds": ["cgwiki", "hungrychad", "gamepur"]
@@ -60,6 +62,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "gamepur"]
+            },
+            "glance": {
+              "see": "One crystal behind her is tied to her.",
+              "do": "Go to the safe spot of its colour.",
+              "say": "Blue: lane down the middle. Green: diagonal. Purple: 10 yalms out. Red: her left or right.",
+              "cases": [
+                {
+                  "casts": [22620],
+                  "see": "The blue crystal is tied to her.",
+                  "do": "Go to the lane down the middle.",
+                  "say": "Both sides get hit. The lane runs through her, so right at her is fine too."
+                },
+                {
+                  "casts": [22622],
+                  "see": "The green crystal is tied to her.",
+                  "do": "Stand diagonally from her.",
+                  "say": "Four cones go north, south, east and west. The gaps between them are safe."
+                },
+                {
+                  "casts": [22623],
+                  "see": "The purple crystal is tied to her.",
+                  "do": "Get away from her.",
+                  "say": "A circle around her, 10 yalms wide. Nothing else is hit."
+                },
+                {
+                  "casts": [22621],
+                  "see": "The red crystal is tied to her.",
+                  "do": "Right at her left or right side.",
+                  "say": "Huge cones hit in front and behind. Only a narrow gap is left on each side, straight east and west."
+                }
+              ]
             }
           },
           {
@@ -67,10 +100,15 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Formless Judgment",
-            "command": "Tanks mitigate your marked hit; do not stack them together.",
+            "command": "Tanks mitigate your marked hit.",
             "see": "Large red arrows mark both tanks",
             "detail": "This is a pair of heavy tankbusters rather than a shared party mechanic.",
             "cues": ["tankbuster"],
+            "castActionIds": [22643],
+            "castBar": {
+              "abilityName": "Formless Judgment",
+              "sourceIds": ["cactbot"]
+            },
             "roleNotes": {
               "tank": "Use a personal defensive cooldown for your marked hit."
             },
@@ -79,6 +117,49 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "gamepur"]
+            },
+            "glance": {
+              "see": "Big red arrows over both tanks.",
+              "do": "Not for you, the tanks take this.",
+              "say": "Each tank takes a heavy hit of their own. It does not spread to others.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Use a defensive.",
+                  "say": "You and the other tank each take a heavy hit."
+                },
+                "healer": {
+                  "do": "Heal both tanks.",
+                  "say": "Each of them takes a heavy hit at the same moment."
+                }
+              }
+            }
+          },
+          {
+            "id": "obliteration-line-and-cones",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Obliteration",
+            "command": "Stand in the line. Marked players aim their cones away.",
+            "see": "On the first memory platform a wide line runs through the crystal, and two players are marked",
+            "detail": "The group stands in the line and takes the hit together. The two marked players go to the sides first, so that their cones hit nobody and miss the crystal, and then step into the line as well.",
+            "cues": ["line-stack", "cleave"],
+            "castActionIds": [19267, 22660, 22661],
+            "castBar": {
+              "abilityName": "Obliteration",
+              "followupAbilityNames": ["Earth Shaker"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A line runs through the crystal. Two players are marked.",
+              "do": "Stand in the line together.",
+              "say": "Everyone shares the hit. If you are marked, go to one side first and aim your cone away from the group and the crystal, then join."
             }
           },
           {
@@ -90,11 +171,37 @@
             "see": "A side or center push telegraph appears on a memory platform",
             "detail": "The second platform pushes from a side, then the third pushes from center. Position to avoid the edge; killing the spawned adds is secondary to surviving the telegraph.",
             "cues": ["knockback", "adds"],
+            "castActionIds": [19268, 22663, 22665, 19271, 22666, 22667],
+            "castBar": {
+              "abilityName": "Palm of Temperance",
+              "alternateAbilityNames": ["Laser Eye"],
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "hungrychad", "gamepur"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Arrows on the floor show a push.",
+              "do": "Go to where the push starts.",
+              "say": "The platform is small, and you fall if you start on the far side. First it comes from one side, later from the middle.",
+              "cases": [
+                {
+                  "casts": [19268, 22663, 22665],
+                  "see": "Arrows point across the floor from one side.",
+                  "do": "Go to the edge the push comes from.",
+                  "say": "It throws you 15 yalms, half the platform. Stand at that edge, in the middle of the side, and you stay on."
+                },
+                {
+                  "casts": [19271, 22666, 22667],
+                  "see": "Arrows point outward from the crystal.",
+                  "do": "Stand right at the crystal.",
+                  "say": "It throws you 12 yalms out from the middle. Anyone who starts further out falls off."
+                }
+              ]
             }
           },
           {
@@ -106,11 +213,37 @@
             "see": "Eden's Promise tethers to two primal crystals, then later begins Release",
             "detail": "The stored attacks overlap when released. Reuse the tether rules: Leviathan means center, Garuda intercardinals, Ramuh out, and Ifrit at the boss's sides.",
             "cues": ["sequence", "cleave"],
+            "castActionIds": [22624, 22625, 20012, 20013, 20014, 20015, 20016],
+            "castBar": {
+              "abilityName": "Release",
+              "alternateAbilityNames": ["Stock"],
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "gamepur"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two crystals go off together.",
+              "do": "Stand where both colours are safe.",
+              "say": "Blue: lane down the middle. Green: diagonal. Purple: 10 yalms out. Red: her left or right. Blue with green or red: stay right at her. Both at once can kill you.",
+              "cases": [
+                {
+                  "casts": [22624],
+                  "see": "Two crystals are tied to her.",
+                  "do": "Remember both colours.",
+                  "say": "She keeps both attacks for Release. That can come right away or a minute later, after other attacks."
+                },
+                {
+                  "casts": [20012],
+                  "see": "Two crystals are tied to her, and she casts now.",
+                  "do": "Stand where both colours are safe.",
+                  "say": "Blue: lane down the middle. Green: diagonal. Purple: 10 yalms out. Red: her left or right. Blue with green or red: stay right at her."
+                }
+              ]
             }
           },
           {
@@ -122,11 +255,77 @@
             "see": "Shiva is junctioned and Diamond Dust begins",
             "detail": "Diamond Dust covers the floor in ice while spread markers resolve; a shared stack marker follows. Minimize movement on the ice so you do not slide off the platform.",
             "cues": ["spread", "stack"],
+            "castActionIds": [22626, 22628, 22631, 22632],
+            "castBar": {
+              "abilityName": "Junction Shiva",
+              "alternateAbilityNames": ["Diamond Dust"],
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "gamepur"]
+            },
+            "glance": {
+              "see": "The white crystal is tied to her.",
+              "do": "Spread out, then stand still.",
+              "say": "Everyone takes a big hit and the floor turns to ice. Every step slides, and you can slide off. Circles on players come right after.",
+              "cases": [
+                {
+                  "casts": [22631],
+                  "see": "Circles on half of the players.",
+                  "do": "Keep your circle off the others.",
+                  "say": "The floor is ice. If you are already apart, do not move at all. The group stacks next."
+                },
+                {
+                  "casts": [22632],
+                  "see": "One player has a stack marker.",
+                  "do": "Stack on the marked player.",
+                  "say": "Everyone shares this hit. Mind the slide on the ice and the edge."
+                }
+              ]
+            }
+          },
+          {
+            "id": "rapturous-reach-cleave",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Rapturous Reach",
+            "command": "Leave the huge cone, then spread or stack.",
+            "see": "One of her arms glows and more than half of the floor lights up",
+            "detail": "The cone covers a little more than half of the floor. After Shiva every player has a circle and the group spreads out in what is left. After Titan one player has a stack marker and everybody goes there.",
+            "cues": ["cleave", "spread", "stack"],
+            "castActionIds": [22647, 22648, 22633, 22640],
+            "castBar": {
+              "abilityName": "Rapturous Reach",
+              "followupAbilityNames": ["Frigid Stone", "Under the Weight"],
+              "sourceIds": ["cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One arm glows and over half the floor lights up.",
+              "do": "Go to the side that is not lit.",
+              "say": "Right after it: circles on everyone means spread out there. One stack marker means everyone goes to that player.",
+              "cases": [
+                {
+                  "casts": [22633],
+                  "see": "A circle on every player.",
+                  "do": "Spread out on the safe side.",
+                  "say": "Two circles on one player hurt twice. Do not back into the lit part of the floor."
+                },
+                {
+                  "casts": [22640],
+                  "see": "One player has a stack marker.",
+                  "do": "Stack on them, on the safe side.",
+                  "say": "Everyone shares this hit. Meet outside the lit part of the floor."
+                }
+              ]
             }
           },
           {
@@ -138,11 +337,22 @@
             "see": "Titan is junctioned and large and small boulders appear",
             "detail": "Keep away from the large boulders. Watch the two small-bomb waves: stand at the later wave's location, then move into the first wave's cleared space.",
             "cues": ["sequence", "proximity"],
+            "castActionIds": [22627, 22634, 22637, 22639],
+            "castBar": {
+              "abilityName": "Junction Titan",
+              "alternateAbilityNames": ["Earthen Fury"],
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "gamepur"]
+            },
+            "glance": {
+              "see": "Two giant boulders drop, then small ones in two sets.",
+              "do": "Far from the giant ones, by the 2nd set.",
+              "say": "The giant ones hit half the floor. Wait where the second small set fell, then step into the spot of the first set when it blows up."
             }
           }
         ]
@@ -152,9 +362,10 @@
       {
         "id": "cgwiki",
         "title": "Eden's Promise: Eternity",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Promise%3A_Eternity",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Promise:_Eternity?oldid=1594969",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1594969"
       },
       {
         "id": "hungrychad",
@@ -162,7 +373,7 @@
         "url": "https://www.hungrychad.com/2020/12/final-fantasy-xiv-edens-promise-eternity-e12-guide.html",
         "kind": "article",
         "author": "Chad",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamepur",
@@ -170,7 +381,7 @@
         "url": "https://www.gamepur.com/guides/how-to-beat-edens-promise-eternity-normal-in-final-fantasy-xiv",
         "kind": "article",
         "author": "Chanel Ferguson",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -179,6 +390,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Eden's Promise: Eternity",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Raid/E12EdensPromise.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Eden's Promise: Eternity",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/raid/e12n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "primagames",
+        "title": "primagames.com: Eden's Promise: Eternity",
+        "url": "https://primagames.com/gaming/final-fantasy-xiv-edens-promise-eternity-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -43,6 +44,64 @@
         },
         "cards": [
           {
+            "id": "art-of-darkness-half",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "The Art of Darkness",
+            "command": "Go to the side without the glowing ball.",
+            "see": "A ball glows at one of her sides",
+            "detail": "She hits the whole half of the floor on the side with the ball. The floor lights up only at the very end, so move when you see the ball. Being hit also throws you, and in the tile phase you can fall. It comes in every phase. On the tiles, go around her, because the tile under her kills.",
+            "cues": ["cleave"],
+            "castActionIds": [21027, 21028],
+            "castBar": {
+              "abilityName": "the Art of Darkness",
+              "sourceIds": ["cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "A ball glows at one of her sides.",
+              "do": "Go to the side without the ball.",
+              "say": "Half the floor gets hit, and it lights up very late. It also throws you, so move when you see the ball. On the tiles, go around her: the one under her kills."
+            }
+          },
+          {
+            "id": "zero-form-particle-beam-line",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Zero-form Particle Beam",
+            "command": "Stay out of the line between her and the tank.",
+            "see": "An arrow marks the tank while she casts Zero-form Particle Beam",
+            "detail": "The big hit on the tank is a line 8 yalms wide across the whole floor, through the tank. Everyone in it gets hit.",
+            "cues": ["tankbuster", "lane"],
+            "castActionIds": [21995],
+            "castBar": {
+              "abilityName": "Zero-form Particle Beam",
+              "sourceIds": ["cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "An arrow marks the tank, and she aims at them.",
+              "do": "Stay out of the line to the tank.",
+              "say": "The hit for the tank is a wide line, and it goes on behind them. Everyone standing in it gets hit hard too.",
+              "roles": {
+                "tank": {
+                  "do": "Aim it away from the group.",
+                  "say": "It hits you hard, so use a defensive. Everyone in the line in front of you and behind you gets hit too."
+                }
+              }
+            }
+          },
+          {
             "id": "empty-plane-tiles",
             "type": "lead",
             "placement": "lead",
@@ -51,11 +110,37 @@
             "see": "The arena becomes a grid and your tile gains a purple border",
             "detail": "Tiles turn unsafe when players remain on them too long. Step onto a fresh tile between mechanics; the later floor attacks still require watching the arena around you.",
             "cues": ["sequence"],
+            "castActionIds": [20422, 20786, 23303, 21029],
+            "castBar": {
+              "abilityName": "Empty Plane",
+              "followupAbilityNames": ["Flood of Emptiness"],
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "gamepur", "hungry-chad"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The floor turns into a grid of tiles.",
+              "do": "Purple border on your tile: step off.",
+              "say": "A tile holds you for about twelve seconds, then it is gone and you fall. Step to another one and the first recovers.",
+              "cases": [
+                {
+                  "casts": [20422],
+                  "see": "She casts Empty Plane.",
+                  "do": "Heal up, then keep changing tiles.",
+                  "say": "A big hit on everyone, and the floor becomes a grid. After that, step off your tile as soon as its border turns purple, or you fall."
+                },
+                {
+                  "casts": [20786, 23303, 21029],
+                  "see": "The corner tiles and the one under her light up.",
+                  "do": "Off the corners and the middle tile.",
+                  "say": "The corners break off and you fall with them. The middle one stays deadly until the floor changes again."
+                }
+              ]
             }
           },
           {
@@ -67,11 +152,21 @@
             "see": "Four columns appear with small meteors descending",
             "detail": "Stay until the meteor resolves. An unsoaked tower damages the raid, so fill empty towers before returning to assigned positions.",
             "cues": ["spread"],
+            "castActionIds": [21992],
+            "castBar": {
+              "abilityName": "Particle Concentration",
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "prima", "gamepur"]
+            },
+            "glance": {
+              "see": "Four circles with small meteors coming down.",
+              "do": "One player into each circle.",
+              "say": "Stay in until the meteor lands. An empty circle hurts everyone badly. A hit on half the floor comes right after, so watch her hands."
             }
           },
           {
@@ -83,11 +178,75 @@
             "see": "Edge circles appear while the center prepares a knockback",
             "detail": "Choose a landing space without an edge circle before the push resolves, or use knockback immunity. Do not rely on an unverified cardinal safe spot.",
             "cues": ["knockback", "sequence"],
+            "castActionIds": [22769, 21982],
+            "castBar": {
+              "abilityName": "Flood of Obscurity",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamepur", "hungry-chad", "prima"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Arrows from the middle, and circles along the edge.",
+              "do": "Start near the middle, aim for a gap.",
+              "say": "It throws you 12 yalms. Near the edge you fall, and in a circle you land in thorns. Pick a direction without a circle."
+            }
+          },
+          {
+            "id": "evil-seed-tether",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Evil Seed",
+            "command": "Wait beside your bush, then run until the vine breaks.",
+            "see": "The circles become thorn bushes, and one is tied to you",
+            "detail": "While the tie is a beam of light, stand next to the bush, but not in it. When it turns into a vine, run away from it until it breaks. Otherwise it pulls you into the bush.",
+            "cues": ["sequence"],
+            "castActionIds": [21991],
+            "castBar": {
+              "abilityName": "Evil Seed",
+              "sourceIds": ["cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Thorn bushes grow, and one is tied to you.",
+              "do": "Stay beside it, run when it changes.",
+              "say": "First the tie is a beam of light: stay close, not inside. When it turns into a vine, run far until it breaks, or it pulls you in and kills you."
+            }
+          },
+          {
+            "id": "wide-angle-phaser",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wide-angle Phaser",
+            "command": "Run to the wall she is tied to, off to one side of her.",
+            "see": "Golden ties run from her to one wall",
+            "detail": "She jumps to that wall and hits nearly the whole floor in front of her from there. Only two small gaps right at that wall are safe, left and right of the bush in its middle. The corners have bushes too.",
+            "cues": ["cleave"],
+            "castActionIds": [21983, 21984, 21985],
+            "castBar": {
+              "abilityName": "Wide-angle Phaser",
+              "sourceIds": ["cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Golden ties run from her to one wall.",
+              "do": "To that wall, beside its middle bush.",
+              "say": "She jumps there and hits nearly the whole floor in front of her. Stand right at the wall, in the gap between the middle bush and the corner bush."
             }
           },
           {
@@ -95,15 +254,26 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Rejuvenating Balm",
-            "command": "Stand midway between the two tethered walls.",
+            "command": "Go midway between the tethered walls, then out from the center.",
             "see": "Purple tethers run from the boss toward opposite walls",
-            "detail": "The tethered sides erupt in large point-blank blasts. Move to the middle between them, then continue resolving any overlapping half-room attack.",
+            "detail": "The tethered sides erupt in large point-blank blasts. They reach just past the center, so stand halfway between them but out toward one of the other two walls, right in front of the bush there, not in it. Later The Art of Darkness hits half of the room at nearly the same time.",
             "cues": ["sequence"],
+            "castActionIds": [21986, 21987, 21990],
+            "castBar": {
+              "abilityName": "Rejuvenating Balm",
+              "followupAbilityNames": ["Bad Vibrations"],
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "gamepur", "prima"]
+            },
+            "glance": {
+              "see": "Purple ties run to two opposite walls.",
+              "do": "In front of the bush at an untied wall.",
+              "say": "Both blasts reach just past the center, so do not stay there. Go close to the middle bush of a wall without a tie, not in it. Later half the room gets hit too."
             }
           },
           {
@@ -111,15 +281,52 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Hypercharged Condensation",
-            "command": "Stand on the clouds, then kill them before they reach her.",
+            "command": "Kill the clouds before they reach her. Stand on them to slow them.",
             "see": "Two dark clouds appear at the arena edges, tethered to the boss",
-            "detail": "Standing on a cloud slows it but applies Heavy. Keep moving between safe tiles while the party destroys the clouds; one starts toward the boss before the other.",
+            "detail": "Standing on a cloud slows it. Keep moving between safe tiles while the party destroys the clouds, because each one that reaches her makes her hit harder.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [21294],
+            "castBar": {
+              "abilityName": "Hypercharged Condensation",
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamepur", "prima"]
+            },
+            "glance": {
+              "see": "Two dark clouds at the edges, tied to her.",
+              "do": "Kill both clouds, quickly.",
+              "say": "They creep to her, and she hits harder for each one that arrives. Standing on one slows it. Keep changing tiles meanwhile."
+            }
+          },
+          {
+            "id": "anti-air-beam-clones",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Anti-air Particle Beam",
+            "command": "Get away from her, and out of the lines of the clones.",
+            "see": "Two green clones stand in opposite corners",
+            "detail": "She hits everything within 13 yalms of her, and at the same moment each clone fires a line 8 yalms wide across the floor in front of it.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [21296, 21980, 21979],
+            "castBar": {
+              "abilityName": "Anti-air Particle Beam",
+              "alternateAbilityNames": ["Summon"],
+              "sourceIds": ["cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Two green clones appear in the corners.",
+              "do": "Away from her, and not in their lines.",
+              "say": "She hits a wide circle around herself while each clone fires straight ahead along the floor. See where they look, and mind your tile."
             }
           }
         ]
@@ -129,9 +336,10 @@
       {
         "id": "console-wiki",
         "title": "Eden's Promise: Umbra",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Promise%3A_Umbra",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Promise:_Umbra?oldid=1581454",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1581454"
       },
       {
         "id": "gamepur",
@@ -140,7 +348,7 @@
         "kind": "article",
         "author": "Chanel Ferguson",
         "revision": "2020-12-14",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hungry-chad",
@@ -149,14 +357,14 @@
         "kind": "article",
         "author": "Chad",
         "revision": "2020-12-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "prima",
         "title": "Final Fantasy XIV: Shadowbringers guide — Eden's Promise: Umbra",
         "url": "https://primagames.com/gaming/final-fantasy-xiv-edens-promise-umbra-guide",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -166,6 +374,38 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Eden's Promise: Umbra",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Raid/E09CloudOfDarkness.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Eden's Promise: Umbra",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/raid/e9n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thegamer",
+        "title": "thegamer.com: Eden's Promise: Umbra",
+        "url": "https://www.thegamer.com/final-fantasy-14-edens-promise-umbra-normal/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "digitaltrends",
+        "title": "digitaltrends.com: Eden's Promise: Umbra",
+        "url": "https://www.digitaltrends.com/?p=2599091",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

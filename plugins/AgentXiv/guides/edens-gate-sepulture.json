@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,11 +50,21 @@
             "see": "One floor tile pulses orange before nearby tiles begin lighting up",
             "detail": "The blasts spread outward in waves. The tile that just exploded is safe for the next wave, so move with the chain instead of fleeing across the platform.",
             "cues": ["sequence"],
+            "castActionIds": [16622, 16623, 16820],
+            "castBar": {
+              "abilityName": "Evil Earth",
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "game8", "tavern"]
+            },
+            "glance": {
+              "see": "One floor tile glows orange.",
+              "do": "Let it blow up, then step onto it.",
+              "say": "The blasts spread outward from there, tile by tile. The tile that just blew up is the safe one."
             }
           },
           {
@@ -62,14 +73,34 @@
             "placement": "support",
             "mechanicName": "Seismic Wave",
             "command": "Hide behind the boulder that remains.",
-            "see": "After two boulders fall, one crumbles away and Titan faces the survivor",
+            "see": "After two boulders fall, one starts to glow and crumbles away",
             "detail": "Put the surviving boulder directly between you and Titan. The open platform is not safe from the blast.",
-            "cues": ["cleave"],
+            "cues": ["raidwide"],
+            "castActionIds": [16625, 16626, 16627],
+            "castBar": {
+              "abilityName": "Seismic Wave",
+              "alternateAbilityNames": ["Crumbling Down"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8", "tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two boulders have landed, and one of them glows.",
+              "do": "Hide behind the boulder that stays.",
+              "say": "The glowing one crumbles. Keep the other one between you and Titan, because his blast hits the whole floor and can kill you.",
+              "cases": [
+                {
+                  "casts": [16625, 16626],
+                  "see": "Two big markers, one in the east and one in the west.",
+                  "do": "Get far from both markers.",
+                  "say": "Two boulders land there and hurt more up close. Then one of them glows and crumbles. Hide behind the other one at once."
+                }
+              ]
             }
           },
           {
@@ -81,11 +112,22 @@
             "see": "Titan leaps and a knockback marker appears around where he lands",
             "detail": "The landing knocks the party away. Start close enough that the push carries you across the platform rather than off its edge.",
             "cues": ["knockback"],
+            "castActionIds": [16630],
+            "castBar": {
+              "abilityName": "Geocrush",
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8", "tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Arrows point outward from where Titan will land.",
+              "do": "Stand close to where he lands.",
+              "say": "He throws you half the floor away. Stand on the side that faces the open floor, or you fly off the edge."
             }
           },
           {
@@ -97,11 +139,64 @@
             "see": "Titan enlarges his fists and the side tiles are about to be smashed",
             "detail": "The first smash leaves the front safe; its follow-up reverses that safety. Treat it as one immediate front-to-side swap.",
             "cues": ["sequence"],
+            "castActionIds": [16634, 16635, 16636, 16624],
+            "castBar": {
+              "abilityName": "Massive Landslide",
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8", "tavern"]
+            },
+            "glance": {
+              "see": "Titan grows huge fists.",
+              "do": "Stand in front, then go to a side.",
+              "say": "He smashes both sides first. Right after that the floor in front of him glows and blows up, so move over as soon as the sides were hit.",
+              "cases": [
+                {
+                  "casts": [16624],
+                  "see": "Floor tiles glow after his smash or his charge.",
+                  "do": "Get off the glowing tiles.",
+                  "say": "They blow up three seconds later. The tiles that were just hit are safe again."
+                }
+              ]
+            }
+          },
+          {
+            "id": "titan-landslide-leaps",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Landslide",
+            "command": "Get off the lit cross, then go to the unlit half.",
+            "see": "Titan still has his big fists, leaps, and a wide cross lights up where he lands",
+            "detail": "This comes when he has big fists for the second time, after Massive Landslide. He leaps, hits a wide cross around himself, then smashes the half of the floor on his left or right, and does all of it once more.",
+            "cues": ["sequence", "cleave"],
+            "castActionIds": [16637, 16638, 16639, 16640],
+            "castBar": {
+              "abilityName": "Landslide",
+              "followupAbilityNames": ["Leftward Landslide", "Rightward Landslide"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Titan leaps and a wide cross lights up.",
+              "do": "Get off the lit cross.",
+              "say": "Right after it he smashes one half of the floor. Watch which half lights up and run to the other one. He does all of it twice.",
+              "cases": [
+                {
+                  "casts": [16639, 16640],
+                  "see": "One half of the floor lights up.",
+                  "do": "Run to the half that is not lit.",
+                  "say": "You have three seconds. After the first one he leaps and does the cross and the half again."
+                }
+              ]
             }
           },
           {
@@ -109,15 +204,35 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Fault Zone → Magnitude 5.0",
-            "command": "Stand beside each charge, then run into Titan for the donut.",
-            "see": "Titan changes to wheels, charges a lane, then stops after a series of dashes",
-            "detail": "Never stand in front of a charge; choose the side with room for its knockback. After the final dash, Magnitude 5.0 is a donut, so get inside Titan's hitbox.",
+            "command": "Stand beside each charge. At Magnitude 5.0, run into Titan.",
+            "see": "Titan changes to wheels and charges down a lane, once the first time and three times later",
+            "detail": "Never stand in front of a charge; choose the side with room for its knockback. The first time there is only one charge. Later he charges three times, and after the third one Magnitude 5.0 is a donut, so get inside Titan's hitbox.",
             "cues": ["knockback", "donut"],
+            "castActionIds": [16642, 16643, 16644],
+            "castBar": {
+              "abilityName": "Fault Zone",
+              "followupAbilityNames": ["Magnitude 5.0"],
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "game8", "tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Titan turns into a car and aims down a lane.",
+              "do": "Stand right beside his lane.",
+              "say": "His charge kills in front. It also pushes you sideways, so take the wider side or you fall off. Later he turns and charges three times.",
+              "cases": [
+                {
+                  "casts": [16644],
+                  "see": "Titan has stopped and casts Magnitude 5.0.",
+                  "do": "Run right up to Titan.",
+                  "say": "The whole floor gets hit except the small spot right at him. This comes after the third charge."
+                }
+              ]
             }
           },
           {
@@ -125,15 +240,66 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Bomb Boulders",
-            "command": "Move into space that has already exploded.",
+            "command": "Stand away from the first bombs, then take their spot.",
             "see": "Bomb boulders land in a pattern; a Cobalt Bomb grows much larger",
-            "detail": "Bombs detonate in their drop order. Let one clear, then use its space; give the enlarged Cobalt Bomb extra distance.",
+            "detail": "Bombs detonate in their drop order. Let one clear, then use its space; give the enlarged Cobalt Bomb extra distance. When they all drop at once, no space clears: go to the edge, between the bombs.",
             "cues": ["sequence"],
+            "castActionIds": [16620, 16621, 16628, 16629],
+            "castBar": {
+              "abilityName": "Bomb Boulders",
+              "alternateAbilityNames": ["Cobalt Bomb"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "game8", "tavern"]
+            },
+            "glance": {
+              "see": "Boulders drop, all at once or in rows.",
+              "do": "Away from the first, then take its spot.",
+              "say": "They blow up in the order they fell. If they all fell at once, stay at the edge, between two of them.",
+              "cases": [
+                {
+                  "casts": [16628, 16629],
+                  "see": "One boulder grows much bigger.",
+                  "do": "Get far away from the giant one.",
+                  "say": "Its blast covers about half the floor. Watch the small ones on the way, and use a spot that already blew up."
+                }
+              ]
+            }
+          },
+          {
+            "id": "titan-stonecrusher-splash",
+            "type": "mechanic",
+            "placement": "reference",
+            "mechanicName": "Stonecrusher",
+            "command": "Stay away from the main tank.",
+            "see": "Titan casts Stonecrusher on the main tank",
+            "detail": "A heavy hit on the main tank that also hits everybody within 5 yalms of them.",
+            "cues": ["tankbuster"],
+            "castActionIds": [16633],
+            "castBar": {
+              "abilityName": "Stonecrusher",
+              "sourceIds": ["cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Titan casts Stonecrusher on the main tank.",
+              "do": "Stay away from the main tank.",
+              "say": "It hits everyone close to them too, and it is far too strong for anyone who is not a tank.",
+              "roles": {
+                "tank": {
+                  "do": "Use a defensive, alone.",
+                  "say": "It hits hard, and everyone near you gets it too. Keep some space between you and the group."
+                }
+              }
             }
           }
         ]
@@ -143,10 +309,10 @@
       {
         "id": "cgwiki",
         "title": "Eden's Gate: Sepulture",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Gate%3A_Sepulture",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Gate:_Sepulture?oldid=1436149",
         "kind": "wiki",
-        "revision": "retrieved-2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1436149",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game8",
@@ -155,7 +321,7 @@
         "kind": "article",
         "author": "Game8",
         "revision": "updated-2024-08-27",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "tavern",
@@ -164,7 +330,7 @@
         "kind": "community",
         "author": "Eorzean Tavern",
         "revision": "retrieved-2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -173,6 +339,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Eden's Gate: Sepulture",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Raid/E04Titan.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Eden's Gate: Sepulture",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/raid/e4n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,10 +52,14 @@
             "see": "A Forward or Backward Shadow Implosion cast and a shadow-tail marker",
             "detail": "The tail is the shadow's rear, so it reveals the facing used at the hit. Forward hits in front of that facing; Backward hits behind it. Ordinary Implosions use the boss's current facing instead.",
             "cues": ["cleave"],
-            "castActionIds": [22197, 22200],
+            "castActionIds": [22196, 22199, 22197, 22198, 22208, 22200, 22201],
             "castBar": {
               "abilityName": "Forward Shadow Implosion",
-              "alternateAbilityNames": ["Backward Shadow Implosion"],
+              "alternateAbilityNames": [
+                "Backward Shadow Implosion",
+                "Forward Implosion",
+                "Backward Implosion"
+              ],
               "sourceIds": ["console-games-wiki", "hungrychad", "game-data"]
             },
             "trust": {
@@ -62,6 +67,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "hungrychad", "ravens-reminders", "game-data"]
+            },
+            "glance": {
+              "see": "The cast says Forward or Backward.",
+              "do": "Forward: behind it. Backward: in front.",
+              "say": "Half the floor gets hit. With Shadow in the name, its shadow decides and not the boss: the tail on the floor is the back of it.",
+              "cases": [
+                {
+                  "casts": [22196],
+                  "see": "The cast says Forward Implosion.",
+                  "do": "Get behind it.",
+                  "say": "Everything in front of it gets hit. Later two shadow pools in the corners explode at the same time, so stay out of those too."
+                },
+                {
+                  "casts": [22199],
+                  "see": "The cast says Backward Implosion.",
+                  "do": "Get in front of it.",
+                  "say": "Everything behind it gets hit. Later two shadow pools in the corners explode at the same time, so stay out of those too."
+                },
+                {
+                  "casts": [22197, 22198, 22208],
+                  "see": "Forward, and a shadow tail shows up on the floor.",
+                  "do": "Go to the side with the tail.",
+                  "say": "Stay in the middle until you see the tail. The half it points away from gets hit. If two tails show up, the second hits three seconds later."
+                },
+                {
+                  "casts": [22200, 22201],
+                  "see": "Backward, and a shadow tail shows up on the floor.",
+                  "do": "Go to the side opposite the tail.",
+                  "say": "Stay in the middle until you see the tail. The half with the tail gets hit. If two tails show up, the second hits three seconds later."
+                }
+              ]
             }
           },
           {
@@ -73,11 +109,31 @@
             "see": "Three clones appear and one is tethered before they start jumping",
             "detail": "The tether vanishes during the clockwise shuffle. Keep track of that clone's destination, then stand behind it to avoid its large cone.",
             "cues": ["sequence"],
+            "castActionIds": [22230, 22242, 22339, 22233, 23334],
+            "castBar": {
+              "abilityName": "Shadow Warrior",
+              "alternateAbilityNames": ["Spawn Shadow"],
+              "followupAbilityNames": ["Barbs of Agony"],
+              "sourceIds": ["cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "hungrychad", "ravens-reminders"]
+            },
+            "glance": {
+              "see": "Three clones, and one is tied to the boss.",
+              "do": "Keep your eyes on the tied clone.",
+              "say": "The tie vanishes and they jump around clockwise. That one then hits everything in front of it, so you have to end up behind it.",
+              "cases": [
+                {
+                  "casts": [22339, 22233, 23334],
+                  "see": "The clones have stopped jumping.",
+                  "do": "Get behind the clone you followed.",
+                  "say": "It hits everything in front of it. Later circles also drop under some players at the same time, so step out of those."
+                }
+              ]
             }
           },
           {
@@ -89,11 +145,54 @@
             "see": "Shadowkeeper rises onto its hind legs to draw its sword",
             "detail": "The transition has no cast bar and immediately fires a point-blank AoE. Leave the boss, then prepare for sword attacks.",
             "cues": ["proximity"],
+            "castActionIds": [22215],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "hungrychad", "ravens-reminders"]
+            },
+            "glance": {
+              "see": "It rises onto its hind legs.",
+              "do": "Run away from it.",
+              "say": "A blast 16 yalms wide goes off around it. The circle on the floor shows up too late, so go as soon as it stands up."
+            }
+          },
+          {
+            "id": "umbra-smash-shadows-edge",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shadow's Edge",
+            "command": "Stay out of the line between the boss and the main tank.",
+            "see": "In sword form it hits the main tank four times, then winds up again",
+            "detail": "Umbra Smash is four hits on the tank, each one lowering their slashing resistance. Shadow's Edge follows as a long line through the tank.",
+            "cues": ["tankbuster", "lane"],
+            "castActionIds": [23467, 23307],
+            "castBar": {
+              "abilityName": "Shadow's Edge",
+              "alternateAbilityNames": ["Umbra Smash"],
+              "sourceIds": ["cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "It swings the sword at the main tank.",
+              "do": "Do not stand in line with the tank.",
+              "say": "First four hits on the tank alone, then a long line through the tank that hits everyone in it.",
+              "roles": {
+                "tank": {
+                  "do": "Use a defensive, face it away.",
+                  "say": "Four hits that make you weaker to slashes, then a big one about ten seconds later, in a long line. Keep the group out of it."
+                },
+                "healer": {
+                  "do": "Keep the main tank full.",
+                  "say": "Four hits come first, then a big one. Do not stand in line with the tank yourself."
+                }
+              }
             }
           },
           {
@@ -105,10 +204,14 @@
             "see": "A Left or Right Giga Slash cast in sword form",
             "detail": "Left and right are relative to Shadowkeeper. For the shadow version, first use the tail marker to find its eventual facing, then take the opposite named side.",
             "cues": ["cleave"],
-            "castActionIds": [22190, 22193],
+            "castActionIds": [22190, 22193, 22191, 22192, 22202, 22194, 22195, 22205],
             "castBar": {
               "abilityName": "Left Giga Slash",
-              "alternateAbilityNames": ["Right Giga Slash"],
+              "alternateAbilityNames": [
+                "Right Giga Slash",
+                "Left Shadow Slash",
+                "Right Shadow Slash"
+              ],
               "sourceIds": ["console-games-wiki", "game-data"]
             },
             "trust": {
@@ -116,6 +219,87 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "hungrychad", "game-data"]
+            },
+            "glance": {
+              "see": "The cast says Left or Right.",
+              "do": "Go to its other side.",
+              "say": "The side in the name gets hit, seen from the boss. If you stand behind it and look the same way, its left is your left.",
+              "cases": [
+                {
+                  "casts": [22193],
+                  "see": "The cast says Left Giga Slash.",
+                  "do": "Go to its right side.",
+                  "say": "Its whole left side gets hit. If you stand behind it and look the same way, its right is your right."
+                },
+                {
+                  "casts": [22190],
+                  "see": "The cast says Right Giga Slash.",
+                  "do": "Go to its left side.",
+                  "say": "Its whole right side gets hit. If you stand behind it and look the same way, its left is your left."
+                },
+                {
+                  "casts": [22194, 22195, 22205],
+                  "see": "Left, and a shadow tail shows up on the floor.",
+                  "do": "Go to the right side of the shadow.",
+                  "say": "Only the shadow counts. The tail is its back: look from the tail to the middle, and go right. A second one can hit three seconds later."
+                },
+                {
+                  "casts": [22191, 22192, 22202],
+                  "see": "Right, and a shadow tail shows up on the floor.",
+                  "do": "Go to the left side of the shadow.",
+                  "say": "Only the shadow counts. The tail is its back: look from the tail to the middle, and go left. A second one can hit three seconds later."
+                }
+              ]
+            }
+          },
+          {
+            "id": "voidgate-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Voidgate",
+            "command": "Two players in each of the three circles.",
+            "see": "Three circles with beams of light appear around the middle",
+            "detail": "Each one needs two players inside when it goes off, or the whole party pays for it.",
+            "cues": ["sequence"],
+            "castActionIds": [22237, 22238],
+            "castBar": {
+              "abilityName": "Voidgate",
+              "followupAbilityNames": ["Void Pulse"],
+              "sourceIds": ["cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Three circles with beams of light appear.",
+              "do": "Two players into each circle.",
+              "say": "You have about ten seconds. A circle with fewer than two people hurts everyone. A slash on one side can come right after."
+            }
+          },
+          {
+            "id": "distant-scream-knockback",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Distant Scream",
+            "command": "Stand close to the boss, with open floor behind you.",
+            "see": "Arrows point outward from the boss at the end of the sword form",
+            "detail": "It pushes everyone 12 yalms away from the middle of the marker. From the middle of the floor you stay on, near the edge you fall.",
+            "cues": ["knockback"],
+            "castActionIds": [22214],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Arrows point outward from the boss.",
+              "do": "Stand close to the boss.",
+              "say": "It throws you 12 yalms and takes its sword away. Keep open floor behind you, because you fall if you start near the edge."
             }
           }
         ]
@@ -125,10 +309,10 @@
       {
         "id": "console-games-wiki",
         "title": "Eden's Promise: Litany",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Promise%3A_Litany",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Promise:_Litany?oldid=1581456",
         "kind": "wiki",
-        "revision": "oldid 1436157",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1581456",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ravens-reminders",
@@ -136,7 +320,7 @@
         "url": "https://ravensreminders.com/tldrguide/edens-promise-litany-e10/",
         "kind": "article",
         "author": "Raven's Reminders",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hungrychad",
@@ -145,7 +329,7 @@
         "kind": "article",
         "author": "Chad",
         "revision": "2020-12-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -155,6 +339,31 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Eden's Promise: Litany",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Raid/E10Shadowkeeper.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Eden's Promise: Litany",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/raid/e10n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "primagames",
+        "title": "primagames.com: Eden's Promise: Litany",
+        "url": "https://primagames.com/gaming/final-fantasy-xiv-edens-promise-litany-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

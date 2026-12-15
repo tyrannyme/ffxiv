@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,11 +50,22 @@
             "see": "Lightning rods land; one is visibly shorter",
             "detail": "Avoid the landing circles first. The tall spear or spears detonate across most of the arena; the short-spear side is safe. This repeats later with four spears, where the one short spear marks the safe corner.",
             "cues": ["lane"],
+            "castActionIds": [19341, 20026, 19342, 19343],
+            "castBar": {
+              "abilityName": "Stratospear Summons",
+              "followupAbilityNames": ["Judgment Jolt"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "Circles on the floor, then spears land in them.",
+              "do": "Go to the shortest spear.",
+              "say": "Every tall spear blows up over more than half the floor. Later there are four, and only the corner with the short one is safe."
             }
           },
           {
@@ -65,6 +77,12 @@
             "see": "Orbs appear after lightning rods, or Ramuh gains three purple orbs",
             "detail": "The ground orbs grant Surge Protection. One stack is required to live Divine Judgment Volts, so do not consume them casually; collecting more than three gives a healing-received penalty instead.",
             "cues": ["raidwide"],
+            "castActionIds": [19344, 20066, 19354, 19352, 19353],
+            "castBar": {
+              "abilityName": "Fury's Bolt",
+              "alternateAbilityNames": ["Divine Judgment Volts", "Judgment Volts"],
+              "sourceIds": ["cactbot"]
+            },
             "roleNotes": {
               "healer": "Prepare recovery after Judgment Volts; protection prevents the fatal hit."
             },
@@ -73,6 +91,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "lodestone-guide", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three purple orbs circle around Ramuh.",
+              "do": "Have one orb buff before he casts.",
+              "say": "His next big hit kills everyone without Surge Protection. The orbs lie on the floor since the spears. One is enough, four are bad for you.",
+              "cases": [
+                {
+                  "casts": [20066, 19354],
+                  "see": "He casts Divine Judgment Volts.",
+                  "do": "No orb yet? Run into one now.",
+                  "say": "It kills everyone without Surge Protection. If you already have it, leave the orbs for the others."
+                },
+                {
+                  "casts": [19352, 19353],
+                  "see": "He casts Judgment Volts, without purple orbs.",
+                  "do": "Nothing to dodge, heal up.",
+                  "say": "This is the weak version, a normal hit on everyone. Leave the orbs on the floor for the strong one."
+                }
+              ]
             }
           },
           {
@@ -84,11 +122,21 @@
             "see": "A purple overhead marker appears on you",
             "detail": "Separate clouds from the party and each other. Nearby clouds merge and cause repeated raidwide damage plus Damage Down; avoid standing beneath a placed cloud.",
             "cues": ["spread"],
+            "castActionIds": [19355],
+            "castBar": {
+              "abilityName": "Stormcloud Summons",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "A purple marker over some players.",
+              "do": "Marked? To the edge, away from others.",
+              "say": "A cloud drops where you stand and keeps striking there. Two clouds too close merge and hit everyone three times, so stay far apart."
             }
           },
           {
@@ -100,11 +148,30 @@
             "see": "Will of Ramuh lines up outside with a central red line",
             "detail": "Do not stand in the charge path, but stay close to it: the unavoidable knockback pushes outward, and standing too far away can send you off the platform.",
             "cues": ["knockback", "lane"],
+            "castActionIds": [19345, 19346, 19347],
+            "castBar": {
+              "abilityName": "Deadly Discharge",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "lodestone-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Ramuh stands outside in the south, on a red line.",
+              "do": "Right beside the red line, not on it.",
+              "say": "He rides through and pushes everyone 12 yalms to the sides. Start wide and you fall off.",
+              "cases": [
+                {
+                  "casts": [19345],
+                  "see": "Someone appears outside the floor.",
+                  "do": "Look who it is, and where.",
+                  "say": "Ramuh in the south: stand right beside the middle line. Three Ixions at a side: find a lane without one. Later both come at once."
+                }
+              ]
             }
           },
           {
@@ -116,11 +183,21 @@
             "see": "Three Ixions line up at an arena side",
             "detail": "The floor lanes show each incoming charge. In the later combined version, keep the clear lane while also staying close enough to Ramuh's central charge line for its knockback.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [19350, 19351],
+            "castBar": {
+              "abilityName": "Gallop",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "Three Ixions stand in a row at one side.",
+              "do": "Into a lane without an Ixion.",
+              "say": "Each one runs straight across the floor. If Ramuh is in the south too, pick a free lane and stand right beside his middle line."
             }
           }
         ]
@@ -138,10 +215,10 @@
       {
         "id": "console-games-wiki",
         "title": "Eden's Verse: Fulmination",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Verse%3A_Fulmination",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Verse:_Fulmination?oldid=1436164",
         "kind": "wiki",
         "revision": "oldid 1436164",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "lodestone-guide",
@@ -150,6 +227,24 @@
         "kind": "community",
         "author": "Tiercel Noire",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Eden's Verse: Fulmination",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Raid/E05Ramuh.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Eden's Verse: Fulmination",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/raid/e5n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
