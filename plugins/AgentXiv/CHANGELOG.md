@@ -24,6 +24,7 @@
 - Ask for a better weapon or any other piece of gear: it finds the next one for your job and level that you can pay for now, in a few seconds.
 - Every place in an answer is a link. Press it, and the flag is on your map.
 - It sees the stats you put on your relic weapon, so it knows when your gear is already the best.
+- A beastmaster's average item level counts the shield.
 - For a duty without a guide, the AI can write one from pages on the web. It says what it found on one page only.
 - Ask about maintenance, events and patch news. It reads the Lodestone as it is now.
 - The pages an answer is based on are listed below it.
