@@ -1,14 +1,7 @@
-import { ArrowLeftIcon, PanelLeftIcon, ShieldQuestionIcon, SwordsIcon } from "lucide-react";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
 
-import { buttonVariants, Button } from "@/components/ui/button";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
+import { startChat } from "@/app/new-chat";
 import {
   Sheet,
   SheetContent,
@@ -16,21 +9,21 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { navigate, useSearch } from "@/lib/router";
 import { APP_NAME } from "@/lib/app-name";
-import { cn } from "@/lib/utils";
+import { navigate, useSearch } from "@/lib/router";
 import { guideSections } from "./authoring";
 import { DutyClearConfetti } from "./confetti";
 import { DutyPanel } from "./duty-panel";
-import { FightSurface, PrepSurface } from "./fight";
-import { useCleared, useDuties, useGuide, useNow } from "./game";
+import { Frame } from "./frame";
+import { deleteGuide, useCleared, useDuties, useGuide, useNow } from "./game";
 import { GamePicture } from "./game-picture";
-import { describePlayer, jobIcon, roleOf } from "./helpers";
+import { roleOf } from "./helpers";
 import { readProgress } from "./progress";
 import "./raid.css";
-import { RunTracker } from "./run-tracker";
+import { Sign } from "./sign";
 import { useSeenDuties } from "./spoilers";
 import { useRun } from "./tracking";
+import { useFight } from "./use-fight";
 
 /** Without a boss it's the page to read before the run. */
 const raidHref = (duty: number, boss?: string) =>
@@ -39,10 +32,13 @@ const raidHref = (duty: number, boss?: string) =>
 export const RAID_ICON = "/game/icon/61802.png";
 const OPENED_RUN_KEY = "agent-xiv:raid-opened-run";
 
+const showError = (error: unknown) =>
+  void toast.error(error instanceof Error ? error.message : "That didn’t work. Try again.");
+
 export function RaidMode({ chatHref }: Readonly<{ chatHref: string }>) {
   const search = useSearch();
   const [panelOpen, setPanelOpen] = useState(false);
-  const duties = useDuties();
+  const { duties, failed, reload } = useDuties();
   const { asked, now } = useNow();
   const { reveal, seen } = useSeenDuties(now?.character, useCleared(now?.character));
 
@@ -93,6 +89,16 @@ export function RaidMode({ chatHref }: Readonly<{ chatHref: string }>) {
   const revealDuty = () => {
     if (duty) reveal(duty.cfcId);
   };
+  const forget = () => {
+    if (!duty) return;
+    deleteGuide(duty.cfcId)
+      .then(() => {
+        reload();
+        navigate("/?mode=raid", { replace: true });
+        return undefined;
+      })
+      .catch(showError);
+  };
 
   const panel = (
     <DutyPanel
@@ -107,15 +113,10 @@ export function RaidMode({ chatHref }: Readonly<{ chatHref: string }>) {
       seen={seen}
     />
   );
+  const around = { chatHref, onDuties: () => setPanelOpen(true) };
 
   return (
-    <div className="flex h-dvh min-h-0 overflow-hidden bg-background text-foreground">
-      <aside
-        aria-label="Duties"
-        className="hidden w-64 shrink-0 flex-col border-r border-border bg-sidebar text-sidebar-foreground md:flex"
-      >
-        {panel}
-      </aside>
+    <>
       <Sheet onOpenChange={setPanelOpen} open={panelOpen}>
         <SheetContent className="w-[min(20rem,88vw)] gap-0 overscroll-contain p-0" side="left">
           <SheetHeader className="sr-only">
@@ -125,132 +126,151 @@ export function RaidMode({ chatHref }: Readonly<{ chatHref: string }>) {
           {panel}
         </SheetContent>
       </Sheet>
+      <DutyClearConfetti
+        cleared={progress?.done === true}
+        runKey={here?.duty ? `${here.character}:${here.duty.runId}` : undefined}
+      />
 
-      <main className="raid-hud flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-        <DutyClearConfetti
-          cleared={progress?.done === true}
-          runKey={here?.duty ? `${here.character}:${here.duty.runId}` : undefined}
+      {!duties && failed ? (
+        <Frame {...around}>
+          <Plain title="Agent XIV isn’t running.">
+            Start the game, and this page goes on by itself.
+          </Plain>
+        </Frame>
+      ) : !duties || !asked || (visible && !guide) ? (
+        <div className="rd" />
+      ) : guide && duty ? (
+        <Fighting
+          {...around}
+          bossId={boss?.id}
+          duty={duty}
+          guide={guide}
+          isHidden={isHidden}
+          key={duty.cfcId}
+          now={here}
+          onForget={guide.id.startsWith("written-") ? forget : undefined}
+          onOpenBoss={openBoss}
+          onReveal={revealDuty}
+          progress={progress}
+          role={roleOf(now)}
         />
-        <header className="raid-hud-chrome flex h-12 shrink-0 items-center justify-between gap-3 px-3 sm:px-5">
-          <div className="flex min-w-0 items-center gap-2">
-            <Button
-              aria-label="Open duties"
-              className="-ms-2 size-11 md:hidden"
-              onClick={() => setPanelOpen(true)}
-              size="icon-sm"
-              type="button"
-              variant="ghost"
-            >
-              <PanelLeftIcon aria-hidden="true" />
-            </Button>
-            <GamePicture
-              className="size-8 shrink-0 object-contain"
-              fallback={<img alt="" className="size-7 shrink-0" src={RAID_ICON} />}
-              src={jobIcon(now)}
-            />
-            <div className="min-w-0">
-              <h1 className="truncate text-sm font-medium tracking-tight">
-                {duty ? (visible ? duty.name : "???") : "Raid Mode"}
-              </h1>
-              <p className="truncate text-xs text-muted-foreground">
-                {asked ? describePlayer(now) : " "}
-              </p>
-            </div>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            {here ? <span className="raid-hud-status raid-hud-status-live">Live</span> : null}
-            <a
-              className={cn(
-                buttonVariants({ size: "sm", variant: "ghost" }),
-                "min-h-11 md:min-h-7",
-              )}
-              href={chatHref}
-            >
-              <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" />
-              Chat
-            </a>
-          </div>
-        </header>
-
-        {!duties || !asked ? null : !duty ? (
-          <Notice
+      ) : duty ? (
+        <Frame {...around}>
+          <Plain
             action={
-              <Button className="md:hidden" onClick={() => setPanelOpen(true)} type="button">
-                Choose a duty
-              </Button>
-            }
-            icon={<SwordsIcon aria-hidden="true" />}
-            title={now?.duty ? `No guide for ${now.duty.name} yet` : "Pick a duty"}
-          >
-            {now?.duty
-              ? "Every other duty in the list has one."
-              : "Or leave this page open. When you enter a duty, its guide opens here and follows your run."}
-          </Notice>
-        ) : !visible ? (
-          <Notice
-            action={
-              <Button className="min-h-11 md:min-h-8" onClick={revealDuty} type="button">
+              <button onClick={revealDuty} type="button">
                 Show it
-              </Button>
+              </button>
             }
-            icon={<ShieldQuestionIcon aria-hidden="true" />}
-            title="You haven’t cleared this duty"
+            title="You haven’t cleared this one."
           >
-            Its guide gives away the name, the bosses and what they do.
-          </Notice>
-        ) : guide ? (
-          <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-            <div className="shrink-0 px-3 pt-2 sm:px-5 lg:w-[18rem] lg:overflow-y-auto lg:border-e lg:border-border lg:px-3 lg:py-3">
-              <RunTracker
-                bossId={boss?.id}
-                duty={duty}
-                guide={guide}
-                isHidden={isHidden}
-                key={duty.cfcId}
-                now={here}
-                onOpenBoss={openBoss}
-                onOpenPrep={() => navigate(raidHref(duty.cfcId), { replace: true })}
-                onReveal={revealDuty}
-                progress={progress}
-              />
-            </div>
-            <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-              {boss ? (
-                <FightSurface boss={boss} key={boss.id} role={roleOf(now)} />
-              ) : (
-                <PrepSurface
-                  guide={guide}
-                  isHidden={isHidden}
-                  key={duty.cfcId}
-                  onOpenBoss={openBoss}
-                  onReveal={revealDuty}
-                  role={roleOf(now)}
-                />
-              )}
-            </div>
-          </div>
-        ) : null}
-      </main>
-    </div>
+            The guide gives away its name, its bosses and what they do.
+          </Plain>
+        </Frame>
+      ) : now?.duty ? (
+        <Frame {...around}>
+          <Plain
+            action={<AskForGuide key={now.duty.contentFinderConditionId} name={now.duty.name} />}
+            title={`No guide for ${now.duty.name} yet.`}
+          >
+            The AI can look for one on the web and write it down for you. It stays on your computer.
+          </Plain>
+        </Frame>
+      ) : (
+        <Frame {...around} panel={panel}>
+          <Plain
+            action={
+              <button className="md:hidden" onClick={() => setPanelOpen(true)} type="button">
+                Choose a duty
+              </button>
+            }
+            title="Ready when you are."
+          >
+            Leave this page open. When you enter a duty, it tells you what matters and follows the
+            fight.
+          </Plain>
+        </Frame>
+      )}
+    </>
   );
 }
 
-function Notice({
+function Fighting({
+  chatHref,
+  onDuties,
+  onForget,
+  onReveal,
+  ...about
+}: Readonly<
+  Parameters<typeof useFight>[0] & {
+    chatHref: string;
+    onDuties: () => void;
+    onForget?: () => void;
+    onReveal: () => void;
+  }
+>) {
+  const fight = useFight(about);
+  const picture = fight.duty.cfcId;
+  return (
+    <Frame chatHref={chatHref} fight={fight} onDuties={onDuties} onForget={onForget}>
+      {fight.stage === "cleared" ? (
+        <Plain picture={picture} title="Cleared.">
+          That was {fight.duty.name}. This page waits for your next duty.
+        </Plain>
+      ) : fight.hidden && fight.stage === "before" ? (
+        <Plain
+          action={
+            <button onClick={onReveal} type="button">
+              Show me now
+            </button>
+          }
+          picture={picture}
+          title={
+            fight.bossIndex > 0 ? "The next boss is a surprise." : "You haven’t cleared this one."
+          }
+        >
+          This page stays quiet about it until you pull. Then it tells you what to do.
+        </Plain>
+      ) : (
+        <Sign fight={fight} />
+      )}
+    </Frame>
+  );
+}
+
+function AskForGuide({ name }: Readonly<{ name: string }>) {
+  const [isAsking, setIsAsking] = useState(false);
+  const ask = async () => {
+    setIsAsking(true);
+    try {
+      await startChat(`Write a Raid Mode guide for ${name}.`);
+    } catch (error) {
+      setIsAsking(false);
+      showError(error);
+    }
+  };
+  return (
+    <button disabled={isAsking} onClick={() => void ask()} type="button">
+      Ask for a guide
+    </button>
+  );
+}
+
+/** When there is no fight to show: no duty, no guide, or one that would give something away. */
+function Plain({
   action,
   children,
-  icon,
+  picture,
   title,
-}: Readonly<{ action: ReactNode; children: ReactNode; icon: ReactNode; title: string }>) {
+}: Readonly<{ action?: ReactNode; children: ReactNode; picture?: number; title: string }>) {
   return (
-    <section className="mx-auto flex min-h-0 w-full max-w-lg flex-1 px-4 pb-8 sm:px-6">
-      <Empty className="gap-5 p-0 text-center">
-        <EmptyHeader>
-          <EmptyMedia variant="icon">{icon}</EmptyMedia>
-          <EmptyTitle className="text-2xl text-balance">{title}</EmptyTitle>
-          <EmptyDescription className="max-w-md text-pretty">{children}</EmptyDescription>
-        </EmptyHeader>
-        {action}
-      </Empty>
-    </section>
+    <main className="rd-plain">
+      {picture ? (
+        <GamePicture className="rd-plain-picture" src={`/game/duty/${picture}.png`} />
+      ) : null}
+      <h1>{title}</h1>
+      <p>{children}</p>
+      {action}
+    </main>
   );
 }

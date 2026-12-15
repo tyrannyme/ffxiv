@@ -87,6 +87,42 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A long line appears in front of Titan.",
+              "do": "Get out of the line.",
+              "say": "It throws you back, and that can be right off the platform. It matters more than any bomb or puddle.",
+              "scene": {
+                "floor": "round",
+                "danger": [
+                  {
+                    "shape": "rect",
+                    "x": 41,
+                    "y": 50,
+                    "w": 18,
+                    "h": 46
+                  }
+                ],
+                "marks": [
+                  {
+                    "kind": "boss",
+                    "x": 50,
+                    "y": 50,
+                    "label": "Titan"
+                  },
+                  {
+                    "kind": "you",
+                    "x": 72,
+                    "y": 72
+                  }
+                ],
+                "path": [
+                  [50, 80],
+                  [72, 72]
+                ],
+                "note": "Seen from above. It is drawn around Titan, not by compass."
+              }
             }
           },
           {
@@ -104,6 +140,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Titan is gone and his Heart appears.",
+              "do": "Kill the Heart.",
+              "say": "If it is still alive when Earthen Fury goes off, everyone dies. When someone is stuck in a rock, free them first and go straight back to the Heart."
             }
           },
           {
@@ -121,6 +163,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Bombs drop one after another.",
+              "do": "Wait by the last bomb, then step into the first gap.",
+              "say": "They go off in the order they landed. A Landslide can still come while you wait, and that line comes first."
             }
           },
           {
@@ -142,6 +189,53 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Titan jumps away and the outer floor turns red.",
+              "do": "Stand just inside the red ring.",
+              "say": "The red floor falls away and the middle hurts the most, so go as far out as you can without touching the red.",
+              "scene": {
+                "floor": "round",
+                "danger": [
+                  {
+                    "shape": "ring",
+                    "x": 50,
+                    "y": 50,
+                    "r": 46,
+                    "inner": 35
+                  }
+                ],
+                "soft": [
+                  {
+                    "shape": "circle",
+                    "x": 50,
+                    "y": 50,
+                    "r": 17
+                  }
+                ],
+                "safe": [
+                  {
+                    "shape": "ring",
+                    "x": 50,
+                    "y": 50,
+                    "r": 34,
+                    "inner": 24
+                  }
+                ],
+                "marks": [
+                  {
+                    "kind": "you",
+                    "x": 50,
+                    "y": 79.5
+                  }
+                ],
+                "path": [
+                  [50, 56],
+                  [50, 79.5]
+                ],
+                "note": "Seen from above. Any side of the ring is fine."
+              }
             }
           },
           {
@@ -163,6 +257,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Someone is sealed inside a rock.",
+              "do": "Break the rock.",
+              "say": "They can’t do anything in there. Destroy it before its Granite Sepulchre cast ends. The Damage Down they are left with can be cleansed."
             }
           },
           {
@@ -184,6 +283,55 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "The Heart is dead and Titan is back.",
+              "do": "Stay out from in front of Titan.",
+              "say": "The next hit on the tank has no cast bar, and it hits everyone in front of him.",
+              "roles": {
+                "tank": {
+                  "do": "Turn Titan away and brace.",
+                  "say": "The next hit has no cast bar. Keep him facing away from the party and save a cooldown for it."
+                },
+                "healer": {
+                  "do": "Get ready to heal the tank.",
+                  "say": "Right after the Heart the tank takes a sharp hit that has no cast bar. Stay out from in front of Titan."
+                }
+              },
+              "scene": {
+                "floor": "round",
+                "danger": [
+                  {
+                    "shape": "cone",
+                    "x": 50,
+                    "y": 50,
+                    "r": 40,
+                    "angle": 180,
+                    "width": 100
+                  }
+                ],
+                "marks": [
+                  {
+                    "kind": "boss",
+                    "x": 50,
+                    "y": 50,
+                    "label": "Titan"
+                  },
+                  {
+                    "kind": "tank",
+                    "x": 50,
+                    "y": 70,
+                    "label": "Tank"
+                  },
+                  {
+                    "kind": "you",
+                    "x": 50,
+                    "y": 28
+                  }
+                ],
+                "note": "Seen from above. Only the tank stands in front."
+              }
             }
           }
         ]

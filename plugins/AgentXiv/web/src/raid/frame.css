@@ -1,0 +1,227 @@
+/* Raid Mode is always dark: it is read from the corner of an eye, next to a game in a dark room. */
+:root:has(.rd) {
+  color-scheme: dark;
+}
+.rd {
+  --ink: #f5f7f9;
+  --dim: #a3abb4;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0b0d0f;
+  color: var(--ink);
+  color-scheme: dark;
+  font-family: var(--font-sans);
+}
+.rd :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.rd button {
+  cursor: pointer;
+}
+.rd-corner {
+  position: absolute;
+  z-index: 20;
+  top: max(12px, env(safe-area-inset-top));
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.rd-corner :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: rgb(11 13 15 / 78%);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+}
+.rd-corner :is(a, button):hover {
+  background: #2d3238;
+}
+.rd-corner svg {
+  width: 18px;
+  height: 18px;
+}
+.rd[data-stage="fight"] .rd-corner {
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.rd[data-stage="fight"][data-awake] .rd-corner,
+.rd[data-stage="fight"] .rd-corner:focus-within {
+  opacity: 1;
+}
+.rd[data-stage="fight"]:not([data-awake]) .rd-corner:not(:focus-within) {
+  pointer-events: none;
+}
+.rd-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.rd-job {
+  width: 1.5em;
+  height: 1.5em;
+}
+.rd-bosses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+.rd-bosses button {
+  min-height: 44px;
+  color: var(--dim);
+  font-size: 20px;
+  border-bottom: 3px solid transparent;
+}
+.rd-bosses button:hover {
+  color: var(--ink);
+}
+.rd-bosses button[aria-current] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.rd-bosses button span {
+  margin-left: 0.4em;
+  font-variant-numeric: tabular-nums;
+}
+.rd-bosses svg {
+  display: inline;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.35em;
+  color: var(--good);
+  stroke-width: 3;
+}
+.rd-time {
+  margin-left: 1em;
+  color: var(--dim);
+}
+.rd-unsure {
+  color: #ffc48f;
+  font-style: normal;
+}
+.rd-panel {
+  display: none;
+}
+@media (width >= 768px) {
+  .rd-panel {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: flex;
+    width: 19rem;
+    background: var(--sidebar);
+    color: var(--sidebar-foreground);
+  }
+  .rd-with-panel .rd-plain {
+    left: 19rem;
+  }
+}
+.rd-flip {
+  display: inline-flex;
+  margin-left: auto;
+  gap: 6px;
+}
+.rd-flip button {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 4.4);
+  height: calc(var(--u) * 4.4);
+  background: #22262b;
+  border-radius: 12px;
+}
+.rd-flip button:hover {
+  background: #373d44;
+}
+.rd-flip svg {
+  width: 60%;
+  height: 60%;
+}
+.rd-walk {
+  min-height: 44px;
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.rd-plain {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: clamp(24px, 6vw, 110px);
+}
+.rd-plain h1 {
+  max-width: 16ch;
+  font-size: clamp(44px, 7vw, 128px);
+  font-weight: 700;
+  line-height: 1;
+  text-wrap: balance;
+}
+.rd-plain p {
+  max-width: 34em;
+  color: var(--dim);
+  font-size: clamp(19px, 1.5vw, 28px);
+  text-wrap: pretty;
+}
+.rd-plain button {
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 12px;
+  background: var(--role-deep);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  transition: opacity 150ms;
+}
+.rd-plain button:hover {
+  opacity: 0.85;
+}
+.rd-plain button:disabled {
+  opacity: 0.5;
+}
+@media (width < 700px) {
+  .rd-corner {
+    right: 8px;
+  }
+  .rd-corner :is(a, button) {
+    padding: 0 11px;
+    font-size: 15px;
+  }
+  .rd-corner svg {
+    display: none;
+  }
+  .rd-flip button {
+    width: 52px;
+    height: 52px;
+  }
+  .rd-flip svg {
+    width: 32px;
+    height: 32px;
+  }
+  .rd-bosses {
+    gap: 0 18px;
+  }
+  .rd-bosses button {
+    font-size: 16px;
+  }
+}
+.rd-plain-picture {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  width: 100%;
+  min-height: 34vw;
+  mask-image: linear-gradient(#000 40%, transparent 96%);
+  object-fit: cover;
+}

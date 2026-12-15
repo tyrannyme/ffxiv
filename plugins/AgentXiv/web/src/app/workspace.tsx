@@ -18,7 +18,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { type AgentSettings, api, type Chat, checkSettings, REASONING_LABELS } from "@/lib/api";
+import { type AgentSettings, api, type Chat, checkSettings } from "@/lib/api";
 import { APP_NAME } from "@/lib/app-name";
 import { navigate } from "@/lib/router";
 import { useAgentXiv } from "@/lib/use-agent-xiv";
@@ -26,23 +26,10 @@ import { useShortcuts } from "@/lib/use-shortcuts";
 import { cn } from "@/lib/utils";
 import { AccountMenu, PlanNotice, Settings } from "./account";
 import { AgentChat } from "./agent-chat";
+import { loadSettings, saveSettings } from "./new-chat";
 import { ThreadPanel, threadHref } from "./thread-panel";
 
-const SETTINGS_KEY = "agent-xiv:settings";
 const PANEL_KEY = "agent-xiv:chats";
-
-/** What a new chat starts with: the last choice. */
-function loadSettings(): AgentSettings {
-  try {
-    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "{}") as Partial<AgentSettings>;
-    return {
-      model: typeof saved.model === "string" ? saved.model : "",
-      reasoning: saved.reasoning && saved.reasoning in REASONING_LABELS ? saved.reasoning : "low",
-    };
-  } catch {
-    return { model: "", reasoning: "low" };
-  }
-}
 
 const showError = (error: unknown) =>
   void toast.error(error instanceof Error ? error.message : "That didn’t work. Try again.");
@@ -89,7 +76,7 @@ export function Workspace({ search }: Readonly<{ search: URLSearchParams }>) {
   const changeSettings = useCallback(
     (next: AgentSettings) => {
       setNewSettings(next);
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
+      saveSettings(next);
       if (chat) api("PATCH", `/api/chats/${chat.id}`, next).catch(showError);
     },
     [chat],

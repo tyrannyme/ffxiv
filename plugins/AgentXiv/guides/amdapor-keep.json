@@ -55,6 +55,21 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "lodestone-trash", "official-forum"]
+            },
+            "glance": {
+              "see": "A cultist with a staff starts a long cast.",
+              "do": "Kill the one with the staff first.",
+              "say": "If Void Call finishes, one more enemy joins the fight. A stun stops it. Silence doesn’t.",
+              "roles": {
+                "tank": {
+                  "do": "Kill the one with the staff, or use Low Blow.",
+                  "say": "If Void Call finishes, one more enemy joins the fight. Low Blow stops it when the caster will live long enough to finish."
+                },
+                "melee": {
+                  "do": "Kill the one with the staff, or use Leg Sweep.",
+                  "say": "If Void Call finishes, one more enemy joins the fight. Leg Sweep stops it when the group won’t kill the caster in time."
+                }
+              }
             }
           }
         ]
@@ -95,6 +110,41 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod", "xivapi-actions"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The giant golem starts a huge blast.",
+              "do": "Run far away from the giant.",
+              "say": "Never attack the giant. Kill the small golems and finish Psycheflayer, and the giant disappears with it.",
+              "scene": {
+                "floor": "open",
+                "danger": [
+                  {
+                    "shape": "circle",
+                    "x": 50,
+                    "y": 42,
+                    "r": 33
+                  }
+                ],
+                "marks": [
+                  {
+                    "kind": "boss",
+                    "x": 50,
+                    "y": 42,
+                    "label": "Giant golem"
+                  },
+                  {
+                    "kind": "you",
+                    "x": 50,
+                    "y": 91
+                  }
+                ],
+                "path": [
+                  [50, 62],
+                  [50, 91]
+                ],
+                "note": "Seen from above. The blast is very large; the size here is not to scale."
+              }
             }
           },
           {
@@ -116,6 +166,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "official-forum", "bossmod", "xivapi-actions"]
+            },
+            "glance": {
+              "see": "A small golem casts Obliterate.",
+              "do": "Stun it and kill it.",
+              "say": "Go for each small golem as it wakes up. Stopping Obliterate saves the whole party from a hit."
             }
           }
         ]
@@ -157,6 +212,159 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "raven", "ffxivinfo", "bossmod", "xivapi-actions"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Dark strips on the floor: first the middle, then the sides.",
+              "do": "Stand where the floor is clear.",
+              "say": "It goes middle, sides, middle, sides, and then Repel pushes you straight back. Be in the middle for that one, or you go off the edge.",
+              "scene": {
+                "floor": "hall",
+                "danger": [
+                  {
+                    "shape": "rect",
+                    "x": 41,
+                    "y": 14,
+                    "w": 18,
+                    "h": 82
+                  }
+                ],
+                "marks": [
+                  {
+                    "kind": "wall",
+                    "x": 50,
+                    "y": 7,
+                    "label": "Demon Wall"
+                  },
+                  {
+                    "kind": "you",
+                    "x": 72,
+                    "y": 62
+                  }
+                ],
+                "path": [
+                  [50, 62],
+                  [72, 62]
+                ],
+                "note": "Seen from above, with the wall ahead of you."
+              },
+              "cases": [
+                {
+                  "casts": [1045],
+                  "see": "The middle of the floor goes dark.",
+                  "do": "Go to a side.",
+                  "say": "The sides go dark next, so be ready to come back to the middle.",
+                  "scene": {
+                    "floor": "hall",
+                    "danger": [
+                      {
+                        "shape": "rect",
+                        "x": 38,
+                        "y": 14,
+                        "w": 24,
+                        "h": 82
+                      }
+                    ],
+                    "marks": [
+                      {
+                        "kind": "wall",
+                        "x": 50,
+                        "y": 7,
+                        "label": "Demon Wall"
+                      },
+                      {
+                        "kind": "you",
+                        "x": 74,
+                        "y": 62
+                      }
+                    ],
+                    "path": [
+                      [50, 62],
+                      [74, 62]
+                    ],
+                    "note": "Seen from above, with the wall ahead of you."
+                  }
+                },
+                {
+                  "casts": [1046],
+                  "see": "The sides of the floor go dark.",
+                  "do": "Go to the middle.",
+                  "say": "After the second time, stay there: Repel comes next.",
+                  "scene": {
+                    "floor": "hall",
+                    "danger": [
+                      {
+                        "shape": "rect",
+                        "x": 22,
+                        "y": 14,
+                        "w": 16,
+                        "h": 82
+                      },
+                      {
+                        "shape": "rect",
+                        "x": 62,
+                        "y": 14,
+                        "w": 16,
+                        "h": 82
+                      }
+                    ],
+                    "marks": [
+                      {
+                        "kind": "wall",
+                        "x": 50,
+                        "y": 7,
+                        "label": "Demon Wall"
+                      },
+                      {
+                        "kind": "you",
+                        "x": 50,
+                        "y": 62
+                      }
+                    ],
+                    "path": [
+                      [70, 62],
+                      [50, 62]
+                    ],
+                    "note": "Seen from above, with the wall ahead of you."
+                  }
+                },
+                {
+                  "casts": [1047],
+                  "see": "The wall casts Repel.",
+                  "do": "Stay in the middle.",
+                  "say": "It pushes you straight back. From the side you go off the edge.",
+                  "scene": {
+                    "floor": "hall",
+                    "safe": [
+                      {
+                        "shape": "rect",
+                        "x": 44,
+                        "y": 14,
+                        "w": 12,
+                        "h": 82
+                      }
+                    ],
+                    "marks": [
+                      {
+                        "kind": "wall",
+                        "x": 50,
+                        "y": 7,
+                        "label": "Demon Wall"
+                      },
+                      {
+                        "kind": "you",
+                        "x": 50,
+                        "y": 50
+                      }
+                    ],
+                    "path": [
+                      [50, 50],
+                      [50, 82]
+                    ],
+                    "note": "Seen from above, with the wall ahead of you."
+                  }
+                }
+              ]
             }
           },
           {
@@ -177,6 +385,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "raven", "ffxivguild"]
+            },
+            "glance": {
+              "see": "Two Bloodlappers appear after the second Repel.",
+              "do": "Stun them and kill them both.",
+              "say": "Their Thunderstorm can paralyse you while the floor keeps getting smaller. Leave the wall for a moment and deal with them."
             }
           }
         ]
@@ -217,6 +430,56 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "raven", "ffxivinfo", "bossmod", "xivapi-actions"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A big red and purple orb grows in the middle.",
+              "do": "Hide behind a statue.",
+              "say": "Keep a statue that isn’t broken between you and the orb. One statue wakes up afterwards: kill it, and leave the others standing for next time.",
+              "scene": {
+                "floor": "open",
+                "danger": [
+                  {
+                    "shape": "all"
+                  }
+                ],
+                "safe": [
+                  {
+                    "shape": "poly",
+                    "points": [
+                      [62, 60],
+                      [70, 52],
+                      [97, 81],
+                      [81, 97]
+                    ]
+                  }
+                ],
+                "marks": [
+                  {
+                    "kind": "thing",
+                    "x": 50,
+                    "y": 36,
+                    "label": "Orb",
+                    "tone": "danger"
+                  },
+                  {
+                    "kind": "thing",
+                    "x": 66,
+                    "y": 56,
+                    "label": "Statue"
+                  },
+                  {
+                    "kind": "you",
+                    "x": 80,
+                    "y": 76
+                  }
+                ],
+                "path": [
+                  [58, 78],
+                  [80, 76]
+                ],
+                "note": "Seen from above. Any statue that isn’t broken works."
+              }
             }
           },
           {
@@ -233,6 +496,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "raven", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "A purple line ties the boss to one of you.",
+              "do": "Tied? Run away from everyone.",
+              "say": "Run from the party and from every statue until the orb drops, then leave it behind. It stays on the floor, and next to a statue it spoils your hiding place.",
+              "roles": {
+                "tank": {
+                  "do": "Leave the tied player room.",
+                  "say": "It never goes to a tank. The tied player has to drop an orb far from the party and from every statue."
+                }
+              }
             }
           }
         ]

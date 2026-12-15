@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { api } from "@/lib/api";
 import type { DutyCatalogEntry, EncounterGuide } from "./types";
@@ -19,7 +19,13 @@ export type LiveDuty = {
   objectives: Objective[];
 };
 
-export type Target = { name: string; nameId: number | null; castActionId: number | null };
+export type Target = {
+  name: string;
+  nameId: number | null;
+  castActionId: number | null;
+  hp?: number | null;
+  maxHp?: number | null;
+};
 
 /** A cast that some enemy has started. `action` is its English name, and the times are seconds. */
 export type Cast = {
@@ -38,6 +44,7 @@ export type Now = {
   character: string;
   job: string | null;
   level: number | null;
+  dead?: boolean;
   duty?: LiveDuty;
   target?: Target;
   /** What every enemy casts, also while the player has no target. */
@@ -46,7 +53,7 @@ export type Now = {
 
 /** `Game/AgentFormat.cs` writes these. They are empty while no character is in the world. */
 type Snapshot = {
-  player?: { contentId: string; job?: string; level?: number };
+  player?: { contentId: string; job?: string; level?: number; hp?: number | null };
   duty?: { inDuty: false } | ({ inDuty: true } & LiveDuty);
   targets?: { hard?: Target | null };
   casts?: Cast[];
@@ -59,6 +66,7 @@ const DUTY_POLL_MS = 300;
 const HIDDEN_POLL_MS = 15_000;
 /** The game goes quiet for a moment while it loads a zone. */
 const GRACE_MS = 30_000;
+const RETRY_MS = 3_000;
 
 /** Asks again and again, less often while the page is in the background, and at once when `about` changes. */
 function usePoll(ask: () => Promise<void>, every: number, about?: string) {
@@ -108,6 +116,7 @@ export function useNow(): { now?: Now; asked: boolean } {
             character: snapshot.player.contentId,
             job: snapshot.player.job ?? null,
             level: snapshot.player.level ?? null,
+            dead: snapshot.player.hp === 0,
             // The list is empty for a moment whenever the game draws it again.
             duty:
               duty && duty.objectives.length === 0 && before?.runId === duty.runId
@@ -143,14 +152,28 @@ export function useCleared(character: string | undefined) {
   return cleared?.character === character ? cleared?.ids : undefined;
 }
 
+/** Every duty with a guide. `failed` while the plugin doesn't answer, and then this keeps asking. */
 export function useDuties() {
   const [duties, setDuties] = useState<DutyCatalogEntry[]>();
+  const [failed, setFailed] = useState(false);
+  const reload = useCallback(
+    () =>
+      void api<DutyCatalogEntry[]>("GET", "/api/raid/duties")
+        .then((answer) => {
+          setDuties(answer);
+          setFailed(false);
+          return undefined;
+        })
+        .catch(() => setFailed(true)),
+    [],
+  );
+  useEffect(reload, [reload]);
   useEffect(() => {
-    api<DutyCatalogEntry[]>("GET", "/api/raid/duties")
-      .then(setDuties)
-      .catch(() => setDuties([]));
-  }, []);
-  return duties;
+    if (!failed) return undefined;
+    const interval = window.setInterval(reload, RETRY_MS);
+    return () => window.clearInterval(interval);
+  }, [failed, reload]);
+  return { duties, failed, reload };
 }
 
 const loaded = new Map<number, EncounterGuide>();
@@ -158,7 +181,8 @@ const loaded = new Map<number, EncounterGuide>();
 export function useGuide(duty: number | undefined) {
   const [, setCount] = useState(0);
   useEffect(() => {
-    if (!duty || loaded.has(duty)) return;
+    // The AI can write its own guides again, so those are read each time.
+    if (!duty || (loaded.has(duty) && !loaded.get(duty)?.id.startsWith("written-"))) return;
     api<EncounterGuide>("GET", `/api/raid/guides/${duty}`)
       .then((guide) => {
         loaded.set(duty, guide);
@@ -168,4 +192,10 @@ export function useGuide(duty: number | undefined) {
       .catch(() => undefined);
   }, [duty]);
   return duty ? loaded.get(duty) : undefined;
+}
+
+/** Only for a guide that the AI wrote here. The ones that come with the plugin stay. */
+export async function deleteGuide(duty: number) {
+  await api("DELETE", `/api/raid/guides/${duty}`);
+  loaded.delete(duty);
 }

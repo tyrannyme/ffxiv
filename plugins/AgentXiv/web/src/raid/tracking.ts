@@ -14,10 +14,12 @@ export type Run = {
 
 const STORAGE_KEY = "agent-xiv:raid-run";
 
-const normalize = (name: string) =>
+export const normalize = (name: string) =>
   name.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("en");
 
-function matches(trigger: EncounterWatchTrigger, { casts, target }: Now) {
+type Seen = Pick<Now, "casts" | "target">;
+
+function matches(trigger: EncounterWatchTrigger, { casts, target }: Seen) {
   if (trigger.type === "cast")
     return casts.some((cast) => trigger.actionIds.includes(cast.actionId));
   if (!target) return false;
@@ -27,7 +29,7 @@ function matches(trigger: EncounterWatchTrigger, { casts, target }: Now) {
   );
 }
 
-const starts = (boss: GuideSection, now: Now) =>
+export const starts = (boss: GuideSection, now: Seen) =>
   (
     boss.watch?.enterWhen ?? [
       {

@@ -40,13 +40,6 @@ const ROLE_LABELS: Readonly<Record<PlayerRole, string>> = {
 };
 export const roleLabel = (role: PlayerRole) => ROLE_LABELS[role];
 
-export function describePlayer(now: Now | undefined) {
-  if (!now) return "No character in the game";
-  const role = roleOf(now);
-  const job = [now.job, now.level].filter(Boolean).join(" ");
-  return [role && roleLabel(role), job].filter(Boolean).join(" · ");
-}
-
 export function cardLabel(card: GuideCard) {
   if (card.type === "lead" || card.type === "mechanic") return card.mechanicName;
   return card.type === "duty-note" ? card.when : card.label;

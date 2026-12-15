@@ -48,6 +48,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Before anyone pulls.",
+              "do": "Agree who goes where.",
+              "say": "Settle the light parties, the tiles, the towers and the Looming Chaos swap with your group. Layouts differ between data centres, so no guide can tell you yours."
             }
           }
         ]
@@ -112,6 +118,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-wiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "One hand hangs low, or both arms cross.",
+              "do": "Low hand: go to it. Crossed: get out.",
+              "say": "The side of her low hand is safe. When both arms cross in front of her, get away from her instead. The two take turns, so read her arms every time."
             }
           },
           {
@@ -133,6 +145,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Parts of the floor turn orange.",
+              "do": "Get onto the floor that isn’t orange.",
+              "say": "The orange parts disappear with the hit, and whoever stands on them falls. Everyone takes damage, and it keeps ticking afterwards.",
+              "roles": {
+                "healer": {
+                  "do": "Get off the orange floor, then heal everyone.",
+                  "say": "The orange parts disappear with the hit. Everyone takes damage, and it keeps ticking afterwards."
+                }
+              }
             }
           },
           {
@@ -155,6 +179,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "She casts Enaero IV or Endeath IV.",
+              "do": "Remember it for after the next Blade.",
+              "say": "Enaero pushes you away, Endeath pulls you in. It comes right after the next Blade of Darkness, without a cast bar, so leave yourself room to land.",
+              "cases": [
+                {
+                  "casts": [40532],
+                  "see": "She casts Enaero IV.",
+                  "do": "You get pushed after the next Blade.",
+                  "say": "The push has no cast bar of its own. Pick a safe spot for the Blade that has floor behind it."
+                },
+                {
+                  "casts": [40531],
+                  "see": "She casts Endeath IV.",
+                  "do": "You get pulled in after the next Blade.",
+                  "say": "The pull has no cast bar of its own. Pick a safe spot for the Blade that has a clear way in."
+                }
+              ]
             }
           },
           {
@@ -176,6 +219,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Towers appear on the platforms and in the middle.",
+              "do": "Stand in your tower.",
+              "say": "The outer towers take three people, the ones in the middle one or two. A tower without enough people hits the whole raid."
             }
           },
           {
@@ -193,6 +241,48 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "A shadow puts a timer on you.",
+              "do": "Face away from everyone.",
+              "say": "When the timer ends, a cone shoots out the way you are looking. Don’t turn through your friends while it does.",
+              "scene": {
+                "floor": "open",
+                "danger": [
+                  {
+                    "shape": "cone",
+                    "x": 50,
+                    "y": 46,
+                    "r": 42,
+                    "angle": 0,
+                    "width": 70
+                  }
+                ],
+                "marks": [
+                  {
+                    "kind": "you",
+                    "x": 50,
+                    "y": 46,
+                    "facing": 0
+                  },
+                  {
+                    "kind": "ally",
+                    "x": 36,
+                    "y": 78
+                  },
+                  {
+                    "kind": "ally",
+                    "x": 50,
+                    "y": 84
+                  },
+                  {
+                    "kind": "ally",
+                    "x": 64,
+                    "y": 78
+                  }
+                ],
+                "note": "Seen from above. The cone comes from you, not from the boss."
+              }
             }
           },
           {
@@ -218,6 +308,141 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "She casts a Particle Beam.",
+              "do": "Diffusive: spread. Condensed: line up.",
+              "say": "The name says which one it is. Diffusive-force means spread out. Chaos-condensed means share it in a line with your group.",
+              "roles": {
+                "tank": {
+                  "do": "Diffusive: spread. Condensed: stand in front.",
+                  "say": "In the line, whoever is closest takes the hardest hit. That is your place, with a cooldown up."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [40464],
+                  "see": "She casts Diffusive-force Particle Beam.",
+                  "do": "Spread out.",
+                  "say": "Go to the spot your group gave you instead of running across the tiles.",
+                  "scene": {
+                    "floor": "open",
+                    "danger": [
+                      {
+                        "shape": "circle",
+                        "x": 50,
+                        "y": 50,
+                        "r": 14
+                      },
+                      {
+                        "shape": "circle",
+                        "x": 20,
+                        "y": 24,
+                        "r": 14
+                      },
+                      {
+                        "shape": "circle",
+                        "x": 80,
+                        "y": 24,
+                        "r": 14
+                      },
+                      {
+                        "shape": "circle",
+                        "x": 20,
+                        "y": 78,
+                        "r": 14
+                      },
+                      {
+                        "shape": "circle",
+                        "x": 80,
+                        "y": 78,
+                        "r": 14
+                      }
+                    ],
+                    "marks": [
+                      {
+                        "kind": "you",
+                        "x": 50,
+                        "y": 50
+                      },
+                      {
+                        "kind": "ally",
+                        "x": 20,
+                        "y": 24
+                      },
+                      {
+                        "kind": "ally",
+                        "x": 80,
+                        "y": 24
+                      },
+                      {
+                        "kind": "ally",
+                        "x": 20,
+                        "y": 78
+                      },
+                      {
+                        "kind": "ally",
+                        "x": 80,
+                        "y": 78
+                      }
+                    ],
+                    "note": "Seen from above. Your group decides the spots."
+                  }
+                },
+                {
+                  "casts": [40461],
+                  "see": "She casts Chaos-condensed Particle Beam.",
+                  "do": "Line up with your group.",
+                  "say": "Share the hit in one line, with the tank in front.",
+                  "roles": {
+                    "tank": {
+                      "do": "Stand at the front of the line.",
+                      "say": "Whoever is closest takes the hardest hit, so use a cooldown."
+                    }
+                  },
+                  "scene": {
+                    "floor": "open",
+                    "danger": [
+                      {
+                        "shape": "rect",
+                        "x": 39,
+                        "y": 16,
+                        "w": 22,
+                        "h": 80
+                      }
+                    ],
+                    "marks": [
+                      {
+                        "kind": "boss",
+                        "x": 50,
+                        "y": 12
+                      },
+                      {
+                        "kind": "tank",
+                        "x": 50,
+                        "y": 34,
+                        "label": "Tank"
+                      },
+                      {
+                        "kind": "ally",
+                        "x": 50,
+                        "y": 50
+                      },
+                      {
+                        "kind": "you",
+                        "x": 50,
+                        "y": 66
+                      },
+                      {
+                        "kind": "ally",
+                        "x": 50,
+                        "y": 82
+                      }
+                    ],
+                    "note": "Seen from above. One line for each group."
+                  }
+                }
+              ]
             }
           },
           {
@@ -242,6 +467,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Tethers join people in pairs.",
+              "do": "Go back to your agreed spot.",
+              "say": "Each pair swaps places, and the enemies forget who they were hitting.",
+              "roles": {
+                "tank": {
+                  "do": "Provoke the moment you’ve swapped.",
+                  "say": "The enemies forget who they were hitting. Take back the boss and your Stygian Shadow before they pick someone else."
+                }
+              }
             }
           },
           {
@@ -266,6 +502,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "A Stygian Shadow casts Flood of Darkness.",
+              "do": "Interrupt it.",
+              "say": "If the cast finishes, it hurts the whole raid. Each outer platform stops its own.",
+              "roles": {
+                "tank": {
+                  "do": "Use Interject on your Shadow.",
+                  "say": "If the cast finishes, it hurts the whole raid. Call for help if Interject isn’t ready."
+                }
+              }
             }
           }
         ]

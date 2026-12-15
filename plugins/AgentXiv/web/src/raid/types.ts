@@ -75,6 +75,57 @@ export type GuideCardTrust = {
   sticky?: boolean;
 };
 
+/** Places in a picture of the floor, from 0 to 100 both ways, seen from above. Angles are clockwise from up. */
+export type SceneShape =
+  | { shape: "all" }
+  | { shape: "circle"; x: number; y: number; r: number }
+  | { shape: "ring"; x: number; y: number; r: number; inner: number }
+  | { shape: "rect"; x: number; y: number; w: number; h: number }
+  | { shape: "cone"; x: number; y: number; r: number; angle: number; width: number }
+  | { shape: "poly"; points: readonly (readonly [number, number])[] };
+
+export type SceneMark = {
+  kind: "boss" | "you" | "tank" | "ally" | "thing" | "wall";
+  x: number;
+  y: number;
+  label?: string;
+  tone?: "danger";
+  facing?: number;
+};
+
+/** Where is safe and where you stand. Only drawn when the guide's facts say where. */
+export type GuideScene = {
+  floor: "round" | "hall" | "open";
+  danger?: readonly SceneShape[];
+  /** Less dangerous, or dangerous without a mark on the floor. */
+  soft?: readonly SceneShape[];
+  safe?: readonly SceneShape[];
+  marks: readonly SceneMark[];
+  path?: readonly (readonly [number, number])[];
+  /** What the picture is drawn around, and what it leaves out. */
+  note: string;
+};
+
+type GlanceWords = { do: string; say: string };
+
+/** The card in the words of a friend, short enough to read in the middle of a fight. The facts are the card's. */
+export type GuideGlance = GlanceWords & {
+  see: string;
+  /** It kills you or the whole party. */
+  deadly?: boolean;
+  /** The role that this is really about. The others get less of it. */
+  job?: PlayerRole;
+  roles?: Partial<Record<PlayerRole, GlanceWords>>;
+  scene?: GuideScene;
+  /** When the cast says which version it is. */
+  cases?: readonly (GlanceWords & {
+    casts: readonly number[];
+    see: string;
+    roles?: Partial<Record<PlayerRole, GlanceWords>>;
+    scene?: GuideScene;
+  })[];
+};
+
 type GuideCardBase = {
   id: string;
   placement: GuideCardPlacement;
@@ -83,6 +134,7 @@ type GuideCardBase = {
   /** The thing on screen that should trigger the action. */
   see?: string;
   detail?: string;
+  glance?: GuideGlance;
   cues?: readonly MechanicCue[];
   roleNotes?: Partial<Record<PlayerRole, string>>;
   /**

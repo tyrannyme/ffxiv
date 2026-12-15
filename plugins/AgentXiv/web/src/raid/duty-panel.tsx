@@ -1,12 +1,9 @@
-import { RadioIcon, SearchIcon, ShieldQuestionIcon, SwordsIcon } from "lucide-react";
+import { ArrowLeftIcon, SearchIcon, SwordsIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { Badge } from "@/components/ui/badge";
 import { buttonVariants, Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { CharacterLine } from "@/app/character-card";
-import { APP_NAME } from "@/lib/app-name";
+import { CharacterPortrait } from "@/app/character-card";
 import { cn } from "@/lib/utils";
 import { GamePicture } from "./game-picture";
 import { dutyIcon } from "./helpers";
@@ -65,61 +62,29 @@ export function DutyPanel({
   );
 
   return (
-    <div className="flex min-h-0 w-full flex-1 flex-col">
-      <a
-        aria-label="Back to the chat"
-        className={cn(
-          buttonVariants({ variant: "ghost" }),
-          "h-12 w-full rounded-none border-x-0 border-t-0 border-b-sidebar-border px-4 hover:bg-sidebar-accent",
-        )}
-        href={chatHref}
-      >
-        <img alt="" height={20} src="/favicon.png" width={20} />
-        <span
-          className="flex-1 truncate text-left text-sm font-medium tracking-tight"
-          translate="no"
-        >
-          {APP_NAME}
-        </span>
-        <Badge variant="outline">Raid</Badge>
-      </a>
+    <div className="flex min-h-0 w-full flex-1 flex-col gap-2.5 p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
+      <CharacterPortrait />
+      {live ? button(live, true) : null}
 
-      <section className="shrink-0 border-b border-sidebar-border p-2">
-        <h2 className="raid-panel-kicker px-2 pb-1.5">Current duty</h2>
-        {live ? (
-          button(live, true)
-        ) : (
-          <p className="flex min-h-9 items-center px-2 text-xs text-muted-foreground">
-            You’re not in a duty
-          </p>
-        )}
-      </section>
+      <label className="flex h-9 shrink-0 cursor-text items-center gap-2 rounded-lg px-2.5 text-muted-foreground focus-within:bg-sidebar-accent focus-within:text-foreground hover:bg-sidebar-accent">
+        <SearchIcon aria-hidden="true" className="size-4 shrink-0" />
+        <input
+          aria-label="Search duties"
+          autoComplete="off"
+          className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search duties"
+          type="search"
+          value={query}
+        />
+      </label>
 
-      <div className="flex shrink-0 flex-col gap-2 px-3 pt-3 pb-2">
-        <h2 className="text-sm font-medium">Duties</h2>
-        <div className="relative">
-          <SearchIcon
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
-          />
-          <Input
-            aria-label="Search duties"
-            autoComplete="off"
-            className="h-11 bg-background pl-8 text-base md:h-9 md:text-sm"
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search duties…"
-            type="search"
-            value={query}
-          />
-        </div>
-      </div>
-
-      <ScrollArea className="min-h-0 flex-1 px-2 pb-2">
-        <nav aria-label="Duties">
+      <ScrollArea className="-mx-1 min-h-0 flex-1 px-1">
+        <nav aria-label="Duties" className="flex flex-col gap-3">
           {groups.map((group) => (
-            <section aria-label={group.expansion} className="pt-2" key={group.expansion}>
-              <h3 className="raid-panel-kicker px-2 pb-1.5">{group.expansion}</h3>
-              <ul className="flex flex-col gap-0.5">
+            <section aria-label={group.expansion} key={group.expansion}>
+              <h3 className="px-2.5 pb-1 text-sm text-muted-foreground">{group.expansion}</h3>
+              <ul className="flex flex-col gap-px">
                 {group.duties.map((duty) => (
                   <li className="raid-panel-duty" key={duty.cfcId}>
                     {button(duty, seen.includes(duty.cfcId))}
@@ -129,13 +94,23 @@ export function DutyPanel({
             </section>
           ))}
           {groups.length === 0 && query ? (
-            <p className="px-2 py-4 text-sm text-pretty text-muted-foreground">
+            <p className="px-2.5 py-2 text-sm text-pretty text-muted-foreground">
               No duty you’ve seen has that name.
             </p>
           ) : null}
         </nav>
       </ScrollArea>
-      <CharacterLine />
+
+      <a
+        className={cn(
+          buttonVariants({ variant: "secondary" }),
+          "h-10 shrink-0 justify-start gap-2.5 px-3 text-base font-semibold",
+        )}
+        href={chatHref}
+      >
+        <ArrowLeftIcon aria-hidden="true" />
+        Back to your chats
+      </a>
     </div>
   );
 }
@@ -158,8 +133,9 @@ function DutyButton({
       aria-current={active ? "page" : undefined}
       aria-label={visible ? duty.name : `A level ${duty.level} duty you haven’t cleared`}
       className={cn(
-        "h-auto min-h-11 w-full justify-start gap-2 rounded-md px-2 py-1.5 text-sm font-normal hover:bg-sidebar-accent md:min-h-9",
-        active && "bg-sidebar-accent text-sidebar-accent-foreground",
+        "h-10 w-full shrink-0 justify-start gap-2.5 px-2.5 text-sm font-normal hover:bg-sidebar-accent",
+        active && "bg-sidebar-accent",
+        live && "bg-primary text-primary-foreground hover:bg-primary/85",
       )}
       onClick={onSelect}
       type="button"
@@ -174,17 +150,14 @@ function DutyButton({
         src={dutyIcon(duty)}
       />
       <span className="min-w-0 flex-1 truncate text-left">{visible ? duty.name : "???"}</span>
-      {live ? (
-        <span className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
-          <RadioIcon aria-hidden="true" className="size-3" />
-          Live
-        </span>
-      ) : (
-        <span className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground tabular-nums">
-          {visible ? null : <ShieldQuestionIcon aria-hidden="true" className="size-3.5" />}
-          {duty.level}
-        </span>
-      )}
+      <span
+        className={cn(
+          "shrink-0 text-xs tabular-nums",
+          live ? "font-semibold" : "text-muted-foreground",
+        )}
+      >
+        {live ? "You’re here" : duty.level}
+      </span>
     </Button>
   );
 }

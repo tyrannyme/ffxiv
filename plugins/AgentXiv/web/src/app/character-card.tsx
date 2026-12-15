@@ -101,7 +101,7 @@ function usePolledCharacter() {
   return state;
 }
 
-/** The player's character, on top of the chats. The Lodestone's portrait is the whole figure, so this shows the top of it. */
+/** The player's character, on top of the chats and the duties. The Lodestone's portrait is the whole figure, so this shows the top of it. */
 export function CharacterPortrait() {
   const { character, inGame } = useCharacter();
   if (!character) {
@@ -158,38 +158,6 @@ export function CharacterPortrait() {
           ) : null}
         </p>
       </div>
-    </Profile>
-  );
-}
-
-/** One line of the same, below the duties in Raid Mode. */
-export function CharacterLine() {
-  const { character, inGame } = useCharacter();
-  if (!character) return null;
-  return (
-    <Profile
-      character={character}
-      className="flex shrink-0 items-center gap-3 border-t border-sidebar-border p-3"
-    >
-      <span className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-primary">
-        <GamePicture
-          className="size-full origin-[center_12%] scale-[2.15] object-cover object-[center_12%]"
-          fallback={
-            <GamePicture className="m-2 size-8" src={character.jobIcon ?? jobIcon(character)} />
-          }
-          src={character.picture ?? undefined}
-        />
-      </span>
-      <span className="min-w-0 text-sm leading-tight">
-        <span className="block truncate font-semibold" translate="no">
-          {character.name}
-        </span>
-        <span className="mt-1 block truncate text-muted-foreground">
-          {inGame === false
-            ? "Not in the game"
-            : [character.jobName ?? character.job, character.level].filter(Boolean).join(" ")}
-        </span>
-      </span>
     </Profile>
   );
 }
