@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -49,13 +50,23 @@
             "mechanicName": "Steam Regulators",
             "command": "Kill every Steam Regulator before it explodes.",
             "see": "Four Steam Regulators spawn around the arena",
-            "detail": "Each regulator must be defeated promptly. Assign damage to the separate spawns; a regulator left alive through its explosion wipes the party.",
+            "detail": "Each regulator must be defeated promptly. Assign damage to the separate spawns; every regulator that explodes hits the whole party and leaves Vulnerability Up and Damage Down.",
             "cues": ["adds"],
+            "castActionIds": [5682],
+            "castBar": {
+              "abilityName": "Execution",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamer-escape", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "Four Steam Regulators appear around the room.",
+              "do": "Kill all four regulators.",
+              "say": "Each one that explodes hits everyone, and then you take more damage and deal less. Split up, so that none is left over."
             }
           },
           {
@@ -65,13 +76,89 @@
             "mechanicName": "Megabeam",
             "command": "Move out of his front when he turns toward you.",
             "see": "Onslaughter turns to face a party member",
-            "detail": "Megabeam is a lethal line through his facing direction. Keep the regulator assignment, but sidestep the beam rather than standing in front of him.",
+            "detail": "Mega Beam is a heavy line through his facing direction that throws you back and leaves Vulnerability Up. Keep the regulator assignment, but sidestep the beam rather than standing in front of him.",
             "cues": ["lane"],
+            "castActionIds": [5938],
+            "castBar": {
+              "abilityName": "Mega Beam",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ravens-reminders", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "Onslaughter turns to someone and casts Mega Beam.",
+              "do": "Get out from in front of him.",
+              "say": "The beam goes across the whole room. It hits hard, throws you back and makes the next hit hurt more."
+            }
+          },
+          {
+            "id": "onslaughter-discoid",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Discoid",
+            "command": "Step into someone else's orb. Never touch your own.",
+            "see": "Orbs tied to four players float toward them",
+            "detail": "An orb that reaches its own player kills them. Somebody else has to run into it first. Tanks take the hits best, and the explosion also hurts anyone right beside it.",
+            "cues": ["sequence"],
+            "castActionIds": [5679],
+            "castBar": {
+              "abilityName": "Discoid",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "lodestone-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four players are tied to orbs that drift to them.",
+              "do": "Run from your own orb.",
+              "say": "Your own orb kills you, so someone else has to run into it first. No orb on you? Step into one of the others.",
+              "roles": {
+                "tank": {
+                  "do": "Run into the others’ orbs.",
+                  "say": "An orb that reaches its own player kills them, and you can take the hit best. If one is tied to you, leave that one alone."
+                }
+              }
+            }
+          },
+          {
+            "id": "onslaughter-perpetual-ray",
+            "type": "mechanic",
+            "placement": "reference",
+            "mechanicName": "Perpetual Ray",
+            "command": "Tanks swap right after Perpetual Ray.",
+            "see": "Onslaughter casts Perpetual Ray at his tank",
+            "detail": "It leaves Magic Vulnerability Up, and two Hydrothermal Missiles follow within about eight seconds. The other tank takes those.",
+            "cues": ["tankbuster"],
+            "castActionIds": [5936],
+            "castBar": {
+              "abilityName": "Perpetual Ray",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Onslaughter casts Perpetual Ray at the tank.",
+              "do": "The tanks swap after this hit.",
+              "say": "It makes the next missiles hurt the same tank much more, and two of them follow right away. Stand away from the tank, they splash.",
+              "roles": {
+                "tank": {
+                  "do": "Swap right after the hit.",
+                  "say": "It makes the next missiles hurt you much more, and two of them follow within eight seconds. The other tank takes those."
+                }
+              }
             }
           }
         ]
@@ -98,7 +185,7 @@
             "mechanicName": "Paired guardians",
             "command": "Tank the two guardians on separate sides.",
             "see": "Brawler and Vortexer become targetable together",
-            "detail": "Give each guardian its own tank and side so their attacks do not overlap the party. This also leaves room to react to Brawler's drill and cannon attacks.",
+            "detail": "Give each guardian its own tank and side so their attacks do not overlap the party. This also leaves room to react to Brawler's cannon attacks.",
             "cues": ["sequence"],
             "roleNotes": {
               "tank": "Keep your guardian faced away from the other tank and party."
@@ -108,22 +195,44 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ravens-reminders", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "Brawler and Vortexer drop in together.",
+              "do": "One tank each, on opposite sides.",
+              "say": "Their attacks get hard to handle when the two stand close together. Hit the one on your side and stay out from in front of it.",
+              "roles": {
+                "tank": {
+                  "do": "Take one and pull it to a side.",
+                  "say": "Keep it far from the other one, and turn it away from the party and the other tank."
+                }
+              }
             }
           },
           {
             "id": "brawler-double-blaster",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "Double Blaster",
-            "command": "Stack with the marked tank to share Double Blaster.",
-            "see": "Brawler uses Double Blaster on its tank",
-            "detail": "Single Blaster is for the tank alone; Double Blaster is shared damage. Healers should be ready for the hit while the tanks maintain their separate sides.",
+            "mechanicName": "Double Buster",
+            "command": "Two cannons: stack with the tank to share it.",
+            "see": "Brawler rises and puts two cannons on his arms",
+            "detail": "One cannon is Single Buster, for the tank alone; two cannons are Double Buster, a wide beam of shared damage. Healers should be ready for the hit while the tanks maintain their separate sides.",
             "cues": ["stack", "tankbuster"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["ravens-reminders", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "Brawler rises and puts cannons on his arms.",
+              "do": "Two cannons: stack. One: stay away.",
+              "say": "Two cannons shoot a wide beam at his tank that everyone has to share. One cannon is for the tank alone, so stay out of that line.",
+              "roles": {
+                "tank": {
+                  "do": "Brace. Two cannons: let them join you.",
+                  "say": "One cannon is for you alone, so aim it away from the others. With two, everyone stands with you to share the beam."
+                }
+              }
             }
           }
         ]
@@ -149,14 +258,45 @@
             "placement": "lead",
             "mechanicName": "High / Low Arithmeticks",
             "command": "Stand on the floor height opposite your debuff.",
-            "see": "You receive a red High or purple Low debuff",
+            "see": "You get the High or Low Arithmeticks debuff",
             "detail": "A High debuff needs the low floor and a Low debuff needs the high floor. Read your own debuff before moving; using the matching height deals heavy damage.",
             "cues": ["sequence"],
+            "castActionIds": [5952],
+            "castBar": {
+              "abilityName": "Height",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamer-escape", "ravens-reminders"]
+            },
+            "glance": {
+              "see": "You get High or Low Arithmeticks.",
+              "do": "High: go low. Low: go high.",
+              "say": "It’s the opposite of its name. On the wrong floor you take a hard hit and the next one hurts even more. Be there before Height ends."
+            }
+          },
+          {
+            "id": "swindler-enumeration",
+            "type": "mechanic",
+            "placement": "reference",
+            "mechanicName": "Enumeration",
+            "command": "As many players in the circle as it shows lights.",
+            "see": "A circle with two to four lights appears on a player",
+            "detail": "The number of lights is the number of players who have to stand in the circle, the marked one included. With too many or too few it hits hard and leaves Vulnerability Up.",
+            "cues": ["stack"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cactbot", "cgwiki", "ravens-reminders"]
+            },
+            "glance": {
+              "see": "A circle with lights over it is on a player.",
+              "do": "Count the lights. Fill the circle.",
+              "say": "That many players have to stand in it, with the marked one counted. One too many or too few and it hits hard."
             }
           }
         ]
@@ -186,15 +326,21 @@
             "see": "Brute Justice begins casting toward a party member",
             "detail": "The sustained frontal cone rapidly applies damage and Vulnerability Up. Move behind him rather than trying to sidestep through the cone.",
             "cues": ["cleave"],
+            "castActionIds": [5969],
             "castBar": {
               "abilityName": "Apocalyptic Ray",
-              "sourceIds": ["gamer-escape", "ravens-reminders"]
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamer-escape", "ravens-reminders", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "Brute Justice turns and casts Apocalyptic Ray.",
+              "do": "Get behind him.",
+              "say": "It keeps firing for five seconds over everything in front of him, and every hit makes the next one worse."
             }
           },
           {
@@ -206,6 +352,11 @@
             "see": "Brute Justice targets the main tank for Double Rocket Punch",
             "detail": "This is shared tank damage, not a solo buster. The off-tank joins the target in front while the rest of the party stays clear of the boss's facing direction.",
             "cues": ["stack", "tankbuster"],
+            "castActionIds": [5966],
+            "castBar": {
+              "abilityName": "Double Rocket Punch",
+              "sourceIds": ["bossmod"]
+            },
             "roleNotes": {
               "tank": "Use mitigation and stack together in front for the shared hit."
             },
@@ -214,6 +365,49 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamer-escape", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "Brute Justice casts Double Rocket Punch.",
+              "do": "Stay out from in front of him.",
+              "say": "The two tanks share this one. Fire comes out of his front a few seconds later, so don’t go there.",
+              "roles": {
+                "tank": {
+                  "do": "Both tanks stand together.",
+                  "say": "The hit is made for two. Use your cooldowns, and keep him turned away from the party for the fire that follows."
+                }
+              }
+            }
+          },
+          {
+            "id": "long-needle",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Long Needle",
+            "command": "Leave the circles, then stack on the marker.",
+            "see": "Circles appear under players and one player gets a stack marker",
+            "detail": "The circles under you hit hard and leave Vulnerability Up. Right after that the stack needs everyone except the main tank, because Flarethrower can hit in front of the boss at the same time.",
+            "cues": ["stack", "cleave"],
+            "castActionIds": [5972],
+            "castBar": {
+              "abilityName": "Long Needle",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Circles under players, a stack marker on one.",
+              "do": "Leave the circle, then stack.",
+              "say": "Stand together on the marker, but not in front of the boss. Fire can come out of his front at the same moment.",
+              "roles": {
+                "tank": {
+                  "do": "Boss on you? Stay out of the stack.",
+                  "say": "Fire from his front follows you and would hit everyone in the stack. Turn him away. The other tank stacks with the party."
+                }
+              }
             }
           },
           {
@@ -221,15 +415,25 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Super Jump",
-            "command": "Bait the jump away; everyone else stays clear.",
-            "see": "Brute Justice selects the farthest player for Super Jump",
-            "detail": "The landing is a heavy area attack. One player—commonly a tank—takes distance to bait it while the party avoids the landing zone.",
-            "cues": ["proximity"],
+            "command": "Marked: run from the group. Everyone else: stay clear.",
+            "see": "Brute Justice casts Super Jump at one player",
+            "detail": "The landing is a heavy area attack around the target. The target takes distance from the party, and everyone else avoids the landing zone.",
+            "cues": ["spread"],
+            "castActionIds": [5968],
+            "castBar": {
+              "abilityName": "Super Jump",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamer-escape", "ravens-reminders", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "Brute Justice casts Super Jump at a player.",
+              "do": "Get far away from his target.",
+              "say": "He lands on that player and hits everyone within ten yalms. If it’s you, run away from the group before he jumps."
             }
           },
           {
@@ -237,15 +441,29 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "J Kick",
-            "command": "Run away from the center before he lands.",
-            "see": "Brute Justice jumps away toward the arena center",
-            "detail": "J Kick deals proximity damage on landing. Spread from the landing point, then prepare for the individual guardians' familiar mechanics after he separates.",
-            "cues": ["proximity", "sequence"],
+            "command": "Big hit on everyone. Heal up and get ready.",
+            "see": "Brute Justice leaps up and comes down in the center",
+            "detail": "J Kick hits the whole party on landing. After the first one he separates into the individual guardians, with mines, missiles and their familiar mechanics at the same time.",
+            "cues": ["raidwide", "sequence"],
+            "castActionIds": [5952],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamer-escape", "ravens-reminders"]
+            },
+            "glance": {
+              "see": "Brute Justice leaps into the air.",
+              "do": "Big hit on everyone. Heal up.",
+              "say": "After the first time he splits into the five machines, with all their attacks at once. Watch for mines on the floor and for your High or Low.",
+              "cases": [
+                {
+                  "casts": [5952],
+                  "see": "Swindler casts Height.",
+                  "do": "High: go low. Low: go high.",
+                  "say": "It’s the opposite of your debuff’s name. Step around the mines on your way, and stay out of Onslaughter’s front."
+                }
+              ]
             }
           }
         ]
@@ -281,7 +499,7 @@
         "url": "https://ravensreminders.com/tldrguide/alexander-the-burden-of-the-son/",
         "kind": "article",
         "author": "Raven's Reminders",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "lodestone-guide",
@@ -289,7 +507,7 @@
         "url": "https://na.finalfantasyxiv.com/lodestone/character/11790367/blog/2802800",
         "kind": "community",
         "author": "Sad Senpai",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -299,6 +517,46 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Alexander - The Burden of the Son",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Burden_of_the_Son?oldid=1536719",
+        "kind": "wiki",
+        "revision": "oldid 1536719",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Alexander - The Burden of the Son",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Alexander - The Burden of the Son",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/raid/a8n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "na-finalfantasyxiv",
+        "title": "na.finalfantasyxiv.com: Alexander - The Burden of the Son",
+        "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/3939753/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cavendishquests-wordpress",
+        "title": "cavendishquests.wordpress.com: Alexander - The Burden of the Son",
+        "url": "https://cavendishquests.wordpress.com/instances/raids/alexander-normal/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

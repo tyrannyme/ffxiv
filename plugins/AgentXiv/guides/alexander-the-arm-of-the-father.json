@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,13 +50,23 @@
             "mechanicName": "Tornado adds",
             "command": "Kill lubricants before the edge · Stun Piston Mucilage",
             "see": "Small Gear and larger Piston Lubricants leave the central tornado",
-            "detail": "An add that reaches the electrified rim deals heavy raid damage. Piston Lubricants accelerate after Mucilage, so stun that cast to buy time; heal through the small death explosions.",
+            "detail": "An add that reaches the electrified rim deals heavy damage to everyone. Piston Lubricants accelerate after Mucilage, so stun that cast to buy time.",
             "cues": ["adds"],
+            "castActionIds": [4878],
+            "castBar": {
+              "abilityName": "Mucilage",
+              "sourceIds": ["game-data"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "lodestone-guide", "game-data"]
+            },
+            "glance": {
+              "see": "Small machines leave the tornado.",
+              "do": "Kill them before they reach the edge.",
+              "say": "Each one that gets to the edge hurts everyone. The bigger ones cast Mucilage and then rush out, so stun that cast."
             }
           },
           {
@@ -72,6 +83,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "lodestone-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "An orange tether ties a player to the tornado.",
+              "do": "Let a tank take the tether.",
+              "say": "It ends in a very hard hit around whoever holds it, which can kill anyone but a tank. Keep away from that tank.",
+              "roles": {
+                "tank": {
+                  "do": "Take the tether and stand alone.",
+                  "say": "It ends in a very hard hit on you and on everyone close by. Others can die to it."
+                }
+              }
             }
           },
           {
@@ -79,16 +102,51 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Ferrofluid",
-            "command": "Opposite signs: separate · Matching signs: meet centrally",
+            "command": "Opposite signs: run apart · Matching signs: meet",
             "see": "Two players receive red plus or blue minus signs",
-            "detail": "Opposite charges pull together; matching charges push apart. Use the center so the forced movement cannot send you into the damaging central pool or electrified rim.",
+            "detail": "Opposite charges pull together; matching charges push apart. Matching partners meet where the push can’t send them into a damaging pool or the electrified rim. Opposite partners who collide take damage and get Atrophy.",
             "cues": ["push"],
-            "castActionIds": [3858],
+            "castActionIds": [4858, 4870],
+            "castBar": {
+              "abilityName": "Ferrofluid",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "lodestone-guide", "game-data"]
+            },
+            "glance": {
+              "see": "You and another player get a plus or a minus.",
+              "do": "Same sign: meet. Different: run apart.",
+              "say": "Same signs push you away from each other, so keep clear floor behind you. Different signs pull you together, and it hurts if you collide."
+            }
+          },
+          {
+            "id": "living-liquid-wash-away",
+            "type": "mechanic",
+            "placement": "reference",
+            "mechanicName": "Wash Away",
+            "command": "Stand in the middle before the push.",
+            "see": "The hand casts Wash Away",
+            "detail": "Everyone is thrown a long way. From the middle you stay on safe floor; from anywhere else you can end up in the electrified rim, which stuns you and keeps hurting you.",
+            "cues": ["knockback"],
+            "castActionIds": [4863],
+            "castBar": {
+              "abilityName": "Wash Away",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The big hand casts Wash Away.",
+              "do": "Stand in the middle.",
+              "say": "It throws everyone a long way. From anywhere but the middle you can land in the electric edge, which stuns you and keeps hurting you."
             }
           },
           {
@@ -108,6 +166,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "The hand splits in two.",
+              "do": "Stay out from in front of both hands.",
+              "say": "Both keep hitting everything in front of them, and each hit makes the next one hurt more.",
+              "roles": {
+                "tank": {
+                  "do": "One hand each, turned away.",
+                  "say": "Point them away from the party and from each other. Each hit you take makes the next one hurt more."
+                }
+              }
             }
           }
         ]
@@ -117,10 +186,10 @@
       {
         "id": "cgwiki",
         "title": "Alexander - The Arm of the Father",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Arm_of_the_Father",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Arm_of_the_Father?oldid=1335429",
         "kind": "wiki",
         "revision": "oldid 1335429",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
@@ -135,7 +204,7 @@
         "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/3939753/",
         "kind": "community",
         "author": "Tiercel Noire",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -144,6 +213,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Alexander - The Arm of the Father",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid/A3NLivingLiquid/A3NLivingLiquid.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Alexander - The Arm of the Father",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/raid/a3n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cavendishquests-wordpress",
+        "title": "cavendishquests.wordpress.com: Alexander - The Arm of the Father",
+        "url": "https://cavendishquests.wordpress.com/instances/raids/alexander-normal/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

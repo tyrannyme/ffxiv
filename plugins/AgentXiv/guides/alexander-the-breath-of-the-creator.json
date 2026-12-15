@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -47,15 +48,25 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Button traps",
-            "command": "North: center · Middle: between buttons · South: leave tiles",
+            "command": "Stand in the middle row, between two buttons.",
             "see": "Lamebrix jumps onto one of the three central buttons",
-            "detail": "The north button fires along the outside, the middle drops balls onto the buttons, and the south button raises binding spikes. Avoid the electrified east and west tiles throughout.",
+            "detail": "The north button fires along the outside, the middle drops balls onto the buttons, and the south button raises spikes that bind everyone. Don’t step on a button yourself. Avoid the electrified east and west tiles throughout.",
             "cues": ["lane"],
+            "castActionIds": [6832, 6833],
+            "castBar": {
+              "abilityName": "Trap",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "lodestone-guide", "cavendish"]
+            },
+            "glance": {
+              "see": "Lamebrix jumps on a button in the floor.",
+              "do": "Middle row, between two buttons.",
+              "say": "That spot is safe from both of his traps. The arrows fly along the sides, and the weights drop on the buttons. Never step on a button yourself."
             }
           },
           {
@@ -67,11 +78,47 @@
             "see": "A green ring or red arrow appears above Lamebrix",
             "detail": "The green tell is a large donut, while the red tell is a point-blank circle. Move promptly; the arena's electric edges leave little recovery room.",
             "cues": ["donut"],
+            "castActionIds": [6807],
+            "castBar": {
+              "abilityName": "Single Charge",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "lodestone-guide", "cavendish"]
+            },
+            "glance": {
+              "see": "A green ring or a red arrow shows over Lamebrix.",
+              "do": "Green: get close. Red: get away.",
+              "say": "Green hits everything except right next to him. Red hits everything close to him. Run along the platform, not into the electric sides."
+            }
+          },
+          {
+            "id": "lamebrix-steam-roller",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Steam Roller",
+            "command": "Kill the steamroller before it reaches Lamebrix.",
+            "see": "Lamebrix jumps to one end and a steamroller comes from the other",
+            "detail": "The Gobpress covers the whole width of the platform and pushes forward again and again. Stay out from in front of it and destroy it before it runs out of floor.",
+            "cues": ["adds"],
+            "castActionIds": [6857, 6836],
+            "castBar": {
+              "abilityName": "Steam Roller",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A steamroller comes over the platform.",
+              "do": "Kill the steamroller.",
+              "say": "It is as wide as the floor and moves up again and again. Stay well ahead of it, and destroy it before it reaches Lamebrix."
             }
           },
           {
@@ -81,13 +128,44 @@
             "mechanicName": "Prey tether",
             "command": "Tethered: run from Lamebrix · Everyone else clear the line",
             "see": "A spiky Prey tether marks one player",
-            "detail": "The follow-up is a damaging line with proximity damage. The marked player takes it away from the boss and party; nobody intercepts it.",
+            "detail": "The follow-up is a damaging line that hurts less from far away. The marked player takes it away from the boss and party. Only a tank may step into the line to take the hit.",
             "cues": ["proximity"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "cavendish"]
+            },
+            "glance": {
+              "see": "A spiky tether ties one player to Lamebrix.",
+              "do": "Stay out of the tether’s line.",
+              "say": "A hard hit flies along that line. If the tether is on you, run far away from him, because it hurts less from there."
+            }
+          },
+          {
+            "id": "lamebrix-bomb-toss",
+            "type": "mechanic",
+            "placement": "reference",
+            "mechanicName": "Bomb Toss",
+            "command": "Stack on the marked player.",
+            "see": "A stack marker appears on one player",
+            "detail": "Lamebrix throws a bomb at the marked player, and the hit is shared by everyone who stands together there.",
+            "cues": ["stack"],
+            "castActionIds": [6862],
+            "castBar": {
+              "abilityName": "Bomb Toss",
+              "sourceIds": ["cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "A stack marker on one player.",
+              "do": "Stand together on the marker.",
+              "say": "The bomb’s damage is shared, so everyone stands close to that player."
             }
           }
         ]
@@ -97,10 +175,10 @@
       {
         "id": "cgwiki",
         "title": "Alexander - The Breath of the Creator",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Breath_of_the_Creator",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Breath_of_the_Creator?oldid=1593042",
         "kind": "wiki",
-        "revision": "oldid 1335433",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1593042",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "lodestone-guide",
@@ -109,7 +187,7 @@
         "kind": "community",
         "author": "Tiercel Noire",
         "revision": "3939753",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cavendish",
@@ -117,7 +195,7 @@
         "url": "https://cavendishquests.wordpress.com/instances/raids/alexander-normal/",
         "kind": "community",
         "author": "Cavendish Quests",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -126,6 +204,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Alexander - The Breath of the Creator",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid/A10NLamebrix/A10NLamebrix.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Alexander - The Breath of the Creator",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/raid/a10n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

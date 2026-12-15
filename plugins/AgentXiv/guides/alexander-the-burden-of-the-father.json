@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -56,6 +57,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivguild", "game-revolution"]
+            },
+            "glance": {
+              "see": "Two legs can be attacked, the core can’t.",
+              "do": "Everyone on the same leg.",
+              "say": "When one leg dies the other heals to full, so split damage is wasted. After each leg the core is open for a short time. Save your burst for it."
             }
           },
           {
@@ -67,6 +73,11 @@
             "see": "A player gains a blue overhead orb and edge orbs travel toward them",
             "detail": "Run into an orb to detonate it before it reaches the marked player. The blast splashes nearby players, so share the pickups instead of letting one player take every hit.",
             "cues": ["sequence", "spread"],
+            "castActionIds": [3937],
+            "castBar": {
+              "abilityName": "Discoid",
+              "sourceIds": ["bossmod"]
+            },
             "roleNotes": {
               "tank": "Use mitigation while taking extra orb hits, especially if the active tank is low.",
               "healer": "Prepare for repeated splash damage as the party intercepts orbs."
@@ -76,6 +87,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivguild", "game-revolution"]
+            },
+            "glance": {
+              "see": "Orbs float from the edge toward one player.",
+              "do": "Run into an orb before it gets there.",
+              "say": "Each one explodes around you. One or two are fine, but don’t let one player take them all.",
+              "roles": {
+                "tank": {
+                  "do": "Take most of the orbs.",
+                  "say": "Run into them one after the other, away from the others, because each one explodes around you. Use your cooldowns."
+                }
+              }
             }
           },
           {
@@ -92,6 +114,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "game-revolution"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three Jagd Dolls appear at the edge.",
+              "do": "Kill the dolls, and keep them apart.",
+              "say": "They keep hitting everyone near them and leave a stack each time. Four stacks kill you, so never stand near two dolls."
             }
           },
           {
@@ -99,10 +127,15 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Quarantine",
-            "command": "Kill the add fast. Do not die in quarantine.",
+            "command": "Pulled in? Kill the add fast. No healer is with you.",
             "see": "The off-tank and a DPS are pulled through a pipe into a side room",
-            "detail": "The isolated pair must defeat its add to return. A death in the side room cannot be raised, so enter topped up and use personal mitigation.",
+            "detail": "The isolated pair must defeat its Panzer Doll to return. They are cut off from the party, so enter topped up and use personal mitigation.",
             "cues": ["adds"],
+            "castActionIds": [3938],
+            "castBar": {
+              "abilityName": "Emergency Quarantine",
+              "sourceIds": ["bossmod"]
+            },
             "roleNotes": {
               "tank": "Be ready to take the isolated add and use cooldowns without outside healing.",
               "healer": "Top the selected players before they are pulled away; they have no healer with them."
@@ -112,6 +145,52 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivguild", "game-revolution"]
+            },
+            "glance": {
+              "see": "Two players are pulled into a side room.",
+              "do": "In there? Kill the Panzer Doll fast.",
+              "say": "It takes the second tank and a damage dealer. You have no healer in there, and you only come back when the doll is dead.",
+              "roles": {
+                "healer": {
+                  "do": "Fill up the two before they leave.",
+                  "say": "It takes the second tank and a damage dealer, and you can’t heal them in there until they come back."
+                }
+              }
+            }
+          },
+          {
+            "id": "manipulator-laser-tethers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Carnage",
+            "command": "Take one laser line each. Never two.",
+            "see": "Three small machines tie orange lines to a player",
+            "detail": "Each line becomes a hit around whoever holds it. Others step into the lines so that nobody takes more than one. In the last phase Carnage Zero hits random players the same way, so keep your distance from each other.",
+            "cues": ["spread"],
+            "castActionIds": [3939, 3934],
+            "castBar": {
+              "abilityName": "Carnage",
+              "alternateAbilityNames": ["Carnage Zero"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Orange lines point at a player.",
+              "do": "Step into one line. Only one.",
+              "say": "Each line is a hard hit around the one who holds it. If all of them are on you, stand still so that others can take some.",
+              "cases": [
+                {
+                  "casts": [3934],
+                  "see": "The Manipulator casts Carnage Zero.",
+                  "do": "Spread out.",
+                  "say": "Lasers hit random players and everyone close to them, so don’t stand near anyone."
+                }
+              ]
             }
           },
           {
@@ -123,11 +202,28 @@
             "see": "Each healer receives a red or blue hammer-shaped debuff",
             "detail": "The two healers exchanging stacks by touching is fatal. Give each healer a separate side of the arena and leave them room during the final phase.",
             "cues": ["spread"],
+            "castActionIds": [5053, 5054],
+            "castBar": {
+              "abilityName": "Judgment Nisi",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivguild", "lodestone-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "One healer gets a red mark, the other a blue one.",
+              "do": "Keep away from both healers.",
+              "say": "If red and blue touch, it kills. The marks hurt the healers until they run out, so give each one a side of the room.",
+              "roles": {
+                "healer": {
+                  "do": "Stay far away from the other healer.",
+                  "say": "If red and blue touch, it kills you both. The mark keeps hurting you until it runs out, so heal yourself too."
+                }
+              }
             }
           }
         ]
@@ -153,9 +249,10 @@
       {
         "id": "cgwiki",
         "title": "Alexander - The Burden of the Father",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Burden_of_the_Father",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Burden_of_the_Father?oldid=1335435",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1335435"
       },
       {
         "id": "ffxivguild",
@@ -163,7 +260,7 @@
         "url": "https://ffxivguild.com/ffxiv-alexander-normal-quick-strategy-guide/",
         "kind": "article",
         "author": "FFXIV Guild",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-revolution",
@@ -180,6 +277,29 @@
         "kind": "community",
         "author": "Tiercel Noire",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Alexander - The Burden of the Father",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid/A4NManipulator/A4NManipulator.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "na-finalfantasyxiv",
+        "title": "na.finalfantasyxiv.com: Alexander - The Burden of the Father",
+        "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/3939753/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cavendishquests-wordpress",
+        "title": "cavendishquests.wordpress.com: Alexander - The Burden of the Father",
+        "url": "https://cavendishquests.wordpress.com/instances/raids/alexander-normal/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

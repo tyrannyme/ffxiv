@@ -47,6 +47,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "cgwiki"]
+            },
+            "glance": {
+              "see": "A Warballoon docks at one of the outer platforms.",
+              "do": "Watch the platforms for more enemies.",
+              "say": "The balloons keep coming while you clear the area, and each one can make the fight bigger."
             }
           }
         ]
@@ -81,6 +86,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "bossmod"]
+            },
+            "glance": {
+              "see": "Airstones are tied to Nuzal or to the turret.",
+              "do": "Kill the Airstones, then the turret.",
+              "say": "Whatever they are tied to can’t be hurt. While Nuzal is in the air he keeps hitting everyone, so bring the turret down fast."
             }
           },
           {
@@ -90,13 +100,23 @@
             "mechanicName": "Landing sequence",
             "command": "Stand directly under Nuzal during the turret blast.",
             "see": "The defeated Floating Turret begins its final blast",
-            "detail": "The blast launches the party upward and brings the airborne boss down. Missing the space under Nuzal repeats the air phase.",
+            "detail": "The blast launches the party upward, and players under the airborne boss knock him down. If nobody is under him, he can stay in the air.",
             "cues": ["sequence"],
+            "castActionIds": [6604],
+            "castBar": {
+              "abilityName": "Hot Blast",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "bossmod"]
+            },
+            "glance": {
+              "see": "The beaten turret casts Hot Blast.",
+              "do": "Stand right under Nuzal.",
+              "say": "The blast throws everyone up, and whoever is under him knocks him out of the sky. If nobody is, he can stay up and keep hitting everyone."
             }
           }
         ]
@@ -136,6 +156,59 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["action-sheet", "cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Dotoli goes to the middle and casts On High.",
+              "do": "Back against a wall with no whirlwind.",
+              "say": "The push is longer than the floor. Only a wall stops you, and everywhere else you land in the spikes."
+            }
+          },
+          {
+            "id": "dotoli-ciloc-swiftfeather",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Swiftfeather",
+            "command": "Stay out from in front of Dotoli.",
+            "see": "Dotoli casts Swiftfeather",
+            "detail": "Swiftfeather speeds her up, so the On Low that follows about two seconds later comes almost at once. It is a wide cone in front of her that hurts the tank and can kill anyone else.",
+            "cues": ["cleave", "tankbuster"],
+            "castActionIds": [6609, 6606],
+            "castBar": {
+              "abilityName": "Swiftfeather",
+              "alternateAbilityNames": ["On Low"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Dotoli casts Swiftfeather.",
+              "do": "Stay out from in front of her.",
+              "say": "A wide cone comes about two seconds later, almost without warning. It can kill anyone who isn’t the tank.",
+              "roles": {
+                "tank": {
+                  "do": "Turn her away and brace.",
+                  "say": "On Low comes right after this, too fast to dodge. Keep the others out from in front of her."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [6606],
+                  "see": "Dotoli casts On Low.",
+                  "do": "Get out from in front of her.",
+                  "say": "It hits everything in a wide cone in front of her, and it can kill anyone who isn’t the tank.",
+                  "roles": {
+                    "tank": {
+                      "do": "Keep her turned away.",
+                      "say": "It hits everything in a wide cone in front of her. The others must not stand there."
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -165,11 +238,36 @@
             "see": "Hawk resolves into a party stack or personal circle markers",
             "detail": "The stack is shared by the party. Personal circles hit nearby players, so give each other room until they resolve.",
             "cues": ["stack", "spread"],
+            "castActionIds": [6614, 6618, 6616],
+            "castBar": {
+              "abilityName": "Hawk",
+              "alternateAbilityNames": ["Bill", "Ingurgitate"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Tozol casts Hawk and his birds fly in.",
+              "do": "Watch which marker comes.",
+              "say": "A circle on you means stay away from the others. A stack marker on someone means everyone stands together.",
+              "cases": [
+                {
+                  "casts": [6618],
+                  "see": "Green circles on players.",
+                  "do": "Keep your circle off the others.",
+                  "say": "Two circles on one player hurt twice. When Garuda is there too, spread out without stepping into her marked floor."
+                },
+                {
+                  "casts": [6616],
+                  "see": "A stack marker on one player.",
+                  "do": "Stand together on the marker.",
+                  "say": "It is one big hit that the whole party has to share."
+                }
+              ]
             }
           }
         ]
@@ -202,33 +300,43 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Xelphatol modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Heavensward/Dungeon/D15Xelphatol",
+        "title": "BossMod: Xelphatol",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Dungeon/D15Xelphatol",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Xelphatol",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Xelphatol",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Xelphatol?oldid=1599359",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599359"
       },
       {
         "id": "pocket-guide",
         "title": "Xelphatol (Normal)",
         "url": "https://ffxiv.guide/hw/xelphatol",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
         "title": "Xelphatol - Dungeon Guide",
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/xelphatol",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Xelphatol",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/dungeon/xelphatol.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

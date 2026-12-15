@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -56,6 +57,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "gamer-escape", "ravens-reminders"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You are thrown into a colored cage.",
+              "do": "Do what your cage’s color needs.",
+              "say": "Red: don’t move or act while the others break the lock. Purple: kill Alarum or you die. White: stay off the walls. Green: stand in the gas."
+            }
+          },
+          {
+            "id": "quickthinx-zoomdoom",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Zoomdoom",
+            "command": "Move away from the player with the target marker.",
+            "see": "Quickthinx casts Zoomdoom and a player gets a target marker",
+            "detail": "He flies up, comes down on the marked player, stuns everyone close by, and throws whoever he grabs into a cage. Keep your distance so that only one player is taken.",
+            "cues": ["spread"],
+            "castActionIds": [5566],
+            "castBar": {
+              "abilityName": "Zoomdoom",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Quickthinx flies up and a player gets a target.",
+              "do": "Get away from the marked player.",
+              "say": "He lands on them, stuns everyone close by and throws whoever he grabs into a cage. If it’s you, stand alone and get ready for your cage."
             }
           },
           {
@@ -63,15 +96,25 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Panzer-Doll and Sturm-Doll",
-            "command": "Kill both dolls before they self-destruct.",
+            "command": "Kill both dolls. Stop Sturm-Doll's Kugelblitz.",
             "see": "Panzer-Doll and Sturm-Doll spawn during cages",
-            "detail": "Their self-destruction is heavy raidwide damage. Stop Sturm-Doll's Kugelblitz when possible to reduce the incoming damage while the group handles the cage.",
+            "detail": "Sturm-Doll's Kugelblitz hits the whole party. Stop it when possible to reduce the incoming damage while the group handles the cage, and kill both dolls quickly.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [5815],
+            "castBar": {
+              "abilityName": "Kugelblitz",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "A Panzer-Doll and a Sturm-Doll appear.",
+              "do": "Kill both dolls. Stop Kugelblitz.",
+              "say": "Sturm-Doll’s Kugelblitz hits everyone, so stun or interrupt it. Break the Padlock at the red cage first if someone is in there."
             }
           },
           {
@@ -81,8 +124,13 @@
             "mechanicName": "True Heart",
             "command": "Kill True Heart before it reaches Quickthinx.",
             "see": "Shanoa releases a floating True Heart toward the boss",
-            "detail": "A heart that reaches Quickthinx gives him a large heal and stacking damage increase. Tanks keep the boss away from it while everyone burns the heart.",
+            "detail": "A heart that reaches Quickthinx gives him a stacking damage increase. Tanks keep the boss away from it while everyone burns the heart.",
             "cues": ["adds"],
+            "castActionIds": [5612],
+            "castBar": {
+              "abilityName": "Undying Affection",
+              "sourceIds": ["bossmod"]
+            },
             "roleNotes": {
               "tank": "Keep Quickthinx away from the incoming True Heart."
             },
@@ -91,6 +139,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "gamer-escape", "ravens-reminders"]
+            },
+            "glance": {
+              "see": "The cat Shanoa lets out a heart that drifts to the boss.",
+              "do": "Kill the True Heart first.",
+              "say": "If it reaches Quickthinx he gets stronger and hits harder. Drop everything else until it is gone.",
+              "roles": {
+                "tank": {
+                  "do": "Pull the boss away from the heart.",
+                  "say": "If it reaches him he gets stronger and hits harder. The longer its way, the more time there is to kill it."
+                }
+              }
             }
           }
         ]
@@ -100,9 +159,10 @@
       {
         "id": "console-games-wiki",
         "title": "Alexander - The Arm of the Son",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Arm_of_the_Son",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Arm_of_the_Son?oldid=1536620",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1536620"
       },
       {
         "id": "gamer-escape",
@@ -117,7 +177,7 @@
         "url": "https://ravensreminders.com/tldrguide/alexander-the-arm-of-the-son/",
         "kind": "article",
         "author": "Raven's Reminders",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -134,6 +194,29 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Alexander - The Arm of the Son",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid/A7NQuickthinx/A7NQuickthinx.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "na-finalfantasyxiv",
+        "title": "na.finalfantasyxiv.com: Alexander - The Arm of the Son",
+        "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/3939753/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cavendishquests-wordpress",
+        "title": "cavendishquests.wordpress.com: Alexander - The Arm of the Son",
+        "url": "https://cavendishquests.wordpress.com/instances/raids/alexander-normal/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
