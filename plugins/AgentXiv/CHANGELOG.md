@@ -24,13 +24,14 @@
 - Ask about the weather in any zone, gathering nodes that come and go, the next ocean fishing boats, and when a fish bites.
 - It sees what you have left today and this week, such as roulettes, custom deliveries and Wondrous Tails. So ask it what to do in the next half hour.
 - Ask for the best gear for your job, with materia and food, for the current patch or for an ultimate. It says what of it you already have.
+- Times in an answer count down, and stay right when you read them later.
 - Places in an answer have a small pin. Point at one to see it on a map, and press it to put your map's flag there.
 - An item you should get comes as a card: its picture, what you wear now, what it costs, how much of that you have, who has it and where on the map. One button puts a pin there. If you're already there, it says so.
 - An answer about a place can have a button that teleports you to the nearest aetheryte, for the game's normal price. Only you can press it.
 - Ask for a better weapon or any other piece of gear: it finds the next one for your job and level that you can pay for now, in a few seconds.
 - It sees the stats you put on your relic weapon, so it knows when your gear is already the best.
 - A beastmaster's average item level counts the shield.
-- Ask it to organize your inventory in your own words, such as "put the raid stuff in the corner". It only moves things, and one button puts them back.
+- Ask it to organize your inventory in your own words, such as "put the raid stuff in the corner". It only moves things. A card shows your bags before and after, and one button puts everything back.
 - Ask it to make room in your armoury chest, or to store the weapons you don't need. Tell it which ultimates you do, and it keeps what those and your other jobs need, says why, and asks before anything leaves. It remembers what you say about your items.
 - Started a new job? Ask it to put on the best gear you have.
 - It no longer talks to people in the game or presses Yes for you. It still targets, emotes and changes your gear set when you ask, but never targets in a fight, or changes gear in a fight or a duty. Emotes don't write a line in the chat, and a gear set with a missing piece stays off.

@@ -12,6 +12,7 @@ import { finishedLength, useFinishedText } from "@/lib/finished-text";
 import { removeAppLinks } from "@/lib/places";
 import { cn } from "@/lib/utils";
 import { AgentTurnActivity, AgentWorkingIndicator } from "./agent-turn-activity";
+import { BagsCard } from "./bags-card";
 import { PictureButton } from "./picture-viewer";
 import { PlacesInAnswer } from "./place-link";
 import { CopyButton, MessageTime, UserMessage } from "./user-message";
@@ -34,6 +35,8 @@ export const AgentMessage = memo(function AgentMessage(props: AgentMessageProps)
 
 function AnswerMessage({ canRegenerate, message, onAnswer, onRegenerate }: AgentMessageProps) {
   const isStreaming = message.state === "running";
+  // The player was here when it was written.
+  const [wasStreaming] = useState(isStreaming);
   const answerIndex = findAnswer(message.parts, isStreaming);
   const beforeQuestion = findTextBeforeQuestion(message.parts);
   const isWork = (part: MessagePart, index: number) =>
@@ -94,6 +97,12 @@ function AnswerMessage({ canRegenerate, message, onAnswer, onRegenerate }: Agent
                 ) : null,
               )
             : null}
+          {isStreaming
+            ? null
+            : message.parts.map((part) => {
+                const change = part.type === "dynamic-tool" ? readChange(part) : undefined;
+                return change ? <BagsCard id={change} isNew={wasStreaming} key={change} /> : null;
+              })}
           {message.sources && !isStreaming && copyText ? (
             <Sources sources={message.sources} />
           ) : null}
@@ -314,8 +323,15 @@ function Choices({
 }
 
 /** What a tool is doing, and what it has done. */
+/** The ID of what it changed in the player's bags. */
+function readChange({ output }: ToolPart): string | undefined {
+  const { facts } = (output ?? {}) as { facts?: { change?: unknown } };
+  return typeof facts?.change === "string" ? facts.change : undefined;
+}
+
 const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: string]>> = {
   ingame_achievement: ["Checking achievements", "Checked achievements"],
+  ingame_equip_items: ["Putting gear on", "Put gear on"],
   ingame_emote: ["Using an emote", "Emotes"],
   ingame_gearset: ["Checking gearsets", "Gearsets"],
   ingame_get_aetherytes: ["Checking aetherytes", "Checked aetherytes"],
@@ -327,7 +343,7 @@ const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: stri
   ingame_get_events: ["Checking what happened", "Checked what happened"],
   ingame_get_examine: ["Looking at their gear", "Looked at their gear"],
   ingame_get_fates: ["Looking for FATEs", "Looked for FATEs"],
-  ingame_get_inventory: ["Looking in your bags", "Looked in your bags"],
+  ingame_get_inventory: ["Looking through your bags", "Looked through your bags"],
   ingame_get_nearby: ["Looking around you", "Looked around you"],
   ingame_get_open_tasks: ["Checking what you have left", "Checked what you have left"],
   ingame_get_party: ["Looking at your party", "Looked at your party"],
@@ -338,6 +354,10 @@ const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: stri
   ingame_get_world: ["Checking time and weather", "Checked time and weather"],
   ingame_interact: ["Interacting", "Interacted"],
   ingame_map_flag: ["Using your map", "Used your map"],
+  ingame_note_items: ["Remembering that", "Remembered that"],
+  ingame_organize_items: ["Moving items", "Moved items"],
+  ingame_plan_armoury: ["Checking what you still need", "Checked what you still need"],
+  ingame_put_items_back: ["Putting it back", "Put it back"],
   ingame_quest: ["Checking your quests", "Checked your quests"],
   ingame_screenshot: ["Looking at your game", "Looked at your game"],
   ingame_social: ["Checking your friends", "Checked your friends"],
