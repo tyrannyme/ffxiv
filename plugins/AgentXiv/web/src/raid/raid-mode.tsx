@@ -10,6 +10,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { APP_NAME } from "@/lib/app-name";
+import { readError } from "@/lib/api";
 import { navigate, useSearch } from "@/lib/router";
 import { guideSections } from "./authoring";
 import { DutyClearConfetti } from "./confetti";
@@ -32,8 +33,7 @@ const raidHref = (duty: number, boss?: string) =>
 export const RAID_ICON = "/game/icon/61802.png";
 const OPENED_RUN_KEY = "agent-xiv:raid-opened-run";
 
-const showError = (error: unknown) =>
-  void toast.error(error instanceof Error ? error.message : "That didn’t work. Try again.");
+const showError = (error: unknown) => void toast.error(readError(error));
 
 export function RaidMode({ chatHref }: Readonly<{ chatHref: string }>) {
   const search = useSearch();
@@ -134,8 +134,8 @@ export function RaidMode({ chatHref }: Readonly<{ chatHref: string }>) {
 
       {!duties && failed ? (
         <Frame {...around}>
-          <Plain title="Agent XIV isn’t running.">
-            Start the game, and this page goes on by itself.
+          <Plain title="Start the game.">
+            This page wakes up by itself and is there before your first pull.
           </Plain>
         </Frame>
       ) : !duties || !asked || (visible && !guide) ? (
@@ -163,7 +163,7 @@ export function RaidMode({ chatHref }: Readonly<{ chatHref: string }>) {
                 Show it
               </button>
             }
-            title="You haven’t cleared this one."
+            title="This one’s still new to you."
           >
             The guide gives away its name, its bosses and what they do.
           </Plain>
@@ -227,7 +227,7 @@ function Fighting({
           }
           picture={picture}
           title={
-            fight.bossIndex > 0 ? "The next boss is a surprise." : "You haven’t cleared this one."
+            fight.bossIndex > 0 ? "The next boss is a surprise." : "This one’s still new to you."
           }
         >
           This page stays quiet about it until you pull. Then it tells you what to do.

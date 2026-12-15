@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
-import type { AgentSettings, Message, Model, Usage } from "@/lib/api";
+import { type AgentSettings, type Message, type Model, readError, type Usage } from "@/lib/api";
 import { ACCEPTED_FILES, chooseFiles, type DraftFile, takeScreenshot } from "@/lib/draft-files";
 import { type HistoryPosition, stepHistory } from "@/lib/message-history";
 import { AgentSettingsPicker } from "./agent-settings-picker";
@@ -19,6 +19,7 @@ import { ComposerFiles } from "./composer-files";
 import { ContextUsage } from "./context-usage";
 import { FileDrop } from "./file-drop";
 import { SendButton, useStop } from "./send-button";
+import { useAgentName } from "./use-agent-name";
 import { EMPTY_DRAFT, useDraft } from "./use-draft";
 import type { Outgoing } from "./use-sending";
 import { useTypeAnywhere } from "./use-type-anywhere";
@@ -60,6 +61,7 @@ export const Composer = memo(function Composer({
   settings: AgentSettings;
   usage?: Usage;
 }>) {
+  const agentName = useAgentName();
   const { change, draft, latest } = useDraft(draftKey, editing);
   const { files, text } = draft;
   const [isFocused, setIsFocused] = useState(false);
@@ -96,7 +98,7 @@ export const Composer = memo(function Composer({
       const canReturn = !editing && current.text === "" && current.files.length === 0;
       if (canReturn) change(draft);
       toast.error(
-        error instanceof Error ? error.message : "That didn’t work. Try again.",
+        readError(error),
         // It can't go back over what the player has written since, so they can take it with them.
         canReturn || !message.text
           ? undefined
@@ -173,7 +175,7 @@ export const Composer = memo(function Composer({
         >
           <ComposerFiles files={files} onRemove={removeFile} />
           <textarea
-            aria-label="Message Agent XIV"
+            aria-label={`Message ${agentName ?? "Agent XIV"}`}
             autoComplete="off"
             className="block field-sizing-content max-h-52 min-h-14 w-full resize-none bg-transparent px-4 pt-3.5 pb-1 text-lg leading-7 outline-none placeholder:text-muted-foreground"
             name="message"

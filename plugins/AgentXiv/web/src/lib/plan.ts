@@ -3,6 +3,7 @@ export type PlanItem = {
   name: string;
   picture: string;
   hq?: boolean;
+  amount?: number;
   itemLevel?: number;
   /** A few words on why it's in its group. */
   reason?: string;
@@ -11,12 +12,13 @@ export type PlanItem = {
   /** The gear sets that won't find it where it goes. */
   sets?: string[];
 };
-export type PlanGroup = { kind: "goes" | "noRoom" | "unsure"; items: PlanItem[] };
+/** `makesRoom` goes the other way, out of a place that is too full. */
+export type PlanGroup = { kind: "goes" | "makesRoom" | "noRoom" | "unsure"; items: PlanItem[] };
 /** What the AI would like to move, from `/api/inventory/plans/…`. Nothing has moved yet. */
 export type Plan = {
   id: string;
   to: string;
-  /** How many fit in there. */
+  /** How many fit in there now. */
   free: number;
   groups: (PlanGroup | { kind: "stays"; count: number })[];
   /** Why it can't be done now. */
@@ -28,11 +30,23 @@ export type Plan = {
 export const groupsOf = (plan: Plan) =>
   plan.groups.filter((group): group is PlanGroup => group.kind !== "stays");
 
+/** What goes there, what makes room for it, and how many more fit. */
+export function readChosen(plan: Plan, chosen: ReadonlySet<string>) {
+  const lit = (isWanted: (group: PlanGroup) => boolean) =>
+    groupsOf(plan)
+      .filter(isWanted)
+      .flatMap((group) => group.items)
+      .filter((item) => chosen.has(item.id));
+  const makesRoom = lit((group) => group.kind === "makesRoom");
+  const going = lit((group) => group.kind !== "makesRoom");
+  return { going, makesRoom, room: plan.free + makesRoom.length - going.length };
+}
+
 /** Takes one out or adds it, or says that there is no room for it. */
-export function toggle(chosen: ReadonlySet<string>, id: string, free: number) {
+export function toggle(plan: Plan, chosen: ReadonlySet<string>, id: string) {
   const next = new Set(chosen);
-  if (next.delete(id)) return next;
-  return next.size < free ? next.add(id) : undefined;
+  if (!next.delete(id)) next.add(id);
+  return readChosen(plan, next).room < 0 ? undefined : next;
 }
 
 const list = new Intl.ListFormat("en", { type: "conjunction" });

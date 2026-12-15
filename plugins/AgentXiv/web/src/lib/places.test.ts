@@ -84,6 +84,12 @@ void test("an address finds its zone, and a made-up one doesn't", () => {
   assert.equal(readFlag("/flag/Nowhere/9.1/8", zones), "unknown");
   assert.equal(readFlag("/flag/Mist", zones), "unknown");
   assert.equal(readFlag("/item/5", zones), undefined);
+  const pier = new Zones(["Wolves' Den Pier"]);
+  assert.deepEqual(readFlag("/flag/Wolves%27%20Den%20Pier/4.4/6.0", pier), {
+    x: 4.4,
+    y: 6,
+    zone: "Wolves' Den Pier",
+  });
 });
 
 void test("copying leaves the plain words", () => {

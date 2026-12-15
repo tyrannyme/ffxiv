@@ -16,11 +16,11 @@ export function chooseFiles(
   let problem: string | undefined;
   for (const file of files) {
     const mediaType = readMediaType(file);
-    if (!mediaType) problem = `It can read pictures, PDFs and text, but not “${file.name}”.`;
+    if (!mediaType) problem = `“${file.name}” won’t open here. Pictures, PDFs and text do.`;
     else if (file.size > MAX_MEGABYTES * 1024 * 1024)
-      problem = `“${file.name}” is larger than ${MAX_MEGABYTES} MB.`;
+      problem = `“${file.name}” is too big. Up to ${MAX_MEGABYTES} MB fits.`;
     else if (already + added.length >= MAX_FILES)
-      problem = `You can send ${MAX_FILES} files with one message.`;
+      problem = `${MAX_FILES} files fit in one message. Send the rest with the next.`;
     else
       added.push({
         file,
@@ -58,7 +58,7 @@ function readAsDataUrl(file: Blob, name: string, mediaType: string): Promise<str
       resolve(`data:${mediaType}${data.slice(data.indexOf(";base64,"))}`);
     });
     reader.addEventListener("error", () =>
-      reject(new Error(`“${name}” can’t be read. Add it again.`)),
+      reject(new Error(`“${name}” got lost on the way. Add it once more.`)),
     );
     reader.readAsDataURL(file);
   });

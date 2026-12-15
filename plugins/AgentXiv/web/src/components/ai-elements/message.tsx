@@ -25,7 +25,7 @@ function MessageLink({ children, href }: ComponentProps<"a">) {
   const aetheryte = readTeleport(href);
   if (aetheryte) return <TeleportButton id={aetheryte}>{children}</TeleportButton>;
   const moment = readTime(href);
-  if (moment) return <TimeLeft moment={moment} />;
+  if (moment) return <TimeLeft moment={moment}>{children}</TimeLeft>;
   const item = readItem(href);
   if (item?.isInline) return <ItemName id={item.id}>{children}</ItemName>;
   if (item) return <ItemCard id={item.id}>{children}</ItemCard>;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { formatTimeLeft, readTime } from "./time-left";
+import { formatTimeLeft, readOccasion, readTime } from "./time-left";
 
 const now = new Date("2026-03-02T12:00:00Z");
 const after = (minutes: number) => new Date(now.getTime() + minutes * 60_000);
@@ -30,4 +30,19 @@ void test("only a link to a time is one", () => {
     "https://x.example/time/1772452800",
   ])
     assert.equal(readTime(href), undefined);
+});
+
+void test("the words of a link say more than the moment", () => {
+  assert.equal(readOccasion("08:00 weekly reset"), "weekly reset");
+  assert.equal(readOccasion("Weekly reset on Tuesday at 8:00 am"), "Weekly reset");
+  assert.equal(readOccasion("Fashion Report (Friday 08:00)"), "Fashion Report");
+  for (const words of [
+    "15:00",
+    "today 15:00",
+    "Friday, 3 pm",
+    "15:00, in 1 h 45 min",
+    "March 2, 15:00",
+    "",
+  ])
+    assert.equal(readOccasion(words), undefined);
 });

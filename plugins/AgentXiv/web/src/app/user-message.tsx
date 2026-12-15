@@ -228,7 +228,7 @@ export function CopyButton({ text }: Readonly<{ text: string }>) {
       await navigator.clipboard.writeText(text);
       setIsCopied(true);
     } catch {
-      toast.error("Couldn’t copy this message.");
+      toast.error("Your browser wouldn’t copy it. Select the text and press Ctrl+C.");
     }
   };
 

@@ -8,6 +8,7 @@ import {
   type Plan,
   type PlanGroup,
   type PlanItem,
+  readChosen,
   toggle,
 } from "@/lib/plan";
 import { cn } from "@/lib/utils";
@@ -74,9 +75,13 @@ export function OpenPlan({
   plan,
 }: Readonly<{ canMove: boolean; onMoved: (change: string) => void; plan: Plan }>) {
   const groups = groupsOf(plan);
-  const items = groups.flatMap((group) => group.items);
   const [chosen, setChosen] = useState<ReadonlySet<string>>(
-    () => new Set(groups.find((group) => group.kind === "goes")?.items.map((item) => item.id)),
+    () =>
+      new Set(
+        groups
+          .filter(({ kind }) => kind === "goes" || kind === "makesRoom")
+          .flatMap((group) => group.items.map((item) => item.id)),
+      ),
   );
   const [pointed, setPointed] = useState<PlanItem>();
   const [isFull, setIsFull] = useState(false);
@@ -84,7 +89,7 @@ export function OpenPlan({
   const [isBusy, setIsBusy] = useState(false);
   const [problem, setProblem] = useState<string>();
   const place = `your ${plan.to.toLowerCase()}`;
-  const going = items.filter((item) => chosen.has(item.id));
+  const { going, room } = readChosen(plan, chosen);
   const sets = describeSets(
     going.filter((item) => item.sets?.length),
     plan.to,
@@ -111,7 +116,7 @@ export function OpenPlan({
 
   const press = (item: PlanItem) => {
     setPointed(item);
-    const next = toggle(chosen, item.id, plan.free);
+    const next = toggle(plan, chosen, item.id);
     setIsFull(!next);
     if (next) setChosen(next);
   };
@@ -154,8 +159,10 @@ export function OpenPlan({
           role="status"
         >
           {isFull
-            ? "It’s full. Leave one of the others here first."
-            : `${plan.free - going.length} of ${plan.free} slots left`}
+            ? "No room. Leave one of the others where it is first."
+            : room === 0
+              ? "Then it’s full"
+              : `Room for ${room} more`}
         </p>
       </div>
       {groups.map((group) => (
@@ -199,11 +206,11 @@ export function OpenPlan({
               Leave everything
             </Button>
             <Button
-              disabled={isBusy || going.length === 0 || !!plan.problem}
+              disabled={isBusy || chosen.size === 0 || !!plan.problem}
               onClick={move}
               type="button"
             >
-              {isBusy ? `Moving ${going.length}` : `Move ${going.length}`}
+              {isBusy ? `Moving ${chosen.size}` : `Move ${chosen.size}`}
             </Button>
           </div>
         </div>
@@ -212,7 +219,11 @@ export function OpenPlan({
   );
 }
 
-const HEADINGS = { noRoom: "No room for these", unsure: "Not sure, so they stay" } as const;
+const HEADINGS = {
+  makesRoom: "To your bags, to make room",
+  noRoom: "No room for these",
+  unsure: "Not sure, so they stay",
+} as const;
 
 function Group({
   chosen,
@@ -293,6 +304,7 @@ function Pointed({ isGoing, item }: Readonly<{ isGoing: boolean; item: PlanItem 
       <p className="leading-tight">
         <b className="text-base font-semibold text-foreground">{item.name}</b>
         {item.hq ? " High quality" : null}
+        {item.amount && item.amount > 1 ? ` ×${item.amount}` : null}
       </p>
       <p className="tabular-nums">
         {about}

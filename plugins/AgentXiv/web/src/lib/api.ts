@@ -123,7 +123,9 @@ export type StreamEvent =
   | { type: "message-removed"; id: string }
   | { type: "delta"; id: string; part: number; delta: string }
   | { type: "queue"; queue: Message[] }
-  | { type: "account" };
+  | { type: "account" }
+  /** What the player calls the AI, or null for its normal name. */
+  | { type: "name"; custom: string | null };
 
 /** A request the plugin refused. `problem` is set when ChatGPT was the reason. */
 export class ApiError extends Error {
@@ -144,7 +146,7 @@ export async function api<T = unknown>(method: string, path: string, body?: unkn
       method,
     });
   } catch {
-    throw new ApiError("Agent XIV isn’t running. Start the game, then try again.");
+    throw new ApiError("Start the game first, then give this another try.");
   }
   if (response.ok) return (await response.json()) as T;
   const text = await response.text();
@@ -152,7 +154,11 @@ export async function api<T = unknown>(method: string, path: string, body?: unkn
     const problem = JSON.parse(text) as Problem;
     throw new ApiError(describeProblem(problem).title, problem);
   }
-  throw new ApiError(text || "That didn’t work. Try again.");
+  throw new ApiError(text || "That didn’t go through. Give it another try.");
+}
+
+export function readError(error: unknown) {
+  return error instanceof Error ? error.message : "That didn’t go through. Give it another try.";
 }
 
 export const USAGE_URL = "https://chatgpt.com/settings/usage";
@@ -161,39 +167,40 @@ export function describeProblem({ problem }: Problem): { title: string; descript
   switch (problem) {
     case "SignedOut":
       return {
-        title: "You’re signed out",
-        description: "Continue with ChatGPT to keep chatting.",
+        title: "ChatGPT signed you out",
+        description: "Sign back in and you go on right here.",
       };
     case "PlanNotAllowed":
       return {
-        title: "Agent XIV can’t use your ChatGPT plan",
-        description: "Sign in again and allow Agent XIV to use your plan.",
+        title: "ChatGPT needs your okay",
+        description: "Sign in once more, and say yes when it asks about your plan.",
       };
     case "NotEligible":
       return {
         title: "This needs ChatGPT Plus or Pro",
-        description:
-          "ChatGPT doesn’t let this account use its plan in other apps. Raid guides still work without it.",
+        description: "If you have another account with one, use that. Raid Mode works either way.",
       };
     case "LimitReached":
       return {
-        title: "Usage limit reached",
-        description: "Review your plan’s limit and the one for Agent XIV in ChatGPT settings.",
+        title: "That’s your ChatGPT usage for now",
+        description:
+          "It fills up again by itself, and ChatGPT shows you when. If you gave Agent XIV a limit of its own, that’s there too. Raid Mode still works.",
       };
     case "Unavailable":
       return {
-        title: "ChatGPT is busy",
-        description: "It couldn’t answer just now. Try again in a moment.",
+        title: "ChatGPT is swamped",
+        description: "Give it a minute, then try again. Your question stays here.",
       };
     case "NoConnection":
       return {
-        title: "ChatGPT can’t be reached",
-        description: "Check your internet connection, then try again.",
+        title: "Can’t get through to ChatGPT",
+        description:
+          "Looks like your internet is out. Try again once it’s back. Raid Mode works without it.",
       };
     case "Failed":
       return {
-        title: "The answer stopped early",
-        description: "Something went wrong on the way. Try again.",
+        title: "Lost it halfway through",
+        description: "Try again and it starts fresh.",
       };
   }
   return problem satisfies never;

@@ -18,6 +18,7 @@ import {
   removeCoordinates,
   type Spot,
 } from "@/lib/places";
+import { readText } from "@/lib/read-text";
 import { cn } from "@/lib/utils";
 import { MapPin } from "./map-pin";
 import { PlaceMap } from "./place-map";
@@ -152,14 +153,6 @@ export function PlaceLink({ children, spot }: Readonly<{ children: ReactNode; sp
       </TooltipContent>
     </Tooltip>
   );
-}
-
-function readText(node: ReactNode): string {
-  if (typeof node === "string" || typeof node === "number") return `${node}`;
-  if (Array.isArray(node)) return node.map(readText).join("");
-  if (node && typeof node === "object" && "props" in node)
-    return readText((node.props as { children?: ReactNode }).children);
-  return "";
 }
 
 /** The coordinates stand in the tooltip, so the sentence only needs them when nothing else tells the place apart. */

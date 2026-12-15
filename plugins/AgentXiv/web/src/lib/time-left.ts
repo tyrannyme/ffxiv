@@ -8,6 +8,24 @@ export function readTime(href: string | undefined) {
   return seconds ? new Date(Number(seconds) * 1000) : undefined;
 }
 
+const CLOCK = String.raw`\d{1,2}(?:[:.]\d{2})?\s*[ap]\.?m\b\.?|\d{1,2}[:.]\d{2}`;
+const DAY_NAME = String.raw`(?:today|tonight|tomorrow|yesterday|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b`;
+const MONTH = String.raw`(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*`;
+/** The moment as the AI wrote it, with the small word in front that belongs to it. */
+const WRITTEN = new RegExp(
+  String.raw`\b(?:(?:at|on|by|until|from)\s+)?(?:${CLOCK}|${DAY_NAME}|\d{1,2}(?:st|nd|rd|th)?\s+${MONTH}\b|${MONTH}\s+\d{1,2}\b)|\bin\s+\d.*$`,
+  "giu",
+);
+
+/** What the words of a link to a moment say besides the moment, such as "weekly reset" in "08:00 weekly reset". */
+export function readOccasion(words: string) {
+  const rest = words
+    .replace(WRITTEN, " ")
+    .replace(/\s+/gu, " ")
+    .replace(/^[\s,.:;()–—-]+|[\s,.:;()–—-]+$/gu, "");
+  return /\p{L}{2}/u.test(rest) ? rest : undefined;
+}
+
 /** "15:00" today, "Friday 15:00" in the days around it, and else with the date. */
 export function formatMoment(moment: Date, now: Date) {
   const time = moment.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });

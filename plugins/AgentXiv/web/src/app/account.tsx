@@ -22,8 +22,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { type Account, api, USAGE_URL } from "@/lib/api";
+import { type Account, api, readError, USAGE_URL } from "@/lib/api";
 import { navigate, useSearch } from "@/lib/router";
+import { NameField } from "./name-field";
 
 /** Goes to ChatGPT in this tab, which comes back to the plugin when it is done. */
 async function startSignIn() {
@@ -31,7 +32,7 @@ async function startSignIn() {
     const { url } = await api<{ url: string }>("POST", "/api/sign-in", {});
     window.location.assign(url);
   } catch (error) {
-    toast.error(error instanceof Error ? error.message : "ChatGPT couldn’t be opened.");
+    toast.error(readError(error));
     throw error;
   }
 }
@@ -66,17 +67,17 @@ export function SignInCard({ account }: Readonly<{ account: Account }>) {
       <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-5">
         <div className="space-y-1">
           <h2 className="text-lg font-semibold">
-            {account.signedIn ? "This account can’t chat here" : "Use your ChatGPT plan"}
+            {account.signedIn ? "Try an account with Plus or Pro" : "Chat with your ChatGPT plan"}
           </h2>
           <p className="max-w-prose text-pretty text-muted-foreground">
             {account.signedIn ? (
               <>
-                ChatGPT didn’t let Agent XIV use the plan of{" "}
-                {account.email ? <EmailButton email={account.email} /> : "this account"}. Chatting
-                needs Plus or Pro.
+                Chatting runs on one of those, and{" "}
+                {account.email ? <EmailButton email={account.email} /> : "this account"} has neither
+                for other apps. Raid Mode works without it.
               </>
             ) : (
-              "Agent XIV answers with the usage included in your ChatGPT Plus or Pro plan. There is nothing else to pay."
+              "Plus or Pro both work, and it costs you nothing on top. Raid Mode works without it."
             )}
           </p>
         </div>
@@ -135,10 +136,10 @@ async function signOut() {
     else
       toast.warning("Signed out on this computer.", {
         description:
-          "ChatGPT couldn’t be told. To be sure, remove Agent XIV in your ChatGPT settings.",
+          "ChatGPT didn’t hear about it. Remove Agent XIV in your ChatGPT settings too, and you’re done.",
       });
   } catch (error) {
-    toast.error(error instanceof Error ? error.message : "You couldn’t be signed out.");
+    toast.error(readError(error));
   }
 }
 
@@ -255,13 +256,14 @@ export function Settings({ account }: Readonly<{ account?: Account }>) {
             Your chats and your sign-in stay on this computer. Agent XIV has no server of its own.
           </DialogDescription>
         </DialogHeader>
+        <NameField />
         <section aria-labelledby="settings-account" className="flex flex-col items-start gap-3">
           <div className="space-y-1">
             <h3 className="text-sm font-medium">What the AI can do</h3>
             <p className="text-sm text-pretty text-muted-foreground">
-              When you ask, it can look at your game: your character, what’s around you, the game’s
-              chat and pictures of the screen. It can also put a flag on your map, target, emote and
-              change gear for you. It can’t open, change or run anything on your computer.
+              When you ask, it looks at your game: your character, what’s around you, the game’s
+              chat and pictures of the screen. It can also put a pin on your map, tidy your bags,
+              target, emote and change gear for you. Nothing else on your computer is open to it.
             </p>
           </div>
           <div className="space-y-1">
@@ -281,7 +283,7 @@ export function Settings({ account }: Readonly<{ account?: Account }>) {
                   . Answers count towards this account’s plan.
                 </>
               ) : (
-                "Sign in to chat with your ChatGPT Plus or Pro plan. Raid guides work without it."
+                "Sign in to chat with your Plus or Pro plan. Raid Mode works without it."
               )}
             </p>
           </div>

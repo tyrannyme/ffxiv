@@ -16,6 +16,7 @@ import { BagsCard } from "./bags-card";
 import { PictureButton } from "./picture-viewer";
 import { PlacesInAnswer } from "./place-link";
 import { PlanCard } from "./plan-card";
+import { useAgentName } from "./use-agent-name";
 import { CopyButton, MessageTime, UserMessage } from "./user-message";
 
 type AgentMessageProps = Readonly<{
@@ -35,6 +36,7 @@ export const AgentMessage = memo(function AgentMessage(props: AgentMessageProps)
 });
 
 function AnswerMessage({ canRegenerate, message, onAnswer, onRegenerate }: AgentMessageProps) {
+  const name = useAgentName();
   const isStreaming = message.state === "running";
   // The player was here when it was written.
   const [wasStreaming] = useState(isStreaming);
@@ -53,7 +55,7 @@ function AnswerMessage({ canRegenerate, message, onAnswer, onRegenerate }: Agent
   return (
     <Message align="start">
       <MessageContent>
-        <h2 className="sr-only">Agent XIV</h2>
+        <h2 className={cn("text-sm font-semibold", !name && "sr-only")}>{name ?? "Agent XIV"}</h2>
         <BubbleGroup>
           {activityParts.length > 0 ? (
             <AgentTurnActivity
@@ -109,7 +111,9 @@ function AnswerMessage({ canRegenerate, message, onAnswer, onRegenerate }: Agent
             <Sources sources={message.sources} />
           ) : null}
           {isCancelled && !copyText && activityParts.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Stopped before a reply was written.</p>
+            <p className="text-sm text-muted-foreground">
+              You stopped it before it got a word out.
+            </p>
           ) : null}
         </BubbleGroup>
         {!isStreaming && (copyText || canRegenerate) ? (
@@ -367,6 +371,7 @@ const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: stri
   ingame_social: ["Checking your friends", "Checked your friends"],
   ingame_target: ["Changing your target", "Changed your target"],
   ingame_unlocks: ["Checking your unlocks", "Checked your unlocks"],
+  set_my_name: ["Learning its new name", "Got a name from you"],
   search_items: ["Looking up items", "Looked up items"],
   get_catch_times: ["Finding out when to catch it", "Found out when to catch it"],
   get_schedule: ["Checking the clock", "Checked the clock"],

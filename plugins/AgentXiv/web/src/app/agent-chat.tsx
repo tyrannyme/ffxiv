@@ -18,6 +18,7 @@ import {
   type Message,
   type Model,
   type Problem,
+  readError,
 } from "@/lib/api";
 import { readClock } from "@/lib/clock";
 import { readForSending } from "@/lib/draft-files";
@@ -36,8 +37,7 @@ import { hasPlace, ScrollMemory } from "./scroll-memory";
 import { endEdit, findEdit, readMessage, rescueEdit, startEdit } from "./use-draft";
 import { type Outgoing, useSending } from "./use-sending";
 
-const showError = (error: unknown) =>
-  void toast.error(error instanceof Error ? error.message : "That didn’t work. Try again.");
+const showError = (error: unknown) => void toast.error(readError(error));
 
 export function AgentChat({
   account,
@@ -138,9 +138,9 @@ export function AgentChat({
     if (!wasSent) return;
     const rescued = rescueEdit(editing, draftKey);
     setEditing(undefined);
-    if (rescued?.isKept) toast("That message was sent before you saved it. Your change is here.");
+    if (rescued?.isKept) toast("That one had already gone out. Your change waits here.");
     else if (rescued)
-      toast("That message was sent before you saved your change.", {
+      toast("That one had already gone out without your change.", {
         action: {
           label: "Copy change",
           onClick: () => void navigator.clipboard.writeText(rescued.text),
@@ -189,7 +189,7 @@ export function AgentChat({
       if (command === "new") onCreateThread();
       else if (command === "compact")
         toast.promise(api("POST", `${path}/sum-up`), {
-          error: (error) => (error instanceof Error ? error.message : "That didn’t work."),
+          error: (error) => readError(error),
           loading: "Summing up the conversation…",
           success: "Summed up.",
         });

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useState } from "react";
 
+import { changeName, refreshName } from "@/app/use-agent-name";
 import {
   api,
   ApiError,
@@ -91,6 +92,7 @@ function applyEvent(live: Live, event: Action): Live {
     case "queue":
       return { ...live, queue: event.queue };
     case "account":
+    case "name":
       return live;
   }
   return live;
@@ -137,7 +139,9 @@ export function useAgentXiv(chatId: string) {
 
   const { connected } = live;
   useEffect(() => {
-    if (connected) void refreshAccount();
+    if (!connected) return;
+    void refreshAccount();
+    void refreshName().catch(() => undefined);
   }, [connected, refreshAccount]);
 
   useEffect(() => {
@@ -155,6 +159,7 @@ export function useAgentXiv(chatId: string) {
       source.addEventListener("message", ({ data }: MessageEvent<string>) => {
         const event = JSON.parse(data) as StreamEvent;
         if (event.type === "account") void refreshAccount();
+        if (event.type === "name") changeName({ custom: event.custom });
         dispatch(event);
       });
       // Without an answer, the next connection tries again.

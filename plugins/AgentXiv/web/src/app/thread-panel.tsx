@@ -209,7 +209,7 @@ function ThreadListItem({
       await navigator.clipboard.writeText(new URL(href, window.location.href).href);
       toast.success("Link copied.");
     } catch {
-      toast.error("Couldn’t copy the link.");
+      toast.error("Your browser wouldn’t copy it. Open the chat and take its address.");
     }
   };
 

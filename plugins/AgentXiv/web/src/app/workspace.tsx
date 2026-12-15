@@ -18,7 +18,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { type AgentSettings, api, type Chat, checkSettings } from "@/lib/api";
+import { type AgentSettings, api, type Chat, checkSettings, readError } from "@/lib/api";
 import { APP_NAME } from "@/lib/app-name";
 import { navigate } from "@/lib/router";
 import { useAgentXiv } from "@/lib/use-agent-xiv";
@@ -32,8 +32,7 @@ import { forgetDraft } from "./use-draft";
 
 const PANEL_KEY = "agent-xiv:chats";
 
-const showError = (error: unknown) =>
-  void toast.error(error instanceof Error ? error.message : "That didn’t work. Try again.");
+const showError = (error: unknown) => void toast.error(readError(error));
 
 export function Workspace({ search }: Readonly<{ search: URLSearchParams }>) {
   // A chat has its ID before its first message, so that nothing moves when the plugin saves it.
@@ -166,7 +165,7 @@ export function Workspace({ search }: Readonly<{ search: URLSearchParams }>) {
             className="border-b border-border bg-muted px-4 py-2 text-center text-sm"
             role="status"
           >
-            {APP_NAME} isn’t running. This page comes back when the game does.
+            {APP_NAME} is asleep. Start the game and this page wakes up by itself.
           </p>
         )}
         <div className="min-h-0 flex-1">
@@ -208,8 +207,7 @@ export function Workspace({ search }: Readonly<{ search: URLSearchParams }>) {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this chat?</AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently removes “{threadToDelete?.title}” with its messages and files. It
-              can’t be undone.
+              “{threadToDelete?.title}” goes for good, with its messages and files.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

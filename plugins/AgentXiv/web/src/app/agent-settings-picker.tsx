@@ -125,7 +125,7 @@ export const AgentSettingsPicker = memo(function AgentSettingsPicker({
           <Command className="rounded-none p-1">
             <CommandInput onValueChange={setSearch} placeholder="Search models…" value={search} />
             <CommandList className="max-h-80">
-              <CommandEmpty>No models found.</CommandEmpty>
+              <CommandEmpty>No model has that name.</CommandEmpty>
               <CommandGroup>
                 {listed
                   .filter((candidate) => !candidate.isOlder)

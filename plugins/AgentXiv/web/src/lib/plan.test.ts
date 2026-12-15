@@ -1,14 +1,28 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { describeSets, type PlanItem, toggle } from "./plan";
+import { describeSets, type Plan, type PlanItem, readChosen, toggle } from "./plan";
 
 const item = (...sets: string[]): PlanItem => ({ id: "", name: "", picture: "", sets });
 
-void test("one more only goes when there is room", () => {
-  assert.deepEqual(toggle(new Set(["a", "b"]), "a", 2), new Set(["b"]));
-  assert.deepEqual(toggle(new Set(["b"]), "c", 2), new Set(["b", "c"]));
-  assert.equal(toggle(new Set(["a", "b"]), "c", 2), undefined);
+void test("one more only goes when there is room, and what makes room counts", () => {
+  const items = (...ids: string[]) => ids.map((id) => ({ ...item(), id }));
+  const plan: Plan = {
+    free: 1,
+    groups: [
+      { items: items("a", "b"), kind: "goes" },
+      { items: items("dye"), kind: "makesRoom" },
+      { items: items("c"), kind: "noRoom" },
+    ],
+    id: "",
+    to: "Saddlebag",
+  };
+  const all = new Set(["a", "b", "dye"]);
+  assert.equal(readChosen(plan, all).room, 0);
+  assert.deepEqual(toggle(plan, all, "a"), new Set(["b", "dye"]));
+  assert.deepEqual(toggle(plan, new Set(["b", "dye"]), "c"), new Set(["b", "c", "dye"]));
+  assert.equal(toggle(plan, all, "c"), undefined);
+  assert.equal(toggle(plan, all, "dye"), undefined);
 });
 
 void test("names each gear set that loses a piece once", () => {
