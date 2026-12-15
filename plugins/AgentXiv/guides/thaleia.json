@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -60,6 +61,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["game-data", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A Triton of Thaleia starts Pelagic Cleaver.",
+              "do": "Interrupt it, or leave its cone.",
+              "say": "It hits everything in a long cone in front of it."
             }
           }
         ]
@@ -89,7 +95,7 @@
             "see": "Thaliak casts Rheognosis and a clone moves to an edge",
             "detail": "The clone's cross-arena knockback can throw players off the platform. Move toward its wall before it fires; Rheognosis Petrine also sends damaging water spheres through rows.",
             "cues": ["knockback"],
-            "castActionIds": [35012, 35013],
+            "castActionIds": [35012, 35013, 35015],
             "castBar": {
               "abilityName": "Rheognosis",
               "alternateAbilityNames": ["Rheognosis Petrine"],
@@ -100,6 +106,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "estnn", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A copy of Thaliak flies to one side.",
+              "do": "Stand at the edge where the copy is.",
+              "say": "It pushes everyone 25 yalms to the other side, and from too far across you fall off. If water balls lie there too, take the half without them.",
+              "cases": [
+                {
+                  "casts": [35013],
+                  "see": "A copy flies to one side, with two water balls.",
+                  "do": "Go to its edge, away from the balls.",
+                  "say": "The push is 25 yalms, off the far side if you start too far out. The balls then roll over the half of the floor that they lie in front of."
+                }
+              ]
             }
           },
           {
@@ -116,6 +136,91 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "estnn", "bossmod"]
+            },
+            "glance": {
+              "see": "Green squares cover all but two tiles.",
+              "do": "Stand where a free tile will turn to.",
+              "say": "The pattern turns a quarter the way the arrows spin. Get there early: you get stuck in place before the squares go off."
+            }
+          },
+          {
+            "id": "thaliak-left-right-bank",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Left Bank / Right Bank",
+            "command": "The name says which of his sides gets hit.",
+            "see": "Thaliak holds a glowing water ball on one side",
+            "detail": "He hits the whole half on that side. Left and right are his own, so check which way he faces.",
+            "cues": ["cleave"],
+            "castActionIds": [35026, 35027, 35884, 35885],
+            "castBar": {
+              "abilityName": "Left Bank",
+              "sourceIds": ["bossmod"],
+              "alternateAbilityNames": ["Right Bank"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Thaliak holds a water ball on one side.",
+              "do": "Go to his other side.",
+              "say": "He hits the half with the ball. The floor barely shows it.",
+              "cases": [
+                {
+                  "casts": [35026],
+                  "see": "He casts Left Bank, with the ball on his left.",
+                  "do": "Go to his right side.",
+                  "say": "He hits the whole half on his left. That is his left, not yours."
+                },
+                {
+                  "casts": [35027],
+                  "see": "He casts Right Bank, with the ball on his right.",
+                  "do": "Go to his left side.",
+                  "say": "He hits the whole half on his right. That is his right, not yours."
+                },
+                {
+                  "casts": [35884],
+                  "see": "Left Bank, while the green squares turn.",
+                  "do": "Squares first, then his right side.",
+                  "say": "After the squares go off you can move again. Then he hits the whole half on his left."
+                },
+                {
+                  "casts": [35885],
+                  "see": "Right Bank, while the green squares turn.",
+                  "do": "Squares first, then his left side.",
+                  "say": "After the squares go off you can move again. Then he hits the whole half on his right."
+                }
+              ]
+            }
+          },
+          {
+            "id": "thaliak-hydroptosis",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hydroptosis",
+            "command": "Marked players spread out; two circles kill.",
+            "see": "Circles appear on many players",
+            "detail": "Every circle lowers your resistance to water, so a second one kills you.",
+            "cues": ["spread"],
+            "castActionIds": [35028],
+            "castBar": {
+              "abilityName": "Hydroptosis",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Circles appear on many players.",
+              "do": "Get away from everyone.",
+              "say": "Being hit makes the next one hurt far more. Standing in two circles kills you."
             }
           }
         ]
@@ -143,9 +248,9 @@
             "mechanicName": "Surging Wave",
             "command": "Take the green lane into the passage; run back fast.",
             "see": "A purple death circle and a narrow green landing indicator appear",
-            "detail": "The central purple circle kills; the forced knockback cannot be prevented. Land in the revealed corridor, avoid Sea-foam, then outrun the closing water back to the main arena or die.",
+            "detail": "The central purple circle kills; the forced knockback cannot be prevented. Land in the revealed corridor, dodge the Sea-foam (or, from the second time on, the halves of the passage she hits), then outrun the closing water back to the main arena or die.",
             "cues": ["knockback", "sequence"],
-            "castActionIds": [34834],
+            "castActionIds": [34834, 34837],
             "castBar": {
               "abilityName": "Surging Wave",
               "sourceIds": ["cgwiki", "gamerescape", "bossmod"]
@@ -155,6 +260,55 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A purple circle and a narrow green strip.",
+              "do": "Stand on green, off the purple.",
+              "say": "Purple kills you. Green lines you up to fly into the new passage. Then run back at once, because the water closes in behind you and kills.",
+              "cases": [
+                {
+                  "casts": [34837],
+                  "see": "She shows which halves of the passage she hits.",
+                  "do": "Dodge the halves while you run back.",
+                  "say": "Three hits, 2 seconds apart, each on one half of the passage. Don’t stop: the water closes in behind you and kills."
+                }
+              ]
+            }
+          },
+          {
+            "id": "llymlaen-navigators-trident",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Navigator's Trident",
+            "command": "One side, the other side, then right beside the line.",
+            "see": "Llymlaen shows one half and then the other, then aims a line at the middle",
+            "detail": "Wait for the first half to be hit before you switch. After that a line through the middle kills, and it pushes everyone 20 yalms away from it on both sides, so start right next to it. From the second time on, two wide waves cross the floor right after the push.",
+            "cues": ["cleave", "knockback", "sequence"],
+            "castActionIds": [34830, 34833],
+            "castBar": {
+              "abilityName": "Navigator's Trident",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She shows one half, then the other half.",
+              "do": "Switch sides after the first hit.",
+              "say": "Then a line through the middle kills, and it pushes you 20 yalms away from it. Stand right beside the line, so you don’t fly into the wall.",
+              "cases": [
+                {
+                  "casts": [34833],
+                  "see": "A line is aimed through the middle.",
+                  "do": "Stand right beside the line.",
+                  "say": "It kills, and it pushes you 20 yalms away. From the second time on, two wide waves hit right after, so pick a spot where you land clear of them."
+                }
+              ]
             }
           },
           {
@@ -162,7 +316,7 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Torrential Tridents",
-            "command": "Start at the last trident, then follow explosions inward.",
+            "command": "Start at the last trident, then move to where the first blew up.",
             "see": "Six tridents appear one after another",
             "detail": "Their large point-blank blasts resolve in spawn order. Starting at the last spawned trident leaves room to move into each prior explosion.",
             "cues": ["sequence"],
@@ -176,6 +330,52 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Six tridents land one after another.",
+              "do": "Wait by the last trident to land.",
+              "say": "They blow up in the order they landed. When the first one has gone off, step over to where it stood."
+            }
+          },
+          {
+            "id": "llymlaen-left-right-strait",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Left Strait / Right Strait",
+            "command": "The name says which of her sides gets hit.",
+            "see": "Llymlaen casts Left Strait or Right Strait",
+            "detail": "She hits the whole half on that side and the floor doesn’t show it. Left and right are her own.",
+            "cues": ["cleave"],
+            "castActionIds": [34897, 34898],
+            "castBar": {
+              "abilityName": "Left Strait",
+              "sourceIds": ["bossmod"],
+              "alternateAbilityNames": ["Right Strait"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Llymlaen casts Left Strait or Right Strait.",
+              "do": "Go to her other side.",
+              "say": "The floor doesn’t show it. Left and right are hers, not yours.",
+              "cases": [
+                {
+                  "casts": [34897],
+                  "see": "Llymlaen casts Left Strait.",
+                  "do": "Go to her right side.",
+                  "say": "She hits the whole half on her left. The floor doesn’t show it."
+                },
+                {
+                  "casts": [34898],
+                  "see": "Llymlaen casts Right Strait.",
+                  "do": "Go to her left side.",
+                  "say": "She hits the whole half on her right. The floor doesn’t show it."
+                }
+              ]
             }
           }
         ]
@@ -203,9 +403,9 @@
             "mechanicName": "Wandering Volley with Downhill",
             "command": "Aim the knockback into a Downhill gap; avoid the blue circle.",
             "see": "Edge puddles appear with a large blue circle and a central knockback",
-            "detail": "The blue circle is the dangerous Wandering Shot area. In phase two, use the horizontal knockback to land in a gap between Downhill puddles; knockback immunity is an alternative.",
+            "detail": "The blue circle marks a blast with a radius of 23 yalms, so it reaches past the middle. Use the sideways knockback to land in a gap between the Downhill puddles, far away from it; knockback immunity is an alternative.",
             "cues": ["knockback", "push"],
-            "castActionIds": [35244, 35245],
+            "castActionIds": [35244, 35245, 35232, 35234, 35909],
             "castBar": {
               "abilityName": "Wandering Volley",
               "sourceIds": ["cgwiki", "bossmod"]
@@ -215,6 +415,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Circles at the edges and a big blue circle.",
+              "do": "Get pushed into a gap between circles.",
+              "say": "He pushes you 12 yalms away from the middle line. Start about 6 yalms from it. The blast of the blue circle reaches past the middle, so take a gap far from it.",
+              "cases": [
+                {
+                  "casts": [35244],
+                  "see": "Circles at the edges, the blue circle in the north.",
+                  "do": "Go far south, level with a gap.",
+                  "say": "He pushes you 12 yalms left or right. Start about 6 yalms from the middle line, or you go off the edge. The blast of the blue circle reaches past the middle."
+                },
+                {
+                  "casts": [35245],
+                  "see": "Circles at the edges, the blue circle in the south.",
+                  "do": "Go far north, level with a gap.",
+                  "say": "He pushes you 12 yalms left or right. Start about 6 yalms from the middle line, or you go off the edge. The blast of the blue circle reaches past the middle."
+                },
+                {
+                  "casts": [35909],
+                  "see": "Arrows cross in lanes, with circles under players.",
+                  "do": "Step off, where the arrows have passed.",
+                  "say": "The circles go off after 3 seconds, three times in a row. A lane is clear once its arrows have passed."
+                }
+              ]
             }
           },
           {
@@ -231,6 +456,143 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "An arrow shows where the shot moves to.",
+              "do": "Stand at the wall where the arrow ends.",
+              "say": "The big cone is fired from the end of the arrow, not from where it shows now. With two copies, take the corner between both arrows."
+            }
+          },
+          {
+            "id": "oschon-climbing-shot",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Downhill / Climbing Shot",
+            "command": "Start close to Oschon, with a gap between the circles behind you.",
+            "see": "Circles cover the floor and Oschon casts Climbing Shot in the middle",
+            "detail": "The push is 20 yalms and the circles go off right after it. A skill against knockback works too. Then he hits everything except behind him.",
+            "cues": ["knockback"],
+            "castActionIds": [35231, 35216, 35217, 35218, 35219, 35233],
+            "castBar": {
+              "abilityName": "Climbing Shot",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Circles on the floor, Oschon in the middle.",
+              "do": "Stand close to him, a gap behind you.",
+              "say": "He pushes you 20 yalms, and it is only 25 from the middle to the dangerous edge. The circles go off right after. Next, get behind him."
+            }
+          },
+          {
+            "id": "oschon-soaring-minuet",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Soaring Minuet",
+            "command": "Get behind Oschon.",
+            "see": "Oschon casts Soaring Minuet",
+            "detail": "He hits everything in front of him and on both sides. The floor only shows it for a moment.",
+            "cues": ["cleave"],
+            "castActionIds": [36110, 35220],
+            "castBar": {
+              "abilityName": "Soaring Minuet",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Oschon casts Soaring Minuet.",
+              "do": "Get behind him.",
+              "say": "He hits everything in front of him and to both sides, and the floor shows it very late."
+            }
+          },
+          {
+            "id": "oschon-wandering-shot",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wandering Shot",
+            "command": "Go to the far edge, away from the blue circle.",
+            "see": "Two arrows fly toward a blue circle",
+            "detail": "A huge blast goes off around the blue circle. Its radius is 23 yalms, so it reaches well past the middle of the floor.",
+            "cues": ["sequence"],
+            "castActionIds": [36086, 36087, 35246],
+            "castBar": {
+              "abilityName": "Wandering Shot",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two arrows fly toward a blue circle.",
+              "do": "Go to the far edge, away from it.",
+              "say": "A huge blast goes off there and throws you into the air. It reaches well past the middle.",
+              "cases": [
+                {
+                  "casts": [36086],
+                  "see": "The blue circle is in the north.",
+                  "do": "Go to the far south edge.",
+                  "say": "The blast reaches well past the middle. The two southern corners are the safest."
+                },
+                {
+                  "casts": [36087],
+                  "see": "The blue circle is in the south.",
+                  "do": "Go to the far north edge.",
+                  "say": "The blast reaches well past the middle. The two northern corners are the safest."
+                }
+              ]
+            }
+          },
+          {
+            "id": "oschon-piton-pull",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Piton Pull",
+            "command": "Go to a corner without a hook.",
+            "see": "Oschon drives two hooks into opposite corners",
+            "detail": "Each hook becomes a huge circle that the floor only shows at the last moment. The other two corners are safe.",
+            "cues": ["sequence"],
+            "castActionIds": [35241, 35242],
+            "castBar": {
+              "abilityName": "Piton Pull",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two hooks land in opposite corners.",
+              "do": "Go to a corner without a hook.",
+              "say": "Huge circles go off around the hooks, and the floor shows them only at the last moment.",
+              "cases": [
+                {
+                  "casts": [35241],
+                  "see": "The hooks are in the northwest and southeast.",
+                  "do": "Go northeast or southwest.",
+                  "say": "Huge circles go off around the hooks."
+                },
+                {
+                  "casts": [35242],
+                  "see": "The hooks are in the northeast and southwest.",
+                  "do": "Go northwest or southeast.",
+                  "say": "Huge circles go off around the hooks."
+                }
+              ]
             }
           }
         ]
@@ -269,6 +631,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Several Angelos cast rings and crosses.",
+              "do": "Interrupt them.",
+              "say": "Three of them together can cover almost the whole floor, so stop at least one."
             }
           }
         ]
@@ -308,6 +675,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "bossmod"]
+            },
+            "glance": {
+              "job": "healer",
+              "see": "Eulogia starts a very long cast.",
+              "do": "Keep everyone healed up.",
+              "say": "Twelve small hits on everyone and one big one at the end.",
+              "roles": {
+                "tank": {
+                  "do": "Use a party shield.",
+                  "say": "Twelve small hits on everyone and one big one at the end."
+                }
+              }
             }
           },
           {
@@ -329,6 +708,281 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A blue and a yellow flower bed, four pillars.",
+              "do": "Stand in the bed of the next color.",
+              "say": "The pillars go off by their number of dots. Blue pillar: stand in the blue bed. Yellow pillar: in the yellow one."
+            }
+          },
+          {
+            "id": "eulogia-forms",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "First Form / Second Form / Third Form / Quintessence",
+            "command": "Remember three arrows and the safe side of each.",
+            "see": "A blue arrow appears, with orange arms on one side or a ring of hands",
+            "detail": "Eulogia later flies along the three arrows in the same order and hits at the end of each one. Arms on the left or right side of the arrow mean that half is hit. A ring of hands means only right under Eulogia is safe, inside the ring on the floor.",
+            "cues": ["sequence", "cleave", "donut"],
+            "castActionIds": [35338, 35341, 35344, 35339, 35342, 35345, 35340, 35343, 35346, 35350],
+            "castBar": {
+              "abilityName": "First Form",
+              "sourceIds": ["bossmod"],
+              "alternateAbilityNames": ["Second Form", "Third Form"],
+              "followupAbilityNames": ["Quintessence"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "An arrow with orange arms or a ring of hands.",
+              "do": "Remember the safe side of each arrow.",
+              "say": "There are three. Eulogia flies along them in order and hits the side with the arms. With hands, only right under Eulogia is safe.",
+              "cases": [
+                {
+                  "casts": [35338, 35339, 35340],
+                  "see": "Orange arms on the right of the arrow.",
+                  "do": "Remember: left is safe.",
+                  "say": "Left and right are seen along the arrow, the way it points. The hits come after the third one."
+                },
+                {
+                  "casts": [35341, 35342, 35343],
+                  "see": "Orange arms on the left of the arrow.",
+                  "do": "Remember: right is safe.",
+                  "say": "Left and right are seen along the arrow, the way it points. The hits come after the third one."
+                },
+                {
+                  "casts": [35344, 35345, 35346],
+                  "see": "A ring of hands on the arrow.",
+                  "do": "Remember: under Eulogia is safe.",
+                  "say": "At the end of this arrow, stand right under Eulogia, inside the ring on the floor. The hits come after the third one."
+                },
+                {
+                  "casts": [35350],
+                  "see": "Eulogia sets off along the three arrows.",
+                  "do": "Follow along and take the safe sides.",
+                  "say": "One hit at the end of each arrow, less than 4 seconds apart."
+                }
+              ]
+            }
+          },
+          {
+            "id": "eulogia-hydrostasis",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hydrostasis / Time and Tide",
+            "command": "The order is three, one, two. Let each push you to the next.",
+            "see": "Three puddles with one, two and three marks",
+            "detail": "Time and Tide makes the third puddle drop first, then the first and the second. Each push is 28 yalms, and the edge kills.",
+            "cues": ["knockback", "sequence"],
+            "castActionIds": [35383, 35378],
+            "castBar": {
+              "abilityName": "Hydrostasis",
+              "sourceIds": ["bossmod"],
+              "followupAbilityNames": ["Time and Tide"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three puddles with one, two and three marks.",
+              "do": "Start at three, then one, then two.",
+              "say": "Each one pushes you 28 yalms. Stand right beside it, on the side of the next one. The edge kills you."
+            }
+          },
+          {
+            "id": "eulogia-hieroglyphika",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hieroglyphika / Hand of the Destroyer",
+            "command": "Go where a free tile will be, then to the other color.",
+            "see": "Green squares cover all but two tiles and start to turn",
+            "detail": "The pattern makes a quarter turn and you get stuck before it goes off. Right after it, Eulogia punches a red or blue portal and that half is hit.",
+            "cues": ["sequence", "cleave"],
+            "castActionIds": [35395, 35399, 35400],
+            "castBar": {
+              "abilityName": "Hieroglyphika",
+              "sourceIds": ["bossmod"],
+              "followupAbilityNames": ["Hand of the Destroyer"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Green squares cover all but two tiles.",
+              "do": "Stand where a free tile will turn to.",
+              "say": "It turns a quarter the way the arrows spin. You get stuck in place before it goes off, so be there early.",
+              "cases": [
+                {
+                  "casts": [35399],
+                  "see": "Eulogia punches the red portal.",
+                  "do": "Go to the blue half.",
+                  "say": "The fist hits the whole red half. Move as soon as you can walk again."
+                },
+                {
+                  "casts": [35400],
+                  "see": "Eulogia punches the blue portal.",
+                  "do": "Go to the red half.",
+                  "say": "The fist hits the whole blue half. Move as soon as you can walk again."
+                }
+              ]
+            }
+          },
+          {
+            "id": "eulogia-torrential-tridents",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Torrential Tridents",
+            "command": "Wait by the last trident, then step to the first.",
+            "see": "Six tridents land in a circle, one after another",
+            "detail": "They blow up in the order they landed, one second apart.",
+            "cues": ["sequence"],
+            "castActionIds": [35406],
+            "castBar": {
+              "abilityName": "Torrential Tridents",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Six tridents land in a circle.",
+              "do": "Wait by the last trident to land.",
+              "say": "They blow up in the order they landed. When the first one has gone off, step over to where it stood."
+            }
+          },
+          {
+            "id": "eulogia-byregots-strike",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Byregot's Strike",
+            "command": "Stand just outside the circle, between two bolts.",
+            "see": "A blue circle on the floor and lightning around Eulogia",
+            "detail": "The landing pushes you 20 yalms, and the four bolts come out of the circle, not out of Eulogia. The circle and the edge of the arena kill.",
+            "cues": ["knockback"],
+            "castActionIds": [35410],
+            "castBar": {
+              "abilityName": "Byregot's Strike",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A blue circle, and lightning around Eulogia.",
+              "do": "Stand at its edge, clear of the bolts.",
+              "say": "The bolts come out of the blue circle, turned as shown at Eulogia. You fly 20 yalms, so have floor behind you. The circle and the edge both kill."
+            }
+          },
+          {
+            "id": "eulogia-thousandfold-thrust",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Thousandfold Thrust",
+            "command": "Go to the side away from the red circles.",
+            "see": "Red circles gather on one side of Eulogia",
+            "detail": "Eulogia hits that whole half many times in a row. It comes right after the push of Byregot’s Strike.",
+            "cues": ["cleave"],
+            "castActionIds": [35415, 35416],
+            "castBar": {
+              "abilityName": "Thousandfold Thrust",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Red circles gather on one side of Eulogia.",
+              "do": "Go to the other side.",
+              "say": "That whole half is hit many times in a row. Don’t walk back in too early."
+            }
+          },
+          {
+            "id": "eulogia-climbing-shot",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "As Above, So Below / Climbing Shot",
+            "command": "Get pushed toward circles of the color that is not on the walls.",
+            "see": "Orange and blue circles in a line, and the walls turn one of these colors",
+            "detail": "Only the circles in the color of the walls are real, and they run outward. Climbing Shot pushes everyone 20 yalms from the middle, and the edge kills. Right after it, get behind Eulogia.",
+            "cues": ["knockback", "sequence"],
+            "castActionIds": [35419, 35420, 36106, 36107],
+            "castBar": {
+              "abilityName": "As Above, So Below",
+              "sourceIds": ["bossmod"],
+              "followupAbilityNames": ["Climbing Shot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Orange and blue circles, and the walls change color.",
+              "do": "Get to the color not on the walls.",
+              "say": "Only the color of the walls is real. Climbing Shot then pushes you 20 yalms from the middle, and the edge kills you.",
+              "cases": [
+                {
+                  "casts": [35419, 36106],
+                  "see": "The walls turn orange.",
+                  "do": "Let it push you to the blue circles.",
+                  "say": "The orange circles are real and run outward. The push is 20 yalms from the middle, so start close to it: the edge kills."
+                },
+                {
+                  "casts": [35420, 36107],
+                  "see": "The walls turn blue.",
+                  "do": "Let it push you to the orange circles.",
+                  "say": "The blue circles are real and run outward. The push is 20 yalms from the middle, so start close to it: the edge kills."
+                }
+              ]
+            }
+          },
+          {
+            "id": "eulogia-soaring-minuet",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Soaring Minuet",
+            "command": "Get behind Eulogia.",
+            "see": "Eulogia casts Soaring Minuet",
+            "detail": "Everything in front and on both sides is hit, and the floor shows it only for a moment.",
+            "cues": ["cleave"],
+            "castActionIds": [35433],
+            "castBar": {
+              "abilityName": "Soaring Minuet",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Eulogia casts Soaring Minuet.",
+              "do": "Get behind Eulogia.",
+              "say": "Everything in front and on both sides is hit, and the floor shows it very late. The colored circles may still be running."
             }
           }
         ]
@@ -345,32 +999,34 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod Endwalker Thaleia modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Endwalker/Alliance",
+        "title": "BossMod: Thaleia",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Alliance",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "cgwiki",
-        "title": "Thaleia — FFXIV Console Games Wiki",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Thaleia",
+        "title": "Thaleia",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Thaleia?oldid=1526502",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1526502"
       },
       {
         "id": "gamerescape",
         "title": "FFXIV Endwalker Guide: Thaleia",
         "url": "https://gamerescape.com/2023/10/05/ffxiv-endwalker-guide-thaleia/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "estnn",
         "title": "FFXIV Thaleia Guide",
         "url": "https://estnn.com/ffxiv-thaleia-guide/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "pocket-guide",
@@ -378,6 +1034,15 @@
         "url": "https://ffxivguide.akurosia.org/ew/thaleia.html",
         "kind": "community",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Thaleia",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/alliance/thaleia.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

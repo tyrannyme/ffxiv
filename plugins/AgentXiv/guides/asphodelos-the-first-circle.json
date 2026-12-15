@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,13 +52,28 @@
             "cues": ["sequence"],
             "castBar": {
               "abilityName": "Aetherchain",
+              "alternateAbilityNames": ["Shining Cells"],
               "sourceIds": ["icy-veins", "gamer-guides"]
             },
+            "castActionIds": [26089, 26091],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides"]
+            },
+            "glance": {
+              "see": "Colored orbs circle him over a red and blue floor.",
+              "do": "Stand on the other color.",
+              "say": "Fire orbs blow up the red floor, light orbs the blue floor. Don’t go right to the edge of the arena.",
+              "cases": [
+                {
+                  "casts": [26089],
+                  "see": "He casts Shining Cells.",
+                  "do": "Come in from the corners and heal up.",
+                  "say": "A big hit on everyone. Then the square arena turns round, with a red and blue floor, and its edge is deadly."
+                }
+              ]
             }
           },
           {
@@ -73,11 +89,17 @@
               "abilityName": "Aetherflail",
               "sourceIds": ["icy-veins", "gamer-guides"]
             },
+            "castActionIds": [26079, 26080],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides"]
+            },
+            "glance": {
+              "see": "Orbs circle him, and he swings a flail on one side.",
+              "do": "Other side, and the other color.",
+              "say": "Both hit at the same moment. Go to the side where he isn’t swinging, and stand there on the color that his orbs don’t have."
             }
           },
           {
@@ -87,17 +109,24 @@
             "mechanicName": "Intemperance / Intemperate Torment",
             "command": "Take the quadrant whose next cube opposes your debuff.",
             "see": "You receive a fire or ice debuff; three colored cubes rise in each quadrant",
-            "detail": "The cubes detonate bottom, middle, then top. Each safe, opposite-element hit changes your debuff, so move to an opposite next cube before every detonation. A later repeat overlaps a Gaoler's Flail: finish the cube first, then dodge the cleave.",
+            "detail": "The cubes detonate bottom, middle, then top. Each safe, opposite-element hit changes your debuff, so move to an opposite next cube before every detonation. Never stand on the purple cross between the quadrants when they go off: it kills at once. A later repeat overlaps a Gaoler's Flail: finish the cube first, then dodge the cleave.",
             "cues": ["sequence"],
             "castBar": {
               "abilityName": "Intemperate Torment",
               "sourceIds": ["icy-veins", "gamer-guides"]
             },
+            "castActionIds": [26094, 26095, 26096, 26097, 27845, 27846],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You turn red or blue. Three cubes float in each corner.",
+              "do": "Go to a lowest cube of the other color.",
+              "say": "You then take that cube’s color, so check again for all three hits. The purple cross between the corners kills you at once."
             }
           },
           {
@@ -105,19 +134,25 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Gaoler's Flail",
-            "command": "Move to the un-swung side; cross for the next swing.",
+            "command": "Move to the side where he is not swinging.",
             "see": "The boss swings a flail from one arm during the cast",
-            "detail": "The arm that swings cleaves its half of the arena. The opening sequence has two swings, one from each side; the cast animation tells you where to stand.",
+            "detail": "The arm that swings cleaves its half of the arena, and nothing on the floor marks it. The fight opens with two swings, one from each side; the cast animation tells you where to stand.",
             "cues": ["cleave"],
             "castBar": {
               "abilityName": "Gaoler's Flail",
               "sourceIds": ["icy-veins", "gamer-guides"]
             },
+            "castActionIds": [26073, 26074, 28066, 28067],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides"]
+            },
+            "glance": {
+              "see": "He swings a flail on one side.",
+              "do": "Go to the other side.",
+              "say": "That whole half gets hit without a warning on the floor. Orbs around him? Mind the floor color. Cubes still up? They hit first, so mind their color."
             }
           },
           {
@@ -127,18 +162,25 @@
             "mechanicName": "Pitiless Flail / True Holy",
             "command": "Aim the line away; stay inboard, then stack.",
             "see": "One player is followed by a line AoE, then receives a stack marker",
-            "detail": "The line knocks back anyone it hits. Its target should point it away from the party and leave room before the lethal boundary; the party then groups on that target for True Holy.",
+            "detail": "The line knocks back anyone it hits (11 yalms). Its target should stand close to the boss and point it away from the party, so that the push doesn't end in the lethal boundary; the party then groups on that target for True Holy.",
             "cues": ["line-stack", "knockback"],
             "castBar": {
               "abilityName": "Pitiless Flail",
               "followupAbilityNames": ["True Holy"],
               "sourceIds": ["icy-veins", "gamer-guides"]
             },
+            "castActionIds": [26085],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A line follows one player.",
+              "do": "Not you? Stay out of the line.",
+              "say": "The player with the line goes close to the boss, away from everyone: the push is big, and the edge kills. Right after it everyone stacks on that player."
             }
           },
           {
@@ -157,11 +199,24 @@
             "roleNotes": {
               "tank": "Use a personal cooldown; this is a single-target tankbuster."
             },
+            "castActionIds": [26099],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "He casts Heavy Hand.",
+              "do": "Heal the tank.",
+              "say": "A big hit, only on the tank.",
+              "roles": {
+                "tank": {
+                  "do": "Use a defensive cooldown.",
+                  "say": "A big hit, and it’s only on you."
+                }
+              }
             }
           },
           {
@@ -180,11 +235,23 @@
             "roleNotes": {
               "healer": "Plan recovery for both casts when Warder's Wrath repeats."
             },
+            "castActionIds": [26100],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["icy-veins", "gamer-guides"]
+            },
+            "glance": {
+              "see": "He casts Warder’s Wrath.",
+              "do": "Get ready for a big hit on everyone.",
+              "say": "You can’t dodge it. Later in the fight he does it twice in a row.",
+              "roles": {
+                "healer": {
+                  "do": "Heal everyone up.",
+                  "say": "A big hit on everyone. Later in the fight he does it twice in a row, about ten seconds apart, so keep something for the second."
+                }
+              }
             }
           }
         ]
@@ -217,6 +284,46 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Asphodelos: The First Circle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Asphodelos:_The_First_Circle?oldid=1583172",
+        "kind": "wiki",
+        "revision": "oldid 1583172",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Asphodelos: The First Circle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Raid/P1NErichthonios.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Asphodelos: The First Circle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p1n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: Asphodelos: The First Circle",
+        "url": "https://game8.jp/ff14/418686",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "na-finalfantasyxiv",
+        "title": "na.finalfantasyxiv.com: Asphodelos: The First Circle",
+        "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/5340624/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

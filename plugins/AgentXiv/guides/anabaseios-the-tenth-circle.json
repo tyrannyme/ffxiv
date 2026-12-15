@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,9 +50,9 @@
             "mechanicName": "Touchdown",
             "command": "Cross the web bridge to a side platform.",
             "see": "Pandæmonium begins Touchdown after a bridge appears",
-            "detail": "The central platform is fully unsafe. Use the bridge made by Entangling Web and wait on the connected side platform until the impact resolves.",
+            "detail": "The central platform is fully unsafe. Use the bridge that the webs have made and wait on the connected side platform until the impact resolves.",
             "cues": ["proximity"],
-            "castActionIds": [33421],
+            "castActionIds": [33384],
             "castBar": {
               "abilityName": "Touchdown",
               "sourceIds": ["icy-veins", "game8-jp", "game-data"]
@@ -61,6 +62,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8-jp", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A red and black circle grows on the main platform.",
+              "do": "Cross a web bridge to a side platform.",
+              "say": "It covers the whole main platform, and nowhere on it is safe. Cross a bridge early: the hit comes 11 seconds after the cast starts."
             }
           },
           {
@@ -70,9 +77,9 @@
             "mechanicName": "Pandæmoniac Pillars",
             "command": "Soak a tower, then read circle or donut.",
             "see": "Towers appear, followed by a still or spinning pillar",
-            "detail": "Each tower needs a player. After soaking, a still pillar is a point-blank circle: move away. A spinning pillar is a donut: move inside its ring or stay farther out.",
+            "detail": "Each tower needs a player. After soaking, a still pillar is a point-blank circle: move away. A spinning pillar is a donut: move inside its ring or stay farther out. Either one gives you Doom when it hits.",
             "cues": ["donut", "sequence"],
-            "castActionIds": [33373, 33408],
+            "castActionIds": [33373, 33375, 33378, 33380],
             "castBar": {
               "abilityName": "Pandæmoniac Pillars",
               "sourceIds": ["icy-veins", "game8-jp", "game-data"]
@@ -82,6 +89,85 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8-jp", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Six towers appear.",
+              "do": "Stand in a tower, one player each.",
+              "say": "A tower without anyone in it hits the whole party. Get ready to move: each one then turns into a cage or a spinning pillar.",
+              "cases": [
+                {
+                  "casts": [33378],
+                  "see": "The pillars stand still, with circles around them.",
+                  "do": "Get out of the circles.",
+                  "say": "If a circle hits you, you get Doom and die when it runs out, unless a healer clears it."
+                },
+                {
+                  "casts": [33380],
+                  "see": "The pillars spin, with rings around them.",
+                  "do": "Get right up to a pillar.",
+                  "say": "Right next to the pillar you are inside the ring, where it’s safe. If it hits you, you get Doom and die when it runs out, unless a healer clears it."
+                }
+              ]
+            }
+          },
+          {
+            "id": "pandaemoniac-meltdown-line-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Pandæmoniac Meltdown",
+            "command": "Line up with the marked player to share the beam.",
+            "see": "A stack line points from him at one player",
+            "detail": "The beam is narrow (6 yalms) and its damage is shared by everyone in the line.",
+            "cues": ["line-stack"],
+            "castActionIds": [33398],
+            "castBar": {
+              "abilityName": "Pandæmoniac Meltdown",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A line from him points at one player.",
+              "do": "Get in the line together.",
+              "say": "Everyone shares this beam. The line is narrow, so stand close to each other."
+            }
+          },
+          {
+            "id": "soul-grasp-tanks-share",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Soul Grasp",
+            "command": "Tanks: stack together for all four hits.",
+            "see": "A shared tank buster marker appears on one tank",
+            "detail": "Both tanks share four heavy hits in a row, so stay together until the last one. Everyone else keeps out of the small circle.",
+            "cues": ["tankbuster", "stack"],
+            "castActionIds": [33400],
+            "castBar": {
+              "abilityName": "Soul Grasp",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "One tank gets a marker.",
+              "do": "Stay away from the tanks.",
+              "say": "Four heavy hits land on them in a row.",
+              "roles": {
+                "tank": {
+                  "do": "Stand together, both tanks.",
+                  "say": "You share four heavy hits in a row. Don’t split up before the last one."
+                }
+              }
             }
           },
           {
@@ -90,10 +176,10 @@
             "placement": "support",
             "mechanicName": "Silkspit",
             "command": "Spread away from players and posts.",
-            "see": "Three players receive silk circle markers",
+            "see": "Several players receive silk circle markers",
             "detail": "Do not place a Silkspit circle beside a post. If a player is tethered to a post, another player must cross the tether to break it before its Binding Soul Snare stacks become lethal.",
             "cues": ["spread"],
-            "castActionIds": [33369, 33404],
+            "castActionIds": [33369],
             "castBar": {
               "abilityName": "Silkspit",
               "sourceIds": ["icy-veins", "game8-jp", "game-data"]
@@ -103,6 +189,51 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8-jp", "game-data"]
+            },
+            "glance": {
+              "see": "Silk circles appear on players.",
+              "do": "Marked? Away from players and posts.",
+              "say": "If a circle touches a player or a post, a web ties you up, and at five stacks you die. Is someone tied up? Run through their web to free them."
+            }
+          },
+          {
+            "id": "pandaemoniac-ray-opposite-half",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Pandæmoniac Ray",
+            "command": "Go to the half that he is not looking at.",
+            "see": "He turns his face to one side of the arena",
+            "detail": "The ray covers the half that he looks at. Whoever is hit gets Hysteria and runs around out of control, and the platform has open edges.",
+            "cues": ["cleave"],
+            "castActionIds": [33381, 33383],
+            "castBar": {
+              "abilityName": "Pandæmoniac Ray",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He turns his face to one side.",
+              "do": "Go to the other side.",
+              "say": "The ray hits the half he looks at. If it hits you, you lose control and can run off the edge.",
+              "cases": [
+                {
+                  "casts": [33381],
+                  "see": "He looks west.",
+                  "do": "Go to the east half.",
+                  "say": "East is on your right when you look at him. If the ray hits you, you lose control and can run off the edge."
+                },
+                {
+                  "casts": [33383],
+                  "see": "He looks east.",
+                  "do": "Go to the west half.",
+                  "say": "West is on your left when you look at him. If the ray hits you, you lose control and can run off the edge."
+                }
+              ]
             }
           },
           {
@@ -112,9 +243,9 @@
             "mechanicName": "Parted Plumes",
             "command": "Avoid the center; follow the cones into cleared space.",
             "see": "A central puddle sends conal slices around the arena",
-            "detail": "Stay out of the central puddle. The cones resolve in order: wait in the most recently hit space, then move into the space cleared by the first cone.",
+            "detail": "Stay out of the central puddle. The cones go off one after the other around the circle: wait where the last one appears, then slip into the space that the first one has cleared. A hit paralyzes you.",
             "cues": ["sequence"],
-            "castActionIds": [33392, 33429],
+            "castActionIds": [33392, 33393],
             "castBar": {
               "abilityName": "Parted Plumes",
               "sourceIds": ["icy-veins", "game8-jp", "game-data"]
@@ -124,6 +255,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8-jp", "game-data"]
+            },
+            "glance": {
+              "see": "Cones appear one by one around the middle.",
+              "do": "Wait at the last cone.",
+              "say": "They go off in the order they appeared. Once the first one is gone, step into its place. Stay out of the puddle in the middle."
             }
           },
           {
@@ -135,7 +271,7 @@
             "see": "Pandæmonium repeatedly slams the arena",
             "detail": "This is repeated raid damage followed by a knockback from the front. Stay toward the front so the knockback cannot throw you off the platform; knockback immunity does not work.",
             "cues": ["raidwide", "knockback"],
-            "castActionIds": [33386, 33423],
+            "castActionIds": [33386, 33391],
             "castBar": {
               "abilityName": "Harrowing Hell",
               "sourceIds": ["icy-veins", "game8-jp", "game-data"]
@@ -145,6 +281,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8-jp", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He slams the arena again and again.",
+              "do": "Go all the way up to him and heal.",
+              "say": "After eight hits on everyone he throws you back almost the whole platform. Only right in front of him do you stay on. Nothing blocks the push.",
+              "cases": [
+                {
+                  "casts": [33391],
+                  "see": "The big push is coming.",
+                  "do": "Stay right in front of him.",
+                  "say": "It throws you back 25 yalms, and the platform is only 30 long. Nothing blocks the push."
+                }
+              ]
             }
           },
           {
@@ -152,23 +302,35 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Wicked Step",
-            "command": "Tanks: soak one tower each; stay for both hits.",
+            "command": "Tanks: soak one tower each. Everyone else: stay out.",
             "see": "Two tank towers appear during Wicked Step",
-            "detail": "Each tower must be covered by a tank. Mitigate and remain in it for the delayed second strike; non-tanks stay clear.",
-            "cues": ["tankbuster", "knockback"],
-            "castActionIds": [33394, 33433],
+            "detail": "Each tower must be covered by a tank. They hit one after the other, about two seconds apart, so stay in yours until it is gone. An empty one hits the whole party.",
+            "cues": ["tankbuster"],
+            "castActionIds": [33394],
             "castBar": {
               "abilityName": "Wicked Step",
               "sourceIds": ["icy-veins", "game-data"]
             },
             "roleNotes": {
-              "tank": "Take one tower each and do not leave before the delayed second hit."
+              "tank": "Take one tower each and do not leave before yours has hit."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game-data"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Two big towers appear.",
+              "do": "Leave the two towers to the tanks.",
+              "say": "They hit hard, one after the other. An empty one hits the whole party.",
+              "roles": {
+                "tank": {
+                  "do": "Take one tower each.",
+                  "say": "Stay in yours until it has hit. They go off about two seconds apart, and an empty one hits the whole party."
+                }
+              }
             }
           }
         ]
@@ -191,7 +353,7 @@
         "kind": "article",
         "author": "Game8 FF14 strategy team",
         "revision": "2026-03-12",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -201,6 +363,39 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Anabaseios: The Tenth Circle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Anabaseios:_The_Tenth_Circle?oldid=1583395",
+        "kind": "wiki",
+        "revision": "oldid 1583395",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Anabaseios: The Tenth Circle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Raid/P10NPandaemonium.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Anabaseios: The Tenth Circle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p10n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "na-finalfantasyxiv",
+        "title": "na.finalfantasyxiv.com: Anabaseios: The Tenth Circle",
+        "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/5340624/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,11 +52,57 @@
             "see": "Arrows flare from one side, the front, or the rear of Proto-Omega",
             "detail": "Side Cannons, Forward Interceptors, and Rear Interceptors hit the indicated portion of the arena. Read the arrows again for every cast rather than following the boss's facing alone.",
             "cues": ["cleave"],
+            "castActionIds": [25376, 25377, 25378, 25379, 25380, 25381],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Arrows point away from one side of the boss.",
+              "do": "Go to the side without arrows.",
+              "say": "It hits the whole half of the room where the arrows are. A hit also makes you take more damage for a long time.",
+              "cases": [
+                {
+                  "casts": [25378, 25379],
+                  "see": "Arrows in front of the boss.",
+                  "do": "Get behind the boss.",
+                  "say": "The whole half in front of it is hit. A hit also makes you take more damage for a long time."
+                },
+                {
+                  "casts": [25380, 25381],
+                  "see": "Arrows behind the boss.",
+                  "do": "Go in front of the boss.",
+                  "say": "The whole half behind it is hit. A hit also makes you take more damage for a long time."
+                }
+              ]
+            }
+          },
+          {
+            "id": "proto-omega-electric-slide",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Electric Slide",
+            "command": "Stack on the marked player, away from the edge.",
+            "see": "One player gets a stack marker and the boss gets ready to jump",
+            "detail": "The boss jumps on the marked player. Everyone shares the hit and is thrown back 15 yalms, and the edge of the arena makes you bleed. Stack near the middle.",
+            "cues": ["stack", "knockback"],
+            "castActionIds": [25386],
+            "castBar": {
+              "abilityName": "Electric Slide",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "One of you gets a marker and the boss will jump.",
+              "do": "Stack near the middle of the room.",
+              "say": "You share the hit, and it throws you far back. The edge of the room makes you bleed, so don’t do it there."
             }
           }
         ]
@@ -85,11 +132,51 @@
             "see": "Arch-Lambda marks four wall-to-wall charge paths",
             "detail": "Stay in a lane the marked dashes will not cross. After the fourth dash, it fires Wave Cannon from its final wall position; its rear is safe.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [25515, 25519],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Four lines show where the boss will dash.",
+              "do": "Stand clear, near the last line’s end.",
+              "say": "After the fourth dash it turns at the wall and quickly shoots the whole room in front of it. Only behind it is safe, so follow it.",
+              "cases": [
+                {
+                  "casts": [25519],
+                  "see": "It stands at the wall and turns to the room.",
+                  "do": "Get behind the boss.",
+                  "say": "It hits everything in front of it, and the shot comes quickly."
+                }
+              ]
+            }
+          },
+          {
+            "id": "arch-lambda-sniper-cannon",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Auto-mobile Sniper Cannon",
+            "command": "Stand by your number of orbs, with nobody in line.",
+            "see": "Players get one to four dots; a line through the middle has the same numbers of orbs",
+            "detail": "From each group of orbs a laser shoots at the player with that number. Stand next to your own orbs, so that the laser hits nobody else, and keep off the line in the middle.",
+            "cues": ["lane", "spread"],
+            "castActionIds": [25520, 25521],
+            "castBar": {
+              "abilityName": "Auto-mobile Sniper Cannon",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "You get one to four dots over your head.",
+              "do": "Stand by the orbs with your number.",
+              "say": "A laser shoots at you from those orbs. Make sure that nobody stands in its way, and keep off the line in the middle."
             }
           }
         ]
@@ -111,19 +198,85 @@
         },
         "cards": [
           {
+            "id": "stigma-4-takeover-helpers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "AI Takeover",
+            "command": "Dragon: beside or behind it. Omega Frame: its other side.",
+            "see": "A dragon, an Omega Frame or a row of rockets appears",
+            "detail": "The Hybrid Dragon breathes a wide cone across the room in front of it. The Omega Frame hits the whole half of the room on one side of itself. Both then start a 15 second Self-destruct that hits everyone unless they are killed first. Rockets fly across the room, and in the Multi version they come just before the dragon or the frame hits.",
+            "cues": ["adds", "cleave"],
+            "castActionIds": [25641, 27723, 25642, 25643, 25646, 25644, 25647],
+            "castBar": {
+              "abilityName": "AI Takeover",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "The boss is about to call helpers.",
+              "do": "Look what appears, and where.",
+              "say": "A dragon breathes fire in front of it. A big machine hits the half of the room on one side of it. Rockets fly straight across.",
+              "cases": [
+                {
+                  "casts": [25646],
+                  "see": "The dragon is about to breathe fire.",
+                  "do": "Get beside the dragon or behind it.",
+                  "say": "The fire covers a wide part of the room in front of it. A hit also makes you take more damage for two minutes."
+                },
+                {
+                  "casts": [25642, 25643],
+                  "see": "The big machine is about to fire to one side.",
+                  "do": "Go to its other side.",
+                  "say": "It hits the whole half of the room on one side of it. A hit also makes you take more damage for two minutes."
+                },
+                {
+                  "casts": [25644, 25647],
+                  "see": "A helper is about to blow itself up.",
+                  "do": "Kill it, or heal up.",
+                  "say": "If it isn’t dead within 15 seconds, it hits everyone, wherever you stand."
+                }
+              ]
+            }
+          },
+          {
             "id": "stigma-4-mindhack",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Mindhack",
             "command": "Face so your forced march carries you into safety.",
             "see": "A direction debuff appears as Stigma-4 transforms",
-            "detail": "The spiral form is a point-blank hit, so face away from the boss; the ring form is a donut, so face toward it. Your debuff's forward, back, left, or right instruction is relative to your facing when it resolves.",
+            "detail": "The spiral form is a point-blank hit, so let the march take you away from the boss; the ring form is a donut, so let it take you to the boss. Your debuff’s forward, back, left, or right instruction is relative to your facing when it resolves.",
             "cues": ["sequence", "donut"],
+            "castActionIds": [25648, 25650, 25652],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern", "pocket-guide"]
+            },
+            "glance": {
+              "see": "You get an arrow: forward, back, left or right.",
+              "do": "Turn so your arrow points to safety.",
+              "say": "When it runs out, you walk that way. Is the boss a spiral? Then away from it. Is it a ring? Then towards it.",
+              "cases": [
+                {
+                  "casts": [25652],
+                  "see": "The boss turns into a spiral.",
+                  "do": "Get far away from the boss.",
+                  "say": "It hits a big circle around itself. If you have an arrow, turn so that the arrow points away from it."
+                },
+                {
+                  "casts": [25650],
+                  "see": "The boss turns into a ring.",
+                  "do": "Get close to the boss.",
+                  "say": "Everything further out is hit. If you have an arrow, turn so that the arrow points at it."
+                }
+              ]
             }
           },
           {
@@ -135,11 +288,17 @@
             "see": "Proto-Rocket Punch adds line the arena edge",
             "detail": "The rockets cross the arena together. Commit to an open lane early instead of trying to outrun a rocket after it starts moving.",
             "cues": ["lane"],
+            "castActionIds": [25645],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Rockets line up at the edge of the room.",
+              "do": "Stand in a gap between two rockets.",
+              "say": "They all fly straight across the room at once. Pick your gap early. If a dragon or a big machine is there too, it hits right after them."
             }
           }
         ]
@@ -149,10 +308,10 @@
       {
         "id": "console-games-wiki",
         "title": "The Stigma Dreamscape",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Stigma_Dreamscape",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Stigma_Dreamscape?oldid=1599523",
         "kind": "wiki",
-        "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599523",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -188,6 +347,24 @@
         "author": "AutoDuty contributors",
         "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Stigma Dreamscape",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Dungeon/D08StigmaDreamscape",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Stigma Dreamscape",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/dungeon/stigma_dreamscape.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

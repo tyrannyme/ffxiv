@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,9 +50,9 @@
             "mechanicName": "Divisive Ruling",
             "command": "Read the staff: dark in after, light out",
             "see": "A line divides Themis and light or darkness gathers in his staff",
-            "detail": "The line initially hits through his hitbox. After dark, its danger pulses outward, so step inside after it resolves. After light, it expands, so leave the hitbox to either side.",
-            "cues": ["line-stack", "sequence"],
-            "castActionIds": [33203, 33204],
+            "detail": "The line initially hits through his hitbox. After dark, its danger pulses outward, so step inside after it resolves. After light, it expands, so go further out to either side. With the two circles on the floor, do all of this inside yours.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [33203, 33204, 33206, 33207, 33208],
             "castBar": {
               "abilityName": "Divisive Ruling",
               "sourceIds": ["game-data", "icy-veins", "mtqcapture"]
@@ -61,6 +62,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "icy-veins", "mtqcapture"]
+            },
+            "glance": {
+              "see": "A wide line runs through him, his staff glows.",
+              "do": "Leave the line, then read the staff.",
+              "say": "Dark staff: step into the line, the sides get hit next. Light staff: go further out, the line gets wider. Do it all inside a floor circle you need.",
+              "cases": [
+                {
+                  "casts": [33203, 33206],
+                  "see": "A line through him, and a light staff.",
+                  "do": "Leave the line and go far to the side.",
+                  "say": "After the first hit the line comes again, and much wider. If you need one of the two floor circles, stay inside it."
+                },
+                {
+                  "casts": [33204, 33207, 33208],
+                  "see": "A line through him, and a dark staff.",
+                  "do": "Leave the line, then step into it.",
+                  "say": "Then both sides get hit, and only the line stays safe. If you need one of the two floor circles, step in only as far as it reaches."
+                }
+              ]
             }
           },
           {
@@ -70,7 +90,7 @@
             "mechanicName": "Dark and Light → Emissary's Will",
             "command": "Take the circle opposite your debuff",
             "see": "Light and dark circles appear east and west as you gain a color debuff",
-            "detail": "Remain in the opposite-colored circle while resolving the following attacks. The wrong circle—or no circle—causes damage and vulnerability; Emissary's Will kills players still unresolved.",
+            "detail": "Remain in the opposite-colored circle while resolving the following attacks. The wrong circle—or no circle—keeps hurting you; Emissary's Will kills players still unresolved.",
             "cues": ["sequence"],
             "castActionIds": [33219, 33220, 33223],
             "castBar": {
@@ -83,6 +103,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "icy-veins", "mtqcapture"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A light and a dark circle appear on two sides.",
+              "do": "Stand in the color you don’t have.",
+              "say": "Your debuff is light or dark. Stay in the other color through every attack until Emissary’s Will is over, or you die."
             }
           },
           {
@@ -92,9 +118,9 @@
             "mechanicName": "Dismissal Ruling",
             "command": "Take the center knockback, then dark in / light out",
             "see": "Themis casts from center with light or darkness in his staff",
-            "detail": "Get knocked back safely from the center. Darkness makes a follow-up donut, so move into the hitbox; light makes a point-blank hit, so stay away. Knockback immunity also works for the first hit.",
+            "detail": "Start inside his hitbox, at most 7 yalms from the center: the push is 11 yalms, and from outside the hitbox it carries you to the wall. Darkness makes a follow-up donut, so run back to within 8 yalms of the center, well inside the hitbox; light makes a point-blank hit (13 yalms), so stay away. With the two circles on the floor, stay in yours. Knockback immunity also works for the first hit.",
             "cues": ["knockback", "donut"],
-            "castActionIds": [33272, 33273],
+            "castActionIds": [33272, 33273, 33274, 33275, 34547, 34548],
             "castBar": {
               "abilityName": "Dismissal Ruling",
               "sourceIds": ["game-data", "icy-veins", "mtqcapture"]
@@ -104,6 +130,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "icy-veins", "mtqcapture"]
+            },
+            "glance": {
+              "see": "He is about to push everyone away, his staff glows.",
+              "do": "Start well inside his circle.",
+              "say": "From outside it he pushes you to the wall. Then dark staff: back to his feet. Light staff: stay out. If you need a floor circle, land in it.",
+              "cases": [
+                {
+                  "casts": [33272, 33274, 34547],
+                  "see": "A push from the middle, and a light staff.",
+                  "do": "Start inside his circle, then stay out.",
+                  "say": "From outside it he pushes you to the wall. Then a big circle goes off around him. If you need one of the two floor circles, land inside it."
+                },
+                {
+                  "casts": [33273, 33275, 34548],
+                  "see": "A push from the middle, and a dark staff.",
+                  "do": "Start inside his circle, then run back.",
+                  "say": "After the push only the space at his feet is safe, and the rim of his circle isn’t. If you need a floor circle, go to its edge nearest to him."
+                }
+              ]
             }
           },
           {
@@ -113,9 +158,9 @@
             "mechanicName": "Upheld Ruling",
             "command": "Dark: clear the tank; light: stack, then leave",
             "see": "Upheld Ruling begins while Themis's staff shows an element",
-            "detail": "Darkness targets a tank with a large buster: the tank mitigates away from the party, then everyone moves in for the donut. Light marks a player to stack, then requires everyone to move out for the point-blank hit.",
+            "detail": "Darkness targets a tank with a large buster (13 yalms): the tank mitigates away from the party. Themis lands on the tank and a donut follows around him, so everyone then moves right up to him: only 8 yalms are safe, less than his hitbox. Light marks a player to stack, then requires everyone to move out for the point-blank hit there.",
             "cues": ["tankbuster", "stack"],
-            "castActionIds": [33209, 33210],
+            "castActionIds": [34766, 34767, 33213, 33214],
             "castBar": {
               "abilityName": "Upheld Ruling",
               "sourceIds": ["game-data", "icy-veins", "mtqcapture"]
@@ -125,6 +170,63 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "icy-veins", "mtqcapture"]
+            },
+            "glance": {
+              "see": "He ties himself to a player, and his staff glows.",
+              "do": "Read the staff.",
+              "say": "Dark: keep away from the tank, then run in to him. Light: share the hit with the marked player, then run out.",
+              "cases": [
+                {
+                  "casts": [34766, 33213],
+                  "see": "He is tied to a player, and his staff is light.",
+                  "do": "Share the hit, then run out.",
+                  "say": "He jumps onto the marked player. Right after the shared hit a big circle goes off in the same spot."
+                },
+                {
+                  "casts": [34767, 33214],
+                  "see": "He is tied to a tank, and his staff is dark.",
+                  "do": "Keep away from the tank, then run in.",
+                  "say": "A huge hit lands around the tank. Then everything gets hit except the space at his feet, so run right up to him as soon as the tank was hit.",
+                  "roles": {
+                    "tank": {
+                      "do": "Tied to him? Away from the party.",
+                      "say": "You take a huge hit that reaches 13 yalms. Then stay right at him, because everything further out gets hit."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "themis-styx-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Styx",
+            "command": "Stack together for all five hits.",
+            "see": "One player gets a stack marker",
+            "detail": "Styx hits the same spot five times in a row and the damage is shared. Stay together until the last one and keep healing.",
+            "cues": ["stack"],
+            "castActionIds": [33243],
+            "castBar": {
+              "abilityName": "Styx",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stack up and stay for all five hits.",
+              "say": "Everyone shares five hits in a row. Don’t leave after the first one.",
+              "roles": {
+                "healer": {
+                  "do": "Stack up and keep healing.",
+                  "say": "Everyone shares five hits in a row, so the healing has to go on until the last one."
+                }
+              }
             }
           },
           {
@@ -132,11 +234,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Shadowed Messengers",
-            "command": "Dodge the light line, then step into the dark line",
+            "command": "Start between the clones, then step into the dark line",
             "see": "Two Themis clones appear at the arena edge with different elements",
-            "detail": "Stay near the edge so the two clone lines are easy to read. The light line resolves first; its dark counterpart becomes safe immediately after.",
-            "cues": ["line-stack", "sequence"],
-            "castActionIds": [33236],
+            "detail": "Both clones hit a line through the arena at the same time, so first stand diagonally between them. Three seconds later the light line hits again, wider, and the dark one hits beside itself: the safe place is then the dark line, close to the edge, because the light line covers the middle.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [33236, 33237, 33238, 33239, 33240, 33241, 33242],
             "castBar": {
               "abilityName": "Shadowed Messengers",
               "followupAbilityNames": ["Divisive Ruling"],
@@ -147,6 +249,45 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "icy-veins", "mtqcapture"]
+            },
+            "glance": {
+              "see": "Two clones of him appear at the edge.",
+              "do": "Stand diagonally between them.",
+              "say": "Their lines cross in the middle and hit together. Remember which clone is dark: you step into its line right after.",
+              "cases": [
+                {
+                  "casts": [33240, 33241, 33242],
+                  "see": "The two lines have just hit.",
+                  "do": "Step into the dark line, near the edge.",
+                  "say": "The light line hits again and covers the middle. Beside the dark line everything gets hit. Only the ends of the dark line are safe."
+                }
+              ]
+            }
+          },
+          {
+            "id": "themis-blinding-light",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Blinding Light",
+            "command": "Spread out, then get ready for the push",
+            "see": "Every player gets a circle, right after the clones",
+            "detail": "Each player takes a hit with a radius of 6 yalms, so overlapping ones add up. He starts Dismissal Ruling at the same moment, so run inside his hitbox as soon as it has hit.",
+            "cues": ["spread"],
+            "castActionIds": [33248, 33249],
+            "castBar": {
+              "abilityName": "Blinding Light",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Every player gets a circle.",
+              "do": "Spread out.",
+              "say": "Circles that overlap hurt twice. Right after the hit he pushes everyone away, so run back inside his circle."
             }
           }
         ]
@@ -179,6 +320,46 @@
         "author": "MTQcapture",
         "revision": "2023-05-28",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Anabaseios: The Eleventh Circle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Anabaseios:_The_Eleventh_Circle?oldid=1583397",
+        "kind": "wiki",
+        "revision": "oldid 1583397",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Anabaseios: The Eleventh Circle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Raid/P11NThemis.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Anabaseios: The Eleventh Circle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p11n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: Anabaseios: The Eleventh Circle",
+        "url": "https://game8.jp/ff14/529282",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "na-finalfantasyxiv",
+        "title": "na.finalfantasyxiv.com: Anabaseios: The Eleventh Circle",
+        "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/5340624/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

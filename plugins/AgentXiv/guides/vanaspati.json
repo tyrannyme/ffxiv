@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,11 +52,31 @@
             "see": "Speaking mouths appear as the boss raises an arm",
             "detail": "Speaking mouths explode; the closed mouths are safe. The raised arm tells which side of the boss will be cleaved, so choose a closed mouth on its other side.",
             "cues": ["cleave", "sequence"],
+            "castActionIds": [25137, 25138, 25139, 25140],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "bossmod"]
+            },
+            "glance": {
+              "see": "Mouths on the floor, some of them talk.",
+              "do": "Stand on a mouth that stays shut.",
+              "say": "The talking ones blow up. If the boss raises an arm, take a shut mouth on the side of his other arm.",
+              "cases": [
+                {
+                  "casts": [25140],
+                  "see": "The boss raises his left arm.",
+                  "do": "Go to his right side.",
+                  "say": "He hits the whole half on his left. If there are mouths, take a shut one. If circles sit on you, spread out too."
+                },
+                {
+                  "casts": [25139],
+                  "see": "The boss raises his right arm.",
+                  "do": "Go to his left side.",
+                  "say": "He hits the whole half on his right. If there are mouths, take a shut one. If circles sit on you, spread out too."
+                }
+              ]
             }
           },
           {
@@ -67,11 +88,17 @@
             "see": "A spinning hand appears above your head",
             "detail": "Moving locks you into the hand's current direction. Take a small, deliberate movement when it points toward a safe mouth rather than trying to run through it.",
             "cues": ["sequence"],
+            "castActionIds": [25143],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "bossmod"]
+            },
+            "glance": {
+              "see": "A hand turns above your head.",
+              "do": "Walk when it points to a shut mouth.",
+              "say": "You can only walk the way it points when you start. Let it turn until it fits. You have time."
             }
           }
         ]
@@ -101,11 +128,43 @@
             "see": "The boss siphons fire or water after bubbles spawn",
             "detail": "Fire Aether Spray is a roomwide hit: enter an unoccupied water bubble for fire immunity. Water Aether Spray knocks out from center: stay near center and aim between bubbles so you are not thrown into one or the burning edge.",
             "cues": ["knockback", "poison"],
+            "castActionIds": [25145, 25146, 25147, 25148],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "gamer-guides", "bossmod"]
+            },
+            "glance": {
+              "see": "He sucks in fire or water, bubbles around you.",
+              "do": "Fire: into a bubble. Water: middle.",
+              "say": "Water pushes you away from the middle, so keep the bubbles and the burning edge out of your path.",
+              "cases": [
+                {
+                  "casts": [25145],
+                  "see": "He sucks in fire.",
+                  "do": "Go next to a free bubble.",
+                  "say": "Aether Spray will hit the whole floor with fire. Every player needs their own bubble."
+                },
+                {
+                  "casts": [25147],
+                  "see": "He casts Aether Spray with fire.",
+                  "do": "Step into a free bubble.",
+                  "say": "The fire hits the whole floor, and only a bubble protects you. It holds one player."
+                },
+                {
+                  "casts": [25146],
+                  "see": "He sucks in water.",
+                  "do": "Go near the middle.",
+                  "say": "Aether Spray will push you away from the middle. Line up with a gap between two bubbles."
+                },
+                {
+                  "casts": [25148],
+                  "see": "He casts Aether Spray with water.",
+                  "do": "Stay near the middle, facing a gap.",
+                  "say": "It pushes you 13 yalms away from the middle. Don’t land in a bubble or in the burning edge."
+                }
+              ]
             }
           }
         ]
@@ -135,11 +194,31 @@
             "see": "Red circles and blue triangles mark the floor; you receive one color",
             "detail": "The marked color explodes. Match your personal red-circle or blue-triangle indicator against the floor, then stand in a lane of the other color; later Crumbling Sky can add spread or knockback to this decision.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [25160, 25168, 25169],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "bossmod"]
+            },
+            "glance": {
+              "see": "Red and blue lanes, and one color shows on you.",
+              "do": "Stand on the other color.",
+              "say": "The color that shows on you blows up.",
+              "cases": [
+                {
+                  "casts": [25169],
+                  "see": "A push from the middle, with the colors.",
+                  "do": "Get pushed onto the safe color.",
+                  "say": "It pushes you 13 yalms away from the middle, about three seconds before the colors go off. The edge makes you bleed."
+                },
+                {
+                  "casts": [25168],
+                  "see": "Circles on all of you, with the colors.",
+                  "do": "Spread out on the safe color.",
+                  "say": "The colors go off at almost the same time as the circles. You have two lanes to share."
+                }
+              ]
             }
           },
           {
@@ -151,11 +230,25 @@
             "see": "Svarbhanu leaves and three meteors line up over the floor lanes",
             "detail": "Each wave covers three of the four lanes. Read the open lane anew and keep moving between waves while avoiding the small ground AoEs.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [25166, 25167],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "bossmod"]
+            },
+            "glance": {
+              "see": "Three meteors in the sky, over four lanes.",
+              "do": "Stand in the lane without a meteor.",
+              "say": "Three waves. First an inner lane is free, then the other inner one, then the outer lane next to the first.",
+              "cases": [
+                {
+                  "casts": [25166],
+                  "see": "Svarbhanu casts Crumbling Sky.",
+                  "do": "Look at where the boss stands.",
+                  "say": "At the edge: he flies off, and meteors follow. In the middle: a push or circles on you, together with the next colors."
+                }
+              ]
             }
           }
         ]
@@ -165,16 +258,17 @@
       {
         "id": "cgwiki",
         "title": "Vanaspati",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Vanaspati",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Vanaspati?oldid=1599512",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599512"
       },
       {
         "id": "prima",
         "title": "Final Fantasy XIV: Endwalker — Vanaspati guide",
         "url": "https://primagames.com/gaming/final-fantasy-xiv-endwalker-vanaspati-guide",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-guides",
@@ -185,12 +279,21 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod Vanaspati modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Endwalker/Dungeon/D03Vanaspati",
+        "title": "BossMod: Vanaspati",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Dungeon/D03Vanaspati",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Vanaspati",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/dungeon/vanaspati.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

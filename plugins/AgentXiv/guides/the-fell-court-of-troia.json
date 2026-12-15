@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -57,6 +58,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Flying eyes fill the floor with circles.",
+              "do": "Kill one eye and stand in its place.",
+              "say": "The circles cover the whole floor until one eye is dead. Lines come from the edge at the same time, so pick an eye that isn’t in their way.",
+              "cases": [
+                {
+                  "casts": [29621, 29622],
+                  "see": "Circles grow around eyes that you can’t target.",
+                  "do": "Step out of the circles.",
+                  "say": "You can’t kill these. An eye that is tied to other eyes gets a much bigger circle, so stay far away from it."
+                }
+              ]
             }
           },
           {
@@ -78,6 +92,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "One giant eye starts a very long cast.",
+              "do": "Kill the giant eye in time.",
+              "say": "If the cast finishes, everyone dies. Keep hitting it, and step out of the circles around the small eyes."
             }
           }
         ]
@@ -107,7 +127,7 @@
             "see": "Eye rings shrink toward their marked point",
             "detail": "The resolving gaze gives Doom if seen. On the later set, turn away for each pair of rings in sequence; Esuna can remove a missed Doom.",
             "cues": ["sequence"],
-            "castActionIds": [29818, 29821, 29828],
+            "castActionIds": [29818, 29821, 29828, 29829],
             "castBar": {
               "abilityName": "Eye of Troia",
               "sourceIds": ["cgwiki", "icy-veins", "bossmod"]
@@ -117,6 +137,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A ring of eyes shrinks to one spot.",
+              "do": "Look away from where the ring closes.",
+              "say": "Who sees it gets Doom and dies if nobody heals it off. Esuna takes it away.",
+              "cases": [
+                {
+                  "casts": [29818],
+                  "see": "A hit on everyone, then a ring of eyes.",
+                  "do": "Look away from where the ring closes.",
+                  "say": "Who sees the eyes gets Doom and dies if nobody heals it off. The first ring closes on the boss, later ones on two sides at once."
+                },
+                {
+                  "casts": [29828, 29829],
+                  "see": "Rings of eyes close in on two opposite sides.",
+                  "do": "To the middle, look between the rings.",
+                  "say": "The outside explodes too. Right after the first pair, two more rings close on the other two sides, so turn a quarter."
+                }
+              ]
             }
           },
           {
@@ -128,7 +168,7 @@
             "see": "Floor lines brighten and explode in the order they appeared",
             "detail": "Use the final marked line as the initial safe space, then move into the first explosion after it resolves.",
             "cues": ["sequence"],
-            "castActionIds": [29817],
+            "castActionIds": [29811, 29813, 29817],
             "castBar": {
               "abilityName": "Beatific Scorn",
               "sourceIds": ["cgwiki", "icy-veins", "bossmod"]
@@ -138,6 +178,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "She burns four lines into the floor, one by one.",
+              "do": "Stand at the last line, then move.",
+              "say": "Circles on the lines explode in the order she drew them. When the first ones have gone off, step into their place."
             }
           }
         ]
@@ -165,14 +210,20 @@
             "mechanicName": "Vacuum Wave",
             "command": "Line up with an intact wall for the knockback",
             "see": "Scarmiglione prepares the arena-wide knockback near the poison edge",
-            "detail": "The outside pit inflicts Toxicosis. Stand on a direct line from the knockback source to an intact wall.",
+            "detail": "The outside pit inflicts Toxicosis. Stand on a direct line from the knockback source to the middle of an intact wall. Stay out of the circle in the center while you wait: standing in it kills.",
             "cues": ["knockback", "poison"],
-            "castActionIds": [30236],
+            "castActionIds": [30235, 30236],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He marks a circle in the middle of the room.",
+              "do": "Leave the circle, line up with a wall.",
+              "say": "The circle kills. Then you fly straight outward, and only a wall that still stands keeps you out of the poison. Aim for the middle of that wall."
             }
           },
           {
@@ -184,7 +235,7 @@
             "see": "Ground circles alternate with a circle marker on each player",
             "detail": "The hits break the perimeter walls needed for the knockback and build Brain Rot; three stacks cause Zombification.",
             "cues": ["spread", "sequence"],
-            "castActionIds": [30232, 30233],
+            "castActionIds": [30231, 30232, 30233],
             "castBar": {
               "abilityName": "Rotten Rampage",
               "sourceIds": ["cgwiki", "icy-veins", "bossmod"]
@@ -194,6 +245,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Circles on the floor, then a circle on each of you.",
+              "do": "Stand apart, away from the walls.",
+              "say": "Your circle breaks the walls that you need for the push right after this. Three hits close together turn you into a zombie."
             }
           },
           {
@@ -202,14 +258,21 @@
             "placement": "support",
             "mechanicName": "Creeping Decay",
             "command": "Kill all Necroserfs before Scarmiglione charges",
-            "see": "Scarmiglione disappears and eight Necroserfs spawn",
+            "see": "Scarmiglione can’t be attacked and eight Necroserfs spawn",
             "detail": "A full power gauge makes the final hit of Corruptor's Pitch lethal, so burn the Necroserfs before Scarmiglione finishes charging.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [30240],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You can’t hit him, and eight zombies appear.",
+              "do": "Kill all eight zombies fast.",
+              "say": "His power fills up while they live. If it gets full, his last hit kills everyone. Dodge the circles while you fight."
             }
           }
         ]
@@ -218,10 +281,11 @@
     "sources": [
       {
         "id": "cgwiki",
-        "title": "The Fell Court of Troia (Duty)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Fell_Court_of_Troia_(Duty)",
+        "title": "The Fell Court of Troia",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Fell_Court_of_Troia?oldid=1242238",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1242238"
       },
       {
         "id": "icy-veins",
@@ -234,12 +298,28 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Fell Court of Troia modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Endwalker/Dungeon/D10Troia",
+        "title": "BossMod: The Fell Court of Troia",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Fell Court of Troia",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/dungeon/the_fell_court_of_troia.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: The Fell Court of Troia",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-fell-court-of-troia",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

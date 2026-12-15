@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -48,15 +49,131 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Moving blocks",
-            "command": "Stand where the blocks will slide; avoid the center line.",
+            "command": "Stand where a block will still be after the slide.",
             "see": "Hammers appear beside the block rows after the arena breaks",
-            "detail": "Hammers move their entire row one tile. A block sliding out from under you is fatal; during Byregot's Spire, also leave the middle three columns and use the newly moved safe row.",
+            "detail": "First the two outer strips break away, so be on the middle three columns. Then hammers move their entire row one tile. A block sliding out from under you is fatal; during Byregot's Spire, also leave the middle three columns and use the newly moved safe row.",
             "cues": ["lane"],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "lodestone", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Hammers appear beside the rows of blocks.",
+              "do": "Stand where a block will stay under you.",
+              "say": "The row in front of each hammer slides one tile over, but you don’t slide with it. Where a block leaves, you fall to your death.",
+              "cases": [
+                {
+                  "casts": [29044],
+                  "see": "The floor breaks up into blocks.",
+                  "do": "Get to the middle three columns.",
+                  "say": "The outer strip on two sides breaks away, and nothing is left to stand on there. Then the hammers start to push rows of blocks."
+                }
+              ]
+            },
+            "castActionIds": [29044]
+          },
+          {
+            "id": "byregot-strike-knockback",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Byregot's Strike",
+            "command": "Stand just outside the blue circle, on the roomy side.",
+            "see": "A blue circle marks where Byregot will land",
+            "detail": "The landing throws everyone 18 yalms away from that circle. After Builder’s Build, four cones of lightning also come out of it, so start in a gap between two of them.",
+            "cues": ["knockback"],
+            "castActionIds": [29274, 29031, 29029],
+            "castBar": {
+              "abilityName": "Byregot's Strike",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A blue circle shows where Byregot will land.",
+              "do": "Stand outside it with floor behind you.",
+              "say": "The landing throws you 18 yalms away from it, and the edge electrocutes you. If lightning shows around Byregot, also stand between two bolts.",
+              "cases": [
+                {
+                  "casts": [29031],
+                  "see": "A blue circle, with lightning around Byregot.",
+                  "do": "Stand outside it, between two bolts.",
+                  "say": "The landing throws you 18 yalms, and four cones of lightning come out of the circle. Pick a gap with a lot of floor behind it."
+                }
+              ]
+            }
+          },
+          {
+            "id": "byregot-spire-levinforge",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Byregot's Spire / Levinforge",
+            "command": "Wait for the slide, then stand out of the purple line.",
+            "see": "Hammers appear together with a purple line of lightning",
+            "detail": "The blocks slide just before the lightning hits. Byregot’s Spire covers the three middle columns, so only a block that was pushed outward is safe. Levinforge covers the one column where its purple hammer ends up.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [29040, 29042],
+            "castBar": {
+              "abilityName": "Byregot's Spire",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Hammers appear together with purple lightning.",
+              "do": "Wait for the slide, then leave the line.",
+              "say": "The blocks move just before the lightning hits. Work out where the line and the floor will be after the slide.",
+              "cases": [
+                {
+                  "casts": [29040],
+                  "see": "Byregot aims down the three middle columns.",
+                  "do": "Step onto a block pushed outward.",
+                  "say": "Wait at the edge of the middle, in a row that a hammer pushes to your side. You have 2 seconds after the slide to step out of the middle."
+                },
+                {
+                  "casts": [29042],
+                  "see": "A purple hammer stands on one tile.",
+                  "do": "Leave the column it will end up in.",
+                  "say": "If its row gets pushed, the purple hammer moves one tile along with it. The line hits right after the slide."
+                }
+              ]
+            }
+          },
+          {
+            "id": "byregot-reproduce",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Reproduce",
+            "command": "Start in a row without lightning, then cross over.",
+            "see": "Five copies of Byregot line up, some with lightning around them",
+            "detail": "Each copy sends a row of blasts across the arena. The ones with lightning are much faster, so let those pass in the row next to you and step in behind them.",
+            "cues": ["sequence"],
+            "castActionIds": [29035, 29036, 29037, 28749],
+            "castBar": {
+              "abilityName": "Reproduce",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Five Byregots line up. Some have lightning.",
+              "do": "Stand in front of one without lightning.",
+              "say": "Every copy sends blasts down its row. The ones with lightning go fast: let them pass, then step into that row before the slow ones reach you."
             }
           }
         ]
@@ -87,7 +204,7 @@
             "see": "Green knockback lanes lead from the center toward the fingers",
             "detail": "Choose a lane that ends on solid finger ground and has no purple Hell of Lightning orb. Missing a finger means falling from the arena.",
             "cues": ["knockback"],
-            "castActionIds": [28842],
+            "castActionIds": [28842, 28851],
             "castBar": {
               "abilityName": "Rhalgr's Beacon",
               "sourceIds": ["cgwiki", "bossmod"]
@@ -97,6 +214,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Green arrows point from a circle to the fingers.",
+              "do": "Line up with a finger without an orb.",
+              "say": "You fly very far, and nothing stops you except the end of a finger. Miss it and you fall. Purple orbs blow up on some of the fingers.",
+              "cases": [
+                {
+                  "casts": [28851],
+                  "see": "Purple orbs lie on some of the fingers.",
+                  "do": "Stay off the fingers with an orb.",
+                  "say": "Each orb blows up about 3 seconds after the push and hits 8 yalms around it."
+                }
+              ]
             }
           },
           {
@@ -106,9 +237,9 @@
             "mechanicName": "Advent of the Eighth",
             "command": "Move to the half opposite the portal he will punch.",
             "see": "Rhalgr draws back a hand toward a colored portal",
-            "detail": "Hand of the Destroyer strikes the arena half matching that portal's color. If a comet is beside the punched portal, stand directly beneath the comet instead.",
+            "detail": "Hand of the Destroyer strikes the arena half matching that portal's color. If a comet is beside the punched portal, stand directly beneath the comet instead. If he punches the other one, stay far from the comet in the half that isn’t hit.",
             "cues": ["lane"],
-            "castActionIds": [28839],
+            "castActionIds": [28839, 28840, 28841, 28847, 28848],
             "castBar": {
               "abilityName": "Advent of the Eighth",
               "followupAbilityNames": ["Hand of the Destroyer"],
@@ -119,6 +250,59 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamesn", "bossmod"]
+            },
+            "glance": {
+              "see": "Two portals open and Rhalgr pulls back a hand.",
+              "do": "Go to the half with the other color.",
+              "say": "His fist comes out of the portal with the color he punches and hits that whole half. If a comet hangs beside that portal, stand right under the comet.",
+              "cases": [
+                {
+                  "casts": [28840, 28847],
+                  "see": "Rhalgr punches the red portal.",
+                  "do": "Go to the blue half.",
+                  "say": "His fist hits the whole red half."
+                },
+                {
+                  "casts": [28841, 28848],
+                  "see": "Rhalgr punches the blue portal.",
+                  "do": "Go to the red half.",
+                  "say": "His fist hits the whole blue half. If a comet hangs over the red half, get as far from it as you can, but stay in the red half."
+                }
+              ]
+            }
+          },
+          {
+            "id": "rhalgr-broken-world",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Broken World",
+            "command": "Run from the comet, unless he punches it.",
+            "see": "A comet hangs at one side of the hand",
+            "detail": "The comet hurts less the farther away you are. But if Rhalgr punches the portal beside it, it breaks into pieces that cover all of the hand except for the spot right under it.",
+            "cues": ["proximity", "sequence"],
+            "castActionIds": [28838, 28844, 28854],
+            "castBar": {
+              "abilityName": "Broken World",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A comet hangs over one side of the hand.",
+              "do": "Get far away from the comet.",
+              "say": "It hurts less the farther you are. But if Rhalgr punches the portal beside it, run right under the comet: the pieces hit everywhere else.",
+              "cases": [
+                {
+                  "casts": [28844],
+                  "see": "Rhalgr punches the portal beside the comet.",
+                  "do": "Stand right under the comet.",
+                  "say": "It breaks and the pieces land on all the fingers. Under the comet is the only safe spot."
+                }
+              ]
             }
           }
         ]
@@ -146,10 +330,10 @@
             "placement": "lead",
             "mechanicName": "Wildfire Ward",
             "command": "Memorize the knockback order; stay in the triangle.",
-            "see": "Flames leave a central triangle and three numbered knockback lines",
-            "detail": "The lines resolve in their displayed order. Set up on the long edge of the triangle so each push stays out of the burning floor; knockback immunity can cover two pushes.",
+            "see": "Flames leave a central triangle, and three knockback lines appear one after another",
+            "detail": "The lines resolve in the order they appeared. Each one throws you 15 yalms and the triangle is about 21 wide, so start on the side that the push comes from; knockback immunity can cover two pushes.",
             "cues": ["knockback", "sequence"],
-            "castActionIds": [28826],
+            "castActionIds": [28826, 28827],
             "castBar": {
               "abilityName": "Wildfire Ward",
               "sourceIds": ["cgwiki", "pcgamesn", "bossmod"]
@@ -159,6 +343,146 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamesn", "bossmod"]
+            },
+            "glance": {
+              "see": "Fire leaves a triangle, then three arrows appear.",
+              "do": "Start where the first arrow begins.",
+              "say": "Each arrow pushes you 15 yalms and the triangle is only about 20 wide. They go in the order they appeared, so get ready for the next one right away.",
+              "cases": [
+                {
+                  "casts": [28827],
+                  "see": "Arrows cross the triangle one after another.",
+                  "do": "Stand where the next push comes from.",
+                  "say": "Each one pushes you 15 yalms, 4 seconds apart, in the order they appeared. The fire outside the triangle burns you."
+                }
+              ]
+            }
+          },
+          {
+            "id": "azeyma-sublime-sunset",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sublime Sunset",
+            "command": "Run to the side opposite the fire ball.",
+            "see": "Azeyma gets ready to kick a big ball of fire to one side",
+            "detail": "It comes down at the marker on one side of the arena. It hits everyone, and less the farther away you are.",
+            "cues": ["proximity"],
+            "castActionIds": [28824, 28825],
+            "castBar": {
+              "abilityName": "Sublime Sunset",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Azeyma is about to kick a big ball of fire.",
+              "do": "Run to the side opposite its marker.",
+              "say": "It hits everyone, and it hurts less the farther you are from where it lands."
+            }
+          },
+          {
+            "id": "azeyma-solar-fans",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Radiant Rhythm / Radiant Finish",
+            "command": "Stay in the middle, then run to a side without a fan.",
+            "see": "Two big fans circle along the edge of the arena",
+            "detail": "The fans burn the outer ring while they move. When they stop, each one blows up in a huge circle, and only the two sides between them are safe.",
+            "cues": ["sequence"],
+            "castActionIds": [28815, 28817, 28820],
+            "castBar": {
+              "abilityName": "Radiant Rhythm",
+              "sourceIds": ["bossmod"],
+              "followupAbilityNames": ["Radiant Finish"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two burning fans circle along the edge.",
+              "do": "Stay off the edge until they stop.",
+              "say": "They burn the outer ring as they move. When they stop, run to the edge between them: each fan blows up in a huge circle.",
+              "cases": [
+                {
+                  "casts": [28817, 28820],
+                  "see": "The fans stop on opposite sides.",
+                  "do": "Run to the edge between the fans.",
+                  "say": "Each fan blows up in a huge circle that reaches the middle. Only the two sides without a fan are safe."
+                }
+              ]
+            }
+          },
+          {
+            "id": "azeyma-suns-shine",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sun's Shine / Haute Air",
+            "command": "Work out where the clones blow the fire.",
+            "see": "Clones of Azeyma stand behind fire orbs, or at the edge behind a burning cross",
+            "detail": "Behind an orb, a clone blows it 18 yalms straight away from herself, and it explodes there with a radius of 15 yalms. At the burning cross, each clone blows the fire into the quarter on the other side of the middle, not into its own.",
+            "cues": ["sequence"],
+            "castActionIds": [28810, 28805, 28806],
+            "castBar": {
+              "abilityName": "Haute Air",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Clones stand around a burning cross.",
+              "do": "Find the quarter with no clone opposite.",
+              "say": "Each clone blows the fire into the quarter across the middle from it. With three clones only one quarter is safe.",
+              "cases": [
+                {
+                  "casts": [28805],
+                  "see": "Clones of Azeyma appear.",
+                  "do": "See what each clone stands behind.",
+                  "say": "A fire orb: it flies 18 yalms away from her before it explodes. The burning cross: the fire goes into the quarter across the middle."
+                },
+                {
+                  "casts": [28806],
+                  "see": "Clones stand behind some of the fire orbs.",
+                  "do": "Stay away from where the orbs fly to.",
+                  "say": "Each clone blows her orb 18 yalms straight ahead. All orbs then explode and hit 15 yalms around them. The floor shows it only for a second."
+                }
+              ]
+            }
+          },
+          {
+            "id": "azeyma-fleeting-spark",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Fleeting Spark",
+            "command": "Get behind Azeyma.",
+            "see": "Flames gather around Azeyma’s feet",
+            "detail": "She hits everything in front of her and on both sides. Nothing is drawn on the floor.",
+            "cues": ["cleave"],
+            "castActionIds": [28828],
+            "castBar": {
+              "abilityName": "Fleeting Spark",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Flames gather at Azeyma’s feet.",
+              "do": "Get behind Azeyma.",
+              "say": "She burns everything in front of her and to both sides, and the floor doesn’t show it."
             }
           }
         ]
@@ -187,9 +511,9 @@
             "mechanicName": "Tipped Scales",
             "command": "Cross to the side opposite your tethered add.",
             "see": "Soul's Measure adds die, On Balance appears, and the arena splits",
-            "detail": "Balance both halves before petrification: players weigh 1 and the defeated tethered adds weigh 2 or 3. Watch the scale at the north edge; an unbalanced scale wipes the alliance.",
+            "detail": "Balance both halves before petrification: players weigh 1 and each defeated add weighs as much as several players. Watch the scale at the north edge; an unbalanced scale wipes the alliance.",
             "cues": ["adds", "sequence"],
-            "castActionIds": [28965],
+            "castActionIds": [28965, 29561, 29562],
             "castBar": {
               "abilityName": "Balance",
               "sourceIds": ["cgwiki", "bossmod"]
@@ -199,6 +523,226 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "lodestone", "pcgamesn", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Nald’thal weighs you and the floor splits in two.",
+              "do": "Go to the side opposite your dead add.",
+              "say": "You count as one and a dead add counts for several. Then watch the scale in the north: if it is not level at the end, everyone dies."
+            }
+          },
+          {
+            "id": "naldthal-heat-above",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Heat Above, Flames Below / Once Above, Ever Below",
+            "command": "Only the color that he ends up glowing in is real.",
+            "see": "Orange and blue marks appear at the same time",
+            "detail": "He can change color in the middle of the cast, so decide by the last one. For Heat Above, Flames Below, orange means get away from him and blue means get under him. For Once Above, Ever Below, stand by the marks of the other color.",
+            "cues": ["donut", "sequence"],
+            "castActionIds": [29604, 29605, 29631, 29632, 29724, 29725],
+            "castBar": {
+              "abilityName": "Heat Above, Flames Below",
+              "sourceIds": ["bossmod"],
+              "alternateAbilityNames": ["Once Above, Ever Below"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Orange and blue marks appear together.",
+              "do": "Watch which color he glows at the end.",
+              "say": "Only that color is real. He can change in the middle of the cast.",
+              "cases": [
+                {
+                  "casts": [29604],
+                  "see": "Nald’thal ends up orange.",
+                  "do": "Get away from him.",
+                  "say": "The orange circle around him is real. The blue ring farther out is fake."
+                },
+                {
+                  "casts": [29605],
+                  "see": "Nald’thal ends up blue.",
+                  "do": "Get under him.",
+                  "say": "The blue ring is real and covers everything else. The orange circle around him is fake."
+                },
+                {
+                  "casts": [29631, 29725],
+                  "see": "Lines of arrows, and he ends up orange.",
+                  "do": "Stand by the blue marks.",
+                  "say": "The orange blasts are real and run along their arrows. The blue ones disappear."
+                },
+                {
+                  "casts": [29632, 29724],
+                  "see": "Lines of arrows, and he ends up blue.",
+                  "do": "Stand by the orange marks.",
+                  "say": "The blue blasts are real and run along their arrows. The orange ones disappear."
+                }
+              ]
+            }
+          },
+          {
+            "id": "naldthal-far-above",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Far Above, Deep Below / Hearth Above, Flight Below",
+            "command": "Orange: share the line. Blue: take the arrows outside.",
+            "see": "Some players get blue arrows and one gets an orange line",
+            "detail": "Only the color he ends up glowing in is real. Orange is a line that everyone shares. Blue is a trail of blasts that follows the marked players. In Hearth Above, Flight Below, also get out for orange or under him for blue.",
+            "cues": ["line-stack", "sequence"],
+            "castActionIds": [29610, 29611, 29642, 29643, 29644, 29723],
+            "castBar": {
+              "abilityName": "Far Above, Deep Below",
+              "sourceIds": ["bossmod"],
+              "alternateAbilityNames": ["Hearth Above, Flight Below"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Blue arrows on some players, an orange line on one.",
+              "do": "Watch which color he glows at the end.",
+              "say": "Only that color is real: share the line for orange, or take the blue arrows away from the group.",
+              "cases": [
+                {
+                  "casts": [29611],
+                  "see": "He ends up orange.",
+                  "do": "Stand in the line with the others.",
+                  "say": "The orange line is real and everyone shares it. The blue arrows are fake."
+                },
+                {
+                  "casts": [29610],
+                  "see": "He ends up blue.",
+                  "do": "With a blue arrow, go outside.",
+                  "say": "Blasts follow the players with arrows, so run on and stay away from the others. The line is fake."
+                },
+                {
+                  "casts": [29643, 29723],
+                  "see": "He ends up orange.",
+                  "do": "Get away from him and share the line.",
+                  "say": "The circle around him and the line are real. The blue ring and the arrows are fake."
+                },
+                {
+                  "casts": [29642, 29644],
+                  "see": "He ends up blue.",
+                  "do": "Get under him.",
+                  "say": "The ring around him is real. After it hits, players with a blue arrow run outside and keep moving: blasts follow them. The line is fake."
+                }
+              ]
+            }
+          },
+          {
+            "id": "naldthal-hell-of-fire",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hell of Fire",
+            "command": "Go to the side he is not aiming at.",
+            "see": "Light gathers on one side of Nald’thal",
+            "detail": "He burns half of the arena. He can turn around during the cast, and then the half behind him is hit.",
+            "cues": ["cleave"],
+            "castActionIds": [29367, 29369, 29368, 29370],
+            "castBar": {
+              "abilityName": "Hell of Fire",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Light gathers on one side of Nald’thal.",
+              "do": "Go to the side without the light.",
+              "say": "He burns half of the arena, and he can turn around during the cast.",
+              "cases": [
+                {
+                  "casts": [29367, 29368],
+                  "see": "He gathers light in front of him.",
+                  "do": "Get behind him.",
+                  "say": "He burns the whole half in front of him."
+                },
+                {
+                  "casts": [29369, 29370],
+                  "see": "He gathers light and turns around.",
+                  "do": "Stay in front of him.",
+                  "say": "This time the half behind him burns."
+                }
+              ]
+            }
+          },
+          {
+            "id": "naldthal-fortunes-flux",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Fired Up / Fortune's Flux",
+            "command": "Remember the order and the colors.",
+            "see": "Pillars get diamonds and a blue or yellow sign",
+            "detail": "The diamonds are the order. Blue is a big blast there, so be far away. Yellow throws everyone far away from that spot, so start right beside it and get thrown across the floor, not into the edge.",
+            "cues": ["knockback", "sequence"],
+            "castActionIds": [28945, 28946, 29577, 29578, 29721, 29722, 28947],
+            "castBar": {
+              "abilityName": "Fortune's Flux",
+              "sourceIds": ["bossmod"],
+              "alternateAbilityNames": ["Fired Up I", "Fired Up II", "Fired Up III"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two or three spots get a blue or yellow sign.",
+              "do": "Remember the order and the colors.",
+              "say": "The diamonds are the order. Blue is a big blast: be far away. Yellow throws you very far: start right beside it.",
+              "cases": [
+                {
+                  "casts": [28947],
+                  "see": "He sets off the signs in order.",
+                  "do": "Go through them in order.",
+                  "say": "Blue: far away from it. Yellow: stand right beside it, so it throws you across the floor and not into the edge. They are only 2 seconds apart."
+                }
+              ]
+            }
+          },
+          {
+            "id": "naldthal-golden-tenet",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Golden Tenet",
+            "command": "All three tanks stand together for this hit.",
+            "see": "A tank gets a marker that others can share",
+            "detail": "This hit is meant for three tanks. Everyone else stays out of the circle.",
+            "cues": ["tankbuster", "stack"],
+            "castActionIds": [28954],
+            "castBar": {
+              "abilityName": "Golden Tenet",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "A tank gets a marker with arrows.",
+              "do": "Stay away from the marked tank.",
+              "say": "The three tanks share this hit.",
+              "roles": {
+                "tank": {
+                  "do": "Stand together with the other tanks.",
+                  "say": "All three tanks share this big hit. Alone it needs an invulnerability."
+                }
+              }
             }
           }
         ]
@@ -207,10 +751,11 @@
     "sources": [
       {
         "id": "cgwiki",
-        "title": "Aglaia — Final Fantasy XIV Online Wiki",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Aglaia",
+        "title": "Aglaia",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Aglaia?oldid=1526490",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1526490"
       },
       {
         "id": "lodestone",
@@ -218,22 +763,46 @@
         "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/5340624/",
         "kind": "community",
         "author": "Tiercel Noire",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "pcgamesn",
         "title": "FFXIV Aglaia Alliance Raid: how to defeat every boss",
         "url": "https://www.pcgamesn.com/final-fantasy-xiv-a-realm-reborn/ffxiv-aglaia-raid",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod Endwalker Aglaia encounter modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Endwalker/Alliance",
+        "title": "BossMod: Aglaia",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Alliance",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Aglaia",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/alliance/aglaia.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gamerant",
+        "title": "gamerant.com: Aglaia",
+        "url": "https://gamerant.com/final-fantasy-14-aglaia-raid-dungeon-guide/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ssegold",
+        "title": "ssegold.com: Aglaia",
+        "url": "https://www.ssegold.com/ffxiv-aglaia-alliance-raid",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

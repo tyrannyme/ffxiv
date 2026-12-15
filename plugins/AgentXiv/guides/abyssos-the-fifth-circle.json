@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,8 +50,9 @@
             "mechanicName": "Ruby Glow",
             "command": "Read the cells; stand where the next hit cannot reflect.",
             "see": "Glowing walls divide the arena into halves or cells",
-            "detail": "The walls themselves are safe to cross. Magic that reaches a wall instead fills the cell or side it came from, so choose an unmarked cell or the side opposite the boss before the follow-up resolves.",
+            "detail": "The walls themselves are safe to cross. Magic that reaches a wall instead fills the cell or side it came from, so before the next hit choose a cell without a normal stone, or the side opposite the boss. Green poison doesn’t do that, it stays a circle.",
             "cues": ["sequence"],
+            "castActionIds": [30420, 30421],
             "castBar": {
               "abilityName": "Ruby Glow",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data"]
@@ -60,6 +62,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data"]
+            },
+            "glance": {
+              "see": "A hit on everyone, and glowing walls split the room.",
+              "do": "Watch what lands in your part.",
+              "say": "You can walk through the walls. But a hit inside one part now fills that whole part, so be where nothing is about to go off. Only green poison stays a circle."
             }
           },
           {
@@ -71,6 +78,7 @@
             "see": "Proto-Carbuncle jumps to a corner and casts Searing Ray",
             "detail": "Without a wall, the cleave covers the arena in front of Proto-Carbuncle. With Ruby Glow active, the boss's side of the wall is unsafe instead.",
             "cues": ["cleave"],
+            "castActionIds": [30423, 30424],
             "castBar": {
               "abilityName": "Searing Ray",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data"]
@@ -80,6 +88,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data"]
+            },
+            "glance": {
+              "see": "The boss jumps to a corner and charges up.",
+              "do": "Get behind the boss.",
+              "say": "It hits everything in front of it. With a glowing wall across the room it is the other way round: cross the wall, away from the boss.",
+              "cases": [
+                {
+                  "casts": [30424],
+                  "see": "It sits in a corner, with a wall across the room.",
+                  "do": "Cross the wall, away from the boss.",
+                  "say": "The wall keeps the hit on the boss’s side and fills all of it, even behind the boss. Stay out of green poison on the other side."
+                }
+              ]
             }
           },
           {
@@ -87,10 +108,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Topaz Stones",
-            "command": "Take the only normal-AoE quadrant; leave as poison grows.",
-            "see": "Three stones have expanding green circles and one has a small AoE",
-            "detail": "In the later arena, the small normal AoE marks the safe quadrant. Wait for it to resolve, then move through the newly clear space before the poison fills it.",
+            "command": "Walls: a part without a normal stone. No walls: avoid the poison.",
+            "see": "Stones drop on the floor, some with normal circles, some with green poison",
+            "detail": "With glowing walls, a normal stone’s blast fills its whole part of the room, so pick a part without one; if every part has a stone, take the one with poison and stay far from its circle. Without walls only the circles count: when three stones are poison, take the quarter of the normal one and step out of its small circle. Poison circles keep growing.",
             "cues": ["poison", "sequence"],
+            "castActionIds": [30430, 30432, 31228],
             "castBar": {
               "abilityName": "Topaz Stones",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data"]
@@ -100,6 +122,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data"]
+            },
+            "glance": {
+              "see": "Stones drop. Normal circles, or green poison.",
+              "do": "With walls: a part with no normal stone.",
+              "say": "A normal stone fills its whole part. Green circles only keep growing, so stay far from them. Without walls, be near the normal stone, but out of its circle."
             }
           },
           {
@@ -111,6 +138,7 @@
             "see": "Venom Squall follows Topaz Stones in the poison arena",
             "detail": "The sequence is ground puddles, personal circle markers, then a shared stack. Keep the first bait and final stack in space the poison will not cover.",
             "cues": ["spread", "stack"],
+            "castActionIds": [30444, 30445, 30446, 30447],
             "castBar": {
               "abilityName": "Venom Squall",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data"]
@@ -120,6 +148,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data"]
+            },
+            "glance": {
+              "see": "It starts Venom Squall, and puddles follow.",
+              "do": "Stand together, then spread out.",
+              "say": "First puddles land where you stand, then each of you has a circle, then you share one hit. Stay away from green poison.",
+              "cases": [
+                {
+                  "casts": [30446],
+                  "see": "Circles appear on the floor under some of you.",
+                  "do": "Step out of the puddles.",
+                  "say": "Each of you gets a circle right after this, so move apart now."
+                },
+                {
+                  "casts": [30445],
+                  "see": "Each of you gets a circle.",
+                  "do": "Spread out.",
+                  "say": "As soon as they have gone off, come back together, because the next hit has to be shared."
+                },
+                {
+                  "casts": [30447],
+                  "see": "One of you gets a marker to stack on.",
+                  "do": "When the circles are gone, stack.",
+                  "say": "The circles on each of you go off first. Then stand with the marked player and share the last hit, where the poison won’t reach."
+                }
+              ]
             }
           },
           {
@@ -127,15 +180,56 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Starving Stampede",
-            "command": "Start at the last edge marker; rotate into each cleared spot.",
+            "command": "Start at the last edge marker; after the first jump, get behind the first.",
             "see": "A red bite icon traces four edge markers, then the center",
-            "detail": "Read the bite order. Begin at the last outer marker, then move to each location after its jump clears; stay out of the center for the final jump. A hit stuns you and leads to a lethal follow-up.",
+            "detail": "Read the bite order. Begin at the last outer marker. As soon as the boss has jumped to the first one, go there and stand behind it, because the final jump in the center reaches just past the outer markers. Don’t touch the edge of the room. A hit stuns you. The boss then eats the stunned players and spits them out, which kills them and anyone near where they land.",
             "cues": ["sequence"],
+            "castActionIds": [31209],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A red bite mark runs over four markers, then the middle.",
+              "do": "Wait at the fourth marker.",
+              "say": "The boss jumps in that order. After its first jump, get behind the first spot, far from the middle. A hit stuns you, and then it eats you.",
+              "cases": [
+                {
+                  "casts": [31209],
+                  "see": "The boss starts to jump.",
+                  "do": "After the first hit, go there.",
+                  "say": "Stand behind that marker, because the last jump, in the middle, reaches past it. Don’t touch the edge. A hit stuns you, and then it eats you."
+                }
+              ]
+            }
+          },
+          {
+            "id": "topaz-cluster-move-to-first",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Topaz Cluster",
+            "command": "Start at the last stones, then move to the first.",
+            "see": "Stones drop in one quarter after another while glowing walls are up",
+            "detail": "Each quarter blows up completely, in the order in which its stones dropped, two seconds apart. Wait in the quarter that got its stones last. When the first quarter has blown up, move there.",
+            "cues": ["sequence"],
+            "castActionIds": [30438, 31229],
+            "castBar": {
+              "abilityName": "Topaz Cluster",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Stones drop in one quarter after another.",
+              "do": "Start at the last stones, then move.",
+              "say": "Whole quarters blow up in the order the stones dropped. When the first one has gone off, go there."
             }
           },
           {
@@ -145,8 +239,9 @@
             "mechanicName": "Toxic Crunch",
             "command": "Tanks mitigate; heal the poison after the buster.",
             "see": "Proto-Carbuncle casts Toxic Crunch in the later arena",
-            "detail": "This replaces Crunch and applies a short poison that Esuna cannot remove. Heal and mitigate it cleanly.",
+            "detail": "This replaces Crunch and applies a poison that Esuna cannot remove. Heal and mitigate it cleanly.",
             "cues": ["tankbuster", "poison"],
+            "castActionIds": [30448, 30449],
             "castBar": {
               "abilityName": "Toxic Crunch",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data"]
@@ -160,6 +255,32 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data"]
+            },
+            "glance": {
+              "see": "The boss gets ready to bite the tank.",
+              "do": "Tank: use a strong defensive skill.",
+              "say": "It leaves a poison on the tank that Esuna can’t remove.",
+              "job": "tank",
+              "roles": {
+                "healer": {
+                  "do": "Keep healing the tank.",
+                  "say": "The bite hits hard and leaves a poison that Esuna can’t remove, so it has to be healed."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [30448],
+                  "see": "The boss gets ready to bite the tank.",
+                  "do": "Tank: use a defensive skill.",
+                  "say": "It hits only the tank. Later in the fight the same bite also leaves a poison.",
+                  "roles": {
+                    "healer": {
+                      "do": "Heal the tank.",
+                      "say": "It hits only the tank. Later in the fight the same bite also leaves a poison."
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -178,9 +299,10 @@
       {
         "id": "console-games-wiki",
         "title": "Abyssos: The Fifth Circle",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Abyssos:_The_Fifth_Circle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Abyssos:_The_Fifth_Circle?oldid=1583368",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1583368"
       },
       {
         "id": "game-data",
@@ -190,6 +312,45 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Abyssos: The Fifth Circle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Raid/P5NProtoCarbuncle.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Abyssos: The Fifth Circle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p5n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gamerescape",
+        "title": "gamerescape.com: Abyssos: The Fifth Circle",
+        "url": "https://gamerescape.com/2022/08/25/ffxiv-endwalker-guide-abyssos-the-fifth-circle/",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "progameguides",
+        "title": "progameguides.com: Abyssos: The Fifth Circle",
+        "url": "https://progameguides.com/final-fantasy-xvi/final-fantasy-xiv-pandaemonium-abyssos-raid-guide/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: Abyssos: The Fifth Circle",
+        "url": "https://game8.jp/ff14/477776",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

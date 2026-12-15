@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -57,6 +58,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss and the floor show the same two symbols.",
+              "do": "Stand on the other symbol.",
+              "say": "All tiles with the boss’s symbol explode. Later each of you has a circle as well, so don’t share a tile.",
+              "cases": [
+                {
+                  "casts": [34779],
+                  "see": "The boss shows a pink triangle.",
+                  "do": "Stand on a blue square.",
+                  "say": "All tiles with a triangle explode. Later each of you has a circle as well, so don’t stand together."
+                },
+                {
+                  "casts": [34780],
+                  "see": "The boss shows a blue square.",
+                  "do": "Stand on a pink triangle.",
+                  "say": "All tiles with a square explode. Later each of you has a circle as well, so don’t stand together."
+                },
+                {
+                  "casts": [34781, 34788],
+                  "see": "Each of you gets a circle.",
+                  "do": "Spread out.",
+                  "say": "Circles that touch hit you twice. Are there symbols on the floor too? Then do it on tiles without the boss’s symbol."
+                }
+              ]
             }
           },
           {
@@ -77,6 +103,44 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Glowing staves stand on the floor.",
+              "do": "Find a row and column without a staff.",
+              "say": "Each staff fires along its whole row and column, and a hit gives you Doom. From the second time on they turn invisible first, so remember the tile.",
+              "roles": {
+                "healer": {
+                  "do": "Take Doom off at once.",
+                  "say": "A player who was hit by a staff gets Doom and dies when it runs out. After more hits it runs out much faster."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [34778],
+                  "see": "The staves turn invisible.",
+                  "do": "Remember where the staves stood.",
+                  "say": "They are still there and will fire along their rows and columns. A hit gives you Doom.",
+                  "roles": {
+                    "healer": {
+                      "do": "Take Doom off at once.",
+                      "say": "A player who was hit by a staff gets Doom and dies when it runs out. After more hits it runs out much faster."
+                    }
+                  }
+                },
+                {
+                  "casts": [35205, 34783, 35254, 34789],
+                  "see": "The staves are about to fire.",
+                  "do": "Stand where no staff points.",
+                  "say": "Each one fires along its whole row and column, and a hit gives you Doom. One of the four tiles in the middle is always safe.",
+                  "roles": {
+                    "healer": {
+                      "do": "Take Doom off at once.",
+                      "say": "A player who was hit by a staff gets Doom and dies when it runs out. After more hits it runs out much faster."
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -102,7 +166,7 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Antlion March → Landslip",
-            "command": "Ride Landslip into a clear lane; avoid struck pillars.",
+            "command": "Start in a lane without a struck pillar, where its arrows start.",
             "see": "Antlion March hits pillars, then moving sand arrows mark the floor",
             "detail": "The struck pillars gain an exclamation mark and later collapse across their rows. Choose a Landslip push that stays in bounds and out of a broken-pillar row; knockback immunity can cancel Landslip.",
             "cues": ["knockback", "lane"],
@@ -112,6 +176,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Moving arrows cover the floor in four lanes.",
+              "do": "Start where your lane’s arrows start.",
+              "say": "They push you half the room along the lane. Stay out of lanes with a struck pillar, because it falls over right after.",
+              "cases": [
+                {
+                  "casts": [34816, 34817],
+                  "see": "Red lines show where the boss will charge.",
+                  "do": "Stand where there is no red line.",
+                  "say": "It also rams two pillars. Remember which ones, because they soon fall over along their lanes."
+                },
+                {
+                  "casts": [34820],
+                  "see": "The struck pillars fall over.",
+                  "do": "Get out of their lanes.",
+                  "say": "Each one hits its whole lane from one side of the room to the other."
+                }
+              ]
             }
           },
           {
@@ -121,7 +204,7 @@
             "mechanicName": "Earthen Geyser",
             "command": "Stack the marker, then leave the quicksand.",
             "see": "One player receives a stack marker",
-            "detail": "The shared hit leaves a large quicksand patch that inflicts Six Fulms Under. Move out as soon as it appears; Pound Sand follows, so also clear the boss's large circle.",
+            "detail": "The shared hit leaves a large quicksand patch that inflicts Six Fulms Under, and that kills when it runs out. Move out as soon as it appears; Pound Sand follows, so run well clear of its large circle too.",
             "cues": ["stack", "poison"],
             "castActionIds": [34821, 34822, 34443],
             "trust": {
@@ -129,6 +212,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "One of you gets a marker to stack on.",
+              "do": "Stand together, then run out at once.",
+              "say": "The shared hit turns the floor there into quicksand. You sink, and if you sink all the way, you die.",
+              "cases": [
+                {
+                  "casts": [34443],
+                  "see": "A big circle follows on the quicksand.",
+                  "do": "Run out of the big circle.",
+                  "say": "It is even bigger than the quicksand. Who stays in the sand sinks and dies."
+                }
+              ]
             }
           }
         ]
@@ -164,6 +261,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Many small circles spread out in a spiral.",
+              "do": "Wait outside the first circles.",
+              "say": "When they have gone off, step into their place, because a second spiral follows between them. Circles on you? Spread out after the second one.",
+              "cases": [
+                {
+                  "casts": [35882],
+                  "see": "Each of you gets a circle.",
+                  "do": "Spread out.",
+                  "say": "It comes right after the second spiral. Wait until that one is over and then move apart."
+                }
+              ]
             }
           },
           {
@@ -181,6 +291,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A line with arrows points at one of you.",
+              "do": "Share the line, then go to his side.",
+              "say": "You all take a part of the charge. He ends up at the wall and hits a wide area in front of him, so follow him quickly.",
+              "cases": [
+                {
+                  "casts": [35009],
+                  "see": "He stands at the wall and swings at the room.",
+                  "do": "Go to his side.",
+                  "say": "He hits everything in front of him, as far as the other wall. Right next to him at the wall it is safe."
+                }
+              ]
             }
           }
         ]
@@ -211,16 +334,33 @@
         "kind": "article",
         "author": "Thonky",
         "revision": "Patch 6.5",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Lunar Subterrane modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Endwalker/Dungeon/D13LunarSubterrane",
+        "title": "BossMod: The Lunar Subterrane",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Dungeon/D13LunarSubterrane",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "The Lunar Subterrane",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Lunar_Subterrane?oldid=1599534",
+        "kind": "wiki",
+        "revision": "oldid 1599534",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Lunar Subterrane",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/dungeon/the_lunar_subterrane.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

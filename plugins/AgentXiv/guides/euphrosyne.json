@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -47,9 +48,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Matron's Breath",
-            "command": "Match the closing ring's shape at its tower.",
-            "see": "Blue circle and gold triangle rings close toward marked towers",
-            "detail": "Go to the tower whose shape matches the ring resolving next. The rings resolve in their visible closing order; the later version has a faster sequence.",
+            "command": "Stand in the floor circle that has the next pillar’s color.",
+            "see": "A blue and a yellow circle on the floor, and blue and yellow pillars with dots",
+            "detail": "The pillars go off one after another, in the order of their dots and shrinking rings. Each one hits the whole arena except for the circle on the floor with the same color. The first time there are three, later six in a faster sequence.",
             "cues": ["sequence"],
             "castActionIds": [31775],
             "castBar": {
@@ -61,6 +62,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "gamespot", "bossmod"]
+            },
+            "glance": {
+              "see": "A blue and a yellow circle, and colored pillars.",
+              "do": "Stand in the circle of the next color.",
+              "say": "Pillars go off in the order of their dots. Blue pillar: stand in the blue circle on the floor. Yellow pillar: in the yellow one."
             }
           },
           {
@@ -69,7 +75,7 @@
             "placement": "support",
             "mechanicName": "Floral Haze + Giving Land",
             "command": "Pre-position for your arrow, then let it march.",
-            "see": "A direction icon appears beside your name during Floral Haze",
+            "see": "A status with an arrow appears beside your name during Floral Haze",
             "detail": "The forced march resolves during the flower/grass in-or-out sequence. Put your destination in the safe band before the timer expires; do not try to correct after the march begins.",
             "cues": ["sequence", "donut"],
             "castActionIds": [32235, 32792, 32794],
@@ -83,6 +89,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "gamespot", "bossmod"]
+            },
+            "glance": {
+              "see": "You get a status with an arrow on it.",
+              "do": "Aim your arrow at the safe spot.",
+              "say": "When it runs out, you march that way for 2 seconds. Pink flowers hit close to Nophica, green grass hits far from her.",
+              "cases": [
+                {
+                  "casts": [32794],
+                  "see": "The floor is full of pink flowers.",
+                  "do": "Get away from Nophica.",
+                  "say": "The circle around her hits. If your arrow is about to run out, turn so that it carries you away from her."
+                },
+                {
+                  "casts": [32792],
+                  "see": "The floor is a green forest.",
+                  "do": "Get close to Nophica.",
+                  "say": "Everything except the circle around her is hit. If your arrow is about to run out, turn so that it carries you to her."
+                }
+              ]
             }
           }
         ]
@@ -104,6 +129,28 @@
         },
         "cards": [
           {
+            "id": "althyk-nymeia-keep-apart",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sibling Revelry",
+            "command": "Tanks: keep Althyk and Nymeia apart.",
+            "see": "A line joins Althyk and Nymeia",
+            "detail": "Close together they get a buff that makes both stronger. They also wipe everyone after about 8 minutes, so don’t lose time.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-wiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "A line joins Althyk and Nymeia.",
+              "do": "Pull the two apart.",
+              "say": "Near each other both get stronger. They also wipe everyone after about 8 minutes, so every bit of damage counts."
+            }
+          },
+          {
             "id": "hydrostasis-aim-next-puddle",
             "type": "lead",
             "placement": "lead",
@@ -123,6 +170,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "gamespot", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three puddles with one, two and three marks.",
+              "do": "Let each one push you to the next.",
+              "say": "Each push is 28 yalms, so start right beside the puddle, on the side of the next one. The wrong way throws you off the edge."
             }
           },
           {
@@ -132,9 +185,9 @@
             "mechanicName": "Inexorable Pull",
             "command": "Stand in a dark streak before the pull.",
             "see": "Axioma leaves dark purple streaks across the arena",
-            "detail": "The roomwide pull launches players outside those streaks. Claim a streak early, then hold it through the resolution.",
+            "detail": "The roomwide pull launches players outside those streaks. Stay off the streaks at every other time: they slow you down and you take more magic damage, also from Axioma itself.",
             "cues": ["push"],
-            "castActionIds": [31298],
+            "castActionIds": [31298, 31303],
             "castBar": {
               "abilityName": "Inexorable Pull",
               "sourceIds": ["bossmod", "console-wiki"]
@@ -144,6 +197,53 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "gamespot", "bossmod"]
+            },
+            "glance": {
+              "see": "Dark streaks lie on the floor.",
+              "do": "Stand in a dark streak.",
+              "say": "The pull throws everybody into the air who is not in one. Get out again afterward: the streak slows you and you take more magic damage.",
+              "cases": [
+                {
+                  "casts": [31303],
+                  "see": "Althyk casts Axioma.",
+                  "do": "Stay off the dark streaks.",
+                  "say": "It hits everyone, and more of these streaks appear. In one you are slowed and take more magic damage. You only need them for Inexorable Pull."
+                }
+              ]
+            }
+          },
+          {
+            "id": "spinners-wheel-cards",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Spinner's Wheel / Time and Tide",
+            "command": "Read your card and do what it says when it runs out.",
+            "see": "A card with a symbol appears over your head",
+            "detail": "Arcane Attraction: look away from Nymeia. Attraction Reversed: look at her. Arcane Fever: stop everything. Fever Reversed: keep moving. The wrong answer takes you out for several seconds, or with Arcane Fever hurts you with every action. Time and Tide makes what Althyk is tied to happen sooner.",
+            "cues": ["sequence"],
+            "castActionIds": [31288, 31289],
+            "castBar": {
+              "abilityName": "Spinner's Wheel",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "A card with a symbol appears over your head.",
+              "do": "Read your card before it runs out.",
+              "say": "Attraction: look away from Nymeia, reversed look at her. Fever: do nothing at all, reversed keep moving. The wrong answer hurts or takes you out.",
+              "cases": [
+                {
+                  "casts": [31289],
+                  "see": "Althyk ties himself to something.",
+                  "do": "Get ready, it comes sooner.",
+                  "say": "Tied to you: your card runs out early. A puddle: that one drops first. The line of water: its waves speed up, so step into its middle once it has hit."
+                }
+              ]
             }
           }
         ]
@@ -169,9 +269,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Doom Spear",
-            "command": "Stack with your alliance in its glowing tower.",
+            "command": "Share one of the three towers with your alliance.",
             "see": "Three towers spawn with alliance stack markers",
-            "detail": "Each tower needs its own alliance. Follow your alliance's marker rather than crowding the nearest tower; the towers resolve one after another.",
+            "detail": "Each tower needs about one alliance. Spread over all three instead of crowding the nearest tower; they resolve one after another, and an empty one hurts the whole raid.",
             "cues": ["stack", "sequence"],
             "castActionIds": [32941],
             "castBar": {
@@ -183,6 +283,72 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "gamespot", "bossmod"]
+            },
+            "glance": {
+              "see": "Three towers appear with stack markers.",
+              "do": "Share a tower with your alliance.",
+              "say": "One alliance takes each tower. They get hit one after another, and one that stays empty hurts the whole raid."
+            }
+          },
+          {
+            "id": "halone-tetrapagos",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tetrapagos",
+            "command": "Remember the order of four hits.",
+            "see": "Halone shows four shapes one after another while she casts",
+            "detail": "She then does all four in the same order, 2 seconds apart: a circle around her, a ring that is only safe close to her, and her left and right half. With Tetrapagos Thrust, one more half follows.",
+            "cues": ["sequence", "cleave", "donut"],
+            "castActionIds": [32069, 32089],
+            "castBar": {
+              "abilityName": "Tetrapagos",
+              "sourceIds": ["bossmod"],
+              "alternateAbilityNames": ["Tetrapagos Thrust"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "She shows four attacks one after another.",
+              "do": "Remember the order.",
+              "say": "They come in the same order, 2 seconds apart. Circle: get out. Ring: get close. Half: go to the other half.",
+              "cases": [
+                {
+                  "casts": [32089],
+                  "see": "She shows four attacks, and red circles gather.",
+                  "do": "Remember the order.",
+                  "say": "They come in the same order, 2 seconds apart. Right after that she also hits the half where the red circles gathered."
+                }
+              ]
+            }
+          },
+          {
+            "id": "halone-thousandfold-thrust",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Thousandfold Thrust",
+            "command": "Go to the side away from the red circles.",
+            "see": "Red circles move around Halone and gather on one side",
+            "detail": "She stabs the whole half where the circles end up, many times in a row. Together with Lochos only an eighth of the floor is safe: the quarter without spears, and in it her other side.",
+            "cues": ["cleave"],
+            "castActionIds": [32082, 32083, 32084, 32085],
+            "castBar": {
+              "abilityName": "Thousandfold Thrust",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Red circles gather on one side of Halone.",
+              "do": "Go to her other side.",
+              "say": "She hits the half where the circles end up, many times in a row. If rows of spears are up too, stay in the quarter that they miss, on her other side."
             }
           },
           {
@@ -204,6 +370,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "gamespot", "bossmod"]
+            },
+            "glance": {
+              "see": "Spears line up along two sides of the arena.",
+              "do": "Find the quarter that no spears face.",
+              "say": "Each row of spears covers half of the arena, so one quarter stays safe. Later on she also hits one half herself."
             }
           },
           {
@@ -211,16 +382,69 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Fury's Aegis",
-            "command": "Kill every Glacial Spear before Fury's Aegis.",
+            "command": "Kill every Glacial Spear before the gauge reaches 100.",
             "see": "Halone vanishes and Glacial Spears become targetable",
-            "detail": "This is the add-phase damage check. After the adds, expect a long series of raidwides and heal through them together.",
+            "detail": "This is the add-phase damage check: the party wipes when the Fury’s Frost gauge is full. Each alliance stands by one small spear when the ice closes around it. After the adds, expect a long series of raidwides and heal through them together.",
             "cues": ["adds", "raidwide"],
-            "castActionIds": [32110],
+            "castActionIds": [32110, 32105, 32106, 32107, 32112, 32113, 32114, 32115, 32116, 32117],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Halone is gone and ice spears appear.",
+              "do": "Stay by a spear and kill it.",
+              "say": "Stand next to one when ice closes off the rest, or you freeze. Then kill the big one in the middle: at 100 on the gauge everyone dies.",
+              "cases": [
+                {
+                  "casts": [32105],
+                  "see": "A circle grows around your ice spear.",
+                  "do": "Get away from the spear.",
+                  "say": "It hits 9 yalms around the small spear. Players get circles at the same time, so keep apart too. Then go on killing it."
+                },
+                {
+                  "casts": [32106, 32107],
+                  "see": "The big spear aims lines that turn.",
+                  "do": "Move where the lines don’t turn to.",
+                  "say": "They go off step by step in the direction that they turn. Keep killing the spears: at 100 on the gauge everyone dies."
+                },
+                {
+                  "casts": [32112, 32113, 32114, 32115, 32116, 32117],
+                  "see": "The ice spears are gone.",
+                  "do": "Shield and heal the group.",
+                  "say": "Six hits on everyone: five right after each other, and the last one 6 seconds later."
+                }
+              ]
+            }
+          },
+          {
+            "id": "halone-will-of-the-fury",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Will of the Fury / Wrath of Halone",
+            "command": "Step out over the ice ring, then stay at the edge.",
+            "see": "A ring of ice closes in from the edge while Halone jumps to the middle",
+            "detail": "Five ice rings move inward, 2 seconds apart, and freeze whoever they hit. Her landing in the middle hurts less the farther away you are, so let a ring pass and stay outside.",
+            "cues": ["proximity", "sequence", "donut"],
+            "castActionIds": [32093, 32099],
+            "castBar": {
+              "abilityName": "Will of the Fury",
+              "sourceIds": ["bossmod"],
+              "followupAbilityNames": ["Wrath of Halone"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "A ring of ice closes in from the edge.",
+              "do": "Let it pass, then go to the edge.",
+              "say": "It moves inward step by step and freezes whoever it hits. Then Halone lands in the middle, and that hurts most close by."
             }
           }
         ]
@@ -260,6 +484,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "gamespot", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four pillars appear and a gauge fills up.",
+              "do": "Kill all four pillars.",
+              "say": "At 100 on the gauge everyone dies. Every pillar you kill slows it down. Stay out of the ice cones while you do it."
             }
           },
           {
@@ -268,10 +498,13 @@
             "placement": "support",
             "mechanicName": "Midnight Frost",
             "command": "Take the slice missed by frost and Dalamud's claw.",
-            "see": "Frost forms on Menphina; mounted Dalamud raises one glowing claw",
+            "see": "Frost covers the floor in front of or behind Menphina; Dalamud raises one glowing claw",
             "detail": "Frost marks Menphina's half-arena cleave. After Dalamud mounts, his raised claw adds a second cleave, leaving only one quarter safe.",
             "cues": ["cleave"],
-            "castActionIds": [31691, 31692, 31703, 31704, 31705, 31706],
+            "castActionIds": [
+              31691, 31692, 31695, 31696, 31703, 31704, 31705, 31706, 31716, 31717, 31718, 31719,
+              32522, 32523, 32524, 32525
+            ],
             "castBar": {
               "abilityName": "Midnight Frost",
               "sourceIds": ["bossmod", "gamespot"]
@@ -281,6 +514,101 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "gamespot", "bossmod"]
+            },
+            "glance": {
+              "see": "Frost forms on the floor beside Menphina.",
+              "do": "Go to the side without frost.",
+              "say": "She hits the half with the frost. If Dalamud raises a claw, the half on that side gets hit too.",
+              "cases": [
+                {
+                  "casts": [31691, 31695],
+                  "see": "Frost forms in front of Menphina.",
+                  "do": "Get behind her.",
+                  "say": "She hits the whole half in front of her."
+                },
+                {
+                  "casts": [31692, 31696],
+                  "see": "Frost forms behind Menphina.",
+                  "do": "Get in front of her.",
+                  "say": "She hits the whole half behind her."
+                },
+                {
+                  "casts": [31703],
+                  "see": "Frost in front, the right claw is raised.",
+                  "do": "Go behind her, on her left side.",
+                  "say": "Her front half and Dalamud’s right half are hit. Left and right are theirs, not yours."
+                },
+                {
+                  "casts": [31704],
+                  "see": "Frost in front, the left claw is raised.",
+                  "do": "Go behind her, on her right side.",
+                  "say": "Her front half and Dalamud’s left half are hit. Left and right are theirs, not yours."
+                },
+                {
+                  "casts": [31705],
+                  "see": "Frost behind her, the right claw is raised.",
+                  "do": "Go in front of her, on her left side.",
+                  "say": "Her back half and Dalamud’s right half are hit. Left and right are theirs, not yours."
+                },
+                {
+                  "casts": [31706],
+                  "see": "Frost behind her, the left claw is raised.",
+                  "do": "Go in front of her, on her right side.",
+                  "say": "Her back half and Dalamud’s left half are hit. Left and right are theirs, not yours."
+                },
+                {
+                  "casts": [31716, 31717, 32522, 32523],
+                  "see": "Frost in front, and Dalamud at the edge.",
+                  "do": "Get behind Menphina.",
+                  "say": "She hits her front half. Dalamud hits the half on the side of his raised claw, seen from where he stands."
+                },
+                {
+                  "casts": [31718, 31719, 32524, 32525],
+                  "see": "Frost behind her, and Dalamud at the edge.",
+                  "do": "Get in front of Menphina.",
+                  "say": "She hits her back half. Dalamud hits the half on the side of his raised claw, seen from where he stands."
+                }
+              ]
+            }
+          },
+          {
+            "id": "loves-light-moons",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Love's Light / Full Bright",
+            "command": "The fullest moon goes off first.",
+            "see": "One big moon outside the arena, or four small ones inside it",
+            "detail": "The big moon fires a wide beam through the middle of the arena. Of the four small moons, the two brighter ones blow up first, so wait by a dark one and then step over.",
+            "cues": ["sequence"],
+            "castActionIds": [31672, 31682, 31673, 31683],
+            "castBar": {
+              "abilityName": "Love's Light",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Moons appear and slowly fill up.",
+              "do": "The fullest moon goes off first.",
+              "say": "A big moon outside fires a wide beam through the middle. Of four small ones, wait by a dark one and step over after the first two.",
+              "cases": [
+                {
+                  "casts": [31672, 31682],
+                  "see": "One big moon appears outside the arena.",
+                  "do": "Leave its line through the middle.",
+                  "say": "When it is full, it fires a wide beam across the whole arena. Go left or right of it."
+                },
+                {
+                  "casts": [31673, 31683],
+                  "see": "Four moons appear inside the arena.",
+                  "do": "Wait by a dark moon.",
+                  "say": "The two brighter ones blow up first. Then step to where they were, before the dark ones go off."
+                }
+              ]
             }
           },
           {
@@ -292,7 +620,7 @@
             "see": "The floor freezes before the moving donut and cleave",
             "detail": "Movement makes you slide on the ice. Make one deliberate slide toward the safe spot inside Winter Halo while preserving the safe side of the paired cleave.",
             "cues": ["donut", "cleave"],
-            "castActionIds": [31725, 31720, 31721, 32526, 32527],
+            "castActionIds": [31725, 31720, 31721, 32526, 32527, 31686, 31707, 31708],
             "castBar": {
               "abilityName": "Winter Solstice",
               "followupAbilityNames": ["Winter Halo"],
@@ -303,6 +631,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "The floor freezes over.",
+              "do": "Slide close to Menphina.",
+              "say": "On ice every step makes you slide. Winter Halo hits everything except close to her, and Dalamud hits the side of his raised claw.",
+              "cases": [
+                {
+                  "casts": [31720, 31721, 32526, 32527],
+                  "see": "Menphina casts Winter Halo on the ice.",
+                  "do": "Slide close to Menphina.",
+                  "say": "Only close to her is safe, on the side that Dalamud’s raised claw doesn’t hit. Aim well: you slide a whole way with each step."
+                },
+                {
+                  "casts": [31686],
+                  "see": "Menphina casts Winter Halo.",
+                  "do": "Get close to Menphina.",
+                  "say": "Everything except close to her is hit. After her three jumps, look where she landed last."
+                },
+                {
+                  "casts": [31707],
+                  "see": "Winter Halo, and the right claw is raised.",
+                  "do": "Get under her, on her left side.",
+                  "say": "Only 10 yalms around her middle are safe. Her ring on the floor is bigger, so stand inside it. Dalamud hits their right half."
+                },
+                {
+                  "casts": [31708],
+                  "see": "Winter Halo, and the left claw is raised.",
+                  "do": "Get under her, on her right side.",
+                  "say": "Only 10 yalms around her middle are safe. Her ring on the floor is bigger, so stand inside it. Dalamud hits their left half."
+                }
+              ]
             }
           }
         ]
@@ -326,12 +685,42 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Euphrosyne encounter modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Endwalker/Alliance",
+        "title": "BossMod: Euphrosyne",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Alliance",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Euphrosyne",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/alliance/euphrosyne.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gfinityesports",
+        "title": "gfinityesports.com: Euphrosyne",
+        "url": "https://www.gfinityesports.com/guides/ffxiv-euphrosyne-raid-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "skycoach",
+        "title": "skycoach.gg: Euphrosyne",
+        "url": "https://skycoach.gg/blog/final-fantasy-xiv/articles/ephrosyne-raid-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "na-finalfantasyxiv",
+        "title": "na.finalfantasyxiv.com: Euphrosyne",
+        "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/5340624/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

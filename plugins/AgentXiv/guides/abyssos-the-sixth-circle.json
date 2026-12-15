@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -48,8 +49,8 @@
             "placement": "lead",
             "mechanicName": "Aetheric Polyominoid",
             "command": "Step onto a tile that is not pulsing.",
-            "see": "Four spikes land at the corners of the arena grid",
-            "detail": "Each spike marks its touching tiles as dangerous. Read the lit floor tiles before resolving any accompanying mechanic; the purple border is lethal.",
+            "see": "Four spikes land, one in the middle of each quarter of the floor",
+            "detail": "Some of the tiles that a spike touches will explode, the others stay safe: only the pulsing ones are dangerous. Read the lit floor tiles before resolving any accompanying mechanic; the purple border is lethal.",
             "cues": ["lane"],
             "castBar": {
               "abilityName": "Aetheric Polyominoid",
@@ -61,6 +62,53 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four spikes land and some floor tiles pulse.",
+              "do": "Stand on a tile that isn’t pulsing.",
+              "say": "The pulsing tiles explode a few seconds after the cast, and hits add up until one kills you. The purple edge of the arena kills you at once."
+            }
+          },
+          {
+            "id": "choros-ixou-cones",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Choros Ixou",
+            "command": "Leave the two sides her hands point to.",
+            "see": "She stretches out her hands, with dark orbs at them",
+            "detail": "Two wide cones hit in front of and behind her, or to her left and right. Every hit leaves a vulnerability, and two hits kill. Later it lands about a second before the floor tiles explode, so use a safe tile that is also out of the cones.",
+            "cues": ["cleave"],
+            "castActionIds": [30807, 30808, 30809, 30810],
+            "castBar": {
+              "abilityName": "Choros Ixou",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She stretches out her hands, with dark orbs.",
+              "do": "Go where her hands don’t point.",
+              "say": "Wide cones shoot out where her hands point, and two hits kill you. If floor tiles are about to explode too, take a safe tile there.",
+              "cases": [
+                {
+                  "casts": [30807, 30809],
+                  "see": "Her hands point to the front and the back.",
+                  "do": "Go to her left or right side.",
+                  "say": "Wide cones hit in front of her and behind her. If floor tiles are about to explode too, take a safe tile at her side."
+                },
+                {
+                  "casts": [30808, 30810],
+                  "see": "Her hands point to the left and the right.",
+                  "do": "Go in front of her or behind her.",
+                  "say": "Wide cones hit both of her sides. If floor tiles are about to explode too, take a safe tile in front or behind."
+                }
+              ]
             }
           },
           {
@@ -70,7 +118,7 @@
             "mechanicName": "Transmission",
             "command": "Face the edge before your parasite timer ends.",
             "see": "A green tether attaches a parasite and a countdown appears",
-            "detail": "The timer freezes you, then fires your wide cone in your current facing. Keep the cone off the party while still standing on the safe grid tile.",
+            "detail": "The timer freezes you, then fires your narrow cone in your current facing. Keep the cone off the party while still standing on the safe grid tile.",
             "cues": ["cleave", "sequence"],
             "castBar": {
               "abilityName": "Transmission",
@@ -82,6 +130,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "game-data"]
+            },
+            "glance": {
+              "see": "A parasite latches onto you and starts a timer.",
+              "do": "Face the edge, away from everyone.",
+              "say": "When the timer ends you freeze, and a cone shoots out the way you are looking. Turn around before that, and stand on a safe tile."
             }
           },
           {
@@ -103,6 +156,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "game-data"]
+            },
+            "glance": {
+              "see": "Cones in front of her and behind her, with arrows.",
+              "do": "Walk around her with the arrows.",
+              "say": "The cones turn a bit further with every hit, eight hits in all. Stay close to her, so that you only have a short way to walk."
+            }
+          },
+          {
+            "id": "dark-ashes-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dark Ashes",
+            "command": "Spread out · Still face the edge with a parasite",
+            "see": "Everyone gets a circle",
+            "detail": "Each player takes a hit with a radius of 6 yalms, and overlapping ones add up. It lands together with the second parasite cones or with the exploding floor tiles.",
+            "cues": ["spread"],
+            "castActionIds": [30814, 30815],
+            "castBar": {
+              "abilityName": "Dark Ashes",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Every player gets a circle.",
+              "do": "Spread out.",
+              "say": "Circles that overlap hurt twice. If you have a parasite timer, face the edge too. If floor tiles are lit, spread out on the safe ones."
             }
           },
           {
@@ -125,6 +209,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "game-data"]
+            },
+            "glance": {
+              "see": "She casts Aetherial Exchange. Spikes get tied in pairs.",
+              "do": "Go where it’s safe after the swap.",
+              "say": "Tied spikes trade places just before the tiles explode, and their safe tiles move with them. Look at the spike at the other end of the line."
             }
           },
           {
@@ -134,7 +223,7 @@
             "mechanicName": "Synergy",
             "command": "Tanks: separate the busters from everyone else.",
             "see": "Both tanks are targeted for Synergy",
-            "detail": "Each hit is a small lethal-to-others AoE and leaves a bleed on its tank. Use mitigation and leave clear space around both targets.",
+            "detail": "Each hit is a small AoE (5 yalms) that kills anybody else near its target, and it leaves a bleed on the tank. Use mitigation and leave clear space around both targets.",
             "cues": ["tankbuster", "spread"],
             "castBar": {
               "abilityName": "Synergy",
@@ -146,6 +235,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "game-data"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Both tanks get a marker.",
+              "do": "Stay away from both tanks.",
+              "say": "A big hit lands on each tank, and it kills anyone else standing near them.",
+              "roles": {
+                "tank": {
+                  "do": "Get away from everyone.",
+                  "say": "You both take a big hit, and it kills anyone else near you. Keep away from the other tank too. It leaves a bleed."
+                }
+              }
             }
           }
         ]
@@ -163,10 +264,10 @@
       {
         "id": "cgwiki",
         "title": "Abyssos: The Sixth Circle",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Abyssos:_The_Sixth_Circle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Abyssos:_The_Sixth_Circle?oldid=1583371",
         "kind": "wiki",
-        "revision": "oldid 1434851",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1583371",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -176,6 +277,45 @@
         "author": "Lyra",
         "revision": "2022-08-24",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Abyssos: The Sixth Circle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Raid/P6NHegemone.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Abyssos: The Sixth Circle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p6n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gfinityesports",
+        "title": "gfinityesports.com: Abyssos: The Sixth Circle",
+        "url": "https://www.gfinityesports.com/guides/ffxiv-p6-boss-guide/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "na-finalfantasyxiv",
+        "title": "na.finalfantasyxiv.com: Abyssos: The Sixth Circle",
+        "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/5340624/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: Abyssos: The Sixth Circle",
+        "url": "https://game8.jp/ff14/477779",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

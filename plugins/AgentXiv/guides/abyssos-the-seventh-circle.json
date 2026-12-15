@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,6 +50,7 @@
             "see": "Seeds become horned Ios or birds on the three platforms",
             "detail": "An Immature Io explodes its platform in a circle. An Immature Stymphalide fires along the bridge it faces. With movement restricted to platforms and bridges, identify both hazards before committing.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [30720, 30721, 30722, 30723],
             "castBar": {
               "abilityName": "Forbidden Fruit",
               "sourceIds": ["icy-veins", "pro-game-guides"]
@@ -58,6 +60,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "pro-game-guides"]
+            },
+            "glance": {
+              "see": "Fruits turn into horned beasts or birds.",
+              "do": "Away from beasts and the birds’ lines.",
+              "say": "A beast blows up its whole platform. A bird flies in a straight line over the bridge it looks at. Find a place that neither of them hits.",
+              "cases": [
+                {
+                  "casts": [30722],
+                  "see": "Horned beasts are about to blow up.",
+                  "do": "Get away from the beasts.",
+                  "say": "One beast fills a small platform. One on every platform? Stand on a bridge. On the round floor you each get a circle too, so also stay apart."
+                },
+                {
+                  "casts": [30723],
+                  "see": "Birds are about to fly.",
+                  "do": "Get out of their lines.",
+                  "say": "They fly over the bridge and through the middle of the next platform. The sides of a platform are safe, but don’t walk off."
+                }
+              ]
             }
           },
           {
@@ -69,6 +90,7 @@
             "see": "Agdistis pulls her hands back or brings them over the platform",
             "detail": "Hands pulled back slam the front, then a shaking hand sweeps in the displayed arrow direction. Hands brought forward slam the back without that follow-up; use the hand position, not the boss's facing.",
             "cues": ["cleave", "lane"],
+            "castActionIds": [30713, 30714, 30715, 30716, 30717, 30718, 30719],
             "castBar": {
               "abilityName": "Bough of Attis",
               "sourceIds": ["icy-veins", "pro-game-guides"]
@@ -78,6 +100,32 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "pro-game-guides"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She pulls her hands back, or holds them over the floor.",
+              "do": "Hands back: go far away from her.",
+              "say": "Hands back: the front is hit, then one hand sweeps and throws you off. Hands over the floor: the back is hit, so stand close to her.",
+              "cases": [
+                {
+                  "casts": [30713, 30714],
+                  "see": "She pulls her hands back.",
+                  "do": "Go to the edge far from her.",
+                  "say": "The whole front is hit. Right after that one hand sweeps across the floor and throws you off, so watch for the arrows."
+                },
+                {
+                  "casts": [30718, 30719],
+                  "see": "She holds her hands over the floor.",
+                  "do": "Go close to her.",
+                  "say": "The back of the floor is hit. No hand sweeps after this one."
+                },
+                {
+                  "casts": [30715, 30716, 30717],
+                  "see": "One hand shakes, and arrows appear in front of it.",
+                  "do": "Go to the side without arrows.",
+                  "say": "The hand sweeps along the arrows and throws you off, and that kills."
+                }
+              ]
             }
           },
           {
@@ -85,10 +133,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Immortal's Obol",
-            "command": "Get away from the center; regroup on the platforms.",
-            "see": "A proximity marker forms in the arena center",
-            "detail": "The center is dangerous and the circular floor gives way to three platforms joined by bridges. Reassess your route immediately: later platform mechanics leave much less room to move.",
+            "command": "Stand in one of the three circles at the edge.",
+            "see": "The middle of the floor glows, and three circles at the edge stay clear",
+            "detail": "The hit is strongest in the center, and the floor breaks everywhere except in the three circles: northwest, northeast and south. Anyone outside of them falls and dies. Those circles become platforms, and bridges connect them afterwards.",
             "cues": ["proximity", "sequence"],
+            "castActionIds": [30709, 30710],
             "castBar": {
               "abilityName": "Immortal's Obol",
               "sourceIds": ["icy-veins", "pro-game-guides"]
@@ -98,6 +147,44 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "pro-game-guides"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The floor glows, except for three circles at the edge.",
+              "do": "Stand in one of the three circles.",
+              "say": "The floor breaks everywhere else, and you fall to your death. The circles are northwest, northeast and south."
+            }
+          },
+          {
+            "id": "aero-two-tanks-apart",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hemitheos's Aero II",
+            "command": "Tanks: one platform each. All others: stay away from them.",
+            "see": "Both tanks get a marker with a large circle",
+            "detail": "A large circle hits each of the two tanks, and other players don’t survive it. The platforms are hardly bigger than the circles, so both tanks go to different platforms and everyone else stays clear.",
+            "cues": ["tankbuster"],
+            "castActionIds": [30729, 30730],
+            "castBar": {
+              "abilityName": "Hemitheos's Aero II",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Both tanks get a marker with a big circle.",
+              "do": "Stay far away from both tanks.",
+              "say": "The circles are almost as big as a platform, and the hit is made for tanks. Anyone else in there dies.",
+              "roles": {
+                "tank": {
+                  "do": "Take it alone, on your own platform.",
+                  "say": "Each tank gets a big circle that kills the others. Go to a different platform than the other tank and use a strong defensive skill."
+                }
+              }
             }
           },
           {
@@ -109,6 +196,7 @@
             "see": "Arrowed AoEs begin at one edge and travel across the arena",
             "detail": "The blasts progress in the arrow direction. Once the first wave has passed, its origin becomes the safe space for the next wave.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [30725],
             "castBar": {
               "abilityName": "Blades of Attis",
               "sourceIds": ["icy-veins", "pro-game-guides"]
@@ -118,6 +206,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "pro-game-guides"]
+            },
+            "glance": {
+              "see": "Circles with arrows start at the edge.",
+              "do": "Stand beside them, then go behind them.",
+              "say": "Circle after circle goes off along the arrows. Once they have moved on, the spot where they started is safe."
             }
           },
           {
@@ -125,10 +218,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Hemitheos's Holy / Glare III",
-            "command": "Spread for Holy, then take the center for Glare.",
-            "see": "Personal circles appear; Glare III follows on the circular arena",
-            "detail": "Do not overlap the personal circles. Hemitheos's Glare III leaves only the very center safe; if the platforms are still up, wait for the arena to be restored before moving into that center safe spot.",
+            "command": "Spread for Holy. Only for Glare, take the center.",
+            "see": "Personal circles appear; Glare III often follows",
+            "detail": "Do not overlap the personal circles. Once they come together with horned beasts on the round floor, and Immortal’s Obol follows instead of Glare: then the center kills. Hemitheos's Glare III leaves only the very center safe; if the platforms are still up, wait for the arena to be restored before moving into that center safe spot.",
             "cues": ["spread", "donut"],
+            "castActionIds": [30727, 30728, 30711, 30712, 31226],
             "castBar": {
               "abilityName": "Hemitheos's Holy",
               "followupAbilityNames": ["Hemitheos's Glare III"],
@@ -139,6 +233,79 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "pro-game-guides"]
+            },
+            "glance": {
+              "see": "Each of you gets a circle.",
+              "do": "Spread out.",
+              "say": "Overlapping circles hurt more. Keep out of beasts’ circles too. Then look: for a huge ring go to the middle, for three circles at the edge go into one.",
+              "cases": [
+                {
+                  "casts": [30711],
+                  "see": "She is about to hit everything but the middle.",
+                  "do": "Go to the middle once there is floor.",
+                  "say": "Only a small circle in the middle is safe. If you stand on the three platforms, wait until the round floor is back."
+                },
+                {
+                  "casts": [30712],
+                  "see": "A huge ring covers the floor.",
+                  "do": "Go to the middle.",
+                  "say": "Only a small circle in the middle is safe."
+                },
+                {
+                  "casts": [31226],
+                  "see": "A huge ring, while you are on the platforms.",
+                  "do": "Wait for the floor, then to the middle.",
+                  "say": "There is no floor in the middle until the platforms change back, and you would fall. Run as soon as it is there."
+                }
+              ]
+            }
+          },
+          {
+            "id": "burst-fill-the-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Burst",
+            "command": "Fill all four circles: one north on each side, two south.",
+            "see": "Four circles with a meteor above them, while horned beasts stand on the platforms",
+            "detail": "There is one circle on the northeast platform, one on the northwest and two on the south one. Wait until the beasts have blown up, then get in at once. Every circle needs at least one player, and an empty one hits the whole group very hard.",
+            "cues": ["adds", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Four circles appear with meteors above them.",
+              "do": "Someone into every circle.",
+              "say": "Wait until the beasts have blown up, then run in. One empty circle hurts everyone badly, and two can wipe the party. The south platform has two."
+            }
+          },
+          {
+            "id": "aero-four-fly-along-a-bridge",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hemitheos's Aero IV",
+            "command": "Stand near its center, a bridge straight behind you.",
+            "see": "A huge knockback marker appears on one platform",
+            "detail": "It throws everyone about 25 yalms away from the center of that platform. Stand close to the center, so that you fly along a bridge onto the next platform, or use Arm’s Length or Surecast late in the cast. Beasts and birds hit a few seconds later.",
+            "cues": ["knockback"],
+            "castActionIds": [30784, 30785],
+            "castBar": {
+              "abilityName": "Hemitheos's Aero IV",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A huge push marker appears on one platform.",
+              "do": "Go near it, a bridge behind you.",
+              "say": "It throws you about 25 yalms, and only along a bridge do you land on the next platform. Arm’s Length or Surecast also works, but use it late."
             }
           }
         ]
@@ -171,6 +338,39 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Abyssos: The Seventh Circle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Abyssos:_The_Seventh_Circle?oldid=1583373",
+        "kind": "wiki",
+        "revision": "oldid 1583373",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Abyssos: The Seventh Circle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Raid/P7NAgdistis.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Abyssos: The Seventh Circle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p7n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: Abyssos: The Seventh Circle",
+        "url": "https://game8.jp/ff14/477778",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

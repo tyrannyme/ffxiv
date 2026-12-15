@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -53,13 +54,34 @@
             "cues": ["spread", "donut"],
             "castBar": {
               "abilityName": "Dualspell",
+              "alternateAbilityNames": ["Fire III", "Blizzard III"],
               "sourceIds": ["icy-veins", "console-games-wiki"]
             },
+            "castActionIds": [33053, 33102, 33103, 33054, 33055, 33056, 33057],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Fire circles on players and an ice ring together.",
+              "do": "Watch which element flashes.",
+              "say": "Fire flashes: its circles double, so spread far apart. Ice flashes: the ring closes in, so go close to him. Keep out of the other one too.",
+              "cases": [
+                {
+                  "casts": [33102, 33056, 33055],
+                  "see": "Fire flashes, and circles on players grow.",
+                  "do": "Spread far apart.",
+                  "say": "The fire circles end up twice as big. If there is an ice ring too, stay inside it: the safe middle is wide this time."
+                },
+                {
+                  "casts": [33103, 33057, 33054],
+                  "see": "Ice flashes, and a ring closes in around him.",
+                  "do": "Get close to him.",
+                  "say": "Only the small middle stays safe. If players have fire circles too, keep some distance from each other in there."
+                }
+              ]
             }
           },
           {
@@ -67,19 +89,59 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Archaic Rockbreaker",
-            "command": "Start near center, then stand between the erupting lines.",
+            "command": "Start near center, then dodge the circles at the crack ends.",
             "see": "Archaic Rockbreaker marks a central knockback and leaves radial ground lines",
-            "detail": "Stay outside the central knockback marker but close enough that the push cannot send you into the arena wall. After the push, the lines explode; use the gaps between them.",
+            "detail": "Stay just outside the central marker: the push carries you 10 yalms, and the arena ends 20 yalms from the middle. After the push, a big circle explodes where each crack ends. They come in two waves, five seconds apart.",
             "cues": ["knockback", "lane"],
             "castBar": {
               "abilityName": "Archaic Rockbreaker",
               "sourceIds": ["icy-veins", "console-games-wiki"]
             },
+            "castActionIds": [33064, 33066],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A circle in the middle, with cracks running outward.",
+              "do": "Stand just outside the middle circle.",
+              "say": "It pushes you back about a quarter of the arena. From further out you hit the wall. Then big circles explode where the cracks end.",
+              "cases": [
+                {
+                  "casts": [33066],
+                  "see": "Big circles appear where the cracks end.",
+                  "do": "Get out of the circles.",
+                  "say": "They explode in two waves, five seconds apart. Once the first ones are gone, look where the second ones are."
+                }
+              ]
+            }
+          },
+          {
+            "id": "archaic-demolish-two-stacks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Archaic Demolish",
+            "command": "Two groups: stack on the two marked healers.",
+            "see": "Stack markers on both healers",
+            "detail": "Two stack hits land at the same time, one on each healer. Split into two even groups and keep the groups apart.",
+            "cues": ["stack"],
+            "castActionIds": [33071, 33072],
+            "castBar": {
+              "abilityName": "Archaic Demolish",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Both healers get a stack marker.",
+              "do": "Stack in two groups, one per healer.",
+              "say": "Four people share each hit. Keep the two groups apart, so that nobody takes both."
             }
           },
           {
@@ -87,20 +149,52 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Front / Rear Combination",
-            "command": "Take the donut or outer safe, then dodge the named half.",
+            "command": "Out of the circle or under him first, then off the named half.",
             "see": "Front or Rear Combination casts with a circle or donut around Kokytos",
-            "detail": "First resolve the point-blank or donut AoE. Front Combination cleaves in front of the boss; Rear Combination cleaves behind it. Keep clear of the glowing floor-crack endpoints while moving.",
+            "detail": "First comes a circle around him or a ring that only spares the space under him. Three seconds later, Front Combination hits the half in front of the boss; Rear Combination hits the half behind it. Start on the safe half right away.",
             "cues": ["cleave", "donut"],
             "castBar": {
               "abilityName": "Front Combination",
               "alternateAbilityNames": ["Rear Combination"],
               "sourceIds": ["icy-veins", "console-games-wiki"]
             },
+            "castActionIds": [33095, 33096, 33097, 33098],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Front or Rear Combination, with a circle or a ring.",
+              "do": "Dodge it from the side that isn’t named.",
+              "say": "The circle or ring hits first. Then he kicks half the room: in front of him for Front, behind him for Rear.",
+              "cases": [
+                {
+                  "casts": [33095],
+                  "see": "Front Combination with a circle around him.",
+                  "do": "Go behind him, outside the circle.",
+                  "say": "The circle hits first. Three seconds later he kicks everything in front of him."
+                },
+                {
+                  "casts": [33096],
+                  "see": "Front Combination with a ring around him.",
+                  "do": "Go under him, on his back half.",
+                  "say": "The ring only spares the space under him. Three seconds later he kicks everything in front of him."
+                },
+                {
+                  "casts": [33097],
+                  "see": "Rear Combination with a circle around him.",
+                  "do": "Go in front of him, outside the circle.",
+                  "say": "The circle hits first. Three seconds later he kicks everything behind him."
+                },
+                {
+                  "casts": [33098],
+                  "see": "Rear Combination with a ring around him.",
+                  "do": "Go under him, on his front half.",
+                  "say": "The ring only spares the space under him. Three seconds later he kicks everything behind him."
+                }
+              ]
             }
           },
           {
@@ -110,18 +204,96 @@
             "mechanicName": "Charybdis / Beastly Roar",
             "command": "Drop puddles at the edge; get knocked back clear of them.",
             "see": "Charybdis marks players before Beastly Roar's center knockback",
-            "detail": "Charybdis leaves damaging tornadoes where the marked AoEs land. Give the middle room, then use Beastly Roar's knockback without landing in a tornado or another player's spread AoE.",
+            "detail": "Charybdis leaves damaging tornadoes where the marked AoEs land. Give the middle room, then use Beastly Roar's knockback (10 yalms) from close to the middle, so that you don't land in a tornado or the wall. Right after it everyone marked has to spread out for Beastly Bile.",
             "cues": ["knockback", "spread"],
             "castBar": {
               "abilityName": "Charybdis",
               "followupAbilityNames": ["Beastly Roar"],
               "sourceIds": ["icy-veins", "console-games-wiki"]
             },
+            "castActionIds": [33074, 33075, 33080, 33086],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Circles appear on four players.",
+              "do": "Marked? Take it to the edge.",
+              "say": "A tornado stays where each circle lands, and then he pushes everyone away from the middle. Keep the middle free.",
+              "cases": [
+                {
+                  "casts": [33080],
+                  "see": "He roars in the middle of the arena.",
+                  "do": "Stand close to him, toward a clear edge.",
+                  "say": "The push carries you halfway to the edge. Pick a direction where no tornado is waiting."
+                },
+                {
+                  "casts": [33086],
+                  "see": "Circles appear on players.",
+                  "do": "Spread out.",
+                  "say": "Every circle hits everyone in it. Stay out of tornadoes and away from a rock that is about to burst."
+                }
+              ]
+            }
+          },
+          {
+            "id": "pulverizing-pounce-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Pulverizing Pounce",
+            "command": "Everyone stack on the marked player.",
+            "see": "One player gets a stack marker",
+            "detail": "He jumps on the marked player and the damage is shared. After the first meteor, meet away from the rock, because it bursts at about the same time.",
+            "cues": ["stack"],
+            "castActionIds": [33087],
+            "castBar": {
+              "abilityName": "Pulverizing Pounce",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stand with the marked player.",
+              "say": "He jumps on that player, and everyone has to share the hit. If a rock is about to burst, meet away from it."
+            }
+          },
+          {
+            "id": "gluttonous-rampage-stretch-tethers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Gluttonous Rampage",
+            "command": "Tanks: stretch the tethers. Everyone: away from the middle.",
+            "see": "He ties himself to both tanks",
+            "detail": "The two tethered tanks each take a heavy hit, so they stretch the tethers until they change color. Then he lands in the middle, and that hurts more the closer you stand.",
+            "cues": ["tankbuster", "proximity"],
+            "castActionIds": [33081],
+            "castBar": {
+              "abilityName": "Gluttonous Rampage",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "He is tied to both tanks.",
+              "do": "Go to the edge, away from the tanks.",
+              "say": "After the tank hits he lands in the middle of the arena. The closer you stand to the middle, the more it hurts.",
+              "roles": {
+                "tank": {
+                  "do": "Stretch the line until it changes.",
+                  "say": "A big hit comes down the line. Stretch it, each tank on a different side. Then he lands in the middle, so stay at the edge."
+                }
+              }
             }
           },
           {
@@ -135,14 +307,35 @@
             "cues": ["proximity"],
             "castBar": {
               "abilityName": "Ecliptic Meteor",
-              "followupAbilityNames": ["Pulverizing Pounce"],
+              "alternateAbilityNames": ["Comet"],
               "sourceIds": ["icy-veins", "console-games-wiki"]
             },
+            "castActionIds": [33076, 33077, 33083, 33078],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He drops a meteor on the middle.",
+              "do": "Hide behind the rock without cracks.",
+              "say": "The meteor kills whoever isn’t hidden, so go early. The rock bursts right after it: get away again.",
+              "cases": [
+                {
+                  "casts": [33076, 33077],
+                  "see": "Three rocks are about to fall.",
+                  "do": "Get far away from all three.",
+                  "say": "The closer you are, the more each one hurts. Then look for the one rock without cracks: you need it for the meteor."
+                },
+                {
+                  "casts": [33078],
+                  "see": "A circle appears around the last rock.",
+                  "do": "Get away from the rock.",
+                  "say": "It bursts a few seconds after the meteor."
+                }
+              ]
             }
           },
           {
@@ -150,19 +343,39 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Iceflame Summoning",
-            "command": "Move between the circles of the element that did not grow.",
+            "command": "Go to the element that did not grow, outside its circles.",
             "see": "Two fire and two ice circles appear; one element flashes and expands",
-            "detail": "The flashing element's circles enlarge and make their side unsafe. Use the space between the unexpanded element instead.",
+            "detail": "The flashing element's circles double in size (16 yalms) and make their side unsafe. The other two stay small (8 yalms): stand on their side, but not in them.",
             "cues": ["sequence"],
             "castBar": {
               "abilityName": "Iceflame Summoning",
               "sourceIds": ["icy-veins", "console-games-wiki"]
             },
+            "castActionIds": [34529, 34530, 34531, 34532, 34533],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Two fire and two ice rocks drop, and one kind flashes.",
+              "do": "Get away from the kind that flashes.",
+              "say": "Its two circles double in size. Go to the side of the other kind, but stay out of their smaller circles.",
+              "cases": [
+                {
+                  "casts": [34531, 34532],
+                  "see": "Fire flashes.",
+                  "do": "Go to the ice side.",
+                  "say": "The fire circles double in size. The ice circles stay small, but they hurt too, so don’t stand in them."
+                },
+                {
+                  "casts": [34533, 34530],
+                  "see": "Ice flashes.",
+                  "do": "Go to the fire side.",
+                  "say": "The ice circles double in size. The fire circles stay small, but they hurt too, so don’t stand in them."
+                }
+              ]
             }
           }
         ]
@@ -181,10 +394,10 @@
       {
         "id": "console-games-wiki",
         "title": "Anabaseios: The Ninth Circle",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Anabaseios%3A_The_Ninth_Circle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Anabaseios:_The_Ninth_Circle?oldid=1583391",
         "kind": "wiki",
-        "revision": "1434974",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1583391",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -194,6 +407,38 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Anabaseios: The Ninth Circle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Raid/P9NKokytos.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Anabaseios: The Ninth Circle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p9n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: Anabaseios: The Ninth Circle",
+        "url": "https://game8.jp/ff14/529281",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "na-finalfantasyxiv",
+        "title": "na.finalfantasyxiv.com: Anabaseios: The Ninth Circle",
+        "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/5340624/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

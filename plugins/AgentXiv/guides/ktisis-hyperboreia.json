@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,11 +52,17 @@
             "see": "Snow obscures the arena and footprints cross between craters",
             "detail": "Ignore earlier craters. The tracks end at Lyssa's exit crater; she reappears there facing inward and leaves only the space behind her safe.",
             "cues": ["cleave", "sequence"],
+            "castActionIds": [25175, 25177],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "cgwiki", "prima"]
+            },
+            "glance": {
+              "see": "Snow hides the boss, footprints on the floor.",
+              "do": "Stand behind the hole they end at.",
+              "say": "She comes out of the last hole and hits the whole floor in front of her. Only the strip behind her is safe."
             }
           },
           {
@@ -63,16 +70,29 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Icicall + Heavy Smash",
-            "command": "Dodge the icicle lines, then stack on the marker.",
+            "command": "Take a gap between the lines and share the stack there.",
             "see": "Three icicles appear and one player receives a stack marker",
-            "detail": "Frigid Stomp resolves before the icicles fire. Do not stack early if their lines still cover the floor; group after the final line has cleared.",
+            "detail": "The icicles first go off in small circles and then fire lines. From the second time on, one player also gets a stack marker. It hits about a second after the lines, so gather in a gap early and not only when the floor is clear.",
             "cues": ["lane", "stack"],
-            "castActionIds": [25179, 25375, 25180],
+            "castActionIds": [25178, 25179, 25375, 25180],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "cgwiki", "bossmod", "action-sheet"]
+            },
+            "glance": {
+              "see": "Three icicles on the floor aim their lines.",
+              "do": "Stand in a gap between the lines.",
+              "say": "Later one of you also gets a stack marker. It hits about a second after the lines, so stand in the gap together.",
+              "cases": [
+                {
+                  "casts": [25180],
+                  "see": "One of you has a stack marker.",
+                  "do": "Share it in a gap between the lines.",
+                  "say": "The icicles fire about a second before it hits, so there’s no time to gather after that."
+                }
+              ]
             }
           }
         ]
@@ -102,7 +122,7 @@
             "see": "One or two of Ladon Lord's heads swell and glow",
             "detail": "Each glowing head fires into its own third of the arena. If both side heads glow, the front is safe; do not assume directly behind the boss is safe.",
             "cues": ["cleave"],
-            "castActionIds": [25734, 25735, 25736],
+            "castActionIds": [25732, 25734, 25735, 25736],
             "castBar": {
               "abilityName": "Pyric Breath",
               "sourceIds": ["cgwiki", "prima", "bossmod", "action-sheet"]
@@ -112,6 +132,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "bossmod", "action-sheet"]
+            },
+            "glance": {
+              "see": "One or two of his heads glow.",
+              "do": "Stand in the third of a dark head.",
+              "say": "The side heads hit behind him, left and right. He turns before he breathes. If both side heads glow, the front is safe."
             }
           },
           {
@@ -123,12 +148,17 @@
             "see": "Four fiery spheres appear around the arena",
             "detail": "Each sphere fires a full cross through the room. Find the diagonal gap rather than trying to outrun a line after it starts.",
             "cues": ["lane"],
-            "castActionIds": [25745],
+            "castActionIds": [25744, 25745],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "bossmod", "action-sheet"]
+            },
+            "glance": {
+              "see": "Four fiery spheres appear.",
+              "do": "Stand in line with no sphere.",
+              "say": "Each one fires a cross over the whole floor. If his heads glow too, his breath comes only after this."
             }
           }
         ]
@@ -154,15 +184,64 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Hermetica",
-            "command": "Read panel order; take the safe gap after each shot.",
+            "command": "Stand where no panel points. With four pairs, go by their order.",
             "see": "Green panels form around the arena edge",
-            "detail": "Basic panels leave diagonal corners safe. Watch the panel spawn order and move through each newly opened gap after its line fires.",
+            "detail": "Single panels leave the middle free, pairs leave a corner free. When Hermes casts Quadruple first, four pairs fire in the order they appeared: take the quarter that the first two miss, then cross to the opposite one for the last two.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [25888, 25889, 25895, 27837],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "bossmod"]
+            },
+            "glance": {
+              "see": "Green panels appear around the edge.",
+              "do": "Stand where no panel points.",
+              "say": "Each one fires a wide line over the whole floor and knocks you back.",
+              "cases": [
+                {
+                  "casts": [25895, 27837],
+                  "see": "Panels on all four sides, one pair after another.",
+                  "do": "Find the quarter the first two miss.",
+                  "say": "They fire in the order they appeared, 3 seconds apart. After the second one, cross to the opposite quarter for the last two."
+                }
+              ]
+            }
+          },
+          {
+            "id": "hermes-unbroken-meteor",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Meteor / Hermetica (Double)",
+            "command": "Hide behind the meteor without cracks and change sides after the first shot.",
+            "see": "Four meteors stand on the floor and two rows of panels cover everything",
+            "detail": "There is no gap between these lines. Only the meteor without glowing cracks survives the first shot. Put it between you and the panels that appeared first, then go around it before the second row fires.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [25890, 25891, 25893, 27836],
+            "castBar": {
+              "abilityName": "Hermetica",
+              "sourceIds": ["bossmod"],
+              "alternateAbilityNames": ["Meteor", "Cosmic Kiss"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two rows of panels cover the whole floor.",
+              "do": "Hide behind the meteor without cracks.",
+              "say": "Keep it between you and the row that came first. After that one fires, go around to the other side. You have 3 seconds.",
+              "cases": [
+                {
+                  "casts": [25890, 25891],
+                  "see": "Four meteors come down.",
+                  "do": "Go to the middle.",
+                  "say": "They hurt less from farther away. Then look for the meteor without glowing cracks: you need it next."
+                }
+              ]
             }
           },
           {
@@ -184,6 +263,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "bossmod", "action-sheet"]
+            },
+            "glance": {
+              "see": "Hermes starts casting True Bravery.",
+              "do": "Interrupt it.",
+              "say": "If he finishes it, he hits harder for a while. Tanks use Interject, physical ranged jobs use Head Graze."
             }
           }
         ]
@@ -192,32 +276,34 @@
     "sources": [
       {
         "id": "cgwiki",
-        "title": "Ktisis Hyperboreia — Console Games Wiki",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Ktisis_Hyperboreia",
+        "title": "Ktisis Hyperboreia",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Ktisis_Hyperboreia?oldid=1599515",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599515"
       },
       {
         "id": "thonky",
         "title": "Ktisis Hyperboreia — Dungeon Guide",
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/ktisis-hyperboreia",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "prima",
         "title": "Final Fantasy XIV: Endwalker — Ktisis Hyperboreia guide",
         "url": "https://primagames.com/gaming/endwalker-ktisis-hyperboreia-guide",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod Ktisis Hyperboreia encounter modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Endwalker/Dungeon/D04KtisisHyperboreia",
+        "title": "BossMod: Ktisis Hyperboreia",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Dungeon/D04KtisisHyperboreia",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "action-sheet",
@@ -226,6 +312,15 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Ktisis Hyperboreia",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/dungeon/ktisis_hyperboreia.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

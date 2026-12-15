@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -87,7 +88,7 @@
             "mechanicName": "Trinity of Souls",
             "command": "Dodge each glowing wing's half in its shown order.",
             "see": "Athena's wings glow one after another",
-            "detail": "Each glow marks the half-room cleave that will resolve in that order. Move to the opposite half for the first wing, then cross after it resolves for the next wing.",
+            "detail": "Each glow marks the half-room cleave that will resolve in that order. There are three hits, less than three seconds apart. Move to the opposite half for the first wing, then cross after it resolves whenever the next wing is on your side.",
             "cues": ["cleave", "sequence"],
             "castActionIds": [33473, 33474],
             "castBar": {
@@ -99,6 +100,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "lodestone-guide", "game-data"]
+            },
+            "glance": {
+              "see": "Her wings light up one after the other, three times.",
+              "do": "Remember the order of the sides.",
+              "say": "She hits half the room three times, in that order. Start on the side that doesn’t light up first, and cross right after a hit, not before.",
+              "cases": [
+                {
+                  "casts": [33473],
+                  "see": "The wing on her right side lights up first.",
+                  "do": "Start on her left side.",
+                  "say": "Two more hits follow, less than three seconds apart, in the order of the glows. Cross right after a hit, not before."
+                },
+                {
+                  "casts": [33474],
+                  "see": "The wing on her left side lights up first.",
+                  "do": "Start on her right side.",
+                  "say": "Two more hits follow, less than three seconds apart, in the order of the glows. Cross right after a hit, not before."
+                }
+              ]
             }
           },
           {
@@ -110,7 +130,7 @@
             "see": "Red and yellow orbs summon valkyries around the platform",
             "detail": "Red-orb valkyries fire fixed lines across the arena. Yellow-orb valkyries tether players for aimed lines; tethered players separate and point their line away from both party and other tether targets.",
             "cues": ["lane", "spread"],
-            "castActionIds": [33479],
+            "castActionIds": [33479, 33480],
             "castBar": {
               "abilityName": "Paradeigma",
               "sourceIds": ["icy-veins", "lodestone-guide", "game-data"]
@@ -120,6 +140,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "lodestone-guide", "game-data"]
+            },
+            "glance": {
+              "see": "Four small copies of her fly to the edge.",
+              "do": "Tied to one? Aim the line away.",
+              "say": "The red ones hit a wide line straight across. The yellow ones shoot at the player they are tied to. Keep both away from your friends.",
+              "cases": [
+                {
+                  "casts": [33480],
+                  "see": "The red copies mark wide lines.",
+                  "do": "Get out of the marked lines.",
+                  "say": "Are you tied to a yellow one? It shoots at you at the same moment, so let nobody be between you and it, or behind you."
+                }
+              ]
             }
           },
           {
@@ -127,9 +160,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Superchain Theory",
-            "command": "Stand beneath the large orb tethered to a ring.",
+            "command": "Stand beneath the orb tethered to a ring; avoid the others.",
             "see": "Large orbs are tethered to small spheres or a ring",
-            "detail": "A small sphere becomes a point-blank explosion when it reaches its large orb; a ring becomes a donut. The ring-tethered large orb is safe for that resolution. When two rings have different tether lengths, use the short tether first, then move to the long tether.",
+            "detail": "A small sphere becomes a point-blank explosion when it reaches its large orb; a ring becomes a donut. The ring-tethered large orb is safe for that resolution. When two rings have different tether lengths, use the short tether first, then move to the long tether. Sometimes there is no ring at all: then stay clear of every orb.",
             "cues": ["donut", "sequence"],
             "castActionIds": [33468, 33469, 33470],
             "castBar": {
@@ -142,6 +175,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "lodestone-guide", "game-data"]
+            },
+            "glance": {
+              "see": "Big orbs, tied to small balls or to rings.",
+              "do": "Stand at the orb tied to a ring.",
+              "say": "Orbs tied to a ball explode. With a ring, only the spot right at its orb is safe. Two rings: short chain first. No ring: stay away from all orbs."
             }
           },
           {
@@ -163,6 +201,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "lodestone-guide", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Chains run from her to parts of the floor.",
+              "do": "Go to a part without a chain.",
+              "say": "The chained parts break off about a second after the cast, and whoever stands on them falls. You can’t jump across the gaps."
             }
           },
           {
@@ -171,8 +215,8 @@
             "placement": "support",
             "mechanicName": "Parthenos",
             "command": "Move to either side of Athena's hitbox.",
-            "see": "A fast vertical line marker appears through Athena",
-            "detail": "The line down her center damages and lightly knocks back. On a reduced platform, take a side with enough room that the knockback cannot send you off the edge.",
+            "see": "Athena turns and gets ready to strike",
+            "detail": "A wide line down her center damages and lightly knocks back. On a reduced platform, take a side with enough room that the knockback cannot send you off the edge.",
             "cues": ["lane", "knockback"],
             "castActionIds": [33496],
             "castBar": {
@@ -184,6 +228,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "lodestone-guide", "game-data"]
+            },
+            "glance": {
+              "see": "She turns and gets ready to strike.",
+              "do": "Get to the side of her.",
+              "say": "Go at once, don’t wait for a line on the floor. It knocks you back, and with parts of the floor missing that can be over the edge."
             }
           },
           {
@@ -191,18 +240,84 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Anthropoi",
-            "command": "Tank and kill the adds; dodge their frontals and circles.",
-            "see": "Athena vanishes and four anthropoi appear in a smaller arena",
-            "detail": "The adds use Ray of Light toward their tank and Clear Cut as a wide frontal. Players marked by Palladion move their circles to the edge so they do not clip the group.",
+            "command": "Kill the adds; dodge their lines and swings.",
+            "see": "Athena vanishes and four anthropoi appear, with a puddle all around",
+            "detail": "Kill all four before Athena's power reaches 100, or the party wipes. The adds hit a line across the arena with Ray of Light and almost everything around them with Clear Cut. With Palladion she jumps on one player after another: take your circle away from the group, and stay out of the line between two jumps. Don't step into the puddle around the octagon.",
             "cues": ["adds", "spread"],
             "roleNotes": {
               "tank": "Collect the anthropoi and keep their frontals off the party."
             },
+            "castActionIds": [33485, 33491, 33492],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She vanishes, and four copies attack.",
+              "do": "Kill all four copies.",
+              "say": "If her power reaches 100 before they are dead, the party wipes. Stay out of the puddle around the arena.",
+              "roles": {
+                "tank": {
+                  "do": "Grab the copies and turn them away.",
+                  "say": "If her power reaches 100 before they are dead, the party wipes. Stay out of the puddle around the arena."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [33485],
+                  "see": "Circles appear on players.",
+                  "do": "Marked? Get away from the group.",
+                  "say": "She jumps on one marked player after another, and hurts everyone in between too. Don’t stand between two jumps, and stay out of the puddle."
+                },
+                {
+                  "casts": [33491],
+                  "see": "A copy swings its weapon.",
+                  "do": "Get away from the copy, or behind it.",
+                  "say": "It hits everything close to it, except right behind its back."
+                },
+                {
+                  "casts": [33492],
+                  "see": "A copy marks a line.",
+                  "do": "Get out of the line.",
+                  "say": "The line goes across the whole arena."
+                }
+              ]
+            }
+          },
+          {
+            "id": "palladion-middle-breaks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Palladion",
+            "command": "Get out of the middle, to the north or south end.",
+            "see": "A wide band across the middle of the arena is marked",
+            "detail": "Once the four anthropoi are dead, Athena cuts through the middle half of the arena and those panels fall away. Stand on one of the two ends that are left. A big hit on everyone follows.",
+            "cues": ["lane"],
+            "castActionIds": [33489],
+            "castBar": {
+              "abilityName": "Palladion",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A wide band is marked across the middle.",
+              "do": "Go to one of the two ends.",
+              "say": "She cuts the middle half of the arena off, and whoever stands there falls. Right after it comes a big hit on everyone.",
+              "roles": {
+                "healer": {
+                  "do": "Go to one end, then heal up.",
+                  "say": "She cuts the middle half of the arena off, and whoever stands there falls. Right after it comes a big hit on everyone."
+                }
+              }
             }
           },
           {
@@ -224,6 +339,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game-data"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stack up, then spread out.",
+              "say": "Share the first hit. Five seconds later a circle goes off on every player, so move apart right after it.",
+              "cases": [
+                {
+                  "casts": [33494],
+                  "see": "One player gets a stack marker.",
+                  "do": "Stack up.",
+                  "say": "Share this hit, then move apart at once: five seconds later a circle goes off on every player."
+                },
+                {
+                  "casts": [33495],
+                  "see": "Circles appear on everyone.",
+                  "do": "Spread out.",
+                  "say": "Every circle hits everyone in it. If copies of her are at the edge, also keep clear of their lines."
+                }
+              ]
             }
           },
           {
@@ -248,6 +382,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game-data"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "She charges a line at the tank.",
+              "do": "Get out from between her and the tank.",
+              "say": "The line hits hard, and it hits everyone standing in it.",
+              "roles": {
+                "tank": {
+                  "do": "Turn the line away from everyone.",
+                  "say": "A big hit in a line comes at you. Everyone who stands in the line takes it too."
+                }
+              }
             }
           }
         ]
@@ -269,7 +415,7 @@
         "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/5340624/",
         "kind": "community",
         "author": "Tiercel Noire",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -279,6 +425,39 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Anabaseios: The Twelfth Circle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Anabaseios:_The_Twelfth_Circle?oldid=1523177",
+        "kind": "wiki",
+        "revision": "oldid 1523177",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Anabaseios: The Twelfth Circle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Raid/P12NAthena.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Anabaseios: The Twelfth Circle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p12n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: Anabaseios: The Twelfth Circle",
+        "url": "https://game8.jp/ff14/529283",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

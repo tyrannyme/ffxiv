@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -47,9 +48,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Dynamic Pound",
-            "command": "Stand close for a push; far for a pull.",
+            "command": "Push: close to the line, by its middle. Pull: far to the side.",
             "see": "A + or − line splits the arena and you receive a polarity",
-            "detail": "Match the arena line's polarity and you are pushed away; the opposite polarity pulls you in. Set your distance so neither movement sends you into the line or electric rim.",
+            "detail": "Match the arena line's polarity and you are pushed away; the opposite polarity pulls you in. Both move you straight to the side, so near an end of the line a push throws you into the electric ring.",
             "cues": ["push", "lane"],
             "castActionIds": [25157, 25326],
             "castBar": {
@@ -61,6 +62,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A plus or minus line, and a sign over you.",
+              "do": "Same: close to the middle. Other: far.",
+              "say": "The same sign pushes you away from the line, the other one pulls you in. Near the ends of the line the push throws you into the electric ring."
             }
           },
           {
@@ -68,9 +74,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Dynamic Scrapline",
-            "command": "Stand in the circle to be pushed; edge to be pulled.",
+            "command": "Same sign: stand right beside the circle. Other sign: far out.",
             "see": "Barnabas has a + or − polarity over a point-blank circle",
-            "detail": "The same polarity pushes you out; the opposite polarity pulls you in. Resolve the movement before the point-blank circle and outer electric rim punish the wrong distance.",
+            "detail": "The same sign pushes you away from Barnabas, the other one pulls you toward him. The circle goes off right after that. Start beside it or far out, so you end up neither in the circle nor in the electric ring at the edge.",
             "cues": ["push", "donut"],
             "castActionIds": [25158, 25328],
             "castBar": {
@@ -82,6 +88,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Barnabas and you get a plus or a minus.",
+              "do": "Same sign: near the circle. Other: far.",
+              "say": "The same sign pushes you away, the other one pulls you in. The circle goes off after that, so don’t stand in it."
             }
           }
         ]
@@ -122,6 +133,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A purple plate and a green plate light up.",
+              "do": "Saws: purple plate. Water: green plate.",
+              "say": "Step on it once. A second step turns you back.",
+              "cases": [
+                {
+                  "casts": [25331],
+                  "see": "Saws line up at the edges.",
+                  "do": "Purple plate, unless you’re small.",
+                  "say": "Small, the saws miss you. They come twice, 8 seconds apart: stay small for both, because a second step on the plate turns you back."
+                },
+                {
+                  "casts": [25333],
+                  "see": "The room fills with water.",
+                  "do": "Step on the green plate once.",
+                  "say": "As a toad you can’t drown. Stay off the plate after that, and hop out of the circles."
+                }
+              ]
             }
           }
         ]
@@ -162,6 +193,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Nails link up around parts of the floor.",
+              "do": "Stand in a quarter that isn’t closed.",
+              "say": "A quarter with lines on all four sides gets hit completely."
             }
           },
           {
@@ -170,7 +206,7 @@
             "placement": "support",
             "mechanicName": "Aetherial Pull",
             "command": "After the center line clears, run from your tethered orb.",
-            "see": "A corner orb tethers to you after the center line AoE",
+            "see": "An orb in a corner tethers to you, and a line hits through the middle",
             "detail": "Run toward the opposite side until the tether straightens. The following pull deals heavy damage and Vulnerability Up if you remain too close.",
             "cues": ["push", "sequence"],
             "castActionIds": [25345],
@@ -179,6 +215,73 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "An orb in a corner is tied to you.",
+              "do": "Let the middle line hit, then run far.",
+              "say": "The orb pulls you 30 yalms. You’re far enough away when the line to it is thin and straight."
+            }
+          },
+          {
+            "id": "anima-boundless-pain",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Boundless Pain",
+            "command": "Go to a corner right after the pull.",
+            "see": "Anima pulls everyone to the middle and a circle starts to grow there",
+            "detail": "The circle hurts for as long as you stand in it and grows over most of the floor. Only the corners stay free.",
+            "cues": ["push"],
+            "castActionIds": [25347],
+            "castBar": {
+              "abilityName": "Boundless Pain",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "You get pulled to the middle.",
+              "do": "Go to a corner at once.",
+              "say": "A circle grows from the middle and hurts the whole time that you’re in it. Only the corners stay free."
+            }
+          },
+          {
+            "id": "anima-imperatum",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Imperatum / Oblivion",
+            "command": "Defeat the lower Anima before the Chaos gauge is full.",
+            "see": "Everyone is pulled down to the lower half of Anima and a gauge starts to fill",
+            "detail": "A full gauge means that Oblivion wipes the group. Otherwise Oblivion hits everyone many times and takes you back up.",
+            "cues": ["adds"],
+            "castActionIds": [25353, 25359],
+            "castBar": {
+              "abilityName": "Imperatum",
+              "sourceIds": ["bossmod"],
+              "followupAbilityNames": ["Oblivion"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You get pulled down to a second Anima.",
+              "do": "Defeat it before the gauge is full.",
+              "say": "If the Chaos gauge fills up, Oblivion wipes the group.",
+              "cases": [
+                {
+                  "casts": [25359],
+                  "see": "The lower Anima casts Oblivion.",
+                  "do": "Shield and heal the group.",
+                  "say": "It hits everyone many times in a row. The fuller the gauge was, the harder it hits."
+                }
+              ]
             }
           },
           {
@@ -190,12 +293,43 @@
             "see": "Claws spawn on one side, each facing across the room",
             "detail": "The first side to appear fires first. Stand between its lines, then re-read the opposite side before its delayed lines sweep across.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [25354, 25355, 25356, 25357],
+            "castActionIds": [25355, 25356, 25357],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Claws appear on one side, then on the other.",
+              "do": "Stand in the gap, then turn around.",
+              "say": "The side that appeared first fires first. The other side has its gap in another lane, so move over after the first lines."
+            }
+          },
+          {
+            "id": "anima-coffin-scratch",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Obliviating Claw / Coffin Scratch",
+            "command": "Marked players run from one edge to the other.",
+            "see": "Circles follow two players",
+            "detail": "Five circles drop one after another behind each marked player. Everyone else stays out of their way.",
+            "cues": ["sequence"],
+            "castActionIds": [25354, 25358],
+            "castBar": {
+              "abilityName": "Obliviating Claw",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A circle follows two of you.",
+              "do": "Marked: run from one edge to the other.",
+              "say": "Five circles drop behind each of you, one after another. Don’t stop, and don’t lead them through the others."
             }
           }
         ]
@@ -205,9 +339,10 @@
       {
         "id": "cgwiki",
         "title": "The Tower of Babil",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Tower_of_Babil",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Tower_of_Babil?oldid=1599509",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599509"
       },
       {
         "id": "thonky",
@@ -215,7 +350,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-tower-of-babil",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -227,12 +362,21 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Tower of Babil modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Endwalker/Dungeon/D02TowerOfBabil",
+        "title": "BossMod: The Tower of Babil",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Dungeon/D02TowerOfBabil",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Tower of Babil",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/dungeon/the_tower_of_babil.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

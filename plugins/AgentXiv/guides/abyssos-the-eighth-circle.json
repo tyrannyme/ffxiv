@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,6 +50,7 @@
             "see": "A serpent or phoenix familiar appears beside Hephaistos",
             "detail": "The serpent burns a line through the middle; the phoenix burns both outside lanes. This repeats, including during later mechanic sequences.",
             "cues": ["lane"],
+            "castActionIds": [30956, 30957, 30958, 30959],
             "castBar": {
               "abilityName": "Sunforge",
               "sourceIds": ["icy-veins", "ffxiv-wiki"]
@@ -58,6 +60,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "ffxiv-wiki"]
+            },
+            "glance": {
+              "see": "A snake or a phoenix of fire appears by the boss.",
+              "do": "Snake: a side. Phoenix: the middle.",
+              "say": "The snake burns the middle of the room from end to end. The phoenix burns both sides.",
+              "cases": [
+                {
+                  "casts": [30956, 30958],
+                  "see": "A snake of fire appears by the boss.",
+                  "do": "Go to a side.",
+                  "say": "It burns the middle of the room from one end to the other."
+                },
+                {
+                  "casts": [30957, 30959],
+                  "see": "A phoenix of fire appears by the boss.",
+                  "do": "Go to the middle.",
+                  "say": "It burns both sides of the room, and only the strip in the middle is safe."
+                }
+              ]
             }
           },
           {
@@ -65,10 +86,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Fourfold Fires → Chthonic Vent",
-            "command": "Start center · Follow the snakes to untouched puddles",
+            "command": "Start center · Then stay away from the corners with snakes",
             "see": "Corner proximity markers become fire puddles, then two puddles tether",
-            "detail": "Avoid the four corner impacts from the center. Each tethered serpent erupts its starting puddle, then jumps to another; move to a puddle it has not reached yet and repeat as it jumps.",
+            "detail": "Avoid the four corner impacts from the center. Then two puddles erupt so wide that even the center is hit, and a serpent jumps from each of them to another puddle and makes it erupt too. Stay near a corner that no serpent is in, and move again whenever they jump.",
             "cues": ["proximity", "sequence"],
+            "castActionIds": [30962, 30961, 30960, 30965, 30966, 31053],
             "castBar": {
               "abilityName": "Fourfold Fires",
               "followupAbilityNames": ["Chthonic Vent"],
@@ -79,6 +101,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "ffxiv-wiki"]
+            },
+            "glance": {
+              "see": "Blasts in all four corners, then snakes in the fire.",
+              "do": "Middle, then a corner without a snake.",
+              "say": "Each snake blows up its corner, even as far as the middle, and then jumps to another one. Watch where they land and go where they aren’t.",
+              "cases": [
+                {
+                  "casts": [30961, 30962],
+                  "see": "Markers appear in all four corners.",
+                  "do": "Go to the middle.",
+                  "say": "The closer you are to a corner, the more it hurts. After this, the corners with snakes blow up, so get ready to leave the middle."
+                },
+                {
+                  "casts": [30960, 30965, 31053],
+                  "see": "Fire snakes sit in two of the corners.",
+                  "do": "Go to a corner without a snake.",
+                  "say": "The blasts reach past the middle. Then the snakes jump to other corners, so watch where they land and move again."
+                },
+                {
+                  "casts": [30966],
+                  "see": "The fire snakes land for the last time.",
+                  "do": "Go to a corner without a snake.",
+                  "say": "The blasts reach past the middle, and then the snakes are gone. If there are blue lines on the floor, get away from those right after."
+                }
+              ]
             }
           },
           {
@@ -90,6 +137,7 @@
             "see": "Two underground gaze markers circle the arena before Gorgons emerge",
             "detail": "Turn away when the Gorgons surface to avoid Petrifaction. They then cast Gorgoneion, so focus them down while continuing to dodge Gorgospit's targeted line AoEs.",
             "cues": ["adds", "cleave"],
+            "castActionIds": [31052, 30971, 30972, 30973, 30975, 28631],
             "castBar": {
               "abilityName": "Into the Shadows",
               "followupAbilityNames": ["Gorgoneion"],
@@ -100,6 +148,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "ffxiv-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two eye markers run around under the floor.",
+              "do": "Look away when the two come up.",
+              "say": "Whoever looks at them turns to stone. Then kill both before their long cast ends, because it can wipe the group.",
+              "cases": [
+                {
+                  "casts": [30972],
+                  "see": "Two gorgons come out of the floor.",
+                  "do": "Look away from both of them.",
+                  "say": "Whoever looks at them turns to stone. If copies of the boss stand in the corners, be in the middle too. Then kill both gorgons."
+                },
+                {
+                  "casts": [30973],
+                  "see": "The gorgons start a long cast.",
+                  "do": "Kill both gorgons.",
+                  "say": "If the cast finishes, it can wipe the group. Keep stepping out of the boss’s lines while you fight."
+                },
+                {
+                  "casts": [30975],
+                  "see": "A line points at one of you.",
+                  "do": "Get out of the line.",
+                  "say": "He turns to somebody and shoots a wide line that can kill at once. If there are blue lines on the floor, dodge to a part without them."
+                },
+                {
+                  "casts": [28631],
+                  "see": "Copies of the boss stand in the corners.",
+                  "do": "Go to the middle and look away.",
+                  "say": "They shoot along all four walls. The gorgons come up at the same moment, so don’t look at them."
+                }
+              ]
             }
           },
           {
@@ -111,6 +191,7 @@
             "see": "Hephaistos shows an initial dash and a sequence of landing markers",
             "detail": "Use the first line knockback to enter the next landing's safe position, then repeat for every marked jump. Knockback-immunity effects do not prevent this forced movement; avoid the burning edge.",
             "cues": ["knockback", "sequence"],
+            "castActionIds": [30976, 30986],
             "castBar": {
               "abilityName": "Blazing Footfalls",
               "sourceIds": ["icy-veins", "ffxiv-wiki"]
@@ -120,6 +201,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "ffxiv-wiki"]
+            },
+            "glance": {
+              "see": "A line through the room, then landing markers.",
+              "do": "Let each push take you to the next.",
+              "say": "He charges and pushes you sideways, then lands on each marker and pushes you far. Stand close to each, back to open floor. Nothing stops the push."
             }
           },
           {
@@ -127,10 +213,11 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Volcanic Torches + Hemitheos's Flare",
-            "command": "Find the untraced quarter · Spread there",
-            "see": "Blue flames trace three floor paths while personal AoE markers appear",
-            "detail": "The traced paths enclose unsafe quarters. Move into the one untraced quarter, then give every player room before the personal flare explosions resolve.",
+            "command": "Find the part that no flame closes off · Spread there",
+            "see": "Blue flames trace paths on the floor; sometimes personal AoE markers appear too",
+            "detail": "Every part of the floor that the paths close off burns. Move into the part without a path. From the second time on everyone often has a personal flare as well, so give every player room there.",
             "cues": ["lane", "spread"],
+            "castActionIds": [30967, 29150, 30968, 30982, 30983],
             "castBar": {
               "abilityName": "Volcanic Torches",
               "followupAbilityNames": ["Hemitheos's Flare"],
@@ -141,6 +228,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "ffxiv-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Blue flames draw lines on the floor.",
+              "do": "Go to the part without blue lines.",
+              "say": "Every part that they close off burns, and that kills you. If fire snakes are there too, stay out of their blasts until they are gone.",
+              "cases": [
+                {
+                  "casts": [30982, 30983],
+                  "see": "Each of you gets a circle.",
+                  "do": "Spread out, but stay on the safe part.",
+                  "say": "The circles go off together with the burning floor, or shortly after it. Don’t step onto tiles with blue lines."
+                },
+                {
+                  "casts": [29150],
+                  "see": "Two blue flames, and copies of him in the corners.",
+                  "do": "Middle first, and look away.",
+                  "say": "The copies and the gorgons come first. Then fight on a part without blue lines, because the rest burns and kills you."
+                }
+              ]
             }
           },
           {
@@ -152,6 +259,7 @@
             "see": "Hephaistos begins casting Flameviper on the main target",
             "detail": "This is a heavy linear tankbuster with a bleed. Keep the boss pointed away and stay clear of the targeted line.",
             "cues": ["tankbuster"],
+            "castActionIds": [30984],
             "roleNotes": {
               "tank": "Use personal mitigation and keep the line away from the party.",
               "healer": "Prepare follow-up healing for the tank's bleed."
@@ -165,6 +273,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "ffxiv-wiki"]
+            },
+            "glance": {
+              "see": "He aims a line at the tank.",
+              "do": "Get out of the tank’s line.",
+              "say": "The line hits everyone between him and the tank, and behind the tank too. It leaves a bleed.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Turn him away, use a defensive skill.",
+                  "say": "The line goes right through you and hits whoever stands in it. It also leaves a bleed on you."
+                },
+                "healer": {
+                  "do": "Stay out of the line, heal the tank.",
+                  "say": "The line also hits behind the tank. It leaves a bleed, so the tank needs healing afterwards too."
+                }
+              }
             }
           }
         ]
@@ -186,14 +310,40 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2022-08-24",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxiv-wiki",
         "title": "Abyssos: The Eighth Circle",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Abyssos:_The_Eighth_Circle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Abyssos:_The_Eighth_Circle?oldid=1583375",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1583375"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Abyssos: The Eighth Circle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Raid/P8NHephaistos.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Abyssos: The Eighth Circle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p8n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: Abyssos: The Eighth Circle",
+        "url": "https://game8.jp/ff14/477777",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
