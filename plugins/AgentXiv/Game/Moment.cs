@@ -38,7 +38,7 @@ public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game, 
 
     private const string Voice =
         "Now answer as their friend on the couch: chatty but quick, with your own take on it, the way you'd say it out loud. " +
-        "If a line could stand in a manual or a support ticket, say it differently. Skip what you can't do or see, unless they'd plan wrong without knowing.";
+        "If a line could stand in a manual or a support ticket, say it differently. No long dashes. Skip what you can't do or see, unless they'd plan wrong without knowing.";
 
     internal string Describe(JsonObject? state, OpenTasks? tasks, DateTimeOffset now)
     {
