@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
+using AgentXiv.Chats;
 
 namespace AgentXiv.Game;
 
@@ -10,7 +11,7 @@ namespace AgentXiv.Game;
 /// What a friend next to the player would know without asking: the time, who they are, where they are and what comes
 /// next. The model gets it with each message, so it needs no tool for that.
 /// </summary>
-public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game)
+public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game, AgentName? name = null)
 {
     /// <summary>An answer shouldn't wait for a loading screen.</summary>
     private static readonly TimeSpan GameTimeout = TimeSpan.FromSeconds(1);
@@ -57,6 +58,8 @@ public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game)
             lines.Add(left);
         lines.Add("What happens next at fixed times:");
         lines.AddRange(FixedTimes.Describe(clock, region?.Id, now));
+        if (name?.Describe() is { } called)
+            lines.Add(called);
         // Last, right before their message, because the voice fades when it's only in the instructions.
         lines.Add(Voice);
         return string.Join('\n', lines);

@@ -74,6 +74,7 @@ public sealed class App : IDisposable
     private readonly RaidGuides guides;
     private readonly ItemCards cards;
     private readonly PlayerClock clock = new();
+    private readonly AgentName name;
     private readonly Moment moment;
     private readonly Portraits portraits;
     private readonly ChatStore chatStore;
@@ -87,13 +88,15 @@ public sealed class App : IDisposable
         store = new CredentialStore(options.DataFolder, options.Protector);
         guides = new RaidGuides(options.Files.FightNames, Path.Combine(options.DataFolder, "guides"));
         cards = new ItemCards(options.Files, http, options.Game);
+        name = new AgentName(options.DataFolder);
         signIn = new SignIn(http, store, options.OpenAi);
-        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, clock, options.Game));
+        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, clock, options.Game, name));
         portraits = new Portraits(http, Path.Combine(options.DataFolder, "portraits"));
-        moment = new Moment(clock, options.Files, options.Game);
+        moment = new Moment(clock, options.Files, options.Game, name);
         chatStore = new ChatStore(options.DataFolder);
         chats = new ChatService(
             chatStore, agent, ReadInstructions(), moment.DescribeAsync, async ct => (await store.ReadAsync(ct).ConfigureAwait(false)).ActiveClientId, options.OnError);
+        name.Changed += custom => chats.Announce(new JsonObject { ["type"] = "name", ["custom"] = custom });
         chats.AnswerFailed += options.OnAnswerFailed;
         server = Listen(options.Port);
     }
@@ -171,6 +174,11 @@ public sealed class App : IDisposable
                     chats.ForgetFirstDefault(models);
                     await response.JsonAsync(200, models.Describe()).ConfigureAwait(false);
                     return;
+                case ("GET" or "POST", "/api/name"):
+                    if (request.Method == "POST" && !name.Set((string?)request.Json()["name"] ?? ""))
+                        throw new BadRequestException(400, AgentName.Problem);
+                    await response.JsonAsync(200, new JsonObject { ["custom"] = name.Custom, ["normal"] = AgentName.Normal, ["longest"] = AgentName.Longest }).ConfigureAwait(false);
+                    return;
                 case ("GET", "/api/character"):
                     await response.JsonAsync(200, await DescribeCharacterAsync(ct).ConfigureAwait(false)).ConfigureAwait(false);
                     return;
@@ -225,7 +233,7 @@ public sealed class App : IDisposable
         {
             // Like the teleport button: only a press on our own page gets here.
             var spot = request.Json();
-            string? problem = "Your game isn't ready for this.";
+            string? problem = "Your game is still busy loading. Try again in a moment.";
             try
             {
                 if (options.Game is { } game)
@@ -236,7 +244,7 @@ public sealed class App : IDisposable
             }
             catch (ArgumentException)
             {
-                problem = "That isn't a place on a map.";
+                problem = "That spot isn't on the map. Ask again and you'll get a better pin.";
             }
 
             await response.JsonAsync(200, problem is null ? new JsonObject { ["set"] = true } : new JsonObject { ["problem"] = problem }).ConfigureAwait(false);
@@ -256,7 +264,7 @@ public sealed class App : IDisposable
                 place = null;
             }
 
-            await response.JsonAsync(200, place ?? new JsonObject { ["problem"] = "Your game isn't ready for this." }).ConfigureAwait(false);
+            await response.JsonAsync(200, place ?? new JsonObject { ["problem"] = "Your game is still busy loading. Try again in a moment." }).ConfigureAwait(false);
             return;
         }
 
@@ -276,7 +284,7 @@ public sealed class App : IDisposable
                 card = null;
             }
 
-            await response.JsonAsync(200, card ?? new JsonObject { ["problem"] = "Your game isn't ready for this." }).ConfigureAwait(false);
+            await response.JsonAsync(200, card ?? new JsonObject { ["problem"] = "Your game is still busy loading. Try again in a moment." }).ConfigureAwait(false);
             return;
         }
 
@@ -415,7 +423,7 @@ public sealed class App : IDisposable
                 var text = ((string?)body["text"] ?? "").Trim();
                 var uploads = (body["files"] as JsonArray ?? []).OfType<JsonObject>().Select(ReadUpload).ToArray();
                 if (text.Length == 0 && uploads.Length == 0)
-                    throw new BadRequestException(400, "Write a message first.");
+                    throw new BadRequestException(400, "Type something first, or add a file.");
                 string? messageId = null;
                 if (body["id"] is { } wanted)
                     messageId = Guid.TryParseExact($"{wanted}", "D", out var known) ? known.ToString() : throw new BadRequestException(400, "That is no ID for a message.");
@@ -430,7 +438,7 @@ public sealed class App : IDisposable
                     (bool?)body["steer"] == true,
                     messageId);
                 if (!isSent)
-                    throw new BadRequestException(400, "That file couldn't be read.");
+                    throw new BadRequestException(400, "That file didn't open. Add it again, or try another one.");
                 break;
             case ("POST", "stop"):
                 await chats.StopAsync(id).ConfigureAwait(false);
@@ -495,7 +503,7 @@ public sealed class App : IDisposable
             // Handled below.
         }
 
-        throw new BadRequestException(400, "That file couldn't be read.");
+        throw new BadRequestException(400, "That file didn't open. Add it again, or try another one.");
     }
 
     private static async Task ServeChatFileAsync(string file, Response response, CancellationToken ct)

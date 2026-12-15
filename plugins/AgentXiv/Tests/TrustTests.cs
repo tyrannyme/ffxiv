@@ -12,6 +12,7 @@ using System.Runtime.Loader;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
+using AgentXiv.Chats;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
 using Dalamud.Plugin;
@@ -50,7 +51,7 @@ public sealed class TrustTests : IDisposable
         var constructor = typeof(LiveGame).GetConstructors().Single();
         game = (LiveGame)constructor.Invoke([.. constructor.GetParameters().Select(service => Recorder.Create(service.ParameterType, this))]);
         var web = new HttpClient(sites);
-        tools = AgentTools.Create(MadeUpGame.Files, new RaidGuides(MadeUpGame.Files.FightNames, Path.Combine(folder.FullName, "guides")), web, new ItemCards(MadeUpGame.Files, web, game), new PlayerClock(), game);
+        tools = AgentTools.Create(MadeUpGame.Files, new RaidGuides(MadeUpGame.Files.FightNames, Path.Combine(folder.FullName, "guides")), web, new ItemCards(MadeUpGame.Files, web, game), new PlayerClock(), game, new AgentName());
     }
 
     public void Dispose()

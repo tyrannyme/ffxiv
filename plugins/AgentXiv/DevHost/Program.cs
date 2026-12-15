@@ -7,6 +7,7 @@ using System.Net.Http;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
+using AgentXiv.Chats;
 using AgentXiv.ChatGpt;
 using AgentXiv.DevHost;
 using AgentXiv.Game;
@@ -48,7 +49,7 @@ if (mode == "ask")
 {
     using var sites = new HttpClient();
     var character = new FakeGame(files, bags: MakeBags());
-    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new PlayerClock(), character).Single(one => one.Name == args[2]);
+    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new PlayerClock(), character, new AgentName()).Single(one => one.Name == args[2]);
     Console.WriteLine((await tool.Run(JsonNode.Parse(args[3])!.AsObject(), CancellationToken.None)).Text);
     return 0;
 }

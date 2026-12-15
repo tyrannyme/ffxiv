@@ -14,6 +14,7 @@
 - Searching your chats also finds what was said in them.
 - Answers are short, and quick when no search is needed.
 - It talks like a friend who plays the game too, and starts with what helps.
+- Call it Agent, A14 or Chat, or give it a name of your own: "I'll call you Moogle".
 - Ask about a quest in your journal: it knows where that goes on and puts a pin on it.
 - Answers arrive in finished pieces instead of letter by letter, below one line that says what it is doing.
 - Pictures you send show in the chat as pictures. Press one to see it in full size.
