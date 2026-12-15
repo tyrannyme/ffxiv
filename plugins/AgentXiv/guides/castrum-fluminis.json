@@ -60,7 +60,7 @@
               "enterWhen": [
                 {
                   "type": "cast",
-                  "actionIds": [11207]
+                  "actionIds": [11246]
                 }
               ]
             },
@@ -71,7 +71,7 @@
               "enterWhen": [
                 {
                   "type": "cast",
-                  "actionIds": [11246]
+                  "actionIds": [11440]
                 }
               ]
             }

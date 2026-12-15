@@ -82,7 +82,7 @@
               "enterWhen": [
                 {
                   "type": "cast",
-                  "actionIds": [13112, 13113]
+                  "actionIds": [13202]
                 }
               ]
             }
