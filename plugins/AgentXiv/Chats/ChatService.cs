@@ -69,6 +69,9 @@ public sealed class ChatService : IDisposable
         /// <summary>The player pressed Stop, so the messages that wait go on waiting.</summary>
         public bool IsPaused { get; set; }
 
+        /// <summary>The player's next message cut the answer short, and not Stop.</summary>
+        public bool IsSteered { get; set; }
+
         /// <summary>The pictures that tools took, by their data URL, and the file each is saved in.</summary>
         public Dictionary<string, string> Pictures { get; } = [];
     }
@@ -204,8 +207,12 @@ public sealed class ChatService : IDisposable
             // Whoever sends something after pressing Stop wants to go on.
             if (run is not null && !isOnlyChange)
                 run.IsPaused = false;
-            if (steer)
-                run?.Stop.Cancel();
+            if (steer && run is { Stop.IsCancellationRequested: false })
+            {
+                run.IsSteered = true;
+                run.Stop.Cancel();
+            }
+
             return true;
         }
     }
@@ -356,7 +363,7 @@ public sealed class ChatService : IDisposable
         }
         catch (OperationCanceledException)
         {
-            state = "stopped";
+            state = run.IsSteered ? "steered" : "stopped";
         }
         catch (Exception error)
         {

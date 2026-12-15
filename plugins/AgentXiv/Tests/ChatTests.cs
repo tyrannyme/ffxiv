@@ -254,6 +254,7 @@ public sealed class ChatTests : IAsyncLifetime
 
         var asked = store.Messages(id).Where(message => message.Role == "user").Select(message => (string?)message.Parts[0]!["text"]);
         Assert.Equal(["potion", "first, actually", "second", "third"], asked);
+        Assert.Equal("steered", (string?)store.Messages(id)[1].Content["state"]);
         Assert.Empty(errors);
     }
 
