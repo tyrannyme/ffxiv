@@ -23,9 +23,20 @@ It uses your own ChatGPT Plus or Pro plan. It can't open, change or run anything
 
 ## Install
 
-The easy install, one link to paste into the game, is on its way. Until then you have to [build the mods yourself](CONTRIBUTING.md#build-and-load-a-plugin).
+You'll need [XIVLauncher](https://goatcorp.github.io), the launcher that adds mods to the game.
 
-You'll need [XIVLauncher](https://goatcorp.github.io), the launcher that adds mods to the game. Square Enix doesn't allow mods or other third-party tools, so using them is at your own risk.
+1. Start the game with XIVLauncher.
+2. Type `/xlsettings` in the game's chat and open **Experimental**. Paste this link under **Custom Plugin Repositories**, press **+**, then save:
+
+   ```text
+   https://ffxiv.tyranny.me/repo.json
+   ```
+
+3. Type `/xlplugins`, search for the mod by name and press **Install**.
+
+New versions show up in `/xlplugins` too.
+
+Square Enix doesn't allow mods or other third-party tools, so using them is at your own risk.
 
 ## Something broken?
 
