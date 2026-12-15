@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,7 +52,7 @@
             "see": "Face tethers to blue smiley or red frowny face tablets",
             "detail": "Track your current debuff. The same color again causes heavy damage and Down for the Count; after Upside Down, reassess the tablet colors before choosing a lane.",
             "cues": ["lane"],
-            "castActionIds": [26421],
+            "castActionIds": [26421, 26422, 26423, 26424, 26425],
             "castBar": {
               "abilityName": "Lines of Fire",
               "sourceIds": ["icy-veins", "eorzean-tavern", "game-data"]
@@ -61,6 +62,45 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "eorzean-tavern", "game-data"]
+            },
+            "glance": {
+              "see": "Every lane belongs to a blue or a red face.",
+              "do": "Take the color you don’t have yet.",
+              "say": "The first time both are fine. After that, the color you already have knocks you down and hurts a lot. There’s no lane without a face.",
+              "cases": [
+                {
+                  "casts": [26425],
+                  "see": "The faces at the edge turn over.",
+                  "do": "Look at the colors again.",
+                  "say": "Blue and red can swap here. Check the face at the end of your lane before you take it."
+                }
+              ]
+            }
+          },
+          {
+            "id": "face-off-my-lawn",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Off My Lawn",
+            "command": "Stand one lane before the one you need",
+            "see": "The whole floor is marked with the direction of a push",
+            "detail": "It pushes everyone one lane over. From the second time on, the faces fire about two seconds later, so start one lane away from the color you need. Arm's Length or Surecast keeps you where you are.",
+            "cues": ["knockback", "lane"],
+            "castActionIds": [26430, 27742],
+            "castBar": {
+              "abilityName": "Off My Lawn",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The whole floor shows which way you get pushed.",
+              "do": "Stand one lane before your color.",
+              "say": "It moves you exactly one lane, and the faces fire two seconds later. No faces lit? Then just spread out for the circles."
             }
           }
         ]
@@ -86,15 +126,35 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Leap Forward / Print Workers",
-            "command": "Find the wall clear of every arrow.",
-            "see": "Arrows show the boss's and workers' jump directions",
-            "detail": "The landing areas explode. During Print Workers, read every worker as well as the boss; later patterns can resolve workers first and the boss afterward.",
+            "command": "Get behind the boss and its copies before they jump",
+            "see": "The boss or its copies turn toward the place they will jump to",
+            "detail": "Each one lands in a huge circle in front of itself. With Print Workers, check which way every copy faces. One time the copies land first, and the boss does its own Leap Forward about five seconds later.",
             "cues": ["sequence"],
+            "castActionIds": [26438, 26439, 28092],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "The boss turns and gets ready to jump.",
+              "do": "Get far behind it.",
+              "say": "It lands in a huge circle on the side it’s looking at. One time the copies jump first and the boss follows five seconds later.",
+              "cases": [
+                {
+                  "casts": [28092],
+                  "see": "Two helpers print copies of the boss.",
+                  "do": "Look where each copy is facing.",
+                  "say": "Each copy jumps forward and lands in a huge circle. The safe spot is behind them all."
+                },
+                {
+                  "casts": [26439],
+                  "see": "The copies get ready to jump.",
+                  "do": "Stand where no copy is looking.",
+                  "say": "Each lands in a huge circle in front of itself. Check the boss too: one time it jumps right after them."
+                }
+              ]
             }
           },
           {
@@ -106,11 +166,17 @@
             "see": "Cardinal cones prepare before the intercardinal set",
             "detail": "The first cones fire on the cardinals; take an intercardinal gap, then move into the cleared cardinal space for the second wave.",
             "cues": ["sequence"],
+            "castActionIds": [26440, 26441],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamer-guides", "eorzean-tavern", "game-data"]
+            },
+            "glance": {
+              "see": "Wide cones shoot out in a plus shape.",
+              "do": "Stand between the cones, then swap.",
+              "say": "The second set hits the gaps two seconds later. Step into a cone’s place the moment it has gone off."
             }
           }
         ]
@@ -136,15 +202,21 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Explosives Distribution",
-            "command": "Move to the half no bomb will reach.",
+            "command": "Go to the corner no bomb will reach.",
             "see": "Conveyor arrows show each explosive's travel distance",
-            "detail": "One arrow stops near; three arrows travel far. Read both belts before moving, then keep clear of any bombs already placed in the arena.",
+            "detail": "One arrow stops near the boss; three arrows travel far. That leaves two safe corners: close to the boss on the side with three arrows, or far from it on the side with one. Keep clear of any bombs already placed in the arena.",
             "cues": ["lane"],
+            "castActionIds": [26446],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "eorzean-tavern", "game-data"]
+            },
+            "glance": {
+              "see": "A bomb rides along the belt on each side.",
+              "do": "Find the corner no bomb goes to.",
+              "say": "Three arrows take a bomb far from the boss: stay close on that side. One arrow stops it near the boss: stay far on that side."
             }
           },
           {
@@ -154,7 +226,7 @@
             "mechanicName": "Left / Right Disassembler",
             "command": "Move to the side opposite the named arm.",
             "see": "The Big Cheese casts Left or Right Disassembler",
-            "detail": "The name is from the boss's perspective. Preserve the conveyor safe half and avoid any active bomb radius while taking the cleave-safe side.",
+            "detail": "The name is from the boss's perspective. Bombs from the belts go off around the same time, so use the safe corner on the cleave-safe side and stay away from any bomb on the floor.",
             "cues": ["cleave"],
             "castActionIds": [26447, 26448],
             "castBar": {
@@ -167,6 +239,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "eorzean-tavern", "game-data"]
+            },
+            "glance": {
+              "see": "The boss aims with one arm.",
+              "do": "Go to the side it names, facing it.",
+              "say": "It blasts the half on its own left or right, and yours is the other way round. Bombs on the belts go off around the same time.",
+              "cases": [
+                {
+                  "casts": [26447],
+                  "see": "The boss casts Right Disassembler.",
+                  "do": "Go right, facing the boss.",
+                  "say": "It blasts the half on its own right. Check where the belts take the bombs too, they go off around the same time."
+                },
+                {
+                  "casts": [26448],
+                  "see": "The boss casts Left Disassembler.",
+                  "do": "Go left, facing the boss.",
+                  "say": "It blasts the half on its own left. Check where the belts take the bombs too, they go off around the same time."
+                }
+              ]
             }
           }
         ]
@@ -204,6 +295,39 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Smileton",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Smileton?oldid=1599524",
+        "kind": "wiki",
+        "revision": "oldid 1599524",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Smileton",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Dungeon/D07Smileton",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Smileton",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/dungeon/smileton.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: Smileton",
+        "url": "https://nowff14.blogspot.com/2022/02/Smileton.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

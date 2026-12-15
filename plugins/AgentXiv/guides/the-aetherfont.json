@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -47,11 +48,11 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Body Slam → Upsweep",
-            "command": "Dodge small crystals, then use their cleared ground",
-            "see": "Body Slam leaves both short and tall ice crystals",
-            "detail": "Upsweep detonates the short crystals first. Once they clear, move into their safe ground before the taller crystals explode.",
+            "command": "Stay off all ice; if both kinds stand, the short go off first",
+            "see": "Body Slam leaves short ice crystals, tall ones, or both",
+            "detail": "Upsweep sets them off: short crystals explode first in medium circles, tall ones about five seconds later in very large ones. The first time there are only short crystals and the second time only tall ones. When both are there, get far away from the tall ones as soon as the short ones have gone off.",
             "cues": ["sequence", "raidwide"],
-            "castActionIds": [33335, 33338],
+            "castActionIds": [33335, 33338, 33339, 33340],
             "castBar": {
               "abilityName": "Body Slam",
               "followupAbilityNames": ["Upsweep"],
@@ -62,6 +63,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Ice sticks out of the floor.",
+              "do": "Find a spot away from the ice.",
+              "say": "It explodes after the next Upsweep. Short ice goes first, tall ice later and in a much bigger circle.",
+              "cases": [
+                {
+                  "casts": [33335],
+                  "see": "A big hit on everyone, and ice grows from the floor.",
+                  "do": "Find a spot away from the ice.",
+                  "say": "It explodes after the next Upsweep. Short ice goes first, tall ice later and in a much bigger circle."
+                },
+                {
+                  "casts": [33338],
+                  "see": "A big hit on everyone, and any ice starts to ring.",
+                  "do": "Get away from the ice.",
+                  "say": "Short ice explodes first. Tall ice follows about five seconds later, in a much bigger circle. No ice means only the hit."
+                },
+                {
+                  "casts": [33339],
+                  "see": "The short ice is about to explode.",
+                  "do": "Stand clear of the short ice.",
+                  "say": "If there’s tall ice too, get far away from that as soon as the short ice is gone."
+                },
+                {
+                  "casts": [33340],
+                  "see": "The tall ice is about to explode.",
+                  "do": "Get far away from the tall ice.",
+                  "say": "The circles are very large. If there was short ice too, it has gone off already, so you can run across its spot."
+                }
+              ]
             }
           },
           {
@@ -73,12 +105,31 @@
             "see": "Floodstide marks every player, followed by a stack marker",
             "detail": "Do not overlap the initial personal circles; group on the later Tidalspout target.",
             "cues": ["spread", "stack"],
-            "castActionIds": [33341, 33343],
+            "castActionIds": [33341, 33342, 33343],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Every player gets a circle.",
+              "do": "Spread out, then stack.",
+              "say": "Keep your circle off the others. About six seconds later one player gets a marker, and everybody shares that hit.",
+              "cases": [
+                {
+                  "casts": [33341, 33342],
+                  "see": "Every player gets a circle.",
+                  "do": "Spread out.",
+                  "say": "Keep your circle off the others. Don’t run too far: you stack right after."
+                },
+                {
+                  "casts": [33343],
+                  "see": "One player has a stack marker.",
+                  "do": "Stack on the marked player.",
+                  "say": "The hit is shared, so everybody should stand in it."
+                }
+              ]
             }
           }
         ]
@@ -104,11 +155,11 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Lightning Leap / Rampage",
-            "command": "Wait for each blast, then move between lightning paths",
+            "command": "Stay out of the circles, in a gap between the lightning",
             "see": "Arkas jumps to marked circles and leaves lightning trails",
-            "detail": "The landing circles resolve before their trails expand. Lightning Rampage repeats this pattern several times, so take each newly open gap.",
+            "detail": "The landing circles resolve before their trails expand. Lightning Rampage repeats this pattern four times on a smaller floor, and there each new circle lands at nearly the same moment as the last trails go off, so stand clear of both.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [33358, 33359, 34318, 34321],
+            "castActionIds": [33358, 33359, 33360, 34713, 34318, 34319, 34320, 34321, 34714],
             "castBar": {
               "abilityName": "Lightning Leap",
               "alternateAbilityNames": ["Lightning Rampage"],
@@ -119,6 +170,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Arkas jumps to a circle, and lightning spreads from it.",
+              "do": "Leave the circle, then the cracks.",
+              "say": "After the circle, the cracks of lightning on the floor go off too. Stand in a gap between them.",
+              "cases": [
+                {
+                  "casts": [33358, 33359, 33360, 34713],
+                  "see": "Arkas jumps to a circle, and lightning spreads from it.",
+                  "do": "Leave the circle, then the cracks.",
+                  "say": "After the circle, the cracks of lightning on the floor go off too. Deal with those before you run from the next circle."
+                },
+                {
+                  "casts": [34318, 34319, 34320, 34321, 34714],
+                  "see": "Arkas jumps four times in a row.",
+                  "do": "Find a gap clear of circle and cracks.",
+                  "say": "Each new circle lands at nearly the same moment as the last cracks go off. One spot has to be safe from both, and the outer ring hurts too."
+                }
+              ]
             }
           },
           {
@@ -130,12 +200,25 @@
             "see": "A stack marker appears on one player",
             "detail": "The stack impact electrifies its location; move clear before its delayed circle explodes.",
             "cues": ["stack", "sequence"],
-            "castActionIds": [34712],
+            "castActionIds": [34712, 33367],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "One player has a stack marker.",
+              "do": "Stack up, then run from that spot.",
+              "say": "Everybody shares the hit. The floor under you is charged then, and explodes in a big circle a few seconds later.",
+              "cases": [
+                {
+                  "casts": [33367],
+                  "see": "The spot where you stacked is charged.",
+                  "do": "Run far away from that spot.",
+                  "say": "It explodes in a big circle, and you see the circle late."
+                }
+              ]
             }
           }
         ]
@@ -175,6 +258,53 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Tentacles rise beside four of the five platforms.",
+              "do": "Go to the platform with no tentacles.",
+              "say": "The other four get swept completely. Go early, so that you’re there before the sweep.",
+              "cases": [
+                {
+                  "casts": [33346],
+                  "see": "A tentacle slams down across a platform.",
+                  "do": "Step out of the line.",
+                  "say": "Single tentacles keep doing this, also during other attacks."
+                }
+              ]
+            }
+          },
+          {
+            "id": "octomammoth-saline-spit",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Saline Spit / Vivid Eyes",
+            "command": "Wait on a bridge, then go back onto a platform",
+            "see": "A marker appears on all five platforms",
+            "detail": "Every platform gets hit by a circle as large as the platform. Only the short bridges between them are safe. From the second time on, Vivid Eyes follows: a ring that covers the bridges. Once the platforms have exploded, go back onto one, right up to the boss or out to its far end.",
+            "cues": ["sequence", "donut"],
+            "castActionIds": [33352, 33353, 33355],
+            "castBar": {
+              "abilityName": "Saline Spit",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "All five platforms get a marker.",
+              "do": "Stand on a bridge between platforms.",
+              "say": "All platforms explode at once. Then go back onto one, right up to the boss or to its far end, because a ring usually hits the bridges next.",
+              "cases": [
+                {
+                  "casts": [33355],
+                  "see": "A ring appears across platforms and bridges.",
+                  "do": "Get right up to the boss or far out.",
+                  "say": "The ring covers every bridge. If the platforms are still marked, wait for that first. Don’t crowd: often everybody gets a circle right after."
+                }
+              ]
             }
           },
           {
@@ -196,6 +326,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "pcgamesn", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss turns to one side, and tentacles rise.",
+              "do": "Get behind it, away from tentacles.",
+              "say": "It breathes over everything in front of it while the tentacles sweep. The safe spot is small, on the platform with the fewest tentacles."
             }
           }
         ]
@@ -216,14 +351,15 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-aetherfont",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "The Aetherfont",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Aetherfont",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Aetherfont?oldid=1599532",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599532"
       },
       {
         "id": "pcgamesn",
@@ -231,16 +367,32 @@
         "url": "https://www.pcgamesn.com/final-fantasy-xiv-a-realm-reborn/the-aetherfont",
         "kind": "article",
         "author": "Paulo Kawanishi",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Aetherfont modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Endwalker/Dungeon/D12Aetherfont",
+        "title": "BossMod: The Aetherfont",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Dungeon/D12Aetherfont",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Aetherfont",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/dungeon/aetherfont.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: The Aetherfont",
+        "url": "https://nowff14.blogspot.com/2023/05/FF14-The-Aetherfont.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

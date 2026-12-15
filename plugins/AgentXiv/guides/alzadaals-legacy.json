@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T13:19:02.000Z",
     "tracking": {
       "mode": "sequence"
@@ -40,13 +41,18 @@
             "severity": "important",
             "command": "Focus the Rampart while cleaving the adds.",
             "see": "The Rampart tethers to the wall and calls reinforcements",
-            "detail": "It keeps summoning until it dies. Burn it down promptly to keep the pull from growing.",
+            "detail": "It calls several waves while it lives. Burn it down promptly to keep the pull from growing.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins"]
+            },
+            "glance": {
+              "see": "A Rampart ties itself to the wall and calls for help.",
+              "do": "Kill the Rampart first.",
+              "say": "It calls wave after wave while it lives. Everything else can burn along with it."
             }
           }
         ]
@@ -86,6 +92,52 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "twinfinite", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "A tentacle dives and ripples run through the water.",
+              "do": "Get away from where the ripples stop.",
+              "say": "It comes up there in a huge circle, with a strong poison. Don’t wait for the circle: you get very little time.",
+              "cases": [
+                {
+                  "casts": [28501],
+                  "see": "One tentacle dives and leaves ripples in the water.",
+                  "do": "Get away from where the ripples stop.",
+                  "say": "It comes up there in a huge circle, with a strong poison. Go to the opposite side of the room."
+                },
+                {
+                  "casts": [28505],
+                  "see": "Both tentacles dive and leave two trails of ripples.",
+                  "do": "Go to the side where no trail ends.",
+                  "say": "Each one comes up in a huge circle where its ripples stop. Only one part of the edge is safe from both."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ambujam-toxic-fountain",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Toxic Fountain",
+            "command": "Wait on the third set, then step into the first",
+            "see": "Three sets of circles appear until they cover the floor",
+            "detail": "The circles burst in the order they appeared. Stand on one of the last and move to where the first ones were as soon as they are gone. Some of the circles also knock you back.",
+            "cues": ["sequence"],
+            "castActionIds": [29466, 29467, 29556],
+            "castBar": {
+              "abilityName": "Toxic Fountain",
+              "alternateAbilityNames": ["Corrosive Fountain"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Three sets of circles cover the whole floor.",
+              "do": "Start on the third set.",
+              "say": "They burst in the order they appeared. The moment the first set is gone, step to where it was. Some of them also push you."
             }
           }
         ]
@@ -112,10 +164,10 @@
             "placement": "lead",
             "mechanicName": "Articulated Bits",
             "command": "Start by a 2-marked claw; move into the first wave.",
-            "see": "Edge claws show 1 or 2 markers as the boss gains side shields",
-            "detail": "Avoid the boss's persistent center puddle, the marked claw quadrants, and its shield-facing cones. After the 1-marked wave fires, take that newly safe quadrant. Later patterns can fire together; re-read every claw lane.",
+            "see": "Edge claws appear, some marked 1 or 2, as the boss gains side shields",
+            "detail": "Avoid the boss's persistent center puddle, the marked claw quadrants, and its shield-facing cones. After the 1-marked wave fires, take that newly safe quadrant. Every other time the claws have no numbers and all fire at once: take a quadrant without a corner claw and stay out of the lanes of the claws that face straight ahead.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [28441],
+            "castActionIds": [28441, 28442, 28443, 28454],
             "castBar": {
               "abilityName": "Articulated Bits",
               "sourceIds": ["thonky", "icy-veins", "bossmod"]
@@ -125,6 +177,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "twinfinite", "icy-veins", "game8-jp", "bossmod"]
+            },
+            "glance": {
+              "see": "Claws appear at the edge and the boss raises shields.",
+              "do": "Pick the corner that fires last.",
+              "say": "Claws marked 1 blast their corner first: start at a 2, then swap. No numbers? Find a corner without a claw, out of the long lines."
             }
           }
         ]
@@ -160,6 +217,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "twinfinite", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "A hand points above your head and you start to spin.",
+              "do": "Steer early and stay off the spikes.",
+              "say": "You can’t stop, and you turn slowly. Spikes make you bleed, and they’re all around the edge too.",
+              "cases": [
+                {
+                  "casts": [28520],
+                  "see": "He aims a very wide line across the room.",
+                  "do": "Get out of the wide line.",
+                  "say": "If you’re spinning, turn early. He does this twice: the first time down the middle, the second time along a side."
+                }
+              ]
             }
           },
           {
@@ -177,6 +247,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "twinfinite", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Yellow and green ropes hang down.",
+              "do": "Stand under a rope of the other color.",
+              "say": "He ties himself to one rope, and every rope of that color explodes. Look at his line, not at the closest rope."
             }
           }
         ]
@@ -197,7 +272,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/alzadaals-legacy",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T13:19:02.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "twinfinite",
@@ -221,16 +296,40 @@
         "url": "https://game8.jp/ff14/449322",
         "kind": "article",
         "author": "Game8",
-        "retrievedAt": "2026-08-09T13:19:02.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod Alzadaal's Legacy modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Endwalker/Dungeon/D09AlzadaalsLegacy",
+        "title": "BossMod: Alzadaal's Legacy",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Dungeon/D09AlzadaalsLegacy",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T13:19:02.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Alzadaal's Legacy",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alzadaal%27s_Legacy?oldid=1242030",
+        "kind": "wiki",
+        "revision": "oldid 1242030",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Alzadaal's Legacy",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/dungeon/alzadaals_legacy.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: Alzadaal's Legacy",
+        "url": "https://nowff14.blogspot.com/2022/04/Alzadaals-Legacy.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

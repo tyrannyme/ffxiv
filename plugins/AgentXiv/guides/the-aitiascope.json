@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -47,11 +48,11 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Aglaea Climb → Aglaea Shot",
-            "command": "Take the cone-safe side, then weave between shots",
-            "see": "Livia begins firing outer aethershots while a cone telegraph forms",
-            "detail": "Stay in the safe side of Aglaea Climb first, then use the gaps between the aethershot lines. The sequence repeats with another set of lines.",
+            "command": "Avoid the glowing arms' quarters; stand between the lines",
+            "see": "Two of Livia's four arms glow, or lines shoot out from her",
+            "detail": "Aglaea Climb hits the quarter of the room under each glowing arm. Aglaea Shot sends eight lines out, and the shots fly back through the same lines about ten seconds later. The second time, Aglaea Climb lands a second before they return, so stand in a safe quarter and in a gap at once.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [25666, 25667, 25669],
+            "castActionIds": [25666, 25667, 25669, 25670, 25671],
             "castBar": {
               "abilityName": "Aglaea Climb",
               "followupAbilityNames": ["Aglaea Shot"],
@@ -62,6 +63,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["nowff14", "bossmod"]
+            },
+            "glance": {
+              "see": "Two of her four arms glow.",
+              "do": "Stand under an arm that isn’t glowing.",
+              "say": "Each glowing arm hits its whole quarter of the room. If shots float at the edge, stand in a gap between them too.",
+              "cases": [
+                {
+                  "casts": [25666],
+                  "see": "Two of her four arms glow.",
+                  "do": "Go to her front left or back right.",
+                  "say": "The other two quarters of the room get hit. If shots float at the edge, stand in a gap between them too: they fly back a second later."
+                },
+                {
+                  "casts": [25667],
+                  "see": "Two of her four arms glow.",
+                  "do": "Go to her front right or back left.",
+                  "say": "The other two quarters of the room get hit. If shots float at the edge, stand in a gap between them too: they fly back a second later."
+                },
+                {
+                  "casts": [25669, 25670],
+                  "see": "Lines shoot out from her in eight directions.",
+                  "do": "Stand in a gap between the lines.",
+                  "say": "The shots stop at the edge and fly back about ten seconds later. Remember your gap: it’s safe again then."
+                },
+                {
+                  "casts": [25671],
+                  "see": "The shots at the edge fly back to the middle.",
+                  "do": "Stay in the gap between two shots.",
+                  "say": "They come back along the same lines, and you get only a moment to see it."
+                }
+              ]
             }
           },
           {
@@ -84,6 +116,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["nowff14", "bossmod"]
+            },
+            "glance": {
+              "see": "Circles appear under two players.",
+              "do": "Leave the circles, then stack up.",
+              "say": "The circles stay where they are. Right after them one player gets a marker, and everyone shares that hit.",
+              "cases": [
+                {
+                  "casts": [25676],
+                  "see": "Circles lie under two players.",
+                  "do": "Get out of the circles.",
+                  "say": "They don’t follow you. Don’t run far, because the group has to stack right after."
+                },
+                {
+                  "casts": [25677],
+                  "see": "One player has a stack marker.",
+                  "do": "Stack on the marked player.",
+                  "say": "The hit is shared, so everybody should stand in it."
+                }
+              ]
             }
           }
         ]
@@ -123,6 +174,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icyveins", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "see": "Four crystals in the walls lose their energy.",
+              "do": "Go where the first crystal breaks.",
+              "say": "He charges down the middle and hits very hard. Watch which crystal’s bar empties first, and step into its gap when it breaks.",
+              "cases": [
+                {
+                  "casts": [25678],
+                  "see": "Both sides of the floor light up.",
+                  "do": "Stand in the middle strip.",
+                  "say": "Walls rise on both sides. After that he charges down the middle, so look at the crystals in the walls."
+                },
+                {
+                  "casts": [25680],
+                  "see": "Four crystals in the walls lose their energy.",
+                  "do": "Go where the first crystal breaks.",
+                  "say": "He charges down the middle and hits very hard. Watch which crystal’s bar empties first, and step into its gap when it breaks."
+                }
+              ]
             }
           },
           {
@@ -130,9 +200,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Shrapnel Shell with Shield Skewer",
-            "command": "Use the safe crystal alcove away from shrapnel",
-            "see": "Two slow Shrapnel Shell markers cross the arena during the wall phase",
-            "detail": "Choose the first-drained crystal's alcove on the side Shrapnel Shell does not cover. The moving shell markers explode into large repeated ground AoEs.",
+            "command": "Go where no crosshair goes; with walls, hide on that side",
+            "see": "Two Shrapnel Shell crosshairs slide out from under the boss",
+            "detail": "The crosshairs fill the part of the room they go to with explosions. Without walls, use a corner neither of them goes to. With walls up, hide in the gap of a quickly draining crystal on the side they don't go to.",
             "cues": ["lane", "sequence"],
             "castActionIds": [25682, 25684, 25680],
             "castBar": {
@@ -145,6 +215,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icyveins", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "see": "Two crosshairs slide out from under him.",
+              "do": "Go where no crosshair goes.",
+              "say": "Their part of the room fills with blasts. With the walls up, use the first broken crystal on the other side: he still charges down the middle."
             }
           }
         ]
@@ -172,9 +247,9 @@
             "mechanicName": "Curtain Call",
             "command": "Dodge the circles, then hide behind the ice",
             "see": "Amon starts the long Curtain Call cast and an ice crystal forms mid-arena",
-            "detail": "Two player-targeted Eruption Forte circles occur during the cast. Do not stand in the crystal's spawn marker; break line of sight with the ice before Curtain Call resolves. Missing cover is fatal and bypasses invulnerability.",
+            "detail": "Two player-targeted Eruption Forte circles occur during the cast. Do not stand in the crystal's spawn marker; break line of sight with the ice before Curtain Call resolves. Missing cover is fatal.",
             "cues": ["sequence", "proximity"],
-            "castActionIds": [25702, 25704, 27756],
+            "castActionIds": [25702, 24709, 25704, 27756],
             "castBar": {
               "abilityName": "Curtain Call",
               "sourceIds": ["cgwiki", "icyveins", "thonky", "bossmod"]
@@ -184,6 +259,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icyveins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Amon starts a very long cast.",
+              "do": "Hide behind the ice in the middle.",
+              "say": "Dodge circles until the ice comes down, then keep it between you and Amon. Without the ice you die.",
+              "cases": [
+                {
+                  "casts": [24709, 25704],
+                  "see": "Circles appear under players.",
+                  "do": "Get out of the circles.",
+                  "say": "They don’t follow you. If Amon is doing his very long cast, the ice comes next: hide behind it."
+                },
+                {
+                  "casts": [27756],
+                  "see": "A circle fills the middle of the room.",
+                  "do": "Wait outside the circle for the ice.",
+                  "say": "A block of ice comes down there. Then get behind it, with the ice between you and Amon."
+                }
+              ]
             }
           },
           {
@@ -205,6 +300,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icyveins", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "see": "A big blast is coming in the middle.",
+              "do": "Go to the edge of the room.",
+              "say": "The blast hurts less far away. Right after it, lightning fills eight slices of the floor in two turns.",
+              "cases": [
+                {
+                  "casts": [25690],
+                  "see": "A big blast is coming in the middle.",
+                  "do": "Go to the edge of the room.",
+                  "say": "The blast hurts less far away. Right after it, lightning fills eight slices of the floor in two turns."
+                },
+                {
+                  "casts": [25691, 25692],
+                  "see": "Lightning runs out through eight slices.",
+                  "do": "Start in a slow slice, then step over.",
+                  "say": "The fast slices go off first. Then move into the one beside you, because yours is next."
+                }
+              ]
             }
           },
           {
@@ -227,6 +341,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "see": "Amon casts Left or Right Firaga Forte.",
+              "do": "Go to the side he names.",
+              "say": "That works when you face him: he burns the half on his own left or right, and yours is the other way round.",
+              "cases": [
+                {
+                  "casts": [25696],
+                  "see": "Amon casts Right Firaga Forte.",
+                  "do": "Go right, facing Amon.",
+                  "say": "He burns the half on his own right. That’s your left when you look at him."
+                },
+                {
+                  "casts": [25697],
+                  "see": "Amon casts Left Firaga Forte.",
+                  "do": "Go left, facing Amon.",
+                  "say": "He burns the half on his own left. That’s your right when you look at him."
+                }
+              ]
             }
           }
         ]
@@ -236,10 +369,10 @@
       {
         "id": "cgwiki",
         "title": "The Aitiascope",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Aitiascope",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Aitiascope?oldid=1599517",
         "kind": "wiki",
-        "revision": "2026-07",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599517",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icyveins",
@@ -257,7 +390,7 @@
         "kind": "article",
         "author": "Thonky",
         "revision": "2021-12-10",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "nowff14",
@@ -265,16 +398,25 @@
         "url": "https://nowff14.blogspot.com/2022/01/The-Aitiascope.html",
         "kind": "article",
         "revision": "2023-03-06",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Aitiascope modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Endwalker/Dungeon/D05Aitiascope",
+        "title": "BossMod: The Aitiascope",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Dungeon/D05Aitiascope",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Aitiascope",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/dungeon/the_aitiascope.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

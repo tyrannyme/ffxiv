@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -47,11 +48,11 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Miasmata",
-            "command": "Find a gap, then drift with the wind.",
+            "command": "Stand where the wind won't carry an orb",
             "see": "Wind begins blowing across the arena before Miasmata",
-            "detail": "The orb explosions travel with the wind. If Wave of Nausea overlaps, first use the safe space close to the boss, then keep moving with the gap. A hit inflicts Necrosis and must be Esuna'd.",
+            "detail": "The orb explosions travel with the wind, so the side it blows from clears first; don't walk along with them. If Wave of Nausea overlaps, the first orbs go off right after it, also to the left and right of the boss. Stand straight on the side the wind comes from, at the edge of the safe circle, and move to a gap after those orbs. A hit inflicts Necrosis and must be Esuna'd.",
             "cues": ["poison", "sequence"],
-            "castActionIds": [25916, 25919, 28348],
+            "castActionIds": [25916, 25919, 28348, 28347],
             "castBar": {
               "abilityName": "Miasmata",
               "followupAbilityNames": ["Necrotic Fluid"],
@@ -62,6 +63,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "gamer-guides", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Wind blows, and orbs hang over the floor.",
+              "do": "Stand where no orb will blow through.",
+              "say": "Their blasts move with the wind, so the side it comes from clears first. A hit gives Necrosis: you die unless somebody uses Esuna.",
+              "roles": {
+                "healer": {
+                  "do": "Dodge the orbs, and cleanse Necrosis.",
+                  "say": "The orbs’ blasts move with the wind. Anyone hit has Necrosis and dies unless you remove it with Esuna."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [28347],
+                  "see": "The boss readies a ring that covers almost everything.",
+                  "do": "Get in close to the boss.",
+                  "say": "If wind blows, stand straight on the side it comes from, at the safe circle’s edge. Orbs go off left and right of the boss next. After that, find a gap."
+                }
+              ]
             }
           },
           {
@@ -83,6 +104,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "gamer-guides", "bossmod"]
+            },
+            "glance": {
+              "see": "Circles drop under you three times.",
+              "do": "Keep moving, then stand together.",
+              "say": "After the third one everybody has a red triangle. Anyone who’s alone then runs around in fear for a while."
+            }
+          },
+          {
+            "id": "grebuloff-blighted-water",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Blighted Water",
+            "command": "Stack on the marked player",
+            "see": "One player gets a stack marker",
+            "detail": "A circle lands on one player, and everyone in it shares the damage. About ten seconds later Befoulment puts a circle on every player, so spread out again.",
+            "cues": ["stack"],
+            "castActionIds": [25921, 25922],
+            "castBar": {
+              "abilityName": "Blighted Water",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stand together on that player.",
+              "say": "Everyone shares this hit. Spread out again afterwards, because next everybody gets a circle of their own."
             }
           }
         ]
@@ -109,15 +161,28 @@
             "placement": "lead",
             "mechanicName": "No Future",
             "command": "Wait out the first rings, then take their gaps.",
-            "see": "Two overlapping waves of large circles bloom from the center",
-            "detail": "Stand in a gap between the first two sets. Once those detonate, move into the cleared gaps in the second wave; the later circles overlap the first pattern.",
-            "cues": ["sequence", "lane"],
-            "castActionIds": [25927, 25928],
+            "see": "Large circles go off row by row, from the middle outward or from the edge inward",
+            "detail": "Stand in a gap between the first two sets. Once those detonate, move into the cleared gaps in the second wave; the later circles overlap the first pattern. It ends with a circle on every player, so spread out.",
+            "cues": ["sequence", "lane", "spread"],
+            "castActionIds": [25925, 25927, 25928],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "gamer-guides", "bossmod"]
+            },
+            "glance": {
+              "see": "Large circles fill the floor, row by row.",
+              "do": "Wait in a gap, then step over.",
+              "say": "Move to where circles have just gone off, because your gap gets hit later. At the end everybody gets a circle: spread out.",
+              "cases": [
+                {
+                  "casts": [25928],
+                  "see": "Every player gets a circle.",
+                  "do": "Spread out.",
+                  "say": "Keep your circle off the others. If two of you ended up in the same gap, one has to leave it."
+                }
+              ]
             }
           },
           {
@@ -139,6 +204,44 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A push from the middle, with circles at the edge.",
+              "do": "Start at the middle, aim for a gap.",
+              "say": "The push is 11 yalms, and the outer ring burns. Get pushed between two circles, or use Arm’s Length or Surecast to stay put."
+            }
+          },
+          {
+            "id": "peacekeeper-elimination",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Elimination",
+            "command": "Tank: aim the beam away; everyone else: stay out of it",
+            "see": "The boss casts at the tank, and nothing is drawn on the floor",
+            "detail": "A hard hit on the tank in the shape of a wide beam across the room. It is made for a tank and can kill anybody else in the way.",
+            "cues": ["tankbuster", "lane"],
+            "castActionIds": [25935],
+            "castBar": {
+              "abilityName": "Elimination",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The boss aims at the tank with a long cast.",
+              "do": "Don’t stand in line with the tank.",
+              "say": "A wide beam goes through the tank and across the room. Nothing on the floor shows it, and it can kill anybody else in it.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Aim the beam away from the others.",
+                  "say": "It’s a hard hit on you, and the wide beam goes on across the room. It can kill anybody else in it."
+                }
+              }
             }
           }
         ]
@@ -160,15 +263,41 @@
         },
         "cards": [
           {
+            "id": "ra-la-prance",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Prance",
+            "command": "Wait by the last circles, then step into the first",
+            "see": "Ra-la jumps to four places and leaves a growing golden circle at each",
+            "detail": "The circles explode in the order they were made, a little under two seconds apart, and are very large by then. Remember the order, stand in one of the last and move to where the first one was once it is gone.",
+            "cues": ["sequence"],
+            "castActionIds": [25937, 25939],
+            "castBar": {
+              "abilityName": "Prance",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Ra-la jumps four times and leaves golden circles.",
+              "do": "Wait by one of the last, then swap.",
+              "say": "They grow very large and explode in the order they were made. Step to where the first was once it’s gone."
+            }
+          },
+          {
             "id": "ra-la-lifesbreath-butterflies",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Lifesbreath",
             "command": "Hide behind a butterfly facing away from you.",
-            "see": "Butterflies line up facing north or south",
+            "see": "Butterflies line up, some facing one way and some the other",
             "detail": "Each butterfly fires a long line in the direction it faces, so use the space directly behind one. Being hit inflicts Doom and requires a full heal before it expires.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [25940, 25951],
+            "castActionIds": [25940, 25942, 25951],
             "castBar": {
               "abilityName": "Lifesbreath",
               "followupAbilityNames": ["Lamellar Light"],
@@ -179,6 +308,52 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Butterflies line up across the middle.",
+              "do": "Stand behind a butterfly.",
+              "say": "Each one fires a long line the way it faces. A hit gives Doom: you die unless you get healed to full.",
+              "roles": {
+                "healer": {
+                  "do": "Stand behind a butterfly.",
+                  "say": "Each one fires a long line the way it faces. Anyone hit has Doom and dies unless you heal them to full."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [25940],
+                  "see": "Ra-la aims a wide line through the middle.",
+                  "do": "Get out of the middle.",
+                  "say": "Butterflies appear along that line right after. Look for one that faces away from you and stand behind it."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ra-la-benevolence",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Benevolence",
+            "command": "Stack on the marked player",
+            "see": "One player gets a stack marker",
+            "detail": "A circle lands on one player, and everyone in it shares the damage. Stand together so that nobody takes it alone.",
+            "cues": ["stack"],
+            "castActionIds": [25945, 25946],
+            "castBar": {
+              "abilityName": "Benevolence",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stand together on that player.",
+              "say": "Everyone shares this hit. Alone, that player takes all of it."
             }
           },
           {
@@ -187,7 +362,7 @@
             "placement": "support",
             "mechanicName": "Loving Embrace",
             "command": "Move to the side of the unlit wing.",
-            "see": "One raised wing glows white-blue",
+            "see": "One raised wing glows",
             "detail": "The glowing wing's side is cleaved. This can overlap Lifesbreath, so establish the safe half before choosing your butterfly.",
             "cues": ["cleave", "sequence"],
             "castActionIds": [25943, 25944],
@@ -200,6 +375,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "gamer-guides", "bossmod"]
+            },
+            "glance": {
+              "see": "One raised wing glows.",
+              "do": "Go to the side of the other wing.",
+              "say": "The whole half on the glowing side gets hit. With butterflies out, they fire first, and then you have a few seconds to change sides."
             }
           }
         ]
@@ -229,7 +409,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-dead-ends",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-guides",
@@ -242,12 +422,36 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Dead Ends modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Endwalker/Dungeon/D06DeadEnds",
+        "title": "BossMod: The Dead Ends",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Dungeon/D06DeadEnds",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "The Dead Ends",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Dead_Ends?oldid=1599520",
+        "kind": "wiki",
+        "revision": "oldid 1599520",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Dead Ends",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/dungeon/the_dead_ends.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: The Dead Ends",
+        "url": "https://nowff14.blogspot.com/2022/02/remnant.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

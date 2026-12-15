@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -49,9 +50,9 @@
             "mechanicName": "Roar of Albion",
             "command": "Hide behind an intact ice pillar",
             "see": "The platform is covered by the Roar telegraph; ice pillars remain",
-            "detail": "Keep away from the pillar tethered for Icebreaker so at least one blocker survives. Albion's roar is line-of-sight damage; do not stand in the open.",
+            "detail": "Keep away from the pillar tethered for Icebreaker: it explodes in a large circle. Albion's roar is line-of-sight damage; do not stand in the open.",
             "cues": ["raidwide"],
-            "castActionIds": [31364],
+            "castActionIds": [31364, 31361],
             "castBar": {
               "abilityName": "Roar of Albion",
               "sourceIds": ["gamespot", "bossmod"]
@@ -61,6 +62,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamespot", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Albion roars while blocks of ice stand around.",
+              "do": "Hide behind a block of ice.",
+              "say": "Keep the ice between you and Albion. The roar hits everything in the open.",
+              "cases": [
+                {
+                  "casts": [31364],
+                  "see": "Albion roars while blocks of ice stand around.",
+                  "do": "Hide behind a block of ice.",
+                  "say": "Keep the ice between you and Albion. The roar hits everything in the open."
+                },
+                {
+                  "casts": [31361],
+                  "see": "A line ties Albion to one block of ice.",
+                  "do": "Get far away from that ice.",
+                  "say": "That block explodes in a big circle. The other blocks are fine."
+                }
+              ]
             }
           },
           {
@@ -69,8 +89,8 @@
             "placement": "support",
             "mechanicName": "Call of the Mountain + Slam",
             "command": "Use an open lane; dodge Albion's shown side",
-            "see": "Snowy stampede bands form at both sides as Albion readies a left or right slam",
-            "detail": "The slam is Albion's left or right, relative to his facing. Re-check both stampede lanes during the overlap.",
+            "see": "Snow swirls in front of one part of the east or west wall; later Albion also readies a left or right slam",
+            "detail": "A herd runs straight across the room from the snow, and a second one follows in another lane. The slam is Albion's left or right, relative to his facing. Re-check both stampede lanes during the overlap.",
             "cues": ["lane", "cleave"],
             "castActionIds": [31356, 32813, 32814],
             "castBar": {
@@ -83,6 +103,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamespot", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "The ground shakes and snow swirls at a wall.",
+              "do": "Leave the lane in front of the snow.",
+              "say": "A herd runs straight across from there, and a second one follows in another lane.",
+              "cases": [
+                {
+                  "casts": [31356],
+                  "see": "The ground shakes and snow swirls at a wall.",
+                  "do": "Leave the lane in front of the snow.",
+                  "say": "A herd runs straight across from there, and a second one follows in another lane."
+                },
+                {
+                  "casts": [32813],
+                  "see": "Albion casts Right Slam.",
+                  "do": "Go to Albion’s left side.",
+                  "say": "He hits the half on his own right. Standing behind him, go left. Looking at his face, go right. Mind the herd’s lane."
+                },
+                {
+                  "casts": [32814],
+                  "see": "Albion casts Left Slam.",
+                  "do": "Go to Albion’s right side.",
+                  "say": "He hits the half on his own left. Standing behind him, go right. Looking at his face, go left. Mind the herd’s lane."
+                }
+              ]
             }
           }
         ]
@@ -104,6 +149,59 @@
         },
         "cards": [
           {
+            "id": "galatea-cycles",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Waxing Cycle / Waning Cycle",
+            "command": "Dodge the first shape, then step into its place",
+            "see": "The boss readies a circle around itself, or a ring around a safe middle",
+            "detail": "Waxing Cycle hits close to the boss first and everything else right after. Waning Cycle is the other way round: the outside first, then the middle. The second hit comes two to three seconds after the first and its marker is brief.",
+            "cues": ["donut", "sequence"],
+            "castActionIds": [31377, 31379, 32622, 32624],
+            "castBar": {
+              "abilityName": "Waxing Cycle",
+              "alternateAbilityNames": ["Waning Cycle"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The boss hits close by or all around, then swaps.",
+              "do": "Dodge the first, then step into it.",
+              "say": "Waxing Cycle hits the middle first, Waning Cycle the outside first. The other half follows in two or three seconds.",
+              "cases": [
+                {
+                  "casts": [31377],
+                  "see": "The boss casts Waxing Cycle.",
+                  "do": "Get out, then go right back in.",
+                  "say": "It hits around itself first. Then everything else gets hit, two or three seconds later."
+                },
+                {
+                  "casts": [31379],
+                  "see": "The ring around the boss comes next.",
+                  "do": "Get in close to the boss.",
+                  "say": "Wait until the circle around the boss has gone off, then step in. Everything outside gets hit."
+                },
+                {
+                  "casts": [32622],
+                  "see": "The boss casts Waning Cycle.",
+                  "do": "Get in close, then go right back out.",
+                  "say": "It hits everything except the middle first. Then the middle gets hit, about two seconds later."
+                },
+                {
+                  "casts": [32624],
+                  "see": "The circle around the boss comes next.",
+                  "do": "Get away from the boss.",
+                  "say": "Wait until the ring has gone off, then step out. The middle gets hit next."
+                }
+              ]
+            }
+          },
+          {
             "id": "galatea-tenebrism",
             "type": "lead",
             "placement": "lead",
@@ -122,6 +220,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamespot", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Four towers appear, one after the other.",
+              "do": "Take one tower, then face away.",
+              "say": "An empty tower hits everyone. Two seconds after the last one, all of you give off a gaze that turns others to stone: look at nobody."
             }
           },
           {
@@ -143,6 +246,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamespot", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Portals with one to four dots appear.",
+              "do": "Dodge the crosses in dot order.",
+              "say": "The boss jumps to each portal and cuts an X through it. A hit gives Doom: you die unless somebody uses Esuna on you.",
+              "roles": {
+                "healer": {
+                  "do": "Dodge the crosses, then use Esuna.",
+                  "say": "The boss cuts an X at each portal, in dot order. Anyone hit has Doom and dies unless you remove it with Esuna."
+                }
+              }
             }
           }
         ]
@@ -164,14 +279,87 @@
         },
         "cards": [
           {
+            "id": "cagnazzo-body-slam",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Antediluvian + Body Slam",
+            "command": "Let the slam push you away from the last two orbs",
+            "see": "Three pairs of orbs grow over the floor, then a purple circle appears in the middle",
+            "detail": "The orbs drop in the order they appeared, as large circles. Body Slam comes between the second and the third pair and pushes everyone 10 yalms, even with Arm's Length or Surecast. The purple circle hits whoever stands in it, so start just beside it, on the side away from the last two orbs.",
+            "cues": ["knockback", "sequence"],
+            "castActionIds": [31119, 31120, 31121, 31122, 31123],
+            "castBar": {
+              "abilityName": "Antediluvian",
+              "followupAbilityNames": ["Body Slam"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Orbs grow over the floor, two at a time.",
+              "do": "Remember where the last two orbs are.",
+              "say": "They drop in the order they appeared. After the second pair you get pushed, and it mustn’t be toward the last two.",
+              "cases": [
+                {
+                  "casts": [31119],
+                  "see": "Orbs grow over the floor, two at a time.",
+                  "do": "Remember where the last two orbs are.",
+                  "say": "They drop in the order they appeared. After the second pair you get pushed, and it mustn’t be toward the last two."
+                },
+                {
+                  "casts": [31120],
+                  "see": "The orbs drop as large circles, two at a time.",
+                  "do": "Stay clear of the next two orbs.",
+                  "say": "They drop in the order they appeared. After the second pair, go beside the purple circle, never into it, on the side away from the last two."
+                },
+                {
+                  "casts": [31121, 31122, 31123],
+                  "see": "A purple circle appears in the middle.",
+                  "do": "Stand just outside the purple circle.",
+                  "say": "The circle itself hits too. Go to its edge once the second pair of orbs has dropped, away from the last two. It pushes you 10 yalms, even with Surecast."
+                }
+              ]
+            }
+          },
+          {
+            "id": "cagnazzo-hydrofall",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hydrofall",
+            "command": "Stack on the marked player",
+            "see": "One player gets a stack marker",
+            "detail": "A circle lands on one player, and everyone in it shares the damage. Stand together so that nobody takes it alone.",
+            "cues": ["stack"],
+            "castActionIds": [31375, 31376],
+            "castBar": {
+              "abilityName": "Hydrofall",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stand together on that player.",
+              "say": "Everyone shares this hit. Alone, that player takes all of it."
+            }
+          },
+          {
             "id": "cagnazzo-cursed-tide-flotsam",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Cursed Tide + Fearsome Flotsam",
-            "command": "Kill Flotsam; stack Spring Tide and spread Neap Tide",
+            "command": "Kill Flotsam; spread for Neap Tide, then stack for Spring Tide",
             "see": "Cagnazzo casts Cursed Tide, then four Fearsome Flotsam appear",
-            "detail": "The add phase ends in Tsunami: any surviving Flotsam wipes the party. Resolve the delayed stack/spread markers while attacking the adds.",
-            "cues": ["adds", "stack"],
+            "detail": "The party wipes if Cagnazzo's Power reaches 100 before all Flotsam are dead. Tsunami still hits everyone afterward. Resolve the delayed markers while attacking: three players get circles first, and the fourth gets the stack later.",
+            "cues": ["adds", "spread", "stack"],
             "castActionIds": [31130],
             "castBar": {
               "abilityName": "Cursed Tide",
@@ -182,6 +370,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four crystals called Fearsome Flotsam appear.",
+              "do": "Kill all four crystals.",
+              "say": "If his power reaches 100 first, everyone dies. On the way, spread out for the three circles, then stack on the fourth player."
             }
           },
           {
@@ -203,6 +397,44 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Lines and circles flash up one by one, then vanish.",
+              "do": "Go to a corner no line touches.",
+              "say": "Nothing hits until the marks are gone. Then they all hit, in that order. Make sure your corner had no circle either."
+            }
+          },
+          {
+            "id": "cagnazzo-void-torrent",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Void Torrent",
+            "command": "Tank: aim the line away; everyone else: stay out of it",
+            "see": "Cagnazzo casts at the tank, and nothing is drawn on the floor",
+            "detail": "A hard hit on the tank that goes on as a wide line through everyone standing in the same direction.",
+            "cues": ["tankbuster", "lane"],
+            "castActionIds": [31118],
+            "castBar": {
+              "abilityName": "Void Torrent",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Cagnazzo aims at the tank with a long cast.",
+              "do": "Don’t stand in line with the tank.",
+              "say": "A hard hit on the tank runs on as a wide line. Nothing on the floor shows it.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Aim the line away from the others.",
+                  "say": "It’s a hard hit on you, and it runs on as a wide line behind you. Nothing on the floor shows it."
+                }
+              }
             }
           }
         ]
@@ -220,12 +452,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Lapis Manalis modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Endwalker/Dungeon/D11LapisManalis",
+        "title": "BossMod: Lapis Manalis",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Dungeon/D11LapisManalis",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamespot",
@@ -251,7 +483,31 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/lapis-manalis",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Lapis Manalis",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Lapis_Manalis?oldid=1599530",
+        "kind": "wiki",
+        "revision": "oldid 1599530",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Lapis Manalis",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/dungeon/lapis_manalis.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: Lapis Manalis",
+        "url": "https://nowff14.blogspot.com/2022/12/Lapis-Manalis.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
