@@ -172,6 +172,27 @@
   }
 }
 
+/* The button fills while the game casts Teleport. */
+.teleport-cast {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--primary) 45%, transparent);
+  transform-origin: left;
+  animation: teleport-cast 5s linear both;
+}
+
+@keyframes teleport-cast {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teleport-cast {
+    animation: none;
+  }
+}
+
 /* Answers are read, not filed: a table has lines between its rows and no boxes around it, and code has one frame. */
 [data-streamdown="table-wrapper"],
 [data-streamdown="table-wrapper"] > div {

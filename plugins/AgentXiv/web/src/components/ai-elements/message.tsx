@@ -6,6 +6,7 @@ import { cjk } from "@streamdown/cjk";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import type { ComponentProps, HTMLAttributes, ReactElement } from "react";
 import { createContext, memo, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { readTeleport, TeleportButton } from "@/app/teleport-button";
 import { MessagePicture } from "./message-picture";
 import { Streamdown } from "streamdown";
 
@@ -266,7 +267,22 @@ export const MessageBranchPage = ({ className, ...props }: MessageBranchPageProp
 export type MessageResponseProps = ComponentProps<typeof Streamdown>;
 
 const streamdownPlugins = { cjk };
-const streamdownComponents = { img: MessagePicture };
+const streamdownComponents = { a: MessageLink, img: MessagePicture };
+
+function MessageLink({ children, href }: ComponentProps<"a">) {
+  const aetheryte = readTeleport(href);
+  if (aetheryte) return <TeleportButton id={aetheryte}>{children}</TeleportButton>;
+  return (
+    <a
+      className="font-medium wrap-anywhere text-brand-highlight underline underline-offset-3"
+      href={href}
+      rel="noreferrer"
+      target="_blank"
+    >
+      {children}
+    </a>
+  );
+}
 
 export const MessageResponse = memo(
   ({ className, ...props }: MessageResponseProps) => (

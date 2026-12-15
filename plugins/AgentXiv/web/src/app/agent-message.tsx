@@ -180,7 +180,7 @@ function CopyMessageAction({ text }: Readonly<{ text: string }>) {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(text.replace(/\[([^\]]+)\]\(\/teleport\/\d+\)/gu, "$1"));
       setCopied(true);
     } catch {
       toast.error("Couldn’t copy this message.");
