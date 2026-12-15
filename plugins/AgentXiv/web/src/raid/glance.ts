@@ -63,11 +63,15 @@ export function describe(card: GuideCard, role?: PlayerRole, cast?: number): Mec
   };
 }
 
-/** What to know before the pull: at most three things that kill, and what this role does. */
+/**
+ * What to know before the pull: at most three things that kill, and what this role does. When nothing is known to
+ * kill, what the boss does first.
+ */
 export function briefing(boss: GuideSection, role?: PlayerRole) {
   const all = boss.cards.map((card) => describe(card, role));
   const deadly = all.filter((mechanic) => mechanic.deadly);
-  const killers = deadly.slice(0, 3);
-  const mine = all.filter((mechanic) => mechanic.mine && !killers.includes(mechanic)).slice(0, 2);
-  return { killers, mine, rest: all.length - killers.length - mine.length };
+  const kills = deadly.length > 0;
+  const main = (kills ? deadly : all.filter((mechanic) => !mechanic.mine)).slice(0, 3);
+  const mine = all.filter((mechanic) => mechanic.mine && !main.includes(mechanic)).slice(0, 2);
+  return { kills, main, mine };
 }

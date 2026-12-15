@@ -145,7 +145,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: min(38vh, 32vw);
+  height: calc(min(38vh, 32vw) - var(--u) * 1.6);
   padding: 0 clamp(48px, 4.4vw, 90px);
 }
 .poster header p {
@@ -172,6 +172,17 @@
 .poster-words > :not(.poster-line) {
   grid-column: 1 / -1;
   justify-self: start;
+}
+/* The picture makes room for it, so that everything still fits on one screen. */
+@media (width >= 700px) {
+  .poster:has(.poster-unchecked) header {
+    height: calc(min(38vh, 32vw) - var(--u) * 5.6);
+  }
+}
+.poster-unchecked {
+  margin-top: calc(var(--u) * 1.15);
+  font-size: calc(var(--u) * 2.08);
+  font-weight: 600;
 }
 .poster .rd-bosses {
   position: relative;
@@ -280,6 +291,10 @@
   }
   .poster-words {
     padding-top: 20px;
+  }
+  .poster-unchecked {
+    margin-top: 0;
+    font-size: 21px;
   }
   .poster h2 {
     margin-top: 18px;

@@ -234,9 +234,9 @@ export type EncounterGuide = {
   locale: string;
   variant: string;
   origin: "authored" | "generated";
-  reviewState: "reviewed" | "unreviewed" | "stale";
+  /** The day it was checked against the fight, such as "2026-12-15". Missing until somebody did. */
+  checkedOn?: string;
   createdAt: string;
-  reviewedAt?: string;
   tracking?: GuideTracking;
   sections: readonly GuideSection[];
   sources: readonly GuideSource[];

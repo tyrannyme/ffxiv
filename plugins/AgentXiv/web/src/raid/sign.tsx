@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { GamePicture } from "./game-picture";
 import { Arena } from "./arena";
 import { FitText } from "./fit-text";
-import { Bosses, Flip, killersTitle, RoleLine, TimeLeft, useCastStyle, WalkThrough } from "./frame";
+import { Bosses, Flip, briefTitle, RoleLine, TimeLeft, useCastStyle, WalkThrough } from "./frame";
 import type { Mechanic } from "./glance";
 import "./sign.css";
 import type { Fight } from "./use-fight";
@@ -59,11 +59,16 @@ function Poster({ fight }: Readonly<{ fight: Fight }>) {
       </header>
       <Bosses fight={fight} />
       <div className="poster-words">
+        {fight.guide.checkedOn || fight.stage === "cleared" ? null : (
+          <p className="rd-unsure poster-unchecked">
+            Nobody has checked this guide yet. Some of it can be wrong.
+          </p>
+        )}
         {onTheWay.map((mechanic) => (
           <Line key={mechanic.id} mechanic={mechanic} quiet />
         ))}
-        <h2>{killersTitle(fight)}</h2>
-        {brief.killers.map((mechanic) => (
+        {brief.main.length > 0 ? <h2>{briefTitle(fight)}</h2> : null}
+        {brief.main.map((mechanic) => (
           <Line key={mechanic.id} mechanic={mechanic} />
         ))}
         {brief.mine.length > 0 ? (

@@ -134,6 +134,9 @@ export function Frame({
   );
 }
 
+const formatDay = (day: string) =>
+  new Date(`${day}T00:00`).toLocaleDateString(undefined, { dateStyle: "long" });
+
 function Sources({
   guide,
   mechanics,
@@ -157,9 +160,9 @@ function Sources({
           {guide.origin === "generated"
             ? "An AI wrote this guide from the pages below."
             : "A player wrote this guide."}
-          {guide.reviewState === "reviewed"
-            ? ""
-            : " Nobody has checked it in the game yet, so it can be wrong."}
+          {guide.checkedOn
+            ? ` It was checked on ${formatDay(guide.checkedOn)}.`
+            : " Nobody has checked it yet, so some of it can be wrong."}
         </SheetDescription>
       </SheetHeader>
       <ul className="flex flex-col">
@@ -217,9 +220,9 @@ export function useCastStyle(cast: Fight["cast"]) {
   );
 }
 
-export function killersTitle(fight: Fight) {
-  return fight.worded
-    ? fight.brief.killers.length > 1
+export function briefTitle(fight: Fight) {
+  return fight.worded && fight.brief.kills
+    ? fight.brief.main.length > 1
       ? "What gets people killed"
       : "What gets you killed"
     : "Watch for this first";

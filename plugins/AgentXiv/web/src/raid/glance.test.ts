@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { briefing } from "./glance";
 import type { EncounterGuide, GuideCard } from "./types";
 
 /**
@@ -68,4 +69,17 @@ void test("a boss has words for all of its cards, and few that kill", () => {
     ];
   });
   assert.deepEqual(wrong, []);
+});
+
+void test("the Poster has something for every boss and role", () => {
+  const empty = bosses.filter((section) =>
+    ([undefined, "tank", "healer", "melee", "ranged", "caster"] as const).some((role) => {
+      const { main, mine } = briefing(section, role);
+      return main.length + mine.length === 0;
+    }),
+  );
+  assert.deepEqual(
+    empty.map((section) => section.name),
+    [],
+  );
 });
