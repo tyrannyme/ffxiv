@@ -1120,6 +1120,8 @@ public sealed class GameStateService : IDisposable
                 var grade = (int)entry.Grade.RowId;
                 uint materiaItemId = 0;
                 string? materiaName = null;
+                string? stat = null;
+                var amount = 0;
                 if (entry.Type.IsValid)
                 {
                     var m = entry.Type.Value;
@@ -1128,9 +1130,15 @@ public sealed class GameStateService : IDisposable
                         materiaItemId = m.Item[grade].RowId;
                         materiaName = m.Item[grade].Value.Name.ToString();
                     }
+
+                    if (materiaItemId == 0 && grade >= 0 && grade < m.Value.Count && m.Value[grade] > 0)
+                    {
+                        stat = ChosenStats.FindName(m.BaseParam.RowId) ?? m.BaseParam.ValueNullable?.Name.ToString();
+                        amount = m.Value[grade];
+                    }
                 }
 
-                materia.Add(new EquippedMateriaSnapshot(entry.Type.RowId, (byte)grade, materiaItemId, materiaName));
+                materia.Add(new EquippedMateriaSnapshot(entry.Type.RowId, (byte)grade, materiaItemId, materiaName, stat, amount));
             }
 
             slots.Add(new EquippedSlotSnapshot(

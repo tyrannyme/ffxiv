@@ -52,7 +52,7 @@ public sealed class OnlineToolTests
         var set = Assert.Single(answer["sets"]!.AsArray())!;
         Assert.Equal("Moon Nut", (string?)set["food"]);
         Assert.Equal("Moon Plank, Moon Plank", (string?)set["gear"]!["weapon"]!["materia"]);
-        Assert.Equal("crit 447", (string?)set["gear"]!["weapon"]!["relicStats"]);
+        Assert.Equal("Critical Hit 447", (string?)set["gear"]!["weapon"]!["relicStats"]);
         Assert.Null(set["gear"]!["left ring"]!["materia"]);
         Assert.Null(set["gear"]!["head"]);
     }

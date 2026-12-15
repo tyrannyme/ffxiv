@@ -244,7 +244,9 @@ public sealed record EquippedMateriaSnapshot(
     uint MateriaId,
     byte Grade,
     uint ItemId,
-    string? ItemName);
+    string? ItemName,
+    string? Stat = null,
+    int Amount = 0);
 
 public sealed record EquippedSlotSnapshot(
     int SlotIndex,

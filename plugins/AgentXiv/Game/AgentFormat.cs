@@ -621,9 +621,15 @@ internal static class AgentFormat
             if (dyes.Count > 0)
                 sb.Append(" · dye: ").Append(string.Join(" / ", dyes));
 
-            if (s.Materia.Count > 0)
+            var chosen = s.Materia.Where(m => m.Stat is not null).GroupBy(m => m.Stat!)
+                .Select(g => $"{g.Key} {g.Sum(m => m.Amount)}").ToArray();
+            if (chosen.Length > 0)
+                sb.Append(" · stats the player chose: ").Append(string.Join(", ", chosen));
+
+            var melded = s.Materia.Where(m => m.Stat is null).ToArray();
+            if (melded.Length > 0)
             {
-                var melds = s.Materia
+                var melds = melded
                     .GroupBy(m => m.ItemId != 0 ? m.ItemId : m.MateriaId)
                     .Select(g =>
                     {
@@ -650,7 +656,8 @@ internal static class AgentFormat
                 glamId = s.GlamourId != 0 ? s.GlamourId : (uint?)null,
                 glam = s.GlamourName,
                 dyes,
-                materia = s.Materia
+                chosenStats = chosen.Length > 0 ? string.Join(", ", chosen) : null,
+                materia = melded
                     .Select(m => new { id = m.ItemId, name = m.ItemName, grade = m.Grade + 1 })
                     .ToList(),
                 conditionPercent = s.ConditionPercent,

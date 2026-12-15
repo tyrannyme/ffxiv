@@ -66,7 +66,7 @@ public sealed class GearTool(GameFiles files, HttpClient http)
                     ["materia"] = ItemTools.List(slot.Entry!["materia"]).OfType<JsonObject>().Select(socket => Find(socket["id"])?.Name).OfType<string>().ToArray()
                         is { Length: > 0 } materia ? string.Join(", ", materia) : null,
                     ["relicStats"] = slot.Entry["relicStats"] is JsonObject stats
-                        ? string.Join(", ", stats.Where(stat => ItemTools.Number(stat.Value) > 0).Select(stat => $"{stat.Key} {stat.Value}")) : null,
+                        ? string.Join(", ", stats.Where(stat => ItemTools.Number(stat.Value) > 0).Select(stat => $"{ChosenStats.FindName(stat.Key)} {stat.Value}")) : null,
                 })))),
             ["food"] = Find(set["food"])?.Name,
         });

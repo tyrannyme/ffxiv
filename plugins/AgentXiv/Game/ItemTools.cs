@@ -23,6 +23,8 @@ public sealed class ItemTools(GameFiles files, HttpClient http)
 
     private static readonly string[] Gathering = ["Miner, mining", "Miner, quarrying", "Botanist, logging", "Botanist, harvesting"];
 
+    private static readonly string[] Societies = ["Amalj'aa", "Sylphic", "Kobold", "Sahagin", "Ixali"];
+
     public IReadOnlyList<Tool> Create() =>
     [
         new Tool("game", "get_item_sources",
@@ -99,7 +101,7 @@ public sealed class ItemTools(GameFiles files, HttpClient http)
         };
 
         if (List(entry["vendors"]).Count > 0 && Number(entry["price"]) is { } price)
-            answer["soldForGil"] = new JsonObject { ["price"] = price, ["by"] = Pick("vendors", "npc", Person) };
+            answer["soldForGil"] = new JsonObject { ["price"] = price, ["by"] = People(entry["vendors"], Person) };
 
         // Shops the game no longer uses are filled with potions for 999 scrips. They have no seller, but neither have some real
         // ones, so only what is also sold for gil is left out.
@@ -181,10 +183,13 @@ public sealed class ItemTools(GameFiles files, HttpClient http)
         IEnumerable<JsonNode?> Find(string list, string type, Func<JsonObject, JsonObject> describe) =>
             List(entry[list]).Select(id => $"{id}").Distinct().Where(id => named.ContainsKey((type, id))).Select(id => Tidy(describe(named[(type, id)])));
 
-        JsonArray Pick(string list, string type, Func<JsonObject, JsonObject> describe) => new([.. Find(list, type, describe).Take(MostOfAKind)]);
-
         JsonArray People(JsonNode? ids, Func<JsonObject, JsonObject> describe) => new([.. List(ids)
-            .Select(id => named.GetValueOrDefault(("npc", $"{id}"))).OfType<JsonObject>().Take(MostOfAKind).Select(person => (JsonNode?)Tidy(describe(person)))]);
+            .Select(id => named.GetValueOrDefault(("npc", $"{id}"))).OfType<JsonObject>().OrderBy(Trouble).Take(MostOfAKind).Select(person => (JsonNode?)Tidy(describe(person)))]);
+
+        // How hard it is to buy from somebody. A city or a field has its own aetheryte, and a housing ward has not. The vendors of
+        // these societies only sell to a player who did their quests.
+        int Trouble(JsonObject person) => Societies.Any(society => $"{person["n"]}".StartsWith(society, StringComparison.Ordinal)) ? 2
+            : Aetheryte(person["l"], List(person["c"]).ElementAtOrDefault(0), List(person["c"]).ElementAtOrDefault(1))?.X is null ? 1 : 0;
 
         JsonObject Person(JsonObject person) => new()
         {

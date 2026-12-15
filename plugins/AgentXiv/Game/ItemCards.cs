@@ -28,7 +28,7 @@ public sealed class ItemCards(GameFiles files, HttpClient http, ILiveGame? game)
     private static readonly TimeSpan PageAge = TimeSpan.FromHours(6);
 
     /// <summary>The way that is shown first when the player can't pay for any right now.</summary>
-    private static readonly string[] Order = ["gil", "exchange", "craft", "gather", "duty", "quest", "other", "market"];
+    private static readonly string[] Order = ["gil", "exchange", "craft", "gather", "duty", "quest", "market", "other"];
 
     private readonly ConcurrentDictionary<uint, (JsonObject Sources, DateTimeOffset At)> pages = new();
 

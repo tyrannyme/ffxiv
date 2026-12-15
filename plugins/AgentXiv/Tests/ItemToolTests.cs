@@ -87,6 +87,22 @@ public sealed class ItemToolTests
     }
 
     [Fact]
+    public void Names_the_easiest_seller_first()
+    {
+        // 8 has no aetheryte of its own.
+        var page = JsonNode.Parse("""
+            { "item": { "price": 20, "vendors": [1, 2, 3] }, "partials": [
+                { "type": "npc", "id": "1", "obj": { "n": "Sahagin Vendor", "l": 7, "c": [13, 13] } },
+                { "type": "npc", "id": "2", "obj": { "n": "House Seller", "l": 8, "c": [11, 11] } },
+                { "type": "npc", "id": "3", "obj": { "n": "Mona", "l": 7, "c": [13, 13] } }] }
+            """)!.AsObject();
+
+        var sellers = ItemTools.DescribeSources(page, Chair, MadeUpGame.Files)["soldForGil"]!["by"]!.AsArray();
+
+        Assert.Equal(["Mona", "House Seller", "Sahagin Vendor"], sellers.Select(one => (string)one!["name"]!));
+    }
+
+    [Fact]
     public void Says_when_no_way_is_known() =>
         Assert.NotNull(ItemTools.DescribeSources(JsonNode.Parse("""{"item":{"id":100}}""")!.AsObject(), Chair, MadeUpGame.Files)["problem"]);
 

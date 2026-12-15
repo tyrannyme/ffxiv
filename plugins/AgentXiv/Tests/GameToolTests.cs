@@ -2,6 +2,7 @@ using System.Linq;
 using System.Text.Json.Nodes;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
+using AgentXiv.Game.State;
 using Xunit;
 
 namespace AgentXiv.Tests;
@@ -36,5 +37,22 @@ public sealed class GameToolTests
         Assert.Null(arguments.Id("id"));
         Assert.Equal(1.5f, arguments.NeedNumber("x"));
         Assert.Throws<System.ArgumentException>(() => arguments.Need("empty"));
+    }
+
+    [Fact]
+    public void Equipment_has_the_stats_that_the_player_chose_and_the_materia()
+    {
+        EquippedSlotSnapshot Wear(int slot, string name, params EquippedMateriaSnapshot[] materia) =>
+            new(slot, name, 1, 1, name, 795, false, 0, null, 0, 0, null, null, 100, 0, materia);
+
+        var (text, _) = AgentFormat.Equipment(new EquipmentSnapshot(true, 795, 2,
+        [
+            Wear(0, "Moon Blade", new(1410, 7, 0, null, "Critical Hit", 447), new(1412, 7, 0, null, "Determination", 447), new(1415, 2, 0, null, "Tenacity", 108)),
+            Wear(2, "Moon Hat", new(7, 11, 9, "Round Materia XII"), new(7, 11, 9, "Round Materia XII")),
+        ], []));
+
+        Assert.Contains("Moon Blade (i795) · stats the player chose: Critical Hit 447, Determination 447, Tenacity 108", text, System.StringComparison.Ordinal);
+        Assert.Contains("Moon Hat (i795) · melds: Round Materia XII ×2", text, System.StringComparison.Ordinal);
+        Assert.DoesNotContain("materia #", text, System.StringComparison.Ordinal);
     }
 }

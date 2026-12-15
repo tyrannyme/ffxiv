@@ -13,8 +13,10 @@ namespace AgentXiv.DevHost;
 /// <summary>Stands in for the running game, with a made-up character in a made-up party.</summary>
 /// <param name="files">The game's files.</param>
 /// <param name="duty">The ContentFinderCondition number of a duty that the character runs alone, or 0 for none.</param>
+/// <param name="gear">What the equipment tool says, to ask about other gear.</param>
+/// <param name="job">The three letters of the character's job.</param>
 /// <param name="world">Where the character is. A real world makes prices and times work.</param>
-public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exampleworld") : ILiveGame
+public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exampleworld", string? gear = null, string job = "WAR") : ILiveGame
 {
     private static readonly TimeSpan StepTime = TimeSpan.FromSeconds(12);
     private readonly Stopwatch run = Stopwatch.StartNew();
@@ -23,11 +25,11 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
     public IReadOnlyList<Tool> Tools { get; } =
     [
         Canned("ingame_get_situation", "Live snapshot: zone, player status and current target. Call it first when the player may be talking about something they see in the game.",
-            Schema.Object(), $"In Tuliyollal, map 856. Client is idle.\nMossy Quill (WAR 100) on {world}. HP 250000/250000, MP 10000/10000.\nNo target."),
+            Schema.Object(), $"In Tuliyollal, map 856. Client is idle.\nMossy Quill ({job} 100) on {world}. HP 250000/250000, MP 10000/10000.\nNo target."),
         Canned("ingame_get_player", "The player's character: name, job, HP and MP, position, Free Company, minion and statuses.",
-            Schema.Object(), $"Mossy Quill (WAR 100) on {world}. HP 250000/250000, MP 10000/10000. Statuses: Well Fed."),
+            Schema.Object(), $"Mossy Quill ({job} 100) on {world}. HP 250000/250000, MP 10000/10000. Statuses: Well Fed."),
         Canned("ingame_get_equipment", "The gear the player wears now: each slot's item, item level, materia and condition, and the average item level.",
-            Schema.Object(), """
+            Schema.Object(), gear ?? """
             Average item level 710. Condition 61%.
             MainHand: Skyruin Axe i710, no materia. Head: Archeo Kingdom Helm of Fending i710, no materia. Body: Archeo Kingdom Coat of Fending i710.
             Hands: Quetzalli Gauntlets of Fending i710. Legs: Quetzalli Cuisses of Fending i710. Feet: Quetzalli Sollerets of Fending i710.
@@ -59,7 +61,7 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
     {
         ["session"] = new JsonObject { ["territory"] = "Tuliyollal", ["territoryId"] = 1185 },
         ["itemLevel"] = 780,
-        ["player"] = new JsonObject { ["contentId"] = "1", ["name"] = "Mossy Quill", ["job"] = "WAR", ["level"] = 100, ["world"] = world, ["homeWorld"] = world, ["companyTag"] = "MOSS" },
+        ["player"] = new JsonObject { ["contentId"] = "1", ["name"] = "Mossy Quill", ["job"] = job, ["level"] = 100, ["world"] = world, ["homeWorld"] = world, ["companyTag"] = "MOSS" },
         ["duty"] = duty == 0 ? new JsonObject { ["inDuty"] = false } : DescribeRun(),
         ["environment"] = new JsonObject { ["weather"] = files.Almanac.FindZone(1185)?.FindWeather(DateTimeOffset.UtcNow)?.Name },
         ["targets"] = new JsonObject { ["hard"] = duty == 0 ? null : DescribeTarget() },
