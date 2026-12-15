@@ -37,6 +37,9 @@ public abstract record AgentEvent
 
     /// <summary>The next text or summary is a new one.</summary>
     public sealed record NewPart : AgentEvent;
+
+    /// <summary>A page that the answer is based on.</summary>
+    public sealed record Cited(string Url, string Title) : AgentEvent;
     public sealed record ToolStarted(string CallId, string Name, string Arguments) : AgentEvent;
     public sealed record ToolFinished(string CallId, ToolResult Result, bool Failed) : AgentEvent;
 
@@ -109,13 +112,15 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
         {
             var calls = new List<JsonObject>();
             var output = new List<JsonObject>();
+            var citations = new CitationFilter();
             JsonNode? usage = null;
             await foreach (var message in StreamAsync(CreateBody(options, conversation, tools), ct).ConfigureAwait(false))
             {
                 switch ((string?)message["type"])
                 {
                     case "response.output_text.delta":
-                        yield return new AgentEvent.Text((string?)message["delta"] ?? "");
+                        if (citations.Read((string?)message["delta"] ?? "") is { Length: > 0 } text)
+                            yield return new AgentEvent.Text(text);
                         break;
                     case "response.reasoning_summary_text.delta":
                         yield return new AgentEvent.Reasoning((string?)message["delta"] ?? "");
@@ -139,6 +144,10 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
                         output.Add((JsonObject)item.DeepClone());
                         if ((string?)item["type"] == "function_call")
                             calls.Add(item);
+                        if (citations.Finish() is { Length: > 0 } rest)
+                            yield return new AgentEvent.Text(rest);
+                        foreach (var citation in FindCitations(item))
+                            yield return citation;
                         break;
                 }
             }
@@ -166,6 +175,14 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
 
         throw new PlanException(PlanProblem.Failed, "too_many_steps");
     }
+
+    private static IEnumerable<AgentEvent.Cited> FindCitations(JsonObject item) =>
+        (item["content"] as JsonArray ?? []).OfType<JsonObject>()
+        .SelectMany(part => part["annotations"] as JsonArray ?? []).OfType<JsonObject>()
+        .Where(note => (string?)note["type"] == "url_citation" && (string?)note["url"] is not null)
+        .Select(note => new AgentEvent.Cited(
+            ((string)note["url"]!).Replace("?utm_source=openai", "", StringComparison.Ordinal).Replace("&utm_source=openai", "", StringComparison.Ordinal),
+            (string?)note["title"] ?? ""));
 
     private static JsonNode CreateOutput(ToolResult result) => result.Picture is not { } picture
         ? result.Text

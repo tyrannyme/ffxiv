@@ -71,6 +71,8 @@ public sealed class App : IDisposable
     private readonly SignIn signIn;
     private readonly Agent agent;
     private readonly RaidGuides guides = new();
+    private readonly PlayerClock clock = new();
+    private readonly Moment moment;
     private readonly ChatStore chatStore;
     private readonly ChatService chats;
     private readonly LocalServer server;
@@ -82,9 +84,10 @@ public sealed class App : IDisposable
         store = new CredentialStore(options.DataFolder, options.Protector);
         signIn = new SignIn(http, store, options.OpenAi);
         agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, options.Game));
+        moment = new Moment(clock, options.Files, options.Game);
         chatStore = new ChatStore(options.DataFolder);
         chats = new ChatService(
-            chatStore, agent, ReadInstructions(), async ct => (await store.ReadAsync(ct).ConfigureAwait(false)).ActiveClientId, options.OnError);
+            chatStore, agent, ReadInstructions(), moment.DescribeAsync, async ct => (await store.ReadAsync(ct).ConfigureAwait(false)).ActiveClientId, options.OnError);
         chats.AnswerFailed += options.OnAnswerFailed;
         server = Listen(options.Port);
     }
@@ -273,6 +276,7 @@ public sealed class App : IDisposable
                 var uploads = (body["files"] as JsonArray ?? []).OfType<JsonObject>().Select(ReadUpload).ToArray();
                 if (text.Length == 0 && uploads.Length == 0)
                     throw new BadRequestException(400, "Write a message first.");
+                clock.Read(body["clock"]);
                 chats.Send(
                     id,
                     text,
@@ -298,6 +302,8 @@ public sealed class App : IDisposable
 
                 break;
             case ("POST", "retry"):
+                if (request.Body.Length > 0)
+                    clock.Read(request.Json()["clock"]);
                 chats.Retry(id);
                 break;
             case ("PATCH", null):

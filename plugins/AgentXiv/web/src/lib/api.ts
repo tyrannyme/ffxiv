@@ -41,10 +41,14 @@ export type Message = {
   state?: "running" | "done" | "stopped" | "failed";
   finishedAt?: string;
   problem?: Problem;
+  /** The pages that the answer is based on. */
+  sources?: Source[];
   usage?: Usage;
   /** The model no longer sees this message or the ones above it, only a summary. */
   summary?: true;
 };
+
+export type Source = { url: string; title: string };
 
 export type Usage = {
   inputTokens: number;

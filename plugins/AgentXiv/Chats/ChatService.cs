@@ -43,6 +43,7 @@ public sealed class ChatService : IDisposable
     private readonly Agent agent;
     private readonly Func<CancellationToken, Task<string?>> getAccount;
     private readonly string instructions;
+    private readonly Func<CancellationToken, Task<string>> describeNow;
     private readonly Action<string, Exception> onError;
     private readonly Lock gate = new();
     private readonly Dictionary<string, Run> runs = [];
@@ -71,11 +72,18 @@ public sealed class ChatService : IDisposable
     /// <summary>An answer stopped because of something the player may have to look at.</summary>
     public event Action<PlanProblem>? AnswerFailed;
 
+    /// <param name="describeNow">What the model should know at this moment, such as the time. It goes with each message and isn't kept.</param>
     /// <param name="getAccount">Tells which ChatGPT account answers.</param>
     public ChatService(
-        ChatStore store, Agent agent, string instructions, Func<CancellationToken, Task<string?>> getAccount, Action<string, Exception> onError)
+        ChatStore store,
+        Agent agent,
+        string instructions,
+        Func<CancellationToken, Task<string>> describeNow,
+        Func<CancellationToken, Task<string?>> getAccount,
+        Action<string, Exception> onError)
     {
-        (this.store, this.agent, this.instructions, this.getAccount, this.onError) = (store, agent, instructions, getAccount, onError);
+        (this.store, this.agent, this.instructions, this.describeNow, this.getAccount, this.onError) =
+            (store, agent, instructions, describeNow, getAccount, onError);
 
         // The game closed while these were being written.
         foreach (var chat in store.List())
@@ -294,6 +302,12 @@ public sealed class ChatService : IDisposable
             lock (gate)
                 run.Answer.Content["author"] = author;
             conversation = CreateConversation(earlier, author);
+            // Before the player's message, so that the model answers them and not this.
+            conversation.Insert(Math.Max(0, conversation.Count - 1), new JsonObject
+            {
+                ["role"] = "developer",
+                ["content"] = await describeNow(run.Stop.Token).ConfigureAwait(false),
+            });
             before = conversation.Count;
             await foreach (var happened in agent.RunAsync(options, conversation, run.Stop.Token).ConfigureAwait(false))
             {
@@ -495,6 +509,9 @@ public sealed class ChatService : IDisposable
             case AgentEvent.NewPart:
                 run.NewPart = true;
                 break;
+            case AgentEvent.Cited page:
+                AddSource(page.Url, page.Title);
+                break;
             case AgentEvent.ToolStarted tool:
                 parts.Add(new JsonObject
                 {
@@ -510,6 +527,8 @@ public sealed class ChatService : IDisposable
                 var part = parts.OfType<JsonObject>().Last(part => (string?)part["toolCallId"] == tool.CallId);
                 part["state"] = tool.Failed ? "output-error" : "output-available";
                 part[tool.Failed ? "errorText" : "output"] = tool.Failed ? tool.Result.Text : ParseOrText(tool.Result.Text);
+                if (!tool.Failed && part["output"] is JsonObject found && found["source"] is JsonValue source && source.TryGetValue<string>(out var url))
+                    AddSource(url, "");
                 if (tool.Result.Picture is { } picture)
                     part["picture"] = run.Pictures[ToDataUrl(tool.Result.PictureType, picture)] = store.SaveFile(picture, tool.Result.PictureType);
                 SaveMessage(chatId, run.Answer);
@@ -525,6 +544,17 @@ public sealed class ChatService : IDisposable
                     ["contextTokens"] = step.InputTokens + step.OutputTokens,
                 };
                 break;
+        }
+
+        void AddSource(string address, string title)
+        {
+            if (!address.StartsWith("https://", StringComparison.Ordinal))
+                return;
+            var sources = run.Answer.Content["sources"] as JsonArray;
+            if (sources is null)
+                run.Answer.Content["sources"] = sources = [];
+            if (!sources.Any(source => (string?)source!["url"] == address))
+                sources.Add(new JsonObject { ["url"] = address, ["title"] = title });
         }
 
         void Append(string type, string delta)

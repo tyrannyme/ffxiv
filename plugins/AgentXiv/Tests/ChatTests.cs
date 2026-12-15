@@ -42,7 +42,7 @@ public sealed class ChatTests : IAsyncLifetime
                 ? new ToolResult("""[{"name":"Potion","itemLevel":5}]""")
                 : new ToolResult("""[{"name":"Potion","itemLevel":5}]""", picture)));
         var agent = new Agent(http, signIn, openAi.Endpoints, [tool]) { Wait = (_, _) => Task.CompletedTask };
-        chats = new ChatService(store, agent, "Be kind.", async ct => (await credentials.ReadAsync(ct)).ActiveClientId, (message, _) => errors.Add(message));
+        chats = new ChatService(store, agent, "Be kind.", _ => Task.FromResult("It is noon."), async ct => (await credentials.ReadAsync(ct)).ActiveClientId, (message, _) => errors.Add(message));
     }
 
     public Task DisposeAsync()
@@ -132,6 +132,47 @@ public sealed class ChatTests : IAsyncLifetime
         Assert.Equal("output-available", (string?)answer["parts"]!.AsArray().Single(part => (string?)part!["type"] == "dynamic-tool")!["state"]);
         Assert.Empty(openAi.Problems);
         Assert.Empty(errors);
+    }
+
+    [Fact]
+    public async Task The_moment_goes_with_the_last_message_and_is_not_kept()
+    {
+        Send("potion");
+        await FinishAsync();
+        Send("thanks");
+        await FinishAsync();
+
+        var input = openAi.Requests[^1]["input"]!.AsArray();
+        var note = Assert.Single(input, item => (string?)item!["role"] == "developer");
+        Assert.Equal("It is noon.", (string?)note!["content"]);
+        Assert.Equal("thanks", (string?)input[note.GetElementIndex() + 1]!["content"]![0]!["text"]);
+    }
+
+    [Fact]
+    public async Task Sources_are_listed_and_not_in_the_sentence()
+    {
+        const string Written = "It opens on Friday. ([site](https://example.com/a?utm_source=openai))";
+        openAi.NextAnswers.Enqueue(async response =>
+        {
+            await response.StartEventsAsync();
+            foreach (var piece in Written.Chunk(7))
+                await response.EventAsync(new JsonObject { ["type"] = "response.output_text.delta", ["delta"] = new string(piece) });
+            var note = new JsonObject { ["type"] = "url_citation", ["url"] = "https://example.com/a?utm_source=openai", ["title"] = "A page" };
+            var text = new JsonObject { ["type"] = "output_text", ["text"] = Written, ["annotations"] = new JsonArray(note) };
+            await response.EventAsync(new JsonObject
+            {
+                ["type"] = "response.output_item.done",
+                ["item"] = new JsonObject { ["type"] = "message", ["role"] = "assistant", ["content"] = new JsonArray(text) },
+            });
+            await response.EventAsync(new JsonObject { ["type"] = "response.completed", ["response"] = new JsonObject() });
+        });
+        Send("when?");
+        var answer = await FinishAsync();
+
+        Assert.Equal("It opens on Friday.", TextOf(answer));
+        var source = Assert.Single(answer["sources"]!.AsArray());
+        Assert.Equal("https://example.com/a", (string?)source!["url"]);
+        Assert.Equal("A page", (string?)source["title"]);
     }
 
     [Fact]
@@ -269,7 +310,7 @@ public sealed class ChatTests : IAsyncLifetime
         var now = DateTimeOffset.UtcNow;
         store.Save(new Chat { Id = id, Title = "Old", Model = "m", Reasoning = "low", CreatedAt = now, UpdatedAt = now });
         store.Save(id, new ChatMessage("1", new JsonObject { ["role"] = "assistant", ["state"] = "running", ["parts"] = new JsonArray() }, null));
-        using var restarted = new ChatService(store, null!, "", _ => Task.FromResult<string?>(null), (_, _) => { });
+        using var restarted = new ChatService(store, null!, "", _ => Task.FromResult("It is noon."), _ => Task.FromResult<string?>(null), (_, _) => { });
         Assert.Equal("stopped", (string?)store.Messages(id).Single().Content["state"]);
     }
 
@@ -394,6 +435,7 @@ public sealed class ChatTests : IAsyncLifetime
         Assert.True((bool?)(await FinishAsync())["summary"]);
         Send("thanks");
         await FinishAsync();
-        Assert.Equal(2, openAi.Requests[2]["input"]!.AsArray().Count);
+        // The summary, the note about the moment, and the message.
+        Assert.Equal(3, openAi.Requests[2]["input"]!.AsArray().Count);
     }
 }

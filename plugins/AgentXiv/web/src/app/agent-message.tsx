@@ -1,5 +1,5 @@
 import { CheckIcon, CopyIcon, DownloadIcon, FileIcon, RefreshCwIcon } from "lucide-react";
-import { memo, useEffect, useState } from "react";
+import { Fragment, memo, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { MessageAction, MessageActions, MessageResponse } from "@/components/ai-elements/message";
@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Bubble, BubbleContent, BubbleGroup } from "@/components/ui/bubble";
 import { Marker, MarkerContent } from "@/components/ui/marker";
 import { Message, MessageContent, MessageFooter, MessageHeader } from "@/components/ui/message";
-import type { FilePart, Message as ChatMessage, MessagePart, ToolPart } from "@/lib/api";
+import type { FilePart, Message as ChatMessage, MessagePart, Source, ToolPart } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { AgentTurnActivity } from "./agent-turn-activity";
 
@@ -79,6 +79,9 @@ export const AgentMessage = memo(function AgentMessage({
               />
             ),
           )}
+          {message.sources && !isStreaming && copyText ? (
+            <Sources sources={message.sources} />
+          ) : null}
           {!isUser && isCancelled && !copyText && activityParts.length === 0 ? (
             <p className="text-sm text-muted-foreground">Stopped before a reply was written.</p>
           ) : null}
@@ -106,6 +109,41 @@ export const AgentMessage = memo(function AgentMessage({
     </Message>
   );
 });
+
+const SITES: Readonly<Record<string, string>> = {
+  "ffxiv.consolegameswiki.com": "Console Games Wiki",
+  "garlandtools.org": "Garland Tools",
+  "universalis.app": "Universalis",
+};
+
+/** Where the answer comes from, for whoever wants to check it. One link for each site. */
+function Sources({ sources }: Readonly<{ sources: readonly Source[] }>) {
+  const sites = new Map<string, Source>();
+  for (const source of sources) {
+    const host = new URL(source.url).hostname.replace(/^www\./, "");
+    const name = host.endsWith(".finalfantasyxiv.com") ? "The Lodestone" : (SITES[host] ?? host);
+    if (!sites.has(name)) sites.set(name, source);
+  }
+  return (
+    <p className="text-xs text-muted-foreground">
+      From{" "}
+      {[...sites].map(([name, source], index) => (
+        <Fragment key={name}>
+          {index > 0 ? ", " : null}
+          <a
+            className="underline decoration-border underline-offset-4 hover:text-foreground"
+            href={source.url}
+            rel="noreferrer"
+            target="_blank"
+            title={source.title || undefined}
+          >
+            {name}
+          </a>
+        </Fragment>
+      ))}
+    </p>
+  );
+}
 
 function CopyMessageAction({ text }: Readonly<{ text: string }>) {
   const [copied, setCopied] = useState(false);

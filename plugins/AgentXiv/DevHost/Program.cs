@@ -15,12 +15,12 @@ using Lumina;
 using Lumina.Excel.Sheets;
 using Action = Lumina.Excel.Sheets.Action;
 
-// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16]   the whole app with a made-up game
+// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16] [--world Name]   the whole app with a made-up game
 // DevHost check <sqpack folder> [picture folder]                        what the game files give, and how fast
 
 if (args is not [var mode, var sqpack, ..])
 {
-    Console.Error.WriteLine("Usage: serve <sqpack folder> <data folder> [--fake] [--no-game] [--port n] [--duty n] | check <sqpack folder> [picture folder]");
+    Console.Error.WriteLine("Usage: serve <sqpack folder> <data folder> [--fake] [--no-game] [--port n] [--duty n] [--world name] | check <sqpack folder> [picture folder]");
     return 1;
 }
 
@@ -41,7 +41,7 @@ using var app = new App(new AppOptions
     DataFolder = args[2],
     Protector = new WindowsProtector(),
     Files = files,
-    Game = args.Contains("--no-game") ? null : new FakeGame(files, (uint)ReadNumber("--duty", 0)),
+    Game = args.Contains("--no-game") ? null : new FakeGame(files, (uint)ReadNumber("--duty", 0), ReadText("--world") ?? "Exampleworld"),
     OnError = (message, error) => Console.Error.WriteLine($"{message}: {error}"),
     Port = port,
     OpenAi = fake?.Endpoints ?? new OpenAiEndpoints(),
@@ -50,8 +50,9 @@ Console.WriteLine($"Agent XIV is at {app.Address}{(fake is null ? "" : " with a 
 await Task.Delay(Timeout.Infinite);
 return 0;
 
-int ReadNumber(string option, int otherwise) =>
-    Array.IndexOf(args, option) is >= 0 and var at ? int.Parse(args[at + 1]) : otherwise;
+string? ReadText(string option) => Array.IndexOf(args, option) is >= 0 and var at ? args[at + 1] : null;
+
+int ReadNumber(string option, int otherwise) => ReadText(option) is { } number ? int.Parse(number) : otherwise;
 
 async Task CheckAsync()
 {

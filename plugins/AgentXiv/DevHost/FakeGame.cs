@@ -13,7 +13,8 @@ namespace AgentXiv.DevHost;
 /// <summary>Stands in for the running game, with a made-up character in a made-up party.</summary>
 /// <param name="files">The game's files.</param>
 /// <param name="duty">The ContentFinderCondition number of a duty that the character runs alone, or 0 for none.</param>
-public sealed class FakeGame(GameFiles files, uint duty = 0) : ILiveGame
+/// <param name="world">Where the character is. A real world makes prices and times work.</param>
+public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exampleworld") : ILiveGame
 {
     private static readonly TimeSpan StepTime = TimeSpan.FromSeconds(12);
     private readonly Stopwatch run = Stopwatch.StartNew();
@@ -21,15 +22,40 @@ public sealed class FakeGame(GameFiles files, uint duty = 0) : ILiveGame
 
     public IReadOnlyList<Tool> Tools { get; } =
     [
-        new Tool("game", "ingame_get_player", "The player's character.", Schema.Object(), (_, _) => Task.FromResult<ToolResult>(
-            """{"text":"Mossy Quill (WAR 100) on Exampleworld. HP 250000/250000, MP 10000/10000.","source":"player","freshness":"live · last revalidated just now","facts":{"name":"Mossy Quill"}}""")),
+        Canned("ingame_get_situation", "Live snapshot: zone, player status, navigation and current target. Call it first when the player may be talking about something they see in the game.",
+            Schema.Object(), $"In Tuliyollal, map 856. Client is idle.\nMossy Quill (WAR 100) on {world}. HP 250000/250000, MP 10000/10000.\nNot navigating.\nNo target."),
+        Canned("ingame_get_player", "The player's character: name, job, HP and MP, position, Free Company, minion and statuses.",
+            Schema.Object(), $"Mossy Quill (WAR 100) on {world}. HP 250000/250000, MP 10000/10000. Statuses: Well Fed."),
+        Canned("ingame_get_equipment", "The gear the player wears now: each slot's item, item level, materia and condition, and the average item level.",
+            Schema.Object(), """
+            Average item level 710. Condition 61%.
+            MainHand: Skyruin Axe i710, no materia. Head: Archeo Kingdom Helm of Fending i710, no materia. Body: Archeo Kingdom Coat of Fending i710.
+            Hands: Quetzalli Gauntlets of Fending i710. Legs: Quetzalli Cuisses of Fending i710. Feet: Quetzalli Sollerets of Fending i710.
+            Ears: Quetzalli Earring of Fending i710. Neck: Quetzalli Choker of Fending i710. Wrists: Quetzalli Bracelet of Fending i710.
+            Right ring: Quetzalli Ring of Fending i710. Left ring: Archeo Kingdom Ring of Fending i710.
+            """),
+        Canned("ingame_get_currency", "Gil, Grand Company seals, tomestones with their weekly cap and reset, MGP and crystals.",
+            Schema.Object(Schema.Text("nameContains", "Part of a name, such as seal or Poetics.")),
+            "Gil 1842300. Storm Seals 41200/90000. Allagan Tomestone of Poetics 1480/2000. MGP 35210. This week's limited tomestone 120/450."),
+        Canned("ingame_get_inventory", "What is in the player's bags and related storage.",
+            Schema.Object(Schema.Text("nameContains", "Part of an item name.")), "112 of 140 slots used. Matching items: none."),
+        Canned("ingame_quest", "The player's journal, their place in the main story (msq), quests by name (search), one quest (get), and what still blocks a quest (gate).",
+            Schema.Object(Schema.Choice("action", null, "journal", "msq", "search", "get", "gate").Required(), Schema.Text("q"), Schema.Integer("id")),
+            "Main story: Dawntrail complete up to patch 7.1. Journal: 4 quests, none of them main story. Stormblood complete, all of its aether currents found, flying unlocked in every zone there."),
+        Canned("ingame_unlocks", "The mounts, minions, emotes or duties this character has.",
+            Schema.Object(Schema.Choice("kind", null, "mount", "minion", "fashion", "orchestrion", "title", "emote", "duty").Required(), Schema.Text("q"), Schema.Flag("unlockedOnly")),
+            "No match among what this character has."),
         new Tool("game", "ingame_screenshot", "Takes a picture of the game.", Schema.Object(), (_, _) => Task.FromResult(
             new ToolResult("""{"text":"A picture of the game, 1024×576.","source":"screenshot"}""", files.GetDutyPicture(1), "image/png"))),
     ];
 
+    private static Tool Canned(string name, string description, JsonObject parameters, string text) => new("game", name, description, parameters,
+        (_, _) => Task.FromResult<ToolResult>(new JsonObject { ["text"] = text, ["source"] = name, ["freshness"] = "live · last revalidated just now" }.ToJsonString()));
+
     public Task<JsonObject?> GetRaidModeAsync(CancellationToken ct) => Task.FromResult<JsonObject?>(new JsonObject
     {
-        ["player"] = new JsonObject { ["contentId"] = "1", ["job"] = "WAR", ["level"] = 100 },
+        ["session"] = new JsonObject { ["territory"] = "Tuliyollal" },
+        ["player"] = new JsonObject { ["contentId"] = "1", ["name"] = "Mossy Quill", ["job"] = "WAR", ["level"] = 100, ["world"] = world },
         ["duty"] = duty == 0 ? new JsonObject { ["inDuty"] = false } : DescribeRun(),
         ["targets"] = new JsonObject { ["hard"] = duty == 0 ? null : DescribeTarget() },
     });

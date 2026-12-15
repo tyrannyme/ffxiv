@@ -20,6 +20,7 @@ import {
   type Problem,
   type QueuedMessage,
 } from "@/lib/api";
+import { readClock } from "@/lib/clock";
 import { SignInCard } from "./account";
 import {
   AgentChatComposer,
@@ -81,6 +82,7 @@ export function AgentChat({
       if (!settings.model) throw new Error("ChatGPT isn’t ready yet. Try again in a moment.");
       await api("POST", `${path}/messages`, {
         ...message,
+        clock: readClock(),
         model: choice.model,
         reasoning: choice.reasoning,
         steer,
@@ -89,7 +91,10 @@ export function AgentChat({
     },
     [choice.model, choice.reasoning, onSent, path, settings.model],
   );
-  const retry = useCallback(() => void api("POST", `${path}/retry`).catch(showError), [path]);
+  const retry = useCallback(
+    () => void api("POST", `${path}/retry`, { clock: readClock() }).catch(showError),
+    [path],
+  );
   const stop = useCallback(() => void api("POST", `${path}/stop`).catch(showError), [path]);
   const removeQueued = useCallback(
     (id: string) => void api("DELETE", `${path}/queue/${id}`).catch(showError),

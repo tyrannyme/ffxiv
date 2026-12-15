@@ -1,0 +1,51 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Nodes;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace AgentXiv.Game;
+
+/// <summary>
+/// What a friend next to the player would know without asking: the time, who they are, where they are and what comes
+/// next. The model gets it with each message, so it needs no tool for that.
+/// </summary>
+public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game)
+{
+    /// <summary>An answer shouldn't wait for a loading screen.</summary>
+    private static readonly TimeSpan GameTimeout = TimeSpan.FromSeconds(1);
+
+    public async Task<string> DescribeAsync(CancellationToken ct)
+    {
+        JsonObject? state = null;
+        try
+        {
+            if (game is not null)
+                state = await game.GetRaidModeAsync(ct).WaitAsync(GameTimeout, ct).ConfigureAwait(false);
+        }
+        catch (TimeoutException)
+        {
+            // The game is loading.
+        }
+
+        return Describe(state, DateTimeOffset.UtcNow);
+    }
+
+    internal string Describe(JsonObject? state, DateTimeOffset now)
+    {
+        var world = (string?)state?["player"]?["world"];
+        var region = world is null ? null : files.FindRegion(world);
+        List<string> lines =
+        [
+            "As this message was sent. It is for you, so don't repeat what they didn't ask about.",
+            $"Now: {clock.DescribeNow(now)} where the player is ({clock.Name}). All times below are theirs.",
+            state?["player"] is not { } player ? "No character is in the world."
+                : $"Character: {player["name"]}, {player["job"]} {player["level"]}, on {world}{(region is null ? "" : $" ({region.Value.Name})")}, in {state["session"]?["territory"]}.",
+        ];
+        if ((bool?)state?["duty"]?["inDuty"] == true)
+            lines.Add($"In a duty: {state["duty"]!["name"]}.");
+        lines.Add("What happens next at fixed times:");
+        lines.AddRange(FixedTimes.Describe(clock, region?.Id, now));
+        return string.Join('\n', lines);
+    }
+}

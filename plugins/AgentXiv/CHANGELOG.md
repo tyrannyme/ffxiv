@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Raid Mode: a guide for 298 duties that follows you from boss to boss.
+- Answers are short, and quick when no search is needed.
+- It knows the time on your clock, and when the resets, Fashion Report, ocean fishing and the Jumbo Cactpot are.
+- The pages an answer is based on are listed below it.
+
 ## 0.1.1
 
 - Ask how to get an item and where: crafts, shops, quests, duties and drops, with a link to the source.

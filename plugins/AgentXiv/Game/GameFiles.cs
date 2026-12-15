@@ -39,6 +39,20 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
         .Where(name => name.Length > 0)
         .Distinct()]);
 
+    /// <summary>The region of a world, by its number in the game.</summary>
+    public (uint Id, string Name)? FindRegion(string world)
+    {
+        if (madeUp is not null)
+            return null;
+        foreach (var row in data.GetExcelSheet<World>()!)
+        {
+            if (row.Name.ExtractText().Equals(world, StringComparison.OrdinalIgnoreCase) && row.DataCenter.ValueNullable is { } center)
+                return ((uint)center.Region.RowId, center.Name.ExtractText());
+        }
+
+        return null;
+    }
+
     /// <summary>Items whose name has every word of the query. The closest names come first.</summary>
     public IReadOnlyList<ItemMatch> FindItems(string query, int limit)
     {

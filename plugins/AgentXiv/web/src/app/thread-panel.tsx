@@ -413,14 +413,19 @@ function ThreadHoverPanel({ thread }: Readonly<{ thread: Chat }>) {
           <img alt="" height={14} src="/favicon.png" width={14} />
           <span translate="no">{APP_NAME}</span>
         </span>
-        <span className="flex items-center gap-2">
-          <OpenAiProviderIcon className="size-3.5" />
-          <span>{thread.model}</span>
-        </span>
-        <span className="flex items-center gap-2">
-          <BrainIcon aria-hidden="true" className="size-3.5" />
-          <span>{REASONING_LABELS[thread.reasoning]} reasoning</span>
-        </span>
+        {thread.model ? (
+          <>
+            {" "}
+            <span className="flex items-center gap-2">
+              <OpenAiProviderIcon className="size-3.5" />
+              <span>{thread.model}</span>
+            </span>
+            <span className="flex items-center gap-2">
+              <BrainIcon aria-hidden="true" className="size-3.5" />
+              <span>{REASONING_LABELS[thread.reasoning]} reasoning</span>
+            </span>
+          </>
+        ) : null}
       </div>
     </HoverCardContent>
   );
