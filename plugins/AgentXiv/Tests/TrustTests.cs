@@ -7,6 +7,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.Loader;
 using System.Text.Json.Nodes;
 using System.Threading;
@@ -34,7 +35,9 @@ public sealed class TrustTests : IDisposable
     private readonly IReadOnlyList<Tool> tools;
     private readonly RecordingSites sites = new();
 
-    static TrustTests()
+    /// <summary>Before any test, because some only need Dalamud's types.</summary>
+    [ModuleInitializer]
+    internal static void FindDalamud()
     {
         var dalamud = typeof(TrustTests).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Single(item => item.Key == "DalamudFolder").Value!;
         AssemblyLoadContext.Default.Resolving += (context, name) =>

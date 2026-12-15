@@ -24,7 +24,7 @@ It looks at your game when that helps, and looks things up instead of guessing.
 
 ## What it can do
 
-It can look at your game when you ask: your character, what's around you, the game's chat and pictures of the screen. It can also put a flag on your map, target, emote and change gear for you.
+It can look at your game when you ask: your character, what's around you, the game's chat and pictures of the screen. It can also put a flag on your map, and target, emote or switch to one of your gear sets when you ask. It never picks targets in a fight, changes gear in a fight or a duty, or presses buttons in the game's windows.
 
 It won't play the game for you. It tells you where to go, with a button to teleport to the nearest aetheryte if you press it. The walking, fighting, crafting, buying and chatting are yours.
 

@@ -30,6 +30,7 @@
 - Ask for a better weapon or any other piece of gear: it finds the next one for your job and level that you can pay for now, in a few seconds.
 - It sees the stats you put on your relic weapon, so it knows when your gear is already the best.
 - A beastmaster's average item level counts the shield.
+- It no longer talks to people in the game or presses Yes for you. It still targets, emotes and changes your gear set when you ask, but never targets in a fight, or changes gear in a fight or a duty. Emotes don't write a line in the chat, and a gear set with a missing piece stays off.
 - For a duty without a guide, the AI can write one from pages on the web. It says what it found on one page only.
 - Your email address is blurred everywhere in the app. Press it to see it.
 - Ask about maintenance, events and patch news. It reads the Lodestone as it is now.

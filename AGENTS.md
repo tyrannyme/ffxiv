@@ -37,6 +37,7 @@ Agent XIV knows things and shows things. It doesn't play for you, because a game
 - fight for the player
 - solve fight mechanics for the player: no moving to the safe spot, and no markers on the ground that show it
 - chat for the player
+- talk to people, use objects, or press anything in the game's windows, such as Yes
 
 **Fine:**
 - finding out anything, from the game or the web
@@ -44,6 +45,9 @@ Agent XIV knows things and shows things. It doesn't play for you, because a game
 - a button that teleports to an aetheryte, which only the player can press
 - Raid Mode, in the browser: what a cast does and what the guide says about it
 - organizing the inventory
+- targeting someone when the player asks, but never in combat
+- playing an emote when the player asks, without the line it writes in the chat
+- switching to one of the player's gear sets when they ask, but never in combat or in a duty, and not when a piece of it is missing
 
 Anything else that acts inside the game is decided case by case by the project's owner, before it's built. `Tests/approved-tools.txt` is the list of what has been approved.
 

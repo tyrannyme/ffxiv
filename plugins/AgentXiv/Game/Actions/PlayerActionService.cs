@@ -4,8 +4,10 @@ using System.Linq;
 using System.Numerics;
 using AgentXiv.Game.Events;
 using AgentXiv.Game.State;
+using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Types;
 using Dalamud.Plugin.Services;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
@@ -24,12 +26,16 @@ namespace AgentXiv.Game.Actions;
 /// </summary>
 public sealed class PlayerActionService
 {
+    /// <summary>The game's number for "nobody".</summary>
+    private const uint NoEntityId = 0xE0000000;
+
     private readonly GameStateService gameState;
     private readonly Zones zones;
     private readonly IObjectTable objectTable;
     private readonly ITargetManager targetManager;
     private readonly IDataManager dataManager;
     private readonly IClientState clientState;
+    private readonly ICondition condition;
     private readonly IUnlockState unlockState;
     private readonly IPluginLog log;
     private readonly GameEventWatcher? events;
@@ -41,6 +47,7 @@ public sealed class PlayerActionService
         ITargetManager targetManager,
         IDataManager dataManager,
         IClientState clientState,
+        ICondition condition,
         IUnlockState unlockState,
         IPluginLog log,
         GameEventWatcher? events = null)
@@ -51,6 +58,7 @@ public sealed class PlayerActionService
         this.targetManager = targetManager;
         this.dataManager = dataManager;
         this.clientState = clientState;
+        this.condition = condition;
         this.unlockState = unlockState;
         this.log = log;
         this.events = events;
@@ -122,8 +130,13 @@ public sealed class PlayerActionService
 
     // ── Targeting ─────────────────────────────────────────────────────────
 
+    /// <summary>Picking targets in a fight is fighting for the player.</summary>
+    private const string NoTargetsInCombat = "The player is in combat, and picks their own targets there. Nothing changed.";
+
     public ActionResult SetTarget(uint? entityId, string? name, string slot = "hard")
     {
+        if (condition[ConditionFlag.InCombat])
+            return ActionResult.Fail(NoTargetsInCombat);
         IGameObject? obj = null;
         if (entityId is > 0)
             obj = objectTable.SearchByEntityId(entityId.Value);
@@ -167,6 +180,8 @@ public sealed class PlayerActionService
 
     public ActionResult ClearTarget(string slot = "hard")
     {
+        if (condition[ConditionFlag.InCombat])
+            return ActionResult.Fail(NoTargetsInCombat);
         try
         {
             switch (slot.Trim().ToLowerInvariant())
@@ -249,6 +264,9 @@ public sealed class PlayerActionService
         return new EmoteSearchSnapshot(needle, hits, unlockedOnly);
     }
 
+    /// <summary>
+    /// Plays an emote as the game's own "/wave motion" does, with no line in the chat. The game sets the same flag for it.
+    /// </summary>
     public ActionResult ExecuteEmote(ushort? emoteId, string? name)
     {
         ushort id = emoteId ?? 0;
@@ -302,18 +320,17 @@ public sealed class PlayerActionService
                 return ActionResult.Fail($"Cannot execute emote “{resolvedName}” (#{id}) right now.");
 
             // The game only plays an emote toward the current target when it is passed along here.
-            EmoteController.PlayEmoteOption* optPtr = null;
-            EmoteController.PlayEmoteOption opt = default;
+            var opt = new EmoteController.PlayEmoteOption
+            {
+                VirtualTable = EmoteController.PlayEmoteOption.StaticVirtualTablePointer,
+                TargetId = NoEntityId,
+                DisableLogMessage = true,
+            };
             string? toward = null;
             var target = targetManager.Target ?? targetManager.SoftTarget;
             if (target is not null && target.IsValid())
             {
-                opt = new EmoteController.PlayEmoteOption
-                {
-                    VirtualTable = EmoteController.PlayEmoteOption.StaticVirtualTablePointer,
-                    TargetId = (GameObjectId)target.GameObjectId,
-                };
-                optPtr = &opt;
+                opt.TargetId = (GameObjectId)target.GameObjectId;
                 toward = string.IsNullOrWhiteSpace(target.Name.TextValue)
                     ? $"id {target.EntityId}"
                     : target.Name.TextValue;
@@ -322,13 +339,13 @@ public sealed class PlayerActionService
                 var local = (Character*)(localPlayer?.Address ?? nint.Zero);
                 if (local is not null)
                 {
-                    var resolvedId = local->ResolveTargetedEmoteId(id, optPtr);
+                    var resolvedId = local->ResolveTargetedEmoteId(id, &opt);
                     if (resolvedId != 0)
                         id = resolvedId;
                 }
             }
 
-            if (!em->ExecuteEmote(id, optPtr))
+            if (!em->ExecuteEmote(id, &opt))
                 return ActionResult.Fail($"Emote “{resolvedName}” (#{id}) failed.");
 
             return ActionResult.Success(
@@ -384,6 +401,8 @@ public sealed class PlayerActionService
 
     public ActionResult EquipGearset(int? index, string? name)
     {
+        if (GearChange.FindProblem(flag => condition[flag]) is { } problem)
+            return ActionResult.Fail($"{problem} Nothing changed.");
         unsafe
         {
             var gsm = RaptureGearsetModule.Instance();
@@ -439,6 +458,11 @@ public sealed class PlayerActionService
                 resolved = gs is not null ? GearsetName(gs) : $"#{idx}";
             }
 
+            // The game would put on the rest and leave the slot empty.
+            if (FindMissing(gsm->GetGearset(idx)) is { Count: > 0 } missing)
+                return ActionResult.Fail(
+                    $"The gear set “{resolved}” is missing {string.Join(", ", missing)}. A set only finds what is worn or in the armoury chest. Nothing changed.");
+
             var result = gsm->EquipGearset(idx);
             // 0 is success, -1 is failure.
             if (result != 0)
@@ -448,6 +472,43 @@ public sealed class PlayerActionService
             return ActionResult.Success($"Equipping gearset “{resolved}” (index {idx}).");
         }
     }
+
+    /// <summary>The names of a set's pieces that are neither worn nor in the armoury chest.</summary>
+    private unsafe List<string> FindMissing(RaptureGearsetModule.GearsetEntry* set)
+    {
+        var wanted = new List<uint>();
+        foreach (ref var item in set->Items)
+        {
+            if (item.ItemId != 0)
+                wanted.Add(item.ItemId);
+        }
+
+        var here = new List<uint>();
+        foreach (var place in GearPlaces)
+        {
+            var container = InventoryManager.Instance()->GetInventoryContainer(place);
+            for (var slot = 0; container is not null && slot < container->Size; slot++)
+            {
+                var item = container->Items[slot];
+                if (item.ItemId != 0)
+                    here.Add(item.ItemId + (item.Flags.HasFlag(InventoryItem.ItemFlags.HighQuality) ? HighQuality : 0));
+            }
+        }
+
+        var items = dataManager.GetExcelSheet<Item>();
+        return [.. GearChange.FindMissing(wanted, here).Select(item =>
+            $"{items.GetRowOrDefault(item % HighQuality)?.Name.ExtractText() ?? "an item"}{(item >= HighQuality ? " HQ" : "")}")];
+    }
+
+    /// <summary>The game adds this to the number of an item in high quality.</summary>
+    private const uint HighQuality = 1_000_000;
+
+    private static readonly InventoryType[] GearPlaces =
+    [
+        InventoryType.EquippedItems, InventoryType.ArmoryMainHand, InventoryType.ArmoryOffHand, InventoryType.ArmoryHead, InventoryType.ArmoryBody,
+        InventoryType.ArmoryHands, InventoryType.ArmoryLegs, InventoryType.ArmoryFeets, InventoryType.ArmoryEar, InventoryType.ArmoryNeck,
+        InventoryType.ArmoryWrist, InventoryType.ArmoryRings, InventoryType.ArmorySoulCrystal,
+    ];
 
     // ── Achievements ──────────────────────────────────────────────────────
 

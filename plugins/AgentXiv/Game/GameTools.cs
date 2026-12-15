@@ -112,20 +112,6 @@ internal sealed class GameTools(LiveGame game)
             "The gear of the last character the player examined, with exact glamours and dyes. Empty until they examine somebody. Does not examine for them.",
             Schema.Object(), FreshnessKeys.Examine, _ => game.State.GetExamine(), AgentFormat.Examine),
 
-        Act("ingame_interact",
-            "Talks to an NPC or uses an object near the player, by name or entityId. They have to stand next to it already. " +
-            "confirm_yes answers the yes/no question that this opened, and no other.",
-            Schema.Object(
-                Choice("mode", null, "name", "entityId", "confirm_yes").Required(), Text("name"), Integer("entityId")),
-            FreshnessKeys.Actions,
-            arguments => Done(arguments.Need("mode") switch
-            {
-                "name" => game.Interact.InteractByName(arguments.Need("name")),
-                "entityId" => game.Interact.Interact(arguments.NeedId("entityId")),
-                "confirm_yes" => game.Interact.ConfirmYes(),
-                var mode => throw Unknown(mode),
-            })),
-
         Act("ingame_map_flag",
             "Reads, places or removes the red flag on the player's map, and names the nearest aetheryte. set takes any zone with the coordinates the map shows, such as X 10.2, Y 11.3. set_position takes a position in the world from another tool, in the zone the player is in. set_here uses the player's own.",
             Schema.Object(
@@ -146,7 +132,7 @@ internal sealed class GameTools(LiveGame game)
             }),
 
         Act("ingame_target",
-            "Selects somebody by entityId or name, or clears a target.",
+            "Selects somebody by entityId or name, or clears a target. Not in combat.",
             Schema.Object(
                 Choice("action", null, "set", "clear").Required(),
                 Integer("entityId"), Text("name"),
@@ -160,7 +146,7 @@ internal sealed class GameTools(LiveGame game)
             })),
 
         Act("ingame_emote",
-            "list gives the emotes this character has, search looks through all of them, and play uses one by id or name on the current target. Target somebody first with ingame_target.",
+            "list gives the emotes this character has, search looks through all of them, and play uses one by id or name on the current target, without a line in the chat. Target somebody first with ingame_target.",
             Schema.Object(Choice("action", null, "list", "search", "play").Required(), Text("q", "Part of a name."), Integer("id"), Text("name")),
             FreshnessKeys.Player,
             arguments => arguments.Need("action") switch
@@ -173,7 +159,7 @@ internal sealed class GameTools(LiveGame game)
             }),
 
         Act("ingame_gearset",
-            "Lists the player's gearsets, or switches to one by index or name.",
+            "Lists the player's gearsets, or switches to one by index or name. Not in combat or in a duty, and not when a piece is missing.",
             Schema.Object(Choice("action", null, "list", "equip").Required(), Text("q", "Part of a name."), Integer("index"), Text("name")),
             FreshnessKeys.Player,
             arguments => arguments.Need("action") switch
