@@ -17,7 +17,7 @@ public sealed record ItemMatch(uint Id, string Name, uint Icon, string Category,
 public sealed record JobMatch(uint Id, string Short, string Name, string Role);
 
 /// <summary>What the game calls things. Markets are the worlds, data centers and regions with a market board to compare.</summary>
-public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null);
+public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null);
 
 /// <summary>Reads the player's own copy of the game: its tables and its pictures.</summary>
 public sealed class GameFiles(GameData data, GameNames? madeUp = null)
@@ -93,6 +93,9 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
     }
 
     /// <summary>The item with exactly this name or number.</summary>
+    /// <summary>The names of duties, enemies and casts, to compare a raid guide with.</summary>
+    public IFightNames? FightNames { get; } = madeUp is null ? new FightNames(data) : madeUp.FightNames;
+
     public Zones Zones { get; } = new(() => data, madeUp is null ? null : madeUp.Zones ?? []);
 
     public ItemMatch? FindItem(string nameOrId) =>

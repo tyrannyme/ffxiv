@@ -19,7 +19,17 @@ internal static class MadeUpGame
         new Dictionary<uint, string> { [7] = "Moon Harbor", [8] = "Quiet Pier" },
         ["Moonworld", "North-America"],
         [new JobMatch(200, "MKN", "Moon Knight", "tank")],
-        Zones: [new Zone(1, 2, "Moon Harbor", 0, 0, 100, [new ZoneAetheryte("Old Pier", 30, 30), new ZoneAetheryte("Harbor Gate", 12, 12)])]));
+        Zones: [new Zone(1, 2, "Moon Harbor", 0, 0, 100, [new ZoneAetheryte("Old Pier", 30, 30), new ZoneAetheryte("Harbor Gate", 12, 12)])],
+        FightNames: new Names()));
+
+    private sealed class Names : IFightNames
+    {
+        public JsonObject? FindDuty(string name) => name is "Moon Harbor (Savage)" ? new() { ["id"] = "cfc:99999", ["cfcId"] = 99999u, ["name"] = name } : null;
+
+        public IReadOnlyList<uint> FindEnemies(string name) => name is "Moon Rabbit" ? [7, 8] : [];
+
+        public string? FindCast(string name) => name.Equals("big hop", StringComparison.OrdinalIgnoreCase) ? "Big Hop" : null;
+    }
 }
 
 public sealed class ItemToolTests

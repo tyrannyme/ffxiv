@@ -49,7 +49,7 @@ public sealed class RaidGuideTests
 
     private static async Task<JsonNode> AskAsync(string duty)
     {
-        var tool = Guides.CreateTools().Single();
+        var tool = Guides.CreateTools().Single(tool => tool.Name == "get_raid_guide");
         var result = await tool.Run(new JsonObject { ["duty"] = duty }, CancellationToken.None);
         return JsonNode.Parse(result.Text)!;
     }

@@ -70,7 +70,7 @@ public sealed class App : IDisposable
     private readonly CredentialStore store;
     private readonly SignIn signIn;
     private readonly Agent agent;
-    private readonly RaidGuides guides = new();
+    private readonly RaidGuides guides;
     private readonly PlayerClock clock = new();
     private readonly Moment moment;
     private readonly Portraits portraits;
@@ -83,6 +83,7 @@ public sealed class App : IDisposable
         this.options = options;
         webRoot = Path.GetFullPath(options.WebRoot) + Path.DirectorySeparatorChar;
         store = new CredentialStore(options.DataFolder, options.Protector);
+        guides = new RaidGuides(options.Files.FightNames, Path.Combine(options.DataFolder, "guides"));
         signIn = new SignIn(http, store, options.OpenAi);
         agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, clock, options.Game));
         portraits = new Portraits(http, Path.Combine(options.DataFolder, "portraits"));
@@ -201,6 +202,13 @@ public sealed class App : IDisposable
         if (request.Path.StartsWith("/api/chats/", StringComparison.Ordinal))
         {
             await ChangeChatAsync(request, response, ct).ConfigureAwait(false);
+            return;
+        }
+
+        if (request.Method == "DELETE" && request.Path.Split('/') is ["", "api", "raid", "guides", var unwanted] && uint.TryParse(unwanted, NumberStyles.None, CultureInfo.InvariantCulture, out var duty))
+        {
+            guides.Delete(duty);
+            await response.JsonAsync(200, new JsonObject()).ConfigureAwait(false);
             return;
         }
 

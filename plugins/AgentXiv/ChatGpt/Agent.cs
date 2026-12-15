@@ -19,7 +19,11 @@ public sealed record Tool(
     string Name,
     string Description,
     JsonObject Parameters,
-    Func<JsonObject, CancellationToken, Task<ToolResult>> Run);
+    Func<JsonObject, CancellationToken, Task<ToolResult>> Run)
+{
+    /// <summary>For a tool that also needs to know what the model read. Used instead of Run, with the conversation so far.</summary>
+    public Func<JsonObject, JsonArray, CancellationToken, Task<ToolResult>>? RunInConversation { get; init; }
+}
 
 /// <summary>What a tool gives back: text, and sometimes a picture for the model to look at.</summary>
 /// <param name="LastWords">Ends the answer, with this as the last thing the player reads.</param>
@@ -169,7 +173,7 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
                 var id = (string)call["call_id"]!;
                 var arguments = (string?)call["arguments"] ?? "{}";
                 yield return new AgentEvent.ToolStarted(id, (string)call["name"]!, arguments);
-                var (result, failed) = await CallAsync(call, arguments, ct).ConfigureAwait(false);
+                var (result, failed) = await CallAsync(call, arguments, conversation, ct).ConfigureAwait(false);
                 conversation.Add(new JsonObject { ["type"] = "function_call_output", ["call_id"] = id, ["output"] = CreateOutput(result) });
                 yield return new AgentEvent.ToolFinished(id, result, failed);
                 lastWords = result.LastWords ?? lastWords;
@@ -200,7 +204,7 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
             new JsonObject { ["type"] = "input_text", ["text"] = result.Text },
             new JsonObject { ["type"] = "input_image", ["image_url"] = $"data:{result.PictureType};base64,{Convert.ToBase64String(picture)}" });
 
-    private async Task<(ToolResult Result, bool Failed)> CallAsync(JsonObject call, string arguments, CancellationToken ct)
+    private async Task<(ToolResult Result, bool Failed)> CallAsync(JsonObject call, string arguments, JsonArray conversation, CancellationToken ct)
     {
         var tool = tools.FirstOrDefault(tool => tool.Name == (string?)call["name"] && tool.Group == ((string?)call["namespace"] ?? tool.Group));
         if (tool is null)
@@ -208,7 +212,7 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
         try
         {
             var parsed = JsonNode.Parse(arguments) as JsonObject ?? [];
-            return (await tool.Run(parsed, ct).ConfigureAwait(false), false);
+            return (await (tool.RunInConversation is { } run ? run(parsed, conversation, ct) : tool.Run(parsed, ct)).ConfigureAwait(false), false);
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
@@ -230,7 +234,7 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
             ["input"] = conversation.DeepClone(),
             ["reasoning"] = new JsonObject { ["effort"] = options.Reasoning, ["summary"] = "auto" },
             // Nothing is stored, so the model's reasoning comes back to us, encrypted, for the next request.
-            ["include"] = new JsonArray("reasoning.encrypted_content"),
+            ["include"] = new JsonArray("reasoning.encrypted_content", "web_search_call.action.sources"),
             ["store"] = false,
             ["stream"] = true,
         };
