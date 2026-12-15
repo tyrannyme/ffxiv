@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -57,6 +58,32 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "nyacchi", "game-data"]
+            },
+            "glance": {
+              "see": "Each of you gets a number of swords, one to four.",
+              "do": "Aim your line away from the cages.",
+              "say": "He fires a line at each of you in that order. Don’t line up with the others. A cage that gets hit lets out an enemy that attacks you."
+            }
+          },
+          {
+            "id": "alpha-pounce-errant",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Pounce Errant",
+            "command": "Spread far apart, away from the cages.",
+            "see": "Every player gets a large circle marker, one after the other",
+            "detail": "Alpha jumps to each player in turn and hits a circle of 10 yalms around them. If it reaches a containment unit, the Beta Zaghnal inside gets out.",
+            "cues": ["spread", "adds", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A big circle marker appears on each of you in turn.",
+              "do": "Spread far apart, away from the cages.",
+              "say": "He jumps on each of you, and it hits far around you. A cage that gets hit lets out an enemy."
             }
           },
           {
@@ -78,6 +105,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "nyacchi", "game-data"]
+            },
+            "glance": {
+              "see": "One of you gets a stack marker.",
+              "do": "Stack together, off the fire.",
+              "say": "You share the hit, and it leaves burning ground behind. A second one follows a few seconds later, so take that one somewhere else."
             }
           }
         ]
@@ -107,7 +139,7 @@
             "see": "Six crossing line telegraphs form a grid",
             "detail": "Laserblade later overlaps Electric Discharge or Allagan Thunder. Choose a gap that is also clear of purple orbs, then spread if you are marked.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [15851, 15852],
+            "castActionIds": [15851, 15852, 15856, 15857],
             "castBar": {
               "abilityName": "Laserblade",
               "sourceIds": ["cgwiki", "nowff14", "game-data"]
@@ -117,6 +149,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "nyacchi", "nowff14", "game-data"]
+            },
+            "glance": {
+              "see": "Lines cross the floor like a grid.",
+              "do": "Stand in a gap, clear of the orbs.",
+              "say": "The lines hit where you see them. Purple orbs blow up a moment after them, so pick a gap that no orb reaches.",
+              "cases": [
+                {
+                  "casts": [15856, 15857],
+                  "see": "Purple orbs appear around the room.",
+                  "do": "Stand well away from the orbs.",
+                  "say": "Each one blows up in a circle after some seconds. Later, the grid of lines comes at the same time."
+                }
+              ]
             }
           },
           {
@@ -124,7 +169,7 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Allagan Thunder",
-            "command": "Spread your circle in the safe space; do not chase another gap.",
+            "command": "Spread your circle, but stay clear of the lines and orbs.",
             "see": "A circular AoE marker appears on players during the overlap",
             "detail": "In the late combination, only the tank and healer receive these circles. Keep the lattice and orb solution first, then separate within it.",
             "cues": ["spread", "lane"],
@@ -134,6 +179,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "nowff14", "game-data"]
+            },
+            "glance": {
+              "see": "Circles appear on you.",
+              "do": "Spread out, but stay in the gaps.",
+              "say": "Keep your circle off the others. If there are lines and orbs too, staying clear of those comes first."
             }
           }
         ]
@@ -159,9 +209,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Magitek Crossray",
-            "command": "Stand inside Tycoon; never touch a stopped laser.",
+            "command": "Stand between the lasers; never touch a stopped one.",
             "see": "Four cardinal lasers freeze just outside the boss",
-            "detail": "Crossray fires outward from outside Tycoon's hitbox, so its center is safe. Touching a time-stopped laser triggers Temporal Paradox and damages the whole party.",
+            "detail": "The four lasers start just outside Tycoon's hitbox and fire out to the edge. Later ones come together with lasers frozen at the edge, or with circles that grow to 8 yalms, so find a spot that is clear of both. Touching a time-stopped laser triggers Temporal Paradox and damages the whole party.",
             "cues": ["lane", "raidwide"],
             "castActionIds": [15864],
             "castBar": {
@@ -173,6 +223,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "nyacchi", "nowff14", "game-data"]
+            },
+            "glance": {
+              "see": "Four lasers freeze around him in a cross.",
+              "do": "Stand between the lasers.",
+              "say": "They fire out to the edge. Later, lasers at the edge or growing circles come with them, so look for both. Don’t touch a frozen one: everyone gets hit."
             }
           },
           {
@@ -184,7 +239,7 @@
             "see": "Time-stopped lasers form from Tycoon bits at the arena edge",
             "detail": "Unlike Crossray, these lasers travel inward from the perimeter after stasis ends. Find their origin and hold a clear lane; do not cross a frozen beam.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [15858, 15859, 15860],
+            "castActionIds": [15858],
             "castBar": {
               "abilityName": "Defensive Array",
               "sourceIds": ["cgwiki", "nowff14", "game-data"]
@@ -194,6 +249,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "nyacchi", "nowff14", "game-data"]
+            },
+            "glance": {
+              "see": "Lasers freeze all around the edge.",
+              "do": "Find a lane that no laser points down.",
+              "say": "Turn your camera to see them all. After a while they shoot right across the floor. Don’t touch a frozen one: everyone gets hit."
+            }
+          },
+          {
+            "id": "tycoon-magicrystal-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Magicrystal",
+            "command": "Spread out between the lasers.",
+            "see": "Every player gets a circle while the lasers are frozen",
+            "detail": "The circles must not overlap, and the frozen lasers fire one or two seconds after they go off. Spread inside the lanes that no laser points down.",
+            "cues": ["spread", "lane"],
+            "castActionIds": [15884, 17306],
+            "castBar": {
+              "abilityName": "Magicrystal",
+              "followupAbilityNames": ["Shattered Crystal"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Each of you gets a circle while lasers are frozen.",
+              "do": "Spread out between the lasers.",
+              "say": "Your circle must not touch the others. The lasers fire right after, so spread where they don’t point."
             }
           }
         ]
@@ -203,9 +290,10 @@
       {
         "id": "cgwiki",
         "title": "The Twinning",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Twinning",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Twinning?oldid=1490673",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1490673"
       },
       {
         "id": "nyacchi",
@@ -214,14 +302,14 @@
         "kind": "article",
         "author": "Nyacchi",
         "revision": "2024-06-10",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "nowff14",
         "title": "The Twinning guide",
         "url": "https://nowff14.blogspot.com/2020/07/The-Twinning.html",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -230,6 +318,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Twinning",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Shadowbringers/Dungeon/D07Twinning",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Twinning",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/dungeon/twinning.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

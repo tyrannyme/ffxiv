@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,11 +52,62 @@
             "see": "A mechanic marker changes to a clock, then counts down",
             "detail": "The delayed marker does not resolve at the usual time. Keep its spread, stack, or gaze assignment in mind while handling the next mechanic; the five-second countdown is the execution cue.",
             "cues": ["sequence"],
+            "castActionIds": [15934],
+            "castBar": {
+              "abilityName": "Spell-in-Waiting",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "game8", "prima"]
+            },
+            "glance": {
+              "see": "A marker turns into a clock or a counter.",
+              "do": "Wait for the countdown.",
+              "say": "The next spell comes late. Remember what you have to do, stacking, spreading or looking away, and do it in its last five seconds."
+            }
+          },
+          {
+            "id": "dark-fire-and-unholy-darkness",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dark Fire III / Unholy Darkness",
+            "command": "Dark Fire: spread. Unholy Darkness: stack.",
+            "see": "Large circles on several players, or a stack marker on one",
+            "detail": "With a clock on the marker the spell goes off later, so check that first. Once both run out at the same moment: whoever has Dark Fire stays away while the rest stack. Later, Unholy Darkness goes off first and Dark Fire seven seconds after it.",
+            "cues": ["spread", "stack", "sequence"],
+            "castActionIds": [15938, 15935],
+            "castBar": {
+              "abilityName": "Dark Fire III",
+              "alternateAbilityNames": ["Unholy Darkness"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Big circles on some of you, or a stack marker on one.",
+              "do": "Circles: spread. Stack marker: stack.",
+              "say": "If it shows a clock, it comes later, when its countdown ends.",
+              "cases": [
+                {
+                  "casts": [15938],
+                  "see": "Big circles appear on some of you.",
+                  "do": "Spread, or wait if it is delayed.",
+                  "say": "After Spell-in-Waiting it comes late: do the other attacks first, and spread when the countdown ends. Otherwise get away from everyone now."
+                },
+                {
+                  "casts": [15935],
+                  "see": "One of you gets a stack marker.",
+                  "do": "Stack up, or wait if it is delayed.",
+                  "say": "After Spell-in-Waiting it comes late: do the other attacks first, and stack when the countdown ends. Otherwise stack now."
+                }
+              ]
             }
           },
           {
@@ -67,11 +119,36 @@
             "see": "A full line or donut resolves, followed by Nyx demons",
             "detail": "Guillotine is a line through Voidwalker; Slicer is a donut with the hitbox safe. Nyx spawn after either attack and travel across the arena, so do not re-enter their path after the first dodge.",
             "cues": ["lane", "donut"],
+            "castActionIds": [15931, 15932],
+            "castBar": {
+              "abilityName": "Doomvoid Guillotine",
+              "alternateAbilityNames": ["Doomvoid Slicer"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "game8", "prima"]
+            },
+            "glance": {
+              "see": "He lights up a long line, or everything but his feet.",
+              "do": "Dodge it, then dodge the demons.",
+              "say": "Demons appear where it hit and fly straight ahead. If they touch you, it hurts and healing works worse on you.",
+              "cases": [
+                {
+                  "casts": [15931],
+                  "see": "A long line lights up through him.",
+                  "do": "Get out of the line.",
+                  "say": "Demons then rise along the line and fly out to both sides. Look which way they face and stand between them."
+                },
+                {
+                  "casts": [15932],
+                  "see": "The floor lights up, except right under him.",
+                  "do": "Get under him.",
+                  "say": "Four demons then appear around him and fly to the middle, so leave between them. If someone has an eye above them, look away."
+                }
+              ]
             }
           },
           {
@@ -83,11 +160,22 @@
             "see": "A giant hand and arena-wide directional arrows appear",
             "detail": "Position close enough to the Hand that its push carries you across the platform, not off it. Keep the lethal edge in mind while this overlaps Nyx or other delayed mechanics.",
             "cues": ["knockback", "sequence"],
+            "castActionIds": [15941, 15942],
+            "castBar": {
+              "abilityName": "Empty Hate",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "game8", "prima"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A giant hand rises at one side, and arrows fill the floor.",
+              "do": "Stand right in front of the hand.",
+              "say": "It throws you almost across the whole floor. Start at the very edge next to the hand, or you fly off the other side."
             }
           },
           {
@@ -104,6 +192,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8", "prima", "lodestone"]
+            },
+            "glance": {
+              "see": "Five purple pools appear, and something falls toward them.",
+              "do": "One of you stands in each pool.",
+              "say": "An empty pool hits everyone and makes you take more damage. Standing in one makes you bleed, so leave when it is over."
             }
           },
           {
@@ -113,13 +206,23 @@
             "mechanicName": "Shadoweye",
             "command": "Face away from the eye-marked player.",
             "see": "One player gains the gaze marker",
-            "detail": "The marked player should face away from the group. If the marker is delayed, turn away when its countdown resolves rather than when it first appears.",
+            "detail": "Everyone but the marked player has to turn away, or they are petrified. The marked player should move away from the group. If the marker is delayed, turn away when its countdown resolves rather than when it first appears.",
             "cues": ["sequence"],
+            "castActionIds": [16566],
+            "castBar": {
+              "abilityName": "Shadoweye",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "game8", "prima"]
+            },
+            "glance": {
+              "see": "One of you gets a purple eye.",
+              "do": "Turn your back to the marked player.",
+              "say": "If you look at them when it goes off, you turn to stone. With a clock on it, turn away when its countdown ends. If it is you, move away from the group."
             }
           }
         ]
@@ -129,9 +232,10 @@
       {
         "id": "console-wiki",
         "title": "Eden's Gate: Descent",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Gate%3A_Descent",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Gate:_Descent?oldid=1436143",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1436143"
       },
       {
         "id": "game8",
@@ -149,7 +253,7 @@
         "kind": "article",
         "author": "Tim McDonald",
         "revision": "2019-08-16",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "lodestone",
@@ -168,6 +272,38 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Eden's Gate: Descent",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Raid/E02Voidwalker.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Eden's Gate: Descent",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/raid/e2n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cavendishquests-wordpress",
+        "title": "cavendishquests.wordpress.com: Eden's Gate: Descent",
+        "url": "https://cavendishquests.wordpress.com/instances/raids/eden-normal/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: Eden's Gate: Descent",
+        "url": "https://nowff14.blogspot.com/2021/01/Edens-Gate-2.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

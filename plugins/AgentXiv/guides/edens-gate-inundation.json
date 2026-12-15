@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,11 +50,36 @@
             "see": "Leviathan's heads glow before the platform is destroyed",
             "detail": "Side heads lit means center is safe; the middle head lit means use either side. The destroyed floor kills immediately, so move before the break.",
             "cues": ["sequence"],
+            "castActionIds": [16336, 16337, 16335],
+            "castBar": {
+              "abilityName": "Undersea Quake",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8", "consolegameswiki", "cavendish"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "His heads glow, and part of the floor lights up.",
+              "do": "Get off the part that lights up.",
+              "say": "That part breaks away, and you die if you stand on it.",
+              "cases": [
+                {
+                  "casts": [16336, 16337],
+                  "see": "Heads glow on both sides, and both sides light up.",
+                  "do": "Get to the middle.",
+                  "say": "Both sides break away. You die if you are still there."
+                },
+                {
+                  "casts": [16335],
+                  "see": "The heads glow in the middle, and the middle lights up.",
+                  "do": "Get to the left or right side.",
+                  "say": "The middle breaks away and kills you. Split up over both sides, because you must spread next and can’t cross anymore."
+                }
+              ]
             }
           },
           {
@@ -65,11 +91,22 @@
             "see": "A huge water spout forms beyond an arena edge",
             "detail": "The spout's push is lethal if it sends you over an edge. Knockback immunity is an alternative when available.",
             "cues": ["knockback"],
+            "castActionIds": [16338, 16339],
+            "castBar": {
+              "abilityName": "Tidal Wave",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8", "eorzean-tavern", "cavendish"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A water spout rises outside the left or right edge.",
+              "do": "Go to the edge with the water spout.",
+              "say": "It throws you about half the floor away from it. From the far half you fly off and die."
             }
           },
           {
@@ -79,13 +116,91 @@
             "mechanicName": "Temporary Current",
             "command": "Run to the side opposite Leviathan's tilted blast.",
             "see": "Leviathan tilts and lines up a diagonal blast",
-            "detail": "The blast can wash you off. When the middle is broken later, stay on your side and be ready to cross it again for the second blast.",
+            "detail": "Only the corners outside the blast are safe. When the middle is broken later, you can't change sides: dodge at one end of your own side, then run to its other end for the second blast.",
             "cues": ["lane"],
+            "castActionIds": [16333, 16334],
+            "castBar": {
+              "abilityName": "Temporary Current",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8", "consolegameswiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "He leans to one side, and a wide slanted band lights up.",
+              "do": "Run into a corner that stays dark.",
+              "say": "Only two corners are safe. Look again right after it, because later he does it twice in a row. With the middle gone, stay on your own side."
+            }
+          },
+          {
+            "id": "drenching-and-crashing-pulse",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Drenching Pulse / Crashing Pulse",
+            "command": "Leave the puddle. Drenching: spread. Crashing: stack.",
+            "see": "Circles appear under every player",
+            "detail": "Both start with circles on the floor. After Drenching Pulse every player gets a circle and has to stand apart; after Crashing Pulse one player gets a stack marker.",
+            "cues": ["spread", "stack", "sequence"],
+            "castActionIds": [16328, 16330, 16331, 16329, 16332],
+            "castBar": {
+              "abilityName": "Drenching Pulse",
+              "alternateAbilityNames": ["Crashing Pulse"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "Circles appear under all of you.",
+              "do": "Step out, then look at the markers.",
+              "say": "If all of you get a circle, spread out. If only one of you gets a stack marker, stack there.",
+              "cases": [
+                {
+                  "casts": [16328, 16331],
+                  "see": "Circles appear on the floor, then on all of you.",
+                  "do": "Step out of the circles, then spread.",
+                  "say": "First leave the ones on the floor. Then don’t let yours touch the others. With the middle gone, use both sides."
+                },
+                {
+                  "casts": [16329, 16332],
+                  "see": "Circles appear on the floor, then a stack marker.",
+                  "do": "Step out of the circles, then stack.",
+                  "say": "First leave the ones on the floor. Then share the hit with the marked player. The floor is small, so watch the edge."
+                }
+              ]
+            }
+          },
+          {
+            "id": "tsunami-debuffs",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tsunami",
+            "command": "Push, stack, spread, then a second push.",
+            "see": "A big hit on everyone gives each player one of four water debuffs",
+            "detail": "They go off in a fixed order: a push away from one player, a stack, then circles together with a ring, and a push away from another player. For both pushes stand close to the marked player with plenty of floor behind you. The ring hits around its player but not right next to them.",
+            "cues": ["sequence", "knockback", "stack", "spread", "donut"],
+            "castActionIds": [16340, 17435],
+            "castBar": {
+              "abilityName": "Tsunami",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A big hit, and each of you gets a water marker.",
+              "do": "Push, stack, spread, then push again.",
+              "say": "The pushes come from a marked player. Stand close to them with plenty of floor behind you, or you fly off the edge."
             }
           },
           {
@@ -97,11 +212,22 @@
             "see": "Growing water puddles and a large blue portal outside the arena",
             "detail": "Leviathan charges through the portal line while the puddles expand. Move through the open space, then read the next portal.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [16344, 16347],
+            "castBar": {
+              "abilityName": "Maelstrom",
+              "followupAbilityNames": ["Spinning Dive"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8", "consolegameswiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "He dives away, and water swirls grow on the floor.",
+              "do": "Avoid the swirls and the portal’s line.",
+              "say": "Turn your camera to find the blue light outside. He charges straight across the floor from there. It happens twice, each time with new swirls."
             }
           },
           {
@@ -113,6 +239,11 @@
             "see": "Leviathan tethers to the main tank",
             "detail": "The tethered tank receives a heavy line tankbuster. Everyone else stays clear of its path.",
             "cues": ["tankbuster", "cleave"],
+            "castActionIds": [16326, 16327],
+            "castBar": {
+              "abilityName": "Rip Current",
+              "sourceIds": ["bossmod"]
+            },
             "roleNotes": {
               "tank": "Keep the line pointed away; use mitigation."
             },
@@ -121,6 +252,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8", "consolegameswiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "A red marker appears on the main tank.",
+              "do": "Stay out of the tank’s line.",
+              "say": "A hard hit shoots through the tank and across the whole floor. Nothing on the floor shows it.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Point the line away from everyone.",
+                  "say": "If you have the marker, this one hits hard, so use a cooldown. The line goes from him through you to the far edge."
+                }
+              }
             }
           }
         ]
@@ -133,14 +276,15 @@
         "url": "https://game8.co/games/Final-Fantasy-XIV/archives/468582",
         "kind": "article",
         "author": "Game8 Walkthrough Team",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "consolegameswiki",
         "title": "Eden's Gate: Inundation",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Gate%3A_Inundation",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Gate:_Inundation?oldid=1436145",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1436145"
       },
       {
         "id": "eorzean-tavern",
@@ -164,6 +308,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Eden's Gate: Inundation",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Raid/E03Leviathan.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Eden's Gate: Inundation",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/raid/e3n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: Eden's Gate: Inundation",
+        "url": "https://nowff14.blogspot.com/2021/01/Edens-Gate-3.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

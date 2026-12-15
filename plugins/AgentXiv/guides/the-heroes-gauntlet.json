@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,11 +52,56 @@
             "see": "The Thief tethers to one or two ground arrows, then green orbs count down",
             "detail": "The AoE resolves where the Thief dashes, not where it began. During Shadowdash, its clone hits both marked destinations; clear Chicken Knife lines first, then use the remaining lane.",
             "cues": ["sequence", "lane"],
+            "castActionIds": [20435, 20436, 20438, 20439],
+            "castBar": {
+              "abilityName": "Shadowdash",
+              "alternateAbilityNames": ["Dash"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "digital-trends"]
+            },
+            "glance": {
+              "see": "Lines tie the Thief to one or two arrows on the floor.",
+              "do": "Get away from the arrows.",
+              "say": "He dashes there first and hits there, not where he stands now. It is a big circle or a wide line through each arrow.",
+              "cases": [
+                {
+                  "casts": [20438, 20439],
+                  "see": "Knives land in the corners and aim thin lines at you.",
+                  "do": "Step out of the thin lines.",
+                  "say": "Right after them the boss dashes to the two arrows and hits around them, so end up away from those."
+                }
+              ]
+            }
+          },
+          {
+            "id": "thief-spectral-gust",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Spectral Gust",
+            "command": "Spread out, clear of the tethered arrows.",
+            "see": "Every player gets a circle",
+            "detail": "The circles must not overlap. From the second time on they go off right after the knives and about three seconds before the Thief lands on his two arrows, so spread inside the space the arrows leave free.",
+            "cues": ["spread"],
+            "castActionIds": [21455],
+            "castBar": {
+              "abilityName": "Spectral Gust",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Every one of you gets a circle.",
+              "do": "Spread out, away from the arrows.",
+              "say": "The circles must not overlap. If arrows are on the floor, the Thief hits around them three seconds later."
             }
           }
         ]
@@ -77,15 +123,48 @@
         },
         "cards": [
           {
+            "id": "necromancer-absolute-dark",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Absolute Dark II",
+            "command": "Leave the cone. Healers cleanse anyone with Doom.",
+            "see": "A huge cone appears in front of the Necromancer",
+            "detail": "Whoever is hit gets Doom and dies when its timer runs out. A healer can cleanse it.",
+            "cues": ["cleave"],
+            "castActionIds": [20321],
+            "castBar": {
+              "abilityName": "Absolute Dark II",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A huge cone appears in front of the Necromancer.",
+              "do": "Get out of the cone.",
+              "say": "If it hits you, you get Doom, and you die when that runs out unless the healer takes it off you.",
+              "roles": {
+                "healer": {
+                  "do": "Get out, then Esuna any Doom.",
+                  "say": "Doom kills when its timer runs out. Esuna takes it off."
+                }
+              }
+            }
+          },
+          {
             "id": "necromancer-crawling-necrobombs",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Necromancy: crawling Necrobombs",
             "command": "Spread before the dark-tether zombies root you",
             "see": "A Necrobomb with a smoky tether crawls toward each marked player",
-            "detail": "They root their target before exploding. You cannot avoid your own blast, so keep the rooted explosions apart; overlapping blasts can kill a lightly geared player.",
+            "detail": "They root their target before exploding. You cannot avoid your own blast, so keep the rooted explosions apart: every blast that overlaps yours is another big hit.",
             "cues": ["spread", "sequence"],
-            "castActionIds": [20311, 20312, 20313, 20314],
+            "castActionIds": [20312, 20314, 20324, 21432, 21433, 21434],
             "castBar": {
               "abilityName": "Necromancy",
               "followupAbilityNames": ["Necroburst"],
@@ -96,6 +175,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "digital-trends", "bossmod"]
+            },
+            "glance": {
+              "see": "Zombies on thick, dark lines crawl toward you.",
+              "do": "Get away from everyone else.",
+              "say": "Yours grabs you, holds you and blows up. You can’t avoid that one, but two or three at once hurt a lot. Keep away from glowing zombies too."
             }
           },
           {
@@ -107,12 +191,25 @@
             "see": "Light-tether zombies collapse and begin glowing near the party",
             "detail": "Gather the walking zombies where the group has room to retreat. Their unmarked Necroburst circles are much easier to dodge when the corpses are together.",
             "cues": ["sequence", "proximity"],
-            "castActionIds": [20311, 20312, 20313, 20314],
+            "castActionIds": [20311, 20313, 20322, 21429, 21430, 21431],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "digital-trends", "bossmod"]
+            },
+            "glance": {
+              "see": "Zombies on thin, light lines run at you.",
+              "do": "Let them drop, then get away from them.",
+              "say": "They fall over, start to glow and blow up in a wide circle that you can’t see. It is easier when they all drop in one place.",
+              "cases": [
+                {
+                  "casts": [20313, 20322, 21429, 21430, 21431],
+                  "see": "The zombies on the floor glow.",
+                  "do": "Get away from the zombies.",
+                  "say": "They blow up in a moment, and you can’t see how far it reaches."
+                }
+              ]
             }
           }
         ]
@@ -134,13 +231,40 @@
         },
         "cards": [
           {
+            "id": "berserker-wild-rage",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wild Rage",
+            "command": "Stand just outside the blue circle, with floor behind you.",
+            "see": "A blue circle appears on one arm of the arena",
+            "detail": "Inside the circle it kills. Everyone else is pushed 15 yalms away from it, so start close to its rim and not in line with the outer edges or the other crater. The bleeding floor outside hurts.",
+            "cues": ["knockback"],
+            "castActionIds": [20994, 20995, 20996],
+            "castBar": {
+              "abilityName": "Wild Rage",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A blue circle appears on one arm of the cross.",
+              "do": "Stand just outside the blue circle.",
+              "say": "Inside it you die. Outside it pushes you far away, so have plenty of floor behind you. Don’t land in the other crater or on the bleeding edge."
+            }
+          },
+          {
             "id": "berserker-wild-rampage-crater",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Wild Rampage",
-            "command": "Enter a crater late, then leave as the cast ends",
+            "command": "Enter a crater late, then leave right after the hit",
             "see": "The Berserker begins Wild Rampage after Wild Rage leaves dark craters",
-            "detail": "The crater is the only shelter from the room-wide hit, but it builds A Bit Berserk while occupied. Wait until late in the cast and step back out immediately afterward.",
+            "detail": "The crater is the only shelter from the room-wide hit, but it builds A Bit Berserk while occupied. Wait until late in the cast. The hit lands half a second after the boss's cast bar is full, so step out only after it.",
             "cues": ["sequence", "raidwide"],
             "castActionIds": [20998, 20999],
             "castBar": {
@@ -152,6 +276,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "digital-trends", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He starts Wild Rampage, and the whole floor lights up.",
+              "do": "Get into a crater near the end.",
+              "say": "Everywhere else it can kill you. Go in late and get out right after the hit: eight stacks in there and you lose control of yourself."
             }
           },
           {
@@ -159,9 +289,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Falling Rock → Wild Anguish",
-            "command": "Spread for rocks, then take your own stack in its rubble",
+            "command": "Four markers: your own rubble. Only one: stack together.",
             "see": "Large circles follow every player, then each player receives a stack marker",
-            "detail": "Do not join the stack markers here. The rubble from your own Falling Rock absorbs the follow-up Wild Anguish; keep the four rubble piles separate.",
+            "detail": "After the rocks every player gets a stack marker. Do not join those. The rubble from your own Falling Rock absorbs the follow-up Wild Anguish; keep the four rubble piles separate. When Wild Anguish marks only one player and there is no rubble, it is an ordinary stack that everyone shares.",
             "cues": ["spread", "stack"],
             "castActionIds": [20997, 21000, 21001],
             "castBar": {
@@ -173,6 +303,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "digital-trends", "bossmod"]
+            },
+            "glance": {
+              "see": "Each of you gets a circle, or a stack marker.",
+              "do": "One marker: stack. Four: your own rock.",
+              "say": "Rocks fall on you first, so spread out. If all four of you are marked, stay at your rock: a second hit hurts much more. A single marker you share.",
+              "cases": [
+                {
+                  "casts": [21000],
+                  "see": "Stack markers appear: one of them, or four.",
+                  "do": "One marker: stack. Four: your own rock.",
+                  "say": "With four, each takes a hit at their own rock. Two of them on one player hurt a lot. With only one marker, all of you share it."
+                }
+              ]
             }
           },
           {
@@ -194,6 +337,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "digital-trends", "bossmod"]
+            },
+            "glance": {
+              "see": "He turns to face one of you.",
+              "do": "Get out from in front of him.",
+              "say": "A long line hits where he looks, and nothing shows it. He does it two or three times and turns each time."
             }
           }
         ]
@@ -203,9 +351,10 @@
       {
         "id": "cgwiki",
         "title": "The Heroes' Gauntlet",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Heroes%27_Gauntlet",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Heroes%27_Gauntlet?oldid=1579407",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1579407"
       },
       {
         "id": "thonky",
@@ -213,7 +362,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-heroes-gauntlet",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "prima",
@@ -222,7 +371,7 @@
         "kind": "article",
         "author": "Tim McDonald",
         "revision": "2020-08-12",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "digital-trends",
@@ -231,16 +380,16 @@
         "kind": "article",
         "author": "Josh Brown",
         "revision": "2020-08-13",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Heroes' Gauntlet modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Shadowbringers/Dungeon/D11HeroesGauntlet",
+        "title": "BossMod: The Heroes' Gauntlet",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Dungeon/D11HeroesGauntlet",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -249,6 +398,22 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Heroes' Gauntlet",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/dungeon/heroes_gauntlet.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: The Heroes' Gauntlet",
+        "url": "https://nowff14.blogspot.com/2020/09/The-Heroes-Gauntlet.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

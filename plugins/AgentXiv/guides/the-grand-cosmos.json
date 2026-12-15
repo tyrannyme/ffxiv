@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -49,14 +50,19 @@
             "mechanicName": "Tribulation → Sweep",
             "command": "Get behind a passing broom; stay out of its lane.",
             "see": "Dirt puddles appear as brooms line up at the arena edges",
-            "detail": "The brooms hurt and knock back anyone in their path, then make a large AoE when they reach a puddle. Start on the side with the distant puddles; after the middle broom passes, follow behind it through the clean lane.",
+            "detail": "The brooms hurt and knock back anyone in their path, then make a large AoE when they reach a puddle. Step into a lane right after its broom has passed, away from the puddles that are still waiting to be swept.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [18852],
+            "castActionIds": [18283, 18852],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Puddles appear, and brooms wait at the side walls.",
+              "do": "Step in behind a broom that has passed.",
+              "say": "A broom hurts and throws you back. When it reaches its puddle it sweeps a wide circle, so stay away from puddles that are still there."
             }
           },
           {
@@ -79,6 +85,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "One of you gets a stack marker.",
+              "do": "Stack together.",
+              "say": "It is one big hit that you share. Circles on all of you come right after, so be ready to spread out.",
+              "cases": [
+                {
+                  "casts": [18285],
+                  "see": "Every one of you gets a circle.",
+                  "do": "Spread out.",
+                  "say": "Don’t let the circles overlap. The second time, brooms start to sweep right after, so stay out of their lanes."
+                }
+              ]
             }
           }
         ]
@@ -119,6 +138,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Half of the floor turns to grass, with seeds on it.",
+              "do": "Carry the seeds onto bare ground.",
+              "say": "A seed on grass grows into an enemy. If there is wind coming from one side, count in that it pushes the seeds one square.",
+              "cases": [
+                {
+                  "casts": [18208],
+                  "see": "A Lover’s Ring starts to cast.",
+                  "do": "Kill the Lover’s Ring.",
+                  "say": "If it finishes, it hits all of you hard, and you are slowed and poisoned."
+                }
+              ]
             }
           },
           {
@@ -140,6 +172,46 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A djinn stands at one edge and draws wind over the floor.",
+              "do": "Leave seeds one square toward the djinn.",
+              "say": "Just before the seeds sprout, the wind pushes you and the seeds one square away from it. They have to land on bare ground."
+            }
+          },
+          {
+            "id": "leannan-far-winds-petals",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ode to Far Winds → Ode to Fallen Petals",
+            "command": "Spread into the gaps, then run to the boss.",
+            "see": "Large circles cover the floor and every player gets a circle",
+            "detail": "Everyone needs a gap of their own, because the circles on players go off together with those on the floor. Right after that the whole room is hit except for a small ring around the boss.",
+            "cues": ["spread", "donut", "sequence"],
+            "castActionIds": [18210, 18211, 18212, 18768],
+            "castBar": {
+              "abilityName": "Ode to Far Winds",
+              "followupAbilityNames": ["Ode to Fallen Petals"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Circles cover the floor, and each of you gets one too.",
+              "do": "Find a gap of your own.",
+              "say": "Your circle must not touch the others. Right after it, only the spot close around the boss is safe.",
+              "cases": [
+                {
+                  "casts": [18768],
+                  "see": "The whole floor lights up, except close to the boss.",
+                  "do": "Get close to the boss.",
+                  "say": "Only a small circle around her is safe. Everyone else is hit and takes more damage afterwards."
+                }
+              ]
             }
           }
         ]
@@ -169,11 +241,22 @@
             "see": "You gain the burning Mortal Flame debuff",
             "detail": "Walk into a named piece of furniture to transfer the flame and destroy it. The debuff becomes fatal when it expires; a furnishing can only save one player, so choose an unused nearby object. Culling Blade later drops chandeliers for this.",
             "cues": ["sequence"],
+            "castActionIds": [18265, 18266],
+            "castBar": {
+              "abilityName": "Mortal Flame",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A blue marker, then flames on you.",
+              "do": "Touch a piece of furniture.",
+              "say": "It puts your flames out. If you still burn when the time runs out, you die. Each piece works only once, so take one that nobody else needs."
             }
           },
           {
@@ -185,12 +268,25 @@
             "see": "Red markers appear over every player before cross-shaped blasts",
             "detail": "Each player drops a circle and then a cross-shaped floor crack. Keep the hits away from the named furniture needed for Mortal Flame, and leave room between players so the first circles do not overlap.",
             "cues": ["spread", "sequence"],
-            "castActionIds": [18268, 18269],
+            "castActionIds": [18267, 18268, 18269],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "All of you get a red marker.",
+              "do": "Spread out, away from the furniture.",
+              "say": "Your circle burns the furniture, and you need it against Mortal Flame. A cross appears where you stood, so step out of it.",
+              "cases": [
+                {
+                  "casts": [18268],
+                  "see": "A cross appears where each of you stood.",
+                  "do": "Get out of the crosses.",
+                  "say": "They blow up a moment later. Stand diagonally between the lines."
+                }
+              ]
             }
           },
           {
@@ -202,12 +298,30 @@
             "see": "Numbered tethers choose players in order",
             "detail": "Lugus charges each tether target in sequence. Move far enough away to turn your tether purple and aim the line away from allies; after each charge, also avoid the wide cone at that target.",
             "cues": ["sequence", "cleave"],
-            "castActionIds": [18271, 18272, 18273],
+            "castActionIds": [18270, 18271, 18272, 18273],
+            "castBar": {
+              "abilityName": "Fire's Domain",
+              "followupAbilityNames": ["Fire's Ire"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Each of you gets a number of swords above your head.",
+              "do": "On your turn, get far away from him.",
+              "say": "He dashes to you in that order. Near him it hurts more. Keep the line off the others and off the furniture.",
+              "cases": [
+                {
+                  "casts": [18273],
+                  "see": "He swings a wide cone at the player he dashed to.",
+                  "do": "Get out of the cone.",
+                  "say": "It comes after every dash, always toward that player. It burns the furniture too."
+                }
+              ]
             }
           }
         ]
@@ -217,9 +331,10 @@
       {
         "id": "cgwiki",
         "title": "The Grand Cosmos",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Grand_Cosmos",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Grand_Cosmos?oldid=1599500",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599500"
       },
       {
         "id": "thonky",
@@ -227,16 +342,16 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-grand-cosmos",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Grand Cosmos modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Shadowbringers/Dungeon/D09GrandCosmos",
+        "title": "BossMod: The Grand Cosmos",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Dungeon/D09GrandCosmos",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -245,6 +360,22 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Grand Cosmos",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/dungeon/the_grand_cosmos.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: The Grand Cosmos",
+        "url": "https://nowff14.blogspot.com/2020/07/The-Grand-Cosmos.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

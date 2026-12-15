@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -61,6 +62,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "lodestone", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Eden jumps to a corner and starts a long cast.",
+              "do": "Get behind Eden.",
+              "say": "Everything in front of it is hit, and that usually kills. The edge of the floor kills too. If circles still drop, go behind only after the last one."
             }
           },
           {
@@ -72,11 +79,72 @@
             "see": "Four players receive dark-blue circular AoE markers",
             "detail": "Keep the blasts off the group and their lingering puddles out of the middle. Do not step onto the outer boundary while placing them.",
             "cues": ["spread", "poison"],
+            "castActionIds": [17637],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "lodestone"]
+            },
+            "glance": {
+              "see": "Four of you get a dark circle marker.",
+              "do": "With a marker, go out near the edge.",
+              "say": "It hits around you and leaves a bad puddle. Don’t touch the edge, it kills. Drop it, then run back to Eden for the next attack."
+            }
+          },
+          {
+            "id": "edens-flare-under",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Eden's Flare",
+            "command": "Get right under Eden.",
+            "see": "The whole floor lights up except around Eden",
+            "detail": "It comes about six seconds after the dark puddles are placed at the edge, so start running back as soon as yours has dropped.",
+            "cues": ["donut"],
+            "castActionIds": [15767],
+            "castBar": {
+              "abilityName": "Eden's Flare",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The whole floor lights up, except around Eden.",
+              "do": "Get right under Eden.",
+              "say": "Everywhere else is hit. It comes a few seconds after the dark puddles, so run back as soon as yours has dropped."
+            }
+          },
+          {
+            "id": "vice-virtue-tank-lines",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Vice and Virtue: tank lines",
+            "command": "Tanks point their lines apart. Others stay clear.",
+            "see": "Eden tethers itself to both tanks",
+            "detail": "A long line hits each tank hard, and everyone else in it too. The tanks stand apart, so that the lines cross neither each other nor the group.",
+            "cues": ["tankbuster", "cleave"],
+            "castActionIds": [17636],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Eden ties itself to both tanks.",
+              "do": "Stay out of the lines to the tanks.",
+              "say": "A heavy hit shoots through each tank and across the floor. Nothing on the floor shows it.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Stand apart, away from the group.",
+                  "say": "Each of you takes a hard line. They must not cross each other or the group."
+                }
+              }
             }
           },
           {
@@ -88,11 +156,21 @@
             "see": "A center cross and a circle around Eden appear with player AoEs",
             "detail": "The cross and Eden's point-blank AoE leave the corners safe. Use the available corner space so personal AoEs do not overlap, staying clear of the lethal edge.",
             "cues": ["lane", "spread"],
+            "castActionIds": [17642, 17643, 17644, 17645],
+            "castBar": {
+              "abilityName": "Delta Attack",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "tamaki"]
+            },
+            "glance": {
+              "see": "A cross and a circle light up, and all of you get circles.",
+              "do": "Go to a corner and spread out.",
+              "say": "Only the corners are safe, and your circle must not touch the others. Use all four corners, but don’t touch the edge: it kills."
             }
           },
           {
@@ -102,8 +180,14 @@
             "mechanicName": "Guardians of Paradise",
             "command": "Move away from the proximity circles; kill the adds promptly.",
             "see": "Two proximity markers appear, followed by two Guardians",
-            "detail": "The circles resolve before the adds arrive. Tanks pick up the Guardians and keep them off the party; finish them before their raidwide pressure overwhelms the group.",
+            "detail": "The circles resolve before the adds arrive. Tanks pick up the Guardians and keep them off the party. If they still live after about a minute, Unto Dust wipes the party.",
             "cues": ["proximity", "adds"],
+            "castActionIds": [15785, 15784],
+            "castBar": {
+              "abilityName": "Paradisal Dive",
+              "followupAbilityNames": ["Unto Dust"],
+              "sourceIds": ["bossmod"]
+            },
             "roleNotes": {
               "tank": "Pick up the Guardians and face them away from the party.",
               "healer": "Expect repeated raid damage while both Guardians live."
@@ -113,6 +197,26 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["eorzean-tavern", "twinfinite", "lodestone"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two markers appear near the middle.",
+              "do": "Get far from the markers, then kill.",
+              "say": "Two Guardians land there, and it hurts more the closer you are. Kill both before they finish Unto Dust, or all of you die.",
+              "roles": {
+                "tank": {
+                  "do": "Take the Guardians, face them away.",
+                  "say": "They cut wide in front of them. Keep both turned away from the group."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [15784],
+                  "see": "The Guardians cast Unto Dust.",
+                  "do": "Kill the Guardians now.",
+                  "say": "If the cast ends, everyone dies."
+                }
+              ]
             }
           }
         ]
@@ -122,9 +226,10 @@
       {
         "id": "cgwiki",
         "title": "Eden's Gate: Resurrection",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Gate%3A_Resurrection",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Gate:_Resurrection?oldid=1436147",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1436147"
       },
       {
         "id": "eorzean-tavern",
@@ -148,7 +253,7 @@
         "url": "https://tamaki-game.com/ff14-eden-resurrection1",
         "kind": "article",
         "author": "Tamaki Game",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "twinfinite",
@@ -157,7 +262,7 @@
         "kind": "article",
         "author": "Ed McGlone",
         "revision": "2019-07-17",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -167,6 +272,31 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Eden's Gate: Resurrection",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Raid/E01EdenPrime.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Eden's Gate: Resurrection",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/raid/e1n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: Eden's Gate: Resurrection",
+        "url": "https://nowff14.blogspot.com/2021/01/Edens-Gate-1.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
