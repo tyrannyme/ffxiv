@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -61,6 +62,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "pocket-guide", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Otengu casts Wile of the Tengu.",
+              "do": "Turn your back to Otengu.",
+              "say": "If you look at it when the cast ends, you lose control and run around on your own, maybe into the flames."
             }
           },
           {
@@ -72,11 +78,29 @@
             "see": "Embers begin spiraling around the arena",
             "detail": "Contact adds Suppuration; avoid the flames and their later circular explosions while handling other mechanics.",
             "cues": ["sequence", "poison"],
+            "castActionIds": [11160],
+            "castBar": {
+              "abilityName": "Flames of Hate",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Small flames move around the floor.",
+              "do": "Don’t touch the flames.",
+              "say": "Each one that touches you lowers your maximum HP and makes every hit hurt more. It adds up.",
+              "cases": [
+                {
+                  "casts": [11160],
+                  "see": "The flames swell, and circles appear around them.",
+                  "do": "Get out of the circles.",
+                  "say": "The flames that are left blow up at the end of this cast."
+                }
+              ]
             }
           }
         ]
@@ -106,11 +130,17 @@
             "see": "Daidarabotchi raises one arm; there is no cast bar",
             "detail": "The slam hits the arm's side. Watch the boss model rather than waiting for a floor telegraph.",
             "cues": ["cleave"],
+            "castActionIds": [11165, 11166],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "The giant raises one arm.",
+              "do": "Go to the side of the other arm.",
+              "say": "The hand slams down on half of the floor, and nothing marks it. It can come twice in a row, so look at the arms again."
             }
           },
           {
@@ -120,13 +150,19 @@
             "mechanicName": "Expanding lake",
             "command": "Move to the outer edge immediately",
             "see": "A shimmering lake begins expanding from the arena center",
-            "detail": "Stay out of the lake until it recedes; moving early leaves room for overlapping targeted attacks.",
+            "detail": "Stay out of the lake until it recedes: you sink in it, and being fully buried knocks you out. Moving early leaves room for overlapping targeted attacks.",
             "cues": ["poison"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A lake grows from the middle of the floor.",
+              "do": "Go to the outer edge.",
+              "say": "In the lake you sink and get slower and slower. Once you are all the way under, you die. Wait at the edge until it’s gone."
             }
           }
         ]
@@ -154,9 +190,9 @@
             "mechanicName": "Both Ends",
             "command": "Normal staff: out. Glowing staff: in.",
             "see": "Qitian casts Both Ends; check whether his staff is normal or enlarged and glowing",
-            "detail": "The normal staff is a point-blank hit; the enlarged glowing staff is a donut that can knock you into the dangerous outer edge.",
+            "detail": "The normal staff is a point-blank hit; the enlarged glowing staff is a donut. Getting hit can knock you into the dangerous outer edge. When two shadows cast it together, stay close to the glowing staff and outside the other's circle.",
             "cues": ["donut", "push"],
-            "castActionIds": [11176, 11177],
+            "castActionIds": [11176, 11177, 11182, 11183],
             "castBar": {
               "abilityName": "Both Ends",
               "sourceIds": ["game-data", "pocket-guide", "eorzean-tavern"]
@@ -166,6 +202,65 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "pocket-guide", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "He casts Both Ends. Look at his staff.",
+              "do": "Normal staff: away. Glowing: close.",
+              "say": "Get it wrong and you’re thrown into the outer edge, where you bleed and take more damage.",
+              "cases": [
+                {
+                  "casts": [11176],
+                  "see": "The staff has its normal size.",
+                  "do": "Get away from him.",
+                  "say": "It hits close around him and throws you into the outer edge, where you bleed and take more damage."
+                },
+                {
+                  "casts": [11177],
+                  "see": "The staff is huge and glows.",
+                  "do": "Get close to him.",
+                  "say": "It hits everything except right next to him. Nothing marks it on the floor."
+                },
+                {
+                  "casts": [11182, 11183],
+                  "see": "The shadows cast Both Ends. Look at both staffs.",
+                  "do": "Near a glowing staff, away from normal.",
+                  "say": "If one staff glows, stand close to that shadow, outside the other one’s circle. If none glows, stay away from both."
+                }
+              ]
+            }
+          },
+          {
+            "id": "qitian-five-fingered-punishment",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Five-fingered Punishment",
+            "command": "Stack on the marked player, clear of Both Ends",
+            "see": "One player gets a stack marker",
+            "detail": "Everyone shares this hit. Later one shadow casts it while the other casts Both Ends, which lands about two seconds after the stack, so gather where that is safe.",
+            "cues": ["stack"],
+            "castActionIds": [11179, 11184],
+            "castBar": {
+              "abilityName": "Five-fingered Punishment",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "pocket-guide"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stand together with that player.",
+              "say": "The hit is shared by everyone in the circle.",
+              "cases": [
+                {
+                  "casts": [11184],
+                  "see": "A stack marker, while one shadow raises its staff.",
+                  "do": "Stack where Both Ends is safe.",
+                  "say": "Both Ends hits right after. If that shadow’s staff glows, gather close to it. If not, gather far away from it."
+                }
+              ]
             }
           },
           {
@@ -177,11 +272,29 @@
             "see": "Servants of the Sage spawn and the Monkey Magicks gauge fills",
             "detail": "The gauge determines the damage of Second Heaven. Prioritize the adds and use area damage to keep the hit survivable.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [11185],
+            "castBar": {
+              "abilityName": "Second Heaven",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Servants of the Sage appear, and a gauge fills up.",
+              "do": "Kill the servants fast.",
+              "say": "The fuller the gauge gets, the harder Second Heaven hits all of you. Pull them together and hit them all at once.",
+              "cases": [
+                {
+                  "casts": [11185],
+                  "see": "He casts Second Heaven.",
+                  "do": "Get ready for a big hit on everyone.",
+                  "say": "How hard it hits depends on how full the gauge is."
+                }
+              ]
             }
           },
           {
@@ -193,11 +306,29 @@
             "see": "Qitian splits into two Shadows of the Sage",
             "detail": "If one shadow dies well before the other, the survivor splits again. Balance damage, then finish both in close succession.",
             "cues": ["sequence"],
+            "castActionIds": [11186, 11187],
+            "castBar": {
+              "abilityName": "Splitting Hairs",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "He splits into two shadows.",
+              "do": "Bring both down at the same time.",
+              "say": "If one dies much earlier, the other one splits again, and you have two once more.",
+              "cases": [
+                {
+                  "casts": [11187],
+                  "see": "One shadow is down. The other starts a long cast.",
+                  "do": "Put everything into the last one.",
+                  "say": "When this cast ends, there are two shadows again."
+                }
+              ]
             }
           }
         ]
@@ -218,14 +349,40 @@
         "url": "https://ffxiv.guide/sb/swallows-compass",
         "kind": "community",
         "author": "MTQcapture",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
         "title": "The Swallow's Compass Dungeon Guide",
         "url": "https://eorzeantavern.com/the-swallows-compass/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "The Swallow's Compass",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Swallow%27s_Compass?oldid=1490649",
+        "kind": "wiki",
+        "revision": "oldid 1490649",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Swallow's Compass",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Dungeon/D12SwallowsCompass",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Swallow's Compass",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/dungeon/swallows_compass.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence",
@@ -37,17 +38,26 @@
             "id": "mark-ii-cermet-blade",
             "type": "duty-note",
             "placement": "lead",
-            "when": "Schola Mark II Colossus: Unbreakable Cermet Blade",
-            "severity": "wipe-risk",
+            "when": "Schola Colossus Rubricatus: Unbreakable Cermet Blade",
+            "severity": "important",
             "command": "Run under Kan-E-Senna's barrier",
             "see": "Kan-E-Senna calls you to her as the colossus begins its long cast",
             "detail": "The barrier is the safe area for the otherwise arena-wide blast. Do not remain outside to finish a cast.",
             "cues": ["raidwide"],
+            "castBar": {
+              "abilityName": "Unbreakable Cermet Blade",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "bossmod"]
+            },
+            "glance": {
+              "see": "Kan-E-Senna calls you, and a colossus starts a long cast.",
+              "do": "Get under Kan-E-Senna’s barrier.",
+              "say": "The blast covers the whole area and hits hard. Only under her barrier are you safe, so drop your own cast and go."
             }
           }
         ]
@@ -73,9 +83,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Magitek Slash",
-            "command": "Stand beside the first cone, then follow it",
-            "see": "A wide cone appears and arrows around the boss show its rotation",
-            "detail": "The cone keeps rotating and leaves burning puddles behind. Let the first hit fade, then sidestep into that cleared wedge as the pattern moves.",
+            "command": "Stand beside the first cone, on the side it turns away from",
+            "see": "A cone appears and arrows around the boss show its rotation",
+            "detail": "The cone goes all the way round, leaves burning puddles and reaches your spot last. The first puddle fades just before that hit, so step into that cleared wedge.",
             "cues": ["sequence", "cleave"],
             "castActionIds": [14196, 14197, 14670, 14671],
             "castBar": {
@@ -87,6 +97,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "gamerescape", "bossmod"]
+            },
+            "glance": {
+              "see": "A cone in front of the boss, and arrows show the turn.",
+              "do": "Go next to the cone, against the arrows.",
+              "say": "It hits all the way round and leaves fire behind. Your spot is hit last, so step into the first fire as soon as it goes out."
             }
           },
           {
@@ -107,6 +122,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "gamerescape", "bossmod"]
+            },
+            "glance": {
+              "see": "A stack marker on one of you, or a circle on everyone.",
+              "do": "One marker: together. Circles: apart.",
+              "say": "Magitek Ray is shared by everyone who stands together. Wild Fire Beam hits each of you, so your circles must not touch.",
+              "cases": [
+                {
+                  "casts": [14191],
+                  "see": "One player gets a stack marker.",
+                  "do": "Stand together with that player.",
+                  "say": "The hit is shared by everyone in it. Alone, that player takes all of it."
+                },
+                {
+                  "casts": [14194],
+                  "see": "Everyone gets a circle.",
+                  "do": "Spread out.",
+                  "say": "When circles touch, the players in them are hit more than once."
+                }
+              ]
             }
           }
         ]
@@ -134,7 +168,7 @@
             "mechanicName": "Tunnel / Freezing Missile",
             "command": "Move center; find the glowing wall and sidestep",
             "see": "Prometheus burrows, a wall glows red, and later four edge proximity markers appear",
-            "detail": "Take the proximity hits near the middle, then avoid the straight charge from the glowing wall. Its fiery path lingers after the dash.",
+            "detail": "Take the proximity hits near the middle, then avoid the wide line of fire that shoots from the glowing wall. It runs right through the middle and lingers for a few seconds.",
             "cues": ["proximity", "lane"],
             "castActionIds": [13403, 13404],
             "trust": {
@@ -142,6 +176,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "gamerescape", "bossmod"]
+            },
+            "glance": {
+              "see": "Prometheus digs in, and one part of the wall glows red.",
+              "do": "Get out of the red wall’s line.",
+              "say": "A wide fire shoots from there, right through the middle, to the other side. It keeps burning for a few seconds.",
+              "cases": [
+                {
+                  "casts": [13403, 13404],
+                  "see": "Freezing Missile: four markers land at the edge.",
+                  "do": "Go to the middle, then step aside.",
+                  "say": "The missiles hurt less the farther away you are. Right after them, fire from the red wall runs through the middle, so get off its line."
+                }
+              ]
             }
           },
           {
@@ -163,6 +210,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "gamerescape", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss casts Oil Shower.",
+              "do": "Get in front of the boss.",
+              "say": "The oil hits both sides and everything behind it. Only the slice in front of it is safe."
             }
           }
         ]
@@ -188,16 +240,81 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Crosshatch",
-            "command": "Keep moving through the narrow line gaps",
+            "command": "Stand in a gap where no thin line crosses",
             "see": "Thin lines cross the arena as Crossbones projectiles pass back and forth",
-            "detail": "After one sister falls, the lines resolve in sequence; after the second, each player also receives Covering Fire, so spread while finding the next gap.",
+            "detail": "After one sister falls, the lines are hit in sequence, and each hit is wider than its thin line; after the second, each player also receives Covering Fire, so spread out into different gaps.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [14115, 14116, 14411, 14412, 14413, 14697, 14698, 14699],
+            "castActionIds": [14115, 14116, 14411, 14412, 14413, 14697, 14698, 14699, 14107, 14108],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Thin lines appear all across the floor.",
+              "do": "Stand in a gap between the lines.",
+              "say": "An X flies along every line, one after the other, and it is wider than the line. The second time you also get circles, so use different gaps.",
+              "cases": [
+                {
+                  "casts": [14107, 14108],
+                  "see": "Order to Support: circles on you, then thin lines.",
+                  "do": "Spread out, each in a gap.",
+                  "say": "Your circles must not touch, and an X still flies along every line. So don’t all take the same gap."
+                }
+              ]
+            }
+          },
+          {
+            "id": "soranus-order-to-bombard",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Order to Bombard / Crossbones",
+            "command": "Let the push send you clear of the big circles",
+            "see": "Three big circles cover most of the floor while an X aims at each player",
+            "detail": "Each X flies at its player and knocks them 15 yalms away from it. The circles go off about three seconds later. Only small spots at the edge are free, so line up the push with one, and keep out of the others' lines.",
+            "cues": ["knockback"],
+            "castActionIds": [14096, 14097, 15488],
+            "castBar": {
+              "abilityName": "Order to Bombard",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "Three big circles appear, and an X aims at each of you.",
+              "do": "Get pushed to where no circle is.",
+              "say": "The X throws you far back, and the circles blow up three seconds later. Free spots are at the edge. Stay out of each other’s lines."
+            }
+          },
+          {
+            "id": "soranus-ceruleum-tanks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ceruleum Tanks",
+            "command": "Start across from the first tank that blows up",
+            "see": "Eight tanks drop onto the arena after Commence Air Strike",
+            "detail": "Annia kicks them out from the middle and hurts everyone close to her, then Julia lights one. Each explosion is large and sets off the tanks next to it, about two seconds apart. The last one is across from the first, so cross over once the first tank and both its neighbours are gone.",
+            "cues": ["sequence"],
+            "castActionIds": [14102, 14105, 14106],
+            "castBar": {
+              "abilityName": "Commence Air Strike",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "Eight tanks drop from the sky.",
+              "do": "Start across from the first blast.",
+              "say": "The blasts go round from there. When the first tank and the two beside it are gone, run over to that side. Keep away from Annia’s kick in the middle."
             }
           },
           {
@@ -219,6 +336,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Both sisters start a very long cast in the middle.",
+              "do": "Kill both before it ends.",
+              "say": "If even one of them finishes, everyone dies. Use everything you have, and the limit break too."
             }
           }
         ]
@@ -237,10 +360,10 @@
       {
         "id": "consolegameswiki",
         "title": "The Ghimlyt Dark",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Ghimlyt_Dark",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Ghimlyt_Dark?oldid=1599399",
         "kind": "wiki",
-        "revision": "current page",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599399",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamerescape",
@@ -252,12 +375,28 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Ghimlyt Dark modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Stormblood/Dungeon/D15GhimlytDark",
+        "title": "BossMod: The Ghimlyt Dark",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Dungeon/D15GhimlytDark",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Ghimlyt Dark",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/dungeon/ghimlyt_dark.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: The Ghimlyt Dark",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-ghimlyt-dark",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
