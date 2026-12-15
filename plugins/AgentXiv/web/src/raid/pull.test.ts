@@ -114,7 +114,7 @@ void test("an enemy to target can be the mechanic", () => {
   assert.equal(pull.active?.cardId, "heart-dps-check");
 });
 
-void test("a cast is found by its number, then its cast bar, then its name in the card's words", () => {
+void test("a cast is found by its number, then its cast bar, then the card's own name", () => {
   const wall = readBoss("amdapor-keep", 1);
   assert.equal(findCard(wall, { action: "", actionId: 1046 })?.id, "demon-wall-liquefy-repel");
   assert.equal(
@@ -126,6 +126,32 @@ void test("a cast is found by its number, then its cast bar, then its name in th
   for (const action of ["Biting Halberd", "Ciclicle"])
     assert.ok(findCard(zurvan, { action, actionId: 1 }), action);
   assert.equal(findCard(zurvan, { action: "Attack", actionId: 1 }), undefined);
+});
+
+void test("a card that knows its casts isn't found by others that its words name", () => {
+  const card = (mechanicName: string, see: string, castActionIds?: number[]) => ({
+    ...readBoss("amdapor-keep", 1).cards[0],
+    castActionIds,
+    castBar: undefined,
+    glance: undefined,
+    id: mechanicName,
+    mechanicName,
+    see,
+  });
+  const boss = {
+    ...readBoss("amdapor-keep", 1),
+    cards: [
+      card("Galloping Thunder", "Thunder in lines, then Earthquake", [10]),
+      card("Dark II / Soul Douse", "A cone", [11]),
+      card("Puddles", "Frost Bite leaves ice"),
+    ],
+  };
+  const find = (action: string) => findCard(boss, { action, actionId: 1 })?.id;
+  assert.equal(find("Thunder"), undefined);
+  assert.equal(find("Earthquake"), undefined);
+  assert.equal(find("Galloping Thunder"), "Galloping Thunder");
+  assert.equal(find("Soul Douse"), "Dark II / Soul Douse");
+  assert.equal(find("Frost Bite"), "Puddles");
 });
 
 void test("the cast says which version of a mechanic it is", () => {

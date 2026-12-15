@@ -38,7 +38,7 @@ export type Message = {
   parts: MessagePart[];
   createdAt: string;
   /** Only answers have the rest. */
-  state?: "running" | "done" | "stopped" | "failed";
+  state?: "running" | "done" | "steered" | "stopped" | "failed";
   finishedAt?: string;
   problem?: Problem;
   /** The pages that the answer is based on. */

@@ -57,39 +57,48 @@ export const newPull = (bossId: string, before: readonly string[] = []): Pull =>
 export const isNews = (active: Active, at: number) =>
   active.action !== undefined || at - active.startedAt < NEWS_MS;
 
+const abilitiesOf = ({ castBar }: GuideCard) =>
+  castBar
+    ? [
+        castBar.abilityName,
+        ...(castBar.alternateAbilityNames ?? []),
+        ...(castBar.followupAbilityNames ?? []),
+      ]
+    : [];
+
+const actionsOf = (card: GuideCard) => [
+  ...(("castActionIds" in card && card.castActionIds) || []),
+  ...(card.glance?.cases?.flatMap((version) => version.casts) ?? []),
+];
+
+/** As a name, with its capitals, so that "Fire" isn't found in "fire". Most names of one short word are just words. */
+function isNamedIn(text: string, action: string) {
+  const at = action.length > 3 ? text.indexOf(action) : -1;
+  return at >= 0 && !/\w/.test(text[at - 1] ?? "") && !/\w/.test(text[at + action.length] ?? "");
+}
+
 /**
- * The card a cast belongs to. Not every card has the numbers of its actions, so after those come the name of its
- * cast bar and then the name in its own words.
+ * The card a cast belongs to: by the number of its action, then the name of its cast bar, then the card's own name.
+ * Many cards have neither number nor cast bar. Those also count when the cast is named in what the player sees. The
+ * others don't, because they name casts that aren't theirs, and a wrong card is worse than none.
  */
 export function findCard(boss: GuideSection, cast: Pick<Cast, "action" | "actionId">) {
   const name = normalize(cast.action);
-  const isSaid = (card: GuideCard) => {
-    const words = [
-      "mechanicName" in card ? card.mechanicName : undefined,
-      card.see,
-      card.command,
-      card.detail,
-    ].join(" | ");
-    // As a name, with its capitals, so that "Fire" isn't found in "fire". Most names of one short word are just words.
-    const at = cast.action.length > 3 ? words.indexOf(cast.action) : -1;
-    return (
-      at >= 0 && !/\w/.test(words[at - 1] ?? "") && !/\w/.test(words[at + cast.action.length] ?? "")
-    );
-  };
+  const byNumber = boss.cards.find((card) => actionsOf(card).includes(cast.actionId));
+  if (byNumber || name === "") return byNumber;
   return (
+    boss.cards.find((card) =>
+      abilitiesOf(card).some((ability) => ability && normalize(ability) === name),
+    ) ??
+    boss.cards.find((card) => {
+      const own = ("mechanicName" in card && card.mechanicName) || "";
+      // "Dark II / Soul Douse" is one card for both.
+      return [own, ...own.split(/[/→+]/)].some((part) => normalize(part) === name);
+    }) ??
     boss.cards.find(
       (card) =>
-        ("castActionIds" in card && card.castActionIds?.includes(cast.actionId)) ||
-        card.glance?.cases?.some((version) => version.casts.includes(cast.actionId)),
-    ) ??
-    boss.cards.find((card) =>
-      [
-        card.castBar?.abilityName,
-        ...(card.castBar?.alternateAbilityNames ?? []),
-        ...(card.castBar?.followupAbilityNames ?? []),
-      ].some((ability) => ability && normalize(ability) === name),
-    ) ??
-    boss.cards.find(isSaid)
+        actionsOf(card).length === 0 && !card.castBar && isNamedIn(card.see ?? "", cast.action),
+    )
   );
 }
 
