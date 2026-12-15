@@ -49,6 +49,18 @@ void test("every sentence of a guide fits on the Sign and the Poster", () => {
   assert.deepEqual(long, []);
 });
 
+void test("a cast is on one card of its boss, because only the first one is shown", () => {
+  const twice = bosses.flatMap((section) => {
+    const casts = section.cards.flatMap((card) =>
+      "castActionIds" in card ? (card.castActionIds ?? []) : [],
+    );
+    return casts
+      .filter((cast, index) => casts.indexOf(cast) !== index)
+      .map((cast) => `${section.name}: ${cast}`);
+  });
+  assert.deepEqual(twice, []);
+});
+
 void test("every sentence is one, and an order isn't two", () => {
   const odd = bosses.flatMap((section) =>
     section.cards
