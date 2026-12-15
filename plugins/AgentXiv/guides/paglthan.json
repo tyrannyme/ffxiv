@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -61,6 +62,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "bossmod"]
+            },
+            "glance": {
+              "see": "A big lightning circle follows each of you.",
+              "do": "Bring it to a rod that isn’t glowing.",
+              "say": "The rod takes it over. Then run back to the middle, away from the blast. If you keep the circle, the next hit on everyone hurts you far more."
             }
           },
           {
@@ -83,6 +89,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "bossmod"]
+            },
+            "glance": {
+              "see": "A wide cone appears in front of him.",
+              "do": "Go to his side.",
+              "say": "Not behind him: his tail hits there right after, and you can’t get out in time.",
+              "roles": {
+                "tank": {
+                  "do": "Face him to the edge, stand at his side.",
+                  "say": "With his face and tail both near the edge, the two cones cover less of the floor. The tail hits right after the front."
+                }
+              }
             }
           }
         ]
@@ -97,8 +114,8 @@
           "enterWhen": [
             {
               "type": "target",
-              "names": ["Magitek Core"],
-              "nameIds": [10076]
+              "names": ["Magitek Core", "telotek predator"],
+              "nameIds": [10076, 10070]
             }
           ]
         },
@@ -117,6 +134,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "bossmod"]
+            },
+            "glance": {
+              "see": "Two of the three cannons on the wall glow blue.",
+              "do": "Stand in the lane of the dark cannon.",
+              "say": "The glowing ones fire straight across the arena. When a group of enemies is dead, step on the glowing pad and hit the Core as hard as you can."
             }
           },
           {
@@ -138,6 +160,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "bossmod"]
+            },
+            "glance": {
+              "see": "A push marker appears in the middle.",
+              "do": "Get pushed along the dark cannon’s lane.",
+              "say": "Stand close to the marker. It throws you 10 yalms, and that must not end in front of a glowing cannon. Arm’s Length or Surecast stop it."
             }
           }
         ]
@@ -159,6 +186,32 @@
         },
         "cards": [
           {
+            "id": "lunar-bahamut-akh-morn",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Akh Morn",
+            "command": "Stack together and stay until the fourth hit.",
+            "see": "A stack marker appears over one player",
+            "detail": "It hits four times in a row. If people leave after the first hit, the others take the rest alone.",
+            "cues": ["stack"],
+            "castActionIds": [23381],
+            "castBar": {
+              "abilityName": "Akh Morn",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A stack marker appears over one of you.",
+              "do": "Stand together and stay there.",
+              "say": "It hits four times in a row. If you leave after the first one, the others have to take the rest without you."
+            }
+          },
+          {
             "id": "lunar-bahamut-twisted-scream-nails",
             "type": "lead",
             "placement": "lead",
@@ -177,6 +230,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "bossmod"]
+            },
+            "glance": {
+              "see": "He screams, and nails drop one group after another.",
+              "do": "Stand by the last nails to land.",
+              "say": "They blow up in the order they landed, in big circles. When the first ones are gone, run to where they were."
+            }
+          },
+          {
+            "id": "lunar-bahamut-megaflare-dive",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Megaflare Dive",
+            "command": "Leave his line and go where nails have already burst.",
+            "see": "Bahamut is gone to one edge and a wide line runs across the arena",
+            "detail": "Twisted Scream comes just before it, so the floor beside his line is full of nails. They burst at about the same time as the dive.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [23378],
+            "castBar": {
+              "abilityName": "Megaflare Dive",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He goes to one edge, and a wide line crosses the arena.",
+              "do": "Off the line, and away from the nails.",
+              "say": "The nails beside the line burst just before he comes. Go where nails have already blown up, not next to fresh ones."
             }
           },
           {
@@ -186,14 +270,31 @@
             "mechanicName": "Lunar Flare",
             "command": "Take the center or edge safe pocket",
             "see": "Purple circles shrink, revealing either a center or edge safe area",
-            "detail": "If an AoE covers the center, use the exposed edge pocket; otherwise the center is safe. Do not commit until the shrinking pattern is clear.",
+            "detail": "Five big circles leave the edge safe, in the gaps between them. When there are small circles among the big ones, the center is safe. Do not commit until the shrinking pattern is clear.",
             "cues": ["sequence"],
-            "castActionIds": [23370, 23371],
+            "castActionIds": [23369, 23370, 23371],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "bossmod"]
+            },
+            "castBar": {
+              "abilityName": "Lunar Flare",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "Purple circles cover the floor and shrink.",
+              "do": "Only big ones: edge. With small: middle.",
+              "say": "Wait until you see the pattern. With small circles among them, only the middle is safe. With big ones alone, stand at the edge between two of them.",
+              "cases": [
+                {
+                  "casts": [23371],
+                  "see": "There are small circles among the big ones.",
+                  "do": "Go to the middle.",
+                  "say": "The middle is the one spot that stays free, and everything else blows up."
+                }
+              ]
             }
           },
           {
@@ -211,6 +312,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "bossmod"]
+            },
+            "glance": {
+              "see": "A cross appears on one or more of you.",
+              "do": "Marked? To the edge, then move away.",
+              "say": "When his cast ends, the cross stays where you were and hits again and again. Everyone else: keep off it."
             }
           }
         ]
@@ -220,10 +326,10 @@
       {
         "id": "cgwiki",
         "title": "Paglth'an",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Paglth%27an",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Paglth%27an?oldid=1489148",
         "kind": "wiki",
-        "revision": "current page crawled 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1489148",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -232,7 +338,7 @@
         "kind": "article",
         "author": "Thonky",
         "revision": "page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "prima",
@@ -245,12 +351,21 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Paglth'an modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Shadowbringers/Dungeon/D13Paglthan",
+        "title": "BossMod: Paglth'an",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Dungeon/D13Paglthan",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Paglth'an",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/dungeon/paglthan.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

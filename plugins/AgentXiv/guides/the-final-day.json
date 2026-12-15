@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -88,7 +89,7 @@
             "see": "Two planets circle the arena after the raidwide",
             "detail": "The planets collide at the slow planet's location and leave a huge blast there. The arena edge is lethal, so move early rather than reacting to the final marker.",
             "cues": ["proximity", "raidwide"],
-            "castActionIds": [26156],
+            "castActionIds": [26156, 26158],
             "castBar": {
               "abilityName": "Elegeia",
               "alternateAbilityNames": ["Elegeia Unforgotten"],
@@ -99,6 +100,53 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "gamerguides"]
+            },
+            "glance": {
+              "see": "Two planets fly around the edge.",
+              "do": "Go to the side away from the slow one.",
+              "say": "The fast planet hits the slow one, and the blast covers most of the floor. Watch your step: if you fall off, you’re dead."
+            }
+          },
+          {
+            "id": "unforgotten-fatalism-replay",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Elegeia Unforgotten → Fatalism",
+            "command": "Remember where the planets hit; it blows up there again.",
+            "see": "The planets crash, then time runs backward and stops",
+            "detail": "The frozen crash explodes a second time at the same spot after Fatalism, before the planets meet again. With two recorded crashes they go off in the order you saw them. Galaxias can come in between, so get pushed away from the spot.",
+            "cues": ["sequence"],
+            "castActionIds": [26242, 26162, 26171],
+            "castBar": {
+              "abilityName": "Elegeia Unforgotten",
+              "alternateAbilityNames": ["Fatalism"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Planets crash, then time runs backward.",
+              "do": "Remember where they crashed.",
+              "say": "It blows up there a second time, and the blast covers most of the floor. With two crashes, the first one also goes off first.",
+              "cases": [
+                {
+                  "casts": [26242],
+                  "see": "She casts Elegeia Unforgotten.",
+                  "do": "Dodge the planets. Remember the spot.",
+                  "say": "Go to the side away from the slow planet. Time then runs back, and it blows up at that same spot again."
+                },
+                {
+                  "casts": [26162, 26171],
+                  "see": "The frozen planets fly backward.",
+                  "do": "Go opposite the first crash.",
+                  "say": "It blows up at the old spot now, before the planets meet. If there were two, cross over after the first. A push from the middle can come too."
+                }
+              ]
             }
           },
           {
@@ -110,7 +158,7 @@
             "see": "A meteor lands in the arena center",
             "detail": "The push comes from the center and can throw you off. Arm's Length or Surecast also works.",
             "cues": ["knockback"],
-            "castActionIds": [27753],
+            "castActionIds": [27753, 27754],
             "castBar": {
               "abilityName": "Galaxias",
               "sourceIds": ["cgwiki", "thonky", "gamerguides"]
@@ -120,6 +168,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "gamerguides"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A meteor comes down in the middle.",
+              "do": "Stand close to the middle.",
+              "say": "It pushes everyone far outward. From the edge you fall off and die. If a planet is about to blow up too, get pushed away from that side."
             }
           },
           {
@@ -129,9 +183,9 @@
             "mechanicName": "Elenchos",
             "command": "Purple mouth: sides. Purple tears: center.",
             "see": "The Endsinger's mouth glows or purple tears run from her eyes",
-            "detail": "A glowing mouth fires the middle lane; tears fire the two outer lanes.",
+            "detail": "A glowing mouth fires the middle lane; tears fire the two outer lanes. After Aporrhoia, four heads at the edge each fire one narrow line: stand between them.",
             "cues": ["lane"],
-            "castActionIds": [26174],
+            "castActionIds": [26180, 26178, 26179, 26173, 26174],
             "castBar": {
               "abilityName": "Elenchos",
               "sourceIds": ["cgwiki", "thonky", "gamerguides"]
@@ -141,6 +195,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "gamerguides"]
+            },
+            "glance": {
+              "see": "Her mouth glows, or purple tears run down.",
+              "do": "Mouth: to a side. Tears: to the middle.",
+              "say": "The mouth fires through the middle, the tears fire along both sides. It hits right when the cast ends.",
+              "cases": [
+                {
+                  "casts": [26180],
+                  "see": "Her mouth glows purple.",
+                  "do": "Go to a side.",
+                  "say": "A wide beam goes right through the middle."
+                },
+                {
+                  "casts": [26178, 26179],
+                  "see": "Purple tears run from her eyes.",
+                  "do": "Go to the middle.",
+                  "say": "Two beams go along the left and the right side. Only the strip in the middle is safe."
+                },
+                {
+                  "casts": [26173, 26174],
+                  "see": "Four heads appear at the edge.",
+                  "do": "Stand between two heads.",
+                  "say": "Each head fires a line straight ahead. Later she fires her own beam right after, so check her face again."
+                }
+              ]
             }
           },
           {
@@ -152,7 +231,7 @@
             "see": "Planets tether to marked impact points during Kakodaimon",
             "detail": "Each rainbow tether marks where its planet will land. Keep moving to the opposite end as the sequence repeats.",
             "cues": ["sequence", "proximity"],
-            "castActionIds": [26198],
+            "castActionIds": [26198, 26199],
             "castBar": {
               "abilityName": "Meteor Radiant",
               "sourceIds": ["thonky", "gamerguides"]
@@ -162,6 +241,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "gamerguides"]
+            },
+            "glance": {
+              "see": "Colourful lines run from planets to the floor.",
+              "do": "Run to the side opposite the line’s end.",
+              "say": "The planet lands where its line ends, and the next ones follow quickly. Kill Kakodaimon before the Despair gauge is full, or everyone dies."
             }
           },
           {
@@ -177,12 +261,36 @@
               "tank": "Use Limit Break 3 around five seconds remaining.",
               "healer": "Top and shield the party before the countdown ends."
             },
-            "castActionIds": [27481],
+            "castActionIds": [27481, 27483],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "gamerguides"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A huge planet and a countdown.",
+              "do": "Heal up. A tank uses the limit break.",
+              "say": "Without a tank’s limit break everyone dies. It only lasts eight seconds, so it has to come at about five seconds.",
+              "roles": {
+                "tank": {
+                  "do": "Limit break at five seconds left.",
+                  "say": "It’s the full limit break, with all three bars. It only lasts eight seconds, and without it everyone dies. Agree on which tank does it."
+                },
+                "healer": {
+                  "do": "Heal everyone to full, then shield.",
+                  "say": "The hit is still big behind the tank’s limit break. Without that limit break everyone dies."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [27483],
+                  "see": "She turns back time for a second planet.",
+                  "do": "Nothing to do. Watch.",
+                  "say": "There is no limit break for this one. It belongs to the story, and the fight goes on after the scene."
+                }
+              ]
             }
           },
           {
@@ -190,11 +298,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Ekstasis",
-            "command": "Take an outer cardinal safe spot.",
+            "command": "Go to the edge, between two of the heads.",
             "see": "Five puddles become heads and their dark pools expand",
-            "detail": "The growing pools leave only small cardinal spaces at the edge.",
+            "detail": "The growing pools leave only small spaces at the edge, in the gaps between the outer heads.",
             "cues": ["sequence"],
-            "castActionIds": [26181],
+            "castActionIds": [26181, 26182],
             "castBar": {
               "abilityName": "Ekstasis",
               "sourceIds": ["cgwiki", "thonky", "gamerguides"]
@@ -204,6 +312,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "gamerguides"]
+            },
+            "glance": {
+              "see": "Five puddles turn into heads.",
+              "do": "Go to the edge, between two heads.",
+              "say": "Dark pools grow out of the heads until only four small gaps at the edge are left. Go early, and don’t step off."
             }
           }
         ]
@@ -213,9 +326,10 @@
       {
         "id": "cgwiki",
         "title": "The Final Day",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Final_Day",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Final_Day?oldid=1439295",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1439295"
       },
       {
         "id": "thonky",
@@ -223,7 +337,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-final-day",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamerguides",
@@ -240,6 +354,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Final Day",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Trial/T03Endsinger.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Final Day",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/endsinger.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

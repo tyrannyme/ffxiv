@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,6 +52,21 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "The tank runs through several packs at once.",
+              "do": "Use cooldowns from the first hit.",
+              "say": "These packs hit very hard together. If the group isn’t ready for it, pull fewer of them.",
+              "roles": {
+                "tank": {
+                  "do": "Use a cooldown before you stop running.",
+                  "say": "The packs hit hardest while you gather them. When one cooldown runs out, use the next."
+                },
+                "healer": {
+                  "do": "Keep healing the tank all the way.",
+                  "say": "One big heal at the start isn’t enough. The damage goes on until the packs are dead."
+                }
+              }
             }
           }
         ]
@@ -77,8 +93,8 @@
             "placement": "lead",
             "mechanicName": "Typhoon Wing",
             "command": "Stand along a triangle edge; avoid the wind orbs.",
-            "see": "Three bright green points form a triangle under the airborne boss",
-            "detail": "The points fire long cones, so the triangle sides are safe. Later casts add a large circle at the boss and wind-orb circles in those safe sections; choose a triangle edge clear of every circle.",
+            "see": "Three bright green points form a triangle around the boss",
+            "detail": "The points fire long cones, so the triangle sides are safe. Later casts add a large circle at the boss and one at each wind orb near the edge; choose a triangle side clear of every circle.",
             "cues": ["sequence", "cleave"],
             "castActionIds": [15614, 15615, 15616, 15617, 15618, 17153],
             "castBar": {
@@ -90,6 +106,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Three green points make a triangle around the boss.",
+              "do": "Stand between two green points.",
+              "say": "A wide cone shoots out from each point. The sides of the triangle are safe.",
+              "cases": [
+                {
+                  "casts": [15617, 15618, 17153],
+                  "see": "The green triangle again, with wind orbs at the edge.",
+                  "do": "Between two points, away from the boss.",
+                  "say": "The boss and every wind orb blow up in a big circle too. Pick a side of the triangle that no circle covers."
+                }
+              ]
             }
           },
           {
@@ -98,8 +127,8 @@
             "placement": "support",
             "mechanicName": "Lumen Infinitum",
             "command": "Leave the boss's face before the laser fires.",
-            "see": "The boss rises and turns toward a player while casting",
-            "detail": "This line has no ground marker and is wider than it first appears.",
+            "see": "The boss turns toward a player while casting",
+            "detail": "A long line shoots out in front of the boss, and nothing on the floor marks it.",
             "cues": ["lane"],
             "castActionIds": [16818],
             "castBar": {
@@ -111,6 +140,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss turns to one of you and starts a cast.",
+              "do": "Get away from its face.",
+              "say": "A long line shoots out in front of it, and nothing on the floor shows it."
             }
           }
         ]
@@ -150,6 +184,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "The faces on its 3 by 3 pattern light up.",
+              "do": "Stand on a tile without a face.",
+              "say": "The floor copies the pattern, and every tile with a face blows up. When bright spheres are out, keep out of their rings too.",
+              "cases": [
+                {
+                  "casts": [16988],
+                  "see": "The lit faces make a plus.",
+                  "do": "Go to a corner tile.",
+                  "say": "The middle and the four tiles next to it blow up. If bright spheres are out, keep out of their rings too."
+                },
+                {
+                  "casts": [16989],
+                  "see": "The lit faces make an X.",
+                  "do": "Stand in the middle of one side.",
+                  "say": "The middle and all four corners blow up. If bright spheres are out, keep out of their rings too."
+                }
+              ]
             }
           },
           {
@@ -171,6 +224,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A circle on the floor, and an orb falls into it.",
+              "do": "One of you stands in the circle.",
+              "say": "If nobody is in it when the orb lands, everyone gets hurt and takes more damage for a while. A second circle follows a few seconds later."
             }
           }
         ]
@@ -200,7 +258,7 @@
             "see": "Four clones appear, but one has glowing rings around its weapon",
             "detail": "The glowing clone's Divine Diminuendo is paired with rings. Stand just outside its initial circle to land in the gap before the inner ring; then re-check the glowing clone for the following line pattern.",
             "cues": ["donut", "sequence"],
-            "castActionIds": [15645, 15640, 15641, 15649],
+            "castActionIds": [15645, 15638, 15640, 15641, 15649],
             "castBar": {
               "abilityName": "Feather Marionette",
               "followupAbilityNames": ["Divine Diminuendo"],
@@ -211,6 +269,51 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Four copies of her appear. One has glowing rings.",
+              "do": "Go to the one with the glowing rings.",
+              "say": "Her attack leaves one narrow safe gap: right outside the circle around her.",
+              "cases": [
+                {
+                  "casts": [15638],
+                  "see": "A circle appears around her, and she has no rings yet.",
+                  "do": "Step out of the circle.",
+                  "say": "Later she gets glowing rings. From then on, stay right at the edge of this circle instead of running far."
+                },
+                {
+                  "casts": [15640, 15641, 15649],
+                  "see": "A circle appears around the one with the rings.",
+                  "do": "Stand right outside her circle.",
+                  "say": "Two big rings burst further out. The gap between the circle and the first ring is narrow, so don’t run far."
+                }
+              ]
+            }
+          },
+          {
+            "id": "obscenity-conviction-marcato",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Conviction Marcato",
+            "command": "Get behind her, between the lines of the X.",
+            "see": "The boss casts with glowing rings around her",
+            "detail": "The line in front of her is marked, but the rings fire four more in an X that nothing marks. Behind her is the gap between two of them. When the copies are out, they add marked lines of their own.",
+            "cues": ["lane"],
+            "castActionIds": [15642, 15648],
+            "castBar": {
+              "abilityName": "Conviction Marcato",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "She casts Conviction Marcato with rings around her.",
+              "do": "Get behind her, clear of the diagonals.",
+              "say": "The rings shoot an X that nothing on the floor shows. If her copies are out too, they add lines that you can see. Keep off those as well."
             }
           },
           {
@@ -233,6 +336,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Orbs in a row, and a ring in front of each one.",
+              "do": "Start at the ring furthest from its orb.",
+              "say": "That lane fires last, and nothing marks the lines. When the lane next to you has fired, step into it. Don’t touch the orbs."
             }
           }
         ]
@@ -250,9 +358,10 @@
       {
         "id": "cgwiki",
         "title": "Mt. Gulg",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Mt._Gulg",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Mt._Gulg?oldid=1599483",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599483"
       },
       {
         "id": "thonky",
@@ -260,16 +369,25 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/mt-gulg",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Mt. Gulg modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Shadowbringers/Dungeon/D05MtGulg",
+        "title": "BossMod: Mt. Gulg",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Dungeon/D05MtGulg",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Mt. Gulg",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/dungeon/mt_gulg.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

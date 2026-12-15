@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,7 +52,7 @@
             "see": "Abyssal Nox drops the party to 1 HP; light rays mark circles",
             "detail": "The Doom is removed only at full HP. Avoid the large circles at the ends of the light rays while the party is healed.",
             "cues": ["raidwide", "sequence"],
-            "castActionIds": [35575],
+            "castActionIds": [35575, 35578],
             "castBar": {
               "abilityName": "Abyssal Nox",
               "sourceIds": ["consolegameswiki", "thonky", "game-data"]
@@ -61,6 +62,52 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Everyone drops to 1 HP, with Doom.",
+              "do": "Get healed to full, right now.",
+              "say": "Doom kills you in ten seconds unless your health is full. Meanwhile walk away from the circles where the rays of light end.",
+              "roles": {
+                "healer": {
+                  "do": "Heal everyone to full at once.",
+                  "say": "Doom kills in ten seconds and only goes away at full health. Then get away from the circles where the rays of light end."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [35578],
+                  "see": "Rays of light end in big glowing circles.",
+                  "do": "Get away from the glowing circles.",
+                  "say": "They blow up wide. Find a side where no ray went, and stay in reach of the healers until your Doom is gone."
+                }
+              ]
+            }
+          },
+          {
+            "id": "zeromus-sable-thread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sable Thread",
+            "command": "Line up with the marked player until the last hit.",
+            "see": "A wide line points from Zeromus at one player",
+            "detail": "The line is shared and hits again and again for about six seconds. Everyone stays in it until it stops, so the same few players don't take it all.",
+            "cues": ["line-stack"],
+            "castActionIds": [35566],
+            "castBar": {
+              "abilityName": "Sable Thread",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "A wide line points at one player.",
+              "do": "Everyone into the line.",
+              "say": "The hits are shared, and there are at least five of them. Stay in until it stops."
             }
           },
           {
@@ -72,7 +119,7 @@
             "see": "Curved claws point out the perpendicular line attacks",
             "detail": "Read the claw directions, not a fixed compass position. The safe triangles are at the arena edge and this also overlaps Void Bio later.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [35579, 35582],
+            "castActionIds": [35579, 35582, 35607],
             "castBar": {
               "abilityName": "Visceral Whirl",
               "sourceIds": ["consolegameswiki", "thonky", "game-data"]
@@ -82,6 +129,72 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "The claws bend over the floor.",
+              "do": "Run into a small safe corner.",
+              "say": "The claws cut up everything else. After Big Bang a countdown also ends here: get there early, then stop moving and attacking.",
+              "cases": [
+                {
+                  "casts": [35579],
+                  "see": "The claws bend over the floor.",
+                  "do": "Go to the northeast or southwest corner.",
+                  "say": "The claws cut up everything else. If you have a countdown, get there early, then stop moving and attacking when it ends."
+                },
+                {
+                  "casts": [35582],
+                  "see": "The claws bend over the floor.",
+                  "do": "Go to the northwest or southeast corner.",
+                  "say": "The claws cut up everything else. If you have a countdown, get there early, then stop moving and attacking when it ends."
+                },
+                {
+                  "casts": [35607],
+                  "see": "A row of poison bubbles appears in the north.",
+                  "do": "Slip through the gaps between bubbles.",
+                  "say": "Touching one poisons you for a long time. The claws come while they still float south, so watch both."
+                }
+              ]
+            }
+          },
+          {
+            "id": "zeromus-flare-tower",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Flare → Nox",
+            "command": "All stand in the tower, then get out at once.",
+            "see": "A tower with a stack marker appears",
+            "detail": "The whole party shares the tower. The fire stays there and keeps hitting, then shoots lines. Two marked players get chased by big circles, so they run away from the others.",
+            "cues": ["stack", "sequence"],
+            "castActionIds": [35602, 35603, 35605, 35606, 36135, 36137],
+            "castBar": {
+              "abilityName": "Flare",
+              "alternateAbilityNames": ["Nox"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "A tower appears on the floor.",
+              "do": "Everyone stand in it, then get out.",
+              "say": "The party shares the hit. A ball of fire stays there and keeps burning, so leave right after.",
+              "cases": [
+                {
+                  "casts": [35605, 35606],
+                  "see": "Lines of fire point out of the fireball.",
+                  "do": "Get off the lines of fire.",
+                  "say": "The fireball shoots along them. Don’t go back into the tower, because it still burns."
+                },
+                {
+                  "casts": [36135, 36137],
+                  "see": "Two players get a marker over their head.",
+                  "do": "If it’s you, run away from everyone.",
+                  "say": "A big circle follows you for three hits. Go to an edge, then keep walking. If it isn’t you, stay away from those two."
+                }
+              ]
             }
           },
           {
@@ -93,7 +206,7 @@
             "see": "Acceleration Bomb expires during the next Visceral Whirl",
             "detail": "Do not move or attack as the countdown expires. The following stack marker resolves before the personal spread markers.",
             "cues": ["sequence", "stack"],
-            "castActionIds": [35587],
+            "castActionIds": [35587, 35589],
             "castBar": {
               "abilityName": "Big Bang",
               "sourceIds": ["consolegameswiki", "game-data"]
@@ -103,6 +216,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "Big Bang, with circles all over the floor.",
+              "do": "Dodge now. Later stop, stack, spread.",
+              "say": "You get a countdown: don’t move or attack when it ends, during the claws. After that stack up, and five seconds later spread out."
             }
           },
           {
@@ -112,13 +230,33 @@
             "mechanicName": "Meteor Impact",
             "command": "Spread out and stretch your tether fully",
             "see": "The center meteor tethers every player with a blue line",
-            "detail": "Keep the tethers separate. A short, spiky tether kills its player; after Void Meteor, keep your line off the cracked meteors too.",
+            "detail": "Keep the tethers separate. A short, spiky tether hits far harder; after Void Meteor, keep your line off the cracked meteors too, because a hit one explodes on everyone.",
             "cues": ["spread", "proximity"],
+            "castActionIds": [35595, 35596, 35601, 36147],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "A meteor ties a line to everyone.",
+              "do": "Run out until your line isn’t spiky.",
+              "say": "A short line hits much harder. Keep away from the others’ lines, and don’t let yours cross a cracked meteor, or it explodes on everyone.",
+              "cases": [
+                {
+                  "casts": [35596, 35601],
+                  "see": "Four meteors fall near the corners.",
+                  "do": "Go to the middle.",
+                  "say": "They hurt less the farther away you are. The lines come right after, so be ready to run out between the cracked meteors."
+                },
+                {
+                  "casts": [36147],
+                  "see": "Circles appear around the cracked meteors.",
+                  "do": "Get away from the cracked meteors.",
+                  "say": "Each of them explodes in a big circle. The middle between them is a good place to wait."
+                }
+              ]
             }
           },
           {
@@ -130,11 +268,37 @@
             "see": "Arrowed line telegraph rotates while a corner orb expands",
             "detail": "Follow behind the line as it turns, then pass through the opening to the corner away from the black hole. Contact with the orb is lethal.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [36133, 36134, 35571, 35572, 35573, 35910],
+            "castBar": {
+              "abilityName": "Black Hole",
+              "alternateAbilityNames": ["Fractured Eventide"],
+              "sourceIds": ["game-data"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A black orb in a corner, and a line with arrows.",
+              "do": "Get behind the line and follow it.",
+              "say": "The orb grows until it covers most of the floor, and touching it kills you. Follow the turning line to the far corner.",
+              "cases": [
+                {
+                  "casts": [35571, 35573],
+                  "see": "The line starts in the east, arrows point west.",
+                  "do": "Start northeast, end northwest.",
+                  "say": "Stay right behind the turning line. The black orb grows behind you, and touching it kills you."
+                },
+                {
+                  "casts": [35572, 35910],
+                  "see": "The line starts in the west, arrows point east.",
+                  "do": "Start northwest, end northeast.",
+                  "say": "Stay right behind the turning line. The black orb grows behind you, and touching it kills you."
+                }
+              ]
             }
           },
           {
@@ -146,11 +310,29 @@
             "see": "Zeromus tethers a white crack as every player is marked",
             "detail": "The crack marks the broad line attack. Each player then drops a persistent circle, so do not place yours under the group.",
             "cues": ["lane", "spread"],
+            "castActionIds": [36089, 35637, 35619],
+            "castBar": {
+              "abilityName": "Flow of the Abyss",
+              "sourceIds": ["game-data"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "A white crack gets tied to Zeromus.",
+              "do": "Get out of the crack’s line. Spread out.",
+              "say": "The crack shoots a very wide line across the floor. Everyone also drops a circle that keeps hitting, so walk out of yours.",
+              "cases": [
+                {
+                  "casts": [35619],
+                  "see": "A circle appears under everyone.",
+                  "do": "Walk out of the circles.",
+                  "say": "They stay and hit again and again. Don’t walk into the wide line from the crack."
+                }
+              ]
             }
           },
           {
@@ -162,11 +344,21 @@
             "see": "Five cone telegraphs appear in a non-overlapping sequence",
             "detail": "Each resolved cone becomes safe for the next hit. Move sideways into the neighboring cleared wedge rather than crossing later telegraphs.",
             "cues": ["cleave", "sequence"],
+            "castActionIds": [35622, 35628, 35629, 35630, 35631, 35632],
+            "castBar": {
+              "abilityName": "Chasmic Nails",
+              "sourceIds": ["game-data"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "Five cones show up one after the other.",
+              "do": "Remember the first. Step in there.",
+              "say": "Stand next to the cone that showed first, and go into it as soon as it has hit. The others follow very fast."
             }
           }
         ]
@@ -176,16 +368,17 @@
       {
         "id": "consolegameswiki",
         "title": "The Abyssal Fracture",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Abyssal_Fracture",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Abyssal_Fracture?oldid=1536654",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1536654"
       },
       {
         "id": "thonky",
         "title": "The Abyssal Fracture - Trial Guide",
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-abyssal-fracture",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -194,6 +387,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Abyssal Fracture",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Trial/T07Zeromus.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Abyssal Fracture",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/zeromus.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

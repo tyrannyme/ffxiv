@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -47,15 +48,51 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Orb roulette",
-            "command": "Wait for the final stop, then leave the pointed sector.",
+            "command": "Stand in a gap between the orb circles that the arrow won’t end on.",
             "see": "Orbs ring the arena as the center arrow spins and slips",
-            "detail": "The first apparent stop is a feint. Track the arrow through its extra slips, then stand beside the sector it finally points toward; that narrow sector is hit while the other orbs explode.",
+            "detail": "The circles around the orbs leave three gaps, and the arrow ends on one of them. Its first stop is a feint: it slips on to the next gap. You can still change gaps while it slips. The orbs explode at the same time as the cone, so never just step to the side of it.",
             "cues": ["sequence", "lane"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "castActionIds": [20005],
+            "castBar": {
+              "abilityName": "Scrutiny",
+              "sourceIds": ["cactbot", "bossmod"]
+            },
+            "glance": {
+              "see": "Orbs around the arena, and an arrow spins in the middle.",
+              "do": "Stand in a gap the arrow won’t end on.",
+              "say": "Three gaps between the orbs are safe until the arrow picks one. Where it first stops is a trick: it slips on to the next gap. Change gaps early."
+            }
+          },
+          {
+            "id": "unknown-ectoplasmic-ray",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ectoplasmic Ray",
+            "command": "Line up with the marked player and share the hit.",
+            "see": "A line marker points from the boss at one player",
+            "detail": "The line is meant for the whole group. It can come while Scrutiny is still spinning, so share it first and then look for your gap.",
+            "cues": ["line-stack"],
+            "castActionIds": [19321, 19322],
+            "castBar": {
+              "abilityName": "Ectoplasmic Ray",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A line marker points from the boss at one of you.",
+              "do": "Get into the line with everyone.",
+              "say": "You share the hit. If the arrow is spinning at the same time, share the line first and then go to your gap between the orbs."
             }
           }
         ]
@@ -90,6 +127,105 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "bossmod"]
+            },
+            "castActionIds": [19289, 19290],
+            "castBar": {
+              "abilityName": "Terrible Hammer",
+              "alternateAbilityNames": ["Terrible Blade"],
+              "sourceIds": ["bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Hammers mark some tiles, then blades the rest, or reversed.",
+              "do": "Stand on the marks that came second.",
+              "say": "The first marks blow up first. Step onto a blown tile right after. A hit throws you up, and you can land on the next blast and die."
+            }
+          },
+          {
+            "id": "kyklops-swing-cyclone-swipe",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "2000-mina Swing / Eye of the Cyclone",
+            "command": "Swing: get out. Cyclone: get in. Swipe: get behind.",
+            "see": "Kyklops starts one of three casts, and the floor is marked only at the very end",
+            "detail": "Read the name in the cast bar. The first time tiles are marked, one of these also comes just before they blow up, so answer it without leaving the tiles that blow up second.",
+            "cues": ["cleave", "donut"],
+            "castActionIds": [19285, 19287, 19284],
+            "castBar": {
+              "abilityName": "2000-mina swing",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Kyklops casts Swing, Swipe or Eye of the Cyclone.",
+              "do": "Swing: out. Cyclone: in. Swipe: behind.",
+              "say": "The floor shows the danger only at the very end, so go by the name of the cast. If tiles are marked, stay on the ones that blow up second.",
+              "cases": [
+                {
+                  "casts": [19285],
+                  "see": "Kyklops casts 2000-mina Swing.",
+                  "do": "Get far away from him.",
+                  "say": "A huge circle around him gets hit. If tiles are marked, stay on the ones that were marked second."
+                },
+                {
+                  "casts": [19287],
+                  "see": "Kyklops casts Eye of the Cyclone.",
+                  "do": "Get close to him.",
+                  "say": "Only a small circle around him is safe. If the middle tile blows up first, stand just outside that tile. That’s still close enough."
+                },
+                {
+                  "casts": [19284],
+                  "see": "Kyklops casts 2000-mina Swipe.",
+                  "do": "Get behind him.",
+                  "say": "A wide cone in front of him gets hit. If tiles are marked, stay on the ones that were marked second."
+                }
+              ]
+            }
+          },
+          {
+            "id": "kyklops-pyre-hearth",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wanderer's Pyre / Open Hearth",
+            "command": "Pyre: spread out. Hearth: stack. Both on tiles marked second.",
+            "see": "Circles on all players, or one stack marker, while tiles are marked",
+            "detail": "From the second set of tiles on, one of these comes just before the first tiles blow up. Solve it on the tiles that were marked second, and step onto a blown tile after that.",
+            "cues": ["spread", "stack"],
+            "castActionIds": [19295, 19296],
+            "castBar": {
+              "abilityName": "Wanderer's Pyre",
+              "alternateAbilityNames": ["Open Hearth"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Circles on everyone, or one stack marker.",
+              "do": "Circles: spread. Stack marker: stack.",
+              "say": "Do it on the tiles that were marked second, because the first ones blow up right after.",
+              "cases": [
+                {
+                  "casts": [19295],
+                  "see": "Everyone gets a circle.",
+                  "do": "Spread out, one to a tile.",
+                  "say": "Only use tiles that were marked second, because the first ones blow up right after."
+                },
+                {
+                  "casts": [19296],
+                  "see": "One player gets a stack marker.",
+                  "do": "Stack on a tile that was marked second.",
+                  "say": "The hit is shared, so all four of you go to the same tile. The tiles that were marked first blow up right after."
+                }
+              ]
             }
           }
         ]
@@ -115,15 +251,20 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Ripples",
-            "command": "Stand on an active vent; kill any harpooner that spawns.",
+            "command": "One of you on each bubbling vent; kill any harpooner that spawns.",
             "see": "Water begins rippling from floor vents",
-            "detail": "Cover every rippling vent to prevent Queen's Harpooners. A spawned harpooner tethers to Rukshs Dheem and makes her invulnerable until it dies.",
+            "detail": "A vent that nobody stands on lets out a Queen's Harpooner, which tethers to Rukshs Dheem and makes her invulnerable until it dies. The first time four vents bubble, one for each of you. Later all eight do: take the four without a hand in front of them, because the hands kill what comes out of the others.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "bossmod"]
+            },
+            "glance": {
+              "see": "Water bubbles up from vents in the floor.",
+              "do": "Stand on a vent, one of you on each.",
+              "say": "An empty vent lets out an enemy, and the boss can’t be hurt until you kill it. If all eight bubble, take a vent without a water hand in front of it."
             }
           },
           {
@@ -133,13 +274,23 @@
             "mechanicName": "Depth Grip",
             "command": "Use the first open end, then run to the other side.",
             "see": "Hands rise from the side puddles in two groups",
-            "detail": "With the edge puddles, each side has one open end. Stand at the open end on the side whose hands appeared first, then cross to the other open end after its slam resolves.",
+            "detail": "With puddles along both sides, each side has one open end. Stand at the open end on the side whose hands appeared first, then cross to the other open end after its slam resolves. With one puddle through the middle, the hands face different ways, so stand behind them. When vents bubble too, take a vent without a hand.",
             "cues": ["sequence", "lane"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "gamer-escape", "bossmod"]
+            },
+            "castActionIds": [19332],
+            "castBar": {
+              "abilityName": "Depth Grip",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "Hands of water rise out of the puddles.",
+              "do": "Don’t stand in front of a hand.",
+              "say": "Puddles on both sides? The side that came first hits first. Wait at its end without a hand, then run to the other end for the second side."
             }
           }
         ]
@@ -149,9 +300,10 @@
       {
         "id": "cgwiki",
         "title": "Anamnesis Anyder",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Anamnesis_Anyder",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Anamnesis_Anyder?oldid=1485591",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1485591"
       },
       {
         "id": "gamer-escape",
@@ -169,12 +321,28 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod Anamnesis Anyder modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Shadowbringers/Dungeon/D10AnamnesisAnyder",
+        "title": "BossMod: Anamnesis Anyder",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Dungeon/D10AnamnesisAnyder",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Anamnesis Anyder",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/dungeon/anamnesis_anyder.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: Anamnesis Anyder",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/anamnesis-anyder",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

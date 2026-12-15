@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -45,10 +46,13 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Savage Barbery → Hair Raid",
-            "command": "Dodge the first shape, then go beside the thrown sword.",
+            "command": "Dodge the first shape and the sword, then go to her wall.",
             "see": "Rotating swords mean a donut; a flashing semicircle means a line",
-            "detail": "Savage Barbery throws the sword to a cardinal edge. After Barbariccia dashes to it for Hair Raid, the safe spots are beside the sword at that wall, not in front of her cone.",
+            "detail": "Savage Barbery throws the sword to the edge, and two seconds after the first hit it explodes there in a huge circle. Stand on the side she doesn't throw to. Only after that go beside the sword at the wall: Barbariccia dashes to it for Hair Raid, and her wide cone misses the spots beside her.",
             "cues": ["donut", "sequence"],
+            "castActionIds": [
+              29799, 29800, 29801, 30138, 29836, 29837, 29838, 30144, 30139, 30145, 30146, 30147
+            ],
             "castBar": {
               "abilityName": "Savage Barbery",
               "followupAbilityNames": ["Hair Raid"],
@@ -59,6 +63,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "pro-game-guides"]
+            },
+            "glance": {
+              "see": "She swings her sword and throws it to the edge.",
+              "do": "Dodge, and stay away from the sword.",
+              "say": "The first hit is a ring or a line. Then the sword blows up in a huge circle where it landed. Go to that wall only when she dashes there.",
+              "cases": [
+                {
+                  "casts": [29799, 29800, 29801, 30138],
+                  "see": "The blades make a ring around her.",
+                  "do": "Get in close to her.",
+                  "say": "Only the spot under her is safe. Stand on the side she doesn’t throw the sword to, because it blows up right after."
+                },
+                {
+                  "casts": [29836, 29837, 29838, 30144],
+                  "see": "A blade swings over her head.",
+                  "do": "Get off the line, away from the sword.",
+                  "say": "The line goes right through her and across the floor. The sword blows up right after, so don’t stand on the side she throws it to."
+                },
+                {
+                  "casts": [30139, 30145],
+                  "see": "The sword sticks in the floor at the edge.",
+                  "do": "Stay far away from the sword.",
+                  "say": "It blows up in a huge circle that reaches to the middle. After that, go to the wall next to it."
+                },
+                {
+                  "casts": [30146, 30147],
+                  "see": "She dashes to the sword at the edge.",
+                  "do": "Go to the wall beside her.",
+                  "say": "Her cone hits nearly everything in front of her. If you get a circle on you, keep away from the others there."
+                }
+              ]
             }
           },
           {
@@ -70,6 +105,7 @@
             "see": "Void Aero III appears on Barbariccia's cast bar",
             "detail": "This is a shared, small-radius tankbuster. Both tanks mitigate and take it together; non-tanks should not clip its AoE.",
             "cues": ["tankbuster"],
+            "castActionIds": [30135, 29802, 29803],
             "castBar": {
               "abilityName": "Void Aero III",
               "sourceIds": ["cgwiki", "icy-veins", "pro-game-guides"]
@@ -79,6 +115,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "pro-game-guides"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "She casts Void Aero III at a tank.",
+              "do": "Stay away from the tanks.",
+              "say": "It’s a very hard hit that both tanks share. Anyone else next to them can die.",
+              "roles": {
+                "tank": {
+                  "do": "Stand together and share it.",
+                  "say": "It’s a very hard hit for one alone. Use something against the damage, and keep away from the others."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [29802, 29803],
+                  "see": "She casts Void Aero, without the III.",
+                  "do": "Step out of the circles.",
+                  "say": "This one isn’t for the tanks. Circles appear where people stand, so move a few steps."
+                }
+              ]
             }
           },
           {
@@ -86,10 +142,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Teasing Tangles → Secret Breeze",
-            "command": "Stay in your circle; dodge into the first safe cone.",
-            "see": "Hair tethers pull you into a large circle, then cones begin to overlap",
-            "detail": "Leaving the circle pulls you back and applies damage over time. Movement is slowed, so take the first available safe cone and remain inside the boundary for the follow-up cones.",
+            "command": "Wait outside the four circles. Once tied, stay in and dodge the cones.",
+            "see": "Four circles appear; after they hit, hair ties you to one of those spots",
+            "detail": "The four circles hurt, so let them go off before you are tied. Leaving the circle pulls you back and applies damage over time. Movement is slowed, so start early: stand between the first cones, then step to where they were, because the second set hits the gaps.",
             "cues": ["sequence", "spread"],
+            "castActionIds": [30174, 30176, 30148, 30149],
             "castBar": {
               "abilityName": "Teasing Tangles",
               "followupAbilityNames": ["Secret Breeze"],
@@ -100,6 +157,54 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "pro-game-guides"]
+            },
+            "glance": {
+              "see": "Four circles, then hair ties you to one of them.",
+              "do": "Stay out of the four circles.",
+              "say": "They hit first, then the hair ties you to one of those spots. From then on stay inside, or it pulls you back. Later a big circle and a ring come too.",
+              "cases": [
+                {
+                  "casts": [30148, 30149],
+                  "see": "Cones cover the floor while you’re tied.",
+                  "do": "Dodge the cones twice.",
+                  "say": "Stand between the first ones, then step to where they were. Don’t leave your circle, or the hair pulls you back."
+                }
+              ]
+            }
+          },
+          {
+            "id": "deadly-twist-boulder",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Deadly Twist → Boulder",
+            "command": "Stack for the marker, then leave the big circle.",
+            "see": "A stack marker appears on one player",
+            "detail": "Everyone shares the hit of Deadly Twist. In the second phase a huge Boulder circle drops on one player around the same time, so walk out of it once the stack has hit.",
+            "cues": ["stack", "sequence"],
+            "castActionIds": [30172, 30167],
+            "castBar": {
+              "abilityName": "Deadly Twist",
+              "alternateAbilityNames": ["Boulder"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stack with everyone.",
+              "say": "The hit is shared, so be there with the group. In the second phase a huge rock falls at about the same time.",
+              "cases": [
+                {
+                  "casts": [30167],
+                  "see": "A huge circle appears on the floor.",
+                  "do": "Get out of the big circle.",
+                  "say": "A rock lands on it and hits hard. The tanks get their own circles right after, so stay away from them too."
+                }
+              ]
             }
           },
           {
@@ -111,6 +216,7 @@
             "see": "Boulder Break appears after Barbariccia's wind-form transition",
             "detail": "Both tanks receive large tankbusters. Each tank takes one away from the group, with personal mitigation; overlap is lethal to the party.",
             "cues": ["tankbuster", "spread"],
+            "castActionIds": [29647],
             "castBar": {
               "abilityName": "Boulder Break",
               "sourceIds": ["cgwiki", "icy-veins", "pro-game-guides"]
@@ -120,6 +226,45 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "pro-game-guides"]
+            },
+            "glance": {
+              "deadly": true,
+              "job": "tank",
+              "see": "Both tanks get a big circle.",
+              "do": "Stay away from both tanks.",
+              "say": "Each tank takes a very hard hit in a circle. Anyone else in it can die.",
+              "roles": {
+                "tank": {
+                  "do": "Get away from everyone, also the tank.",
+                  "say": "Each tank takes a very hard hit alone. Use something against the damage. The whole party gets hit many times right after."
+                }
+              }
+            }
+          },
+          {
+            "id": "bold-boulder-trample",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Bold Boulder / Trample",
+            "command": "Flare marker far away; everyone else stack.",
+            "see": "One player gets a flare marker, another a stack marker",
+            "detail": "Bold Boulder hurts less the farther you are from its target, and Trample is shared at the same moment. The marked player goes alone to the edge of the safe floor, the others stay together on the other side.",
+            "cues": ["proximity", "stack"],
+            "castActionIds": [30166],
+            "castBar": {
+              "abilityName": "Bold Boulder",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player is marked for a rock, one for a stack.",
+              "do": "Stack, far from the marked player.",
+              "say": "The rock hurts everyone near its target, and the stack hits at the same moment. If the rock is on you, run far away alone. Don’t touch the wind."
             }
           },
           {
@@ -127,10 +272,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Touchdown while Tangled",
-            "command": "Move inward in your circle before the knockback.",
+            "command": "Move toward the knockback marker, inside your circle.",
             "see": "A knockback marker appears while hair still tethers you to a circle",
-            "detail": "The wind wall now damages players. Stay inside your Tangles circle but use its inward side so Touchdown cannot push you into the arena edge; knockback immunity is also effective.",
+            "detail": "The wind wall now damages players. The push comes from the marked spot. A ring around the middle hits just before it, so step inside that first. Stand on the side of your Tangles circle that is nearest to it, so that Touchdown pushes you across the circle and not into the wind; knockback immunity is also effective.",
             "cues": ["knockback", "sequence"],
+            "castActionIds": [29805, 30168, 30169],
             "castBar": {
               "abilityName": "Touchdown",
               "sourceIds": ["cgwiki", "icy-veins", "pro-game-guides"]
@@ -140,6 +286,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "pro-game-guides"]
+            },
+            "glance": {
+              "see": "A push marker appears while the hair holds you.",
+              "do": "Go to the marker’s side of your circle.",
+              "say": "First get out of the ring, toward the middle. Then go near the marker, so the push doesn’t carry you into the wind at the edge, which keeps hurting you.",
+              "cases": [
+                {
+                  "casts": [30168, 30169],
+                  "see": "A circle and a push appear in the middle.",
+                  "do": "Stand just outside the middle circle.",
+                  "say": "You get pushed outward, and the wind at the edge hurts and keeps hurting. Don’t stand in the circle in the middle either."
+                }
+              ]
             }
           }
         ]
@@ -149,10 +308,10 @@
       {
         "id": "cgwiki",
         "title": "Storm's Crown",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Storm%27s_Crown",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Storm%27s_Crown?oldid=1525384",
         "kind": "wiki",
-        "revision": "oldid 1439082",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1525384",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -179,6 +338,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Storm's Crown",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Storm's Crown",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/barbariccia.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: Storm's Crown",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/storms-crown",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

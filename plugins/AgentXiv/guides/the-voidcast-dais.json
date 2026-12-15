@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,6 +52,7 @@
             "see": "Four shadows appear one by one at the arena edges",
             "detail": "Each edge's spheres fire a line across the arena in its shadow's appearance order. Stand at the gap on the next edge, then rotate to the next gap after every line.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [33869, 33876, 33877, 33878, 33879],
             "castBar": {
               "abilityName": "Gale Sphere",
               "sourceIds": ["thonky", "icy-veins"]
@@ -60,6 +62,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins", "twinfinite"]
+            },
+            "glance": {
+              "see": "Four shadows appear, one at each edge.",
+              "do": "Remember their order. Go gap to gap.",
+              "say": "The spheres fire across in the order the shadows came. Each edge has one gap: stand in it, then step to the next edge’s gap right after the shots."
             }
           },
           {
@@ -68,14 +75,61 @@
             "placement": "support",
             "mechanicName": "Dragon's Descent",
             "command": "Use the knockback to land in the numbered towers",
-            "see": "A player gains a knockback marker and one- and three-spire towers appear",
-            "detail": "The marked player stands at the opposite edge, centered between the towers. Everyone else aims their knockback so the one-spire tower has one player and the three-spire tower has three.",
+            "see": "A player gains a knockback marker and two towers with spires appear",
+            "detail": "The push comes from the marked player, who stands the same distance from both towers. Everyone else aims their knockback so that each tower gets at least as many players as it has spires: one and three the first time, two and two later. An empty tower hits everyone.",
             "cues": ["knockback", "sequence"],
+            "castActionIds": [33945, 33946, 33947],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins", "twinfinite"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two towers, and one player has a push marker.",
+              "do": "Let the push carry you into a tower.",
+              "say": "The spires show how many players a tower needs at least. Stand so the marked player pushes you into it, not over the edge.",
+              "roles": {
+                "healer": {
+                  "do": "Marker? Stand between the towers.",
+                  "say": "The push comes from you if you’re marked: stay the same distance from both towers. Otherwise get pushed into one, not over the edge."
+                }
+              }
+            }
+          },
+          {
+            "id": "double-meteor-cauterize",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Double Meteor",
+            "command": "Run away from both meteors; take the tether aside.",
+            "see": "Two meteors come down while the dragon ties itself to a player",
+            "detail": "The meteors hurt less the farther away you are, so everyone goes to the other end of the floor right after the towers. The dragon also flies through the tied player in a wide line, so that player pulls it away from the group.",
+            "cues": ["proximity", "lane"],
+            "castActionIds": [33972, 33974, 34699, 33953],
+            "castBar": {
+              "abilityName": "Double Meteor",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two meteors fall on one side of the floor.",
+              "do": "Run to the opposite side.",
+              "say": "They hurt less the farther away you are. If the dragon is tied to you, go off to one side, because it flies through you in a wide line.",
+              "cases": [
+                {
+                  "casts": [33953],
+                  "see": "The dragon flies at the player it’s tied to.",
+                  "do": "Get out of the dragon’s line.",
+                  "say": "It’s a wide line across the whole floor. If you’re the one tied to it, keep it away from the others."
+                }
+              ]
             }
           },
           {
@@ -87,6 +141,7 @@
             "see": "Corner circles appear with arrows showing their travel paths",
             "detail": "Choose a corner where the arrow points away from you. After its first blast resolves, move into that cleared spot; the following blasts travel along the displayed path.",
             "cues": ["sequence"],
+            "castActionIds": [33955, 33957],
             "castBar": {
               "abilityName": "Void Stardust",
               "sourceIds": ["thonky", "icy-veins"]
@@ -96,6 +151,43 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins", "twinfinite"]
+            },
+            "glance": {
+              "see": "Circles in two corners, with arrows.",
+              "do": "Stand beside one. Step in after it hits.",
+              "say": "More circles follow the way the arrows point. Stand on the side they don’t point to, and go where the first one was as soon as it’s gone."
+            }
+          },
+          {
+            "id": "eventide-fall-line-stacks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Eventide Fall",
+            "command": "Split into two groups, one behind each marked player.",
+            "see": "Two players get marked for a line",
+            "detail": "Each line has to be shared by four players. Both healers are marked, so each light party lines up with its own healer, and the two lines stay apart.",
+            "cues": ["line-stack"],
+            "castActionIds": [33922],
+            "castBar": {
+              "abilityName": "Eventide Fall",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Both healers get marked for a line.",
+              "do": "Four players in each line.",
+              "say": "Golbez fires a line at each healer, and four players have to share it. Keep the two lines apart.",
+              "roles": {
+                "healer": {
+                  "do": "Take your line apart from the other’s.",
+                  "say": "Golbez fires a line at you, and four players have to share it. Go to one side, with the other healer on the other."
+                }
+              }
             }
           },
           {
@@ -107,6 +199,7 @@
             "see": "A large orb travels to an arena corner, then Golbez faces a player",
             "detail": "The orb's corner is unsafe. Once Crescent Blade begins, cross to Golbez's rear half to avoid his front cleave.",
             "cues": ["cleave", "sequence"],
+            "castActionIds": [33893, 33899],
             "castBar": {
               "abilityName": "Terrastorm",
               "followupAbilityNames": ["Crescent Blade"],
@@ -117,6 +210,66 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins", "twinfinite"]
+            },
+            "glance": {
+              "see": "A big rock flies to a corner.",
+              "do": "Get far away from that corner.",
+              "say": "It hits more than a quarter of the floor. Right after that Golbez cuts everything in front of him, so be ready to run behind him.",
+              "cases": [
+                {
+                  "casts": [33899],
+                  "see": "Golbez turns to a player and lifts his blade.",
+                  "do": "Get behind Golbez.",
+                  "say": "He cuts the whole half of the floor in front of him."
+                }
+              ]
+            }
+          },
+          {
+            "id": "shadow-crescent-combo",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shadow Crescent → Rising Beacon",
+            "command": "Go behind Golbez, then straight out.",
+            "see": "Golbez casts Shadow Crescent with the dragon's shadow on his blade",
+            "detail": "After the cut a big circle explodes around him about two seconds later. Then everyone gets a circle and spreads, or one player gets a stack marker and everyone joins.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [33927, 33931, 33935, 33939, 33941],
+            "castBar": {
+              "abilityName": "Shadow Crescent",
+              "alternateAbilityNames": ["Rising Beacon", "Burning Shade", "Immolating Shade"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Golbez casts Shadow Crescent.",
+              "do": "Go behind him, then straight out.",
+              "say": "He cuts everything in front of him. Two seconds later a big circle explodes around him. Then spread out or stack, depending on the marker.",
+              "cases": [
+                {
+                  "casts": [33931, 33935],
+                  "see": "The dragon’s shadow rises at Golbez.",
+                  "do": "Get out, away from Golbez.",
+                  "say": "First stay behind him until his cut is through. Then run, because a big circle explodes around him."
+                },
+                {
+                  "casts": [33939],
+                  "see": "Everyone gets a circle.",
+                  "do": "Get out, then spread out.",
+                  "say": "Don’t go back close to Golbez before the big circle around him has exploded."
+                },
+                {
+                  "casts": [33941],
+                  "see": "One player gets a stack marker.",
+                  "do": "Get out first, then stack.",
+                  "say": "Wait until the big circle around Golbez has exploded. Then everyone goes to the marked player."
+                }
+              ]
             }
           },
           {
@@ -125,13 +278,14 @@
             "placement": "reference",
             "mechanicName": "Void Meteor",
             "command": "Tanks: mitigate and separate · Party: stay clear",
-            "see": "The two highest-enmity players receive the meteor tankbusters",
+            "see": "Both tanks get a circle on them",
             "detail": "The repeated meteor hits damage around each targeted tank. Keep the two targets apart from each other and the group until the final impact resolves.",
             "cues": ["tankbuster"],
             "roleNotes": {
               "tank": "Use personal mitigation before the repeated hits start.",
               "healer": "Plan healing and mitigation for both separated tanks."
             },
+            "castActionIds": [33964],
             "castBar": {
               "abilityName": "Void Meteor",
               "sourceIds": ["thonky", "icy-veins"]
@@ -141,6 +295,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins", "twinfinite"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Both tanks get a circle on them.",
+              "do": "Stay away from both tanks.",
+              "say": "Several small hits come first, then a very hard one. They also hit everyone in the circle.",
+              "roles": {
+                "tank": {
+                  "do": "Go apart, and away from the others.",
+                  "say": "Several small hits come first, then a very hard one. Use something against the damage before they start."
+                },
+                "healer": {
+                  "do": "Keep both tanks full, from a distance.",
+                  "say": "Several small hits come first, then a very hard one on each tank."
+                }
+              }
             }
           }
         ]
@@ -161,7 +331,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-voidcast-dais",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -180,6 +350,32 @@
         "author": "Stephanie Watel",
         "revision": "2023-07-06",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "The Voidcast Dais",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Voidcast_Dais?oldid=1536732",
+        "kind": "wiki",
+        "revision": "oldid 1536732",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Voidcast Dais",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Trial/T06Golbez.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Voidcast Dais",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/golbez.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

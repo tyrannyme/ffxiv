@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -46,15 +47,62 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Systematic Siege",
-            "command": "Follow 2P to the clear edge; dodge the slow orbs.",
+            "command": "Keep clear of the slow pink orbs.",
             "see": "Four machines circle the platform and launch slow pink energy balls",
-            "detail": "The projectiles can hit more than once and leave vulnerability stacks. 2P stands by the safe edge; use her position instead of guessing through the barrage.",
+            "detail": "The orbs cross the platform very slowly, so most of it is open between them. Each one hurts and leaves a vulnerability stack, so don't walk through them while you dodge something else.",
             "cues": ["lane"],
+            "castActionIds": [18610],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pc-gamer"]
+            },
+            "glance": {
+              "see": "Four machines at the edge shoot slow pink orbs.",
+              "do": "Walk around the pink orbs.",
+              "say": "They fly slowly, so there are big gaps between them. Each hit makes the next ones hurt more. They’re still there when other attacks come."
+            }
+          },
+          {
+            "id": "command-model-spins",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Centrifugal Spin / Sidestriking Spin",
+            "command": "Centrifugal: go to its sides. Sidestriking: front or back.",
+            "see": "The boss winds up for a spin",
+            "detail": "Centrifugal Spin cuts a lane through its front and back, Sidestriking Spin cuts both of its sides. Being hit throws you into the air, so you can't dodge what comes next.",
+            "cues": ["cleave"],
+            "castActionIds": [18632, 18633, 18634, 18635, 18636],
+            "castBar": {
+              "abilityName": "Centrifugal Spin",
+              "alternateAbilityNames": ["Sidestriking Spin"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "The boss winds up for a spin.",
+              "do": "Read the name of the spin.",
+              "say": "Centrifugal hits its front and back, Sidestriking hits both sides. Getting hit throws you into the air.",
+              "cases": [
+                {
+                  "casts": [18632, 18633],
+                  "see": "It casts Centrifugal Spin.",
+                  "do": "Go to its left or right side.",
+                  "say": "It cuts a lane through its front and its back. Getting hit throws you into the air."
+                },
+                {
+                  "casts": [18634, 18635, 18636],
+                  "see": "It casts Sidestriking Spin.",
+                  "do": "Go right in front of it or behind it.",
+                  "say": "It cuts everything along both of its sides. Getting hit throws you into the air."
+                }
+              ]
             }
           }
         ]
@@ -75,6 +123,83 @@
         },
         "cards": [
           {
+            "id": "hobbes-unwilling-cargo",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Unwilling Cargo",
+            "command": "Stand where the belt starts, but not on the rim.",
+            "see": "Conveyor belts start under alliance B's platform",
+            "detail": "The belts carry you more than a third of the way across, and the whole rim of the platform kills while they run. So start on the side your belt comes from, a few steps in from the rim. Neighboring belts can run in opposite directions, so look at the one you stand on.",
+            "cues": ["push"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Belts with arrows run under alliance B.",
+              "do": "Go where your belt starts, off the rim.",
+              "say": "It carries you over a third of the way across, and the whole rim kills, also at the start. Belts next to each other can run opposite ways."
+            }
+          },
+          {
+            "id": "hobbes-oil-well",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Oil Well",
+            "command": "Stand on the part that doesn't leak, then swap at once.",
+            "see": "Oil leaks from the floor of alliance C's platform",
+            "detail": "Oil sprays from the four round vents or from all the floor around them, and the other part follows about six seconds later. The oil slows you and lowers your fire resistance, so the flamethrowers on the wall can kill you.",
+            "cues": ["sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Oil leaks from the floor under alliance C.",
+              "do": "Stand where it doesn’t leak. Then swap.",
+              "say": "First the four round vents or the floor around them, then the other part. With oil on you, fire can kill, so stay out of the flamethrowers."
+            }
+          },
+          {
+            "id": "hobbes-falling-container",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Impact → Towerfall",
+            "command": "Go to the edge, between the sides of the container.",
+            "see": "The left arm holds a container over your platform",
+            "detail": "The landing hurts less the farther away you are. Then the four walls fall outward in a cross and kill whoever is under them. Small Exploders come out and tie themselves to players: one for each player, or all of them for a tank.",
+            "cues": ["proximity", "sequence"],
+            "castActionIds": [18450],
+            "castBar": {
+              "abilityName": "Impact",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A container hangs over your platform.",
+              "do": "Go to the edge, off its four sides.",
+              "say": "It hurts less far away. Then its walls fall outward in a cross and kill. After that small bombs tie to players: keep apart.",
+              "roles": {
+                "tank": {
+                  "do": "Go to the edge, off its four sides.",
+                  "say": "Its walls fall outward in a cross and kill. After that small bombs tie to players. Take their ties, and use something against the damage."
+                }
+              }
+            }
+          },
+          {
             "id": "hobbes-laser-sight",
             "type": "lead",
             "placement": "lead",
@@ -83,11 +208,21 @@
             "see": "A player is targeted for Laser Sight on your separated platform",
             "detail": "Each alliance resolves this on its own platform. Do not leave the marked player alone; the line is intended to be shared.",
             "cues": ["line-stack"],
+            "castActionIds": [18439],
+            "castBar": {
+              "abilityName": "Laser Sight",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pc-gamer", "bossmod"]
+            },
+            "glance": {
+              "see": "A line marker points at someone on your platform.",
+              "do": "Line up with the marked player.",
+              "say": "Everyone on your platform shares the beam. Alone, the marked player takes far too much."
             }
           }
         ]
@@ -108,38 +243,163 @@
         },
         "cards": [
           {
+            "id": "engels-marx-smash",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Marx Smash",
+            "command": "One arm: other side. Both arms: two safe spots in a row.",
+            "see": "Engels raises one arm or both",
+            "detail": "One raised arm hits that half. Both arms high hit the back and then both sides, so front and center stays safe. Both arms low hit the front and then the middle, so go to the back and out to a side.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [18214, 18215, 18218, 18222],
+            "castBar": {
+              "abilityName": "Marx Smash",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Engels raises one arm or both.",
+              "do": "One arm: go to the other side.",
+              "say": "Both arms high: front and center. Both arms low: to the back, at a side. Getting hit makes the next hits hurt more.",
+              "cases": [
+                {
+                  "casts": [18214],
+                  "see": "Engels raises the arm on your right.",
+                  "do": "Go to the left half.",
+                  "say": "Seen facing Engels. The whole right half gets smashed."
+                },
+                {
+                  "casts": [18215],
+                  "see": "Engels raises the arm on your left.",
+                  "do": "Go to the right half.",
+                  "say": "Seen facing Engels. The whole left half gets smashed."
+                },
+                {
+                  "casts": [18222],
+                  "see": "Engels raises both arms high.",
+                  "do": "Go to the front, in the middle.",
+                  "say": "First the back half gets smashed, then both sides. The middle right in front of Engels is safe the whole time."
+                },
+                {
+                  "casts": [18218],
+                  "see": "Engels holds both arms low.",
+                  "do": "Go to the back, at the left or right.",
+                  "say": "First the front half gets smashed, then the whole middle. A back corner is safe the whole time."
+                }
+              ]
+            }
+          },
+          {
             "id": "engels-energy-dispersal",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Energy Dispersal",
-            "command": "Put one player in every purple tower.",
-            "see": "Purple tower circles appear across the entire platform",
-            "detail": "Take the nearest unfilled circle, then heal through the raid damage rather than stacking several players in one tower.",
+            "command": "Dodge the middle laser, then one player per tower.",
+            "see": "Purple tower circles appear in front of Engels",
+            "detail": "First Engels fires a wide laser down the middle, so wait at the sides near the front until it's over. Then take the nearest unfilled circle. An empty one hits the whole alliance.",
             "cues": ["stack"],
+            "castActionIds": [18236, 18234],
+            "castBar": {
+              "abilityName": "Energy Barrage",
+              "alternateAbilityNames": ["Laser Sight"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["pc-gamer", "console-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Purple circles appear close to Engels.",
+              "do": "Wait at a side, then one per circle.",
+              "say": "First a wide laser goes down the middle. When it’s over, step into a free circle near the front, because an empty one hits everyone.",
+              "cases": [
+                {
+                  "casts": [18234],
+                  "see": "Engels fires a wide laser down the middle.",
+                  "do": "Stay at the side until it’s over.",
+                  "say": "It keeps firing for a moment. After it, run into a free circle near the front, one player in each."
+                }
+              ]
             }
           },
           {
             "id": "engels-reverse-jointed-goliaths",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Reverse-jointed Goliaths",
-            "command": "Tanks split the Goliaths; burn every add before the charge fills.",
+            "mechanicName": "Reverse-jointed Goliath",
+            "command": "Tanks split the Goliaths; kill all three before the charge fills.",
             "see": "Engels becomes untargetable and three Reverse-jointed Goliaths appear",
-            "detail": "Keep the large adds apart while the alliance clears them and their small support adds. The phase fails if Engels' charge completes first.",
+            "detail": "Keep the large adds apart, one for each alliance, and turn their fronts away from everyone. Ignore the small bipeds: 2P clears them. The phase fails if Engels' charge completes first.",
             "cues": ["adds"],
             "roleNotes": {
               "tank": "Take one Goliath each and keep the three separated."
             },
+            "castActionIds": [18263],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pc-gamer", "cavendish", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three big Goliaths appear, and Engels charges up.",
+              "do": "Kill your alliance’s Goliath. Fast.",
+              "say": "If Engels’ charge fills up, everyone dies. Leave the small machines alone, and stay out from in front of the big ones.",
+              "roles": {
+                "tank": {
+                  "do": "Take one. Turn it away from everyone.",
+                  "say": "One Goliath for each alliance, far apart. It fires a wide cone to the front. If Engels’ charge fills up, everyone dies."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [18263],
+                  "see": "A Goliath aims its arm forward.",
+                  "do": "Get out from in front of it.",
+                  "say": "It fires a wide cone. Keep hitting it from behind, because if Engels’ charge fills up, everyone dies.",
+                  "roles": {
+                    "tank": {
+                      "do": "Keep it turned away, step aside.",
+                      "say": "It fires a wide cone to the front. Keep it apart from the other two."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "engels-demolish-structure",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Demolish Structure",
+            "command": "Everyone to the south edge.",
+            "see": "Engels vanishes, and a huge marker appears in the middle",
+            "detail": "Engels breaks the platform from below and throws everyone onto the next one behind it. Too close to the center you die or don't fly far enough.",
+            "cues": ["proximity"],
+            "castActionIds": [18245],
+            "castBar": {
+              "abilityName": "Demolish Structure",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A huge marker appears in the middle.",
+              "do": "Run to the south edge.",
+              "say": "Engels breaks the floor from below. From the south edge you land on the next platform. Near the middle or the north you die."
             }
           },
           {
@@ -149,13 +409,39 @@
             "mechanicName": "Marx Crush",
             "command": "Kill both chainsaw arms before they meet.",
             "see": "Engels leaves as Marx arms close in from both sides",
-            "detail": "Incendiary Saturation Bombing leaves only a narrow safe area before this add check. Stop chasing Engels and burn the arms; reaching the center wipes the alliance.",
+            "detail": "Incendiary Saturation Bombing burns the south half, so only the front half is left before this add check. Marx Crush itself hits the left and right side of it, so wait in the middle. Stop chasing Engels and burn the arms; reaching the center wipes the alliance.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [18246, 18251, 18254, 18255],
+            "castBar": {
+              "abilityName": "Marx Crush",
+              "alternateAbilityNames": ["Incendiary Saturation Bombing", "Crushing Wheel"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pc-gamer", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two saw arms close in from both sides.",
+              "do": "Kill both arms.",
+              "say": "If they meet in the middle, everyone dies. Engels can’t be hit now, so put everything into the arms.",
+              "cases": [
+                {
+                  "casts": [18254, 18255],
+                  "see": "Engels fires bombs at the south half.",
+                  "do": "Go to the front, in the middle.",
+                  "say": "The whole back half burns and stays on fire. Right after that, two saw arms come in from the sides: kill them."
+                },
+                {
+                  "casts": [18246],
+                  "see": "Engels casts Marx Crush.",
+                  "do": "Stay in the middle. Then kill the arms.",
+                  "say": "The left and right side of the floor get hit first. Then two saw arms close in, and if they meet in the middle, everyone dies."
+                }
+              ]
             }
           }
         ]
@@ -180,15 +466,35 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Hack Goliath Tank",
-            "command": "Hide behind the unmarked tank, then run from it.",
-            "see": "9S hacks one defeated Goliath Tank while the other remains standing",
-            "detail": "The first self-destruct is lethal without the other tank as cover. Once it resolves, leave that cover immediately: it follows with a smaller explosion.",
+            "command": "Hide behind the untethered tank, then run from it.",
+            "see": "9S ties himself to one of the two beaten Goliath Tanks",
+            "detail": "The first self-destruct is lethal without the other tank as cover, so put that one between you and the tethered one. Once it resolves, leave that cover immediately: it follows with a smaller explosion, which is still wide.",
             "cues": ["sequence"],
+            "castActionIds": [18663, 18664, 18665],
+            "castBar": {
+              "abilityName": "Hack Goliath Tank",
+              "followupAbilityNames": ["Convenient Self-destruction"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pc-gamer", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "9S ties himself to one of the two tanks.",
+              "do": "Hide behind the other tank.",
+              "say": "The tied one blows up and kills everyone who isn’t covered. After that run, because your cover blows up too.",
+              "cases": [
+                {
+                  "casts": [18665],
+                  "see": "The tank you hid behind starts to blow up.",
+                  "do": "Run far away from it.",
+                  "say": "This one is smaller than the first, but it’s still a wide circle."
+                }
+              ]
             }
           },
           {
@@ -198,16 +504,36 @@
             "mechanicName": "Total Annihilation Maneuver",
             "command": "Kill the Service Models, then enter 2P's barrier.",
             "see": "9S is untargetable, a Hacking meter appears, and three Service Models spawn",
-            "detail": "Tanks pick up the Service Models while everyone burns them. A full Hacking meter wipes the alliance; after they die, move into 2P's center barrier for the follow-up blast.",
+            "detail": "Tanks pick up the Service Models while everyone burns them. A full Hacking meter wipes the alliance; after they die, move into 2P's barrier for the follow-up blast.",
             "cues": ["adds", "sequence"],
             "roleNotes": {
               "tank": "Pick up a Service Model and keep it controlled while the alliance burns it."
+            },
+            "castActionIds": [18667, 18668, 18675],
+            "castBar": {
+              "abilityName": "Total Annihilation Maneuver",
+              "alternateAbilityNames": ["Shrapnel Impact"],
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pc-gamer", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "9S starts a huge blast, 2P raises a barrier.",
+              "do": "Get into 2P’s barrier.",
+              "say": "The blast hits the whole floor, and only the barrier keeps you alive. It comes after the three machines, which have to die before his meter is full.",
+              "cases": [
+                {
+                  "casts": [18675],
+                  "see": "A player gets a stack marker.",
+                  "do": "Stack with the marked player.",
+                  "say": "Share the hit, then go on with the machines. They have to die before the Hacking meter is full, or everyone dies."
+                }
+              ]
             }
           }
         ]
@@ -217,10 +543,10 @@
       {
         "id": "console-wiki",
         "title": "The Copied Factory",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Copied_Factory",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Copied_Factory?oldid=1498404",
         "kind": "wiki",
-        "revision": "1498404",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1498404",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "pc-gamer",
@@ -228,7 +554,7 @@
         "url": "https://www.pcgamer.com/ffxiv-nier-raid-guide-unlock-gear-the-copied-factory/",
         "kind": "article",
         "author": "Jamie Nightingale",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cavendish",
@@ -248,11 +574,28 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Copied Factory encounter modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Shadowbringers/Alliance",
+        "title": "BossMod: The Copied Factory",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Alliance",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Copied Factory",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/alliance/the_copied_factory.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "digitaltrends",
+        "title": "digitaltrends.com: The Copied Factory",
+        "url": "https://www.digitaltrends.com/gaming/final-fantasy-xiv-copied-factory-raid-boss-guide/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

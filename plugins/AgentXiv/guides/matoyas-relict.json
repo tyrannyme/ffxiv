@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -57,6 +58,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima", "bossmod"]
+            },
+            "glance": {
+              "see": "A mud ball is tied to you, and corner drains are open.",
+              "do": "Line up: ball, you, open drain.",
+              "say": "The ball rolls through you into the corner. If a little mudman sits in that drain, pick another one: he throws it back, and that hurts a lot.",
+              "cases": [
+                {
+                  "casts": [21632],
+                  "see": "Mudman casts Petrified Peat and circles appear.",
+                  "do": "Step off the circles.",
+                  "say": "A mud ball stays at each one. Soon everyone is tied to a ball and has to send it into a drain, so look which corners are open."
+                }
+              ]
             }
           },
           {
@@ -66,7 +80,7 @@
             "mechanicName": "Brittle Breccia",
             "command": "Step into the first wave after it resolves",
             "see": "Three wide arcs expand from Mudman",
-            "detail": "The 270-degree arc sequence leaves its first hit safe. Moving into that cleared space avoids the following rings; behind Mudman is also safe before the first hit.",
+            "detail": "The sequence covers 270 degrees in three waves, from the inside out. Behind Mudman is safe for all three. Anywhere else, wait just outside the first wave and step into its space once it has gone off.",
             "cues": ["sequence"],
             "castActionIds": [21645, 21646, 21647, 21648],
             "trust": {
@@ -74,6 +88,17 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Three wide arcs spread out from Mudman.",
+              "do": "Stand behind him.",
+              "say": "None of the three reaches there. If you can’t make it, wait just outside the first arc and step in as soon as it has gone off.",
+              "roles": {
+                "tank": {
+                  "do": "Step in right after the first arc.",
+                  "say": "They come from the inside out, so wait just outside the first one. Behind him is safe for all three, if you can get there."
+                }
+              }
             }
           }
         ]
@@ -114,6 +139,44 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Nixie flies to a cloud and water spouts rise.",
+              "do": "Take the spout next to the cloud.",
+              "say": "It throws you up there. Kill the singing Nixies. Whoever stays below dies, and if they finish their song, everyone dies."
+            }
+          },
+          {
+            "id": "nixie-crash-smash",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Crash-smash",
+            "command": "Keep out of the lines between the icicles and the tank.",
+            "see": "Four icicles tether to the tank in a plus shape",
+            "detail": "Each line carries the tank's hit, and nobody can take the tethers over. Later everyone else also gets a circle, so spread out between the lines.",
+            "cues": ["tankbuster", "lane"],
+            "castActionIds": [22927, 23481],
+            "castBar": {
+              "abilityName": "Crash-smash",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Four icicles are tied to the tank by lines.",
+              "do": "Stay out of the lines to the tank.",
+              "say": "That hit is meant for the tank, and you can’t take the lines over. Stand in the space between two lines, and spread out if you have a circle.",
+              "roles": {
+                "tank": {
+                  "do": "Use a cooldown and stand still.",
+                  "say": "All four icicles shoot at you. When you move, the lines sweep over the others."
+                }
+              }
             }
           },
           {
@@ -135,6 +198,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Three of the four pipes in a wall glow.",
+              "do": "Stand in front of the dark pipe.",
+              "say": "Water shoots out of the glowing ones, all the way across. Later it comes with circles on all of you: spread out along the same lane."
             }
           }
         ]
@@ -156,6 +224,32 @@
         },
         "cards": [
           {
+            "id": "mother-porxie-meat-mallet",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Meat Mallet",
+            "command": "Run to the opposite side of the arena.",
+            "see": "Porxie jumps up and a marker shows where she lands",
+            "detail": "The hit is weaker the further you are. Barbeque follows a few seconds later and pulls you back to her, so the far side is where you want to start anyway.",
+            "cues": ["proximity"],
+            "castActionIds": [22806],
+            "castBar": {
+              "abilityName": "Meat Mallet",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A marker shows where she is going to land.",
+              "do": "Run to the opposite side.",
+              "say": "The further you are, the less it hurts. Stay over there: a few seconds later she pulls everyone toward a fire that kills."
+            }
+          },
+          {
             "id": "mother-porxie-barbeque",
             "type": "lead",
             "placement": "lead",
@@ -174,6 +268,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A fire zone in front of her, and wind pulls you in.",
+              "do": "Keep running away from her.",
+              "say": "The fire kills you at once. You can’t use any skills, not even Sprint, so only your steps save you. Go around the lines and circles."
             }
           },
           {
@@ -185,7 +285,7 @@
             "see": "Porxie moves to an edge and a donut-shaped danger zone appears",
             "detail": "Her knockback sends players away from her, into the center safe spot. During the hidden version, kill the wind sprite, note her direction in the air, then use the same positioning.",
             "cues": ["knockback", "donut"],
-            "castActionIds": [22809, 22810, 22811],
+            "castActionIds": [22809, 22810, 22811, 20020, 22815],
             "castBar": {
               "abilityName": "Huff and Puff",
               "sourceIds": ["cgwiki", "prima", "bossmod"]
@@ -195,6 +295,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "bossmod"]
+            },
+            "glance": {
+              "see": "She stands at one side, and a safe circle is in the middle.",
+              "do": "Stand right next to her.",
+              "say": "She pushes you away from her, and you land in the middle circle. Everything around it gets hit. Arm’s Length and Surecast don’t help here.",
+              "cases": [
+                {
+                  "casts": [22810],
+                  "see": "She hides, and a wind sprite appears.",
+                  "do": "Kill the sprite quickly.",
+                  "say": "Step out of its lines. When it dies, it throws you up in the air. Look down from there and remember where she hides."
+                },
+                {
+                  "casts": [20020, 22815],
+                  "see": "The sprite bursts and throws you into the air.",
+                  "do": "Find her, then run to that side.",
+                  "say": "From the air you see where she hides. Stand right there, and her push takes you into the safe circle in the middle."
+                }
+              ]
             }
           }
         ]
@@ -204,9 +323,10 @@
       {
         "id": "cgwiki",
         "title": "Matoya's Relict",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Matoya%27s_Relict",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Matoya%27s_Relict?oldid=1488671",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1488671"
       },
       {
         "id": "thonky",
@@ -214,7 +334,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/matoyas-relict",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "prima",
@@ -227,12 +347,21 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Matoya's Relict modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Shadowbringers/Dungeon/D12MatoyasRelict",
+        "title": "BossMod: Matoya's Relict",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Dungeon/D12MatoyasRelict",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Matoya's Relict",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/dungeon/matoyas_relict.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

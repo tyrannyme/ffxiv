@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -56,6 +57,16 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "eorzean-tavern"]
+            },
+            "castActionIds": [15877],
+            "castBar": {
+              "abilityName": "Aquatic Lance",
+              "sourceIds": ["bossmod"]
+            },
+            "glance": {
+              "see": "A big marker appears over one of you.",
+              "do": "Marked? Take it to the edge.",
+              "say": "The hit leaves a big puddle that stays. Keep the others out of it, and keep the middle free for the next attack from the water."
             }
           },
           {
@@ -63,15 +74,40 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Boss swap",
-            "command": "Move to the side of the returning boss.",
-            "see": "A warning announces a boss gathering strength outside the arena",
-            "detail": "Cladoselache returns with a point-blank circle; Doliodus returns with a large cone. The arena sides avoid either attack.",
+            "command": "Cladoselache: get far away. Doliodus: get beside it.",
+            "see": "A message says which shark is gathering its strength in the water",
+            "detail": "Cladoselache returns with a big circle around itself, so distance is what helps. Doliodus returns with a large cone, so stand at its side. Both also do the same attack while they are in the arena.",
             "cues": ["sequence", "cleave"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "eorzean-tavern"]
+            },
+            "castActionIds": [15880, 15882, 15881, 15883],
+            "castBar": {
+              "abilityName": "Tidal Guillotine",
+              "alternateAbilityNames": ["Pelagic Cleaver"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "A message: one shark is gathering its strength.",
+              "do": "Look which shark jumps back in.",
+              "say": "Cladoselache hits everything around it, so run far away. Doliodus hits a wide cone in front of it, so go to its side.",
+              "cases": [
+                {
+                  "casts": [15880, 15882],
+                  "see": "Cladoselache casts Tidal Guillotine.",
+                  "do": "Get far away from it.",
+                  "say": "It hits a big circle around itself. When it comes from the water, the circle is where it lands."
+                },
+                {
+                  "casts": [15881, 15883],
+                  "see": "Doliodus casts Pelagic Cleaver.",
+                  "do": "Go to its side.",
+                  "say": "It hits a wide cone in front of it, all the way across the arena. Running back doesn’t help."
+                }
+              ]
             }
           }
         ]
@@ -106,6 +142,45 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "eorzean-tavern"]
+            },
+            "castActionIds": [15888],
+            "castBar": {
+              "abilityName": "Extensible Tendrils",
+              "followupAbilityNames": ["Putrid Breath"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "It raises its tentacles and begins to turn.",
+              "do": "Walk around with it, between the arms.",
+              "say": "The arms slam down five times while it turns. Then it breathes poison in a wide cone, so don’t be in front of it at the end."
+            }
+          },
+          {
+            "id": "morbol-sap-shower",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sap Shower",
+            "command": "Spread out. Keep your circle off the others.",
+            "see": "Markers appear over everyone but the tank",
+            "detail": "Each marked player gets hit in a big circle. It can come while the tentacles are still slamming down, so spread into the gaps between them.",
+            "cues": ["spread"],
+            "castActionIds": [15893],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Markers appear over everyone but the tank.",
+              "do": "Spread out.",
+              "say": "Each marker becomes a big circle around that player. If the tentacles are still slamming down, spread into the gaps between them.",
+              "roles": {
+                "tank": {
+                  "do": "Keep away from the marked players.",
+                  "say": "Each marker becomes a big circle around that player. You don’t get one yourself."
+                }
+              }
             }
           },
           {
@@ -122,6 +197,16 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "eorzean-tavern"]
+            },
+            "castActionIds": [15891],
+            "castBar": {
+              "abilityName": "Blossom",
+              "sourceIds": ["bossmod"]
+            },
+            "glance": {
+              "see": "The boss casts Blossom near two colours of flowers.",
+              "do": "Stay off the flowers that turn purple.",
+              "say": "One colour turns into puddles that slow you down. The next Blossom frees it and covers the other colour, so be ready to move over."
             }
           }
         ]
@@ -156,6 +241,42 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamer-escape", "eorzean-tavern"]
+            },
+            "castActionIds": [15898, 15899, 15900],
+            "castBar": {
+              "abilityName": "Thunderstorm",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "He casts Thunderstorm and circles appear.",
+              "do": "Spread out, then touch the orbs.",
+              "say": "Circles on the floor leave orbs. Touch one and you hit harder. Leave it and the boss hits harder. Watch for his four cones on the way."
+            }
+          },
+          {
+            "id": "quetzalcoatl-winding-current",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Winding Current",
+            "command": "Run back to the boss and stand right under him.",
+            "see": "The boss pushes everyone to the far side and starts a long cast",
+            "detail": "The ring covers the whole arena except the spot at the boss. Balls on the way back keep growing, so go early and walk around them.",
+            "cues": ["knockback", "donut"],
+            "castActionIds": [15903],
+            "castBar": {
+              "abilityName": "Winding Current",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He pushes everyone away and starts a long cast.",
+              "do": "Run back and stand right under him.",
+              "say": "Only the spot at the boss is safe when the cast ends. Balls on the way keep growing, so go early and walk around them."
             }
           }
         ]
@@ -172,10 +293,11 @@
       },
       {
         "id": "cgwiki",
-        "title": "Console Games Wiki: Akadaemia Anyder",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Akadaemia_Anyder",
+        "title": "Akadaemia Anyder",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Akadaemia_Anyder?oldid=1599494",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599494"
       },
       {
         "id": "gamer-escape",
@@ -189,7 +311,25 @@
         "title": "Eorzean Tavern: Akadaemia Anyder Dungeon Guide",
         "url": "https://eorzeantavern.com/akadaemia-anyder/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Akadaemia Anyder",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Shadowbringers/Dungeon/D08AkadaemiaAnyder",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Akadaemia Anyder",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/dungeon/akadaemia_anyder.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

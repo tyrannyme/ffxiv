@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -43,13 +44,40 @@
         },
         "cards": [
           {
+            "id": "asura-lower-realm-rim",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Lower Realm",
+            "command": "Get off the rim of the floor and stay off it.",
+            "see": "Asura casts Lower Realm",
+            "detail": "It hits everyone, and from the first time on the outermost strip of the floor kills whoever touches it. It stays for the whole fight.",
+            "cues": ["raidwide"],
+            "castActionIds": [36001],
+            "castBar": {
+              "abilityName": "Lower Realm",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Asura casts Lower Realm.",
+              "do": "Get away from the rim of the floor.",
+              "say": "It hits everyone, and the outermost strip of the floor becomes deadly. It stays that way for the whole fight."
+            }
+          },
+          {
             "id": "asura-six-bladed-khadga",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Six-bladed Khadga",
-            "command": "Follow the cleaves · move into each just-cleaved half",
+            "command": "Stay south · swap east and west as the cuts come",
             "see": "Six numbered half-arena wedge telegraphs appear around Asura",
-            "detail": "The six half-room cleaves resolve in the shown order; the final three repeat the first three. Stay close enough to cross into the half that has just resolved instead of trying to outrun the sequence.",
+            "detail": "The six half-room cleaves resolve in the shown order; the final three repeat the first three. They go north, then one side, then the other side, so from the south you only have to be on the side opposite the next east or west cut. They follow two seconds apart.",
             "cues": ["cleave", "sequence"],
             "castActionIds": [35976],
             "castBar": {
@@ -61,6 +89,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "destructoid", "bossmod"]
+            },
+            "glance": {
+              "see": "Six numbered cuts show up around Asura.",
+              "do": "Stay south. Swap east and west.",
+              "say": "She cuts north, one side, the other side, then the same three again, very fast. From the south you only cross over before your side is cut."
+            }
+          },
+          {
+            "id": "asura-ephemerality-phantoms",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ephemerality",
+            "command": "Keep away from the phantoms before they explode.",
+            "see": "Asura hits everyone, and several phantoms of her appear",
+            "detail": "Each phantom explodes in a big circle. The floor shows it for only one second, which is too short to walk out, so find the gap between the phantoms as soon as they stand.",
+            "cues": ["raidwide", "sequence"],
+            "castActionIds": [35990, 35991],
+            "castBar": {
+              "abilityName": "Ephemerality",
+              "alternateAbilityNames": ["Laceration"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Everyone gets hit, then phantoms appear.",
+              "do": "Get away from every phantom.",
+              "say": "Each one explodes in a big circle. You only see the circle one second before, so stand clear as soon as they appear."
             }
           },
           {
@@ -70,9 +130,9 @@
             "mechanicName": "Iconography → Iconic Execution",
             "command": "Dodge Asura, then resolve the giant clone's repeat",
             "see": "Asura tethers to a giant outer clone and casts an Iconography attack",
-            "detail": "Pedestal Purge is point-blank, then move away from the clone's larger point-blank hit. Wheel of Deincarnation is a donut, then move toward the clone. For Bladewise, dodge Asura's line, then use either side of the clone's wider line.",
+            "detail": "Pedestal Purge is point-blank, then move away from the clone's larger point-blank hit. Wheel of Deincarnation is a donut, then move toward the clone. For Bladewise, dodge Asura's line, then use either side of the clone's wider line. The rim of the floor is deadly, so stop before it.",
             "cues": ["sequence", "donut"],
-            "castActionIds": [35969, 35971, 35973],
+            "castActionIds": [35969, 35971, 35973, 35970, 35972, 35974, 36017, 36018],
             "castBar": {
               "abilityName": "Iconography: Pedestal Purge",
               "alternateAbilityNames": [
@@ -87,6 +147,55 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "destructoid", "bossmod"]
+            },
+            "glance": {
+              "see": "Asura attacks, tied to a giant clone outside.",
+              "do": "Dodge her, then the clone’s copy.",
+              "say": "The clone does the same attack, only much bigger. Later it jumps to another side first, so look for it before you move.",
+              "cases": [
+                {
+                  "casts": [35969],
+                  "see": "A circle appears around Asura.",
+                  "do": "Get away from her, then from the clone.",
+                  "say": "The clone copies it as a huge circle. Run to the side across from it, but not onto the deadly rim. Look first if it jumps somewhere else."
+                },
+                {
+                  "casts": [35970],
+                  "see": "The clone’s circle covers most of the floor.",
+                  "do": "Get far away from the clone.",
+                  "say": "Only the side across from the clone is safe. Stop before the very rim of the floor, because it kills."
+                },
+                {
+                  "casts": [35971],
+                  "see": "A ring appears around Asura.",
+                  "do": "Go under her, then toward the clone.",
+                  "say": "The clone copies it as a huge ring, and only the spot near it is safe. Look first if it jumps somewhere else."
+                },
+                {
+                  "casts": [35972],
+                  "see": "The clone’s ring covers most of the floor.",
+                  "do": "Go close to the clone.",
+                  "say": "Only the side near the clone is safe. Stop before the very rim of the floor, because it kills."
+                },
+                {
+                  "casts": [35973],
+                  "see": "A line goes through Asura.",
+                  "do": "Get off the line, then beside the clone.",
+                  "say": "The clone copies it as a very wide line. Stand to the left or right of it, but look first if it jumps somewhere else."
+                },
+                {
+                  "casts": [35974],
+                  "see": "The clone’s wide line crosses the floor.",
+                  "do": "Go far to the clone’s left or right.",
+                  "say": "The line is more than half as wide as the floor. There is room on both sides of it, so don’t touch the very rim: it kills."
+                },
+                {
+                  "casts": [36018],
+                  "see": "The giant clone jumps to another side.",
+                  "do": "Find the clone, then dodge its copy.",
+                  "say": "It does what Asura just did. Circle: far from it. Ring: close to it. Line: to its left or right."
+                }
+              ]
             }
           },
           {
@@ -98,11 +207,36 @@
             "see": "The arena becomes red and blue halves, then a red or blue mask appears",
             "detail": "The floor matching the mask explodes. The visible floor and mask are the reaction cue; do not use the cast name alone to choose a side.",
             "cues": ["cleave"],
+            "castActionIds": [35983, 35984, 35986, 35987, 35989],
+            "castBar": {
+              "abilityName": "The Face of Wrath",
+              "alternateAbilityNames": ["The Face of Delight", "Many Faces"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "destructoid", "bossmod"]
+            },
+            "glance": {
+              "see": "The floor is half red and half blue.",
+              "do": "Stand on the color the mask isn’t.",
+              "say": "A red or a blue mask comes up, and the floor in its color blows up.",
+              "cases": [
+                {
+                  "casts": [35984, 35986],
+                  "see": "The red mask of wrath comes up.",
+                  "do": "Stand on the blue half.",
+                  "say": "The red half blows up."
+                },
+                {
+                  "casts": [35987, 35989],
+                  "see": "The blue mask of delight comes up.",
+                  "do": "Stand on the red half.",
+                  "say": "The blue half blows up."
+                }
+              ]
             }
           },
           {
@@ -114,9 +248,10 @@
             "see": "Concentric ring telegraphs fill the floor; later casts mark players with circles",
             "detail": "Use a narrow gap between the rings. During the later version, keep that gap while separating the marked point-blank circles from the party.",
             "cues": ["donut", "spread"],
-            "castActionIds": [35994],
+            "castActionIds": [35994, 35995, 35996, 35997, 35998, 35999, 36003],
             "castBar": {
               "abilityName": "Asuri Chakra",
+              "alternateAbilityNames": ["Chakra", "Ordered Chaos"],
               "sourceIds": ["cgwiki", "destructoid", "bossmod"]
             },
             "trust": {
@@ -124,6 +259,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "destructoid", "bossmod"]
+            },
+            "glance": {
+              "see": "Rings fill the whole floor.",
+              "do": "Stand in a gap between two rings.",
+              "say": "The gaps are narrow, so stop exactly in one. If you have a circle on you, stay apart from the others as well.",
+              "cases": [
+                {
+                  "casts": [36003],
+                  "see": "Players get circles on them.",
+                  "do": "Spread out, each in a gap.",
+                  "say": "The circles hit first and the rings right after. So already stand in a gap between two rings when you spread."
+                }
+              ]
             }
           }
         ]
@@ -141,20 +289,20 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: T08 Asura",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Endwalker/Trial/T08Asura",
+        "title": "BossMod: The Gilded Araya",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Trial/T08Asura.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "The Gilded Araya",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Gilded_Araya",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Gilded_Araya?oldid=1439322",
         "kind": "wiki",
         "revision": "oldid 1439322",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "destructoid",
@@ -164,6 +312,15 @@
         "author": "Andrea Shearon",
         "revision": "2024-02-06",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Gilded Araya",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/asura.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
