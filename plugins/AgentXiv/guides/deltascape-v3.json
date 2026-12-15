@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,7 +50,7 @@
             "mechanicName": "the Playing Field → the Game",
             "command": "Stand on a tile matching your role.",
             "see": "Shield, cross, and sword icons appear on the center tiles",
-            "detail": "At the end of the Game, each tank, healer, and DPS must occupy a matching tile. A wrong or empty role tile deals heavy damage and applies Vulnerability Up and Damage Down.",
+            "detail": "When the Game ends, stand on the tile of your own role: tank, healer, or DPS. Anyone who doesn't takes heavy damage, Vulnerability Up, and Damage Down. If the four tiles show frogs, get hit by Ribbit first and stand on a frog tile.",
             "cues": ["sequence"],
             "castActionIds": [8960, 9325],
             "castBar": {
@@ -62,6 +63,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pocket-guide", "bossmod", "game-data"]
+            },
+            "glance": {
+              "see": "Icons appear on the four tiles in the middle.",
+              "do": "Stand on the tile with your role.",
+              "say": "Shield is tank, cross is healer, sword is DPS. If all four show frogs, let Ribbit hit you first and stand on one of those.",
+              "cases": [
+                {
+                  "casts": [8960],
+                  "see": "Icons appear on the four tiles in the middle.",
+                  "do": "Check the tiles for roles or frogs.",
+                  "say": "With shield, cross and sword, stay out of Ribbit. With four frogs, let Ribbit hit you, because only a frog can use them."
+                },
+                {
+                  "casts": [9325],
+                  "see": "Halicarnassus casts the Game.",
+                  "do": "Stand on the tile with your role.",
+                  "say": "Shield is tank, cross is healer, sword is DPS. If the tiles show frogs, stand on any of them as a frog. Anywhere else hurts a lot."
+                }
+              ]
             }
           },
           {
@@ -90,6 +110,89 @@
                 "bossmod",
                 "game-data"
               ]
+            },
+            "glance": {
+              "see": "Halicarnassus turns around and casts Ribbit.",
+              "do": "Get behind her, unless tiles are frogs.",
+              "say": "It hits a wide area in front of her that is not drawn, and makes you a frog. You only want that when the tiles show frogs."
+            }
+          },
+          {
+            "id": "spellblade-holy-markers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Spellblade Holy",
+            "command": "Stack on the stack marker. Other markers stay away.",
+            "see": "Markers appear on some or all players",
+            "detail": "Usually one player gets a stack marker and two get a marker of their own: those two keep away from everyone. On the blue tiles everyone can be marked, and then all spread out.",
+            "cues": ["stack", "spread"],
+            "castActionIds": [8943],
+            "castBar": {
+              "abilityName": "Spellblade Holy",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Markers appear on players.",
+              "do": "Stack up, unless you must spread.",
+              "say": "One player has the stack marker, so share that hit. If your own marker is a different one, keep away from everyone."
+            }
+          },
+          {
+            "id": "dark-token-soul-reapers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Place Dark Token",
+            "command": "Find the floor that the Soul Reapers leave free.",
+            "see": "Soul Reapers appear that you can’t target",
+            "detail": "Each reaper hits a circle around itself or, after the desert, a whole row in front of it, and then a single tile stays free. While the floor has no blue tiles, the Queen's Waltz aims a narrow cone at every player that knocks you away.",
+            "cues": ["adds"],
+            "castActionIds": [8956, 9323, 9324, 9327],
+            "castBar": {
+              "abilityName": "Place Dark Token",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Soul Reapers appear around the floor.",
+              "do": "Find the spot they leave free.",
+              "say": "They hit circles around themselves, or whole rows in front of them. You can’t kill them, so look for the gap right away.",
+              "cases": [
+                {
+                  "casts": [8956],
+                  "see": "Soul Reapers appear around the floor.",
+                  "do": "Find the spot they leave free.",
+                  "say": "They hit circles around themselves, or whole rows in front of them. You can’t kill them, so look for the gap right away."
+                },
+                {
+                  "casts": [9323],
+                  "see": "Circles appear around the Soul Reapers.",
+                  "do": "Stand between the circles.",
+                  "say": "You have more than eight seconds. Keep some distance from others, because markers or cones on players come at the same time."
+                },
+                {
+                  "casts": [9324],
+                  "see": "Soul Reapers line up along the edge.",
+                  "do": "Go to the one free tile.",
+                  "say": "Each of them hits the whole row in front of it. Together they leave one single tile of the floor free."
+                },
+                {
+                  "casts": [9327],
+                  "see": "Halicarnassus casts the Queen's Waltz.",
+                  "do": "Step out of the thin cones.",
+                  "say": "One narrow cone is aimed at every player and throws you away. Step aside, and not into somebody else’s cone."
+                }
+              ]
             }
           },
           {
@@ -97,11 +200,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Panel Swap → Mindjack",
-            "command": "Set your march to finish on a blue tile.",
-            "see": "The board changes to blue and dark tiles, then a directional march appears",
-            "detail": "After Panel Swap, the Queen's Waltz damages the dark tiles. Face so Mindjack's forced march leaves you on blue; it is immediately followed by the Waltz.",
+            "command": "Stand on blue. Turn so a forced march ends on blue.",
+            "see": "The board changes to blue and dark tiles; a Mindjack cast follows later",
+            "detail": "After Panel Swap, the Queen's Waltz damages the dark tiles. Later, Mindjack's forced march comes just before another Waltz, so face so that it leaves you on blue.",
             "cues": ["sequence"],
-            "castActionIds": [8964],
+            "castActionIds": [8964, 9329, 9319, 9320, 9321, 9322],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -113,6 +216,31 @@
                 "nowff14",
                 "bossmod",
                 "game-data"
+              ]
+            },
+            "glance": {
+              "see": "The floor changes to blue and dark tiles.",
+              "do": "Stand on a blue tile.",
+              "say": "The Queen's Waltz hits every dark tile and throws you up. Stay on the blue ones whenever you can.",
+              "cases": [
+                {
+                  "casts": [8964],
+                  "see": "The tiles of the floor change.",
+                  "do": "Stand on a blue tile, if there are any.",
+                  "say": "The Queen's Waltz hits every dark tile and throws you up. Stay on the blue ones whenever you can."
+                },
+                {
+                  "casts": [9329],
+                  "see": "Halicarnassus casts the Queen's Waltz.",
+                  "do": "Stand on a blue tile.",
+                  "say": "Every dark tile gets hit and throws you up. Only the blue ones are safe."
+                },
+                {
+                  "casts": [9319, 9320, 9321, 9322],
+                  "see": "The Mindjack cast names a direction.",
+                  "do": "Turn so the walk ends on a blue tile.",
+                  "say": "You will be walked that way, seen from where you look. Without blue tiles on the floor, all face the same way and stay together."
+                }
               ]
             }
           },
@@ -141,6 +269,44 @@
                 "bossmod",
                 "game-data"
               ]
+            },
+            "glance": {
+              "see": "A Great Dragon appears in a corner.",
+              "do": "Kill the dragon from behind or the side.",
+              "say": "Its breath hits everyone in front of it and nothing warns you. Keep standing on blue tiles while you fight it.",
+              "roles": {
+                "tank": {
+                  "do": "Grab the dragon and turn it away.",
+                  "say": "Its breath hits everyone in front of it and nothing warns you. Stay on blue tiles meanwhile."
+                }
+              }
+            }
+          },
+          {
+            "id": "aetherial-tear-desert",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Aetherial Tear",
+            "command": "Ride the sand to the portal before time runs out.",
+            "see": "Everyone is pulled into a desert of moving sand tiles",
+            "detail": "Moving sand carries you in its direction, solid tiles let you stop and choose. Reach the portal: a meteor hits the desert at the end and kills whoever is still there.",
+            "cues": ["sequence"],
+            "castActionIds": [9332],
+            "castBar": {
+              "abilityName": "Aetherial Tear",
+              "sourceIds": ["cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cactbot", "console-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Everyone is pulled into a desert of moving sand.",
+              "do": "Ride the sand to the portal.",
+              "say": "The sand carries you the way it flows, and solid tiles let you choose. In less than a minute a meteor kills whoever is still there."
             }
           }
         ]
@@ -150,9 +316,10 @@
       {
         "id": "console-wiki",
         "title": "Deltascape V3.0",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Deltascape_V3.0",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Deltascape_V3.0?oldid=1525383",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1525383"
       },
       {
         "id": "pocket-guide",
@@ -160,7 +327,7 @@
         "url": "https://ffxiv.guide/sb/o3",
         "kind": "article",
         "author": "FFXIV Pocket Guide",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "accomp",
@@ -187,16 +354,16 @@
         "kind": "article",
         "author": "NowFF14",
         "revision": "2022-05-29",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod O3N Halicarnassus module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Stormblood/Raid/O3NHalicarnassus",
+        "title": "BossMod: Deltascape V3.0",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Raid/O3NHalicarnassus/O3NHalicarnassus.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -206,6 +373,15 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Deltascape V3.0",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/raid/o3n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

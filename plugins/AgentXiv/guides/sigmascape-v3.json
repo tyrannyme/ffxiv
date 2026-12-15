@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -62,6 +63,96 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "seagm", "forum", "game-data"]
+            },
+            "glance": {
+              "see": "Guardian casts Load.",
+              "do": "Look at the screens outside the arena.",
+              "say": "Airplane: get away from the boss. Martial artist: get close to it for a push. Octopus: keep moving. Bibliotaph: run in groups of three.",
+              "cases": [
+                {
+                  "casts": [10076],
+                  "see": "Guardian casts Load.",
+                  "do": "Look at the screens outside the arena.",
+                  "say": "Airplane: get away from the boss. Martial artist: get close to it for a push. Octopus: keep moving. Bibliotaph: run in groups of three."
+                },
+                {
+                  "casts": [10095],
+                  "see": "Guardian casts Run Program.",
+                  "do": "Kill the add that appears.",
+                  "say": "The other tank picks it up. It hits large areas now and then, so watch the floor while you fight it.",
+                  "roles": {
+                    "tank": {
+                      "do": "One tank takes the add.",
+                      "say": "Pick it up as soon as it appears. It hits large areas now and then, so watch the floor while you hold it."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "magitek-ray-step-aside",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Magitek Ray",
+            "command": "Step out of the line in front of Guardian.",
+            "see": "Guardian turns to a random player and its cannon glows blue",
+            "detail": "The beam goes straight ahead across the arena, and nothing draws it on the floor. It hits hard and leaves stacking Vulnerability Up.",
+            "cues": ["lane"],
+            "castActionIds": [10091],
+            "castBar": {
+              "abilityName": "Magitek Ray",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "Guardian turns to somebody and its cannon glows blue.",
+              "do": "Get out from in front of it.",
+              "say": "The beam goes straight ahead and nothing on the floor shows it. Every hit makes the next one hurt more."
+            }
+          },
+          {
+            "id": "air-force-laser",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Diffractive Laser",
+            "command": "Get away from the boss.",
+            "see": "The airplane program is loaded",
+            "detail": "The circle around Guardian comes only two seconds after the cast starts, so leave when the airplane appears on the screen. Later the Air Force add uses a cone with the same name.",
+            "castActionIds": [10081, 10047],
+            "castBar": {
+              "abilityName": "Diffractive Laser",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "The screen shows the airplane.",
+              "do": "Get away from the boss.",
+              "say": "It hits a big circle around itself. The cast takes only two seconds, so walk out as soon as you see the airplane.",
+              "cases": [
+                {
+                  "casts": [10081],
+                  "see": "Guardian casts Diffractive Laser.",
+                  "do": "Get away from the boss.",
+                  "say": "It hits a big circle around itself, and the cast takes only two seconds."
+                },
+                {
+                  "casts": [10047],
+                  "see": "The Air Force add casts Diffractive Laser.",
+                  "do": "Get out of the wide cone.",
+                  "say": "It covers a quarter of the floor in front of the add. Close to the add, it is only a few steps to the side."
+                }
+              ]
             }
           },
           {
@@ -83,6 +174,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["seagm", "consolegameswiki", "game-data"]
+            },
+            "glance": {
+              "see": "Two bombs appear, each with a red and a blue circle.",
+              "do": "Step into the circle that glows.",
+              "say": "One player per bomb is enough. The wrong side blows it up, so stay off both sides until one lights up brighter."
             }
           },
           {
@@ -90,9 +186,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Bibliotaph: Demon Simulation",
-            "command": "Fill the summoning circles before the adds spawn.",
-            "see": "Bibliotaph is loaded and green circles appear at the arena edge",
-            "detail": "Split into small groups and run through the circles to seal them. An unfilled circle creates an add, turning the program into an avoidable recovery problem.",
+            "command": "Fill each circle with three players before adds spawn.",
+            "see": "Bibliotaph is loaded and six circles appear on the floor",
+            "detail": "Each circle needs three players at the same time to seal it. Form two groups and run from circle to circle in opposite directions. A circle that stays open creates an add, turning the program into an avoidable recovery problem.",
             "cues": ["adds", "sequence"],
             "castActionIds": [10066],
             "castBar": {
@@ -104,6 +200,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["seagm", "consolegameswiki", "game-data"]
+            },
+            "glance": {
+              "see": "Six circles appear on the floor.",
+              "do": "Go in threes and stand in every circle.",
+              "say": "It takes three players at once to seal one. Every circle that is still open after fifteen seconds lets out another enemy."
             }
           },
           {
@@ -111,9 +212,9 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Dadaluma: Shockwave",
-            "command": "Leave knockback room; avoid the arena barrier.",
+            "command": "Stand by the boss with a far corner behind you.",
             "see": "Dadaluma's program is active and Guardian casts Shockwave",
-            "detail": "Shockwave throws the party away from Guardian. Keep the boss away from an edge so the knockback does not send players into the barrier, which damages and paralyzes them.",
+            "detail": "Shockwave throws everyone 20 yalms away from Guardian, half the width of the arena. With Guardian in a corner there is enough room behind you; from the middle, only stand right next to it and aim for a corner. The barrier at the edge damages and paralyzes whoever hits it.",
             "cues": ["knockback"],
             "castActionIds": [10086],
             "castBar": {
@@ -125,6 +226,64 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "seagm", "game-data"]
+            },
+            "glance": {
+              "see": "Guardian casts Shockwave.",
+              "do": "Stand next to it, with room behind you.",
+              "say": "It throws you 20 yalms, half the arena. The wall hurts and paralyzes, so have the far corner at your back and not a near wall.",
+              "roles": {
+                "tank": {
+                  "do": "Hold the boss in a corner.",
+                  "say": "It throws everyone 20 yalms away from the boss. From a corner there is room, and the wall hurts and paralyzes."
+                }
+              }
+            }
+          },
+          {
+            "id": "chakra-burst-circles",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Chakra Burst",
+            "command": "One player in every yellow circle.",
+            "see": "Eight circles appear with an orb sinking into each",
+            "detail": "Each orb needs somebody under it when it lands. Every orb that nobody catches damages the whole party and leaves a debuff.",
+            "cues": ["sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "Eight circles appear with an orb sinking into each.",
+              "do": "Stand in a circle of your own.",
+              "say": "There is one for every player. An orb that nobody catches hurts the whole party."
+            }
+          },
+          {
+            "id": "ultros-main-cannon",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Main Cannon",
+            "command": "Get far away from where the cannon aims.",
+            "see": "Guardian flies up, shoots at one player, then drops a marker",
+            "detail": "Chain Cannon follows one player first, who has to keep moving away from the others. Main Cannon then hits that spot, and it hurts more the closer you are.",
+            "cues": ["proximity"],
+            "castActionIds": [10097],
+            "castBar": {
+              "abilityName": "Main Cannon",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "Guardian floats up and a marker drops on the floor.",
+              "do": "Run far away from the marker.",
+              "say": "The closer you are, the more it hurts. The player it shot at before should keep running, away from the others."
             }
           }
         ]
@@ -146,7 +305,7 @@
         "url": "https://ffxiv.guide/sb/o7",
         "kind": "article",
         "author": "FFXIV Pocket Guide",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
@@ -158,9 +317,10 @@
       {
         "id": "consolegameswiki",
         "title": "Sigmascape V3.0",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Sigmascape_V3.0",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Sigmascape_V3.0?oldid=1570854",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1570854"
       },
       {
         "id": "seagm",
@@ -169,7 +329,7 @@
         "kind": "article",
         "author": "Yong Chi Winn",
         "revision": "2018-02-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "forum",
@@ -177,7 +337,7 @@
         "url": "https://forum.square-enix.com/ffxiv/threads/357801",
         "kind": "community",
         "author": "Square Enix Forum contributors",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -187,6 +347,24 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Sigmascape V3.0",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Raid/O7NGuardian/O7NGuardian.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Sigmascape V3.0",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/raid/o7n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

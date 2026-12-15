@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -48,10 +49,10 @@
             "placement": "lead",
             "mechanicName": "Antilight",
             "command": "Match your elevation to the safe gap.",
-            "see": "Black and white Petrospheres fill different parts of the arena",
-            "detail": "Black Petrospheres explode on the ground; white Potent Petrospheres explode in the air. Use Anti-gravity Gimbal only when the clear route is above, and remember that 100 Gs is the normal way back down. When both colors leave only the center clear, stay on the ground there.",
+            "see": "Purple, gold or both kinds of Petrospheres fill the arena",
+            "detail": "Purple Petrospheres explode on the ground; gold Potent Petrospheres explode in the air. Use Anti-gravity Gimbal only when the clear route is above, and remember that 100 Gs is the normal way back down. When both colors leave only the center clear, stay on the ground there.",
             "cues": ["sequence"],
-            "castActionIds": [9057],
+            "castActionIds": [9474, 9467],
             "castBar": {
               "abilityName": "Antilight",
               "sourceIds": ["ffxiv-pocket", "game-data"]
@@ -61,6 +62,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "gamerevolution", "game-data"]
+            },
+            "glance": {
+              "see": "Purple orbs, gold orbs, or both at once.",
+              "do": "Float for purple. Stay down for gold.",
+              "say": "Purple blows up on the ground, gold in the air. With both at once, stand on the ground in the exact middle.",
+              "cases": [
+                {
+                  "casts": [9474],
+                  "see": "Purple orbs, gold orbs, or both at once.",
+                  "do": "Float for purple. Stay down for gold.",
+                  "say": "Purple blows up on the ground, gold in the air. With both at once, stand on the ground in the exact middle."
+                },
+                {
+                  "casts": [9467],
+                  "see": "Catastrophe casts 100 Gs.",
+                  "do": "With orbs around, go to the middle.",
+                  "say": "It pulls everyone down to the ground. When purple and gold orbs are out together, only the exact middle is safe down there."
+                }
+              ]
             }
           },
           {
@@ -68,11 +88,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Maniacal Probe → Epicenter",
-            "command": "Go to a tentacle without an eye.",
+            "command": "Wait for the eyes, then go to a tentacle that loses its eye.",
             "see": "Four Fleshy Members spawn; eye markers disappear from some",
             "detail": "The members still marked with eyes will hit with Epicenter. Read the final eye markers, then use an unmarked member as the safe spot; later repetitions leave fewer safe members.",
             "cues": ["sequence"],
-            "castActionIds": [9050, 9047],
+            "castActionIds": [9615, 9616, 9378],
             "castBar": {
               "abilityName": "Maniacal Probe",
               "followupAbilityNames": ["Epicenter"],
@@ -83,6 +103,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "gamerevolution", "game-data"]
+            },
+            "glance": {
+              "see": "Four tentacles come up.",
+              "do": "Wait for the eyes, then pick a tentacle.",
+              "say": "After Epicenter every tentacle gets an eye above it, and some lose it again. Go to one that lost its eye: the others blow up in a huge circle.",
+              "cases": [
+                {
+                  "casts": [9615, 9378],
+                  "see": "Four tentacles come up.",
+                  "do": "Wait for the eyes, then pick a tentacle.",
+                  "say": "After Epicenter every tentacle gets an eye above it, and some lose it again. Go to one that lost its eye: the others blow up in a huge circle."
+                },
+                {
+                  "casts": [9616],
+                  "see": "A circle appears around each tentacle.",
+                  "do": "Step out of the small circles.",
+                  "say": "All four hit right around themselves first. After that, go to one that has lost its eye."
+                }
+              ]
             }
           },
           {
@@ -92,9 +131,9 @@
             "mechanicName": "Earthquake",
             "command": "Levitate before the quake resolves.",
             "see": "Catastrophe begins casting Earthquake while you are grounded",
-            "detail": "Earthquake damages grounded players and applies stacking Vulnerability Up. In the Antilight sequence with white orbs above, wait for those upper-level explosions before lifting off for Earthquake.",
+            "detail": "Earthquake damages grounded players and applies stacking Vulnerability Up. In the Antilight sequence with gold orbs above, wait for those upper-level explosions before lifting off for Earthquake.",
             "cues": ["raidwide"],
-            "castActionIds": [9076],
+            "castActionIds": [9490],
             "castBar": {
               "abilityName": "Earthquake",
               "sourceIds": ["ffxiv-pocket", "game-data"]
@@ -104,6 +143,33 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "game-data"]
+            },
+            "glance": {
+              "see": "Catastrophe casts Earthquake.",
+              "do": "Press the duty action to float.",
+              "say": "It only hits people who stand on the ground, and each hit makes the next one hurt more. You float until the next 100 Gs."
+            }
+          },
+          {
+            "id": "gravitational-distortion-rift",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Gravitational Distortion",
+            "command": "Levitate before you sink into the floor.",
+            "see": "The floor turns dark and you slowly sink into it",
+            "detail": "Being buried is a KO. When gold orbs are in the air at the same time, stay down until they explode and levitate right after.",
+            "cues": ["sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The floor turns dark and you slowly sink.",
+              "do": "Press the duty action to float.",
+              "say": "If you sink all the way, you die. With gold orbs in the air, wait until they blow up and float right after."
             }
           },
           {
@@ -111,15 +177,85 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Gravitational Explosion",
-            "command": "Stack with the marker on its elevation.",
-            "see": "An orange stack marker appears on a grounded or levitating player",
-            "detail": "Only players on the marked player's elevation share the damage. Use Anti-gravity Gimbal promptly if the marker is above; do not strand the stack across the two levels.",
+            "command": "Float, then stack on the marked player.",
+            "see": "One player is lifted up and gets an orange stack marker",
+            "detail": "Only players at the same height share the damage, and the marked player is always lifted. So everybody else uses the Anti-gravity Gimbal at once.",
             "cues": ["stack"],
+            "castActionIds": [9476],
+            "castBar": {
+              "abilityName": "Gravitational Manipulation",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "game-data"]
+            },
+            "glance": {
+              "see": "One player is lifted up and gets a stack marker.",
+              "do": "Float, then stack on the marked player.",
+              "say": "Only players at the same height share the hit. If you stay on the ground, you take nothing off them."
+            }
+          },
+          {
+            "id": "demon-eye-look-away",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Demon Eye",
+            "command": "Turn your back to the boss.",
+            "see": "Catastrophe begins casting Demon Eye",
+            "detail": "Looking at the boss when the cast ends gives Vulnerability Up. The first one comes together with purple orbs, so levitate and look away.",
+            "castActionIds": [9485],
+            "castBar": {
+              "abilityName": "Demon Eye",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Catastrophe casts Demon Eye.",
+              "do": "Turn your back to the boss.",
+              "say": "Whoever looks at it when the cast ends takes more damage for a while. With purple orbs on the floor, float as well."
+            }
+          },
+          {
+            "id": "minus-100-gs-safe-ends",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "-100 Gs",
+            "command": "Go to the north or south end.",
+            "see": "Purple and gold orbs appear together during a long cast",
+            "detail": "The orbs cover everything but the north and south ends. The boss then throws everyone into the air, the landing hurts, and another hit on everyone follows.",
+            "cues": ["sequence"],
+            "castActionIds": [9471],
+            "castBar": {
+              "abilityName": "-100 Gs",
+              "sourceIds": ["bossmod"]
+            },
+            "roleNotes": {
+              "healer": "Heal the party right after the landing; another hit on everyone comes next."
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Purple and gold orbs come during the -100 Gs cast.",
+              "do": "Go to the north or south end.",
+              "say": "The orbs cover the rest of the floor. Then everyone is thrown into the air, and the landing hurts.",
+              "roles": {
+                "healer": {
+                  "do": "Go north or south, then heal.",
+                  "say": "The orbs cover the rest of the floor. Everyone is thrown up and lands hard, and another hit on everyone comes right after."
+                }
+              }
             }
           }
         ]
@@ -139,7 +275,7 @@
         "url": "https://ffxiv.guide/sb/o2",
         "kind": "article",
         "author": "FFXIV Pocket Guide",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamerevolution",
@@ -158,6 +294,39 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Deltascape V2.0",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Deltascape_V2.0?oldid=1525375",
+        "kind": "wiki",
+        "revision": "oldid 1525375",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Deltascape V2.0",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Raid/O2NCatastrophe/O2NCatastrophe.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Deltascape V2.0",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/raid/o2n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thecomfywizard",
+        "title": "thecomfywizard.com: Deltascape V2.0",
+        "url": "https://www.thecomfywizard.com/posts/omega-deltascape-guide-normal",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

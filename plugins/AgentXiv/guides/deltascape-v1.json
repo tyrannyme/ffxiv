@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,7 +50,7 @@
             "mechanicName": "The Classical Elements",
             "command": "Clear the center. Take knockback, then slide in.",
             "see": "Fire orbs, a frozen floor, and a tornado form together",
-            "detail": "Stay outside the center tornado until Downburst throws everyone and the orbs outward. Immediately slide back toward the newly safe center to escape the outer orbs, then spread for Levinbolt.",
+            "detail": "Stay outside the center tornado until Downburst throws everyone and the orbs outward. Immediately slide back toward the newly safe center to escape the outer orbs. The next marker changes: purple markers mean spread for Levinbolt, a stack marker means Blaze.",
             "cues": ["knockback", "sequence"],
             "castActionIds": [9184, 7896],
             "castBar": {
@@ -62,6 +63,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "game8-jp", "cactbot", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Fire orbs, ice on the floor and a tornado in the middle.",
+              "do": "Let it push you, then slide back in.",
+              "say": "The tornado in the middle kills. Stand just outside it and between two orbs, because the push throws the orbs to the edge too."
             }
           },
           {
@@ -83,6 +90,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "accomp", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Alte Roite flies to the edge and casts Breath Wing.",
+              "do": "Stand right next to the boss.",
+              "say": "It pushes you and the fire orbs away. Go back to the boss right after, because the orbs blow up out there."
             }
           },
           {
@@ -100,6 +112,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "ffxiv-guild", "game8-jp", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "White mist gathers at the edge of the arena.",
+              "do": "Stop moving before the floor freezes.",
+              "say": "On the ice every step becomes a long slide. Find your place while the mist is still there."
             }
           },
           {
@@ -125,6 +142,27 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "game8-jp", "cactbot", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Alte Roite casts Charybdis.",
+              "do": "Heal everyone up at once.",
+              "say": "It leaves everyone at 1 HP. Roar hits everyone seven seconds later and kills whoever hasn't been healed.",
+              "job": "healer",
+              "cases": [
+                {
+                  "casts": [9179],
+                  "see": "Alte Roite casts Charybdis.",
+                  "do": "Heal everyone up at once.",
+                  "say": "It leaves everyone at 1 HP. Roar hits everyone seven seconds later and kills whoever hasn't been healed."
+                },
+                {
+                  "casts": [9180],
+                  "see": "Alte Roite casts Roar.",
+                  "do": "Heal everyone up.",
+                  "say": "It hits everyone. It also comes right after Charybdis, and then it kills anyone who is still at 1 HP."
+                }
+              ]
             }
           },
           {
@@ -134,7 +172,7 @@
             "mechanicName": "Twin Bolt",
             "command": "Off-tank: stand beside main tank for Twin Bolt.",
             "see": "Alte Roite begins casting Twin Bolt on the main tank",
-            "detail": "The second hit selects the player nearest the main tank. Keep the rest of the party clear while the off-tank shares it.",
+            "detail": "The second hit selects the player nearest the main tank. Keep the rest of the party clear so that the off-tank takes it.",
             "cues": ["tankbuster"],
             "castActionIds": [9175],
             "castBar": {
@@ -149,6 +187,69 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "game8-jp", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Alte Roite casts Twin Bolt on the main tank.",
+              "do": "Stay away from the main tank.",
+              "say": "The second hit goes to whoever is closest to the main tank, and that should be the other tank.",
+              "roles": {
+                "tank": {
+                  "do": "Stand right next to the other tank.",
+                  "say": "It hits the main tank and whoever is closest to them. With the two of you together, nobody else takes it."
+                }
+              }
+            }
+          },
+          {
+            "id": "levinbolt-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Levinbolt",
+            "command": "Spread out, after the fire orbs are gone.",
+            "see": "Every player gets a purple marker",
+            "detail": "Lightning hits a circle around every player. In the Classical Elements the marker comes just before the fire orbs explode, so let them go off before you slide apart on the ice.",
+            "cues": ["spread"],
+            "castActionIds": [9177],
+            "castBar": {
+              "abilityName": "Levinbolt",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Every player gets a purple marker.",
+              "do": "Spread out.",
+              "say": "Lightning hits around every player. If fire orbs are still there, let them blow up first and slide apart after that."
+            }
+          },
+          {
+            "id": "blaze-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Blaze",
+            "command": "Stack on the marked player.",
+            "see": "One player gets an orange stack marker",
+            "detail": "The hit is shared by everyone who stands with the marked player. The floor can still be ice, so line up your slide first.",
+            "cues": ["stack"],
+            "castActionIds": [9185],
+            "castBar": {
+              "abilityName": "Blaze",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player gets an orange stack marker.",
+              "do": "Stand together on the marked player.",
+              "say": "Everyone shares this hit. On the ice, look where you slide before you take a step."
             }
           }
         ]
@@ -177,7 +278,7 @@
         "url": "https://ffxiv.guide/sb/o1",
         "kind": "article",
         "author": "FFXIV Pocket Guide",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "accomp",
@@ -203,7 +304,7 @@
         "url": "https://game8.jp/ff14/312824",
         "kind": "article",
         "author": "Game8",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -222,6 +323,32 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Deltascape V1.0",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Deltascape_V1.0?oldid=1525376",
+        "kind": "wiki",
+        "revision": "oldid 1525376",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Deltascape V1.0",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Raid/O1NAlteRoite/O1NAlteRoite.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot-2",
+        "title": "cactbot: Deltascape V1.0",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/raid/o1n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

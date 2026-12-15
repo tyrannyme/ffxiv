@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,12 +52,61 @@
             "see": "Exdeath turns to and tethers the large void orb",
             "detail": "The tether changes the spell. On Blizzard III, keep moving through the hit; on Thunder III, leave the boss; on Fire III, do not move, attack, or use actions until Pyretic expires. Without the tether, Blizzard and Fire use player AoEs while Thunder is the tankbuster.",
             "cues": ["sequence", "tankbuster"],
-            "castActionIds": [9205, 9207, 9209, 9211, 9212, 9213],
+            "castActionIds": [9407, 9408, 9409, 9401, 9402, 9403, 9404, 9405],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "comfy-wizard", "ffxiv-guild", "game-data"]
+            },
+            "glance": {
+              "see": "Exdeath turns to the void orb and is tied to it.",
+              "do": "Check if he is tied to the void orb.",
+              "say": "With the tether, Blizzard means keep moving, Thunder means get away from him, and Fire means do nothing at all.",
+              "cases": [
+                {
+                  "casts": [9407],
+                  "see": "Exdeath is tied to the orb and casts Fire III.",
+                  "do": "Stop moving and stop attacking.",
+                  "say": "Pyretic hurts you for every step, every action and even auto-attacks. Do nothing until it is gone."
+                },
+                {
+                  "casts": [9408],
+                  "see": "Exdeath is tied to the orb and casts Blizzard III.",
+                  "do": "Keep moving until it has hit.",
+                  "say": "Whoever stands still at the end of the cast is frozen solid. Run in circles if you have to."
+                },
+                {
+                  "casts": [9409],
+                  "see": "Exdeath is tied to the orb and casts Thunder III.",
+                  "do": "Get far away from Exdeath.",
+                  "say": "A huge circle around him stuns and paralyzes, and nothing draws it on the floor for you. Go close to the edge."
+                },
+                {
+                  "casts": [9401, 9402],
+                  "see": "Red markers appear on several players.",
+                  "do": "Spread out.",
+                  "say": "Without the tether, Fire III hits a circle around every marked player."
+                },
+                {
+                  "casts": [9403, 9404],
+                  "see": "Circles appear under several players.",
+                  "do": "Step out of the circles.",
+                  "say": "Without the tether, Blizzard III only hits those circles. Move away from where you stood."
+                },
+                {
+                  "casts": [9405],
+                  "see": "Exdeath casts Thunder III on the main tank.",
+                  "do": "Stay away from the main tank.",
+                  "say": "Without the tether, it hits the tank very hard and splashes onto everyone close by.",
+                  "roles": {
+                    "tank": {
+                      "do": "Take it away from the group.",
+                      "say": "It hits you very hard, splashes around you, and makes the next Thunder III hurt more."
+                    }
+                  }
+                }
+              ]
             }
           },
           {
@@ -68,7 +118,7 @@
             "see": "Exdeath vanishes and a meteor marker appears at center",
             "detail": "The marker is proximity damage, so use the furthest available edge. After it lands, avoid the head itself and its frontal cone; run behind it before Zombie Breath. On the later cast, a gap in the outer vine ring is the only far safe spot.",
             "cues": ["proximity", "sequence"],
-            "castActionIds": [9224],
+            "castActionIds": [9224, 9226, 9420, 9419],
             "castBar": {
               "abilityName": "the Decisive Battle",
               "sourceIds": ["cgwiki", "game-data"]
@@ -78,6 +128,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "comfy-wizard", "ffxiv-guild", "game-data"]
+            },
+            "glance": {
+              "see": "Exdeath vanishes and a marker appears in the middle.",
+              "do": "To the edge. With vines: into the gap.",
+              "say": "The closer you are to the middle, the more it hurts. From the second time on, vines ring the floor: run to the gap between them.",
+              "cases": [
+                {
+                  "casts": [9224, 9226],
+                  "see": "Exdeath vanishes and a marker appears in the middle.",
+                  "do": "To the edge. With vines: into the gap.",
+                  "say": "The closer you are to the middle, the more it hurts. From the second time on, vines ring the floor: run to the gap between them."
+                },
+                {
+                  "casts": [9420],
+                  "see": "Vines around the floor are about to strike.",
+                  "do": "Stand in the gap between the vines.",
+                  "say": "Stay there until the vines have struck. Then run behind the giant head at once."
+                },
+                {
+                  "casts": [9419],
+                  "see": "A giant head lands in the middle.",
+                  "do": "Run behind the head.",
+                  "say": "It breathes a wide cone that isn’t drawn and turns whoever it hits into a zombie. Run around the head, the floor under it hurts too."
+                }
+              ]
             }
           },
           {
@@ -89,7 +164,7 @@
             "see": "White, outward-pointing arrows mark three players",
             "detail": "Each marked player's Flare damages nearby allies. Move away from both the party and the other marked players before it resolves.",
             "cues": ["spread"],
-            "castActionIds": [9216, 9217],
+            "castActionIds": [9410, 9411],
             "castBar": {
               "abilityName": "Flare",
               "sourceIds": ["cgwiki", "game-data"]
@@ -99,6 +174,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "comfy-wizard", "game-data"]
+            },
+            "glance": {
+              "see": "White arrows that point outward mark three players.",
+              "do": "If marked, get far from everyone.",
+              "say": "It hurts more the closer you are to a marked player. The three marked ones must stay away from each other too."
             }
           },
           {
@@ -108,9 +188,9 @@
             "mechanicName": "Vacuum Wave",
             "command": "Move toward center before the knockback.",
             "see": "Exdeath begins casting Vacuum Wave after the arena walls break",
-            "detail": "The knockback can throw you off the platform once the rails are gone. Holy commonly follows, so stack behind Exdeath for its shared damage after you land.",
+            "detail": "The knockback can throw you off the platform once the rails are gone. Holy commonly follows, so stack on the marked player for its shared damage after you land.",
             "cues": ["knockback", "stack"],
-            "castActionIds": [9214],
+            "castActionIds": [9400],
             "castBar": {
               "abilityName": "Vacuum Wave",
               "followupAbilityNames": ["Holy"],
@@ -121,6 +201,63 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "comfy-wizard", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Exdeath casts Vacuum Wave.",
+              "do": "Go to the middle of the platform.",
+              "say": "It pushes everyone away from him. After the first Decisive Battle the walls are gone, and near the edge you fall to your death."
+            }
+          },
+          {
+            "id": "holy-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Holy",
+            "command": "Stack on the marked player.",
+            "see": "One player gets a stack marker",
+            "detail": "Everyone shares the damage. It usually comes right after Vacuum Wave, so run back together as soon as you land.",
+            "cues": ["stack"],
+            "castActionIds": [9412, 9413],
+            "castBar": {
+              "abilityName": "Holy",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stand together on the marked player.",
+              "say": "Everyone shares this hit. It often comes right after Vacuum Wave, so run back together when you land."
+            }
+          },
+          {
+            "id": "black-hole-avoid",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Black Hole",
+            "command": "Stay out of the black holes.",
+            "see": "Black holes appear around the platform",
+            "detail": "They damage whoever stands in them and leave Vulnerability Up. Keep a path free, because the next spell can make you move.",
+            "castActionIds": [9416],
+            "castBar": {
+              "abilityName": "Black Hole",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Black holes appear around the platform.",
+              "do": "Stay out of the black holes.",
+              "say": "Standing in one hurts a lot and makes the next hits hurt more. Pick your way around them early."
             }
           },
           {
@@ -130,15 +267,23 @@
             "mechanicName": "Doom",
             "command": "Healers: Esuna the two Doom targets promptly.",
             "see": "Two players receive Doom at the start of the fight",
-            "detail": "This opening debuff must be removed. The party has no equivalent movement response, so it remains a role-specific reference card.",
+            "detail": "This opening debuff must be removed. The two players die when it runs out.",
             "roleNotes": {
               "healer": "Prioritize cleansing both Doom targets as the encounter begins."
             },
+            "castActionIds": [9399],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "comfy-wizard", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two players get Doom at the start of the fight.",
+              "do": "Esuna both players with Doom.",
+              "say": "They die when Doom runs out, so cleanse both at once.",
+              "job": "healer"
             }
           }
         ]
@@ -148,9 +293,10 @@
       {
         "id": "cgwiki",
         "title": "Deltascape V4.0",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Deltascape_V4.0",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Deltascape_V4.0?oldid=1536631",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1536631"
       },
       {
         "id": "comfy-wizard",
@@ -158,7 +304,7 @@
         "url": "https://www.thecomfywizard.com/posts/omega-deltascape-guide-normal",
         "kind": "article",
         "author": "The Comfy Wizard",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxiv-guild",
@@ -177,6 +323,31 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Deltascape V4.0",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Raid/O4NExdeath/O4NExdeath.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Deltascape V4.0",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/raid/o4n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv",
+        "title": "ffxiv.guide: Deltascape V4.0",
+        "url": "https://ffxiv.guide/sb/o4",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

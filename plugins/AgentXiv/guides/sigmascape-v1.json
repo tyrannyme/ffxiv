@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -56,6 +57,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "console-games-wiki", "official-forum"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Smoke fills the car after the chimney is destroyed.",
+              "do": "Let a ghost catch you.",
+              "say": "The smoke chokes everyone who stays. The ghost takes you into a Passenger Car: kill what is in there and you come back."
             }
           },
           {
@@ -67,11 +74,25 @@
             "see": "A ghost tethers to a player while spotlights track players",
             "detail": "Place the chasing ghost where a spotlight will detonate; the light removes it. Being caught sends you into a Passenger Car, where you must kill the add to return.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [10405],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "console-games-wiki", "official-forum"]
+            },
+            "glance": {
+              "see": "A ghost is tied to a player, and spotlights follow others.",
+              "do": "Lead your ghost into a spotlight.",
+              "say": "The light destroys the ghost when it goes off, but it burns you too, so get out in time. A ghost that catches you takes you away.",
+              "cases": [
+                {
+                  "casts": [10405],
+                  "see": "Phantom Train casts Diabolic Whistle.",
+                  "do": "Get ready to avoid the ghosts.",
+                  "say": "If one is tied to you, lead it into a spotlight. If they line up on both sides of the car, slip through the gaps between them."
+                }
+              ]
             }
           },
           {
@@ -88,6 +109,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "console-games-wiki", "seagm"]
+            },
+            "glance": {
+              "see": "Ghosts line up on both sides of the car.",
+              "do": "Slip through the gaps between them.",
+              "say": "They drift across to the other side. A ghost that touches you takes you into a Passenger Car, and you must win a fight to get back."
+            }
+          },
+          {
+            "id": "ghost-blocks-encumber",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Encumber",
+            "command": "Leave the four squares down the middle.",
+            "see": "Four square markers appear in a row down the middle",
+            "detail": "Ghosts fill the squares, and anyone still inside dies. The squares then block the way until a spotlight destroys the ghost in them.",
+            "cues": ["lane"],
+            "castActionIds": [10414],
+            "castBar": {
+              "abilityName": "Encumber",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four squares appear down the middle of the car.",
+              "do": "Get out of the squares.",
+              "say": "Ghosts fill them, and whoever is still inside dies. After that they are walls until a spotlight hits them."
             }
           },
           {
@@ -99,11 +152,17 @@
             "see": "A purple impact/proximity telegraph appears at the front",
             "detail": "Phantom Train rams the car and knocks the party back. Get to the opposite end before it resolves to reduce the proximity damage.",
             "cues": ["proximity", "knockback"],
+            "castActionIds": [10404, 10415],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "official-forum", "seagm"]
+            },
+            "glance": {
+              "see": "A purple impact marker appears at the front.",
+              "do": "Run to the back of the car.",
+              "say": "The train rams the front. The closer you are, the more it hurts, and it throws everyone back. You can’t fall off here."
             }
           },
           {
@@ -115,11 +174,25 @@
             "see": "Two players receive large pulsing red/orange markers",
             "detail": "Use separate back corners, then have everyone move away before the markers detonate. This leaves the boss end available to the rest of the party.",
             "cues": ["proximity"],
+            "castActionIds": [10426],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "console-games-wiki", "official-forum"]
+            },
+            "glance": {
+              "see": "Two players get a large pulsing marker.",
+              "do": "If marked, run to a back corner.",
+              "say": "It drops where you stand and hurts everyone more the closer they are. Leave it there and run back to the front.",
+              "cases": [
+                {
+                  "casts": [10426],
+                  "see": "The two markers have dropped on the floor.",
+                  "do": "Run away from both markers.",
+                  "say": "They go off in about five seconds, and the closer you are, the more it hurts."
+                }
+              ]
             }
           },
           {
@@ -131,11 +204,17 @@
             "see": "A player receives the orange line-stack marker",
             "detail": "This shares along a straight line, not a normal circle stack. Any player standing between Phantom Train and the marked player helps soak it.",
             "cues": ["line-stack"],
+            "castActionIds": [10406],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "console-games-wiki", "official-forum"]
+            },
+            "glance": {
+              "see": "One player gets a marker with a row of arrows.",
+              "do": "Line up between boss and that player.",
+              "say": "The train shoots a beam at that player, and everyone in the line shares it. How far away you stand makes no difference."
             }
           }
         ]
@@ -145,9 +224,10 @@
       {
         "id": "console-games-wiki",
         "title": "Sigmascape V1.0",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Sigmascape_V1.0",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Sigmascape_V1.0?oldid=1335637",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1335637"
       },
       {
         "id": "ffxiv-pocket",
@@ -155,7 +235,7 @@
         "url": "https://ffxiv.guide/sb/o5",
         "kind": "article",
         "author": "FFXIV Pocket Guide",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "official-forum",
@@ -164,7 +244,7 @@
         "kind": "community",
         "author": "ChaoticCrimson",
         "revision": "2018-02-02",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "seagm",
@@ -173,7 +253,7 @@
         "kind": "article",
         "author": "Yong Chi Winn",
         "revision": "2018-02-05",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -183,6 +263,24 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Sigmascape V1.0",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Raid/O5NPhantomTrain/O5NPhantomTrain.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Sigmascape V1.0",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/raid/o5n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
