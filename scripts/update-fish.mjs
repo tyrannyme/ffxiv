@@ -1,5 +1,5 @@
 // Writes plugins/AgentXiv/Game/fish.tsv from Carbuncle Plushy's fish data: node scripts/update-fish.mjs
-// To take newer data, change the commit and the checksum, and compare the fish that changed with a second source.
+// To take newer data, change the commit and the checksum, then run scripts/compare-fish.mjs.
 import { createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 
