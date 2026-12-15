@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -83,6 +84,33 @@
               "see": "Pukla Puki the Pomburner casts Pom Flare.",
               "do": "Hit her until the cast breaks.",
               "say": "Five hits stop it. If it goes off, the party dies. Stop there when she is low, so she doesn't die before the others are ready."
+            },
+            "castActionIds": [2055]
+          },
+          {
+            "id": "delta-mog-attack-leave-the-middle",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Delta Mog Attack",
+            "command": "Get out of the middle of the arena.",
+            "see": "The archer calls out “Delta” and three guards form a triangle",
+            "detail": "A big triangle between three guards hits the middle of the arena very soon after. Staying near the edge keeps you out of it.",
+            "cues": ["sequence"],
+            "castActionIds": [2063, 2064, 2185],
+            "castBar": {
+              "abilityName": "Delta Mog Attack",
+              "sourceIds": ["game-data"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki-extreme", "ffxivinfo", "guidestrats"]
+            },
+            "glance": {
+              "see": "The archer says something with “Delta”.",
+              "do": "Get out of the middle.",
+              "say": "Three guards form a big triangle that hits the middle of the arena, and it hurts a lot. It comes fast, so stay near the edge the whole fight."
             }
           },
           {
@@ -92,7 +120,7 @@
             "mechanicName": "Royal Rouse tank swap",
             "command": "Split the tank adds; swap the King at three stacks.",
             "see": "The Paladin or Warrior add reaches three Royal Rouse stacks",
-            "detail": "Each tank holds one tank add while the King is kept away from the party. Provoke the King before a fourth stack lands on the other tank's add, so the old stacks can fall off.",
+            "detail": "Each tank holds one tank add while the King is kept away from the party. Provoke the King before a fourth stack lands on the other tank's add, so the old stacks can fall off. Keep the two guards apart as well: whoever is hit by one guard's cone takes massive damage from the other's.",
             "cues": ["adds", "tankbuster"],
             "roleNotes": {
               "tank": "Assign Paladin and Warrior adds before pull; focus-target your add's Royal Rouse stacks."
@@ -111,7 +139,34 @@
               "roles": {
                 "tank": {
                   "do": "Three stacks over there? Take the King.",
-                  "say": "Use Provoke before the other tank's guard gets a fourth. Then its stacks can run out while yours builds up. Keep the King away from the party."
+                  "say": "Use Provoke before the other guard gets a fourth, so its stacks run out. Keep the two guards apart: being hit by both hurts far more."
+                }
+              }
+            }
+          },
+          {
+            "id": "tanks-lose-their-guards",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Enmity reset",
+            "command": "Hold back until the tanks have their guards again.",
+            "see": "The Paladin and Warrior guards leave their tanks",
+            "detail": "In one of the combinations both guards forget their tanks and run at others. Damage and healing in that moment pull them, and a healer who is hit can fall.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki-extreme", "ffxivinfo"]
+            },
+            "glance": {
+              "see": "The Paladin and Warrior guards run off.",
+              "do": "Wait until the tanks have them back.",
+              "say": "One combination wipes what the tanks built up. Damage and heals pull the guards to you now, and a healer can die to them.",
+              "roles": {
+                "tank": {
+                  "do": "Get your guard back at once.",
+                  "say": "Both guards forget you in one of the combinations and go for the others. Grab yours before it reaches a healer."
                 }
               }
             }
@@ -145,6 +200,39 @@
                   "say": "Moogle-Go-Round hits everywhere and kills a marked player. When the Paladin charms people instead, free them before they walk into poison."
                 }
               }
+            },
+            "castActionIds": [2059, 2051]
+          },
+          {
+            "id": "mog-meteor-full-health",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mog Meteor",
+            "command": "Group up and be at full health before it lands.",
+            "see": "The King casts Mog Meteor",
+            "detail": "It hits the whole arena very hard, after a guard has died. Nothing stops it, so the healers need everyone in reach.",
+            "cues": ["raidwide"],
+            "castActionIds": [2072, 2166],
+            "castBar": {
+              "abilityName": "Mog Meteor",
+              "sourceIds": ["game-data"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki-extreme", "ffxivinfo", "guidestrats"]
+            },
+            "glance": {
+              "see": "The King casts Mog Meteor.",
+              "do": "Stand together, at full health.",
+              "say": "It hits everyone very hard, and nobody can run from it or stop it. Stay close to the healers until it is over.",
+              "roles": {
+                "healer": {
+                  "do": "Heal to full, shield, then heal again.",
+                  "say": "It hits the whole room very hard. Whoever is low on health, or weakened after a death, may not survive it."
+                }
+              }
             }
           },
           {
@@ -167,7 +255,8 @@
               "see": "The King starts casting Memento Moogle.",
               "do": "Kill the guards and the King now.",
               "say": "The cast takes 35 seconds, and everyone dies when it ends. Have every guard low before this starts."
-            }
+            },
+            "castActionIds": [2121]
           }
         ]
       }

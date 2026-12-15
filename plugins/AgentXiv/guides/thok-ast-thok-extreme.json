@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -65,8 +66,17 @@
               "deadly": true,
               "see": "Red and blue butterflies fly in.",
               "do": "Kill them before they finish casting.",
-              "say": "Each one that finishes Falling Laughter leaves a sword, and every sword is one more hit before his ultimate. One or two is usually all you survive."
-            }
+              "say": "Each one that finishes Falling Laughter leaves a sword, and every sword is one more hit before his ultimate. One or two is usually all you survive.",
+              "cases": [
+                {
+                  "casts": [3763],
+                  "see": "He casts Bloody Fuller.",
+                  "do": "Shields up, and heal to full.",
+                  "say": "His ultimate comes now, and every sword on the field hits all of you once first. After ten minutes he casts this until everyone is dead."
+                }
+              ]
+            },
+            "castActionIds": [3730, 3763]
           },
           {
             "id": "ravana-seeing-x-attack-open-side",
@@ -97,7 +107,80 @@
                   "do": "Hold still and don’t turn him.",
                   "say": "The others need to reach his open side. Stop attacking unless it is the Seeing Wings, because then his front is the open side."
                 }
-              }
+              },
+              "cases": [
+                {
+                  "casts": [3745],
+                  "see": "He casts the Seeing Right.",
+                  "do": "Attack his left side.",
+                  "say": "Every other side has a barrier. Hit a barrier and he strikes back, throws you away and slows you.",
+                  "roles": {
+                    "tank": {
+                      "do": "Hold still and don’t turn him.",
+                      "say": "The others need to reach his open side. Stop attacking until the barriers are gone."
+                    }
+                  }
+                },
+                {
+                  "casts": [3744],
+                  "see": "He casts the Seeing Left.",
+                  "do": "Attack his right side.",
+                  "say": "Every other side has a barrier. Hit a barrier and he strikes back, throws you away and slows you.",
+                  "roles": {
+                    "tank": {
+                      "do": "Hold still and don’t turn him.",
+                      "say": "The others need to reach his open side. Stop attacking until the barriers are gone."
+                    }
+                  }
+                },
+                {
+                  "casts": [3746],
+                  "see": "He casts the Seeing Wings.",
+                  "do": "Attack him from the front.",
+                  "say": "Every other side has a barrier. Hit a barrier and he strikes back, throws you away and slows you.",
+                  "roles": {
+                    "tank": {
+                      "do": "Keep attacking, and don’t turn him.",
+                      "say": "His front is the open side this time. The others come to you, so hold him still."
+                    }
+                  }
+                }
+              ]
+            },
+            "castActionIds": [3745, 3744, 3746]
+          },
+          {
+            "id": "ravana-prelude-to-liberation",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Prelude to Liberation",
+            "command": "Far from him, group up for the lines, then spread.",
+            "see": "Ravana casts Prelude to Liberation",
+            "detail": "The blast around him reaches 15 yalms. Lines and fire follow where the players stand, so one tight group keeps the rest of the floor free. Then five players get big circles and spread out.",
+            "cues": ["sequence", "spread"],
+            "castActionIds": [3772, 3773, 5052],
+            "castBar": {
+              "abilityName": "Prelude to Liberation",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He casts Prelude to Liberation.",
+              "do": "Get far away from him, to the edge.",
+              "say": "The blast reaches 15 yalms. After it, stand together in one group, because lines and fire land where you stand. Five big circles come last.",
+              "cases": [
+                {
+                  "casts": [3773, 5052],
+                  "see": "Lines appear on the floor.",
+                  "do": "Step off the lines, then spread out.",
+                  "say": "Fire stays where they hit. Then five of you get big circles, so spread along the edge. Two circles on one player hurt a lot more."
+                }
+              ]
             }
           },
           {
@@ -120,10 +203,44 @@
               "sourceIds": ["cgwiki", "eorzean-tavern", "aspects-of-love"]
             },
             "glance": {
-              "deadly": true,
               "see": "Ravana starts casting Liberation.",
               "do": "Behind him, center, then dodge.",
-              "say": "Only behind him is safe. Then wait in the middle while four clones land at the edge. They charge across it in the order they landed, so step beside the first."
+              "say": "Only behind him is safe. Then wait in the middle while four clones land at the edge. They charge across it in the order they landed, so step beside the first.",
+              "cases": [
+                {
+                  "casts": [3778],
+                  "see": "One of the four charges across the arena.",
+                  "do": "Keep out of the next line.",
+                  "say": "All four charge through the middle, one after another, in the order they landed. Keep moving along the edge, off the line of the next one."
+                }
+              ]
+            },
+            "castActionIds": [3776, 3778]
+          },
+          {
+            "id": "ravana-warlord-shell",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Warlord Shell",
+            "command": "Break his shield before it runs out.",
+            "see": "Ravana casts Warlord Shell",
+            "detail": "The shield lasts 20 seconds. If it holds, Warlord Flame hits everyone and throws them back 40 yalms, and Ravana deals more damage for a while. Where the fence is gone, that push is a fall.",
+            "cues": ["knockback"],
+            "castActionIds": [3761],
+            "castBar": {
+              "abilityName": "Warlord Shell",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He casts Warlord Shell.",
+              "do": "Break his shield, all of you.",
+              "say": "You have 20 seconds, and barriers cover three of his sides meanwhile. If it holds, he hits harder and throws you back. Without a fence, you fall."
             }
           },
           {
@@ -133,7 +250,7 @@
             "mechanicName": "Pillars of Heaven",
             "command": "Get beside a surviving fence for the knockback.",
             "see": "Ravana casts Pillars of Heaven after the outer fence breaks",
-            "detail": "This raidwide pushes the party and hits harder close to Ravana. A remaining fence stops the push; broken edges can throw players from the platform.",
+            "detail": "This raidwide pushes the party and hits harder close to Ravana. A remaining fence stops the push; broken edges can throw players from the platform. Right after it, run back to the center and share Laughing Rose on the marked player.",
             "cues": ["knockback", "raidwide"],
             "castBar": {
               "abilityName": "Pillars of Heaven",
@@ -149,8 +266,9 @@
               "deadly": true,
               "see": "He casts Pillars of Heaven.",
               "do": "Stand against a piece of unbroken fence.",
-              "say": "It hits everyone and throws you outward. Where the fence is gone, you fall. Close to him it also hurts much more."
-            }
+              "say": "It throws you outward, and where the fence is gone, you fall. Close to him it hurts more. Then run back and stand together for a shared hit."
+            },
+            "castActionIds": [3768]
           },
           {
             "id": "ravana-surpanakha-pass-prey-to-tank",
@@ -183,6 +301,38 @@
             }
           },
           {
+            "id": "ravana-rose-of-conviction",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "The Rose of Conviction",
+            "command": "Run from the orbs along the edge, everyone the same way.",
+            "see": "Five players are tethered to orbs, and Ravana casts the Rose of Hate",
+            "detail": "The orbs chase the tethered players and burst with a radius of 6 yalms. Each hit makes the next one worse. Surpanakha goes on at the same time, so the tank turns Ravana along with the party.",
+            "cues": ["sequence"],
+            "castActionIds": [3771],
+            "castBar": {
+              "abilityName": "the Rose of Hate",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Orbs are tethered to five of you.",
+              "do": "Run along the edge, all the same way.",
+              "say": "The orbs chase you and burst, and every hit makes the next one worse. Stay together, and out of the wide cone on the tank.",
+              "roles": {
+                "tank": {
+                  "do": "Sidestep the line, then turn with them.",
+                  "say": "He aims a line at you first. Then go around in the same direction as the party, so that his wide cone never points at them."
+                }
+              }
+            }
+          },
+          {
             "id": "ravana-swift-liberation-numbered-markers",
             "type": "mechanic",
             "placement": "support",
@@ -204,7 +354,57 @@
             "glance": {
               "see": "Four players get swords with the numbers 1 to 4.",
               "do": "Numbered: go to your number’s edge.",
-              "say": "He charges at 1, 2, 3 and 4 in turn and hits everyone on the way. Once he has hit you, run back to the middle. A burning cross follows."
+              "say": "He charges at 1, 2, 3 and 4 in turn and hits everyone on the way. Once he has hit you, run back to the middle. A burning cross follows.",
+              "cases": [
+                {
+                  "casts": [3753, 3754],
+                  "see": "Two burning lines cross the arena.",
+                  "do": "Off the lines, then spread out.",
+                  "say": "Four of you get a big circle next. Split up between the four parts of the floor, out near the edge, so that the circles don’t overlap."
+                }
+              ]
+            },
+            "castActionIds": [3751, 3753, 3754]
+          },
+          {
+            "id": "ravana-final-liberation",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Final Liberation",
+            "command": "Prey to opposite edges and swap it, big circles away from the group, then center, then out.",
+            "see": "Two players get Prey while Ravana casts Final Liberation",
+            "detail": "He charges at both Prey players, and eight seconds later at whoever has Prey then. The first charge raises physical damage taken, so two others take Prey by touch in between. Three players get circles of 12 yalms that go off with the second charge, so they stay away from the group. Only after that is the center safe, and right after it the center is hit.",
+            "cues": ["sequence", "spread", "donut", "knockback"],
+            "castActionIds": [3756, 3758, 5060, 3759],
+            "castBar": {
+              "abilityName": "Final Liberation",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two of you get Prey.",
+              "do": "Prey: go to opposite edges.",
+              "say": "He charges at both, twice. Two others take Prey by touch after the first. Three of you get big circles that go off with the second, so keep those apart.",
+              "cases": [
+                {
+                  "casts": [3758, 5060],
+                  "see": "Only a small circle in the center is safe.",
+                  "do": "Run to the center.",
+                  "say": "You are safe within 6 yalms of it. Run out again as soon as it goes off, because the center is hit next."
+                },
+                {
+                  "casts": [3759],
+                  "see": "A big circle fills the center.",
+                  "do": "Run out to the edge at once.",
+                  "say": "The blast reaches 15 yalms and throws you 30. Where the fence is gone, you fall."
+                }
+              ]
             }
           }
         ]

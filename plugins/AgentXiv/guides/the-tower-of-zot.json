@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,7 +52,7 @@
             "see": "An orb travels to an arrow marker after a Transmute spell",
             "detail": "Minduruva's own Manusya III spell goes off first, from her. The stored one follows from the marked spot about four seconds later. Later she stores two, and they go off in the order she cast them. The boss's Alchemy status shows stored spells.",
             "cues": ["sequence"],
-            "castActionIds": [25242, 25371, 25372],
+            "castActionIds": [25242, 25371, 25372, 25373],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -80,6 +81,12 @@
                   "see": "She casts Transmute Thunder III.",
                   "do": "Stay off the orb's spot.",
                   "say": "Circles run out from it in a plus shape. Stand on a diagonal, and dodge her own spell first."
+                },
+                {
+                  "casts": [25373],
+                  "see": "She casts Transmute Bio III.",
+                  "do": "Get behind the orb's spot.",
+                  "say": "The poison covers everything in front of that spot. Her own spell goes off first, so dodge that one before you go there."
                 }
               ]
             }
@@ -163,7 +170,15 @@
                   "do": "Spread out and keep healing.",
                   "say": "Everyone gets hit by a line in turn, and nobody can dodge their own. Heal through each hit."
                 }
-              }
+              },
+              "cases": [
+                {
+                  "casts": [25256],
+                  "see": "A long line points at one of you.",
+                  "do": "Step out of the line.",
+                  "say": "She fires one after another, each at one of you. If Manusya Stop has frozen you, you can't dodge yours, so the others stay away from you."
+                }
+              ]
             }
           }
         ]
@@ -224,7 +239,33 @@
             "glance": {
               "see": "They call for “Insatiable flame”.",
               "do": "Go to the middle, then keep moving.",
-              "say": "The middle is safe first, then a wide line covers it. A second safe circle comes, usually around Minduruva. Wait in it, then spread out."
+              "say": "The middle is safe first, then a wide line covers it. A second safe circle comes, usually around Minduruva. Wait in it, then spread out.",
+              "cases": [
+                {
+                  "casts": [25260],
+                  "see": "They call for “Insatiable flame”.",
+                  "do": "Go to the middle of the room.",
+                  "say": "The middle is safe first. A wide line covers it right after, so be ready to leave."
+                },
+                {
+                  "casts": [25263],
+                  "see": "Fire marks the floor, except for a small circle.",
+                  "do": "Get into the small safe circle.",
+                  "say": "The first one is in the middle of the room. The second is usually around Minduruva. The whole rest of the floor burns."
+                },
+                {
+                  "casts": [25264],
+                  "see": "Wide lines appear across the room.",
+                  "do": "Get out of the wide lines.",
+                  "say": "One covers the middle, where you just stood. A second safe circle comes next, usually around Minduruva."
+                },
+                {
+                  "casts": [25265],
+                  "see": "Everyone gets a circle.",
+                  "do": "Wait in the safe circle, then spread.",
+                  "say": "The circles on you go off after the second safe circle. Stand in it first, then move apart at once, or you burn each other."
+                }
+              ]
             }
           },
           {
@@ -268,7 +309,47 @@
             "glance": {
               "see": "They call for “Glacial ice”.",
               "do": "Run away from the middle.",
-              "say": "The big hit in the middle hurts less far away. The next one lands on the side you ran to, so cross back. Watch the cones and lines on the way."
+              "say": "The big hit in the middle hurts less far away. The next one lands on the side you ran to, so cross back. Watch the cones and lines on the way.",
+              "cases": [
+                {
+                  "casts": [25268],
+                  "see": "A marker shows where a huge hit will land.",
+                  "do": "Run far away from the marker.",
+                  "say": "The closer you are, the more it hurts. The first lands in the middle, the next on the side you ran to, so cross back."
+                },
+                {
+                  "casts": [25266, 25267],
+                  "see": "Cones and lines cross the floor.",
+                  "do": "Dodge them, away from the marker.",
+                  "say": "A huge hit lands at the marker soon after. The second time you have to get through them to the other side."
+                }
+              ]
+            }
+          },
+          {
+            "id": "magus-sisters-berserker-spheres",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Manusya Berserk",
+            "command": "Find the gap in the ring; stand against the wall behind it.",
+            "see": "Sanduruva casts Manusya Berserk and a ring of orbs appears",
+            "detail": "The orbs explode in huge circles, and a hit makes you lose control. Only the edge behind the gap is far enough away, the same as in Sanduruva’s own fight.",
+            "cues": ["sequence"],
+            "castActionIds": [25276, 25279],
+            "castBar": {
+              "abilityName": "Manusya Berserk",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Sanduruva casts Manusya Berserk, orbs appear.",
+              "do": "Go to the gap, against the wall.",
+              "say": "It is the same as in her own fight. The orbs blow up in huge circles, and you lose control if one hits you. Only the wall behind the gap is safe."
             }
           }
         ]

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -66,7 +67,7 @@
               "deadly": true,
               "see": "He goes to the middle, tethered to a painting.",
               "do": "Use Black Paint on its canvas.",
-              "say": "For fire and earth everyone has to paint for themselves, or the next hit can kill you. For water and wind, one player is enough."
+              "say": "Fire and earth: everyone paints for themselves, or the next hit can kill you. Water and wind: one player is enough. With two paintings, do fire or water first."
             }
           },
           {
@@ -78,9 +79,10 @@
             "see": "Possession tethers the Water painting",
             "detail": "One player paints the water canvas close to the attack, then everyone uses its boulder as cover from Demonic Wave. Do not make it too early: the boulder expires.",
             "cues": ["sequence"],
+            "castActionIds": [10287],
             "castBar": {
-              "abilityName": "Possession",
-              "sourceIds": ["consolegameswiki", "seagm"]
+              "abilityName": "Demonic Wave",
+              "sourceIds": ["bossmod", "cactbot"]
             },
             "trust": {
               "facts": "corroborated",
@@ -91,7 +93,15 @@
             "glance": {
               "see": "The tether goes to the water painting.",
               "do": "Get behind the boulder.",
-              "say": "One player paints the canvas, and the rock that appears covers all of you. The wave comes from the painting. Don’t paint too early, the rock disappears again."
+              "say": "One player paints the canvas, and the rock that appears covers all of you. The wave comes from the painting. Don’t paint too early, the rock disappears again.",
+              "cases": [
+                {
+                  "casts": [10287],
+                  "see": "He casts Demonic Wave from the water painting.",
+                  "do": "Get behind the boulder now.",
+                  "say": "The wave comes out of the water painting, so put the rock between you and it. No rock yet? Use Black Paint on the canvas in front of that painting."
+                }
+              ]
             }
           },
           {
@@ -128,6 +138,7 @@
             "see": "Possession tethers two paintings at once",
             "detail": "The earth and wind canvases mount their user, which disables Paint. In combinations, get fire resistance or create the water boulder first; then take the flying or wind-control mount.",
             "cues": ["sequence"],
+            "castActionIds": [10245],
             "castBar": {
               "abilityName": "Possession",
               "sourceIds": ["consolegameswiki", "ffxiv-pocket", "seagm"]
@@ -153,6 +164,11 @@
             "see": "A bright pink tether links Chadarnook to you",
             "detail": "The tether darkens purple at a safe distance. Resolve it there to reduce the hit and avoid the Vulnerability Up from staying close.",
             "cues": ["proximity"],
+            "castActionIds": [10987],
+            "castBar": {
+              "abilityName": "Demonic Pain",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -162,7 +178,28 @@
             "glance": {
               "see": "A bright pink tether links him to you.",
               "do": "Run away from him.",
-              "say": "Keep going until the tether turns purple. Too close, and it hits hard and makes you take more damage afterwards."
+              "say": "Keep going until the tether turns purple, and not into the others. Too close, and it hits hard and makes you take more damage afterwards."
+            }
+          },
+          {
+            "id": "chadarnook-flash-gale-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Flash Gale",
+            "command": "Stack on the marked player",
+            "see": "A stack marker appears on a random player after Demonic Pain",
+            "detail": "It hits a 6-yalm circle around the marked player and everyone inside shares it. The group has just run apart for the tethers, so come back together.",
+            "cues": ["stack"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki", "ffxiv-gamerescape"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Go and stand with the marked player.",
+              "say": "Everyone near shares the hit. It comes right after the tethers, when you are all far apart, so run back at once."
             }
           }
         ]

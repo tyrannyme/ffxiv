@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -64,7 +65,8 @@
               "see": "A burning spear lands in the room.",
               "do": "Kill the spear right away.",
               "say": "As long as it stands, the whole party burns, and it gets worse and worse. Go back to the boss when all spears are gone."
-            }
+            },
+            "castActionIds": [3213]
           }
         ]
       },
@@ -115,8 +117,17 @@
                   "do": "Stay away from the totems.",
                   "say": "Watch who takes the one that makes you weak to fire. His fire then hits that player much harder, and it adds up."
                 }
-              }
-            }
+              },
+              "cases": [
+                {
+                  "casts": [3219],
+                  "see": "He turns somebody into a toad.",
+                  "do": "Toad? Stand in the toad totem.",
+                  "say": "The color that makes toads also turns you back. If there is none, it wears off after a while. Everyone else stays off that color."
+                }
+              ]
+            },
+            "castActionIds": [3220, 3219]
           }
         ]
       },
@@ -170,6 +181,32 @@
                   "say": "Whoever has Doom dies when it runs out. Healing them all the way to full takes it off, so do that before anything else."
                 }
               }
+            }
+          },
+          {
+            "id": "molaa-ja-ja-rot-gas",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Rot Gas",
+            "command": "Get away from him and from anyone with Rotting Lungs.",
+            "see": "Manxome Molaa Ja Ja casts Rot Gas",
+            "detail": "Gas bursts out around him, and around every player with Rotting Lungs at the same moment. Whoever has the debuff keeps away from the others.",
+            "cues": ["spread"],
+            "castActionIds": [3228],
+            "castBar": {
+              "abilityName": "Rot Gas",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "He casts Rot Gas.",
+              "do": "Get away from him and from each other.",
+              "say": "Gas also bursts out of every player with Rotting Lungs, and no circle on the floor shows it. If you have that debuff, stand alone."
             }
           },
           {

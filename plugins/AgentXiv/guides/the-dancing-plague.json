@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -72,7 +73,7 @@
                   "casts": [15685],
                   "see": "Four water puddles with timers appear.",
                   "do": "Stand in an empty puddle.",
-                  "say": "Each one needs at least one person before its timer fills up. An empty puddle turns into an enemy that you have to kill."
+                  "say": "Each one needs at least one person before its timer fills up. An empty one turns into an enemy. Later you get circles of your own as well, so don’t bunch up."
                 },
                 {
                   "casts": [15687],
@@ -118,9 +119,68 @@
                   "casts": [15710],
                   "see": "Everything but a small spot under her lights up.",
                   "do": "Get right under her.",
-                  "say": "The small spot at her feet is the only safe place."
+                  "say": "The small spot at her feet is the only safe place. If a burning fist is in the air, run to a puddle and stack right after this."
                 }
               ]
+            }
+          },
+          {
+            "id": "titania-divination-rune",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Divination Rune",
+            "command": "Tank: face Titania away; everyone else out of the front",
+            "see": "Titania casts Divination Rune at the tank",
+            "detail": "A wide cone, 60 yalms long, goes toward the tank. It is a tank hit that can kill anyone else who stands in it.",
+            "cues": ["tankbuster", "cleave"],
+            "castActionIds": [15707],
+            "castBar": {
+              "abilityName": "Divination Rune",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "gamer-escape", "fanbyte"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Titania casts Divination Rune at the tank.",
+              "do": "Get out from in front of her.",
+              "say": "A wide cone goes from her toward the tank and across the whole room. It can kill anyone who isn’t a tank.",
+              "roles": {
+                "tank": {
+                  "do": "Turn her away and use a defensive.",
+                  "say": "A hard hit in a wide cone toward you. It can kill anyone else in it, so keep the others out of your direction."
+                }
+              }
+            }
+          },
+          {
+            "id": "titania-growth-rune",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Growth Rune",
+            "command": "Stand between the arrows, away from the star",
+            "see": "A star with eight arrows appears on the floor, later two of them in opposite corners",
+            "detail": "After about four seconds roots grow out along all eight arrows, across the room. They hurt, hold you in place and make you bleed.",
+            "cues": ["lane"],
+            "castActionIds": [15662],
+            "castBar": {
+              "abilityName": "Growth Rune",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "gamer-escape", "fanbyte"]
+            },
+            "glance": {
+              "see": "A star with arrows appears on the floor, later two.",
+              "do": "Stand between two arrows.",
+              "say": "Roots shoot out along the arrows, across the whole room. They hurt, hold you in place and keep hurting. Close to the star there is no gap."
             }
           },
           {
@@ -130,9 +190,9 @@
             "mechanicName": "Frost Rune → Uplift",
             "command": "Move into cleared ice gaps, then spread markers",
             "see": "Delayed ice circles cover the arena before players get markers of their own",
-            "detail": "The ice circles resolve in their creation order, so move into a space that has just cleared. Immediately separate the Uplift markers so their hits do not overlap.",
+            "detail": "The ice circles resolve in their creation order, so move into a space that has just cleared. The first time, Uplift markers follow at once: separate them so their hits do not overlap. After the add phase, Uplift comes with the water puddles instead.",
             "cues": ["sequence", "spread"],
-            "castActionIds": [15658, 16927],
+            "castActionIds": [15658, 15694, 16927],
             "castBar": {
               "abilityName": "Frost Rune",
               "followupAbilityNames": ["Uplift"],
@@ -146,20 +206,26 @@
             },
             "glance": {
               "see": "Circles fill the floor one by one, the middle first.",
-              "do": "Step into the first gap, then spread.",
-              "say": "They go off in the order they appeared. As they do, players get circles of their own, so don’t overlap those.",
+              "do": "Step into the first gap.",
+              "say": "They go off in the order they appeared. If players get circles of their own, don’t overlap those.",
               "cases": [
                 {
                   "casts": [15658],
                   "see": "Circles fill the floor one by one, the middle first.",
                   "do": "Wait outside, then go to the middle.",
-                  "say": "They go off in the order they appeared, so the middle is the first safe place. Keep away from the others, a spread comes right after."
+                  "say": "They go off in the order they appeared, so the middle is the first safe place. The first time, a spread comes right after, so don’t bunch up there."
+                },
+                {
+                  "casts": [15694],
+                  "see": "The ice circles are about to go off, one by one.",
+                  "do": "Step into the first gap.",
+                  "say": "They go off in the order they appeared, the middle first. If players get circles of their own, don’t overlap those."
                 },
                 {
                   "casts": [16927],
                   "see": "Players get circles of their own.",
                   "do": "Spread out.",
-                  "say": "Keep your circle off the others. If the ice is still going off, go where it already has."
+                  "say": "Keep your circle off the others. If the ice is still going off, go where it already has. If there are water puddles, keep one person in each."
                 }
               ]
             }
@@ -173,6 +239,12 @@
             "see": "Titania disappears and the three named adds enter as the power gauge rises",
             "detail": "The adds return as large edge-bound versions after their first defeat. Finish the second set before the gauge fills, or Being Mortal wipes the party.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [15677, 15666, 15697],
+            "castBar": {
+              "abilityName": "Love-in-Idleness",
+              "alternateAbilityNames": ["Being Mortal"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -183,7 +255,74 @@
               "deadly": true,
               "see": "Titania is gone and three enemies appear.",
               "do": "Kill all three, then their giant forms.",
-              "say": "Titania’s Power fills up the whole time. When it is full before the giants are dead, everyone dies."
+              "say": "Titania’s Power fills up the whole time. When it is full before the giants are dead, everyone dies.",
+              "cases": [
+                {
+                  "casts": [15677],
+                  "see": "The three come back as giants at the edges.",
+                  "do": "Kill the three giants.",
+                  "say": "Titania’s Power keeps filling up. When it is full before they are dead, everyone dies."
+                },
+                {
+                  "casts": [15666, 15697],
+                  "see": "Titania is back and casts Being Mortal.",
+                  "do": "Heal up and use a shield.",
+                  "say": "A big hit on everyone. The fuller Titania’s Power got, the harder it hits, and at full it kills."
+                }
+              ]
+            }
+          },
+          {
+            "id": "titania-peasebomb-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Peasebomb / War and Pease",
+            "command": "Take your circle away from the others",
+            "see": "Peaseblossom casts Peasebomb and several players get a circle",
+            "detail": "Each circle hits everyone in it. The small form’s circles reach 6 yalms, the giant’s reach 10, and the tree’s cones go off at the same time.",
+            "cues": ["spread"],
+            "castActionIds": [15668, 15679, 15698, 15789],
+            "castBar": {
+              "abilityName": "Peasebomb",
+              "alternateAbilityNames": ["Pease", "War and Pease"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "gamer-escape"]
+            },
+            "glance": {
+              "see": "Several players get a circle around them.",
+              "do": "Take your circle away from the others.",
+              "say": "Each circle hits everyone in it. The giant’s circles are huge, 10 yalms in every direction. Look out for the tree’s lines at the same time."
+            }
+          },
+          {
+            "id": "titania-pucks-breath",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Puck’s Breath",
+            "command": "Stack on the marked player",
+            "see": "The giant Puck marks one player with a stack marker",
+            "detail": "Everyone within 6 yalms of the marked player shares the hit. Puck’s Rebuke follows a few seconds later.",
+            "cues": ["stack"],
+            "castActionIds": [15703],
+            "castBar": {
+              "abilityName": "Puck's Breath",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "gamer-escape"]
+            },
+            "glance": {
+              "see": "The giant Puck puts a stack marker on one player.",
+              "do": "Go and stand with the marked player.",
+              "say": "Everyone near shares the hit. Puck’s Rebuke comes next, so get ready for the circle in the middle."
             }
           },
           {

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,6 +50,11 @@
             "see": "Omega charges Delta Attack and a Conductive Focus appears",
             "detail": "Target the Focus in the arena center and repeatedly use Omega Jammer. The completed meter makes the protective field; without it, Delta Attack wipes the raid.",
             "cues": ["raidwide"],
+            "castActionIds": [12923],
+            "castBar": {
+              "abilityName": "Delta Attack",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -59,7 +65,7 @@
               "deadly": true,
               "see": "Omega charges up and a Focus appears in the middle.",
               "do": "Use Omega Jammer on the Focus.",
-              "say": "Target the Conductive Focus and keep using the duty action until the meter is full. That makes a shield. Without it, everyone dies."
+              "say": "Target the Conductive Focus and keep using the duty action until the meter is full. That makes a shield in the middle. Without it, everyone dies."
             }
           },
           {
@@ -89,16 +95,28 @@
               "say": "That is Omega’s left and right. It turns around and fires again: the same name twice means change sides, the other name means stay put.",
               "cases": [
                 {
-                  "casts": [12929, 12930],
+                  "casts": [12929],
                   "see": "Omega casts Starboard Wave Cannon.",
                   "do": "Go to its left side.",
-                  "say": "It hits more than half of the floor on its right. Left and right are the way Omega is looking, and it turns around before the second one."
+                  "say": "It hits more than half of the floor on its right. Left and right are the way Omega is looking. Then it turns around and fires again."
                 },
                 {
-                  "casts": [12931, 12932],
+                  "casts": [12930],
+                  "see": "It has turned around and casts Starboard Wave Cannon.",
+                  "do": "Go to what is its left side now.",
+                  "say": "This is the second one. If the first was Starboard too, run across. If the first was Larboard, stay where you are."
+                },
+                {
+                  "casts": [12931],
                   "see": "Omega casts Larboard Wave Cannon.",
                   "do": "Go to its right side.",
-                  "say": "It hits more than half of the floor on its left. Left and right are the way Omega is looking, and it turns around before the second one."
+                  "say": "It hits more than half of the floor on its left. Left and right are the way Omega is looking. Then it turns around and fires again."
+                },
+                {
+                  "casts": [12932],
+                  "see": "It has turned around and casts Larboard Wave Cannon.",
+                  "do": "Go to what is its right side now.",
+                  "say": "This is the second one. If the first was Larboard too, run across. If the first was Starboard, stay where you are."
                 }
               ]
             }
@@ -108,10 +126,15 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Peripheral Synthesis",
-            "command": "Jam a small rocket-punch wall to open a gap.",
-            "see": "Rocket Punch adds form along an arena edge",
-            "detail": "Do not try to burn the small fists normally. Use Omega Jammer on one to create a path, then avoid the moving wall and its knockback.",
+            "command": "Small fists: jam one to open a gap. Big fist: leave its lane.",
+            "see": "Rocket Punch adds form along an arena edge; later one or two giant fists too",
+            "detail": "Do not try to burn the small fists normally. Use Omega Jammer on one to create a path, then avoid the moving wall and its knockback. After Delta Attack, giant fists can come instead or as well: they can’t be broken and charge straight across in a lane 15 yalms wide.",
             "cues": ["lane", "knockback"],
+            "castActionIds": [12912, 13724],
+            "castBar": {
+              "abilityName": "Peripheral Synthesis",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -119,9 +142,44 @@
               "sourceIds": ["console-wiki", "cavendish"]
             },
             "glance": {
-              "see": "A wall of small fists forms along one edge.",
-              "do": "Use Omega Jammer on a fist.",
-              "say": "The wall moves across the room, hits hard and knocks you back. Normal attacks don’t hurt the fists much. Break a gap with the duty action and stand in it."
+              "see": "Fists form along an edge of the room.",
+              "do": "Jam a small fist. Sidestep a big one.",
+              "say": "Small ones move in as a wall that hurts and knocks back. Break a gap with the duty action and stand in it. A big one charges straight across the room.",
+              "cases": [
+                {
+                  "casts": [13724],
+                  "see": "A giant fist at the edge is about to charge.",
+                  "do": "Get out from in front of it.",
+                  "say": "It flies across the whole room in a lane 15 yalms wide. You can’t break it, so step aside, and watch for a second one from another edge."
+                }
+              ]
+            }
+          },
+          {
+            "id": "electrified-floor",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Electrified Floor",
+            "command": "Stay between the center and the outer edge",
+            "see": "Omega casts Program Loop and the floor lights up in the center and around the edge",
+            "detail": "The floor within 4 yalms of the center and everything beyond 18 yalms becomes electric and kills on touch. It stays until the Level Checker is destroyed.",
+            "cues": ["sequence"],
+            "castActionIds": [12915],
+            "castBar": {
+              "abilityName": "Program Loop",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-wiki", "gamerescape"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The middle and the edges of the floor light up blue.",
+              "do": "Stand between the middle and the edge.",
+              "say": "Touching the blue floor kills you at once. It stays until the Level Checker in the middle is dead."
             }
           },
           {
@@ -133,6 +191,12 @@
             "see": "Level Checker creates yellow circles during Program Loop",
             "detail": "Each circle needs a player on the first sequence. On the second, go out from Level Checker's point-blank blast, then back in to avoid the outer ring and share the remaining circles.",
             "cues": ["donut", "sequence"],
+            "castActionIds": [13736, 13738, 13737],
+            "castBar": {
+              "abilityName": "Executable",
+              "alternateAbilityNames": ["Reset", "Reformat"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -143,7 +207,73 @@
               "deadly": true,
               "see": "Yellow circles appear around the Level Checker.",
               "do": "Stand in a yellow circle.",
-              "say": "It clears Looper. Keep it and you lose control, with electric floor around you. The second time, get out of the big blast first, then come in to the circles."
+              "say": "It clears Looper. Keep it and you lose control, with electric floor around you. The second time, get out of the big blast first, then come in to the circles.",
+              "cases": [
+                {
+                  "casts": [13738],
+                  "see": "A big circle grows around the Level Checker.",
+                  "do": "Get out, but stay off the blue edge.",
+                  "say": "The safe ring is narrow: 12 to 18 yalms from the middle. The floor further out kills you. Go back in right after the blast."
+                },
+                {
+                  "casts": [13737],
+                  "see": "A ring covers the floor where you just stood.",
+                  "do": "Go in and stand in a yellow circle.",
+                  "say": "Two players to each of the four circles. They clear Looper. Don’t touch the blue floor in the very middle, it kills you."
+                }
+              ]
+            }
+          },
+          {
+            "id": "force-quit",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Force Quit",
+            "command": "Destroy the Level Checker before the cast ends",
+            "see": "Level Checker starts a 24-second Force Quit after its second Executable",
+            "detail": "If the cast finishes, the whole party is wiped. Keep hitting it through the soaks so that enough of its health is gone by then.",
+            "cues": ["raidwide"],
+            "castActionIds": [12922],
+            "castBar": {
+              "abilityName": "Force Quit",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki", "gamerescape"]
+            },
+            "glance": {
+              "see": "The Level Checker starts a long Force Quit cast.",
+              "do": "Kill the Level Checker.",
+              "say": "You have 24 seconds. If the cast ends, everyone dies, so use everything you have."
+            }
+          },
+          {
+            "id": "electric-slide-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Electric Slide",
+            "command": "Stack on the marked player",
+            "see": "A stack marker appears on a random player",
+            "detail": "Omega rams the marked player and everyone within 6 yalms shares the damage. Alone, that player takes all of it.",
+            "cues": ["stack"],
+            "castActionIds": [12933],
+            "castBar": {
+              "abilityName": "Electric Slide",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki", "gamerescape"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Go and stand with the marked player.",
+              "say": "Omega throws itself at that player. Everyone near shares the hit. Alone, they take all of it."
             }
           },
           {
@@ -158,6 +288,11 @@
             "roleNotes": {
               "tank": "Off-tank, intercept the tether promptly and separate from the party."
             },
+            "castActionIds": [12935],
+            "castBar": {
+              "abilityName": "Mustard Bomb",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -166,13 +301,13 @@
             },
             "glance": {
               "job": "tank",
-              "see": "A tether goes from Omega to a player.",
-              "do": "Let a tank take the tether.",
-              "say": "It ends in a huge blast around whoever has it, and everyone near is paralyzed. Stay far away from that person.",
+              "see": "Omega casts Mustard Bomb, later with a tether as well.",
+              "do": "Keep away from the tank and any tether.",
+              "say": "The tank takes a hard hit. If there is a tether, a huge blast follows around whoever has it, and everyone near is paralyzed.",
               "roles": {
                 "tank": {
-                  "do": "Off-tank: take the tether and leave.",
-                  "say": "A huge blast hits around you right after Mustard Bomb. Be far away from everyone else by then."
+                  "do": "Off-tank: take any tether and leave.",
+                  "say": "The main tank takes the hard hit. Right after it, a huge blast hits whoever has the tether. Be far away from everyone by then."
                 }
               }
             }
