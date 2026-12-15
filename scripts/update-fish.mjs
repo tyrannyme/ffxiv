@@ -9,7 +9,22 @@ const REPOSITORY = "icykoneko/ff14-fish-tracker-app";
 
 // GatherBuddy (github.com/Ottermandias/GatherBuddy at a33f3af1c0ef37f34431f7ab6343c7751a2128c1) gives another time or
 // weather for these. Nobody can say which is right, so neither ships.
-const DISPUTED = new Set([4918, 8772, 14218, 23055, 23056, 24203, 44344]);
+const DISPUTED = new Set([4918, 14218, 23055, 23056, 24203, 44344]);
+
+// Carbuncle Plushy still asks for 10 fish before these swimming shadows appear. GatherBuddy and the wiki's table
+// (ffxiv.consolegameswiki.com/wiki/Fisher's_Intuition, read 2026-12-15) say 7, as Carbuncle Plushy does for the others.
+const SEVEN_FIRST = new Set([
+  21180, 27534, 27535, 27566, 27567, 27580, 27581, 36535, 36546, 36573, 36578,
+]);
+
+// What Carbuncle Plushy leaves out. GatherBuddy and the same table agree on it.
+const CAUGHT_FIRST = {
+  38841: "38939x4", // Nosceasaur
+  43821: "43810x16", // Piraputanga
+  43822: "43810x16", // Purussaurus
+  43841: "43836x16 43842x2 43833x3", // Iq Rrax Crab
+  43842: "43836x16", // Wivre Cod
+};
 
 const response = await fetch(
   `https://raw.githubusercontent.com/${REPOSITORY}/${COMMIT}/js/app/data.js`,
@@ -25,6 +40,8 @@ const fish = Object.values(
   JSON.parse(`{${lines[lines.indexOf("  FISH: {") + 1].trim().replace(/,$/u, "")}}`),
 );
 
+const countFirst = (item, count) => (count === 10 && SEVEN_FIRST.has(item._id) ? 7 : count);
+
 const columns = {
   id: (item) => item._id,
   disputed: (item) => Number(DISPUTED.has(item._id)),
@@ -34,7 +51,9 @@ const columns = {
   before: (item) => (DISPUTED.has(item._id) ? "" : item.previousWeatherSet.join(" ")),
   // Two baits that both work are written as 1|2.
   bait: (item) => (item.bestCatchPath ?? []).map((bait) => [bait].flat().join("|")).join(" "),
-  first: (item) => item.predators.map(([id, count]) => `${id}x${count}`).join(" "),
+  first: (item) =>
+    item.predators.map(([id, count]) => `${id}x${countFirst(item, count)}`).join(" ") ||
+    (CAUGHT_FIRST[item._id] ?? ""),
   intuition: (item) => item.intuitionLength ?? "",
   hookset: (item) => item.hookset ?? "",
   tug: (item) => item.tug ?? "",

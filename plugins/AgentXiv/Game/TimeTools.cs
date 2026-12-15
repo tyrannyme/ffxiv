@@ -264,7 +264,11 @@ public sealed class TimeTools(GameFiles files, PlayerClock clock, ILiveGame? gam
             text.AppendLine($"Bait: {string.Join(", then mooch ", needs.Bait.Select(step => string.Join(" or ", step.Select(NameItem))))}.");
         foreach (var (id, count) in needs.First)
         {
-            text.AppendLine($"First catch {count} × {NameItem(id)} for Fisher's Intuition{(needs.IntuitionSeconds is { } lasts ? $", which lasts {lasts} seconds" : "")}. "
+            // Spearfishing has two kinds: fish from another spot make this one appear, and fish from this spot give the status.
+            var reason = best is not { IsSpearfishing: true } ? $"for Fisher's Intuition{(needs.IntuitionSeconds is { } lasts ? $", which lasts {lasts} seconds" : "")}"
+                : best.Fish.Contains(id) ? "in the same node, for Spearfisher's Intuition"
+                : $"in the same zone, so that {best.Spot} appears as a swimming shadow. Truth of Oceans finds it";
+            text.AppendLine($"First catch {count} × {NameItem(id)} {reason}. "
                 + (almanac.Fish.GetValueOrDefault(id) is { Disputed: false } other
                     ? $"For {NameItem(id)}: {DescribeTimes(almanac, other, almanac.FishingPlaces.FirstOrDefault(place => place.Id == other.Spot && place.Fish.Contains(id)) ?? best, now, 2)}"
                     : ""));

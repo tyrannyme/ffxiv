@@ -37,7 +37,7 @@ public sealed record Voyage(string Route, IReadOnlyList<VoyageStop> Stops);
 
 /// <summary>What a fish needs. Disputed when two sources don't agree on its time or weather.</summary>
 /// <param name="Bait">What to use in order: the bait, then each fish to mooch. Each can be one of several.</param>
-/// <param name="First">How many of which fish to catch first, for Fisher's Intuition.</param>
+/// <param name="First">How many of which fish to catch first, for Fisher's Intuition or to make a swimming shadow appear.</param>
 /// <param name="Spot">The FishingPlace this is known for.</param>
 public sealed record FishNeeds(
     uint Id, bool Disputed, DailyHours Hours, IReadOnlyList<uint> Weather, IReadOnlyList<uint> WeatherBefore, IReadOnlyList<uint[]> Bait,

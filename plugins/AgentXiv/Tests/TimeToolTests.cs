@@ -216,7 +216,9 @@ public sealed class TimeToolTests
     {
         var all = FishNeeds.ReadAll();
         Assert.Equal(1110, all.Count);
-        Assert.Equal(7, all.Values.Count(fish => fish.Disputed));
+        Assert.Equal(6, all.Values.Count(fish => fish.Disputed));
+        // Snailfish: one source still says 10.
+        Assert.Equal([(21179u, 7)], all[21180].First);
         Assert.All(all.Values.Where(fish => fish.Disputed), fish => Assert.True(fish.Hours.IsAlways && !fish.HasWeather));
         Assert.All(all.Values, fish => Assert.InRange(fish.Hours.Start, 0, EorzeaClock.DayMinutes - 1));
     }

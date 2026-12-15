@@ -150,7 +150,7 @@ id	disputed	from	until	weather	before	bait	first	intuition	hookset	tug	snagging	
 8769	0	19	4	16 15		2599 4937	5544x5	180	Powerful	heavy	0		29
 8770	0	0	24	1 2	16 15	2607			Precision	heavy	0		33
 8771	0	0	24	16	1 2	2605 5040			Powerful	heavy	0		27
-8772	1	0	24			2605 5040 8771			Powerful	heavy	0		27
+8772	0	0	24	16	1 2	2605 5040 8771			Powerful	heavy	0		27
 8773	0	0	24	4 3	7 9	2620 4995			Powerful	heavy	0		9
 8774	0	0	24	9 10		2603			Powerful	heavy	0		17
 8775	0	0	24			2624	8774x1	60	Powerful	heavy	0		17
@@ -341,7 +341,7 @@ id	disputed	from	until	weather	before	bait	first	intuition	hookset	tug	snagging	
 21177	0	0	4			20675			Powerful	medium	0		168
 21178	0	16	20	2 1		20675			Precision	light	0		178
 21179	0	2	12								0		472
-21180	0	0	24				21179x10				0		530
+21180	0	0	24				21179x7				0		530
 22389	0	4	8			20675			Powerful	heavy	0		189
 22390	0	5	7			20676			Precision	light	0		163
 22391	0	0	24	2 1		20619			Powerful	medium	0		194
@@ -531,8 +531,8 @@ id	disputed	from	until	weather	before	bait	first	intuition	hookset	tug	snagging	
 27531	0	0	24								0		637
 27532	0	0	24								0		637
 27533	0	0	24								0		637
-27534	0	0	24				27531x10				0		645
-27535	0	0	24				27531x10				0		645
+27534	0	0	24				27531x7				0		645
+27535	0	0	24				27531x7				0		645
 27536	0	0	24								0		642
 27537	0	0	24								0		638
 27538	0	0	24								0		638
@@ -563,8 +563,8 @@ id	disputed	from	until	weather	before	bait	first	intuition	hookset	tug	snagging	
 27563	0	0	24								0		642
 27564	0	0	24								0		642
 27565	0	0	24								0		642
-27566	0	0	24				27551x10				0		646
-27567	0	0	24				27551x10				0		646
+27566	0	0	24				27551x7				0		646
+27567	0	0	24				27551x7				0		646
 27568	0	0	24								0		643
 27569	0	0	24								0		643
 27570	0	0	24								0		643
@@ -577,8 +577,8 @@ id	disputed	from	until	weather	before	bait	first	intuition	hookset	tug	snagging	
 27577	0	0	24								0		644
 27578	0	0	24								0		644
 27579	0	0	24								0		644
-27580	0	0	24				27569x10				0		647
-27581	0	0	24				27569x10				0		647
+27580	0	0	24				27569x7				0		647
+27581	0	0	24				27569x7				0		647
 28065	0	18	22			27589			Precision	heavy	0		201
 28066	0	12	20	1		27590			Precision	heavy	0		214
 28067	0	0	24	4		27589			Powerful	heavy	0		204
@@ -763,7 +763,7 @@ id	disputed	from	until	weather	before	bait	first	intuition	hookset	tug	snagging	
 36532	0	0	24								0		893
 36533	0	0	24								0		893
 36534	0	0	24								0		894
-36535	0	0	24				36531x10 36547x3 36546x2				0		900
+36535	0	0	24				36531x7 36547x3 36546x2				0		900
 36536	0	0	24								0		894
 36537	0	0	24								0		894
 36538	0	0	24								0		894
@@ -774,7 +774,7 @@ id	disputed	from	until	weather	before	bait	first	intuition	hookset	tug	snagging	
 36543	0	0	24								0		895
 36544	0	0	24								0		895
 36545	0	0	24								0		895
-36546	0	0	24				36531x10				0		900
+36546	0	0	24				36531x7				0		900
 36547	0	0	24								0		894
 36548	0	0	24								0		890
 36549	0	0	24								0		890
@@ -801,12 +801,12 @@ id	disputed	from	until	weather	before	bait	first	intuition	hookset	tug	snagging	
 36570	0	0	24								0		896
 36571	0	0	24								0		896
 36572	0	0	24								0		897
-36573	0	0	24				36553x10				0		899
+36573	0	0	24				36553x7				0		899
 36574	0	0	24								0		897
 36575	0	0	24								0		897
 36576	0	0	24								0		897
 36577	0	0	24								0		897
-36578	0	0	24				36553x10				0		899
+36578	0	0	24				36553x7				0		899
 36579	0	0	24								0		897
 36580	0	0	24								0		896
 36581	0	0	24								0		896
@@ -850,7 +850,7 @@ id	disputed	from	until	weather	before	bait	first	intuition	hookset	tug	snagging	
 38838	0	0	24								0		917
 38839	0	0	24								0		917
 38840	0	0	24								0		917
-38841	0	0	24								0		917
+38841	0	0	24				38939x4				0		917
 38935	0	0	24			36593			Precision	light	0		262
 38939	0	0	24								0		917
 39240	0	5	8			36591			Precision	light	0		276
@@ -1029,8 +1029,8 @@ id	disputed	from	until	weather	before	bait	first	intuition	hookset	tug	snagging	
 43818	0	0	24								0		1007
 43819	0	0	24								0		1007
 43820	0	0	24								0		1007
-43821	0	0	24								0		1012
-43822	0	0	24								0		1012
+43821	0	0	24				43810x16				0		1012
+43822	0	0	24				43810x16				0		1012
 43823	0	0	24								0		1008
 43824	0	0	24								0		1008
 43825	0	0	24								0		1008
@@ -1049,8 +1049,8 @@ id	disputed	from	until	weather	before	bait	first	intuition	hookset	tug	snagging	
 43838	0	0	24								0		1010
 43839	0	0	24								0		1010
 43840	0	0	24								0		1010
-43841	0	0	24								0		1013
-43842	0	0	24								0		1013
+43841	0	0	24				43836x16 43842x2 43833x3				0		1013
+43842	0	0	24				43836x16				0		1013
 43843	0	0	24								0		1011
 43844	0	0	24								0		1011
 43845	0	0	24								0		1011
