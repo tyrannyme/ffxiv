@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -47,15 +48,20 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Conceal",
-            "command": "Search the mist for the shadow and kill it first",
+            "command": "Search the mist for the shadow and kill it",
             "see": "Nunyenunc disappears and thick mist covers the arena",
-            "detail": "Run around the edge until Nunyenunc's Shadow becomes visible. Clear it before the feathers; the real boss returns once the shadow dies.",
+            "detail": "Run around the edge until Nunyenunc's Shadow becomes visible. Kill the feathers too: the ones that are left explode and make you take more damage. The real boss returns once the shadow dies.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape", "cavendish"]
+            },
+            "glance": {
+              "see": "The boss disappears and mist covers everything.",
+              "do": "Run along the edge and find its shadow.",
+              "say": "You only see the shadow when you are close. Kill it to clear the mist. Kill the feathers too, or they explode and make you take more damage."
             }
           }
         ]
@@ -85,7 +91,7 @@
             "see": "A purple circle appears around dropped totems",
             "detail": "Spread the earlier totems out. Totems left inside when Totem Chant ends become adds and make Canu Vanu immune.",
             "cues": ["adds"],
-            "castActionIds": [4110],
+            "castActionIds": [4108, 4110],
             "castBar": {
               "abilityName": "Totem Chant",
               "sourceIds": ["cgwiki", "gamerescape", "game-data"]
@@ -95,6 +101,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape", "cavendish", "game-data"]
+            },
+            "glance": {
+              "see": "A purple circle appears around some totems.",
+              "do": "Carry every totem out of the circle.",
+              "say": "Totems left inside become enemies, and Canu Vanu can't be hurt while they live. The circle itself does nothing to you.",
+              "cases": [
+                {
+                  "casts": [4108],
+                  "see": "Markers on players: each one drops a totem.",
+                  "do": "Drop yours away from other totems.",
+                  "say": "Later a big purple circle covers part of the arena. When the totems are spread out, only a few of them are inside."
+                },
+                {
+                  "casts": [4110],
+                  "see": "A purple circle appears around some totems.",
+                  "do": "Carry every totem out of the circle.",
+                  "say": "You have 12 seconds. Totems left inside become enemies, and Canu Vanu can't be hurt while they live. The circle itself does nothing to you."
+                }
+              ]
             }
           }
         ]
@@ -134,6 +159,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "cavendish", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Wind spirits appear and Waukkeon gets a shield.",
+              "do": "Kill the adds, then run to Waukkeon.",
+              "say": "Water spirits first, then the three wind ones. When they are dead, a big push comes, and if you fall off nobody can raise you.",
+              "cases": [
+                {
+                  "casts": [4116],
+                  "see": "Waukkeon stops and casts Turbine.",
+                  "do": "Stand right next to Waukkeon.",
+                  "say": "It pushes you 15 yalms away from it. Have the most floor behind your back: if you fall off, nobody can raise you."
+                }
+              ]
             }
           }
         ]
@@ -143,17 +182,17 @@
       {
         "id": "cgwiki",
         "title": "Neverreap",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Neverreap",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Neverreap?oldid=1488941",
         "kind": "wiki",
         "revision": "oldid 1488941",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamerescape",
         "title": "Neverreap",
         "url": "https://ffxiv.gamerescape.com/wiki/Neverreap",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cavendish",
@@ -161,7 +200,7 @@
         "url": "https://cavendishquests.wordpress.com/instances/dungeons/heavensward-endgame-dungeons/",
         "kind": "article",
         "author": "Cavendish Quests",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -170,6 +209,22 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Neverreap",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Dungeon/D07Neverreap",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameskinny",
+        "title": "gameskinny.com: Neverreap",
+        "url": "https://www.gameskinny.com/mz5xp/ffxiv-heavensward-neverreap-dungeon-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

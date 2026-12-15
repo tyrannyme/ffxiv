@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -48,18 +49,24 @@
             "placement": "lead",
             "mechanicName": "Aetheric Mimicry",
             "command": "Take Prey to a passive mob before the cast finishes",
-            "see": "A Corruption tethers to you, marks you with Prey, and casts Aetheric Mimicry",
+            "see": "A Corruption tethers to you, marks you with Prey, and casts Targeting",
             "detail": "Touch one of the passive creatures circling the arena to pass on Prey. Kill the transformed add promptly; pull spider Corruptions aside before killing them so their poison pool does not block the next transfer.",
             "cues": ["adds", "poison"],
             "castBar": {
-              "abilityName": "Aetheric Mimicry",
-              "sourceIds": ["cgwiki", "eorzean-tavern"]
+              "abilityName": "Targeting",
+              "sourceIds": ["bossmod"]
             },
+            "castActionIds": [5305],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "ffxiv-guild"]
+            },
+            "glance": {
+              "see": "An orb ties a line to you and starts a cast.",
+              "do": "Touch a spider or bird walking around.",
+              "say": "That passes the mark on. Keep it and the orb hurts you badly and turns into a strong enemy. Then kill what the spider or bird becomes."
             }
           }
         ]
@@ -87,13 +94,44 @@
             "mechanicName": "Aether fissures",
             "command": "Pull a Corrupted Gel onto each plume, then kill it",
             "see": "The room-wide hit leaves a leaking aether plume in the floor",
-            "detail": "A Gel dying on a plume seals that fissure. Do not let several leaks tick while tunneling the boss; their damage compounds.",
+            "detail": "A Gel dying on a plume seals that fissure. Until then it stays open and more Gels come.",
             "cues": ["adds", "raidwide"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "ffxiv-guild"]
+            },
+            "glance": {
+              "see": "Steam comes out of a crack in the floor.",
+              "do": "Kill a Corrupted Gel on top of it.",
+              "say": "Only that closes the crack. Let the Gel follow you there before you kill it. Until then the crack stays open and more Gels come."
+            }
+          },
+          {
+            "id": "be-gu-strip-mine",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Strip Mine",
+            "command": "Run far away from the spot he hits",
+            "see": "Be Gu casts Strip Mine",
+            "detail": "It reaches the whole room, but it hurts more the closer you are to where it lands. It opens a fissure in the floor there.",
+            "cues": ["proximity"],
+            "castActionIds": [5317],
+            "castBar": {
+              "abilityName": "Strip Mine",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Be Gu casts Strip Mine.",
+              "do": "Run far away from the mark.",
+              "say": "It hits the whole room, and hurts most close to where it lands. A crack opens in the floor there."
             }
           },
           {
@@ -103,13 +141,18 @@
             "mechanicName": "Alchemy Engines",
             "command": "Kill the purple Engines before the other adds",
             "see": "Purple Alchemy Engines spawn tethered to Be Gu",
-            "detail": "Their tether buffs the boss; remove it before cleaning up the Kobolds.",
+            "detail": "Their tether makes the boss hit harder, and Shocking Counter strikes whoever attacks him. Remove them before cleaning up the Kobolds.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Purple machines appear with a line to Be Gu.",
+              "do": "Destroy the purple machines first.",
+              "say": "They make Be Gu hit harder, and lightning strikes anyone who attacks him in that time. Kill the Kobolds after the machines."
             }
           }
         ]
@@ -153,11 +196,29 @@
             "see": "Grey Bombs appear around the arena edge",
             "detail": "This stays the priority in both halves. During Progenitrix, also avoid the Lava Bomb areas while you clear the Greys.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [5324, 5326],
+            "castBar": {
+              "abilityName": "Bombshell Drop",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "ffxiv-guild"]
+            },
+            "glance": {
+              "see": "Grey bombs appear at the edge of the arena.",
+              "do": "Leave the boss and kill the grey bombs.",
+              "say": "A grey bomb that lives long enough explodes over the whole arena. Keep away from the red ones: they blow up in a circle around them.",
+              "cases": [
+                {
+                  "casts": [5326],
+                  "see": "A grey bomb starts to explode.",
+                  "do": "Kill that grey bomb now.",
+                  "say": "You have 10 seconds before it explodes over the whole arena. There is nowhere to hide from it."
+                }
+              ]
             }
           },
           {
@@ -174,6 +235,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "ffxiv-guild"]
+            },
+            "glance": {
+              "see": "A blue bomb floats toward a grey one, with a line.",
+              "do": "Hit the blue bomb, kill the grey one.",
+              "say": "Every hit pushes the blue bomb back. If the two meet, they explode over the whole arena. The blue one is gone once the grey one is dead."
             }
           }
         ]
@@ -191,9 +257,10 @@
       {
         "id": "cgwiki",
         "title": "Pharos Sirius (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Pharos_Sirius_(Hard)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Pharos_Sirius_%28Hard%29?oldid=1599347",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599347"
       },
       {
         "id": "eorzean-tavern",
@@ -210,7 +277,30 @@
         "kind": "article",
         "author": "FFXIV Guild",
         "revision": "2015-11-21; updated 2018-04-16",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Pharos Sirius (Hard)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Dungeon/D10PharosSiriusHard",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Pharos Sirius (Hard)",
+        "url": "https://ffxiv.gamerescape.com/wiki/Pharos_Sirius_(Hard)",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cavendishquests-wordpress",
+        "title": "cavendishquests.wordpress.com: Pharos Sirius (Hard)",
+        "url": "https://cavendishquests.wordpress.com/instances/dungeons/heavensward-endgame-dungeons/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -60,6 +61,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "game-data"]
+            },
+            "glance": {
+              "see": "A big cat arrives with a line to the healer.",
+              "do": "Kill the Battle Coeurl first.",
+              "say": "While it lives, the healer heals only half as much and the coeurl hits harder. Then go back to the rest of the wave."
             }
           }
         ]
@@ -95,6 +101,36 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "game-data"]
+            },
+            "glance": {
+              "see": "A red flag appears over a player.",
+              "do": "Marked? Step into a slime puddle.",
+              "say": "The slime holds you, and while it does the lightning can't hurt you. One puddle for each marked player. Everyone else stays out of the slime."
+            }
+          },
+          {
+            "id": "ymir-blanket-thunder",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Blanket Thunder",
+            "command": "Chained players: run away from each other",
+            "see": "A hit on everyone, then a chain of lightning between two players",
+            "detail": "The chain burns both players the whole time it holds. It breaks when they are far enough apart.",
+            "castActionIds": [6124],
+            "castBar": {
+              "abilityName": "Blanket Thunder",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Lightning hits everyone and chains two players.",
+              "do": "Chained? Run away from each other.",
+              "say": "The chain keeps burning you both until you are far enough apart and it breaks."
             }
           },
           {
@@ -106,12 +142,37 @@
             "see": "The floor turns slippery and ice-circle markers appear",
             "detail": "Place the circles close without overlapping so the delayed Icebergs leave one large safe area, then slide away before they explode.",
             "cues": ["sequence", "spread"],
-            "castActionIds": [6119],
+            "castActionIds": [6119, 6120, 6122],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "game-data"]
+            },
+            "glance": {
+              "see": "The floor freezes and icy circles appear on players.",
+              "do": "Stand close, but don't overlap.",
+              "say": "Each circle drops an iceberg that explodes over a huge area. Keep the icebergs in one corner and slide to the other side.",
+              "cases": [
+                {
+                  "casts": [6119],
+                  "see": "Ymir freezes the floor.",
+                  "do": "Get ready: you will slide.",
+                  "say": "Every step slides you a long way now. Icy circles come next, so gather near the others without touching them."
+                },
+                {
+                  "casts": [6120],
+                  "see": "Icy circles around players.",
+                  "do": "Stand close, but don't overlap.",
+                  "say": "Each circle drops an iceberg where you stand. Together they leave half the floor free. Then slide far away from them."
+                },
+                {
+                  "casts": [6122],
+                  "see": "The icebergs are about to explode.",
+                  "do": "Slide far away from the icebergs.",
+                  "say": "Each explosion reaches 15 yalms, and a hit makes you take more damage. Go to the side that has no ice."
+                }
+              ]
             }
           }
         ]
@@ -138,7 +199,7 @@
             "command": "Esuna the Heavy; the marked player runs out",
             "see": "A crosshair marks a player and severe Heavy is applied",
             "detail": "The marked player needs movement to escape the incoming hit. If Esuna cannot land in time, heal them to full before it resolves.",
-            "cues": ["proximity"],
+            "cues": ["spread"],
             "castActionIds": [6135],
             "roleNotes": {
               "healer": "Watch for the crosshair and Esuna immediately."
@@ -148,6 +209,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "game-data"]
+            },
+            "glance": {
+              "see": "A crosshair marks a player, who can barely walk.",
+              "do": "Marked? Walk out of the circle.",
+              "say": "You are very slow until the healer cleanses you, so start walking at once. The shot hurts a lot and hits everyone next to you.",
+              "roles": {
+                "healer": {
+                  "do": "Use Esuna on the marked player.",
+                  "say": "They are too slow to get out without it. If it is too late, heal them to full before the shot lands."
+                }
+              }
             }
           },
           {
@@ -157,7 +229,7 @@
             "mechanicName": "Poison Mist",
             "command": "Split for blue potion chests; leave bomb chests",
             "see": "Everyone is poisoned and several treasure chests appear",
-            "detail": "The poison cannot be Esuna'd. One blue potion chest cures one player; opening a bomb chest instead deals raidwide damage.",
+            "detail": "The poison cannot be Esuna'd. One blue potion chest cures one player; opening a bomb chest hurts instead. Bullet Hell follows, and it can kill whoever is still poisoned.",
             "cues": ["poison", "spread"],
             "castActionIds": [6136],
             "trust": {
@@ -165,6 +237,51 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Everyone is poisoned and chests appear.",
+              "do": "Take one chest with a blue potion.",
+              "say": "One potion cures one player, so split up. The poison lowers your health and can't be healed away, and the big hit that comes next can kill you."
+            }
+          },
+          {
+            "id": "slafyrsyn-firesand-kegs",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Firesand Kegs",
+            "command": "Keep away from the kegs; hit one to push it away",
+            "see": "Kegs stand around the arena and Mistbeard takes aim at them",
+            "detail": "A keg explodes in a large circle that is not drawn on the floor, a few seconds after it is marked. The kegs that are left explode right after Bullet Hell, so stand away from all of them when that cast ends.",
+            "castActionIds": [6137],
+            "castBar": {
+              "abilityName": "Bullet Hell",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Kegs stand around, and a crosshair marks one of them.",
+              "do": "Stay away from the kegs.",
+              "say": "A marked keg blows up a few seconds later, 10 yalms wide to every side. An attack pushes a keg away from you.",
+              "roles": {
+                "tank": {
+                  "do": "Turn Mistbeard away from the kegs.",
+                  "say": "His shots to the front set off every keg they hit. A keg explodes 10 yalms to every side."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [6137],
+                  "see": "Mistbeard starts the long Bullet Hell cast.",
+                  "do": "Get away from the kegs and heal up.",
+                  "say": "A very big hit on everyone, and the kegs that are left explode right after it."
+                }
+              ]
             }
           }
         ]
@@ -174,16 +291,17 @@
       {
         "id": "cgwiki",
         "title": "Hullbreaker Isle (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Hullbreaker_Isle_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Hullbreaker_Isle_%28Hard%29?oldid=1599355",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599355"
       },
       {
         "id": "eorzean-tavern",
         "title": "Hullbreaker Isle (Hard) Dungeon Guide",
         "url": "https://eorzeantavern.com/dungeons/heavensward/hullbreaker-isle-hard/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -202,6 +320,29 @@
         "author": "AutoDuty contributors",
         "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Hullbreaker Isle (Hard)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Dungeon/D14HullbreakerIsleHard",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-consolegameswiki",
+        "title": "ffxiv.consolegameswiki.com: Hullbreaker Isle (Hard)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Mistbeard",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Hullbreaker Isle (Hard)",
+        "url": "https://ffxiv.gamerescape.com/wiki/Hullbreaker_Isle_(Hard)",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,11 +52,22 @@
             "see": "Small ground sacs appear, then a larger sac gains a proximity marker",
             "detail": "Small sacs explode in their own large circles. The large sac is a proximity blast, so use the far side of the room while weaving around the smaller explosions.",
             "cues": ["proximity"],
+            "castActionIds": [7215, 7218, 7219],
+            "castBar": {
+              "abilityName": "Spore Sac",
+              "followupAbilityNames": ["Glorious Blaze"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "game8"]
+            },
+            "glance": {
+              "see": "Spore sacs grow out of the ground.",
+              "do": "Go far away from the big sacs.",
+              "say": "A big one hurts most close to it, so use the far side of the room. The small ones explode in circles, so stand between them."
             }
           }
         ]
@@ -83,13 +95,69 @@
             "mechanicName": "Unmarked attacks",
             "command": "Read the pose; leave the front, rear, or line",
             "see": "Gowrow raises an arm or tail, stands upright, or takes a charging stance",
-            "detail": "There are no useful cast bars: left arm means a frontal claw, raised tail a rear attack, and the charge stance a line. After Volcanic Howl, his red glow upgrades these patterns; keep avoiding the shown side rather than absorbing a hit and Infirmity.",
+            "detail": "He shows no cast bar and nothing on the floor: left arm means a frontal claw, raised tail a rear attack, arms held together a fireball, and the charge stance a line. After Volcanic Howl he glows red and this changes: the raised tail then hits all around him, the fireball becomes a long cone of fire, and the charge is wider and goes further. Every hit also lowers the healing you get for a while.",
             "cues": ["cleave", "knockback"],
+            "castActionIds": [7221, 7222, 7223, 7224, 7225, 7226, 7227, 7228],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "game8"]
+            },
+            "glance": {
+              "see": "He raises an arm or his tail, or gets ready to charge.",
+              "do": "Watch his pose and stay at his side.",
+              "say": "Nothing is drawn on the floor. Left arm: he hits the front. Raised tail: he hits behind him. If he glows red, the tail hits all around him, so run out.",
+              "cases": [
+                {
+                  "casts": [7221],
+                  "see": "He raises his tail, and he doesn't glow.",
+                  "do": "Get out from behind him.",
+                  "say": "The tail hits everything behind him and throws you back. His sides and his front are safe."
+                },
+                {
+                  "casts": [7222],
+                  "see": "He glows red and raises his tail.",
+                  "do": "Run far away from him.",
+                  "say": "When he is red, the tail hits all around him, up to 10 yalms, and throws you back. The sides are not safe now."
+                },
+                {
+                  "casts": [7223],
+                  "see": "He raises his left arm.",
+                  "do": "Get out from in front of him.",
+                  "say": "The claw hits everything in front of him. If he glows red, it also leaves a tornado there that explodes a few seconds later."
+                },
+                {
+                  "casts": [7224],
+                  "see": "A tornado stands where he clawed.",
+                  "do": "Get away from the tornado.",
+                  "say": "It explodes about 6 yalms wide to every side and throws you back."
+                },
+                {
+                  "casts": [7225],
+                  "see": "He turns to a player and lowers his shoulder.",
+                  "do": "Step to the side, out of his way.",
+                  "say": "He charges in a straight line at that player and throws everyone in it back."
+                },
+                {
+                  "casts": [7226],
+                  "see": "He glows red and lowers his shoulder.",
+                  "do": "Run to the side, out of his way.",
+                  "say": "The red charge is wider and doesn't stop at the player. It throws everyone in its way very far."
+                },
+                {
+                  "casts": [7227],
+                  "see": "He turns to a player and puts his hands together.",
+                  "do": "Move away from where you stand.",
+                  "say": "The fireball lands where that player stood when he aimed. It hits a circle around that spot."
+                },
+                {
+                  "casts": [7228],
+                  "see": "He glows red and puts his hands together.",
+                  "do": "Get to his side and stay there.",
+                  "say": "He breathes fire in a long cone and keeps going for a few seconds. Don't walk back in front of him until it stops."
+                }
+              ]
             }
           }
         ]
@@ -118,11 +186,21 @@
             "command": "Arrowed: drop the jump puddle at the edge",
             "see": "A red arrow marker appears over a player before the Scorpion leaps",
             "detail": "Place each landing puddle tightly at the platform edge; they grow and the arena already loses its outer ring. Move to the boss after dropping one when that avoids crossing lava.",
+            "castActionIds": [7230],
+            "castBar": {
+              "abilityName": "Flying Press",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "game8"]
+            },
+            "glance": {
+              "see": "A red arrow over a player, and the Scorpion jumps there.",
+              "do": "Marked? Go to the edge, alone.",
+              "say": "It leaves lava where it lands, and every puddle grows later. Keep them together at the edge. Everyone else stays away from the marked player."
             }
           },
           {
@@ -134,11 +212,28 @@
             "see": "Hiss summons Scorpion's Claw and Scorpion's Tail adds",
             "detail": "The Claw casts Borehole and leaves another damaging lava puddle. Swap to it first; later Hiss calls can include two Claws.",
             "cues": ["adds", "poison"],
+            "castActionIds": [7237, 7238],
+            "castBar": {
+              "abilityName": "Hiss",
+              "followupAbilityNames": ["Borehole"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "game8"]
+            },
+            "glance": {
+              "see": "The Scorpion calls smaller scorpions.",
+              "do": "Kill the Scorpion's Claw first.",
+              "say": "The Claw makes another lava puddle when its 12-second cast ends. Later two of them come at once. Kill the Tails after that.",
+              "roles": {
+                "tank": {
+                  "do": "Use a defensive skill.",
+                  "say": "The Tails and the Scorpion all use Deadly Thrust on one player. Help to kill the Claw first, it makes another lava puddle."
+                }
+              }
             }
           }
         ]
@@ -165,9 +260,10 @@
       {
         "id": "cgwiki",
         "title": "Sohm Al (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Sohm_Al_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Sohm_Al_%28Hard%29?oldid=1595085",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1595085"
       },
       {
         "id": "gamer-escape",
@@ -181,7 +277,32 @@
         "title": "Sohm Al (Hard) guide",
         "url": "https://game8.jp/ff14/327596",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Sohm Al (Hard)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Dungeon/D18SohmAlHard",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Sohm Al (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/dungeon/sohm_al_hard.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Sohm Al (Hard)",
+        "url": "https://ffxiv.gamerescape.com/wiki/Sohm_Al_(Hard)",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

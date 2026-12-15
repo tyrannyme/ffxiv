@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -56,6 +57,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "A red marker on a player, or a small machine chains someone.",
+              "do": "Marked? Get away from the others.",
+              "say": "The missile hits everyone close to the marked player. If a Sky Armor chains someone, kill it first: it keeps hitting until it dies."
             }
           }
         ]
@@ -81,15 +87,25 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Dynamic Sensory Jammer",
-            "command": "Stop moving and acting until the markers vanish",
-            "see": "Three red markers surround you with Extreme Caution",
+            "command": "Stop moving and acting until Extreme Caution ends",
+            "see": "Extreme Caution appears on you",
             "detail": "Movement, actions, and auto-attacks trigger the heavy hit. Sheathe your weapon if needed to stop auto-attacking.",
             "cues": ["sequence"],
+            "castActionIds": [7353],
+            "castBar": {
+              "abilityName": "Dynamic Sensory Jammer",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Extreme Caution appears on you.",
+              "do": "Stop moving and stop attacking.",
+              "say": "Anything you do when it runs out hurts you badly, even an auto-attack. If a circle is under you, step out only when Extreme Caution is gone."
             }
           },
           {
@@ -101,11 +117,31 @@
             "see": "A swarm of Magitek Slashers arrives",
             "detail": "Their combined damage is dangerous for the tank; heal through it while clearing them quickly.",
             "cues": ["adds"],
+            "castActionIds": [7358],
+            "castBar": {
+              "abilityName": "Distress Beacon",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "A swarm of small machines arrives.",
+              "do": "Kill them all together, fast.",
+              "say": "There are many of them and all of them hit the tank. Attacks that hit several enemies clear them quickly.",
+              "roles": {
+                "tank": {
+                  "do": "Gather them and use a defensive skill.",
+                  "say": "They are weak alone, but together they hurt you a lot."
+                },
+                "healer": {
+                  "do": "Watch the tank's health.",
+                  "say": "The whole swarm hits the tank at once until it is dead."
+                }
+              }
             }
           }
         ]
@@ -133,7 +169,7 @@
             "mechanicName": "Lionshead → Corrosion",
             "command": "Kill one blade · Stand in its cleared space",
             "see": "Lionshead begins its long cast and swords land around the arena",
-            "detail": "After the raidwide and Gull Dives, the swords cast Corrosion. Focus one blade to make a safe spot; if Big Boot marks you, aim its knockback away from danger or use immunity.",
+            "detail": "After the raidwide and Gull Dives, the swords cast Corrosion. Focus one blade to make a safe spot; if Big Boot marks you, it throws you back, so run into the safe spot again before Corrosion finishes.",
             "cues": ["adds", "sequence"],
             "castActionIds": [7370, 7372, 7367],
             "castBar": {
@@ -146,6 +182,56 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Big swords rain down all over the arena.",
+              "do": "Kill the sword in the middle.",
+              "say": "Every sword explodes in a big circle. The only free floor is where you destroy one, so everybody hits the same sword and stands there.",
+              "cases": [
+                {
+                  "casts": [7370],
+                  "see": "A long cast while swords rain down.",
+                  "do": "Heal up, then kill the middle sword.",
+                  "say": "First come many small hits and one big hit on everyone. Then the swords can be attacked, and they explode about 20 seconds later."
+                },
+                {
+                  "casts": [7372],
+                  "see": "Big circles around all the swords.",
+                  "do": "Kill the middle sword and stand there.",
+                  "say": "Everyone on the same sword. When it breaks, its circle goes away, and that is the only free floor."
+                },
+                {
+                  "casts": [7367],
+                  "see": "A red marker on one player.",
+                  "do": "Marked? Run back to the gap after it.",
+                  "say": "It throws the marked player far back. The swords explode about six seconds later, so go straight back to where the sword was destroyed."
+                }
+              ]
+            }
+          },
+          {
+            "id": "griffin-flash-powder",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Flash Powder",
+            "command": "Turn your back to the Griffin",
+            "see": "The Griffin casts Flash Powder",
+            "detail": "Anyone who faces him when the cast ends is blinded and misses attacks. It also comes while the group breaks a sword, so turn away for a moment and then go on.",
+            "castActionIds": [7364],
+            "castBar": {
+              "abilityName": "Flash Powder",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "The Griffin casts Flash Powder.",
+              "do": "Turn your back to the Griffin.",
+              "say": "Look at him when the cast ends and you are blinded and miss your attacks. It also comes while you break the sword."
             }
           },
           {
@@ -167,6 +253,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "He jumps to the edge and starts Sanguine Blade.",
+              "do": "Run behind him.",
+              "say": "It hits half the arena, everything in front of him. Sometimes he jumps twice, so wait for the cast to see where he faces."
             }
           },
           {
@@ -175,14 +266,30 @@
             "placement": "support",
             "mechanicName": "Restraint Collar",
             "command": "Break the collar around the healer",
-            "see": "The healer is trapped in a purple restraint",
+            "see": "The healer is trapped in a restraint",
             "detail": "The trapped healer cannot act, so free them promptly before the next damage sequence.",
             "cues": ["adds"],
+            "castActionIds": [7368],
+            "castBar": {
+              "abilityName": "Restraint Collar",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "The healer is chained up.",
+              "do": "Break the chain on the healer.",
+              "say": "The healer can't do anything until it breaks, and the next hit on everyone comes a few seconds later.",
+              "roles": {
+                "healer": {
+                  "do": "Wait for the others to free you.",
+                  "say": "You can't do anything until they break the chain. A hit on everyone comes soon after, so heal up as soon as you are free."
+                }
+              }
             }
           }
         ]
@@ -192,10 +299,10 @@
       {
         "id": "cgwiki",
         "title": "Baelsar's Wall",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Baelsar%27s_Wall",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Baelsar%27s_Wall?oldid=1599367",
         "kind": "wiki",
-        "revision": "oldid 1485838",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599367",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -203,16 +310,16 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/baelsars-wall",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Griffin",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Heavensward/Dungeon/D17BaelsarsWall/D173TheGriffin.cs",
+        "title": "BossMod: Baelsar's Wall",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Dungeon/D17BaelsarsWall",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -221,6 +328,22 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Baelsar's Wall",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/dungeon/baelsars_wall.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Baelsar's Wall",
+        "url": "https://ffxiv.gamerescape.com/wiki/Baelsar's_Wall",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

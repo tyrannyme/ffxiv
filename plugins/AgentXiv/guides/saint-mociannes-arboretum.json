@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -56,6 +57,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ludens"]
+            },
+            "glance": {
+              "see": "Round plants like balloons appear.",
+              "do": "Kill all the balloon plants.",
+              "say": "Each one that is left bursts and hits the whole party hard. Watch the breath while you do it."
             }
           },
           {
@@ -64,14 +70,38 @@
             "placement": "support",
             "mechanicName": "Rotating breath",
             "command": "Circle behind the spinning breath cones.",
-            "see": "Rose Garden and seedlings begin sweeping frontal cones",
-            "detail": "Watch the boss's initial turn direction, then keep moving around the outside of the sweep. The breath inflicts several debilitating effects when hit.",
+            "see": "Rose Garden casts Extremely Bad Breath and small seedlings appear around it",
+            "detail": "Watch which way the boss turns, then stay behind the sweep. The seedlings breathe a short cone too, but theirs does not turn. The breath inflicts several debilitating effects when hit.",
             "cues": ["sequence", "cleave"],
+            "castActionIds": [5224, 5333],
+            "castBar": {
+              "abilityName": "Extremely Bad Breath",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "nyacchi", "ludens"]
+            },
+            "glance": {
+              "see": "Rose Garden breathes a wide cone and starts to turn.",
+              "do": "Get behind it, then follow its turn.",
+              "say": "It can turn either way. Go to the side it turns away from and walk behind the breath. The small plants breathe too, but don't turn.",
+              "cases": [
+                {
+                  "casts": [5224],
+                  "see": "Rose Garden breathes a wide cone and starts to turn.",
+                  "do": "Get behind it, then follow its turn.",
+                  "say": "It can turn either way. Go to the side it turns away from and walk behind the breath. The small plants breathe too, but don't turn."
+                },
+                {
+                  "casts": [5333],
+                  "see": "Rose Garden takes a breath in one direction.",
+                  "do": "Get out from in front of it.",
+                  "say": "This is one short breath over a quarter of the room, and it doesn't turn."
+                }
+              ]
             }
           }
         ]
@@ -101,11 +131,27 @@
             "see": "Knight Hawks appear tethered to an invulnerable Queen Hawk",
             "detail": "The shield ends when the adds die. The longer they live, the stronger the repeated room-wide damage becomes.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [5233],
+            "castBar": {
+              "abilityName": "Avail",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "nyacchi", "ludens"]
+            },
+            "glance": {
+              "see": "Four big bees appear with lines to the Queen.",
+              "do": "Kill the four bees right away.",
+              "say": "The Queen can't be hurt while they live, and she keeps hitting the whole party harder and harder.",
+              "roles": {
+                "healer": {
+                  "do": "Heal the whole party, again and again.",
+                  "say": "The Queen keeps hitting everyone harder and harder until the four bees are dead."
+                }
+              }
             }
           },
           {
@@ -117,11 +163,21 @@
             "see": "Bees gather in two groups on the arena edge",
             "detail": "Their large crossing columns have no floor marker. Watch the bees rather than the boss and move out of both lanes before they fire.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [5239, 5242],
+            "castBar": {
+              "abilityName": "Ally",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "nyacchi", "ludens"]
+            },
+            "glance": {
+              "see": "Bees line up in two groups at the edge.",
+              "do": "Stand where no bees face you.",
+              "say": "Both groups fire a very wide lane across the room, and the floor doesn't show it. The middle is worst: the lanes cross there."
             }
           }
         ]
@@ -161,6 +217,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["action-sheet", "cgwiki", "ludens"]
+            },
+            "glance": {
+              "see": "Belladonna casts Frond Fatale.",
+              "do": "Turn your back to Belladonna.",
+              "say": "Look at her when the cast ends and you walk into a yellow circle on your own. Each hit there makes you take more magic damage."
+            }
+          },
+          {
+            "id": "belladonna-atropine-spore",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Atropine Spore",
+            "command": "Run next to Belladonna",
+            "see": "Belladonna casts Atropine Spore",
+            "detail": "It hits the whole room except a small circle around her. The hit also makes you take more magic damage.",
+            "cues": ["donut"],
+            "castActionIds": [5215],
+            "castBar": {
+              "abilityName": "Atropine Spore",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "gamerescape"]
+            },
+            "glance": {
+              "see": "Belladonna casts Atropine Spore.",
+              "do": "Run right next to Belladonna.",
+              "say": "It hits the whole room except close around her. Go around the circles of the bulbs on your way, not through them."
             }
           },
           {
@@ -172,11 +259,21 @@
             "see": "Three targetable Lilies of the Saint appear around the arena",
             "detail": "Each surviving Lily adds a moderate room-wide Decay hit and Magic Vulnerability Up, so swap promptly before returning to Belladonna.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [5223],
+            "castBar": {
+              "abilityName": "Decay",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["gamerescape", "zonammorpg"]
+            },
+            "glance": {
+              "see": "Three white flowers appear around the room.",
+              "do": "Kill the three flowers.",
+              "say": "You have 12 seconds. Each one that is left hits the whole party and makes you take more magic damage."
             }
           }
         ]
@@ -210,10 +307,10 @@
       {
         "id": "cgwiki",
         "title": "Saint Mocianne's Arboretum",
-        "url": "https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Saint_Mocianne%27s_Arboretum&oldid=1497076",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Saint_Mocianne%27s_Arboretum?oldid=1497076",
         "kind": "wiki",
         "revision": "oldid 1497076",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "nyacchi",
@@ -221,7 +318,7 @@
         "url": "https://www.nyacchi.com/mociannes-arboretum/",
         "kind": "article",
         "revision": "2024-06-07",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ludens",
@@ -236,7 +333,7 @@
         "title": "Saint Mocianne's Arboretum",
         "url": "https://ffxiv.gamerescape.com/wiki/Saint_Mocianne%27s_Arboretum",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "zonammorpg",
@@ -244,7 +341,23 @@
         "url": "https://www.zonammorpg.com/2016/05/09/final-fantasy-xiv-saint-moccianes-arboretum-guia/",
         "kind": "article",
         "revision": "2016-05-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Saint Mocianne's Arboretum",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Dungeon/D09SaintMociannesArboretum",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxivguild",
+        "title": "ffxivguild.com: Saint Mocianne's Arboretum",
+        "url": "https://ffxivguild.com/ffxiv-3-1-dungeons-mociannes-pharos-hard/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
