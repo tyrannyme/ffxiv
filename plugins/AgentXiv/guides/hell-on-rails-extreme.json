@@ -21,6 +21,7 @@
     "variant": "synced-extreme",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -72,9 +73,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Dead Man's Express / Windpipe",
-            "command": "Express: safe lane. Windpipe: stand behind cover.",
+            "command": "Express: lane of the high signal. Windpipe: behind cover.",
             "see": "Express knockback with Levin Signal lanes, or Windpipe draw-in",
-            "detail": "Both resolve the stored orb mechanic immediately after their lane attack. Express knocks back through the car; Windpipe pulls inward, then Blastpipe hits the front two rows. The pull is as long as the car, so standing at the back does not help: stand behind a box or a lightning field, or use Arm's Length or Surecast. Without any of those, run away from the front at once.",
+            "detail": "Both resolve the stored orb mechanic immediately after their lane attack. Express knocks back through the car, and each Levin Signal shoots down its lane: the low ones hit the floor, so stand in the lane whose signal hangs high. Windpipe pulls inward, then Blastpipe hits the front two rows. The pull is as long as the car, so standing at the back does not help: stand behind a box or a lightning field, or use Arm's Length or Surecast. Without any of those, run away from the front at once.",
             "cues": ["lane", "knockback"],
             "castBar": {
               "abilityName": "Dead Man's Express",
@@ -89,8 +90,8 @@
             },
             "glance": {
               "see": "The train casts Express or Windpipe.",
-              "do": "Express: safe lane. Windpipe: cover.",
-              "say": "Express pushes you back and shoots down the lanes. Windpipe drags you into the blast at the front. A box or a lightning field stops you."
+              "do": "Express: high lane. Windpipe: cover.",
+              "say": "Express pushes you back, and only the lane under a high signal is safe. Windpipe drags you into the blast at the front: a box or a lightning field stops you."
             }
           },
           {
@@ -100,7 +101,7 @@
             "mechanicName": "Turret Crossing",
             "command": "Hide behind a solid box from the lit turrets.",
             "see": "Turrets on one side light up before firing across",
-            "detail": "Only solid boxes block the turret lasers; the lightning hazard barriers do not. The turrets fire first: use a box against the side about to fire, then take Express or Windpipe, then resolve the stored pattern.",
+            "detail": "Only solid boxes block the turret lasers; the lightning hazard barriers do not. The turrets fire first, so use a box against the side about to fire. Then comes the next thing at once: often Express or Windpipe and the stored pattern, at other times Lightning Burst on the tanks, or on the last car a hit on one level or Psychokinesis.",
             "cues": ["lane"],
             "castBar": {
               "abilityName": "Turret Crossing",
@@ -115,7 +116,42 @@
             "glance": {
               "see": "The turrets on one side light up.",
               "do": "Hide behind a solid box.",
-              "say": "Lightning fields don’t stop the shots. The turrets fire first, then comes Express or Windpipe, and then the hit from the orbs."
+              "say": "Lightning fields don’t stop the shots. The next thing comes right after the shots, often Express or Windpipe and then the hit from the orbs."
+            }
+          },
+          {
+            "id": "lightning-burst-both-tanks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Lightning Burst",
+            "command": "Tanks apart; everyone else away from both.",
+            "see": "Lightning Burst casts and both tanks get a marker",
+            "detail": "Both tanks are hit at once, each with a circle around them. Two tanks close together take both hits, and anyone standing with them is hit too. On the second car it comes just after the turrets fire: use the box first, then move apart.",
+            "roleNotes": {
+              "tank": "Stand apart from the other tank and from the party."
+            },
+            "cues": ["tankbuster", "spread"],
+            "castActionIds": [45660],
+            "castBar": {
+              "abilityName": "Lightning Burst",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Both tanks get a marker.",
+              "do": "Stay away from both tanks.",
+              "say": "Each tank gets a heavy hit with a circle around it. On the second car the turrets fire first, so hide behind the box and then move.",
+              "roles": {
+                "tank": {
+                  "do": "Move apart, away from the party.",
+                  "say": "You both get a heavy hit with a circle around you. Together you would take both. On the second car, wait behind the box for the turrets first."
+                }
+              }
             }
           },
           {
@@ -147,6 +183,64 @@
                   "say": "The small train aims at both tanks. One goes to its left and one to its right, with the cones pointing away from the party."
                 }
               }
+            }
+          },
+          {
+            "id": "third-rail-snap",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Third Rail",
+            "command": "Bait together, then move after the snap.",
+            "see": "Doomtrain snaps its fingers, with no cast bar",
+            "detail": "The snap puts an unseen circle under every player, and they all go off four seconds later. Stand close together before it so there is only one place to leave. When you had to spread out for Psychokinesis, also keep away from where the others stood.",
+            "cues": ["stack", "sequence"],
+            "castActionIds": [45666],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "icy-veins", "thaliak"]
+            },
+            "glance": {
+              "see": "The train snaps its fingers.",
+              "do": "Wait for the snap, then move away.",
+              "say": "It leaves a circle that you can’t see under each of you, and they go off four seconds later. Stand together before it, then leave together."
+            }
+          },
+          {
+            "id": "breath-and-headlight-change-level",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Thunderous Breath / Headlight",
+            "command": "Jaws: up, then down. Headlamp: down, then up.",
+            "see": "Lightning in its jaws or a glowing headlamp, with no cast bar",
+            "detail": "It always hits both levels, 2.5 seconds apart. Lightning in the jaws hits the floor first and the raised level second. The headlamp does it the other way round. Use a transport panel to go up, and be ready to change right after the first hit.",
+            "cues": ["sequence"],
+            "castActionIds": [45687, 45690],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "thaliak"]
+            },
+            "glance": {
+              "see": "Lightning in its jaws, or an orange headlamp.",
+              "do": "Jaws: up first. Lamp: down first.",
+              "say": "Change level right after the first hit. The other level gets hit two and a half seconds later.",
+              "cases": [
+                {
+                  "casts": [45687],
+                  "see": "Lightning gathers in its jaws.",
+                  "do": "Go up, then drop down.",
+                  "say": "The floor is hit first and the raised level two and a half seconds later, so drop down right after the first hit."
+                },
+                {
+                  "casts": [45690],
+                  "see": "The headlamp glows orange.",
+                  "do": "Stay down, then go up.",
+                  "say": "The raised level is hit first and the floor two and a half seconds later. Wait next to a pad, and take it right after the first hit."
+                }
+              ]
             }
           },
           {
@@ -199,6 +293,53 @@
               "see": "A tower appears at the front of the car.",
               "do": "Share the tower, then run to the back.",
               "say": "Each car adds hits. Derail then kills everyone still on the car, so take the pad. The last car has no pad: kill the boss first."
+            }
+          },
+          {
+            "id": "psychokinesis-big-circles",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Psychokinesis",
+            "command": "Marked players spread out; the others stay clear.",
+            "see": "Boxes are pulled away and some players get large circles",
+            "detail": "Two to five players get a very large circle. They take them apart from each other, and nobody should be inside two. On the fifth and sixth car Doomtrain often snaps its fingers right after, so stand still until the snap and then move.",
+            "cues": ["spread", "sequence"],
+            "castActionIds": [45668],
+            "castBar": {
+              "abilityName": "Psychokinesis",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "icy-veins", "thaliak"]
+            },
+            "glance": {
+              "see": "Boxes fly off, and big circles on some of you.",
+              "do": "Circles go apart. Others keep away.",
+              "say": "Being in two circles is what hurts. Most of the time the finger snap comes next: wait for it, then move."
+            }
+          },
+          {
+            "id": "last-car-turrets-by-height",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Turret Crossing on the last car",
+            "command": "Low turrets: go up. High turrets: stay down.",
+            "see": "The boxes are gone and the turrets on one side light up",
+            "detail": "On the last car one side has its turrets low and the other side high. The first time you can still hide behind a box. After that the boxes are gone, so be on the other level: up for the turrets on the east side, down for those on the west side.",
+            "cues": ["lane", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cactbot", "bossmod", "icy-veins"]
+            },
+            "glance": {
+              "see": "Last car, no boxes, and turrets light up.",
+              "do": "East side: go up. West side: go down.",
+              "say": "One side shoots low, the other side high. The first time there is still a box to hide behind. After that only the other level is safe."
             }
           }
         ]
@@ -254,6 +395,14 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "wtfdig",
+        "title": "WTFDIG: Hell on Rails (Extreme)",
+        "url": "https://github.com/mczub/wtfdig/tree/b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "kind": "code",
+        "revision": "b857cb672fa62803f1ca5bba7b58986b34a387d6",
         "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -36,8 +37,8 @@
           "enterWhen": [
             {
               "type": "target",
-              "names": ["the Xtremes"],
-              "nameIds": [14470]
+              "names": ["the Xtremes", "Red Hot", "Deep Blue"],
+              "nameIds": [14470, 14370, 14369]
             }
           ]
         },
@@ -51,7 +52,7 @@
             "see": "Red or blue tethers and matching Firesnaking or Watersnaking",
             "detail": "Red players resolve at Red Hot and blue players at Deep Blue. Keep each resulting cone on the outer edge: fire leaves a puddle, and water striking fire makes a larger exploding orb.",
             "cues": ["cleave", "sequence"],
-            "castActionIds": [46462, 46463],
+            "castActionIds": [46462, 46463, 47251, 47252, 47253, 47254],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -62,6 +63,107 @@
               "see": "A red or blue line ties you to a boss.",
               "do": "Go to your color and aim outward.",
               "say": "Red goes with Red Hot, blue with Deep Blue. When you get the marker, a cone comes at you: take it to the outside. Fire stays on the floor."
+            }
+          },
+          {
+            "id": "hot-impact-deep-impact",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hot Impact / Deep Impact",
+            "command": "Hot Impact: tanks share it. Deep Impact: one tank alone",
+            "see": "A marker appears on a tank",
+            "detail": "The damage of Hot Impact is split, so the tanks stand together and everyone else stays out. Deep Impact isn’t split, and its circle hits anyone near that tank.",
+            "cues": ["tankbuster"],
+            "castActionIds": [46464, 46465],
+            "castBar": {
+              "abilityName": "Hot Impact",
+              "alternateAbilityNames": ["Deep Impact"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "A marker appears on a tank.",
+              "do": "Stay away from the tanks.",
+              "say": "It’s a hard hit with a circle around the tank, and only tanks should be in it.",
+              "roles": {
+                "tank": {
+                  "do": "Share Hot Impact, take Deep Impact solo.",
+                  "say": "The name tells you. Hot Impact from Red Hot is split between the two of you, Deep Impact from Deep Blue isn’t."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [46464],
+                  "see": "Red Hot casts Hot Impact on a tank.",
+                  "do": "Stay away from the tanks.",
+                  "say": "The two tanks share this hit with each other. Anybody else in the circle gets hit too.",
+                  "roles": {
+                    "tank": {
+                      "do": "Stand together with the other tank.",
+                      "say": "The hit is split between you. Alone, one of you takes all of it."
+                    }
+                  }
+                },
+                {
+                  "casts": [46465],
+                  "see": "Deep Blue casts Deep Impact on a tank.",
+                  "do": "Stay away from that tank.",
+                  "say": "It’s a hard hit with a circle around the tank.",
+                  "roles": {
+                    "tank": {
+                      "do": "Take it alone, away from the others.",
+                      "say": "This one isn’t shared. The marked tank uses a cooldown, and the other one stays out."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "alley-oop-inferno-cutback-blaze",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Alley-oop Inferno / Cutback Blaze",
+            "command": "Drop your fire away from the others, then get out of it",
+            "see": "Red Hot puts fire markers on players",
+            "detail": "Alley-oop Inferno puts a circle on everyone, and each one leaves a burning puddle. Cutback Blaze sends a wide cone from Red Hot at two marked players, and that whole cone keeps burning. Fire that lies close together leaves more floor for later.",
+            "cues": ["spread", "cleave"],
+            "castActionIds": [46470, 46471, 46478],
+            "castBar": {
+              "abilityName": "Alley-oop Inferno",
+              "alternateAbilityNames": ["Cutback Blaze"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Red Hot puts fire markers on players.",
+              "do": "Take your fire away from the others.",
+              "say": "The fire stays on the floor after the hit, so leave the spot and keep room for later.",
+              "cases": [
+                {
+                  "casts": [46470, 46471],
+                  "see": "A fire circle appears on everyone.",
+                  "do": "Spread out, then leave your spot.",
+                  "say": "Every circle leaves a burning puddle, and it stays for a while. Don’t stand in the fire afterwards."
+                },
+                {
+                  "casts": [46478],
+                  "see": "Two players get a fire marker.",
+                  "do": "Marked: aim away from the others.",
+                  "say": "A wide cone shoots from Red Hot at each marked player, and all of it keeps burning. Everyone else stays out of the way of both."
+                }
+              ]
             }
           },
           {
@@ -129,6 +231,92 @@
               "see": "A glowing line pulses through the middle.",
               "do": "Go to the north or south edge.",
               "say": "The closer you are to the line, the more it hurts. Right after it, everyone takes a row of hits, so keep the party healed up."
+            }
+          },
+          {
+            "id": "hot-aerial-four-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hot Aerial",
+            "command": "Put somebody in each of the four towers",
+            "see": "Four towers appear one after another",
+            "detail": "Each tower needs at least one person. Red Hot jumps to them in turn and leaves a burning puddle in each, so step out once he has landed. Deep Blue attacks right after.",
+            "cues": ["sequence"],
+            "castActionIds": [46474, 46476],
+            "castBar": {
+              "abilityName": "Hot Aerial",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Four towers appear, one after another.",
+              "do": "Stand in a tower.",
+              "say": "Each tower needs at least one person. Red Hot jumps into it and leaves a burning puddle, so step out right after he lands."
+            }
+          },
+          {
+            "id": "steam-burst-orbs",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Alley-oop Maelstrom / Steam Burst",
+            "command": "Get well away from every fire puddle that has an orb",
+            "see": "Orbs appear on the fire puddles",
+            "detail": "When water reaches the fire, every puddle blows up in a circle of 9 yalms, which is larger than the puddle. That happens after Deep Blue’s wave and after his Alley-oop Maelstrom: eight cones from him, and two seconds later eight more that hit the gaps between the first ones.",
+            "cues": ["sequence"],
+            "castActionIds": [46494, 46495, 46496, 46507],
+            "castBar": {
+              "abilityName": "Steam Burst",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Orbs appear on the fire puddles.",
+              "do": "Get far away from the orbs.",
+              "say": "Water has reached the fire, and every blast is bigger than the puddle was. It comes right after Deep Blue’s wave, and again after his cones.",
+              "cases": [
+                {
+                  "casts": [46494, 46495, 46496],
+                  "see": "Eight cones appear around Deep Blue.",
+                  "do": "Stand in a gap, then step over.",
+                  "say": "Two seconds later eight more cones hit the gaps, so step to where a first one was. Then get away from any fire puddle: it blows up next."
+                }
+              ]
+            }
+          },
+          {
+            "id": "pyrotation-share",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Pyrotation",
+            "command": "Stack on the marked player, then leave the spot",
+            "see": "A fire stack marker appears on one player",
+            "detail": "Everyone in the circle shares the damage. It leaves a burning puddle right where the party stood.",
+            "cues": ["stack"],
+            "castActionIds": [46472],
+            "castBar": {
+              "abilityName": "Pyrotation",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A fire stack marker appears on one player.",
+              "do": "Stack on them, then step out.",
+              "say": "Everyone shares the hit, and it leaves a burning puddle right under you. Cones from Deep Blue often come next."
             }
           }
         ]

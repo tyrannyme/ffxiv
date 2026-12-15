@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -124,6 +125,139 @@
                   "say": "Each tank goes to a different edge, so the two blasts don’t overlap each other or the party."
                 }
               }
+            }
+          },
+          {
+            "id": "naught-hunts-lead-it-away",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Naught Hunts",
+            "command": "Tethered: lead the orb along the edge.",
+            "see": "Two orbs tether to two players and start to chase them",
+            "detail": "The orbs follow their players and keep exploding where they are. Only the first blast shows on the floor. Keep moving along the edge and away from the party. Naught Hunts Another hands the orbs to two other players: if a tether goes from a chased player to you, you are next.",
+            "cues": ["sequence"],
+            "castActionIds": [49939, 49941],
+            "castBar": {
+              "abilityName": "Naught Hunts",
+              "followupAbilityNames": ["Naught Hunts Another"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "nowff14-blogspot"]
+            },
+            "glance": {
+              "see": "An orb is tied to you and follows you.",
+              "do": "Run along the edge, not to the party.",
+              "say": "It keeps blowing up right behind you, so don’t stop. Then it goes to two others: if a tie leads from a chased player to you, you’re next."
+            }
+          },
+          {
+            "id": "shrouded-holy-share-the-circle",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shrouded Holy",
+            "command": "Stand with the marked player and share the hit.",
+            "see": "A stack marker on one player",
+            "detail": "A circle of six yalms lands on the marked player, and the group shares the damage.",
+            "cues": ["stack"],
+            "castActionIds": [49967],
+            "castBar": {
+              "abilityName": "Shrouded Holy",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One of you gets a marker to stack on.",
+              "do": "Stand with the marked player.",
+              "say": "Everyone who stands there takes a share of the hit. Alone, that player takes all of it."
+            }
+          },
+          {
+            "id": "meltdown-drop-then-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Meltdown",
+            "command": "Drop the circles together, then spread out.",
+            "see": "Meltdown casts, then circles appear under everyone",
+            "detail": "Every player gets a circle on the floor where they stand, and right after that a second one that follows them. Leave the first and then keep away from the others.",
+            "cues": ["spread", "sequence"],
+            "castActionIds": [49962],
+            "castBar": {
+              "abilityName": "Meltdown",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "nowff14-blogspot"]
+            },
+            "glance": {
+              "see": "Enuo casts Meltdown.",
+              "do": "Stand together, then spread out.",
+              "say": "First a circle drops where each of you stands. Then everyone gets one that moves with them, so get out and away from each other."
+            }
+          },
+          {
+            "id": "all-for-naught-kill-the-shadows",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "All for Naught",
+            "command": "Kill every shadow, then the Beacon in the Dark.",
+            "see": "The arena turns huge and dark, and shadows appear",
+            "detail": "Get away from the large marker first: that blast hurts less the further away you are. Then kill the Looming Shadow and all Uncast Shadows while you dodge their lines. When they are dead, the Beacon in the Dark appears in a ray of light. Destroy it before Power of the Void reaches 100, or the party is wiped out.",
+            "cues": ["adds", "proximity", "lane"],
+            "castActionIds": [49954],
+            "castBar": {
+              "abilityName": "All for Naught",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "nowff14-blogspot"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The arena turns huge and dark.",
+              "do": "Kill all shadows, then the beacon.",
+              "say": "If the gauge reaches 100, everyone dies. Get away from the big marker first. After the last shadow, follow the ray of light to the beacon."
+            }
+          },
+          {
+            "id": "lightless-world-behind-zero",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Lightless World",
+            "command": "Stand behind Zero, inside her barrier.",
+            "see": "Lightless World casts and Zero puts up a barrier",
+            "detail": "Six hits on everyone in a row. Only the area behind Zero, covered by her barrier, lets you live through them. Stay there until the last hit.",
+            "cues": ["raidwide", "sequence"],
+            "castActionIds": [49959],
+            "castBar": {
+              "abilityName": "Lightless World",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Enuo casts Lightless World.",
+              "do": "Get behind Zero’s barrier.",
+              "say": "Six hits on everyone in a row, and only her barrier keeps you alive. Stay behind her until the last one is over."
             }
           },
           {

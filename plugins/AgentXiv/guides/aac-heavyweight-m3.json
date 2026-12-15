@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -135,12 +136,12 @@
             "id": "trophy-weapons-order",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Trophy Weapons",
+            "mechanicName": "Trophy Weapons / Charybdistopia",
             "command": "Follow the weapon order and solve each weapon shape",
             "see": "Placed weapons tether to The Tyrant in a line",
-            "detail": "He dashes to each weapon in order and repeats its scythe, axe, or sword attack. The faster Ultimate Trophy Weapons sequence has no tethers: go by the order the weapons appear in, and leave the final weapon location before the tornado cones resolve.",
+            "detail": "He dashes to each weapon in order and repeats its scythe, axe, or sword attack. The faster Ultimate Trophy Weapons sequence has no tethers: go by the order the weapons appear in, and leave the final weapon location before the tornado cones resolve. Right before that sequence, Charybdistopia leaves everyone at 1 HP, and the first weapon hits about 15 seconds later.",
             "cues": ["sequence", "donut"],
-            "castActionIds": [46028, 46029, 47083, 47084],
+            "castActionIds": [46028, 46029, 46039, 47083, 47084],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -153,6 +154,18 @@
               "say": "He jumps to each one and does its attack there. Scythe: get close to it. Axe: get away from it. Sword: stand diagonal to it.",
               "cases": [
                 {
+                  "casts": [46039],
+                  "see": "He casts Charybdistopia.",
+                  "do": "Get healed up, and don’t get hit.",
+                  "say": "It leaves everyone at 1 HP. About 15 seconds later he jumps from weapon to weapon, six in a row.",
+                  "roles": {
+                    "healer": {
+                      "do": "Heal everyone up right after it.",
+                      "say": "Everyone drops to 1 HP. You have about 15 seconds until he jumps from weapon to weapon, six in a row."
+                    }
+                  }
+                },
+                {
                   "casts": [47083, 47084],
                   "see": "Weapons appear one after another, without lines.",
                   "do": "Remember the order they appear in.",
@@ -162,18 +175,103 @@
             }
           },
           {
+            "id": "dance-of-domination-gaps",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dance of Domination",
+            "command": "Stand in one of the two big gaps between the lines",
+            "see": "The Tyrant slashes wildly and white cracks cover the floor",
+            "detail": "Eight quick hits strike everyone. Then wide lines go off along the cracks. The two big gaps are halfway along two opposite sides: north and south, or east and west.",
+            "cues": ["raidwide", "lane"],
+            "castActionIds": [47034, 46033, 46034, 46035, 47033],
+            "castBar": {
+              "abilityName": "Dance of Domination",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He slashes wildly and white cracks appear.",
+              "do": "Find one of the two big gaps.",
+              "say": "First, eight quick hits on everyone. Then wide lines go off along the cracks. The gaps are halfway along two opposite sides."
+            }
+          },
+          {
+            "id": "raw-steel-great-wall-of-fire",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Raw Steel / Great Wall of Fire",
+            "command": "Tanks share the hit, everyone else stays out of it",
+            "see": "A marker appears on a tank",
+            "detail": "Both hits are split between the tanks, so they stand together. With Raw Steel, everyone else gets a circle and has to spread out. Great Wall of Fire is a line, and the same strip goes off once more right after.",
+            "cues": ["tankbuster", "spread"],
+            "castActionIds": [46037, 46016, 46018, 46074, 46077],
+            "castBar": {
+              "abilityName": "Raw Steel",
+              "alternateAbilityNames": ["Great Wall of Fire"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A marker appears on a tank.",
+              "do": "Stay away from the tanks.",
+              "say": "The two tanks share a very hard hit. Anybody else in it gets hurt badly.",
+              "roles": {
+                "tank": {
+                  "do": "Stand together with the other tank.",
+                  "say": "The hit is split between the two of you. Alone, one of you takes all of it."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [46037, 46016, 46018],
+                  "see": "A circle appears on everyone except the tanks.",
+                  "do": "Spread out, away from the tanks.",
+                  "say": "Your circle hits whoever stands next to you. The tanks share a hit of their own.",
+                  "roles": {
+                    "tank": {
+                      "do": "Stand together with the other tank.",
+                      "say": "The hit is split between the two of you. Keep away from the others, because each of them has a circle."
+                    }
+                  }
+                },
+                {
+                  "casts": [46074, 46077],
+                  "see": "He aims a line at a tank.",
+                  "do": "Stay out of the line.",
+                  "say": "The two tanks share this hit. Right after it, the same strip goes off once more, so don’t step into it.",
+                  "roles": {
+                    "tank": {
+                      "do": "Stand together with the other tank.",
+                      "say": "The hit is split between the two of you. Step out of the strip right after, because it goes off once more."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
             "id": "meteorain-rocks-and-tethers",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Meteorain / Foregone Fatality",
-            "command": "Tanks intercept lines; everyone else stacks off rocks",
+            "command": "Tanks take the lines; everyone else stacks",
             "see": "Portals tether to rocks after the soak towers",
-            "detail": "Every Meteorain tower needs at least one player. Tanks stand between a portal and its rock to take the tether; that hit has no area, so it cannot strike another rock. The party stacks for the healer marker away from rocks.",
+            "detail": "Every Meteorain tower needs at least one player. Tanks stand between a portal and its rock to take the tether; that hit has no area, so it cannot strike another rock. Meanwhile everyone else stacks for the marker. All of it happens twice, and the rocks are the cover for Double Tyrannhilation.",
             "cues": ["tankbuster", "stack"],
             "roleNotes": {
               "tank": "Intercept one portal-to-rock tether. An untaken one blows up its rock."
             },
-            "castActionIds": [46045, 46048],
+            "castActionIds": [46045, 46046, 46051],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -182,17 +280,17 @@
             },
             "glance": {
               "see": "Two portals tie lines to the rocks.",
-              "do": "Stack away from the rocks.",
-              "say": "The marked player’s hit gets shared, and it must not touch a rock. You need the rocks to hide behind soon.",
+              "do": "Stack on the marked player.",
+              "say": "Everyone except the tanks shares that hit. The tanks take the lines, so that no rock blows up. You need the rocks to hide behind soon.",
               "roles": {
                 "tank": {
                   "do": "Take one of the lines.",
-                  "say": "Stand between a portal and its rock. A line that nobody takes blows up the rock and hits everyone."
+                  "say": "Stand between a portal and its rock. If nobody takes the line, the rock blows up and hits everyone, and you need the rocks to hide behind."
                 }
               },
               "cases": [
                 {
-                  "casts": [46045],
+                  "casts": [46045, 46046],
                   "see": "Four towers appear.",
                   "do": "Stand in a tower.",
                   "say": "Every tower needs at least one person. Each one leaves a rock, and those rocks are your cover later."
@@ -230,9 +328,9 @@
             "mechanicName": "Flatliner / Arcadion Avalanche",
             "command": "Use the knockback to stay on the safe platform",
             "see": "The arena splits, then The Tyrant faces one platform",
-            "detail": "For Flatliner, stand close to the boss on his east or west side: the middle strip falls away, and the central knockback has to land you on one of the two halves. During Arcadion Avalanche, move to the half he is not facing; if needed, take a tower knockback across to the surviving half.",
+            "detail": "For Flatliner, stand close to the boss on his east or west side: the middle strip falls away, and the central knockback has to land you on one of the two halves. During Arcadion Avalanche, move to the half he is not facing; if needed, take a tower knockback across to the surviving half. Then he throws the torn-off half onto the one that is left, and only the north or south part of it stays safe.",
             "cues": ["knockback", "push"],
-            "castActionIds": [46056, 46069],
+            "castActionIds": [46056, 46063, 46064, 46065, 46066, 46067, 46068, 46069, 46070],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -252,12 +350,120 @@
                   "say": "You get thrown away from the middle, and the middle strip falls. Too far out, you fly off the edge. At least two people go to each side."
                 },
                 {
-                  "casts": [46069],
+                  "casts": [46063, 46065, 46067, 46069],
                   "see": "He turns to face one half of the floor.",
                   "do": "Get to the half he is not facing.",
                   "say": "The half he faces gets torn off with everyone on it. The tower there throws you across. Then dodge the half he throws at you."
+                },
+                {
+                  "casts": [46064, 46070],
+                  "see": "He is about to throw the torn-off half.",
+                  "do": "Go to the north of your half.",
+                  "say": "He throws it onto the floor that is left, and only the north part stays safe."
+                },
+                {
+                  "casts": [46066, 46068],
+                  "see": "He is about to throw the torn-off half.",
+                  "do": "Go to the south of your half.",
+                  "say": "He throws it onto the floor that is left, and only the south part stays safe."
                 }
               ]
+            }
+          },
+          {
+            "id": "mammoth-meteor-fire-and-fury",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Majestic Meteor / Mammoth Meteor / Fire and Fury",
+            "command": "Go to a corner that has no meteor, and stay out of the cones",
+            "see": "Huge meteors are about to land in two opposite corners",
+            "detail": "It starts with Majestic Meteor: circles fall on players three times, and wide lines come in from portals at the edge. Then the huge meteors land. The closer you are to a meteor, the more it hurts. While the floor is split, each half has one corner with a meteor and one without. Sometimes The Tyrant also shoots two wide cones, one forward and one backward: together with the meteors while the floor is split, and about five seconds after them on the whole floor.",
+            "cues": ["proximity", "cleave"],
+            "castActionIds": [46057, 46058, 46059, 46060, 46071, 46072, 46073],
+            "castBar": {
+              "abilityName": "Mammoth Meteor",
+              "alternateAbilityNames": ["Fire and Fury", "Majestic Meteor", "Majestic Meteorain"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Meteors come down in two opposite corners.",
+              "do": "Go to a corner without a meteor.",
+              "say": "The closer you are, the more it hurts. On the split floor, each half has one safe corner. Wide cones can come with them or right after.",
+              "cases": [
+                {
+                  "casts": [46057, 46058],
+                  "see": "Circles fall on players, three times.",
+                  "do": "Keep moving out of the circles.",
+                  "say": "Look for the thin white lines from the edge too. A wide blast comes in along each of them, so end up between them."
+                },
+                {
+                  "casts": [46059],
+                  "see": "Thin white lines come in from portals.",
+                  "do": "Stand between the lines.",
+                  "say": "A wide blast comes in along each line. Huge meteors land in two opposite corners right after that."
+                },
+                {
+                  "casts": [46071, 46072, 46073],
+                  "see": "He gets ready to shoot two wide cones.",
+                  "do": "Get out of both cones.",
+                  "say": "One goes forward and one goes backward. If huge meteors are falling too, get to the corner of your half that has none."
+                }
+              ]
+            }
+          },
+          {
+            "id": "knockback-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Knockback towers",
+            "command": "Somebody in each tower, and fly to floor that stays",
+            "see": "Towers appear on both halves of the split floor",
+            "detail": "Every tower needs somebody. It throws you far away from its middle, so stand on the side that sends you along your own half or straight across to the other one. The second time there is only one tower on each half, and right after it he tears off the half he faces. Everyone on that half goes into its tower and flies across. Whoever takes the other tower stays on their own half.",
+            "cues": ["knockback"],
+            "castActionIds": [46061],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Towers appear on both halves of the floor.",
+              "do": "Take a tower, and aim for solid floor.",
+              "say": "It throws you far: along your half or straight across, never off the edge. If he turns to tear off your half, everyone on it goes in and flies across."
+            }
+          },
+          {
+            "id": "heartbreak-kick-tower",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Heartbreak Kick",
+            "command": "Everyone into the tower, and stay for all five hits",
+            "see": "One tower appears with a stack marker",
+            "detail": "The whole party shares five hits in a row. If nobody is in the tower, it explodes for huge damage to everyone. He does it twice in a row.",
+            "cues": ["stack"],
+            "castActionIds": [46079],
+            "castBar": {
+              "abilityName": "Heartbreak Kick",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One tower appears for the whole party.",
+              "do": "Everyone in the tower, and stay there.",
+              "say": "It hits five times, so don’t step out after the first one. If nobody is in it, the whole party gets hit very hard. He does it twice in a row."
             }
           }
         ]

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -125,6 +126,27 @@
               "see": "An arrow appears under you.",
               "do": "Turn so you land on safe floor.",
               "say": "It throws you half the arena that way, and that can be off the edge. Later a cone shoots out of you: aim it away from the others. No arrow? Spread out."
+            }
+          },
+          {
+            "id": "fourth-wall-fusion-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Fourth-wall Fusion",
+            "command": "Stack on the marked player, behind the dragon head",
+            "see": "A stack marker appears on one player while the arm stretches out",
+            "detail": "It goes off when that player’s Shared Grotesquerie runs out, at the same moment as Ravenous Reach. Share it behind the stretched-out head, not in front of it.",
+            "cues": ["stack", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stack on them, behind the dragon head.",
+              "say": "The marker and the bite from the stretched-out arm go off together. Everyone in the circle shares the hit, so meet behind the head."
             }
           },
           {

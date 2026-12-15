@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -76,7 +77,7 @@
             "mechanicName": "Laws of Wind",
             "command": "Light-party stack; leave twisters off the paths.",
             "see": "Laws of Wind casts and healers receive stack markers",
-            "detail": "Aeroquell leaves twisters that stay on the floor; don't touch them. Place the two stacks apart without closing the routes needed for chains, the double cleave, and the east/west knockback.",
+            "detail": "Aeroquell leaves twisters that stay on the floor; don't touch them. Place the two stacks apart without closing the routes needed for chains, the double cleave, and the east/west knockback. Then gather in the middle, where the chains are easiest to break.",
             "cues": ["stack", "knockback"],
             "castActionIds": [40995, 40997],
             "castBar": {
@@ -93,7 +94,28 @@
             "glance": {
               "see": "She casts Laws of Wind and both healers get marked.",
               "do": "Stand with your healer's group.",
-              "say": "Each group leaves a twister behind, and you still need the paths. Put them where your group agreed, then never touch one."
+              "say": "Each group leaves a twister behind. Put it where your group agreed and never touch it. Then meet in the middle, because chains come next."
+            }
+          },
+          {
+            "id": "missing-link-break-the-chains",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Missing Link",
+            "command": "Start in the middle, run apart until the chain breaks.",
+            "see": "A chain ties each player to another one, right as her hand goes up",
+            "detail": "Every damage dealer is chained to a tank or a healer. If the chain still holds after five seconds, it hurts every second, and each time you take more damage than before. Run apart before you dodge the two half-room hits and get ready for the push.",
+            "cues": ["sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "icy-veins", "wtfdig"]
+            },
+            "glance": {
+              "see": "A chain ties you to another player.",
+              "do": "Run apart until the chain breaks.",
+              "say": "It hurts more with every second. Damage dealers run northeast, tanks and healers southwest, all from the middle. Then dodge her two half-room hits."
             }
           },
           {
@@ -103,7 +125,7 @@
             "mechanicName": "Legitimate Force",
             "command": "Start opposite the raised hand, then cross after it.",
             "see": "One of Queen Eternal's hands raises first",
-            "detail": "The first raised hand determines the first half-room cleave; the opposite side follows immediately. During Wind, also finish on the side your Wind of Change knockback needs.",
+            "detail": "The first raised hand determines the first half-room cleave; the opposite side follows immediately. During Wind, break your chain first and finish on the side your Wind of Change knockback needs. During Earth, float between the two platforms to dodge both, then land at once for the towers. During Ice, it starts while you are on the outer islands: cross back to the middle island one at a time per bridge and dodge both hits there.",
             "cues": ["cleave", "sequence"],
             "castActionIds": [40990, 40992],
             "castBar": {
@@ -119,21 +141,74 @@
             "glance": {
               "see": "One of her hands goes up.",
               "do": "Go to the other side, then cross over.",
-              "say": "That half of the room gets hit first, and the other half three seconds later. In the wind part, the wind pushes you right after.",
+              "say": "Switch sides three seconds later. Wind: run apart first to break your chain. Earth: float in the middle. Ice: first go back to the middle island, one by one.",
               "cases": [
                 {
                   "casts": [40990],
                   "see": "One of her hands goes up.",
-                  "do": "Right side first, then left.",
-                  "say": "That is right and left when you face her. The second hit comes three seconds after the first."
+                  "do": "Facing her: right side first, then left.",
+                  "say": "Switch sides three seconds later. Wind: run apart first to break your chain. Earth: float in the middle. Ice: first go back to the middle island, one by one."
                 },
                 {
                   "casts": [40992],
                   "see": "One of her hands goes up.",
-                  "do": "Left side first, then right.",
-                  "say": "That is left and right when you face her. The second hit comes three seconds after the first."
+                  "do": "Facing her: left side first, then right.",
+                  "say": "Switch sides three seconds later. Wind: run apart first to break your chain. Earth: float in the middle. Ice: first go back to the middle island, one by one."
                 }
               ]
+            }
+          },
+          {
+            "id": "prosecution-of-war-swap",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Prosecution of War",
+            "command": "Swap tanks between the two hits.",
+            "see": "Prosecution of War casts on the tank she is attacking",
+            "detail": "Two hits about three seconds apart. The first one makes the next hit on the same tank far worse, so the other tank has to take the second, or the first uses an invulnerability.",
+            "cues": ["tankbuster"],
+            "castActionIds": [40970],
+            "castBar": {
+              "abilityName": "Prosecution of War",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "She casts Prosecution of War on a tank.",
+              "do": "Swap tanks before the second hit.",
+              "say": "It hits twice, three seconds apart, and the first hit makes the second one deadly. If you can’t swap, use your invulnerability.",
+              "job": "tank"
+            }
+          },
+          {
+            "id": "divide-and-conquer-lines-twice",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Divide and Conquer",
+            "command": "Fan out, then step out of the old lines.",
+            "see": "She aims a line at each player, one after the other",
+            "detail": "Each player gets a line from her, one after the other. When all have been hit, every line fires again at once in the same place, so leave gaps that you can step into.",
+            "cues": ["spread", "lane", "sequence"],
+            "castActionIds": [40983],
+            "castBar": {
+              "abilityName": "Divide and Conquer",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "She casts Divide and Conquer.",
+              "do": "Fan out, then step between the lines.",
+              "say": "Everyone gets a line of their own, one by one. Then all of them fire again in the same places, so step out of yours and into a gap."
             }
           },
           {
@@ -163,6 +238,53 @@
             }
           },
           {
+            "id": "gravitational-empire-jobs",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Gravitational Empire",
+            "command": "No marker: land and take a tower. Marker: stay away.",
+            "see": "Tethers, large circles and towers appear on both platforms",
+            "detail": "Two players get a cone from her through a tether, two get a large circle, and the other four each take one of the four towers with their feet on the ground. An empty tower blows up over the whole party. Cones and circles must not touch the people in the towers.",
+            "cues": ["spread", "cleave", "sequence"],
+            "castActionIds": [41003],
+            "castBar": {
+              "abilityName": "Gravitational Empire",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "icy-veins", "wtfdig"]
+            },
+            "glance": {
+              "see": "Two get a tie, two a circle, four get nothing.",
+              "do": "No mark on you? Land and take a tower.",
+              "say": "Float away with a circle or a tie: the tie is a cone from her at you. An empty tower blows up on everyone."
+            }
+          },
+          {
+            "id": "meteor-impact-two-sets",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Meteor Impact",
+            "command": "First meteor on your platform, second over the gap.",
+            "see": "A meteor marker over every player, twice in a row",
+            "detail": "Stay floating. Drop the first set on the platforms, four on each, well apart. Drop the second set off the platforms so it falls into the void. Some groups do it differently and let the tanks and melees drop both sets, two each, while the others float clear. Too many meteors on a platform, or two that overlap, wipe the party.",
+            "cues": ["spread", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "icy-veins", "wtfdig"]
+            },
+            "glance": {
+              "see": "A meteor marker over every player.",
+              "do": "First one on the floor, second off it.",
+              "say": "Float and spread out: meteors that overlap wipe the party, and so do too many on one platform. Some groups let tanks and melees drop both, so ask first."
+            }
+          },
+          {
             "id": "weighty-blow-line-of-sight",
             "type": "mechanic",
             "placement": "support",
@@ -187,6 +309,33 @@
               "see": "She casts Weighty Blow while meteors stand around.",
               "do": "Land, then hide behind a meteor.",
               "say": "The hit kills you if nothing is in its way. It comes four times and each one breaks a meteor, so move to the next together."
+            }
+          },
+          {
+            "id": "coronation-lasers-and-circles",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Coronation / Atomic Ray",
+            "command": "Shift your laser the agreed way, then stay far apart.",
+            "see": "Four lasers around the arena, two players tethered to each",
+            "detail": "Each laser is tied to two players, one for its left side and one for its right side. It follows them along the wall and fires a wide beam across the arena. One second later everyone is hit by a very large circle, so all eight have to be far apart: one in each corner and one in the middle of each wall. That only works when all four pairs shift the same way round, clockwise or counterclockwise, as the group agreed.",
+            "cues": ["lane", "spread"],
+            "castActionIds": [40979, 40981],
+            "castBar": {
+              "abilityName": "Coronation",
+              "followupAbilityNames": ["Atomic Ray"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "icy-veins", "wtfdig"]
+            },
+            "glance": {
+              "see": "Four lasers, and a tie from one of them to you.",
+              "do": "Shift your laser the agreed way round.",
+              "say": "It follows you and your partner, one on each side of it. All four shift the same way, until everyone has a corner or a wall middle. Huge circles come next."
             }
           },
           {
@@ -222,7 +371,7 @@
             "mechanicName": "Laws of Ice",
             "command": "Keep moving; cross each ice bridge alone.",
             "see": "Laws of Ice applies the Freezing Up timer",
-            "detail": "Move as the timer expires or Deep Freeze prevents the next mechanic. Each narrow bridge breaks when more than one player crosses it, so use them one at a time.",
+            "detail": "Move as the timer expires or Deep Freeze prevents the next mechanic. Each narrow bridge breaks when more than one player crosses it, so use them one at a time. The first time, everyone crosses to stretch an icicle tether. The second time, only the two players who take her tethers cross; the others stay in the middle and share the line.",
             "cues": ["sequence"],
             "castActionIds": [41013, 41014],
             "castBar": {
@@ -238,7 +387,54 @@
             "glance": {
               "see": "She casts Laws of Ice and you get a timer.",
               "do": "Keep moving until the timer is gone.",
-              "say": "If you stand still you freeze. Then cross the ice bridges one at a time: with two people on it, a bridge breaks."
+              "say": "If you stand still you freeze. A bridge breaks with two people on it. The second time, stay on the middle island unless you take one of her two ties."
+            }
+          },
+          {
+            "id": "rush-stretch-icicle-tethers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Rush",
+            "command": "Run to the far platform and stretch your tether.",
+            "see": "Icicles at the edge tether to one player each",
+            "detail": "Cross to the outer platform on the other side from your icicle. From an icicle in the south, also run to the north end of that platform. If the tether is still short when it fires, it knocks you back 20 yalms, which throws you off. The icicle also shoots a line at you, so keep others out of its way.",
+            "cues": ["lane", "knockback"],
+            "castActionIds": [41015, 41016],
+            "castBar": {
+              "abilityName": "Rush",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "An icicle is tied to you.",
+              "do": "Run to the platform far away from it.",
+              "say": "A short tie throws you off. Cross alone, because two people break a bridge. Is your icicle in the south? Then run to the north end. Nobody else in your line."
+            }
+          },
+          {
+            "id": "drear-rising-pass-the-tethers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Drear Rising",
+            "command": "Two take the tethers away, the others share the line.",
+            "see": "Two tethers to her and a line marker on one player, four times",
+            "detail": "Each tether ends in a very large circle on the player who holds it, so carry it far from the party. Everyone else shares the line. It happens four times, and whoever was hit by a circle can’t take the next one without an invulnerability: agree on who takes which set.",
+            "cues": ["spread", "line-stack", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki", "icy-veins", "wtfdig"]
+            },
+            "glance": {
+              "see": "Two players are tied to her, one gets a line.",
+              "do": "Ties go far out, others share the line.",
+              "say": "A tie ends in a huge circle. It comes four times, and the same person can’t take two without an invulnerability. Others can grab a tie from you."
             }
           },
           {
@@ -270,6 +466,73 @@
                 "healer": {
                   "do": "Get on the new floor, shield everyone.",
                   "say": "Clockwise brings the east platform, the other way the west one. A big hit on everyone comes first, then the circles."
+                }
+              }
+            }
+          },
+          {
+            "id": "tyrannys-grasp-back-half",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tyranny's Grasp",
+            "command": "Everyone to the back half; one tank in each tower.",
+            "see": "Tyranny's Grasp casts and the front half lights up",
+            "detail": "The front half of the arena is hit when the cast ends. Two towers for the tanks follow, about three seconds apart. One tank takes the first and the other tank the second.",
+            "roleNotes": {
+              "tank": "Take one tower each, not both."
+            },
+            "cues": ["cleave", "tankbuster"],
+            "castActionIds": [41045],
+            "castBar": {
+              "abilityName": "Tyranny's Grasp",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "She casts Tyranny’s Grasp.",
+              "do": "Go to the back half.",
+              "say": "The front half gets hit. Two towers come right after it, and those are only for the tanks, so stay out of them.",
+              "roles": {
+                "tank": {
+                  "do": "Back half, then one tower each.",
+                  "say": "They go off one after the other, about three seconds apart. One of you takes the first, the other one the second."
+                }
+              }
+            }
+          },
+          {
+            "id": "royal-banishment-share-the-line",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Royal Banishment",
+            "command": "Share the line until the eighth hit is over.",
+            "see": "Royal Banishment casts and a line points at one player",
+            "detail": "The whole party shares a line that hits eight times: seven quick hits, then a last one about three seconds later. It comes right after the hits of Dying Memory, so healers have to keep everyone up.",
+            "cues": ["line-stack", "sequence"],
+            "castActionIds": [41050],
+            "castBar": {
+              "abilityName": "Royal Banishment",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "She aims a line at one of you.",
+              "do": "Everyone into the line together.",
+              "say": "You share it, and it hits eight times. The last hit comes three seconds after the others, so don’t leave early.",
+              "roles": {
+                "healer": {
+                  "do": "Into the line, and keep healing.",
+                  "say": "You all share it, and it hits eight times, right after a row of hits on everyone. The last one comes three seconds after the others."
                 }
               }
             }
@@ -340,6 +603,20 @@
         "url": "https://github.com/mczub/wtfdig/tree/b857cb672fa62803f1ca5bba7b58986b34a387d6",
         "kind": "code",
         "revision": "b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "naurffxiv",
+        "title": "naurffxiv.com: The Minstrel's Ballad: Sphene's Burden",
+        "url": "https://naurffxiv.com/extreme/sphenes-burden/guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: The Minstrel's Ballad: Sphene's Burden",
+        "url": "https://game8.jp/ff14/641571",
+        "kind": "article",
         "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]

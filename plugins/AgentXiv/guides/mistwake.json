@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -49,7 +50,7 @@
             "mechanicName": "Bedeviling Light",
             "command": "Hide behind an intact rock",
             "see": "Bedeviling Light is casting after the lightning circles",
-            "detail": "Keep at least one rock alive: lightning that hits a rock destroys it. The gaze is often followed immediately by Earthquake, so heal and mitigate after taking cover.",
+            "detail": "Keep at least one rock alive: lightning that hits a rock destroys it. The gaze is often followed immediately by a big hit on everyone, so heal and mitigate after taking cover.",
             "cues": ["sequence", "raidwide"],
             "castActionIds": [43330],
             "castBar": {
@@ -94,6 +95,59 @@
               "do": "Spread out, away from the rocks.",
               "say": "Lightning breaks every rock it touches, and you need at least one left to hide behind."
             }
+          },
+          {
+            "id": "catoblepas-ray-of-lightning",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ray of Lightning",
+            "command": "Share the line, and point it away from the rocks.",
+            "see": "One player gets a line to share",
+            "detail": "The line breaks every rock it crosses, and the next Bedeviling Light needs at least one. The marked player picks an open direction, everyone else lines up between that player and the boss.",
+            "cues": ["line-stack"],
+            "castActionIds": [44825],
+            "castBar": {
+              "abilityName": "Ray of Lightning",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The boss aims a line at one player.",
+              "do": "Share the line, away from rocks.",
+              "say": "If it’s on you, stand where no rock is in the way, because the line breaks them. Everyone else gets into the line with you."
+            }
+          },
+          {
+            "id": "catoblepas-petribreath",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Petribreath",
+            "command": "Get out of the boss’s front.",
+            "see": "The boss turns to one player and casts Petribreath",
+            "detail": "A cone a third of a circle wide turns everyone in it to stone. Any damage while you are stone kills you. The floor shows the cone late.",
+            "cues": ["cleave"],
+            "castActionIds": [43335],
+            "castBar": {
+              "abilityName": "Petribreath",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The boss turns to a player and casts Petribreath.",
+              "do": "Get out from in front of it.",
+              "say": "It breathes a very wide cone. If it hits you, you turn to stone, and any damage after that kills you."
+            }
           }
         ]
       },
@@ -120,9 +174,9 @@
             "mechanicName": "Galloping Thunder",
             "command": "Dodge the first line, then use its cleared space",
             "see": "Several charge lanes appear through the poison bubbles",
-            "detail": "Each charge sets off the bubbles it crosses after a delay. Move into a bubble's cleared area after it explodes instead of waiting among untouched bubbles.",
+            "detail": "Each charge sets off the bubbles it crosses after a delay. Move into a bubble's cleared area after it explodes, unless a later line crosses it, instead of waiting among untouched bubbles. The big hit on everyone afterwards sets off every bubble that is left.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [45346, 45347, 45349],
+            "castActionIds": [45346, 45347, 45349, 45350, 45351],
             "castBar": {
               "abilityName": "Galloping Thunder",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
@@ -136,7 +190,21 @@
             "glance": {
               "see": "Lines appear one after another through bubbles.",
               "do": "Stay out of the first line.",
-              "say": "It charges along the lines in that order. Bubbles in its way turn red and blow up a moment later. Once they have, that spot is safe to stand in."
+              "say": "It charges along the lines in that order. Bubbles it crosses blow up a moment later. After that the spot is safe, unless a later line crosses it.",
+              "cases": [
+                {
+                  "casts": [45349],
+                  "see": "Bubbles turn red.",
+                  "do": "Get away from the red bubbles.",
+                  "say": "Each one blows up in a wide circle. Go where the bubbles are already gone, and stay off any line that it hasn’t charged along yet."
+                },
+                {
+                  "casts": [45350, 45351],
+                  "see": "The boss casts Thunder IV.",
+                  "do": "Go where no bubbles are left.",
+                  "say": "It’s a big hit on everyone, so heal up. It also sets off every bubble that is still there, and those blow up a few seconds later."
+                }
+              ]
             }
           },
           {
@@ -146,9 +214,9 @@
             "mechanicName": "Thunderclap Concerto",
             "command": "Stand in the gap with no lightning orb",
             "see": "Seven orbs surround Amdusias, leaving front or rear open",
-            "detail": "Later uses add personal circles; spread inside the open cone. The follow-up Thunder III is a three-hit stack, so stay grouped until all hits resolve.",
+            "detail": "Later uses add personal circles; spread inside the open cone.",
             "cues": ["sequence", "spread"],
-            "castActionIds": [45341, 45336, 45342, 45337],
+            "castActionIds": [45341, 45336, 45342, 45337, 45343],
             "castBar": {
               "abilityName": "Thunderclap Concerto",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
@@ -162,8 +230,14 @@
             "glance": {
               "see": "Orbs surround the boss, with one gap.",
               "do": "Stand in the gap.",
-              "say": "It hits everywhere else. If you get a circle too, spread out inside the gap. Thunder III is a stack marker that hits three times, so stay together.",
+              "say": "It hits everywhere else. If you get a circle too, spread out inside the gap.",
               "cases": [
+                {
+                  "casts": [45343],
+                  "see": "A circle appears on every player.",
+                  "do": "Spread out.",
+                  "say": "Stay inside the gap until the orbs have gone off. The circles hit a few seconds after that, so keep yours off everyone else."
+                },
                 {
                   "casts": [45336, 45337],
                   "see": "The boss gathers orbs, with the gap behind it.",
@@ -177,6 +251,32 @@
                   "say": "It hits everywhere else. If you get a circle too, spread out inside the gap."
                 }
               ]
+            }
+          },
+          {
+            "id": "amdusias-thunder-iii-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Thunder III",
+            "command": "Stack on the marked player and stay for all three hits.",
+            "see": "One player gets a marker to share",
+            "detail": "It hits three times in a row, about a second apart. Stay together until the last one.",
+            "cues": ["stack"],
+            "castActionIds": [45352, 45353],
+            "castBar": {
+              "abilityName": "Thunder III",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player gets a marker to share.",
+              "do": "Stack on the marked player.",
+              "say": "It hits three times in a row, so stay together until the last one."
             }
           }
         ]
@@ -204,12 +304,11 @@
             "mechanicName": "Fulgurous Fall",
             "command": "Stand right beside the line; the knockback pushes you outward",
             "see": "A cross-arena line appears with arrows pointing away",
-            "detail": "The arena edge becomes dangerous after Thunderspark. Avoid the line but stay close to it: the following knockback pushes you away from it, and only from close by do you stop before the edge; knockback immunity also works.",
+            "detail": "The arena edge becomes dangerous after the first hit on everyone. Avoid the line but stay close to it: the following knockback pushes you away from it, and only from close by do you stop before the edge; knockback immunity also works.",
             "cues": ["lane", "knockback"],
             "castActionIds": [45301, 45302, 47022],
             "castBar": {
               "abilityName": "Fulgurous Fall",
-              "followupAbilityNames": ["Electrifying Flight"],
               "sourceIds": ["thonky", "bossmod"]
             },
             "trust": {
@@ -231,7 +330,7 @@
             "mechanicName": "High Volts → Thundering Roar",
             "command": "Spread, then find a gap between every lightning line",
             "see": "Circles become orbs as the boss and orbs show line arrows",
-            "detail": "First resolve your circle without overlapping the party or ground circles. Then check the boss's line and each orb's line before moving into a gap.",
+            "detail": "First resolve your circle without overlapping the party or ground circles. Then check the boss's line, each orb's line and, if a storm circles outside the arena, its line too before moving into a gap.",
             "cues": ["spread", "lane"],
             "castActionIds": [45292, 45295, 45296, 45297, 45298],
             "castBar": {
@@ -260,7 +359,7 @@
                   "casts": [45295, 45296, 45297, 45298],
                   "see": "The boss and the orbs aim lines at the arena.",
                   "do": "Stand where no line goes.",
-                  "say": "The boss shoots from where it stands, and every orb shoots too. Look at all of them before you stop anywhere."
+                  "say": "The boss and every orb shoot. If a storm circles outside the arena, it shoots a line too. Look at all of them before you stop anywhere."
                 }
               ]
             }

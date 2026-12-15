@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -66,7 +67,79 @@
             "glance": {
               "see": "Purple lines join circles on the floor, one by one.",
               "do": "Stay right under her at every jump.",
-              "say": "Everything except a small circle around her gets hit, at every stop. Remember the order. After the last one, run away from her and spread out."
+              "say": "Everything except a small circle around her gets hit, at every stop. Remember the order. After the last one, run away from her and spread out.",
+              "cases": [
+                {
+                  "casts": [50203],
+                  "see": "She casts Localized Blizzard.",
+                  "do": "Run away from her.",
+                  "say": "This time everything close to her gets hit. Circles come on players right after, so run apart and not all the same way."
+                },
+                {
+                  "casts": [50204],
+                  "see": "Circles appear on some players.",
+                  "do": "Spread out.",
+                  "say": "Keep your circle off everyone else. If she is still casting her blizzard, stay away from her too."
+                }
+              ]
+            }
+          },
+          {
+            "id": "groundbreaking-quake-widest-gap",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Groundbreaking Quake",
+            "command": "Stand in the middle of the widest gap between the walls.",
+            "see": "Stone walls with steps rise in the north and south, then Shantotto casts Groundbreaking Quake",
+            "detail": "The two walls slam together in the middle of the arena. The steps leave one of the four lanes wide enough to stand in, and everybody in the others is crushed and stunned.",
+            "cues": ["lane"],
+            "castActionIds": [50195],
+            "castBar": {
+              "abilityName": "Groundbreaking Quake",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Stone walls with steps rise in the north and south.",
+              "do": "Stand in the middle of the widest gap.",
+              "say": "The walls slam together. Compare both walls lane by lane: only where the gap is widest, you don’t get crushed."
+            }
+          },
+          {
+            "id": "vidohunir-three-tanks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Vidohunir",
+            "command": "Tanks: share it, all three. Everyone else: stay away.",
+            "see": "One tank gets a marker that the tanks share",
+            "detail": "It is too much for one tank, so the tanks of all three alliances stand together.",
+            "cues": ["tankbuster", "stack"],
+            "castActionIds": [50213],
+            "castBar": {
+              "abilityName": "Vidohunir",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One tank gets a marker.",
+              "do": "Stay away from the marked tank.",
+              "say": "That hit is only for the three tanks.",
+              "roles": {
+                "tank": {
+                  "do": "Stack on the marked tank.",
+                  "say": "All three tanks share this one, no matter which alliance you are in."
+                }
+              }
             }
           },
           {
@@ -94,6 +167,32 @@
               "see": "An arrow and a countdown appear on you.",
               "do": "Get blown into a stone wall.",
               "say": "Line up so that a wall stops you, or you can fly off the edge. Then the walls slam together, so go where the gap is widest."
+            }
+          },
+          {
+            "id": "final-exam-share",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Final Exam / Stardust Specimen",
+            "command": "Stack on the marked healer and stay for every hit.",
+            "see": "A healer gets a marker to share",
+            "detail": "Final Exam hits three times in a row. Stardust Specimen, at the end of the falling meteors, hits once. Both need a group around the healer.",
+            "cues": ["stack"],
+            "castActionIds": [50210, 50185],
+            "castBar": {
+              "abilityName": "Final Exam",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A healer gets a marker to share.",
+              "do": "Stack on the marked healer.",
+              "say": "Final Exam hits three times in a row, so stay together until the last one."
             }
           }
         ]
@@ -143,6 +242,58 @@
             }
           },
           {
+            "id": "divine-arrow-run-with-the-beam",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Divine Arrow",
+            "command": "Get behind the beam, then run around with it.",
+            "see": "A blue target circles Alexander, then stops on one side",
+            "detail": "A beam as wide as a quarter of the room starts where the target stopped. It sweeps all the way around in the direction in which the target was moving, and it hits again and again. Meanwhile rings or crossing lines go off one after another, so step onto floor that has just been hit. Spread out when it ends.",
+            "cues": ["cleave", "sequence", "donut"],
+            "castActionIds": [50124, 50125],
+            "castBar": {
+              "abilityName": "Divine Arrow",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A target circles the boss and then stops.",
+              "do": "Get behind it, then run with the beam.",
+              "say": "A wide beam starts there and sweeps all the way around, the way the target was moving. Step onto rings or lines that have just gone off."
+            }
+          },
+          {
+            "id": "impartial-ruling-read-the-gauges",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Impartial Ruling",
+            "command": "Go to the side whose gauge fills last, then cross over.",
+            "see": "A gauge fills up on each side of Alexander",
+            "detail": "The half of the room with the faster gauge is hit first, and the other half three seconds later. The floor shows nothing at first.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [50144, 50145],
+            "castBar": {
+              "abilityName": "Impartial Ruling",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A gauge fills up on each side of the boss.",
+              "do": "Go to the side that fills up last.",
+              "say": "The whole half with the faster gauge gets hit. The other half follows three seconds later, so cross over right after the first hit."
+            }
+          },
+          {
             "id": "radiant-sacrament-step-into-first-columns",
             "type": "mechanic",
             "placement": "support",
@@ -166,6 +317,59 @@
               "see": "A grid appears and markers run across it.",
               "do": "Wait where it goes off last.",
               "say": "The markers show the order. Stand right beside the first squares that go off, and step onto them as soon as they have."
+            }
+          },
+          {
+            "id": "mega-holy-share",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mega Holy",
+            "command": "Stack on the marked healer for all three hits.",
+            "see": "A healer gets a marker to share",
+            "detail": "It hits three times in a row. Leaving after the first one puts the rest on fewer people.",
+            "cues": ["stack"],
+            "castActionIds": [50157],
+            "castBar": {
+              "abilityName": "Mega Holy",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "nowff14"]
+            },
+            "glance": {
+              "see": "A healer gets a marker to share.",
+              "do": "Stack on the marked healer.",
+              "say": "It hits three times in a row, so stay together until the last one."
+            }
+          },
+          {
+            "id": "electrify-second-pair-first",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Reinforcements / Electrify",
+            "command": "Wait at the second pair, then move to the first.",
+            "see": "Four machines stand near the corners and Alexander ties himself to two of them, then to the other two",
+            "detail": "The machines blow up in that order, each with a circle of 18 yalms that the floor shows for only a second. The second pair follows three seconds after the first.",
+            "cues": ["sequence"],
+            "castActionIds": [50154],
+            "castBar": {
+              "abilityName": "Reinforcements",
+              "followupAbilityNames": ["Electrify"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "nowff14"]
+            },
+            "glance": {
+              "see": "Lines tie two machines to the boss, then the other two.",
+              "do": "Wait at the second pair, then swap.",
+              "say": "The first two blow up with huge circles. Run to where they were as soon as they have, because the other two follow three seconds later."
             }
           }
         ]
@@ -229,6 +433,100 @@
             }
           },
           {
+            "id": "fleeting-eternity-where-the-orbs-end",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Fleeting Eternity / Earthbound Heaven",
+            "command": "Stay far from the puddles where the orbs end.",
+            "see": "Lines join the puddles and purple orbs start to move along them",
+            "detail": "The puddle at the end of an orb’s line goes off with a circle of 16 yalms. The circles show up late, so look at where the lines end. Later the puddles go off in pairs about three seconds apart, the shortest lines first.",
+            "cues": ["sequence"],
+            "castActionIds": [50318, 50319, 50333],
+            "castBar": {
+              "abilityName": "Fleeting Eternity",
+              "alternateAbilityNames": ["Earthbound Heaven"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Purple orbs move along lines between the puddles.",
+              "do": "Get away from where the orbs stop.",
+              "say": "Every puddle that an orb ends in blows up with a huge circle. Later they go off in pairs, shortest lines first, so keep moving away from the next ones."
+            }
+          },
+          {
+            "id": "wheel-and-bastion-out-or-in",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wheel of Impregnability / Bastion of Twilight",
+            "command": "Orange ring: get out. Green ring: stay in.",
+            "see": "An orange or a green ring closes in on a smaller ring around Promathia",
+            "detail": "It goes off when the two rings touch. Orange hits everything within 13 yalms of him, green everything outside the inner ring. Except for the first orange ring, another hit comes about the same time: the half in front of him, or cones and the half on his glowing side. Enemies called Link of Promathia may fire thin lines right after.",
+            "cues": ["donut", "cleave", "sequence"],
+            "castActionIds": [50321, 50322],
+            "castBar": {
+              "abilityName": "Wheel of Impregnability",
+              "alternateAbilityNames": ["Bastion of Twilight"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "An orange or green ring closes in on the boss.",
+              "do": "Orange: get out. Green: stay in.",
+              "say": "It goes off when the two rings touch. Orange hits the inside, green hits everything outside.",
+              "cases": [
+                {
+                  "casts": [50321],
+                  "see": "An orange ring closes in on the boss.",
+                  "do": "Get far away from the boss.",
+                  "say": "When the two rings touch, everything close to him gets hit. If a side of him glows green later, stay off that side too, and out of the cones."
+                },
+                {
+                  "casts": [50322],
+                  "see": "A green ring closes in on the boss.",
+                  "do": "Get close to the boss.",
+                  "say": "Everything outside the inner ring gets hit. He also hits the half in front of him, or cones and the half that glows green, so don’t stand there."
+                }
+              ]
+            }
+          },
+          {
+            "id": "malevolent-blessing-away-from-the-glow",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Malevolent Blessing",
+            "command": "Go to the side that doesn’t glow, between the cones.",
+            "see": "Cones appear around Promathia and one of his sides glows green",
+            "detail": "The whole half of the room on the glowing side is hit together with the cones. Later a ring closes in at the same time: with an orange one also get far out, with a green one stay close to him.",
+            "cues": ["cleave"],
+            "castActionIds": [50326, 50327],
+            "castBar": {
+              "abilityName": "Malevolent Blessing",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Cones on the floor, and one side of the boss glows green.",
+              "do": "Go to the side that doesn’t glow.",
+              "say": "That whole half gets hit, so find a gap between the cones on the other side. If a ring is closing in too: orange means far out, green means close in."
+            }
+          },
+          {
             "id": "infernal-deliverance-fill-each-tower-then-leave",
             "type": "mechanic",
             "placement": "support",
@@ -251,7 +549,15 @@
             "glance": {
               "see": "Three towers appear over the puddles.",
               "do": "Share a tower, then run out.",
-              "say": "Split up over all three. They blow up right afterwards, and the puddle slows you down, so leave at once."
+              "say": "Split up over all three. They blow up right afterwards, and the puddle slows you down, so leave at once.",
+              "cases": [
+                {
+                  "casts": [50565],
+                  "see": "The puddles under the towers are about to blow up.",
+                  "do": "Run out of the puddle.",
+                  "say": "They hit a wider circle than the towers did, and the puddle slows you down. Go at once."
+                }
+              ]
             }
           }
         ]
@@ -305,11 +611,12 @@
             "mechanicName": "Cataclysmic Vortex",
             "command": "Obey the symbol: stop, move, look away, or look.",
             "see": "A timed pause, play, gaze, or question-mark gaze marker appears",
-            "detail": "Pause means stop moving and acting; play means keep moving; gaze means look away; a question-mark gaze means face the boss. A failure reduces HP to 1.",
+            "detail": "Pause means stop moving and acting; play means keep moving; gaze means look away; a question-mark gaze means face the boss. A failure reduces HP to 1. Hollow King does the same in Cataclysmic Blade, together with two cones: get out of the cones first.",
             "cues": ["sequence"],
-            "castActionIds": [49121, 49123],
+            "castActionIds": [49121, 49123, 49161, 49162],
             "castBar": {
               "abilityName": "Cataclysmic Vortex",
+              "alternateAbilityNames": ["Cataclysmic Blade"],
               "sourceIds": ["icy-veins"]
             },
             "trust": {
@@ -322,7 +629,15 @@
               "deadly": true,
               "see": "A sign appears over your head.",
               "do": "Do what your sign says.",
-              "say": "Pause: do nothing at all. Play: keep moving. Eye: look away from the boss. Eye with a question mark: look at it. A mistake leaves you with 1 HP."
+              "say": "Pause: do nothing at all. Play: keep moving. Eye: look away from the boss. Eye with a question mark: look at it. A mistake leaves you with 1 HP.",
+              "cases": [
+                {
+                  "casts": [49161, 49162],
+                  "see": "A sign over your head, and two cones from the boss.",
+                  "do": "Leave the cones, then obey your sign.",
+                  "say": "Pause: do nothing. Play: keep moving. Eye: look away from the boss. Eye with a question mark: look at it. A mistake leaves you with 1 HP."
+                }
+              ]
             }
           },
           {
@@ -332,12 +647,12 @@
             "mechanicName": "Cosmic Breath / Cosmic Tail",
             "command": "Drop for Breath; take the lift for Tail.",
             "see": "Cosmic Breath or Cosmic Tail appears on Shinryu's cast bar",
-            "detail": "Breath strikes the upper platform, while Tail strikes the lower one. Use the hole to drop and the portal device to return; retarget the boss after changing floors.",
+            "detail": "Breath strikes the upper platform, while Tail strikes the lower one. Use the hole to drop and the portal device to return; retarget the boss after changing floors. Atomic Tail also hits the lower one.",
             "cues": ["sequence"],
-            "castActionIds": [49105, 49106, 49107, 49108, 49109, 49110],
+            "castActionIds": [49105, 49106, 49107, 49108, 49109, 49110, 49128, 49129, 49130],
             "castBar": {
               "abilityName": "Cosmic Breath",
-              "alternateAbilityNames": ["Cosmic Tail"],
+              "alternateAbilityNames": ["Cosmic Tail", "Atomic Tail"],
               "sourceIds": ["icy-veins", "nowff14"]
             },
             "trust": {
@@ -362,8 +677,41 @@
                   "see": "The boss casts Cosmic Tail.",
                   "do": "Take the portal up.",
                   "say": "It hits the whole lower floor. Target the boss again once you are up."
+                },
+                {
+                  "casts": [49128, 49129, 49130],
+                  "see": "The boss casts Atomic Tail.",
+                  "do": "Take the portal up.",
+                  "say": "It hits the whole lower floor, and that floor is gone afterwards."
                 }
               ]
+            }
+          },
+          {
+            "id": "twilight-nebula-match-your-colour",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Cloak of Twilight / Twilight Nebula",
+            "command": "Be on the floor that has your colour.",
+            "see": "You get a yellow or a purple glow, and the two floors take the same colours",
+            "detail": "Yellow is light and belongs to the upper floor, purple is dark and belongs to the lower one. The second time Cosmic Breath or Cosmic Tail comes in between, so dodge that first and then go to your floor.",
+            "cues": ["sequence"],
+            "castActionIds": [49111, 49113],
+            "castBar": {
+              "abilityName": "Cloak of Twilight",
+              "followupAbilityNames": ["Twilight Nebula"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "You glow yellow or purple, and so do the floors.",
+              "do": "Go to the floor with your colour.",
+              "say": "Yellow is upstairs, purple is downstairs. The other floor blows up under you. If Cosmic Breath or Tail comes first, dodge that and then go to your floor."
             }
           },
           {
@@ -386,6 +734,113 @@
               "see": "Eight towers appear at the front.",
               "do": "Stand in a tower that is empty.",
               "say": "Every tower needs somebody. If you came out of one with a debuff, leave the next ones to people who don’t have it."
+            }
+          },
+          {
+            "id": "swordscross-one-corner",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Left / Right Swordscross",
+            "command": "Go to the front corner that the cast names.",
+            "see": "Hollow King casts Left Swordscross or Right Swordscross",
+            "detail": "Two huge cuts hit most of the arena and show up late. Only one corner next to the boss stays safe: northwest for Left, northeast for Right.",
+            "cues": ["cleave"],
+            "castActionIds": [49151, 49152],
+            "castBar": {
+              "abilityName": "Left Swordscross",
+              "alternateAbilityNames": ["Right Swordscross"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The boss casts Left or Right Swordscross.",
+              "do": "Go to the front corner that it names.",
+              "say": "Two huge cuts hit everything else. Left means northwest, Right means northeast.",
+              "cases": [
+                {
+                  "casts": [49152],
+                  "see": "The boss casts Left Swordscross.",
+                  "do": "Go to the northwest corner.",
+                  "say": "That is the front left corner when you look at the boss. Two huge cuts hit everything else."
+                },
+                {
+                  "casts": [49151],
+                  "see": "The boss casts Right Swordscross.",
+                  "do": "Go to the northeast corner.",
+                  "say": "That is the front right corner when you look at the boss. Two huge cuts hit everything else."
+                }
+              ]
+            }
+          },
+          {
+            "id": "twin-blaze-ring-side",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Twin Blaze",
+            "command": "Get close to the boss on the side of the ring sign.",
+            "see": "A circle sign appears at one head and a ring sign at the other",
+            "detail": "The half with the circle is hit up close. The half with the ring is hit everywhere except close to the boss, so that is where you stand.",
+            "cues": ["cleave", "donut"],
+            "castActionIds": [49157, 49158],
+            "castBar": {
+              "abilityName": "Twin Blaze",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A circle sign at one head, a ring sign at the other.",
+              "do": "Go close to the boss, on the ring side.",
+              "say": "The half with the ring gets hit everywhere except right at the boss. The half with the circle gets hit up close.",
+              "cases": [
+                {
+                  "casts": [49157],
+                  "see": "The ring sign is on the left.",
+                  "do": "Go close to the boss, on the left.",
+                  "say": "The half with the ring gets hit everywhere except right at the boss. The half with the circle gets hit up close."
+                },
+                {
+                  "casts": [49158],
+                  "see": "The ring sign is on the right.",
+                  "do": "Go close to the boss, on the right.",
+                  "say": "The half with the ring gets hit everywhere except right at the boss. The half with the circle gets hit up close."
+                }
+              ]
+            }
+          },
+          {
+            "id": "super-nova-share",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Super Nova",
+            "command": "Stack on the marked player for all three hits.",
+            "see": "One player gets a marker to share",
+            "detail": "It hits three times in a row. Leaving after the first one puts the rest on fewer people.",
+            "cues": ["stack"],
+            "castActionIds": [49182],
+            "castBar": {
+              "abilityName": "Super Nova",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player gets a marker to share.",
+              "do": "Stack on the marked player.",
+              "say": "It hits three times in a row, so stay together until the last one."
             }
           }
         ]

@@ -194,7 +194,8 @@
               "see": "Three stone pillars rise, and he cuts them.",
               "do": "Stand where no pillar will fall.",
               "say": "Each one falls toward the lower side of its cut, and the floor doesn’t show it. It comes three times in a row, so look again each time."
-            }
+            },
+            "castActionIds": [43316, 43317, 43315]
           },
           {
             "id": "tracking-tremors-five-hits",

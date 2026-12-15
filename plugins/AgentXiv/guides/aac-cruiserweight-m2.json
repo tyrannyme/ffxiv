@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -61,6 +62,32 @@
               "see": "She draws a bomb, a winged bomb, an arrow or a target.",
               "do": "Look at what she drew, then move.",
               "say": "Bombs blow up where they land. Winged ones jump forward first, so stay where they started. Arrows fly straight, or all at the target if she drew one."
+            }
+          },
+          {
+            "id": "pudding-party-share",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Pudding Party",
+            "command": "Stack on the marked player and stay for every hit.",
+            "see": "One player gets a marker to share",
+            "detail": "It hits the same player five times in a row, and six times later in the fight. Leaving early puts the remaining hits on fewer people.",
+            "cues": ["stack"],
+            "castActionIds": [42605],
+            "castBar": {
+              "abilityName": "Pudding Party",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "One player gets a marker to share.",
+              "do": "Stack on the marked player.",
+              "say": "It hits five times in a row, and six times later in the fight. Stay together until the last hit."
             }
           },
           {

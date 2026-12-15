@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -94,10 +95,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Vamp Stomp",
-            "command": "Move through the bats' exploding circles in their shown order.",
+            "command": "Get out of the middle, then dodge the bats where they end up",
             "see": "A central circle and bats appear around the arena",
-            "detail": "After the central hit, its expanding ring triggers bat circles in waves: middle bats first, then the next group, then the outside. Use each cleared area for the next wave.",
+            "detail": "After the central hit, its expanding ring triggers bat circles in waves: middle bats first, then the next group, then the outside. They keep flying, about a quarter circle around the middle, before they explode. So a spot that looks clear at the start can still get hit.",
             "cues": ["sequence"],
+            "castActionIds": [45898, 45899, 45901],
             "castBar": {
               "abilityName": "Vamp Stomp",
               "sourceIds": ["icy-veins", "ffxiv-wiki"]
@@ -110,19 +112,129 @@
             },
             "glance": {
               "see": "A circle in the middle, with bats around it.",
-              "do": "Get out, and away from the bats.",
-              "say": "A ring spreads from the middle and sets the bats off: the inner ones first, then the next, then the outer ones. When the outer ones go, be in the middle."
+              "do": "Get out, and watch where the bats fly.",
+              "say": "They fly about a quarter circle before they blow up: the inner ones first, then the next, then the outer ones. For the outer ones, be in the middle.",
+              "cases": [
+                {
+                  "casts": [45901],
+                  "see": "The bats blow up, one ring after another.",
+                  "do": "Dodge the bats, then go to the middle.",
+                  "say": "The inner ones go first, then the next, then the outer ones. The others are still flying, so look where they will end up."
+                }
+              ]
+            }
+          },
+          {
+            "id": "hardcore-tank-circles",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hardcore",
+            "command": "Tanks: take your circle far away from everyone",
+            "see": "Circles appear on both tanks",
+            "detail": "Both tanks take a strong hit with a circle around them. The first circles are small. After her second Crowd Kill they reach 15 yalms and can hit half the party.",
+            "cues": ["tankbuster"],
+            "castActionIds": [45914, 45915, 45916],
+            "castBar": {
+              "abilityName": "Hardcore",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "ffxiv-wiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Circles appear on both tanks.",
+              "do": "Stay away from the tanks.",
+              "say": "Both tanks take a hard hit. Later in the fight the circles are huge, so give them a lot of room.",
+              "roles": {
+                "tank": {
+                  "do": "Take your circle away from everyone.",
+                  "say": "It hits hard, so use a cooldown. Later the circle is huge: go far away from the party, and from the other tank too."
+                }
+              }
+            }
+          },
+          {
+            "id": "sadistic-screech-middle-columns",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sadistic Screech",
+            "command": "Get onto the two middle columns before the cast ends",
+            "see": "Vamp Fatale casts Sadistic Screech while the floor is whole",
+            "detail": "The outer columns on the left and right break away and leave a floor half as wide. Falling off kills. Everyone takes a hit as well. The same cast later brings the whole floor back.",
+            "cues": ["raidwide"],
+            "castActionIds": [45875],
+            "castBar": {
+              "abilityName": "Sadistic Screech",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "ffxiv-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She casts Sadistic Screech on the whole floor.",
+              "do": "Get onto the two middle columns.",
+              "say": "The left and right columns break off, and falling kills you. Everyone takes a hit too. If the floor is narrow already, this cast brings it back."
+            }
+          },
+          {
+            "id": "flaying-fry-penetrating-pitch",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Flaying Fry / Penetrating Pitch",
+            "command": "Flaying Fry: spread. Penetrating Pitch: a group at each healer",
+            "see": "Markers appear on the party while Coffinmaker moves up",
+            "detail": "Flaying Fry puts a circle on everyone. Penetrating Pitch puts a stack marker on each healer, so split up, and let nobody stand in both. The first time, Coffinmaker takes another row at the same moment.",
+            "cues": ["spread", "stack"],
+            "castActionIds": [45922, 45923, 45924, 45925],
+            "castBar": {
+              "abilityName": "Flaying Fry",
+              "alternateAbilityNames": ["Penetrating Pitch"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "ffxiv-wiki"]
+            },
+            "glance": {
+              "see": "Markers appear on the party.",
+              "do": "Look which marker it is.",
+              "say": "Circles on everyone: spread out. Markers on the two healers: make two groups. Stay off the row that Coffinmaker takes next.",
+              "cases": [
+                {
+                  "casts": [45922, 45923],
+                  "see": "A circle appears on everyone.",
+                  "do": "Spread out.",
+                  "say": "Coffinmaker moves up one row at the same moment, so spread out on the floor that is left after that."
+                },
+                {
+                  "casts": [45924, 45925],
+                  "see": "A stack marker appears on each healer.",
+                  "do": "Make two groups, one at each healer.",
+                  "say": "Keep the groups apart, so nobody stands in both circles. If Coffinmaker is there, stay off the row it takes next."
+                }
+              ]
             }
           },
           {
             "id": "aetherletting-spread-cross",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Aetherletting",
+            "mechanicName": "Finale Fatale / Aetherletting",
             "command": "Spread your marker away from others, then dodge the marked cross.",
             "see": "Four players receive spread markers amid circle telegraphs",
-            "detail": "The spread hits leave glowing patches that later fire either a + or X line pattern. Place them apart without standing in a circle, then read the cracks and move clear.",
+            "detail": "The spread hits leave glowing patches that later fire either a + or X line pattern. Place them apart without standing in a circle, then read the cracks and move clear. All of this happens on a smaller floor: with Finale Fatale the edge turns dangerous, and only a circle of 20 yalms around the middle stays safe until the end of this part.",
             "cues": ["spread", "sequence"],
+            "castActionIds": [45888, 45889, 45895, 45896, 45897],
             "castBar": {
               "abilityName": "Aetherletting",
               "sourceIds": ["icy-veins", "ffxiv-wiki"]
@@ -136,7 +248,41 @@
             "glance": {
               "see": "Circles appear on four players.",
               "do": "Spread out, then leave the cracks.",
-              "say": "Every circle leaves a glowing patch, and lines burst out of it in a + or an X. Look where the cracks point, and stay out of the dark red circles."
+              "say": "Every circle leaves a glowing patch, and lines burst out of it in a + or an X. Look where the cracks point, and stay out of the dark red circles.",
+              "cases": [
+                {
+                  "casts": [45888, 45889],
+                  "see": "She casts Finale Fatale.",
+                  "do": "Get out of the corners.",
+                  "say": "Everyone takes a hit, and the edge turns dangerous. Only a big circle around the middle stays safe, until she casts Insatiable Thirst."
+                }
+              ]
+            }
+          },
+          {
+            "id": "brutal-rain-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Brutal Rain",
+            "command": "Stack on the marked player and stay for every hit",
+            "see": "A stack marker appears on one player",
+            "detail": "Everyone in the circle shares the damage. It hits four times in a row, and five times once she has used Crowd Kill twice.",
+            "cues": ["stack"],
+            "castActionIds": [45917],
+            "castBar": {
+              "abilityName": "Brutal Rain",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "ffxiv-wiki"]
+            },
+            "glance": {
+              "see": "A stack marker appears on one player.",
+              "do": "Stack on them and stay there.",
+              "say": "It hits four times in a row, later five times. Everyone in the circle shares it, so don’t walk out after the first hit."
             }
           },
           {

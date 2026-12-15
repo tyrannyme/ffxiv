@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -65,6 +66,41 @@
               "see": "Bright circles, high and low, in front of the train.",
               "do": "Get out of the lanes that fire.",
               "say": "Low circles hit the floor, high ones hit the platforms. On the third car the whole floor is hit: go up, on the side without a high circle."
+            }
+          },
+          {
+            "id": "lightning-burst-both-tanks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Lightning Burst",
+            "command": "Tanks apart; everyone else away from both.",
+            "see": "Lightning Burst casts and both tanks get a marker",
+            "detail": "Both tanks are hit at once, each with a circle around them. Two tanks close together take both hits, and anyone standing with them is hit too.",
+            "roleNotes": {
+              "tank": "Stand apart from the other tank and from the party."
+            },
+            "cues": ["tankbuster", "spread"],
+            "castActionIds": [45660],
+            "castBar": {
+              "abilityName": "Lightning Burst",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "nowff14-blogspot"]
+            },
+            "glance": {
+              "see": "Both tanks get a marker.",
+              "do": "Stay away from both tanks.",
+              "say": "Each tank gets a hard hit with a circle around it. If you stand with them, you get hit too.",
+              "roles": {
+                "tank": {
+                  "do": "Move apart, away from the party.",
+                  "say": "You both get hit, each with a circle around you. If you stand together, you each take both."
+                }
+              }
             }
           },
           {

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -191,6 +192,32 @@
               "see": "The puppets lift up and circle the arena.",
               "do": "Find your gap before they stop.",
               "say": "Where they stop, big ones fire a long cone and small ones blow up around themselves. Then everyone gets a circle, so spread out."
+            }
+          },
+          {
+            "id": "void-dark-get-behind",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Void Dark",
+            "command": "Get behind Malphas.",
+            "see": "Malphas turns to one player and casts Void Dark",
+            "detail": "He hits the whole half of the room in front of him, and the floor shows it late. It comes back all fight long, also right after Puppet Pair.",
+            "cues": ["cleave"],
+            "castActionIds": [50313],
+            "castBar": {
+              "abilityName": "Void Dark",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "nowff14-blogspot", "thonky"]
+            },
+            "glance": {
+              "see": "Malphas turns to one of you and casts Void Dark.",
+              "do": "Get behind him.",
+              "say": "He hits the whole half of the room in front of him. The floor shows it late, so move as soon as you see the cast."
             }
           },
           {

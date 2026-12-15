@@ -197,7 +197,7 @@
             "mechanicName": "Ghostly Guise wards",
             "command": "Use a panel to match your form to the ward.",
             "see": "Ghost panels light up before Ghostduster or Fleshbuster",
-            "detail": "A panel toggles Ghostly Guise. Be living for Ghostduster, which kills spirits, and be a ghost for Fleshbuster, which kills the living. Re-check your buff immediately before each ward resolves.",
+            "detail": "A panel toggles Ghostly Guise. Be living for Ghostduster, which kills spirits, and be a ghost for Fleshbuster, which kills the living. Ghostduster also puts a circle on everyone, so spread out. Re-check your buff immediately before each ward resolves.",
             "cues": ["sequence"],
             "trust": {
               "facts": "corroborated",
@@ -209,7 +209,27 @@
               "deadly": true,
               "see": "The boss casts Ghostduster or Fleshbuster.",
               "do": "Duster: be alive. Buster: be a ghost.",
-              "say": "The wrong form kills you at once. Step on a glowing ghost panel to change, and check your buff before the cast ends."
+              "say": "The wrong form kills you at once. Step on a glowing ghost panel to change, and check your buff before the cast ends.",
+              "cases": [
+                {
+                  "casts": [37145, 37146],
+                  "see": "He casts Ghostduster.",
+                  "do": "Be alive, not a ghost, and spread out.",
+                  "say": "It kills ghosts at once. Step on a glowing panel if you are one. Everyone gets a circle too, so keep away from the others."
+                },
+                {
+                  "casts": [37148],
+                  "see": "He casts Fleshbuster.",
+                  "do": "Be a ghost.",
+                  "say": "It kills everyone who is alive. Step on a glowing ghost panel, and check your buff before the cast ends."
+                }
+              ]
+            },
+            "castActionIds": [37145, 37146, 37148],
+            "castBar": {
+              "abilityName": "Ghostduster",
+              "alternateAbilityNames": ["Fleshbuster"],
+              "sourceIds": ["bossmod"]
             }
           },
           {

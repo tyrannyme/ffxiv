@@ -312,15 +312,20 @@
               "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
             },
             "glance": {
-              "see": "A stack mark appears while both tanks are marked.",
-              "do": "Four stack, the others stay away.",
-              "say": "Look at your debuffs. With Forked Lightning you go and stand alone. Everyone else who isn’t a tank shares the stack.",
+              "see": "Both tanks are marked for three hits.",
+              "do": "Keep away from the tanks.",
+              "say": "If a stack mark shows up too: with Forked Lightning you go and stand alone, and everyone else who isn’t a tank shares the stack.",
               "roles": {
                 "tank": {
                   "do": "Get away from everyone.",
                   "say": "You get three heavy hits with a big circle around you. Stay away from the stack and from the other tank."
                 }
               }
+            },
+            "castActionIds": [35715],
+            "castBar": {
+              "abilityName": "Dark Matter",
+              "sourceIds": ["bossmod"]
             }
           },
           {
