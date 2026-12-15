@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -57,6 +58,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "tavern", "nyacchi", "bossmod"]
+            },
+            "glance": {
+              "see": "Hedetet casts Shardfall.",
+              "do": "Hide behind a crystal.",
+              "say": "The crystal has to be between you and him. It blows up soon after, and the next attack is only safe right under him, so run in at once.",
+              "cases": [
+                {
+                  "casts": [12690],
+                  "see": "Hedetet casts Dissonance.",
+                  "do": "Run right under him.",
+                  "say": "Everything gets hit except the small spot under him, about 5 yalms around his middle. A hit also makes you take more damage."
+                }
+              ]
             }
           },
           {
@@ -67,13 +81,44 @@
             "command": "If marked, hide behind a crystal",
             "see": "A player receives the Hailfire target marker",
             "detail": "Use an intact crystal as line of sight. Crystals are also needed for Shardfall, so do not destroy one with a marked Shardstrike circle.",
-            "cues": ["line-stack"],
-            "castActionIds": [12692, 12693, 12697],
+            "cues": ["lane"],
+            "castActionIds": [12692],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["tavern", "nyacchi", "bossmod"]
+            },
+            "glance": {
+              "see": "A red marker appears over a player.",
+              "do": "Marked? Hide behind a crystal.",
+              "say": "He shoots a line at you, and the crystal takes it. Then step away from that crystal, because it blows up. Everyone else stays out of the line."
+            }
+          },
+          {
+            "id": "hedetet-shardstrike",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shardstrike",
+            "command": "Spread, and keep your circle off the crystals.",
+            "see": "Every player receives a circle marker",
+            "detail": "The circles reach 5 yalms. A crystal that gets hit blows up and is gone, and Shardfall comes next and needs the crystals for cover.",
+            "cues": ["spread"],
+            "castActionIds": [12693],
+            "castBar": {
+              "abilityName": "Shardstrike",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Everyone gets a circle.",
+              "do": "Spread out, away from the crystals.",
+              "say": "A crystal that gets hit blows up, and you need one to hide behind a few seconds later."
             }
           }
         ]
@@ -109,6 +154,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "nyacchi", "bossmod"]
+            },
+            "glance": {
+              "see": "He leaves, and drones line up at one side.",
+              "do": "Take the lane of the one without lights.",
+              "say": "All the others race through their lanes. A hit does huge damage and throws you into the fire at the side.",
+              "cases": [
+                {
+                  "casts": [11640],
+                  "see": "Big saw blades drop at the edges.",
+                  "do": "Stand where no blade is facing.",
+                  "say": "They shoot straight across after six seconds, and nothing marks their lines. Later they come together with the drones."
+                }
+              ]
             }
           },
           {
@@ -126,6 +184,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "bossmod"]
+            },
+            "glance": {
+              "see": "A red marker appears over a player.",
+              "do": "Marked? Go to the edge, then leave.",
+              "say": "A puddle drops on you that slows everyone who stands in it. Keep the middle free for the drones, and stay out of the fire at the sides."
             }
           }
         ]
@@ -147,6 +210,32 @@
         },
         "cards": [
           {
+            "id": "mist-dragon-fog-plume",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Fog Plume",
+            "command": "Leave the star, then stand between its points.",
+            "see": "A star-shaped marker appears on the floor",
+            "detail": "The star blows up first. Then lines shoot across the floor the way its points show. A hit freezes the player in a block of ice that the others have to break. Later two stars come at once.",
+            "cues": ["sequence"],
+            "castActionIds": [12612, 12613, 12614],
+            "castBar": {
+              "abilityName": "Fog Plume",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A star appears on the floor.",
+              "do": "Get out, between two of its points.",
+              "say": "The star blows up, then lines shoot out the way its points show. A hit freezes you in ice, and the others have to break it. Later there are two."
+            }
+          },
+          {
             "id": "mist-dragon-vaporize",
             "type": "lead",
             "placement": "lead",
@@ -161,6 +250,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "nyacchi", "bossmod"]
+            },
+            "glance": {
+              "see": "The dragon turns to mist, and three enemies appear.",
+              "do": "Kill the three. Don’t hit the mist.",
+              "say": "If you attack the mist, it freezes you in ice. The fog in the middle grows until all three are dead, and it hits hard when it bursts."
             }
           },
           {
@@ -178,6 +272,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "nyacchi", "bossmod"]
+            },
+            "glance": {
+              "see": "Thick fog covers the room and the dragon is gone.",
+              "do": "Run along the edge and look for him.",
+              "say": "He flies across the room twice in a wide line. You see the line only up close, so step aside at once. A hit freezes you in ice."
             }
           },
           {
@@ -195,6 +294,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A marker shows where the dragon comes down.",
+              "do": "Get far away from the marker.",
+              "say": "It hurts much more up close. If someone is stuck in ice, break it quickly on the way."
             }
           }
         ]
@@ -204,9 +308,10 @@
       {
         "id": "cgwiki",
         "title": "The Burn",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Burn",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Burn?oldid=1599391",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599391"
       },
       {
         "id": "tavern",
@@ -229,16 +334,32 @@
         "title": "The Burn",
         "url": "https://ffxiv.gamerescape.com/wiki/The_Burn",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Burn modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Stormblood/Dungeon/D13TheBurn",
+        "title": "BossMod: The Burn",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Dungeon/D13TheBurn",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Burn",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/dungeon/the_burn.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cavendishquests-wordpress",
+        "title": "cavendishquests.wordpress.com: The Burn",
+        "url": "https://cavendishquests.wordpress.com/instances/dungeons/stormblood-endgame-dungeons/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

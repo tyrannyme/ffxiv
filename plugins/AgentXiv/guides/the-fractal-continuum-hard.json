@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -40,7 +41,7 @@
             "severity": "important",
             "command": "Interrupt the Chimera's Voice casts.",
             "see": "A Servomechanical or Proto-chimera casts a Voice",
-            "detail": "Before Motherbit, interrupt The Dragon's Voice (donut, Paralysis). After the Ultima Warrior, interrupt The Ram's Voice (point-blank, Frostbite); stay clear of the instant Lion's Breath cleave.",
+            "detail": "Before Motherbit, interrupt The Dragon's Voice (donut, Paralysis) and The Ram's Voice (point-blank, Frostbite). After the Ultima Warrior, interrupt The Ram's Voice; stay clear of the instant Lion's Breath cleave.",
             "cues": ["donut", "cleave"],
             "castBar": {
               "abilityName": "the Dragon's Voice",
@@ -52,6 +53,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "xivapi-actions"]
+            },
+            "glance": {
+              "see": "A chimera casts a Voice.",
+              "do": "Interrupt it.",
+              "say": "Too late? The Dragon’s Voice is a ring that paralyses, so stay close. The Ram’s Voice hits close around it and freezes you, so run out."
             }
           }
         ]
@@ -81,16 +87,22 @@
             "see": "Motherbit and the lined-up Bits tether and face one direction",
             "detail": "After Electrochemical Transfer's even pattern, start near center and identify the direction the Bits face. Cross to the safe half before the brown line forms: it becomes a damaging, knockback barrier.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [10149],
             "castBar": {
               "abilityName": "Citadel Buster",
               "sourceIds": ["cgwiki", "pocket-guide", "xivapi-actions"]
             },
-            "castActionIds": [10149],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "xivapi-actions"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The small machines stand in one line across the room.",
+              "do": "Get behind them, quickly.",
+              "say": "They blast the whole half they face. About three seconds in, their line turns into a wall that hurts and throws you back, so cross before that."
             }
           },
           {
@@ -102,11 +114,21 @@
             "see": "A large circle targets a player and leaves a black puddle",
             "detail": "The puddle pulls nearby players in. Detonating it deals heavy damage and Heavy, which makes the following movement checks harder.",
             "cues": ["proximity"],
+            "castActionIds": [10150],
+            "castBar": {
+              "abilityName": "Allagan Gravity",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "pocket-guide"]
+            },
+            "glance": {
+              "see": "A large circle appears under a player.",
+              "do": "Step out. Don’t touch the puddle.",
+              "say": "A black puddle stays there. It pulls you in when you get close, hurts a lot and slows you down."
             }
           }
         ]
@@ -132,21 +154,34 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Primordial Aether",
-            "command": "Solve the Triad tell, then stack for Aetheroplasm.",
+            "command": "Solve the Triad tell, then stack when a marker appears.",
             "see": "The boss tethers to a Warring Triad projection",
-            "detail": "Sephirot: spread green markers to the edge. Sophia: pair each black ring with a white ring. Zurvan: stand under the meteor matching your fire or ice debuff. Mass Aetheroplasm follows every version, so regroup on its stack marker.",
+            "detail": "Sephirot: spread green markers to the edge. Sophia: pair each black ring with a white ring. Zurvan: stand under the meteor matching your fire or ice debuff. Mass Aetheroplasm follows Sephirot and Zurvan, so regroup on its stack marker.",
             "cues": ["sequence", "stack"],
+            "castActionIds": [10134, 10133],
             "castBar": {
               "abilityName": "Primordial Aether",
               "followupAbilityNames": ["Mass Aetheroplasm"],
               "sourceIds": ["cgwiki", "pocket-guide", "xivapi-actions"]
             },
-            "castActionIds": [10134],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "xivapi-actions"]
+            },
+            "glance": {
+              "see": "He is tied to one of the green statues.",
+              "do": "Look which primal it is.",
+              "say": "Sephirot: take your green circle to the edge. Sophia: black and white stand together. Zurvan: go under the meteor in your debuff’s colour.",
+              "cases": [
+                {
+                  "casts": [10133],
+                  "see": "A stack marker appears on one player.",
+                  "do": "Everyone stand together there.",
+                  "say": "You all share this hit. It comes after Sephirot and after Zurvan."
+                }
+              ]
             }
           },
           {
@@ -158,11 +193,21 @@
             "see": "The Ultima Warrior turns to face a random player",
             "detail": "This is an untelegraphed line attack with a long Vulnerability Up. Watch the boss rather than relying on a ground marker.",
             "cues": ["lane"],
+            "castActionIds": [10130],
+            "castBar": {
+              "abilityName": "Citadel Buster",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide"]
+            },
+            "glance": {
+              "see": "He turns to one of you and casts Citadel Buster.",
+              "do": "Step to the side, out of his front.",
+              "say": "Nothing marks the line on the floor. During Sophia a black and white pair has to stay together, so step aside as a pair."
             }
           }
         ]
@@ -192,11 +237,31 @@
             "see": "The Ultima Beast gathers energy, raises a claw, or rises upright",
             "detail": "There is no cast bar for these attacks. Death Spin is a point-blank hit; Aether Bend is a donut. The boss opens with Spin then Bend, but later picks between them randomly.",
             "cues": ["donut", "sequence"],
+            "castActionIds": [10157, 10158, 10159, 10160],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "lodestone"]
+            },
+            "glance": {
+              "see": "He raises a claw, or stands up on his hind legs.",
+              "do": "Claw up: run out. Standing: run in.",
+              "say": "Nothing on the floor shows you which one it is, so watch his body. After the first two it is random.",
+              "cases": [
+                {
+                  "casts": [10157, 10158],
+                  "see": "The Ultima Beast raises a claw high.",
+                  "do": "Run away from him.",
+                  "say": "He hits everything close around him, about 5 yalms past the edge of his body. Nothing marks it on the floor."
+                },
+                {
+                  "casts": [10159, 10160],
+                  "see": "The Ultima Beast stands on his hind legs.",
+                  "do": "Run right under him.",
+                  "say": "Everything around him gets hit, and only the spot inside his target circle is safe. Nothing marks it on the floor."
+                }
+              ]
             }
           },
           {
@@ -208,11 +273,79 @@
             "see": "A fireball gains a proximity marker near the arena edge",
             "detail": "The impact is proximity damage and leaves a large burning puddle. Keep clear of the puddle; a later cast replaces the earlier one.",
             "cues": ["proximity", "poison"],
+            "castActionIds": [10166, 10173],
+            "castBar": {
+              "abilityName": "Flare Star",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "pocket-guide"]
+            },
+            "glance": {
+              "see": "A fireball comes down near the edge.",
+              "do": "Run to the far side from the fireball.",
+              "say": "It hurts much more up close and leaves burning ground. The first time each of you also gets a circle, so don’t all stand together."
+            }
+          },
+          {
+            "id": "ultima-beast-allagan-gravity",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Allagan Gravity",
+            "command": "Spread out; each circle stays with one player.",
+            "see": "Every player receives a black circle marker",
+            "detail": "Each circle reaches 6 yalms and hits hard. The first time it lands together with Flare Star, so spread out on the side away from the fireball.",
+            "cues": ["spread"],
+            "castActionIds": [10165],
+            "castBar": {
+              "abilityName": "Allagan Gravity",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Everyone gets a black circle.",
+              "do": "Spread out.",
+              "say": "Each circle reaches 6 yalms, and two of them hurt twice. If a fireball is coming down too, spread on the far side from it."
+            }
+          },
+          {
+            "id": "ultima-beast-allagan-flare",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Allagan Flare",
+            "command": "Everyone gets far away from the tank.",
+            "see": "The tank receives a flare marker",
+            "detail": "The blast around the tank hurts everyone, and much more up close. The tank goes to one side and the others to the opposite one.",
+            "cues": ["proximity", "tankbuster"],
+            "castActionIds": [10164, 10168],
+            "castBar": {
+              "abilityName": "Allagan Flare",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The tank gets a flare marker.",
+              "do": "Get far away from the tank.",
+              "say": "It goes off around the tank and hurts everyone much more up close. Stay out of the burning ground on the way.",
+              "roles": {
+                "tank": {
+                  "do": "Run away from the group.",
+                  "say": "It goes off around you and hurts the others much more up close. Keep out of the burning ground, and use a defensive."
+                }
+              }
             }
           },
           {
@@ -224,16 +357,30 @@
             "see": "At low health, Demi Ultima has a much longer cast bar",
             "detail": "The long Demi Ultima is an enrage that wipes the party if it completes.",
             "cues": ["raidwide"],
+            "castActionIds": [10163, 10162],
             "castBar": {
               "abilityName": "Demi Ultima",
               "sourceIds": ["cgwiki", "pocket-guide", "xivapi-actions"]
             },
-            "castActionIds": [10163],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "xivapi-actions"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He is nearly dead and casts Demi Ultima very slowly.",
+              "do": "Kill him before the cast ends.",
+              "say": "You have 40 seconds. If he finishes, everyone dies.",
+              "cases": [
+                {
+                  "casts": [10162],
+                  "see": "He casts Demi Ultima.",
+                  "do": "Nothing to dodge. Heal up.",
+                  "say": "It hits everyone hard. This is the normal version. The slow one near the end is the one that kills."
+                }
+              ]
             }
           }
         ]
@@ -276,16 +423,17 @@
       {
         "id": "cgwiki",
         "title": "The Fractal Continuum (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Fractal_Continuum_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Fractal_Continuum_%28Hard%29?oldid=1536729",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1536729"
       },
       {
         "id": "pocket-guide",
         "title": "The Fractal Continuum (Hard)",
         "url": "https://ffxiv.guide/sb/the-fractal-continuum-hard",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "lodestone",
@@ -294,6 +442,31 @@
         "kind": "community",
         "author": "Tiercel Noire",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Fractal Continuum (Hard)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Dungeon/D11FractalContinuumHard",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Fractal Continuum (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/dungeon/fractal_continuum_hard.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: The Fractal Continuum (Hard)",
+        "url": "https://web.archive.org/web/2023/https://ffxiv.gamerescape.com/wiki/The_Fractal_Continuum_(Hard)",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

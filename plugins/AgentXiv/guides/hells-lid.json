@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -48,14 +49,28 @@
             "placement": "lead",
             "mechanicName": "Liquid Carapace",
             "command": "Kite the lava away from the party.",
-            "see": "Otake-maru jumps to a non-tank and starts drooling lava",
-            "detail": "The chased player must keep moving through open space. Weapons land during the chase; after reclaiming them, Otake-maru uses a short point-blank attack, so leave melee range.",
+            "see": "Otake-maru jumps to a player and starts drooling lava",
+            "detail": "The chased player must keep moving through open space. Otake-maru throws his club and his shield away first. After the chase he leaps to one, then to the other, and each time hits a large circle around himself that nothing marks: stay far from both.",
             "cues": ["sequence"],
+            "castActionIds": [10178],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "cgwiki", "game-ranbu-jp"]
+            },
+            "glance": {
+              "see": "He jumps to a player and starts to drool lava.",
+              "do": "Chased? Keep running, away from others.",
+              "say": "He leaves lava behind him. His club and shield land somewhere on the floor, and he jumps to both later, so stay away from them.",
+              "cases": [
+                {
+                  "casts": [10178],
+                  "see": "His club and shield land on the floor.",
+                  "do": "Stay away from the club and shield.",
+                  "say": "In a few seconds he leaps to one, then to the other, and hits a large circle around himself. Nothing marks it."
+                }
+              ]
             }
           },
           {
@@ -63,9 +78,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "100-tonze Swing",
-            "command": "Leave melee range when it raises its arm.",
+            "command": "Run well out when it raises its arm.",
             "see": "The boss raises an arm for the unmarked point-blank hit",
-            "detail": "This large circle has no ground telegraph and applies Vulnerability Up if it hits. Also keep clear of the marked circles where volcanic debris falls.",
+            "detail": "This large circle reaches 8 yalms past his hitbox, has no ground telegraph and applies Vulnerability Up if it hits. Also keep clear of the marked circles where volcanic debris falls.",
             "cues": ["proximity"],
             "castActionIds": [10174],
             "castBar": {
@@ -77,6 +92,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["action-sheet", "pocket-guide", "game-ranbu-jp"]
+            },
+            "glance": {
+              "see": "Otake-maru raises an arm and casts 100-tonze Swing.",
+              "do": "Run far out, well past his reach.",
+              "say": "It hits a large circle around him that nothing marks on the floor. One step out of melee is not enough."
             }
           }
         ]
@@ -101,16 +121,35 @@
             "id": "kamaitachi-whispers-in-the-wind",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "Whispers in the Wind",
+            "mechanicName": "Whisper in the Wind",
             "command": "AoE the adds; stay well clear of orange tethers.",
             "see": "Tsumuji-kaze spawn, tornadoes circle, then orange lines connect them",
             "detail": "The boss charges along each tether with a wider hitbox than the line. Avoid the wind-orb puddles too, then run far from the final surviving tornado for Reaper's Gale.",
             "cues": ["adds", "lane"],
+            "castActionIds": [10186, 10187, 10599],
+            "castBar": {
+              "abilityName": "Whisper in the Wind",
+              "followupAbilityNames": ["Reaper's Gale"],
+              "sourceIds": ["action-sheet"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "cgwiki", "game-ranbu-jp"]
+            },
+            "glance": {
+              "see": "Kamaitachi vanishes and small enemies appear.",
+              "do": "Kill them. Stay off the orange lines.",
+              "say": "He charges along every orange line, and he is much wider than the line. The small wind puddles hurt and throw you around.",
+              "cases": [
+                {
+                  "casts": [10187, 10599],
+                  "see": "One tornado is left and Reaper’s Gale starts.",
+                  "do": "Run far away from the last tornado.",
+                  "say": "He comes down there. It hits everyone, and much harder up close."
+                }
+              ]
             }
           },
           {
@@ -120,7 +159,7 @@
             "mechanicName": "the Patient Blade",
             "command": "Move behind the boss for the half-room cleave.",
             "see": "the Patient Blade appears on the cast bar",
-            "detail": "Stay near enough to move behind promptly; the 180-degree attack covers the boss's front half. Keep the boss faced away because Whipping Whittret is an uncast frontal tankbuster.",
+            "detail": "Stay near enough to move behind promptly; the 180-degree attack covers the boss's front half. Whipping Whittret, a hard hit on the tank without a cast bar, often follows a few seconds later.",
             "cues": ["cleave", "tankbuster"],
             "castActionIds": [10183],
             "castBar": {
@@ -132,6 +171,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["action-sheet", "pocket-guide", "cgwiki"]
+            },
+            "glance": {
+              "see": "Kamaitachi casts the Patient Blade.",
+              "do": "Get behind him.",
+              "say": "He cuts the whole half of the room in front of him. Stay close to him and it is only a few steps.",
+              "roles": {
+                "tank": {
+                  "do": "Get behind him, then brace.",
+                  "say": "He cuts the whole half in front of him. A hard hit on you with no cast bar often comes about six seconds later."
+                }
+              }
             }
           }
         ]
@@ -159,9 +209,9 @@
             "mechanicName": "Hell of Waves",
             "command": "Burn the gate before Genbu's Focus fills.",
             "see": "Genbu becomes invincible inside Chelonian Gate and the Focus gauge rises",
-            "detail": "Destroy the gate while stepping off any glowing platform. Divine Cataract follows; a full Focus gauge wipes the party, while a broken gate reduces its damage.",
-            "cues": ["adds", "raidwide"],
-            "castActionIds": [10195],
+            "detail": "Destroy the gate while stepping off any glowing platform. Divine Cataract follows; a full Focus gauge wipes the party, while a broken gate reduces its damage. Each Hell of Waves pushes everyone 10 yalms, and later in the fight it also comes without a gate.",
+            "cues": ["adds", "raidwide", "knockback"],
+            "castActionIds": [10195, 10878],
             "castBar": {
               "abilityName": "Hell of Waves",
               "sourceIds": ["action-sheet", "pocket-guide", "cgwiki"]
@@ -171,6 +221,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["action-sheet", "pocket-guide", "cgwiki", "game-ranbu-jp"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Genbu shuts himself in a gate and a gauge fills up.",
+              "do": "Break the gate fast.",
+              "say": "If the gauge fills up, everyone dies. Step off every tile that starts to glow, and keep hitting the gate.",
+              "cases": [
+                {
+                  "casts": [10878],
+                  "see": "Genbu casts Hell of Waves, and there is no gate.",
+                  "do": "Get ready for a push.",
+                  "say": "It throws you 10 yalms away from him. The water on the tiles may still be running, so don’t let it throw you in there."
+                }
+              ]
             }
           },
           {
@@ -182,11 +246,21 @@
             "see": "Hexagonal floor tiles gain arrows and a pulsing blue orb",
             "detail": "Water follows the arrows from the orb and damages every tile in its route. Pick a tile that the route cannot reach before it begins moving.",
             "cues": ["sequence"],
+            "castActionIds": [10196],
+            "castBar": {
+              "abilityName": "Sinister Tide",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "cgwiki", "game-ranbu-jp"]
+            },
+            "glance": {
+              "see": "Tiles show arrows, and one tile has a blue orb.",
+              "do": "Stand on a tile that the arrows skip.",
+              "say": "The water runs from the orb along the arrows, tile after tile, and hurts everyone in its way. Trace it before it starts."
             }
           },
           {
@@ -196,7 +270,7 @@
             "mechanicName": "Hell of Waste",
             "command": "Take your marker away from the group.",
             "see": "An orange target marker appears over one player",
-            "detail": "The marked player is hit by a circle and leaves a water bomb, so give the party room before it resolves.",
+            "detail": "The marked player is hit by a circle of 8 yalms about three seconds after the cast, so give the party room before it resolves.",
             "cues": ["spread"],
             "castActionIds": [10193],
             "castBar": {
@@ -208,6 +282,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["action-sheet", "cgwiki"]
+            },
+            "glance": {
+              "see": "An orange marker appears over a player.",
+              "do": "Marked? Get away from the others.",
+              "say": "A large circle of water hits you and everyone close to you. If it is not yours, stay clear of that player."
             }
           }
         ]
@@ -236,15 +315,15 @@
         "url": "https://ffxiv.guide/sb/hells-lid",
         "kind": "article",
         "author": "FFXIV Pocket Guide",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Hells' Lid",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Hells%27_Lid",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Hells%27_Lid?oldid=1599387",
         "kind": "wiki",
-        "revision": "retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599387",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-ranbu-jp",
@@ -253,7 +332,25 @@
         "kind": "article",
         "author": "Game Ranbu",
         "revision": "2018-02-03",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Hells' Lid",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Dungeon/D10HellsLid",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Hells' Lid",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/dungeon/hells_lid.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

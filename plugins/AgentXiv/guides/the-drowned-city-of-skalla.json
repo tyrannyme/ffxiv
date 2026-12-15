@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -62,6 +63,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Kelpie goes to one edge and starts to cast.",
+              "do": "Pull: run away. Push: run to him.",
+              "say": "Read the name of the cast. Both move you 20 yalms, and the water around the platform hurts. Don’t end up in an old puddle either.",
+              "cases": [
+                {
+                  "casts": [9809],
+                  "see": "Kelpie casts Hydro Pull.",
+                  "do": "Run to the side opposite him.",
+                  "say": "It drags you 20 yalms towards him. If you start close, you land in the bad water at his edge. Keep old puddles out of your path."
+                },
+                {
+                  "casts": [9810],
+                  "see": "Kelpie casts Hydro Push.",
+                  "do": "Run up to him, right in front.",
+                  "say": "It pushes you 20 yalms away from him. If you start farther out, you land in the bad water on the other side."
+                }
+              ]
             }
           },
           {
@@ -83,6 +103,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "gamer-escape", "bossmod"]
+            },
+            "glance": {
+              "see": "Two players get large orange markers.",
+              "do": "Marked? Drop the puddle in a corner.",
+              "say": "The puddle stays there for a long time. Then a water orb chases you and bursts after about ten seconds, so keep it away from the others.",
+              "cases": [
+                {
+                  "casts": [9755],
+                  "see": "A water orb bursts.",
+                  "do": "Get away from the orb.",
+                  "say": "It hits everyone within 6 yalms and makes water hurt them more. The next pull or push lands about two seconds later."
+                }
+              ]
             }
           }
         ]
@@ -112,9 +145,10 @@
             "see": "The Old One becomes invulnerable and begins Order to Detonate",
             "detail": "The first add wave dies to normal attacks. In the transformed second wave, use the Spriggan action on the adds instead of normal attacks.",
             "cues": ["adds", "raidwide"],
-            "castActionIds": [9819],
+            "castActionIds": [9819, 9818],
             "castBar": {
               "abilityName": "Order to Detonate",
+              "followupAbilityNames": ["Shifting Light"],
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
             },
             "trust": {
@@ -122,6 +156,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Small enemies appear, and he can’t be hurt.",
+              "do": "Kill all the Subservients.",
+              "say": "Each one that is left when the cast ends hurts the whole party. As a Spriggan, drop your bombs right where they walk.",
+              "cases": [
+                {
+                  "casts": [9818],
+                  "see": "He turns all of you into Spriggans.",
+                  "do": "Run to the Subservients and drop bombs.",
+                  "say": "You have only one action now. The bomb needs a moment to go off, so put it in their path. Use it as often as you can."
+                }
+              ]
             }
           }
         ]
@@ -157,6 +204,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "He raises his claws or his tail, or goes to the middle.",
+              "do": "Claws: behind him. Tail: in front.",
+              "say": "When he crouches in the middle, run to the edge instead. Nothing marks the claws and the tail on the floor.",
+              "cases": [
+                {
+                  "casts": [9825],
+                  "see": "Hrodric raises his claws.",
+                  "do": "Get out from in front of him.",
+                  "say": "He slashes everything in front of him, and nothing marks it on the floor. A hit makes you take more damage."
+                },
+                {
+                  "casts": [9827],
+                  "see": "Hrodric raises his tail.",
+                  "do": "Get out from behind him.",
+                  "say": "The tail sweeps the whole floor behind him, and nothing marks it. A hit makes you take more damage."
+                },
+                {
+                  "casts": [9828],
+                  "see": "Hrodric crouches in the middle of the room.",
+                  "do": "Run to the edge.",
+                  "say": "The closer you are to him, the harder it hits."
+                }
+              ]
             }
           },
           {
@@ -173,6 +245,58 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "A player gets a cross or a circle marker.",
+              "do": "Cross: stand still. Circle: run away.",
+              "say": "The cross shoots four long arms from that player, so the others need to see where they go. The circle hits 6 yalms around the player."
+            }
+          },
+          {
+            "id": "hrodric-ring-of-chaos",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ring of Chaos",
+            "command": "Stand close to the marked player.",
+            "see": "A player receives a ring-shaped marker",
+            "detail": "The marked player goes to the middle and holds still there. The ring hits from 10 to 20 yalms around them, so everyone stands close. It is the opposite of the circle marker.",
+            "cues": ["donut", "stack"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A player gets a ring marker.",
+              "do": "Stand close to that player.",
+              "say": "The ring hits everything from 10 to 20 yalms around them. Marked? Go to the middle and stand still, so the others can reach you."
+            }
+          },
+          {
+            "id": "hrodric-words-of-woe",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Words of Woe",
+            "command": "Get out of the line in front of Hrodric.",
+            "see": "Hrodric turns to a random player and casts Words of Woe",
+            "detail": "A long line, 6 yalms wide, that nothing marks on the floor. Sometimes he does it three times in a row, each time at another player.",
+            "cues": ["lane"],
+            "castActionIds": [9826],
+            "castBar": {
+              "abilityName": "Words of Woe",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He turns to one of you and casts Words of Woe.",
+              "do": "Step to the side, out of his front.",
+              "say": "He shoots a long line at that player, and nothing marks it on the floor. He often does it again right after, so watch where he turns."
             }
           },
           {
@@ -193,6 +317,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Hrodric casts Eye of the Fire.",
+              "do": "Turn away from him.",
+              "say": "If you look at him when it ends, you are confused for a while. A ring marker can go off at the same moment, so stay close to that player."
             }
           }
         ]
@@ -201,10 +330,11 @@
     "sources": [
       {
         "id": "cgwiki",
-        "title": "Console Games Wiki: The Drowned City of Skalla",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Skalla",
+        "title": "The Drowned City of Skalla",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Drowned_City_of_Skalla?oldid=1599386",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599386"
       },
       {
         "id": "eorzean-tavern",
@@ -218,16 +348,32 @@
         "title": "Gamer Escape: The Drowned City of Skalla",
         "url": "https://ffxiv.gamerescape.com/wiki/The_Drowned_City_of_Skalla",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Drowned City of Skalla modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Stormblood/Dungeon/D09DrownedCityOfSkalla",
+        "title": "BossMod: The Drowned City of Skalla",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Dungeon/D09DrownedCityOfSkalla",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Drowned City of Skalla",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/dungeon/drowned_city_of_skalla.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv",
+        "title": "ffxiv.guide: The Drowned City of Skalla",
+        "url": "https://ffxiv.guide/sb/the-drowned-city-of-skalla",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

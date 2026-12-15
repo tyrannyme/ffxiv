@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,11 +52,29 @@
             "see": "A Harakiri Kosho tethers to a player and begins chasing",
             "detail": "Letting it reach its tether target stuns that player in its blast. Its death leaves a large ground AoE, so place it to one side before finishing it.",
             "cues": ["adds"],
+            "castActionIds": [7830, 9465],
+            "castBar": {
+              "abilityName": "Harakiri",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A bomb is tied to one of you and chases them.",
+              "do": "Tied to it? Run along the wall.",
+              "say": "Don’t let it reach you, or it holds you still inside its blast. Kill it at the wall, because the blast is huge. Two bombs go to the same wall.",
+              "cases": [
+                {
+                  "casts": [7830, 9465],
+                  "see": "A bomb starts Harakiri.",
+                  "do": "Get far away from that bomb.",
+                  "say": "Its blast reaches 20 yalms, half across the room. It takes ten seconds, so there is time to walk out."
+                }
+              ]
             }
           },
           {
@@ -65,13 +84,23 @@
             "mechanicName": "Helm Crack",
             "command": "Stack on the orange share marker.",
             "see": "One player receives an orange stack marker",
-            "detail": "Share the marked hit with the party before returning to spread positions.",
+            "detail": "Share the marked hit with the party.",
             "cues": ["stack"],
+            "castActionIds": [7828],
+            "castBar": {
+              "abilityName": "Helm Crack",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki", "gameranx"]
+            },
+            "glance": {
+              "see": "An orange stack marker appears on a player.",
+              "do": "Stand together with that player.",
+              "say": "Everyone shares this hit. Do it away from the blast of a dead bomb."
             }
           }
         ]
@@ -96,16 +125,41 @@
             "id": "dojun-maru-joi-onmitsu",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "Joi Onmitsu",
+            "mechanicName": "Elite Onmitsu",
             "command": "Kill the inner clones immediately.",
-            "see": "Joi Onmitsu clones appear inside the arena",
+            "see": "Elite Onmitsu clones appear inside the arena",
             "detail": "They explode for heavy party-wide damage if left alive. Keep avoiding their targeted columns while burning them down.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [7833, 7839],
+            "castBar": {
+              "abilityName": "Clockwork Medium",
+              "followupAbilityNames": ["Harakiri"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki", "gameranx"]
+            },
+            "glance": {
+              "see": "Clones appear inside the room.",
+              "do": "Kill the clones first.",
+              "say": "If they live long enough to finish Harakiri, they blow up and hurt the whole party badly. Step out of the lines they throw.",
+              "cases": [
+                {
+                  "casts": [7833],
+                  "see": "Dojun-maru casts Clockwork Medium.",
+                  "do": "Look where the clones appear.",
+                  "say": "Inside the room: kill them at once. At the edges: each one hits a wide lane across the room, so stand between the lanes."
+                },
+                {
+                  "casts": [7839],
+                  "see": "The clones start Harakiri.",
+                  "do": "Kill them right now.",
+                  "say": "You have eight seconds. If they finish, they blow up and hurt the whole party badly."
+                }
+              ]
             }
           },
           {
@@ -114,14 +168,24 @@
             "placement": "support",
             "mechanicName": "Tatami-gaeshi",
             "command": "Step out of the room-spanning tatami lanes.",
-            "see": "Outer clones form narrow columns across the arena",
-            "detail": "The exterior clones' lanes cover the room end to end and launch anyone caught in them.",
+            "see": "Outer clones form wide columns across the arena",
+            "detail": "The exterior clones' lanes are 10 yalms wide, cover the room end to end and launch anyone caught in them. When both outer lanes go off first, the inner ones follow four seconds later.",
             "cues": ["lane"],
+            "castActionIds": [7837, 7838],
+            "castBar": {
+              "abilityName": "Tatami-gaeshi",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Clones at the edges aim wide lanes across the room.",
+              "do": "Stand between the lanes.",
+              "say": "A hit throws you into the air. If only the two outer lanes go first, the inner ones come next, so step outward right after the first hit."
             }
           },
           {
@@ -133,11 +197,21 @@
             "see": "A player is marked by a lightning circle",
             "detail": "Do not overlap the marked circular hit with another player.",
             "cues": ["spread"],
+            "castActionIds": [7835],
+            "castBar": {
+              "abilityName": "Clockwork Raiton",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki", "gameranx"]
+            },
+            "glance": {
+              "see": "Lightning circles appear around players.",
+              "do": "Spread out, but not into a lane.",
+              "say": "Each circle reaches 8 yalms, so don’t share it. The wide lanes can go off right after it."
             }
           }
         ]
@@ -167,27 +241,49 @@
             "see": "Gold piles appear as Daigoro begins lunging across the arena",
             "detail": "Each pile Daigoro collects fills the duty gauge and increases the following Zanmato's party-wide damage. Stay out of his leap path to avoid the knockback.",
             "cues": ["sequence", "knockback"],
+            "castActionIds": [7847, 7849],
+            "castBar": {
+              "abilityName": "Zeni Masshigura",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki", "gameranx"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Piles of gold lie on the floor, and the dog is out.",
+              "do": "Pick up the gold before the dog does.",
+              "say": "Each pile the dog gets makes the coming Zanmato stronger. If it gets them all, that can wipe you. Don’t stand where it leaps."
             }
           },
           {
             "id": "yojimbo-inoshi-katcho",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Inoshi-katcho",
+            "mechanicName": "Inoshikacho",
             "command": "Leave center, then return from the edge.",
             "see": "Blue butterflies land in the center, then around the edge",
             "detail": "The first set drops center circles; the follow-up covers the outside. Move out for the center hit, then use the middle for the outer hit.",
             "cues": ["sequence"],
+            "castActionIds": [7845, 7850],
+            "castBar": {
+              "abilityName": "Inoshikacho",
+              "followupAbilityNames": ["Fragility"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki", "gameranx"]
+            },
+            "glance": {
+              "see": "Blue butterflies land in the middle.",
+              "do": "Go to the edge, then back in.",
+              "say": "The middle blows up first, then the edge. After that he hits a circle around himself, so don’t stop right next to him."
             }
           },
           {
@@ -197,13 +293,24 @@
             "mechanicName": "Dragon's Lair",
             "command": "Kill Dragon's Heads; dodge their columns.",
             "see": "Dragon's Heads appear at the edge during or after Payday",
-            "detail": "The low-health adds target player locations with long column AoEs. During Payday, collect nearby gold first, then burn the heads as their lanes allow.",
+            "detail": "The low-health adds target player locations with long column AoEs. During Payday, kill them while you also collect the gold.",
             "cues": ["adds", "lane"],
+            "castActionIds": [7846, 7851],
+            "castBar": {
+              "abilityName": "Dragon's Lair",
+              "followupAbilityNames": ["Dragonfire"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Dragon’s Heads appear at the edge of the room.",
+              "do": "Kill the heads. Step out of their lines.",
+              "say": "They don’t take much to kill, and they shoot lines at where you stand. If gold is out too, do both at once."
             }
           }
         ]
@@ -231,14 +338,15 @@
         "title": "FFXIV Pocket Guide: Kugane Castle (Normal)",
         "url": "https://ffxiv.guide/sb/kugane-castle",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "console-games-wiki",
-        "title": "Console Games Wiki: Kugane Castle",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Kugane_Castle",
+        "title": "Kugane Castle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Kugane_Castle?oldid=1599898",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599898"
       },
       {
         "id": "gameranx",
@@ -247,6 +355,31 @@
         "kind": "article",
         "revision": "2017-06-27",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Kugane Castle",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Dungeon/D07KuganeCastle",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Kugane Castle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/dungeon/kugane_castle.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Kugane Castle",
+        "url": "https://web.archive.org/web/2023/https://ffxiv.gamerescape.com/wiki/Kugane_Castle",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
