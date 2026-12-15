@@ -18,7 +18,7 @@
 - It knows the time on your clock, and when the resets, Fashion Report, GATEs and the Jumbo Cactpot are.
 - Ask about the weather in any zone, gathering nodes that come and go, the next ocean fishing boats, and when a fish bites.
 - It sees what you have left today and this week, such as roulettes, custom deliveries and Wondrous Tails. So ask it what to do in the next half hour.
-- Ask for the best gear for your job, with materia and food, for the current patch.
+- Ask for the best gear for your job, with materia and food, for the current patch or for an ultimate. It says what of it you already have.
 - Places in an answer have a small pin. Point at one to see it on a map, and press it to put your map's flag there.
 - An item you should get comes as a card: its picture, what you wear now, what it costs, how much of that you have, who has it and where on the map. One button puts a pin there. If you're already there, it says so.
 - An answer about a place can have a button that teleports you to the nearest aetheryte, for the game's normal price. Only you can press it.

@@ -33,7 +33,7 @@ public sealed class UpgradeTool(GameFiles files, HttpClient http, ItemCards card
             "who sells it where, costs with how many they have, market prices, and at the highest level the best in slot. Use it for \"find a better weapon\" and " +
             "\"what should I upgrade?\". It looks at their gear and money itself, so you need no other tool and no search for this. " +
             "When what they wear is already the best, with the same stats or materia as `bestInSlot`, say only that, in one sentence. When only those differ, say only what to change.",
-            Schema.Object(Schema.Choice("slot", "Leave it out for the one that is furthest behind.", [.. Places.Select(place => place.Name)])),
+            Schema.Object(Schema.Choice("slot", "What they ask about, or any for the one that is furthest behind.", ["any", .. Places.Select(place => place.Name)])),
             async (arguments, ct) => (await FindAsync(arguments.Text("slot"), ct).ConfigureAwait(false)).ToJsonString()),
     ];
 
@@ -60,7 +60,10 @@ public sealed class UpgradeTool(GameFiles files, HttpClient http, ItemCards card
         var prices = await pricing.ConfigureAwait(false);
         var (best, set) = await choosing.ConfigureAwait(false);
 
-        return Describe(job, player.Level, place.Name, here, described, mine, prices, best, set, files.Zones);
+        var answer = Describe(job, player.Level, place.Name, here, described, mine, prices, best, set, files.Zones);
+        if (Places.All(one => one.Name != asked))
+            answer["whyThisSlot"] = "Nothing else they wear has a lower item level. When it has nothing better either, all of their gear is as high as it gets.";
+        return answer;
     }
 
     /// <param name="cards">Of everything better, best first.</param>
@@ -149,23 +152,21 @@ public sealed class UpgradeTool(GameFiles files, HttpClient http, ItemCards card
 
     private async Task<(JsonArray? Best, string? Source)> ReadBestAsync(JobMatch job, string[] inSet, CancellationToken ct)
     {
-        JsonObject? page = null;
+        GearSheet? sheet = null;
         try
         {
-            page = await new GearTool(files, http).ReadAsync(job, ct).ConfigureAwait(false);
+            sheet = await new BestInSlotSheets(files, http).ReadAsync(job, null, ct).ConfigureAwait(false);
         }
         catch (InvalidOperationException)
         {
             // The next steps are right without it.
         }
 
-        if (page is null)
+        if (sheet is null)
             return (null, null);
-        var choices = ItemTools.List(page["sets"]).OfType<JsonObject>()
-            .SelectMany(set => inSet.Select(slot => (Set: $"{set["name"]}", Gear: set["gear"]?[slot] as JsonObject)))
-            .Where(one => one.Gear is not null)
-            .GroupBy(one => $"{one.Gear!["item"]}, {one.Gear["relicStats"] ?? one.Gear["materia"]}".TrimEnd(',', ' '))
+        var choices = sheet.Sets.SelectMany(set => inSet.Where(set.Gear.ContainsKey).Select(slot => (Set: set.Name, Gear: $"{set.Gear[slot]}")))
+            .GroupBy(one => one.Gear)
             .Select(one => (JsonNode?)new JsonObject { ["item"] = one.Key, ["inSets"] = string.Join(" / ", one.Select(choice => choice.Set).Distinct()) });
-        return (new JsonArray([.. choices]), (string?)page["source"]);
+        return (new JsonArray([.. choices]), sheet.Source);
     }
 }

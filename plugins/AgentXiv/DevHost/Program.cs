@@ -15,7 +15,7 @@ using Lumina;
 using Lumina.Excel.Sheets;
 using Action = Lumina.Excel.Sheets.Action;
 
-// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16] [--world Name] [--job WAR] [--level 100] [--gear file] [--at Zone/x/y]   the whole app with a made-up game
+// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16] [--world Name] [--job WAR] [--level 100] [--gear file] [--at Zone/x/y] [--has 33477,43116]   the whole app with a made-up game
 // DevHost check <sqpack folder> [picture folder]                        what the game files give, and how fast
 // DevHost guides <sqpack folder> <guides folder>                         what in the raid guides isn't what the game's files say
 // DevHost find <sqpack folder> <sheet> <pattern>                        the rows of a game sheet that match, or of "all"
@@ -60,7 +60,8 @@ using var app = new App(new AppOptions
     Protector = new WindowsProtector(),
     Files = files,
     Game = args.Contains("--no-game") ? null : new FakeGame(files, (uint)ReadNumber("--duty", 0), ReadText("--world") ?? "Exampleworld",
-        ReadText("--gear") is { } gear ? File.ReadAllText(gear) : null, ReadText("--job") ?? "WAR", (int)ReadNumber("--level", 100), ReadText("--at") ?? "Tuliyollal/13.9/13.4"),
+        ReadText("--gear") is { } gear ? File.ReadAllText(gear) : null, ReadText("--job") ?? "WAR", (int)ReadNumber("--level", 100), ReadText("--at") ?? "Tuliyollal/13.9/13.4",
+        ReadText("--has")?.Split(',').Select(uint.Parse).ToArray()),
     OnError = (message, error) => Console.Error.WriteLine($"{message}: {error}"),
     Port = port,
     OpenAi = fake?.Endpoints ?? new OpenAiEndpoints(),

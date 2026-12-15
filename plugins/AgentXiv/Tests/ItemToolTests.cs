@@ -21,7 +21,8 @@ internal static class MadeUpGame
         [new JobMatch(200, "MKN", "Moon Knight", "tank")],
         Zones: [new Zone(1, 2, "Moon Harbor", 0, 0, 100, [new ZoneAetheryte(3, "Old Pier", 30, 30), new ZoneAetheryte(4, "Harbor Gate", 12, 12)])],
         FightNames: new Names(),
-        Gear: new Dictionary<uint, GearMatch> { [100] = new([11, 12], new HashSet<uint> { 200 }) }));
+        Gear: new Dictionary<uint, GearMatch> { [100] = new([11, 12], new HashSet<uint> { 200 }) },
+        Syncs: new Dictionary<uint, int> { [539] = 1, [1094] = 0 }));
 
     private sealed class Names : IFightNames
     {

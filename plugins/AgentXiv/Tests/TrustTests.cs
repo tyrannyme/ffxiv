@@ -98,6 +98,7 @@ public sealed class TrustTests : IDisposable
             await RunAsync(online[0], new JsonObject { ["item"] = hostile });
             await RunAsync(online[1], new JsonObject { ["item"] = "Moon Nut", ["where"] = hostile });
             await RunAsync(gear, new JsonObject { ["job"] = hostile });
+            await RunAsync(gear, new JsonObject { ["job"] = "mkn", ["ultimate"] = hostile });
             await RunAsync(news, new JsonObject { ["kind"] = hostile });
         }
 
@@ -106,10 +107,11 @@ public sealed class TrustTests : IDisposable
         await RunAsync(online[0], new JsonObject { ["item"] = "moon nut" });
         await RunAsync(online[1], new JsonObject { ["item"] = "101", ["where"] = "north america" });
         await RunAsync(gear, new JsonObject { ["job"] = "moon knight" });
+        await RunAsync(gear, new JsonObject { ["job"] = "mkn", ["ultimate"] = "UWU" });
         await RunAsync(news, new JsonObject { ["kind"] = "maintenance" });
         Assert.Equal(
             ["https://www.garlandtools.org/db/doc/item/en/3/101.json", "https://universalis.app/api/v2/North-America/101?listings=8&entries=5",
-                "https://staticbis.xivgear.app/mkn/current.json", "https://lodestonenews.com/news/maintenance/current?locale=na"],
+                "https://staticbis.xivgear.app/mkn/current.json", "https://staticbis.xivgear.app/mkn/ultimate/uwu.json", "https://staticbis.xivgear.app/mkn/current.json", "https://lodestonenews.com/news/maintenance/current?locale=na"],
             sites.Asked);
     }
 

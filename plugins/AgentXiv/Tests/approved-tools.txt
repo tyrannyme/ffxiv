@@ -4,7 +4,7 @@
 # OpenAI's own web_search runs on OpenAI's side.
 ask_question(question, choices)
 find_upgrade(slot)
-get_best_in_slot(job)
+get_best_in_slot(job, ultimate)
 get_catch_times(item)
 get_item_sources(item)
 get_market_prices(item, where, hqOnly)

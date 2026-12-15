@@ -21,7 +21,7 @@ public sealed record JobMatch(uint Id, string Short, string Name, string Role);
 public sealed record GearMatch(IReadOnlyList<int> Slots, IReadOnlySet<uint> Jobs);
 
 /// <summary>What the game calls things. Markets are the worlds, data centers and regions with a market board to compare.</summary>
-public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null, IReadOnlyDictionary<uint, GearMatch>? Gear = null);
+public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null, IReadOnlyDictionary<uint, GearMatch>? Gear = null, IReadOnlyDictionary<uint, int>? Syncs = null);
 
 /// <summary>Reads the player's own copy of the game: its tables and its pictures.</summary>
 public sealed class GameFiles(GameData data, GameNames? madeUp = null)
@@ -129,6 +129,12 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
         return jobs.Value.FirstOrDefault(job => asked.Equals(job.Short, StringComparison.OrdinalIgnoreCase)
             || asked.Equals(job.Name.Replace(" ", "", StringComparison.Ordinal), StringComparison.OrdinalIgnoreCase));
     }
+
+    /// <summary>The item level that a duty lowers gear to, 0 when it doesn't, or null when there is no such duty.</summary>
+    /// <param name="duty">Its ContentFinderCondition number.</param>
+    public int? FindItemLevelSync(uint duty) => madeUp is null
+        ? data.GetExcelSheet<ContentFinderCondition>()!.GetRowOrDefault(duty)?.ItemLevelSync
+        : madeUp.Syncs?.TryGetValue(duty, out var sync) is true ? sync : null;
 
     public JobMatch? FindJob(uint id) => jobs.Value.FirstOrDefault(job => job.Id == id);
 

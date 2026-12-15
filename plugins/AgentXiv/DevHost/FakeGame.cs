@@ -17,9 +17,10 @@ namespace AgentXiv.DevHost;
 /// <param name="duty">The ContentFinderCondition number of a duty that the character runs alone, or 0 for none.</param>
 /// <param name="gear">What the equipment tool says, to ask about other gear.</param>
 /// <param name="job">The three letters of the character's job.</param>
+/// <param name="has">Gear in their bags, by its number.</param>
 /// <param name="at">Where they stand, as zone/x/y.</param>
 /// <param name="world">Where the character is. A real world makes prices and times work.</param>
-public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exampleworld", string? gear = null, string job = "WAR", int level = 100, string at = "Tuliyollal/13.9/13.4") : ILiveGame
+public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exampleworld", string? gear = null, string job = "WAR", int level = 100, string at = "Tuliyollal/13.9/13.4", IReadOnlyList<uint>? has = null) : ILiveGame
 {
     private static readonly string[] SlotNames = ["Main Hand", "Off Hand", "Head", "Body", "Hands", "", "Legs", "Feet", "Ears", "Neck", "Wrists", "Right Ring", "Left Ring"];
 
@@ -137,7 +138,7 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
         }
 
         // 1 is gil and 28 is Poetics. They have no other gear, and a little of everything else.
-        long Count(uint item) => item switch { 1 => 1_842_300, 28 => 1480, _ => files.FindGear(item) is null ? item % 50 : 0 };
+        long Count(uint item) => item switch { 1 => 1_842_300, 28 => 1480, _ when has?.Contains(item) is true => 1, _ => files.FindGear(item) is null ? item % 50 : 0 };
     }
 
     public Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct) => Task.FromResult(

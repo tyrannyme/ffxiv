@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Net.Http;
 using System.Text.Json.Nodes;
@@ -10,72 +9,120 @@ using AgentXiv.ChatGpt;
 
 namespace AgentXiv.Game;
 
-/// <summary>The best-in-slot sets that the Balance keeps on xivgear.app. The names of everything in a set come from the game's files.</summary>
-public sealed class GearTool(GameFiles files, HttpClient http)
+/// <summary>Tells the AI what a best-in-slot sheet says, and what of it the player has.</summary>
+public sealed class GearTool(GameFiles files, HttpClient http, ILiveGame? game)
 {
-    private const int MostSets = 5;
+    private const int MostSets = 12;
 
-    private static readonly (string Key, string Name)[] Slots =
-    [
-        ("Weapon", "weapon"), ("OffHand", "shield"), ("Head", "head"), ("Body", "body"), ("Hand", "hands"), ("Legs", "legs"), ("Feet", "feet"),
-        ("Ears", "earrings"), ("Neck", "necklace"), ("Wrist", "bracelets"), ("RingRight", "right ring"), ("RingLeft", "left ring"),
-    ];
+    private readonly BestInSlotSheets sheets = new(files, http);
 
     public IReadOnlyList<Tool> Create() =>
     [
         new Tool("game", "get_best_in_slot",
-            "The best-in-slot gear of a job at the highest level, with materia and food, as its mentors publish it. Use it instead of the web for \"what's BiS?\". " +
-            "It is the goal for savage raiders, not the next upgrade for everybody.",
-            Schema.Object(Schema.Text("job", "Its name or its three letters, such as Warrior or WAR.").Required()),
+            "The best-in-slot gear of a job, with materia, relic stats and food, as its mentors publish it, and which of it the player has. Use it instead of the web for " +
+            "\"what's BiS?\". Without an ultimate it is the gear for the current savage tier: a goal for raiders, not the next upgrade for everybody. " +
+            "For more than one ultimate, call it once for each, at the same time.",
+            Schema.Object(
+                Schema.Text("job", "Its name or its three letters, such as Warrior or WAR.").Required(),
+                Schema.Choice("ultimate", $"The one they ask about, or none. {string.Join(", ", Ultimate.All.Select(one => $"{one.Short}: {one.Name}"))}.", ["none", .. Ultimate.All.Select(one => one.Short)])),
             async (arguments, ct) =>
             {
                 if (files.FindJob(arguments.Need("job")) is not { } job)
                     throw new InvalidOperationException("There is no job with that name.");
-                return (await ReadAsync(job, ct).ConfigureAwait(false)
-                    ?? new JsonObject { ["problem"] = $"xivgear.app has no current best-in-slot set for {job.Name}. Look on the web, and tell the player where the set is from and which patch it is for." }).ToJsonString();
+                var asked = arguments.Text("ultimate");
+                var fight = asked is null or "none" ? null : Ultimate.Find(asked) ?? throw new InvalidOperationException("There is no ultimate with that name.");
+                return (await FindAsync(job, fight, ct).ConfigureAwait(false)).ToJsonString();
             }),
     ];
 
-    /// <summary>The sets of a job, or null when there are none.</summary>
-    public async Task<JsonObject?> ReadAsync(JobMatch job, CancellationToken ct) =>
-        await Sites.ReadAsync(http, $"https://staticbis.xivgear.app/{job.Short.ToLowerInvariant()}/current.json", ct).ConfigureAwait(false) is JsonObject sheet
-            ? Describe(sheet, job, files) : null;
-
-    public static JsonObject Describe(JsonObject sheet, JobMatch job, GameFiles files)
+    private async Task<JsonObject> FindAsync(JobMatch job, Ultimate? fight, CancellationToken ct)
     {
-        // Some entries are only headings between the sets.
-        var sets = ItemTools.List(sheet["sets"]).OfType<JsonObject>().Where(set => set["items"] is JsonObject { Count: > 0 }).ToArray();
+        var sync = fight is null ? null : files.FindItemLevelSync(fight.Duty);
+        var sheet = await sheets.ReadAsync(job, fight, ct).ConfigureAwait(false);
+        string? note = null;
+        if (sheet is null && fight is not null)
+        {
+            // The current sets are only right where the fight doesn't lower their item level.
+            var current = await sheets.ReadAsync(job, null, ct).ConfigureAwait(false);
+            if (current is null || sync is null || (sync > 0 && current.Sets.SelectMany(set => set.Gear.Values).Any(item => item.ItemLevel > sync)))
+            {
+                return Problem($"xivgear.app has no set for {job.Name} in {fight.Name}. " + (sync > 0
+                    ? $"That fight lowers gear to item level {sync}, so the current best-in-slot set isn't the best there. Say that, and look on the web."
+                    : "Look on the web."));
+            }
+
+            sheet = current;
+            note = $"There is no set for {job.Name} made for {fight.Name}. These are the job's current savage sets. The fight doesn't lower their item level, so they are right there too. Say that.";
+        }
+
+        if (sheet is null)
+            return Problem($"xivgear.app has no current best-in-slot set for {job.Name}. Look on the web, and tell the player where the set is from and which patch it is for.");
+
+        Belongings? mine = null;
+        try
+        {
+            if (game is not null)
+                mine = await game.GetBelongingsAsync([.. sheet.Sets.SelectMany(set => set.Gear.Values).Select(item => item.Id).OfType<uint>().Distinct()], ct).ConfigureAwait(false);
+        }
+        catch (TimeoutException)
+        {
+            // The sets are still right without what the player has.
+        }
+
+        return Describe(sheet, job, fight, sync, mine, note);
+
+        static JsonObject Problem(string text) => new() { ["problem"] = text };
+    }
+
+    /// <param name="sync">The item level that the fight lowers gear to, 0 when it doesn't.</param>
+    public static JsonObject Describe(GearSheet sheet, JobMatch job, Ultimate? fight, int? sync, Belongings? mine, string? note = null)
+    {
+        var sets = sheet.Sets.Take(MostSets).ToArray();
+        // Most sets of a sheet differ in a few places only.
+        var same = sets.Length < 2 ? [] : sets[0].Gear.Where(slot => sets.All(set => set.Gear.GetValueOrDefault(slot.Key) == slot.Value)).Select(slot => slot.Key).ToHashSet();
         return ItemTools.Tidy(new JsonObject
         {
             ["job"] = job.Name,
-            ["list"] = sheet["name"]?.DeepClone(),
-            ["updated"] = ItemTools.Number(sheet["timestamp"]) is { } time
-                ? DateTimeOffset.FromUnixTimeMilliseconds((long)time).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : null,
-            ["sets"] = new JsonArray([.. sets.Take(MostSets).Select(DescribeSet)]),
-            ["moreSets"] = sets.Length > MostSets ? sets.Length - MostSets : null,
-            ["source"] = $"https://xivgear.app/?page=bis|{job.Short.ToLowerInvariant()}|current",
+            ["ultimate"] = fight?.Name,
+            ["note"] = note,
+            ["level"] = fight?.Level,
+            ["itemLevelSync"] = fight is null ? null : sync is 0 ? "none" : sync,
+            ["madeForItemLevelSync"] = fight is not null && note is null && sync > 0 && sheet.MadeFor != sync ? sheet.MadeFor : null,
+            ["list"] = sheet.Name,
+            ["updated"] = sheet.Updated,
+            ["inEverySet"] = same.Count > 0 ? Gear(sets[0], slot => same.Contains(slot)) : null,
+            ["sets"] = new JsonArray([.. sets.Select(set => ItemTools.Tidy(new JsonObject
+            {
+                ["name"] = set.Name,
+                ["heading"] = set.Heading,
+                ["note"] = set.Note,
+                ["gear"] = Gear(set, slot => !same.Contains(slot)),
+                ["food"] = set.Food,
+            }))]),
+            ["moreSets"] = sheet.Sets.Count > sets.Length ? sheet.Sets.Count - sets.Length : null,
+            ["playerHas"] = mine is null ? null : DescribeOwned(sets, mine),
+            ["source"] = sheet.Source,
         });
 
-        JsonNode DescribeSet(JsonObject set) => ItemTools.Tidy(new JsonObject
+        static JsonObject Gear(SheetSet set, Func<string, bool> wanted) =>
+            new(set.Gear.Where(slot => wanted(slot.Key)).Select(slot => KeyValuePair.Create<string, JsonNode?>(slot.Key, slot.Value.ToString())));
+    }
+
+    private static JsonObject DescribeOwned(IEnumerable<SheetSet> sets, Belongings mine)
+    {
+        var owned = new JsonObject();
+        foreach (var item in sets.SelectMany(set => set.Gear.Values).Where(item => item.Id is not null).DistinctBy(item => item.Id))
         {
-            ["name"] = set["name"]?.DeepClone(),
-            ["gear"] = new JsonObject(Slots
-                .Select(slot => (slot.Name, Entry: set["items"]![slot.Key] as JsonObject))
-                .Select(slot => (slot.Name, slot.Entry, Item: Find(slot.Entry?["id"])))
-                .Where(slot => slot.Item is not null)
-                .Select(slot => new KeyValuePair<string, JsonNode?>(slot.Name, ItemTools.Tidy(new JsonObject
-                {
-                    ["item"] = slot.Item!.Name,
-                    ["itemLevel"] = slot.Item.ItemLevel,
-                    ["picture"] = $"/game/icon/{slot.Item.Icon}.png",
-                    ["materia"] = ItemTools.List(slot.Entry!["materia"]).OfType<JsonObject>().Select(socket => Find(socket["id"])?.Name).OfType<string>().ToArray()
-                        is { Length: > 0 } materia ? string.Join(", ", materia) : null,
-                    ["relicStats"] = slot.Entry["relicStats"] is JsonObject stats
-                        ? string.Join(", ", stats.Where(stat => ItemTools.Number(stat.Value) > 0).Select(stat => $"{ChosenStats.FindName(stat.Key)} {stat.Value}")) : null,
-                })))),
-            ["food"] = Find(set["food"])?.Name,
-        });
+            if (mine.Worn.FirstOrDefault(worn => worn.Name == item.Name) is { } worn)
+                owned[item.Name] = $"wears it{((worn.Stats ?? worn.Materia) is { } put ? $" with {put}" : "")}";
+            else if (mine.Have.GetValueOrDefault(item.Id!.Value) > 0)
+                owned[item.Name] = item.RelicStats is null ? "in the bags or armoury chest" : "in the bags or armoury chest, with stats that aren't known here";
+        }
 
-        ItemMatch? Find(JsonNode? id) => uint.TryParse($"{id}", NumberStyles.None, CultureInfo.InvariantCulture, out var number) ? files.FindItem(number) : null;
+        return new JsonObject
+        {
+            ["items"] = owned,
+            ["about"] = "Only what they wear, their bags and their armoury chest. Anything else in these sets can still be in a saddlebag, with a retainer or in the glamour dresser.",
+        };
     }
 }
