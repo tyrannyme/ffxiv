@@ -51,8 +51,8 @@
 }
 
 /*
- * Neutral surfaces, and one color: the one that the game gives the player's role. `useRoleColor` sets `data-role` on the
- * page. The first color of each pair is for the light theme.
+ * Neutral surfaces, and one color: the one that the game gives the player's role. `CharacterProvider` sets `data-role`
+ * on the page. The first color of each pair is for the light theme.
  */
 :root {
   --background: light-dark(#f3f5f7, #111316);

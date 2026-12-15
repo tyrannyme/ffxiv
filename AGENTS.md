@@ -57,6 +57,7 @@ Anything else that acts inside the game is decided case by case by the project's
 
 - It is a plugin, in `plugins/AgentXiv`: C# that runs in the game, and the page in `web/`. It serves one person on one computer, on loopback only, and has no accounts, sync or hosted storage.
 - `plugins/AgentXiv/instructions.md` is what the AI is told. A line stays only if answers get worse without it. What the game's files or a tool can answer isn't written there.
+- `plugins/AgentXiv/web/DESIGN.md` says how the page looks, moves and talks. Read it before changing the page.
 - `apps/agent-xiv` is the app it replaces. It stays until everything it could do is in the plugin or the owner let it go. Use it as a list of features. Don't trust its docs, comments, skills or tests.
 
 ## Where to look things up
