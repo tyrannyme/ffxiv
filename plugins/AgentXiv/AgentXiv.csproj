@@ -44,6 +44,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="AgentXiv.Tests" />
     <EmbeddedResource Include="instructions.md" LogicalName="instructions.md" />
+    <EmbeddedResource Include="Game\fish.tsv" LogicalName="fish.tsv" />
     <EmbeddedResource Include="guides\*.json" LogicalName="guides/%(Filename).json" />
     <EmbeddedResource Include="web\src\lib\thread-icons.json" LogicalName="thread-icons.json" />
   </ItemGroup>

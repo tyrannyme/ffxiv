@@ -54,11 +54,28 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
 
     public Task<JsonObject?> GetRaidModeAsync(CancellationToken ct) => Task.FromResult<JsonObject?>(new JsonObject
     {
-        ["session"] = new JsonObject { ["territory"] = "Tuliyollal" },
+        ["session"] = new JsonObject { ["territory"] = "Tuliyollal", ["territoryId"] = 1185 },
         ["itemLevel"] = 780,
         ["player"] = new JsonObject { ["contentId"] = "1", ["name"] = "Mossy Quill", ["job"] = "WAR", ["level"] = 100, ["world"] = world, ["homeWorld"] = world, ["companyTag"] = "MOSS" },
         ["duty"] = duty == 0 ? new JsonObject { ["inDuty"] = false } : DescribeRun(),
+        ["environment"] = new JsonObject { ["weather"] = files.Almanac.FindZone(1185)?.FindWeather(DateTimeOffset.UtcNow)?.Name },
         ["targets"] = new JsonObject { ["hard"] = duty == 0 ? null : DescribeTarget() },
+    });
+
+    public Task<OpenTasks?> GetOpenTasksAsync(CancellationToken ct) => Task.FromResult<OpenTasks?>(new OpenTasks
+    {
+        Roulettes = [new("Expert", true), new("Level Cap Dungeons", false), new("Leveling", false), new("Trials", true), new("Alliance Raids", false), new("Normal Raids", false)],
+        AlliedQuests = 9,
+        Leves = 87,
+        NextMap = DateTimeOffset.UtcNow.AddHours(5),
+        CustomDeliveries = 6,
+        Tomestones = (120, 450),
+        HasJournal = true,
+        Journal = new(5, 1, 3, FixedTimes.WeeklyReset.NextAfter(DateTimeOffset.UtcNow)),
+        Bills = [new("Beginner Dawn Hunt Bills", false, null, 5), new("Intermediate Dawn Hunt Bills", false, 2, 5), new("Elite Dawn Hunt Bills", true, 1, 1)],
+        // Not the Challenge Log: the player hasn't opened it since they logged in.
+        Enclave = (12000, 40000),
+        Retainers = [new("Pebble", DateTimeOffset.UtcNow.AddMinutes(-20)), new("Thimble", DateTimeOffset.UtcNow.AddMinutes(25))],
     });
 
     /// <summary>The character has cleared half of the duties.</summary>

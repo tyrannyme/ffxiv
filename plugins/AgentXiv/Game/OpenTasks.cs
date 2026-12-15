@@ -1,0 +1,121 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace AgentXiv.Game;
+
+/// <summary>
+/// What the running game says the player has done and has left, today and this week. Null is what it doesn't know (yet).
+/// </summary>
+public sealed record OpenTasks
+{
+    public sealed record Roulette(string Name, bool IsDone);
+
+    /// <param name="ClaimableSeals">Duties they did and have no seal for yet.</param>
+    public sealed record WondrousTails(int Seals, int ClaimableSeals, int SecondChances, DateTimeOffset Deadline);
+
+    /// <param name="Killed">How many of its marks are done, or null when they haven't taken the bill.</param>
+    public sealed record HuntBill(string Name, bool IsWeekly, int? Killed, int Marks);
+
+    /// <param name="Back">When it is back, or null when it isn't away.</param>
+    public sealed record Errand(string Name, DateTimeOffset? Back);
+
+    public IReadOnlyList<Roulette>? Roulettes { get; init; }
+    public int? AlliedQuests { get; init; }
+    public int? Leves { get; init; }
+    public DateTimeOffset? NextMap { get; init; }
+    public int? CustomDeliveries { get; init; }
+    public (int Have, int Cap)? Tomestones { get; init; }
+
+    public bool? HasJournal { get; init; }
+    public WondrousTails? Journal { get; init; }
+
+    public IReadOnlyList<HuntBill>? Bills { get; init; }
+    public (int Donated, int Allowance)? Enclave { get; init; }
+
+    /// <summary>The entries of the Challenge Log that aren't complete.</summary>
+    public IReadOnlyList<string>? Challenges { get; init; }
+
+    public IReadOnlyList<Errand>? Retainers { get; init; }
+
+    /// <summary>Airships and submersibles.</summary>
+    public IReadOnlyList<Errand>? Voyages { get; init; }
+
+    private IEnumerable<string>? OpenRoulettes => Roulettes?.Where(roulette => !roulette.IsDone).Select(roulette => roulette.Name);
+    private int? TomestonesLeft => Tomestones is { } stones ? stones.Cap - stones.Have : null;
+
+    /// <summary>One line for the note that comes with every message, or null when there is nothing to say.</summary>
+    public string? Summarize(DateTimeOffset now)
+    {
+        string[] today =
+        [
+            .. Count(OpenRoulettes?.Count(), "duty roulettes"),
+            .. Count(AlliedQuests, "Allied Society quests"),
+            .. Count(Retainers?.Count(retainer => retainer.Back <= now), "retainers to send out again"),
+        ];
+        string[] week = [.. Count(TomestonesLeft, "weekly tomestones"), .. Count(CustomDeliveries, "custom deliveries")];
+        return (today.Length, week.Length) switch
+        {
+            (0, 0) => null,
+            (_, 0) => $"Left today: {string.Join(", ", today)}.",
+            (0, _) => $"Left this week: {string.Join(", ", week)}.",
+            _ => $"Left today: {string.Join(", ", today)}. This week: {string.Join(", ", week)}.",
+        };
+
+        static IEnumerable<string> Count(int? count, string name) => count is > 0 ? [$"{count} {name}"] : [];
+    }
+
+    public string Describe(PlayerClock clock, DateTimeOffset now, bool withChallenges)
+    {
+        var text = new StringBuilder();
+        List<string> unknown = [];
+
+        text.AppendLine($"Today, until the daily reset {clock.Describe(FixedTimes.DailyReset.NextAfter(now), now)}:");
+        Add("Duty roulettes", OpenRoulettes?.ToArray() is not { } open ? null : open.Length == 0 ? "all bonuses taken"
+            : $"bonus left for {string.Join(", ", open)}. The character has the level for these, but may not have unlocked each", "can't be read right now");
+        Add("Allied Society quests", AlliedQuests is { } quests ? $"{quests} of 12 left" : null, "none unlocked, or not loaded");
+        Add("Hunt bills", DescribeBills(weekly: false), "none unlocked, or not loaded");
+        Add("Treasure map", NextMap is not { } map ? null : map > now ? $"the next can be gathered {clock.Describe(map, now)}"
+            : "can be gathered, unless they gathered one since they last opened Timers", "open Timers once and I'll know");
+
+        text.AppendLine($"This week, until the weekly reset {clock.Describe(FixedTimes.WeeklyReset.NextAfter(now), now)}:");
+        Add("Weekly tomestones", Tomestones is not var (have, cap) ? null : have >= cap ? $"all {cap} earned" : $"{have} of {cap} earned", "can't be read right now");
+        Add("Custom deliveries", CustomDeliveries is { } deliveries ? $"{deliveries} of 12 left" : null, "no customer unlocked, or not loaded");
+        Add("Wondrous Tails", HasJournal is not { } has ? null
+            : !has ? "no journal, so they can ask Khloe Aliapoh in Idyllshire for one if they haven't had this week's"
+            : Journal is not { } journal ? "a journal that has expired"
+            : $"{journal.Seals} of 9 seals{(journal.ClaimableSeals > 0 ? $", {journal.ClaimableSeals} more to place now" : "")}, {journal.SecondChances} second chance points, to hand in before {clock.Describe(journal.Deadline, now)}",
+            "can't be read right now");
+        Add("Elite hunt bills", DescribeBills(weekly: true), "none unlocked, or not loaded");
+        Add("Doman Enclave", Enclave is var (donated, allowance) ? $"{donated} of {allowance} gil donated" : null, "not unlocked, or visit the enclave once and I'll know");
+        Add("Challenge Log", Challenges is { } entries ? $"{entries.Count} entries open{(withChallenges && entries.Count > 0 ? $": {string.Join(", ", entries)}" : "")}" : null, "open the Challenge Log once and I'll know");
+
+        text.AppendLine("Any time:");
+        Add("Levequests", Leves is { } leves ? $"{leves} of 100 allowances, {(leves >= 100 ? "full" : $"3 more {clock.Describe(FixedTimes.Leves.NextAfter(now), now)}")}" : null, "can't be read right now");
+        Add("Retainer ventures", DescribeErrands(Retainers), "use a summoning bell once and I'll know");
+        Add("Company voyages", DescribeErrands(Voyages), "only visible inside the Free Company's workshop");
+
+        unknown.Add("weekly raid loot, Mini and Jumbo Cactpot tickets and Fashion Report tries: no reliable reading, so ask them or let them look in the game");
+        text.AppendLine("Not known, so never guess these:");
+        foreach (var line in unknown)
+            text.AppendLine($"- {line}");
+        return text.ToString().TrimEnd();
+
+        void Add(string name, string? known, string otherwise)
+        {
+            if (known is not null)
+                text.AppendLine($"- {name}: {known}");
+            else
+                unknown.Add($"{name}: {otherwise}");
+        }
+
+        string? DescribeErrands(IReadOnlyList<Errand>? errands) => errands is null ? null : errands.Count == 0 ? "none" : string.Join("; ", errands.Select(errand =>
+            $"{errand.Name} {(errand.Back is not { } back ? "isn't away" : back <= now ? "is back" : $"is back {clock.Describe(back, now)}")}"));
+    }
+
+    private string? DescribeBills(bool weekly) => Bills?.Where(bill => bill.IsWeekly == weekly).ToArray() is { Length: > 0 } bills
+        ? string.Join("; ", bills.Select(bill =>
+            $"{bill.Name} {(bill.Killed is not { } killed ? "not taken" : killed >= bill.Marks ? "done" : $"taken, {killed} of {bill.Marks} marks done")}"))
+        : null;
+}

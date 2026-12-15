@@ -8,6 +8,8 @@ Everything in this repository is under the [MIT license](LICENSE), except for wh
 
 **AI Elements** (`apps/agent-xiv/components/ai-elements` and `plugins/AgentXiv/web/src/components/ai-elements`): Apache License 2.0, Copyright 2023 Vercel, Inc. [Source](https://github.com/vercel/ai-elements), [license](apps/agent-xiv/components/ai-elements/LICENSE). The files are changed to fit the app.
 
+**Carbuncle Plushy's fish tracker** (`plugins/AgentXiv/Game/fish.tsv`, also in Agent XIV's download): MIT, Copyright (c) 2019 icykoneko. [Source](https://github.com/icykoneko/ff14-fish-tracker-app). The terms are the same as in [LICENSE](LICENSE), with that copyright line. The file has the conditions of each fish that its players found out, in another form and without names. `scripts/update-fish.mjs` makes it.
+
 ## In the downloads
 
 The plugins' downloads also contain these, unchanged:

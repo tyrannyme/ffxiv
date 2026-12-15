@@ -6,7 +6,9 @@
 - Your character and their portrait are below your chats.
 - Searching your chats also finds what was said in them.
 - Answers are short, and quick when no search is needed.
-- It knows the time on your clock, and when the resets, Fashion Report, ocean fishing and the Jumbo Cactpot are.
+- It knows the time on your clock, and when the resets, Fashion Report, GATEs and the Jumbo Cactpot are.
+- Ask about the weather in any zone, gathering nodes that come and go, the next ocean fishing boats, and when a fish bites.
+- It sees what you have left today and this week, such as roulettes, custom deliveries and Wondrous Tails. So ask it what to do in the next half hour.
 - Ask for the best gear for your job, with materia and food, for the current patch.
 - Ask about maintenance, events and patch news. It reads the Lodestone as it is now.
 - A new icon.

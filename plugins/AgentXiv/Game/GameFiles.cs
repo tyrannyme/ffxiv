@@ -17,7 +17,7 @@ public sealed record ItemMatch(uint Id, string Name, uint Icon, string Category,
 public sealed record JobMatch(uint Id, string Short, string Name, string Role);
 
 /// <summary>What the game calls things. Markets are the worlds, data centers and regions with a market board to compare.</summary>
-public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs);
+public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null);
 
 /// <summary>Reads the player's own copy of the game: its tables and its pictures.</summary>
 public sealed class GameFiles(GameData data, GameNames? madeUp = null)
@@ -58,6 +58,11 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
         (_, _, 33) => "crafter",
         _ => "gatherer",
     };
+
+    private readonly Lazy<Almanac> almanac = new(() => madeUp is not null ? madeUp.Almanac ?? new([], [], [], [], FishNeeds.ReadAll(), new HashSet<uint>()) : Almanac.Read(data));
+
+    /// <summary>What has to do with time.</summary>
+    public Almanac Almanac => almanac.Value;
 
     /// <summary>The region of a world, by its number in the game.</summary>
     public (uint Id, string Name)? FindRegion(string world)

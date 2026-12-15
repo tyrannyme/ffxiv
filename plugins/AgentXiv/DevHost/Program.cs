@@ -65,6 +65,8 @@ async Task CheckAsync()
     foreach (var item in files.FindItems("grade potion", 3))
         Console.WriteLine($"  {item}");
 
+    await CheckTimesAsync();
+
     Pictures("Duty pictures", data.GetExcelSheet<ContentFinderCondition>()!.Where(duty => duty.Image > 0).Select(duty => duty.Image));
     Pictures("Item icons", data.GetExcelSheet<Item>()!.Where(item => !item.Name.IsEmpty).Select(item => (uint)item.Icon), 500);
     Pictures("Action icons", data.GetExcelSheet<Action>()!.Where(action => !action.Name.IsEmpty).Select(action => (uint)action.Icon), 500);
@@ -93,6 +95,42 @@ async Task CheckAsync()
     var secret = "secret"u8.ToArray();
     var sealedSecret = new WindowsProtector().Protect(secret);
     Console.WriteLine($"Protected storage: {(new WindowsProtector().Unprotect(sealedSecret).SequenceEqual(secret) && sealedSecret.AsSpan().IndexOf(secret) < 0 ? "works" : "FAILS")}");
+}
+
+// What the files say about times, next to what others published. FixedTimes.cs and Almanac.cs name the sources.
+async Task CheckTimesAsync()
+{
+    Time("Weather, nodes, fish and boats, first read", () => files.Almanac.Nodes.Count);
+    var almanac = files.Almanac;
+    Compare("Eureka Anemos", almanac.FindZone("Eureka Anemos")?.FindWeather(DateTimeOffset.FromUnixTimeSeconds(1522399121))?.Name, "Showers");
+    Compare("Eureka Pagos", almanac.FindZone("Eureka Pagos")?.FindWeather(DateTimeOffset.FromUnixTimeSeconds(1542651599))?.Name, "Fog");
+    foreach (var (zone, weather) in new[] { ("Eureka Pyros", "Umbral Wind"), ("The Sea of Clouds", "Fog"), ("The Ruby Sea", "Fair Skies") })
+        Compare(zone, almanac.FindZone(zone)?.FindWeather(DateTimeOffset.FromUnixTimeSeconds(1542591400))?.Name, weather);
+    Compare("Boat at the start of 2026", DescribeStops(almanac.FindVoyages(new(2026, 1, 1, 0, 0, 0, TimeSpan.Zero)).Ruby), "The Sirensong Sea night, Kugane day, The One River sunset");
+    Compare("Boat on 11 December 2026", DescribeStops(almanac.FindVoyages(new(2026, 12, 11, 20, 0, 0, TimeSpan.Zero)).Ruby), "Unnamed Island sunset, The Sirensong Sea night, Thavnair day");
+
+    var clock = new PlayerClock();
+    var made = new FakeGame(files);
+    foreach (var question in new JsonObject[]
+    {
+        new() { ["about"] = "weather" }, new() { ["about"] = "weather", ["place"] = "Empyreum" }, new() { ["about"] = "weather", ["place"] = "Coerthas Central", ["find"] = "Blizzards" },
+        new() { ["about"] = "nodes" }, new() { ["about"] = "nodes", ["find"] = "legendary", ["place"] = "Urqopacha" }, new() { ["about"] = "boats" }, new() { ["about"] = "events" },
+    })
+        await AskAsync("get_schedule", question);
+    foreach (var item in new[] { "Coelacanth", "Ruby Dragon", "The Drowned Sniper", "Sothis", "Silver Ore", "Nothing at all" })
+        await AskAsync("get_catch_times", new() { ["item"] = item });
+    await AskAsync("ingame_get_open_tasks", []);
+    Time("The note that comes with every message", () => new Moment(clock, files, made).DescribeAsync(CancellationToken.None).Result);
+
+    async Task AskAsync(string tool, JsonObject question)
+    {
+        var watch = Stopwatch.StartNew();
+        var answer = await new TimeTools(files, clock, made).Create().Single(one => one.Name == tool).Run(question, CancellationToken.None);
+        Console.WriteLine($"{tool} {question.ToJsonString()}: {watch.Elapsed.TotalMilliseconds:F1} ms, {answer.Text.Length} characters\n{answer.Text}\n");
+    }
+
+    static string DescribeStops(Voyage voyage) => string.Join(", ", voyage.Stops.Select(stop => $"{stop.Name} {stop.TimeOfDay}"));
+    static void Compare(string what, string? found, string published) => Console.WriteLine($"{what}: {found}{(found == published ? "" : $", but {published} was published: WRONG")}");
 }
 
 static void Time(string name, Func<object> action)

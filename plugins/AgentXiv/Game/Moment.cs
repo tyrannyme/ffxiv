@@ -18,20 +18,24 @@ public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game)
     public async Task<string> DescribeAsync(CancellationToken ct)
     {
         JsonObject? state = null;
+        OpenTasks? tasks = null;
         try
         {
             if (game is not null)
+            {
                 state = await game.GetRaidModeAsync(ct).WaitAsync(GameTimeout, ct).ConfigureAwait(false);
+                tasks = await game.GetOpenTasksAsync(ct).WaitAsync(GameTimeout, ct).ConfigureAwait(false);
+            }
         }
         catch (TimeoutException)
         {
             // The game is loading.
         }
 
-        return Describe(state, DateTimeOffset.UtcNow);
+        return Describe(state, tasks, DateTimeOffset.UtcNow);
     }
 
-    internal string Describe(JsonObject? state, DateTimeOffset now)
+    internal string Describe(JsonObject? state, OpenTasks? tasks, DateTimeOffset now)
     {
         var world = (string?)state?["player"]?["world"];
         var region = world is null ? null : files.FindRegion(world);
@@ -44,8 +48,23 @@ public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game)
         ];
         if ((bool?)state?["duty"]?["inDuty"] == true)
             lines.Add($"In a duty: {state["duty"]!["name"]}.");
+        lines.Add($"Eorzea time: {EorzeaClock.DescribeTime(now)}.{DescribeWeather(state, now)}");
+        if (tasks?.Summarize(now) is { } left)
+            lines.Add(left);
         lines.Add("What happens next at fixed times:");
         lines.AddRange(FixedTimes.Describe(clock, region?.Id, now));
         return string.Join('\n', lines);
+    }
+
+    /// <summary>The weather they see, and what comes next when the forecast agrees with that.</summary>
+    private string DescribeWeather(JsonObject? state, DateTimeOffset now)
+    {
+        if ((string?)state?["environment"]?["weather"] is not { } seen)
+            return "";
+        var next = EorzeaClock.FindWeatherStart(now) + EorzeaClock.WeatherPeriod;
+        var zone = (int?)state["session"]?["territoryId"] is { } territory ? files.Almanac.FindZone((uint)territory) : null;
+        return zone?.FindWeather(now)?.Name == seen && zone.FindWeather(next) is { } then
+            ? $" Weather here: {seen}, and from {clock.Describe(next, now)} {then.Name}."
+            : $" Weather here: {seen}.";
     }
 }

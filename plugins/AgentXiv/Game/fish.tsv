@@ -1,0 +1,1113 @@
+# Made by scripts/update-fish.mjs from https://github.com/icykoneko/ff14-fish-tracker-app at f5a51e5d3eb0eccb9a5e25899397e0d9cb5a6f66.
+# MIT, Copyright (c) 2019 icykoneko. What its players found out: hours in Eorzea, and the game's numbers for weather, items and places.
+id	disputed	from	until	weather	before	bait	first	intuition	hookset	tug	snagging	lure	spot
+4869	0	0	24			2585			Precision	light	0		
+4872	0	0	24			2587			Precision	light	0		
+4874	0	0	24			2587			Powerful	medium	0		
+4888	0	0	24			2587 4874			Powerful	medium	0		
+4898	0	18	6			2596			Precision	light	0		52
+4904	0	0	24			2585 4869			Powerful	medium	0		74
+4905	0	0	24	7 15		2601			Powerful	medium	0		90
+4906	0	0	24			2616 4898			Powerful	medium	0		101
+4911	0	17	22			2606			Powerful	medium	0		71
+4913	0	0	24	7 8		2606			Powerful	medium	0		108
+4915	0	10	18			2628			Powerful	heavy	0		47
+4918	1	0	24			2616 4898			Powerful	medium	0		63
+4919	0	0	24			2585 4869 4904			Powerful	heavy	0		
+4924	0	9	15	1 2		2585 4869 4904			Powerful	heavy	0		74
+4927	0	0	24			2586			Precision	light	0		
+4937	0	0	24			2599			Precision	light	0		
+4942	0	0	24			2592			Precision	light	0		
+4945	0	15	10			2592			Precision	light	0		54
+4948	0	0	24			2594			Precision	light	0		
+4951	0	0	24			2594			Powerful	medium	0		3
+4953	0	17	10			2594			Powerful	medium	0		98
+4958	0	17	10			2594			Powerful	medium	0		80
+4978	0	0	24			2599			Precision	light	0		
+4985	0	17	10			2599			Powerful	medium	0		80
+4991	0	0	24	7 8		2620			Powerful	medium	0		56
+4994	0	17	10			2601			Powerful	medium	0		9
+4995	0	0	24			2626			Precision	light	0		
+4999	0	0	24	1 2 3 4		2618			Precision	light	0		55
+5002	0	0	24			2599 4978			Powerful	medium	0		
+5007	0	0	24	14 2 1		2603			Powerful	medium	0		84
+5008	0	0	24			2603			Powerful	medium	0		21
+5011	0	0	24			2599 4978			Precision	light	0		
+5016	0	4	9			2626			Powerful	medium	0		99
+5017	0	10	15	1 2		2607			Powerful	medium	0		82
+5021	0	0	24	17		2625			Powerful	medium	0		24
+5022	0	0	24	4 3		2620 4995			Powerful	medium	0		9
+5023	0	0	24	9 10		2607			Powerful	medium	0		16
+5027	0	17	9			2607			Powerful	medium	0		22
+5031	0	0	24			2599 4978 5011			Powerful	medium	0		58
+5035	0	0	24			2600			Powerful	medium	0		
+5040	0	0	24			2605			Powerful	medium	0		
+5544	0	0	24			2610			Precision	light	0		29
+7678	0	9	14			2591			Precision	heavy	0		37
+7679	0	9	14			2586			Precision	heavy	0		39
+7680	0	0	24			2589			Powerful	heavy	0		44
+7681	0	0	24			2586			Precision	heavy	0		43
+7682	0	0	24	4 3 5		2594			Precision	heavy	0		42
+7683	0	18	2			2592 4942			Powerful	heavy	0		8
+7684	0	16	2			2585 4869 4904			Powerful	heavy	0		60
+7685	0	9	14			2587			Precision	heavy	0		36
+7686	0	0	24	1 2		2611 4874			Powerful	heavy	0		38
+7687	0	19	3			2606			Precision	heavy	0		59
+7688	0	0	24			2588			Precision	heavy	0		40
+7689	0	0	24	4 3 11		2614			Powerful	heavy	0		77
+7690	0	0	24			2628			Powerful	heavy	0		47
+7691	0	16	22			2589			Powerful	heavy	0		49
+7692	0	17	3			2588			Precision	heavy	0		75
+7693	0	9	14	1 2		2628			Powerful	heavy	0		64
+7694	0	21	3			2586 4927			Precision	heavy	0		6
+7695	0	17	21			2623			Powerful	heavy	0		19
+7696	0	0	24			2588			Powerful	heavy	0		91
+7697	0	0	24	4 3 5		2626			Powerful	heavy	0		50
+7698	0	19	24			2588			Precision	heavy	0		76
+7699	0	9	14			2611			Powerful	heavy	0		18
+7700	0	21	3	7		2594			Powerful	heavy	0		3
+7701	0	9	14	4 3		2614			Precision	heavy	0		100
+7702	0	17	7	7 8		2592			Powerful	heavy	0		79
+7703	0	17	21			2590			Precision	heavy	0		96
+7704	0	20	3	7 8		2597			Powerful	heavy	0		78
+7705	0	0	24			2586 4927			Precision	heavy	0		2
+7706	0	21	3			2594			Powerful	heavy	0		73
+7707	0	9	17			2587 4874			Powerful	heavy	0		35
+7708	0	15	21			2590			Powerful	heavy	0		81
+7709	0	5	8			2617			Powerful	heavy	0		41
+7710	0	0	24	7		2596			Precision	heavy	0		45
+7711	0	0	24			2619			Powerful	heavy	0		70
+7712	0	21	3			2589			Precision	heavy	0		46
+7713	0	17	2	7 15		2601			Powerful	heavy	0		90
+7714	0	0	24	1 2		2594			Precision	heavy	0		72
+7902	0	17	18.5			2597			Precision	heavy	0		97
+7903	0	3	5	3 4 5		2591			Powerful	heavy	0		48
+7904	0	4	6			2614			Powerful	heavy	0		67
+7905	0	17	19.5	3 4		2620 4995			Powerful	heavy	0		66
+7906	0	17.5	18			2606			Powerful	heavy	0		71
+7907	0	21	23			2594			Powerful	heavy	0		10
+7908	0	18	19			2594			Powerful	heavy	0		11
+7909	0	20	23			2613			Powerful	heavy	0		51
+7910	0	20	22			2606			Powerful	heavy	0		69
+7911	0	0	24	4		2592 4948			Powerful	heavy	0		83
+7912	0	0	24	7		2594 4948			Powerful	heavy	0		7
+7913	0	0	8	4 3		2595			Powerful	heavy	0		13
+7914	0	0	24			2597			Powerful	heavy	0		14
+7915	0	19	21	1 2		2596 4898			Powerful	heavy	0		52
+7916	0	19	22			2594			Powerful	heavy	0		98
+7917	0	4	6	1 2		2596 4898			Powerful	heavy	0		104
+7918	0	17.5	20	1		2599			Powerful	heavy	0		80
+7919	0	21	24	4 3		2607			Precision	heavy	0		106
+7920	0	18	23			2597			Precision	heavy	0		4
+7921	0	21.5	3	1 2		2617			Powerful	heavy	0		12
+7922	0	0	24	9 10		2599 4978			Powerful	heavy	0		15
+7923	0	23	4	4		2592 4942			Powerful	heavy	0		105
+7924	0	9	15	1		2598			Powerful	heavy	0		53
+7925	0	17	20			2599			Precision	light	0		54
+7926	0	0	24	6		2619			Powerful	heavy	0		61
+7927	0	16	18.75			2626			Powerful	heavy	0		155
+7928	0	12	18	14		2603			Powerful	heavy	0		84
+7929	0	0	24	4		2620			Powerful	heavy	0		85
+7930	0	0	24	14		2600 5035			Powerful	heavy	0		87
+7931	0	9	16	14		2600 5035			Powerful	heavy	0		86
+7932	0	0	24	16		2623			Powerful	heavy	0		26
+7933	0	22	4			2603			Precision	heavy	0		31
+7934	0	18	21			2599			Powerful	heavy	0		5
+7935	0	0	24	9		2599 4978			Powerful	heavy	0		92
+7936	0	0	24	10		2607			Powerful	heavy	0		16
+7937	0	19.5	2.75	7		2601			Powerful	heavy	0		99
+7938	0	0	24	1 2		2618			Powerful	heavy	0		55
+7939	0	0	24	4		2599			Powerful	heavy	0		56
+7940	0	9	16	1 2		2592 4948			Precision	heavy	0		57
+7941	0	9	15	4 3 5		2587 4872			Powerful	heavy	0		62
+7942	0	0	24	4		2601			Powerful	heavy	0		82
+7943	0	22	4	4		2626 4995			Powerful	heavy	0		89
+7944	0	5	7	1 2		2623			Powerful	heavy	0		30
+7945	0	20	4	1 2		2597 4937			Powerful	heavy	0		28
+7946	0	0	24			2599 4937			Precision	heavy	0		32
+7947	0	4.5	10	4		2624			Powerful	heavy	0		20
+7948	0	23.5	1.0833333333333333			2616 4898			Powerful	heavy	0		101
+7949	0	10	15	1 2		2605 5040			Powerful	heavy	0		34
+7950	0	17	3	4 3 5		2585 4869 4904 4919			Powerful	heavy	0		65
+7951	0	3	13	17		2603			Powerful	heavy	0		22
+8752	0	0	24			2599 4978	5031x3	600	Powerful	heavy	0		58
+8753	0	0	24	1	7 8	2587 4874 4888			Powerful	heavy	0		107
+8754	0	0	24	7 8		2606	4913x3	350	Powerful	heavy	0		108
+8755	0	22	3	4 3 5		2596 4898			Powerful	heavy	0		63
+8756	0	20	4	4 3 5	1 2	2596 4898			Powerful	heavy	0		63
+8757	0	19	2	1 2		2585 4869 4904			Powerful	heavy	0		102
+8758	0	0	24	1 2	17	2603			Precision	heavy	0		25
+8759	0	0	24	17	1 2	2603			Powerful	heavy	0		23
+8760	0	0	24			2625	5008x5	300	Powerful	heavy	0		21
+8761	0	18	9	17		2592 4942 5002			Powerful	heavy	0		24
+8762	0	8	18	17		2599 4978 5011			Powerful	heavy	0		94
+8763	0	0	24			2599 4978 5002	8762x1	1400	Powerful	heavy	0		94
+8764	0	0	24			2585 4869 4904	4904x6	120	Powerful	heavy	0		74
+8765	0	18	5	4		2599 4978 5002			Powerful	heavy	0		103
+8766	0	0	24	4 3 1 2	7	2599 4978			Powerful	heavy	0		95
+8767	0	1	3.3333333333333335	4	1 2	2599 4978			Powerful	heavy	0		88
+8768	0	8	20	14	4 3	2600 5035			Powerful	heavy	0		86
+8769	0	19	4	16 15		2599 4937	5544x5	180	Powerful	heavy	0		29
+8770	0	0	24	1 2	16 15	2607			Precision	heavy	0		33
+8771	0	0	24	16	1 2	2605 5040			Powerful	heavy	0		27
+8772	1	0	24			2605 5040 8771			Powerful	heavy	0		27
+8773	0	0	24	4 3	7 9	2620 4995			Powerful	heavy	0		9
+8774	0	0	24	9 10		2603			Powerful	heavy	0		17
+8775	0	0	24			2624	8774x1	60	Powerful	heavy	0		17
+8776	0	4.5	11.5	4	1 2	2599 4978			Powerful	heavy	0		93
+10123	0	23	2			2619			Powerful	heavy	0		51
+12713	0	0	24			12706			Precision	light	0		111
+12715	0	0	24			12705			Precision	light	0		
+12716	0	0	24			12712			Precision	light	0		
+12721	0	0	24	3 4 11		12707			Powerful	medium	0		117
+12722	0	0	24			12704			Precision	light	0		
+12723	0	0	24	2 1		12708			Precision	light	0		139
+12724	0	0	24	16 15		12708			Precision	light	0		110
+12726	0	8	20			2599 4937			Powerful	medium	0		111
+12727	0	0	24	15 16		12705 12715			Powerful	medium	0		112
+12730	0	0	24			12707			Precision	light	0		
+12733	0	0	24			12706			Precision	light	1		119
+12739	0	10	18			12711			Powerful	medium	0		135
+12740	0	0	24	11 3 4		12707			Powerful	medium	0		117
+12741	0	0	24	11 4 3		12706			Powerful	medium	0		117
+12742	0	16	18.25			12704			Precision	light	0		131
+12743	0	9	24			12711			Precision	light	0		129
+12746	0	0	24	3 4 5		12708			Precision	light	0		138
+12749	0	0	24	1 2		12707			Powerful	medium	0		136
+12751	0	0	24	3		12711			Powerful	medium	0		144
+12753	0	0	24			28634			Precision	light	0		
+12754	0	0	24			28634			Precision	light	0		
+12757	0	0	24			12705			Precision	light	0		
+12761	0	0	6	11 3 4		12704 12722			Powerful	medium	0		118
+12762	0	0	24	15 16		12705			Precision	light	0		109
+12763	0	0	24	15 16		2607 12715			Powerful	medium	0		116
+12765	0	0	24	15 16		12711			Powerful	medium	0		116
+12766	0	0	24	15 16		12708 12724			Precision	light	0		110
+12767	0	21	3			12711			Powerful	medium	0		119
+12768	0	0	24			12711			Powerful	medium	0		129
+12774	0	21	24			12711			Precision	light	0		144
+12776	0	0	24			12710			Precision	light	0		
+12777	0	0	24			12705			Precision	light	0		
+12780	0	0	24			12706			Powerful	medium	0		
+12784	0	10	14	1 2		28634 12753 12805			Powerful	medium	0		134
+12786	0	18	6			12709 12754			Powerful	medium	0		123
+12789	0	0	24	3		12708			Powerful	medium	0		134
+12792	0	8	11.666666666666666			12706			Powerful	medium	0		131
+12796	0	8	18			28634 12715			Powerful	medium	0		111
+12799	0	0	24	2 1		12712 12716			Precision	light	0		110
+12800	0	0	24			12709			Powerful	medium	0		124
+12802	0	18	20.5			12707 12730			Powerful	heavy	0		135
+12803	0	18	3	3		12711			Powerful	heavy	0		143
+12804	0	0	24			12704 12757			Powerful	medium	0		125
+12805	0	0	24			12712			Powerful	medium	0		
+12810	0	0	24			28634			Precision	light	0		139
+12812	0	0	24	9		12710			Powerful	medium	0		140
+12814	0	0	24			12712			Powerful	medium	0		139
+12815	0	0	24	9		30136 12776			Powerful	medium	0		146
+12816	0	20	3			30136 12776			Precision	light	0		146
+12821	0	9	16.5			12712			Powerful	heavy	0		133
+12825	0	0	24			12712 12805			Powerful	heavy	0		145
+12826	0	0	24			12709 12754			Powerful	medium	0		122
+12827	0	0	24	9		30136 12776			Powerful	medium	0		146
+12828	0	22	3.3333333333333335			12704 12722			Powerful	medium	0		120
+12829	0	0	24	2 1		12711			Powerful	heavy	0		136
+12830	0	13	20			12711			Powerful	heavy	0		127
+12831	0	15	18			12707 12730			Powerful	heavy	0		128
+12832	0	9	17	1 2		28634 12754			Powerful	heavy	0		124
+12833	0	15	18			12708			Powerful	heavy	0		145
+12834	0	0	24			12712			Powerful	medium	0		139
+12835	0	0	24			12712			Powerful	heavy	0		134
+12836	0	0	24	2 1		12711			Powerful	medium	0		128
+12837	0	0	6			12711			Precision	light	0		112
+13727	0	0	24	9		12710			Powerful	medium	0		146
+13728	0	0	4	16		12711			Precision	light	0		111
+13729	0	0	24			12711			Precision	light	0		117
+13730	0	0	6	1 2		12712			Precision	light	1		139
+13731	0	15.5	17	1 2		12712			Powerful	medium	0		132
+13732	0	0	6	3 4		12711			Powerful	medium	0		128
+14211	0	6	12			12711			Powerful	heavy	0		120
+14212	0	0	24			12705			Precision	light	0		126
+14213	0	0	24	2 1		12712			Powerful	medium	0		137
+14215	0	0	24	1 2		12709			Precision	light	1		124
+14216	0	0	24			12711			Powerful	medium	0		112
+14217	0	0	24			12711			Precision	light	1		116
+14218	1	0	24			12710			Precision	light	0		142
+14219	0	0	24			12711			Powerful	heavy	0		114
+14220	0	0	24	4 3		12711			Powerful	medium	0		127
+15439	0	0	24			12711			Powerful	heavy	1		114
+15626	0	0	24			12711			Precision	heavy	0		109
+15627	0	0	24			12711			Precision	heavy	1		113
+15628	0	0	24			12711			Powerful	heavy	0		115
+15629	0	0	24	11 4 3		12711			Powerful	heavy	0		117
+15630	0	22	2	11 4 3		12711			Powerful	heavy	0		119
+15631	0	0	24			12709 12754			Powerful	heavy	0		121
+15632	0	0	24			12707 12780			Powerful	heavy	0		125
+15633	0	8	10			12711			Powerful	heavy	0		129
+15634	0	4	6	1 2		12712			Precision	heavy	0		132
+15635	0	14	16			12711			Powerful	heavy	0		135
+15636	0	0	24	5		12712			Powerful	heavy	0		138
+15637	0	0	24			12710 12776			Powerful	heavy	0		140
+15638	0	21	2	3		12705 12777			Powerful	heavy	0		143
+16742	0	0	24	6	1	12712 12805			Powerful	heavy	0		133
+16743	0	0	24	1	4	28634 12753			Powerful	heavy	0		139
+16744	0	0	24	9	3	30136 12776			Powerful	heavy	0		146
+16745	0	0	24	16	16 15	12708 12724			Precision	heavy	0		110
+16746	0	10	18	16		12705 12715			Powerful	heavy	0		111
+16747	0	12	16	1	3 4 11	12711			Powerful	heavy	0		118
+16748	0	21	2	1		12705 12757			Powerful	heavy	0		126
+16749	0	10	13	1	6	12711			Precision	heavy	0		130
+16750	0	10	13	2 1		12712			Powerful	heavy	0		137
+16751	0	2	6			12709			Precision	heavy	0		122
+16752	0	0	24			12710 12776			Precision	heavy	0		141
+16753	0	6	10			12705 12777			Precision	heavy	0		144
+16754	0	2	6	8	7	12706 12780			Powerful	heavy	0		128
+16756	0	0	24	16	15 16	2607 12715			Powerful	heavy	0		116
+17577	0	10	14	1		12711			Powerful	heavy	0		112
+17578	0	0	24	16	15	12711			Powerful	heavy	0		114
+17579	0	8	12	1	4	12707 12730			Powerful	heavy	0		136
+17580	0	18	22	9	3	12710			Precision	heavy	0		142
+17581	0	0	24	9	2	12712 12805			Powerful	heavy	0		145
+17582	0	6	8	9	11 3 4	12704 12722			Powerful	heavy	0		120
+17583	0	8	16	1	1	12709 12754			Powerful	heavy	0		123
+17584	0	8	16	1 2	4 11 3	28634 12754			Powerful	heavy	0		124
+17585	0	0	24	8	3 4	12704 12757			Powerful	heavy	0		127
+17586	0	0	24	6	3	12711			Powerful	heavy	0		131
+17587	0	0	24	6	1	12712			Powerful	heavy	0		134
+17588	0	10	15	1 2		28634 12754	12800x3 12754x5	180	Powerful	heavy	0		124
+17589	0	0	24	9		30136 12776	13727x3	105	Precision	heavy	0		146
+17590	0	1	4	1		12705 12757	12757x6	160	Precision	heavy	0		127
+17591	0	5	7	1		12712	12810x3 12753x3	60	Precision	heavy	0		139
+17592	0	0	3	16		12705 12715	12715x5	120	Precision	heavy	0		112
+17593	0	5	8	6		12712 12805	12805x5	100	Powerful	heavy	0		134
+20018	0	0	24	9		20617 20112			Powerful	heavy	0		159
+20020	0	0	24			20675			Powerful	heavy	0		172
+20021	0	16	24			20675			Powerful	medium	0		173
+20022	0	0	24			20676			Powerful	medium	0		162
+20024	0	0	24			20675			Precision	light	0		178
+20025	0	0	24			20616			Powerful	medium	0		
+20027	0	20	4			20615			Powerful	heavy	0		171
+20030	0	0	4	7		20675			Powerful	medium	0		176
+20034	0	10	18	1		20676			Powerful	medium	0		160
+20036	0	0	24	1		20615			Precision	light	0		198
+20040	0	12	18	10		20616 20025			Powerful	heavy	0		196
+20043	0	0	24	1		20675			Precision	light	0		192
+20048	0	0	24			20676			Powerful	medium	0		161
+20051	0	0	24	7		20675			Powerful	heavy	0		174
+20054	0	0	24			20617 20112			Powerful	medium	0		157
+20056	0	0	24			20615			Powerful	medium	0		
+20058	0	0	24	3 4		20614 20064			Powerful	medium	0		185
+20064	0	0	24			20613			Precision	light	0		
+20073	0	0	24	3 5 4 11		20675			Powerful	medium	0		193
+20074	0	0	24	5		20675			Powerful	heavy	0		193
+20076	0	0	24	4 5 3 11		20615			Powerful	medium	0		194
+20084	0	0	24	3 4		28634			Precision	light	0		187
+20085	0	16	18.25			20613			Precision	light	0		187
+20086	0	0	24	3 4		20619			Powerful	medium	0		187
+20100	0	8	16	3 5		20676			Powerful	heavy	0		162
+20104	0	0	24			20618			Powerful	heavy	0		164
+20105	0	0	24			20618			Powerful	heavy	0		164
+20112	0	0	24			20617			Precision	light	0		
+20114	0	0	24	7 8		20619			Powerful	medium	0		170
+20120	0	0	24			20619			Powerful	medium	0		172
+20122	0	10	18			20615			Powerful	medium	0		174
+20124	0	17	10			29717			Powerful	medium	0		169
+20127	0	0	24			20614			Precision	light	0		
+20128	0	0	24			20615			Precision	light	0		175
+20141	0	0	24	1 2		20619			Powerful	heavy	0		195
+20142	0	0	4	4		20675			Powerful	medium	0		186
+20143	0	0	24	7 8		2585 4869 4904			Powerful	medium	0		156
+20210	0	0	24				20217x7				0		480
+20217	0	0	24								0		472
+20220	0	0	24				20228x7				0		481
+20222	0	0	24								0		476
+20227	0	0	24				20217x7				0		480
+20228	0	0	24								0		473
+20230	0	0	24				20228x7				0		481
+20233	0	0	24				20222x7				0		482
+20234	0	0	24				20222x7				0		482
+20236	0	0	24								0		478
+20238	0	0	24				20236x7				0		483
+20239	0	0	24				20236x7				0		483
+20524	0	8	16			2585 4869 4904			Powerful	heavy	0		156
+20528	0	0	24				20217x7				0		480
+20785	0	0	24			28634			Precision	light	0		185
+20786	0	0	24			28634			Precision	light	0		158
+20787	0	0	24			20614			Precision	light	0		165
+20788	0	0	24			28634			Powerful	medium	0		188
+20789	0	0	24			20615			Powerful	medium	0		192
+21174	0	19	23	3 4		20619			Powerful	medium	0		187
+21175	0	12	16	3 4 5 11		20619			Precision	light	0		195
+21176	0	8	12	5		20676			Powerful	heavy	0		159
+21177	0	0	4			20675			Powerful	medium	0		168
+21178	0	16	20	2 1		20675			Precision	light	0		178
+21179	0	2	12								0		472
+21180	0	0	24				21179x10				0		530
+22389	0	4	8			20675			Powerful	heavy	0		189
+22390	0	5	7			20676			Precision	light	0		163
+22391	0	0	24	2 1		20619			Powerful	medium	0		194
+22392	0	0	24	3 4		20613 20064			Powerful	heavy	0		184
+22393	0	0	24			20617			Powerful	heavy	0		160
+22394	0	0	24	3 4		20616 20025			Powerful	heavy	0		196
+22395	0	0	24			20614			Precision	light	0		198
+22396	0	0	24			20617 20112			Precision	light	0		157
+22397	0	4	8			20675			Powerful	medium	0		168
+22398	0	0	24	3 4 5		20614 20127			Powerful	medium	0		179
+23055	1	0	24			20675 22397			Powerful	medium	0		168
+23056	1	0	24			20675 22397			Precision	light	0		168
+23057	0	0	24			20615 20056			Precision	heavy	0		182
+23058	0	0	24	9		20675			Precision	heavy	0		186
+23059	0	12	16			20619			Powerful	heavy	0		187
+23060	0	0	24	11		20619			Powerful	heavy	0		190
+23061	0	8	12			20615 20056			Powerful	heavy	0		191
+23062	0	0	24	1		20616 20025			Powerful	heavy	0		196
+23063	0	0	24			20617 20112			Powerful	heavy	0		157
+23064	0	0	24			20676			Powerful	heavy	0		197
+23065	0	16	20			20676			Powerful	heavy	0		161
+23066	0	0	24	9		20617 20112			Powerful	heavy	0		164
+23067	0	12	14			20675			Precision	heavy	0		170
+23068	0	0	24	4		20675			Powerful	heavy	0		174
+23069	0	20	24			20675			Precision	heavy	0		179
+23070	0	0	24	5		20675			Precision	heavy	0		180
+24203	1	0	24			20675 21177			Precision	light	0		168
+24204	0	0	16	2 1	2	20675			Precision	light	0		168
+24205	0	0	24	9		20615 20056			Powerful	heavy	0		183
+24206	0	8	12	3 4		20613 20064			Powerful	heavy	0		184
+24207	0	16	20			20675			Powerful	heavy	0		185
+24208	0	0	24	4		20675			Powerful	heavy	0		188
+24209	0	20	24	1		20619			Powerful	heavy	0		189
+24210	0	0	24	2	4	20613			Powerful	heavy	0		192
+24211	0	16	20	3		20619			Powerful	heavy	0		194
+24212	0	0	24	1	3 5 4 11	20619			Powerful	heavy	0		193
+24213	0	4	6			20614			Precision	heavy	0		198
+24214	0	0	8	3	9	20676			Powerful	heavy	0		158
+24215	0	0	24	5	2 1	20617 20112			Powerful	heavy	0		162
+24216	0	0	24	2 1	3	20675			Powerful	heavy	0		173
+24217	0	8	16	3	7 6	20614 20127			Powerful	heavy	0		178
+24218	0	4	8	4		20619			Powerful	heavy	0		177
+24881	0	0	24	2	1	20619			Precision	heavy	0		195
+24882	0	20	24	9		20617 20112			Powerful	heavy	0		159
+24883	0	10	18	2	9	20676			Powerful	heavy	0		160
+24884	0	16	24	9	2 1	20617			Powerful	heavy	0		163
+24885	0	0	24	7		20614			Powerful	heavy	0		165
+24886	0	0	24	1	2	20619			Powerful	heavy	0		166
+24887	0	20	24	1		20675			Powerful	heavy	0		167
+24888	0	16	24	8		20675			Powerful	heavy	0		171
+24889	0	0	8	2	3	20675			Powerful	heavy	0		172
+24890	0	12	16	4		20619			Powerful	heavy	0		169
+24891	0	4	8	2 1	7	20619			Powerful	heavy	0		181
+24892	0	8	12	1	2	20615			Precision	heavy	0		175
+24893	0	0	8	4 3 5	2	20614 20127			Powerful	heavy	0		176
+24990	0	16	20			20675 24207			Powerful	heavy	0		185
+24991	0	0	24	11		20619	23060x2	175	Powerful	heavy	0		190
+24992	0	16	18			20616 20025	20040x2	350	Powerful	heavy	0		196
+24993	0	4	8	3	9	20676 24214			Powerful	heavy	0		158
+24994	0	0	24			20675	24203x3 23056x3 24204x5	175	Powerful	heavy	0		168
+24995	0	5.5	6.5	1	7	20675			Precision	heavy	0		181
+26746	0	0	24			27582				light	0		202
+26747	0	0	24			27583				light	0		211
+26748	0	0	24			27582				light	0		223
+26749	0	0	24			27584				medium	0		216
+27410	0	0	24			27582				light	0		201
+27411	0	0	24			27582				medium	0		199
+27412	0	0	24			27587				light	0		199
+27413	0	0	24			27585				light	0		199
+27414	0	0	24			27585				light	0		199
+27415	0	0	24			27585				light	0		200
+27416	0	0	24			27589				light	0		200
+27417	0	0	24			27582					0		199
+27418	0	0	24			27585				light	0		201
+27419	0	0	24			27583			Precision	light	1		214
+27420	0	0	24			27583			Precision	light	1		214
+27421	0	0	24			27583				light	0		214
+27422	0	0	24			27583				light	0		214
+27423	0	0	24			27583				light	0		214
+27424	0	0	24			27590				medium	0		214
+27425	0	0	24			27582				light	0		202
+27426	0	0	24			27589				light	0		202
+27427	0	0	24			28634				light	0		202
+27428	0	0	24			27582				light	0		204
+27429	0	0	24			27582				light	0		204
+27430	0	0	24			27582				light	0		204
+27431	0	0	24			27587				medium	0		202
+27432	0	0	24	1		27589			Precision	light	0		203
+27433	0	0	24			27587				light	0		203
+27434	0	0	24			27589				light	0		204
+27435	0	0	24			27589				light	0		205
+27436	0	0	24			27585			Powerful	medium	0		206
+27437	0	0	24			27589			Powerful	heavy	0		206
+27438	0	0	24			27582				light	0		207
+27439	0	0	24			27582				light	0		207
+27440	0	0	24			27582				light	0		207
+27441	0	0	24			27589				medium	0		207
+27442	0	0	24			27587				light	0		207
+27443	0	0	24			27585				light	0		208
+27444	0	0	24			27585				light	0		209
+27445	0	0	24			27585				light	0		210
+27446	0	0	24			27583				light	0		211
+27447	0	0	24			27583				medium	0		212
+27448	0	0	24			27583				light	0		211
+27449	0	0	24			27583				light	0		211
+27450	0	0	24			27588				light	0		211
+27451	0	0	24			27588				light	0		211
+27452	0	0	24			27583			Precision	light	0		212
+27453	0	0	24			27588				medium	0		212
+27454	0	0	24			27588 27457			Powerful	medium	0		213
+27455	0	0	24			27588			Precision	light	0		213
+27456	0	16	24	4 3		27588 27457			Powerful	heavy	0		213
+27457	0	0	24			27588			Precision	light	0		213
+27458	0	0	24			27584				light	0		215
+27459	0	0	24			27584				light	0		215
+27460	0	0	24			27584			Powerful	medium	0		215
+27461	0	0	24			27584			Precision	light	0		215
+27462	0	0	24			27584			Precision	light	0		215
+27463	0	0	24			27584				medium	0		217
+27464	0	0	24			27586			Powerful	heavy	0		217
+27465	0	0	24			28634				light	0		216
+27466	0	0	24			27584 27461			Powerful	medium	0		216
+27467	0	10	18	14 1 2		27584 27461			Powerful	heavy	0		216
+27468	0	0	24			27585				light	0		221
+27469	0	0	24			27585				light	0		219
+27470	0	0	24			27582				light	0		218
+27471	0	0	24			27582				light	0		218
+27472	0	0	24			27585				light	0		220
+27473	0	0	24			27585			Precision	light	0		223
+27474	0	0	24			27589				light	0		218
+27475	0	0	24			27585				light	0		218
+27476	0	0	24			27585			Precision	light	0		219
+27477	0	0	24			27589				light	0		219
+27478	0	0	24			27585			Precision	light	0		220
+27479	0	0	24			27582				light	0		219
+27480	0	0	24			27585			Precision	light	0		224
+27481	0	0	24	1		27589			Precision	light	0		222
+27482	0	0	24			27582				light	0		225
+27483	0	0	24			27587			Precision	light	0		227
+27484	0	0	24			27585				light	0		225
+27485	0	0	24			27587				medium	0		226
+27486	0	0	24			27582				light	0		225
+27487	0	0	24			27585				medium	0		226
+27488	0	0	24			27587				light	0		227
+27489	0	0	24			27587				light	0		227
+27490	0	0	24			27587			Precision	light	0		225
+27491	0	0	24			27587 27490			Powerful	medium	0		225
+27492	0	12	20			27587			Powerful	medium	0		226
+27493	0	0	24			27587				light	0		228
+27494	0	0	8	4		27589			Precision	light	0		229
+27495	0	0	24			27588				light	1		230
+27496	0	0	24			27588				light	1		232
+27497	0	0	24			27583				medium	0		230
+27498	0	0	24			27588				light	0		235
+27499	0	0	24			27583				medium	0		230
+27500	0	0	24	2		27588			Powerful	medium	0		232
+27501	0	0	24			27590				light	0		230
+27502	0	0	24			27590				medium	0		230
+27503	0	0	24			27590				medium	0		231
+27504	0	0	24			27588			Precision	light	0		231
+27505	0	0	24			27590				light	0		232
+27506	0	0	24			27588			Precision	light	0		233
+27507	0	0	24			27588 27506			Precision	light	0		233
+27508	0	12	16	1		27588 27506			Powerful	heavy	0		233
+27509	0	0	24			27588				medium	0		234
+27510	0	0	24			27590			Precision	light	0		234
+27511	0	0	24			27588				light	1		235
+27512	0	0	24			27590			Precision	light	0		235
+27513	0	0	24			27588				light	1		236
+27514	0	0	24			27588			Precision	light	0		236
+27515	0	0	24			27590			Powerful	medium	0		236
+27516	0	0	24								0		636
+27517	0	0	24								0		635
+27518	0	0	24								0		635
+27519	0	0	24								0		635
+27520	0	0	24								0		635
+27521	0	0	24								0		635
+27522	0	0	24								0		635
+27523	0	0	24								0		636
+27524	0	0	24								0		636
+27525	0	0	24								0		636
+27526	0	0	24								0		636
+27527	0	0	24								0		636
+27528	0	0	24								0		637
+27529	0	0	24								0		637
+27530	0	0	24								0		637
+27531	0	0	24								0		637
+27532	0	0	24								0		637
+27533	0	0	24								0		637
+27534	0	0	24				27531x10				0		645
+27535	0	0	24				27531x10				0		645
+27536	0	0	24								0		642
+27537	0	0	24								0		638
+27538	0	0	24								0		638
+27539	0	0	24								0		638
+27540	0	0	24								0		638
+27541	0	0	24								0		638
+27542	0	0	24								0		638
+27543	0	0	24								0		639
+27544	0	0	24								0		639
+27545	0	0	24								0		639
+27546	0	0	24								0		639
+27547	0	0	24								0		639
+27548	0	0	24								0		639
+27549	0	0	24								0		640
+27550	0	0	24								0		640
+27551	0	0	24								0		640
+27552	0	0	24								0		640
+27553	0	0	24								0		640
+27554	0	0	24								0		640
+27555	0	0	24								0		641
+27556	0	0	24								0		641
+27557	0	0	24								0		641
+27558	0	0	24								0		641
+27559	0	0	24								0		641
+27560	0	0	24								0		641
+27561	0	0	24								0		642
+27562	0	0	24								0		642
+27563	0	0	24								0		642
+27564	0	0	24								0		642
+27565	0	0	24								0		642
+27566	0	0	24				27551x10				0		646
+27567	0	0	24				27551x10				0		646
+27568	0	0	24								0		643
+27569	0	0	24								0		643
+27570	0	0	24								0		643
+27571	0	0	24								0		643
+27572	0	0	24								0		643
+27573	0	0	24								0		643
+27574	0	0	24								0		644
+27575	0	0	24								0		644
+27576	0	0	24								0		644
+27577	0	0	24								0		644
+27578	0	0	24								0		644
+27579	0	0	24								0		644
+27580	0	0	24				27569x10				0		647
+27581	0	0	24				27569x10				0		647
+28065	0	18	22			27589			Precision	heavy	0		201
+28066	0	12	20	1		27590			Precision	heavy	0		214
+28067	0	0	24	4		27589			Powerful	heavy	0		204
+28068	0	0	24	7		27585			Powerful	heavy	0		210
+28069	0	0	6	11		27586 27460			Powerful	heavy	0		215
+28070	0	20	24	2 1		27589			Precision	heavy	0		219
+28071	0	10	12			27587 27490 27491			Powerful	heavy	0		225
+28072	0	6	10	3		27590			Precision	heavy	0		235
+28189	0	0	24			28634			Precision	light	0		204
+28190	0	0	24			28634			Powerful	medium	0		208
+28191	0	0	24			28634			Precision	light	0		218
+28192	0	0	24			28634			Powerful	medium	0		217
+28193	0	0	24			28634			Powerful	medium	0		211
+28719	0	0	24			27590			Precision	light	1		232
+28925	0	16	24	3 4	1 2	27589			Powerful	heavy	0		206
+28926	0	0	2			27589			Precision	heavy	0		209
+28927	0	12	16	1		27584 27461			Powerful	heavy	0		216
+28928	0	0	24	4	2 1	27585			Precision	heavy	0		221
+28929	0	2	12	1 2	3 4	27587			Precision	heavy	0		227
+28930	0	12	14	2 1		27590			Precision	heavy	0		230
+30432	0	22.5	23.5	1 2		27582			Precision	heavy	0		200
+30433	0	0	24	1 2	4	27589			Powerful	heavy	0		202
+30434	0	0	24			27589			Powerful	heavy	0		207
+30435	0	6	8	7		27585			Powerful	heavy	0		218
+30436	0	0	24	1	1 2	27589			Precision	heavy	0		224
+30437	0	18	24	4	1 2	27589			Precision	heavy	0		228
+30438	0	0	3	1	3	27590			Precision	heavy	0		234
+30439	0	18	20	1		27590			Precision	heavy	0		236
+30487	0	0	24			27590			Precision	light	0		211
+30593	0	0	24			27587			Precision	light	0		219
+32049	0	6	8	2	1	27589			Precision	heavy	0		203
+32050	0	0	24	4	3 4	27585			Precision	heavy	0		208
+32051	0	22	24	3		27588 27457			Powerful	heavy	0		213
+32052	0	12	16	10	2	27585			Precision	heavy	0		220
+32053	0	17	20	4		27587 27492			Powerful	heavy	0		226
+32054	0	8	10	3	1	27590			Powerful	heavy	0		231
+33239	0	16	24	4	1 2	27589 28925			Powerful	heavy	0		206
+33240	0	10	16			27588	33319x1 27452x5	350	Powerful	heavy	0		212
+33241	0	0	2	14	11	27584	27462x10	360	Precision	heavy	0		215
+33242	0	23.5	24	1	10	27589			Precision	heavy	0		219
+33243	0	10	12			27587 27490 27491 28071			Powerful	heavy	0		225
+33244	0	0	2	3	2	27590	33325x2	700	Powerful	heavy	0		232
+33316	0	22	24	1	1	27585			Precision	heavy	0		199
+33317	0	0	24	10	7	27582			Precision	heavy	0		205
+33318	0	6	8			27583			Precision	heavy	0		211
+33319	0	10	14	6	1 2	27590			Precision	heavy	0		212
+33320	0	6	10	14	1 2 14	27586 27464			Powerful	heavy	0		217
+33321	0	0	24			27589			Precision	heavy	0		223
+33322	0	7	17	1	10	27589			Precision	heavy	0		222
+33323	0	2	6	4	3	27589			Precision	heavy	0		229
+33324	0	6	7			27587			Powerful	heavy	0		245
+33325	0	22	24	2		27588			Powerful	heavy	0		232
+33326	0	16	20	3		27588 27506			Precision	heavy	0		233
+35604	0	0	24			36588			Precision	light	0		255
+35605	0	0	24			36592			Powerful	medium	0		263
+35606	0	0	24			36589			Precision	light	0		270
+35607	0	0	24			36590			Powerful	medium	0		277
+36385	0	0	24			36592			Precision	light	1		252
+36386	0	0	24			36592			Precision	light	0		252
+36387	0	0	24			36592			Precision	light	0		252
+36388	0	0	24			36592			Powerful	medium	0		252
+36389	0	0	24			36592			Powerful	medium	0		252
+36390	0	0	24			36588			Precision	light	0		253
+36392	0	0	24			36588			Powerful	medium	0		253
+36393	0	0	24			36588			Powerful	medium	0		253
+36394	0	0	24			36588			Powerful	medium	0		253
+36395	0	0	24			36588			Precision	light	0		254
+36396	0	0	24			36588			Precision	light	0		254
+36397	0	0	24			36588			Precision	light	0		255
+36398	0	0	24			36588			Powerful	medium	0		256
+36399	0	0	24			36588			Precision	light	0		255
+36400	0	0	24			36588			Powerful	medium	0		255
+36402	0	0	24			36588			Powerful	medium	0		255
+36403	0	0	24			36588			Precision	light	0		256
+36404	0	0	24			36588			Powerful	medium	0		256
+36405	0	0	24			36588			Powerful	medium	0		256
+36407	0	0	24			36588			Powerful	medium	0		257
+36408	0	0	24			36590			Powerful	medium	0		257
+36409	0	0	24			36588			Precision	light	0		258
+36410	0	0	24			36588			Precision	light	0		258
+36411	0	0	24			36588			Powerful	medium	0		258
+36412	0	0	24			36591			Powerful	medium	0		259
+36414	0	8	16	2		36589 36412			Powerful	medium	0		259
+36415	0	0	24			36588			Powerful	medium	0		260
+36417	0	0	24			36588			Powerful	medium	0		260
+36418	0	0	24			36588			Powerful	medium	0		260
+36419	0	0	24			36588			Powerful	medium	0		260
+36420	0	0	24			36592			Precision	light	0		261
+36421	0	0	24			36592			Precision	light	0		261
+36422	0	0	24			36592			Powerful	medium	0		261
+36423	0	0	24			36592			Powerful	medium	0		261
+36425	0	0	24			36592			Powerful	medium	0		262
+36426	0	0	24			36592			Powerful	medium	0		262
+36427	0	0	24			36592			Powerful	medium	0		262
+36430	0	0	24			36592			Powerful	medium	0		263
+36431	0	0	24			36588			Precision	light	0		264
+36432	0	0	24			36588			Powerful	medium	0		264
+36434	0	0	24			36589			Powerful	medium	0		264
+36435	0	0	24			36588			Powerful	medium	0		264
+36436	0	0	24			36588			Precision	light	0		265
+36438	0	0	24			36589			Powerful	medium	0		265
+36439	0	0	24			36589			Powerful	medium	0		265
+36440	0	16	24	2		36591			Powerful	medium	0		265
+36441	0	0	24			36589			Powerful	medium	0		266
+36442	0	0	24			36589			Powerful	medium	0		266
+36443	0	0	24			36589			Powerful	medium	0		267
+36444	0	0	24			36589			Precision	light	0		267
+36446	0	0	24			36590			Powerful	medium	0		267
+36447	0	0	24			36590			Precision	light	0		268
+36448	0	0	24			36590			Powerful	medium	0		268
+36449	0	0	24			36591			Powerful	medium	0		268
+36450	0	0	24			36592			Precision	light	0		269
+36451	0	0	24			36593			Precision	light	0		269
+36452	0	0	24			36593			Powerful	medium	0		269
+36453	0	0	24			36593 36451			Powerful	medium	0		269
+36454	0	0	24	2		36593 36451			Powerful	heavy	0		269
+36456	0	0	24			36588			Powerful	medium	0		270
+36457	0	0	24			36588			Precision	light	0		270
+36458	0	0	24			36591|36589			Powerful	medium	0		270
+36459	0	0	24			36589			Powerful	medium	0		270
+36460	0	0	24			36589			Precision	light	0		271
+36461	0	0	24			36589			Powerful	medium	0		271
+36462	0	0	24			36589			Powerful	medium	0		271
+36463	0	0	24			36588			Precision	light	0		272
+36465	0	0	24			36589			Precision	light	0		272
+36466	0	0	24			36588			Precision	light	0		272
+36467	0	0	24			36590			Powerful	medium	0		272
+36468	0	0	24			36594			Powerful	medium	0		273
+36470	0	0	24			36594			Precision	light	0		273
+36471	0	0	24			36594			Powerful	medium	0		273
+36472	0	0	24	2		36594 36470			Powerful	heavy	0		273
+36473	0	0	24			29717			Powerful	medium	0		274
+36475	0	0	24			36594			Powerful	medium	0		274
+36476	0	0	24			36588			Precision	light	0		275
+36477	0	0	24			36588			Powerful	medium	0		275
+36478	0	0	24			29717			Precision	light	0		275
+36479	0	0	24			36590			Powerful	medium	0		275
+36480	0	0	24	3		36591 36478			Powerful	medium	0		275
+36481	0	0	24			36589			Precision	light	0		276
+36484	0	0	24			36590			Precision	light	0		277
+36485	0	0	24			36590			Powerful	medium	0		276
+36487	0	0	24			36594			Precision	light	0		278
+36488	0	0	24			36594			Powerful	medium	0		278
+36489	0	0	24			36594			Powerful	medium	0		278
+36491	0	0	24			36594			Powerful	medium	0		278
+36492	0	0	24			36594			Precision	light	0		279
+36494	0	0	24			36594			Powerful	medium	0		279
+36495	0	0	24			36594			Precision	light	0		280
+36496	0	0	24			36594			Powerful	medium	0		280
+36497	0	0	24			36594			Powerful	medium	0		280
+36499	0	0	24			36588			Powerful	medium	0		281
+36501	0	0	24			36590			Precision	light	0		281
+36502	0	0	24			36590			Powerful	medium	0		281
+36503	0	0	24			36588			Precision	light	0		281
+36505	0	0	24			29717			Powerful	medium	0		282
+36506	0	0	24			36596			Precision	light	0		283
+36507	0	0	24			36596			Precision	light	0		283
+36508	0	0	24			36596			Powerful	medium	0		284
+36509	0	0	24			36596			Precision	light	0		283
+36510	0	0	24			36596			Powerful	medium	0		283
+36511	0	0	24			36596			Powerful	medium	0		283
+36512	0	0	24			36596			Powerful	medium	0		283
+36513	0	0	24			36597			Powerful	medium	0		283
+36514	0	0	24			36596			Precision	light	0		284
+36515	0	0	24			36596			Powerful	medium	0		284
+36516	0	0	24			36596			Powerful	medium	0		284
+36517	0	0	24			36597			Powerful	medium	0		284
+36518	0	0	24			36597|36596			Powerful	medium	0		285
+36519	0	0	24			36597|36596			Powerful	medium	0		285
+36520	0	0	24			36597|36596 36518			Powerful	medium	0		285
+36521	0	0	4			36597|36596 36518			Powerful	heavy	0		285
+36522	0	0	24								0		889
+36523	0	0	24								0		889
+36524	0	0	24								0		889
+36525	0	0	24								0		889
+36526	0	0	24								0		889
+36527	0	0	24								0		889
+36528	0	0	24								0		893
+36529	0	0	24								0		893
+36530	0	0	24								0		893
+36531	0	0	24								0		893
+36532	0	0	24								0		893
+36533	0	0	24								0		893
+36534	0	0	24								0		894
+36535	0	0	24				36531x10 36547x3 36546x2				0		900
+36536	0	0	24								0		894
+36537	0	0	24								0		894
+36538	0	0	24								0		894
+36539	0	0	24								0		894
+36540	0	0	24								0		895
+36541	0	0	24								0		895
+36542	0	0	24								0		895
+36543	0	0	24								0		895
+36544	0	0	24								0		895
+36545	0	0	24								0		895
+36546	0	0	24				36531x10				0		900
+36547	0	0	24								0		894
+36548	0	0	24								0		890
+36549	0	0	24								0		890
+36550	0	0	24								0		890
+36551	0	0	24								0		890
+36552	0	0	24								0		890
+36553	0	0	24								0		890
+36554	0	0	24								0		891
+36555	0	0	24								0		891
+36556	0	0	24								0		891
+36557	0	0	24								0		891
+36558	0	0	24								0		891
+36559	0	0	24								0		891
+36560	0	0	24								0		892
+36561	0	0	24								0		892
+36562	0	0	24								0		892
+36563	0	0	24								0		892
+36564	0	0	24								0		892
+36565	0	0	24								0		892
+36566	0	0	24								0		896
+36567	0	0	24								0		896
+36568	0	0	24								0		892
+36569	0	0	24								0		896
+36570	0	0	24								0		896
+36571	0	0	24								0		896
+36572	0	0	24								0		897
+36573	0	0	24				36553x10				0		899
+36574	0	0	24								0		897
+36575	0	0	24								0		897
+36576	0	0	24								0		897
+36577	0	0	24								0		897
+36578	0	0	24				36553x10				0		899
+36579	0	0	24								0		897
+36580	0	0	24								0		896
+36581	0	0	24								0		896
+36582	0	0	24								0		898
+36583	0	0	24								0		898
+36584	0	0	24								0		898
+36585	0	0	24								0		898
+36586	0	0	24								0		898
+36587	0	0	24								0		898
+36679	0	20	24			36593			Powerful	heavy	0		252
+36680	0	18	22	3		36591			Powerful	heavy	0		255
+36681	0	4	8			36591			Powerful	heavy	0		260
+36682	0	0	24	8		36591			Powerful	heavy	0		264
+36683	0	0	24	15		36591 36458			Powerful	heavy	0		270
+36684	0	10	14	49		36595			Powerful	heavy	0		279
+36685	0	8	12	149		36597			Powerful	heavy	0		283
+36686	0	0	24			36593			Powerful	medium	0		269
+37697	0	3	6			36591 36447			Powerful	medium	0		268
+37845	0	16	20	15		36591			Powerful	heavy	0		253
+37846	0	8	16	3	1 2	36590			Powerful	heavy	0		257
+37847	0	0	24	4	1 2	36592			Powerful	heavy	0		261
+37848	0	8	16	7 8	1 2	36590			Powerful	heavy	0		266
+37849	0	2	8	15	3 4	36591			Powerful	heavy	0		271
+37850	0	0	2			36591			Powerful	heavy	0		272
+37851	0	2	4	149		36591			Powerful	heavy	0		281
+37852	0	2	4	49		36597			Powerful	heavy	0		284
+37853	0	0	24	49		36591 36478			Powerful	heavy	0		275
+38810	0	0	24			28634					0		213
+38811	0	0	24								0		915
+38812	0	0	24			28634					0		235
+38813	0	0	24								0		916
+38814	0	0	24			28634					0		236
+38830	0	8	14	1	2	36591			Precision	heavy	0		254
+38831	0	0	24	7	3	36590			Powerful	heavy	0		256
+38832	0	20	24	1	3	36592			Powerful	heavy	0		263
+38833	0	22	2	7		36591			Powerful	heavy	0		267
+38834	0	10	13	49		36595			Powerful	heavy	0		274
+38835	0	20	4	149		36595 36489			Powerful	heavy	0		278
+38836	0	4	10	1	3	36591			Precision	heavy	0		277
+38837	0	0	24								0		917
+38838	0	0	24								0		917
+38839	0	0	24								0		917
+38840	0	0	24								0		917
+38841	0	0	24								0		917
+38935	0	0	24			36593			Precision	light	0		262
+38939	0	0	24								0		917
+39240	0	5	8			36591			Precision	light	0		276
+39879	0	22	2	2	7	36591			Powerful	heavy	0		258
+39880	0	0	24	3	4	36589			Powerful	heavy	0		265
+39881	0	0	24	2		36593 36451 36454			Powerful	heavy	0		269
+39882	0	12	20	49	149	36595			Powerful	heavy	0		280
+39883	0	20	22	1 2	49	36590			Precision	heavy	0		276
+39912	0	16	19			36589			Powerful	medium	0		258
+41060	0	0	24								0		942
+41062	0	0	24								0		943
+41401	0	8	12	2	3	36591 36412			Powerful	heavy	0		259
+41402	0	0	4	1	2	36592 36426			Powerful	heavy	0		262
+41403	0	4	8	2	3	36591	36449x5	180	Powerful	heavy	0		268
+41404	0	2	8	148	2	36595 36470			Powerful	heavy	0		273
+41405	0	18	22	2	149	36591			Powerful	heavy	0		282
+41406	0	12	16	49	2	36597			Powerful	heavy	0		285
+41407	0	9	12	2	1	36591 36412	36412x3	90	Powerful	heavy	0		259
+41408	0	14	16	2	8	36593	36454x12	300	Powerful	heavy	0		269
+41409	0	16	24	15	2	36591	36458x3	35	Powerful	heavy	0		270
+41410	0	15.5	16.5	49	2	36590			Precision	heavy	0		277
+41411	0	8	10	2	148	36595			Powerful	heavy	0		273
+41412	0	0	8	149	49	36597|36596 36518	36521x1 36520x2 36519x3	600	Powerful	heavy	0		285
+41419	0	19	22			36594			Powerful	medium	0		280
+43664	0	0	24			43849|43852			Precision	light	0		294
+43665	0	0	24			43849|43852			Precision	light	0		294
+43666	0	0	24			43849|43852			Precision	light	0		294
+43667	0	0	24			43850			Precision	light	0		295
+43668	0	0	24			43850			Precision	light	0		295
+43669	0	0	24			43850			Precision	light	0		295
+43670	0	0	24			43850			Powerful	medium	0		295
+43671	0	0	24			43850			Powerful	medium	0		295
+43672	0	0	24			43850			Powerful	medium	0		296
+43673	0	0	24			43850			Powerful	medium	0		296
+43674	0	0	24			43850			Powerful	medium	0		296
+43675	0	0	24			43851			Precision	light	0		297
+43676	0	0	24			43851			Precision	light	0		297
+43677	0	0	24			43851			Precision	light	0		297
+43678	0	0	24			43851			Powerful	medium	0		297
+43679	0	0	24			43851			Powerful	medium	0		297
+43680	0	0	24			43851			Precision	light	0		298
+43681	0	0	24			43851			Powerful	medium	0		298
+43682	0	0	24			43851			Powerful	medium	0		298
+43683	0	0	24			43851			Powerful	medium	0		298
+43684	0	0	24			43849|43852			Precision	light	0		299
+43685	0	20	24			43858			Precision	light	0	Modest	299
+43686	0	0	24			43849|43852			Precision	light	0		299
+43687	0	0	24			43849|43852			Powerful	medium	0		299
+43688	0	0	24			43855			Powerful	medium	0		299
+43689	0	0	24			43852|43849			Precision	light	0		300
+43690	0	0	24			43849|43852			Powerful	medium	0		300
+43691	0	0	24			43852|43849			Precision	light	0		300
+43692	0	0	24			43852|43849 43691			Powerful	medium	0		300
+43693	0	0	24			43852|43849 43691			Powerful	medium	0		300
+43694	0	0	24			43849|43852			Powerful	medium	0		301
+43695	0	0	24			43849|43852			Powerful	medium	0		302
+43696	0	0	24			43849|43852			Powerful	medium	0		302
+43697	0	0	24			43849|43852			Powerful	medium	0		302
+43698	0	0	24			43849|43852			Precision	light	0		303
+43699	0	0	24			43849|43852			Powerful	medium	0		303
+43700	0	0	24			43849|43852			Powerful	medium	0		303
+43701	0	0	24			43849|43852			Powerful	medium	0		304
+43702	0	0	24			43849|43852			Powerful	medium	0		304
+43703	0	0	24			43849|43852			Powerful	medium	0		304
+43704	0	0	24			43849|43852			Precision	light	0		305
+43705	0	0	24			43849|43852			Precision	light	0		305
+43706	0	0	24			43852|43849			Powerful	medium	0		305
+43707	0	0	24			43849|43852			Powerful	medium	0		305
+43708	0	0	24			43849|43852			Precision	light	0		306
+43709	0	0	24			43849|43852			Precision	light	0		306
+43710	0	0	24			43849|43852 43709			Powerful	medium	0		306
+43711	0	0	24			43849|43852 43709			Powerful	medium	0		306
+43712	0	0	24			43849|43852 43709			Powerful	medium	0		307
+43713	0	12	13			43849|43852 43709			Powerful	medium	0		307
+43714	0	0	24			43855			Powerful	medium	0		307
+43715	0	0	24			43849|43852			Precision	light	0		308
+43716	0	0	24			43849|43852			Precision	light	0		308
+43717	0	0	24			43855|43849|43852			Powerful	medium	0		308
+43718	0	0	24			43855|43849|43852			Powerful	medium	0		308
+43719	0	0	24			43849|43852			Powerful	medium	0		309
+43720	0	0	24			43849|43852			Powerful	medium	0		309
+43721	0	0	24			43849|43852			Powerful	medium	0		310
+43722	0	0	24			43852|43849			Powerful	medium	0		310
+43723	0	0	24			43849|43852			Precision	light	0		311
+43724	0	0	24			43849|43852			Precision	light	0		311
+43725	0	0	24			43852|43849			Powerful	medium	0		311
+43726	0	0	24			43852|43849			Powerful	medium	0		311
+43727	0	0	24			43852|43849			Powerful	medium	0		311
+43728	0	0	24			43849|43852			Precision	light	0		312
+43729	0	0	24			43849|43852			Precision	light	0		312
+43730	0	0	24			43849|43852 43728			Powerful	medium	0		312
+43731	0	0	2			43849|43852 43728			Powerful	medium	0		312
+43732	0	0	24			43852|43855			Precision	light	0		313
+43733	0	0	24			43852|43855			Precision	light	0		313
+43734	0	0	24			43852|43855			Powerful	medium	0		313
+43735	0	0	24			43852|43855			Powerful	medium	0		313
+43736	0	0	24			43852|43855			Precision	light	0		314
+43737	0	0	24			43855			Powerful	medium	0		314
+43738	0	0	24			43852|43855			Precision	light	0		315
+43739	0	0	24			43855			Powerful	medium	0		315
+43740	0	0	24			43852|43858			Powerful	medium	0		315
+43741	0	0	24			43855|43852			Precision	light	0		316
+43742	0	0	24			43855|43852			Powerful	medium	0		316
+43743	0	0	24			43858			Precision	light	0		317
+43744	0	0	24			43855|43852			Powerful	medium	0		317
+43745	0	0	24			43850|43859			Precision	light	0		318
+43746	0	0	24			43850|43859			Precision	light	0		318
+43747	0	0	24			43850|43859 43746			Powerful	medium	0		318
+43748	0	0	24			43850|43859 43746 43747			Powerful	medium	0		318
+43749	0	18	20			43850|43859 43746 43747			Powerful	medium	0		318
+43750	0	0	24			43855			Precision	light	0		319
+43751	0	0	24			43855			Powerful	medium	0		319
+43752	0	0	24			43855			Powerful	medium	0		319
+43753	0	0	24			43855			Powerful	medium	0		319
+43754	0	0	24			43855			Powerful	medium	0		320
+43755	0	0	24			43855			Powerful	medium	0		320
+43756	0	0	24			43855			Powerful	medium	0		320
+43757	0	0	24			43853			Precision	light	0		321
+43758	0	0	24			43853			Precision	light	0		321
+43759	0	0	24			43853			Powerful	medium	0		321
+43760	0	0	24			43853			Powerful	medium	0		321
+43761	0	0	24			43853|43857			Powerful	medium	0	Ambitious	321
+43762	0	0	24			43857			Precision	light	0	Modest	322
+43763	0	0	24			43853			Precision	light	0		322
+43764	0	0	24			43853			Powerful	medium	0		322
+43765	0	0	24			43855			Precision	light	0		323
+43766	0	0	24			43855			Precision	light	0		323
+43767	0	0	24			43855			Powerful	medium	0		323
+43768	0	0	24			43855			Powerful	medium	0		323
+43769	0	0	24			43855			Powerful	medium	0		324
+43770	0	0	24			43855			Powerful	medium	0		324
+43771	0	0	24			43855			Precision	light	0		325
+43772	0	0	24			43855			Precision	light	0		325
+43773	0	0	24			43855			Powerful	medium	0		325
+43774	0	0	24			43855			Powerful	medium	0		325
+43775	0	0	24			43855			Powerful	medium	0	Ambitious	326
+43776	0	0	24			43855			Precision	light	0		327
+43777	0	0	24			43855			Precision	light	0		327
+43778	0	0	24			43855			Powerful	medium	0		327
+43779	0	0	24			43855			Powerful	medium	0		327
+43780	0	0	24			43855			Precision	light	0		328
+43781	0	0	24			43855			Precision	light	0		328
+43782	0	0	24			43855			Powerful	medium	0		328
+43783	0	0	24			43855			Powerful	medium	0		328
+43784	0	0	24			43855			Powerful	medium	0	Ambitious	329
+43785	0	0	24			43855			Powerful	medium	0		329
+43786	0	0	24			43855|43858			Powerful	medium	0		330
+43787	0	0	24			43855|43858			Powerful	medium	0		330
+43788	0	0	24			43856|43859			Precision	light	0		331
+43789	0	0	24			43856|43859			Precision	light	0		331
+43790	0	0	24			43859|43856			Powerful	medium	0		331
+43791	0	0	24			43859|43856			Powerful	medium	0		331
+43792	0	0	24			43859			Powerful	medium	0		331
+43793	0	0	24			43856			Precision	light	1		332
+43794	0	0	24			43859			Powerful	medium	0		332
+43795	0	0	24	3 4		43859			Powerful	medium	0	Ambitious	332
+43796	0	0	24			43855			Precision	light	0		333
+43797	0	0	24			43855			Precision	light	0		333
+43798	0	0	24			43855			Powerful	medium	0		333
+43799	0	0	24			43858			Powerful	medium	0		333
+43803	0	0	24								0		1005
+43804	0	0	24								0		1005
+43805	0	0	24								0		1005
+43806	0	0	24								0		1005
+43807	0	0	24								0		1005
+43808	0	0	24								0		1005
+43809	0	0	24								0		1006
+43810	0	0	24								0		1006
+43811	0	0	24								0		1006
+43812	0	0	24								0		1006
+43813	0	0	24								0		1006
+43814	0	0	24								0		1006
+43815	0	0	24								0		1007
+43816	0	0	24								0		1007
+43817	0	0	24								0		1007
+43818	0	0	24								0		1007
+43819	0	0	24								0		1007
+43820	0	0	24								0		1007
+43821	0	0	24								0		1012
+43822	0	0	24								0		1012
+43823	0	0	24								0		1008
+43824	0	0	24								0		1008
+43825	0	0	24								0		1008
+43826	0	0	24								0		1008
+43827	0	0	24								0		1008
+43828	0	0	24								0		1008
+43829	0	0	24								0		1009
+43830	0	0	24								0		1009
+43831	0	0	24								0		1009
+43832	0	0	24								0		1009
+43833	0	0	24								0		1009
+43834	0	0	24								0		1009
+43835	0	0	24								0		1010
+43836	0	0	24								0		1010
+43837	0	0	24								0		1010
+43838	0	0	24								0		1010
+43839	0	0	24								0		1010
+43840	0	0	24								0		1010
+43841	0	0	24								0		1013
+43842	0	0	24								0		1013
+43843	0	0	24								0		1011
+43844	0	0	24								0		1011
+43845	0	0	24								0		1011
+43846	0	0	24								0		1011
+43847	0	0	24								0		1011
+43848	0	0	24								0		1011
+43903	0	0	24			43850			Powerful	medium	0		296
+43904	0	0	24			43852			Powerful	medium	0		301
+43905	0	0	24			43852|43849			Powerful	medium	0		299
+43906	0	0	24			43853|43857			Powerful	medium	0		322
+44339	0	0	24	4		43858			Precision	heavy	0		294
+44340	0	12	14			43854			Precision	heavy	0	Modest	297
+44341	0	16	20	3 4		43858			Powerful	heavy	0		301
+44342	0	20	24			43850|43859 43746 43747			Powerful	heavy	0		318
+44343	0	0	24	1		43858			Powerful	heavy	0		308
+44344	1	0	24			43858			Powerful	heavy	0		327
+44345	0	4	8	1 2		43858			Powerful	heavy	0		319
+44346	0	9	11			43858			Powerful	heavy	0	Ambitious	324
+44347	0	0	24			43853			Powerful	medium	0		322
+46188	0	0	24			43858			Powerful	medium	0		325
+46189	0	12	16	4	2	43858			Powerful	heavy	0		299
+46190	0	6	8	7		43858			Powerful	heavy	0	Ambitious	303
+46191	0	16	18	7		43858			Powerful	heavy	0		311
+46192	0	0	4	3	2	43849|43852 43728			Powerful	heavy	0		312
+46193	0	18	24	6	1 2	43857			Precision	heavy	0		322
+46194	0	20	24	10		43858			Powerful	heavy	0		323
+46195	0	4	6	7		43858	43781x3		Powerful	heavy	0		329
+46196	0	8	12	2	7	43859			Powerful	heavy	0		331
+46249	0	0	24			43858			Powerful	medium	0		305
+46779	0	0	24			43857				heavy	0		321
+47988	0	5	7			43859			Powerful	heavy	0		295
+47989	0	12	14	1		43852|43849 43691				heavy	0		300
+47990	0	0	4	3	2	43858			Powerful	heavy	0		302
+47991	0	10	12			43858			Powerful	heavy	0		309
+47992	0	0	24	3 4		43858			Powerful	heavy	0		310
+47993	0	20	24	11	2	43855 43751			Powerful	heavy	0		320
+47994	0	0	24	7		43858			Powerful	heavy	0		325
+47995	0	16	18	2		43858			Powerful	heavy	0	Ambitious	328
+49794	0	16	18	7	3	43859			Powerful	heavy	0		296
+49795	0	8	12	7	3	43849|43852 43701			Powerful	heavy	0		304
+49796	0	4	6	7		43858			Powerful	heavy	0		305
+49797	0	0	2	4		43858	43735x3		Powerful	heavy	0		313
+49798	0	20	22	7		43855 43736			Powerful	heavy	0		314
+49799	0	12	16	2	4	43855			Powerful	heavy	0		326
+49800	0	2	4	7	4	43858			Powerful	heavy	0	Ambitious	330
+49801	0	22	24	3	7	43858	43796x3 43798x3		Powerful	heavy	0		333
+51999	0	0	2	15	3	43854			Powerful	heavy	0	Ambitious	298
+52000	0	13	15	4	3	43849 43709			Powerful	heavy	0		306
+52001	0	4	6	3	7	43855			Powerful	heavy	0		307
+52002	0	16	21	7	1	43858 43740			Powerful	heavy	0		315
+52003	0	16	18	4	7	43858			Powerful	heavy	0		316
+52004	0	16	18	1	4	43858 43743			Powerful	heavy	0		317
+52005	0	6	8	3	6	43857	43760x3		Powerful	heavy	0		321
+52006	0	8	13	4	3	43859			Powerful	heavy	0		332
+52007	0	15	16	5	4	43858			Precision	heavy	0	Modest	299
+52008	0	13	15	8	3	43849 43697	43697x6		Powerful	heavy	0		302
+52009	0	16	21	7	1	43858 43740	52002x1 43740x3		Powerful	heavy	0		315
+52010	0	22	24	11	2	43855 43751 47993			Powerful	heavy	0		320
+52011	0	8	13	4	3	43859	52006x1 43795x2		Powerful	heavy	0		332
+52297	0	2	4	50	10	43858	43775x1		Powerful	heavy	0		326

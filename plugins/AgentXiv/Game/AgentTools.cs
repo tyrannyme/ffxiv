@@ -12,5 +12,5 @@ public static class AgentTools
 {
     public static IReadOnlyList<Tool> Create(GameFiles files, RaidGuides guides, HttpClient http, PlayerClock clock, ILiveGame? game) =>
         [.. files.CreateTools(), .. new ItemTools(files, http).Create(), .. new GearTool(files, http).Create(), .. new NewsTool(http, clock).Create(),
-            .. guides.CreateTools(), .. game?.Tools ?? []];
+            .. new TimeTools(files, clock, game).Create(), .. guides.CreateTools(), .. game?.Tools ?? []];
 }

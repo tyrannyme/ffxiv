@@ -34,6 +34,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     private readonly IClientState clientState;
     private readonly IPlayerState playerState;
     private readonly RunRecorder? recorder;
+    private readonly OpenTasksReader openTasks;
     private volatile bool disposed;
 
     public LiveGame(
@@ -64,6 +65,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
         this.framework = framework;
         this.clientState = clientState;
         this.playerState = playerState;
+        openTasks = new OpenTasksReader(playerState, data, log);
         State = new GameStateService(
             clientState, playerState, data, objects, condition, targets, party, buddies, duty, fates, inventory, aetherytes, unlocks, chat, gui, addons, log);
         Events = new GameEventLog(
@@ -177,10 +179,13 @@ public sealed class LiveGame : ILiveGame, IDisposable
                     targets = AgentFormat.Targets(State.GetTargets()).Facts,
                     casts = State.GetEnemyCasts(),
                     itemLevel = State.GetEquipment() is { AverageItemLevel: > 0 } equipment ? equipment.AverageItemLevel : (short?)null,
+                    environment = AgentFormat.Environment(State.GetEnvironment()).Facts,
                 },
                 Json) as JsonObject;
         },
         ct);
+
+    public Task<OpenTasks?> GetOpenTasksAsync(CancellationToken ct) => RunAsync(() => playerState.IsLoaded ? openTasks.Read() : null, ct);
 
     public Task<JsonObject?> GetDutyUnlocksAsync(IReadOnlyList<uint> duties, CancellationToken ct) => RunAsync(
         () => playerState.IsLoaded

@@ -37,6 +37,32 @@ public sealed class PlayerClock
     public DateTimeOffset ToLocal(DateTimeOffset time) =>
         time.ToOffset(zone is { ChangesAt: { } change } changing && time >= change ? changing.OffsetAfter : zone.Offset);
 
+    /// <summary>
+    /// Reads a time on the player's clock, such as "2026-12-16 20:00", or "20:00" for the next time it is that. Null when
+    /// it isn't one. At the end of summer time, when an hour comes twice, it is the first.
+    /// </summary>
+    public DateTimeOffset? Parse(string text, DateTimeOffset now)
+    {
+        var parsed = DateTime.TryParseExact(
+            text.Trim().Replace('T', ' '), ["yyyy-MM-dd HH:mm", "yyyy-MM-dd H:mm", "yyyy-MM-dd HH:mm:ss"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var local);
+        if (parsed)
+            return ToTime(local);
+        if (!TimeOnly.TryParseExact(text.Trim(), ["H:mm", "HH:mm", "h:mm tt", "h tt"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var time))
+            return null;
+        var today = ToLocal(now).Date;
+        return ToTime(today + time.ToTimeSpan()) is var next && next >= now ? next : ToTime(today.AddDays(1) + time.ToTimeSpan());
+
+        DateTimeOffset ToTime(DateTime written)
+        {
+            var known = zone;
+            var before = new DateTimeOffset(written, known.Offset);
+            if (known.ChangesAt is not { } change || before < change)
+                return before;
+            var after = new DateTimeOffset(written, known.OffsetAfter);
+            return after >= change ? after : before;
+        }
+    }
+
     /// <summary>Such as "Tuesday, December 15, 2026, 14:05".</summary>
     public string DescribeNow(DateTimeOffset now) =>
         $"{ToLocal(now).ToString("dddd, MMMM d, yyyy", CultureInfo.InvariantCulture)}, {DescribeTime(now)}";

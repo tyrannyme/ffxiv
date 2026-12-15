@@ -11,6 +11,8 @@ This is an early version. Raid guides, best-in-slot gear and a welcome tour are 
 ## Ask it things
 
 - "How do I get a striking dummy for my house?"
+- "I have half an hour. What should I do?"
+- "When can I catch the Ruby Dragon?"
 - "What's in my bags that I can sell?"
 - "Where did that player get their outfit?"
 - "Take a picture of my game without the interface."
