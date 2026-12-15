@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -61,6 +62,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["shisui-wiki", "shisui-practitioner", "xivapi-actions"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "One player is stuck, and Amikiri casts Shuck at them.",
+              "do": "Break the leg you can target.",
+              "say": "If the cast ends, the stuck player usually dies. A broken leg stops it, and the boss falls over and takes more damage."
             }
           }
         ]
@@ -90,7 +97,7 @@
             "see": "Ruby Princess moves to center and begins casting Seduce",
             "detail": "Use one of the four outer boxes to gain Old and resist the charm. Without it, Seduce walks you into Coriolis Kick. Do not consume boxes early or run through another player's box.",
             "cues": ["sequence"],
-            "castActionIds": [8058],
+            "castActionIds": [8058, 8059],
             "castBar": {
               "abilityName": "Seduce",
               "followupAbilityNames": ["Coriolis Kick"],
@@ -101,6 +108,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["shisui-wiki", "shisui-practitioner", "xivapi-actions"]
+            },
+            "glance": {
+              "see": "Ruby Princess goes to the middle and casts Seduce.",
+              "do": "Step into your own box.",
+              "say": "The box makes you old, and then Seduce does nothing to you. Without it you walk right into her kick. Each box works only once per Seduce.",
+              "cases": [
+                {
+                  "casts": [8059],
+                  "see": "A big circle appears around Ruby Princess.",
+                  "do": "Stay near the wall.",
+                  "say": "The kick covers the whole middle and stops short of the wall. Don't touch a box you will need for the next Seduce."
+                }
+              ]
             }
           }
         ]
@@ -130,7 +150,7 @@
             "see": "Thick Fog hides Yohi and three Churns appear",
             "detail": "Each live Churn maintains a stack of Dropsy. The large moving ripple mass marks where Yohi will surface; move clear before Black Tide to avoid damage and Vulnerability Up.",
             "cues": ["adds", "poison"],
-            "castActionIds": [8064],
+            "castActionIds": [8064, 8065],
             "castBar": {
               "abilityName": "Thick Fog",
               "sourceIds": ["shisui-wiki", "shisui-practitioner", "xivapi-actions"]
@@ -140,6 +160,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["shisui-wiki", "shisui-practitioner", "xivapi-actions"]
+            },
+            "glance": {
+              "see": "The boss hides in water, and three bubbles appear.",
+              "do": "Kill all three bubbles.",
+              "say": "They drain everyone's health while they live. Keep away from the moving splashes, because that is where the boss comes up and hits.",
+              "cases": [
+                {
+                  "casts": [8065],
+                  "see": "The boss comes back up out of the splashes.",
+                  "do": "Get away from the splashes.",
+                  "say": "It hits everything around it, far out, and leaves you taking more damage."
+                }
+              ]
             }
           },
           {
@@ -161,6 +194,51 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["shisui-wiki", "shisui-practitioner", "xivapi-actions"]
+            },
+            "glance": {
+              "see": "Shisui Yohi casts Mad Stare.",
+              "do": "Turn your back to the boss.",
+              "say": "If you look at it when the bar is full, you run around out of control. The tank has to turn away too."
+            }
+          },
+          {
+            "id": "shisui-yohi-bite-and-run",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Bite and Run",
+            "command": "Kill both sharks before their casts end.",
+            "see": "Two sharks appear, each locked on to a player",
+            "detail": "Each shark charges through its target in a line when its cast is done. The small one needs 15 seconds and the big one 30, so start with the small one. Thick Fog can hide them before that, and they still charge.",
+            "cues": ["adds", "lane"],
+            "castActionIds": [8069, 8070],
+            "castBar": {
+              "abilityName": "Bite and Run",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "shisui-wiki"]
+            },
+            "glance": {
+              "see": "Two sharks appear, each locked on to a player.",
+              "do": "Kill the sharks, the small one first.",
+              "say": "The small one charges after 15 seconds, the big one later, even out of thick fog. They hit hard, and everyone in their line gets hit.",
+              "cases": [
+                {
+                  "casts": [8070],
+                  "see": "The small shark locks on to a player.",
+                  "do": "Kill this one first.",
+                  "say": "You have 15 seconds before it charges through its target."
+                },
+                {
+                  "casts": [8069],
+                  "see": "The big shark locks on to a player.",
+                  "do": "Kill it before it charges.",
+                  "say": "It charges even when thick fog hides it, so finish it before the next fog. If the small shark is still there, that one comes first."
+                }
+              ]
             }
           }
         ]
@@ -170,10 +248,10 @@
       {
         "id": "shisui-wiki",
         "title": "Shisui of the Violet Tides",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Shisui_of_the_Violet_Tides",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Shisui_of_the_Violet_Tides?oldid=1489797",
         "kind": "wiki",
-        "revision": "current post-7.5 guide",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1489797",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "shisui-practitioner",
@@ -182,7 +260,7 @@
         "kind": "article",
         "author": "Yong Chi Winn",
         "revision": "2017-06-20",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "xivapi-identity",
@@ -199,6 +277,24 @@
         "kind": "game-data",
         "revision": "ffxiv-datamining 76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Shisui of the Violet Tides",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Dungeon/D02ShisuiOfTheVioletTides",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Shisui of the Violet Tides",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/dungeon/shisui_of_the_violet_tides.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

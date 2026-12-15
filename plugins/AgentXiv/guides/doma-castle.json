@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -57,6 +58,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "A big arrow points from the boss to the edge.",
+              "do": "Step sideways, off the arrow.",
+              "say": "Circles blow up one after another along the arrow. Running ahead of it doesn't help. Later it covers two lines side by side."
             }
           },
           {
@@ -68,11 +74,36 @@
             "see": "Mines cross the floor as bits line up along the edge",
             "detail": "Mines explode on contact. Edge bits fire narrow lines across the arena, and adjacent active bits make a wider unsafe band.",
             "cues": ["lane"],
+            "castActionIds": [8353, 8352],
+            "castBar": {
+              "abilityName": "Magitek Ray",
+              "alternateAbilityNames": ["Self-detonate"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["pocket-guide", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Machines line up at the edge, and mines drift across.",
+              "do": "Stay between the lines, off the mines.",
+              "say": "Each machine fires a thin line across the whole floor, and neighbours make a wide one. A mine blows up when you touch it.",
+              "cases": [
+                {
+                  "casts": [8353],
+                  "see": "Thin lines appear across the floor.",
+                  "do": "Stand between the lines.",
+                  "say": "Several next to each other make one wide line. Watch for mines on your way out."
+                },
+                {
+                  "casts": [8352],
+                  "see": "A mine is about to blow up.",
+                  "do": "Get away from that mine.",
+                  "say": "It hits everything close by. That happens when somebody touches one."
+                }
+              ]
             }
           }
         ]
@@ -108,6 +139,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "A round tower marker appears on the floor.",
+              "do": "Somebody stands in every tower.",
+              "say": "An empty tower hits the whole group. Later there is more than one. Get in before the lines across the floor light up."
             }
           },
           {
@@ -115,9 +151,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Chain Mine / 2-tonze Magitek Missile",
-            "command": "Avoid orange lanes, then stack on the marker.",
-            "see": "Bits tether orange lines across the arena or a stack marker appears",
-            "detail": "Chain Mine lanes damage and knock back players who enter them. When the orange stack marker appears, gather on its target in the remaining safe space.",
+            "command": "Avoid the lines, then stack on the marker.",
+            "see": "Bits tether lines across the arena or a stack marker appears",
+            "detail": "Chain Mine lanes damage and knock back players who enter them. When the stack marker appears, gather on its target in the remaining safe space.",
             "cues": ["lane", "stack"],
             "castActionIds": [8355, 8359, 9287],
             "trust": {
@@ -125,6 +161,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Lines link machines, or one player gets a stack marker.",
+              "do": "Stay between the lines, then stack.",
+              "say": "A line hurts and throws you back as soon as it lights up. When somebody has the stack marker, share the hit in the same gap."
             }
           }
         ]
@@ -160,6 +201,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Grynewaht keeps shooting a line at one player.",
+              "do": "Targeted? Keep the line off the others.",
+              "say": "You can't shake it off for five seconds. It goes through people, so nobody may stand in front of you or behind you."
             }
           },
           {
@@ -177,6 +223,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "One player has Prey and a big circle around them.",
+              "do": "Carry it to an empty edge.",
+              "say": "After a moment it stays on the floor there and gets ready to blow. Then everyone runs to the far side.",
+              "cases": [
+                {
+                  "casts": [8367],
+                  "see": "The charge lies on the floor, ready to blow.",
+                  "do": "Run far away from it.",
+                  "say": "The closer you are, the harder it hits. You have about ten seconds, so go around any lines on the floor."
+                }
+              ]
             }
           },
           {
@@ -194,6 +253,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["pocket-guide", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Red circles appear around some players.",
+              "do": "Marked? Move away from everyone.",
+              "say": "It goes off after a few seconds and hits everyone inside the circle. Two circles on one spot hit twice."
             }
           }
         ]
@@ -218,12 +282,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Doma Castle modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Stormblood/Dungeon/D04DomaCastle",
+        "title": "BossMod: Doma Castle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Dungeon/D04DomaCastle",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "pocket-guide",
@@ -238,6 +302,30 @@
         "url": "https://eorzeantavern.com/doma-castle/",
         "kind": "article",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Doma Castle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Doma_Castle?oldid=1599374",
+        "kind": "wiki",
+        "revision": "oldid 1599374",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Doma Castle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/dungeon/doma_castle.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: Doma Castle",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/doma-castle",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

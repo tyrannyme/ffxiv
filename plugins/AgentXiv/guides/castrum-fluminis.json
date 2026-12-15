@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -87,7 +88,7 @@
             "see": "A center fan appears, then fans circle the arena",
             "detail": "The fans explode in their spawn order. Stand near a late edge fan, avoid each marked circle, and take the center once its first explosion clears.",
             "cues": ["sequence"],
-            "castActionIds": [11205],
+            "castActionIds": [11244, 11245],
             "castBar": {
               "abilityName": "Zashiki-asobi",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
@@ -97,6 +98,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "Fans drop, first in the middle, then around it.",
+              "do": "Wait by a late fan, then go in.",
+              "say": "They go off in the order they dropped. Once the middle has gone off, it’s safe there. A cone or a shared line can come at the same time."
             }
           },
           {
@@ -106,9 +112,9 @@
             "mechanicName": "Midnight Haze",
             "command": "Kill both clouds before they meet.",
             "see": "Two tethered cloud adds spawn on opposite sides",
-            "detail": "They must die before they collide or finish To Ashes. Spread damage across both while they move together, then finish them promptly.",
+            "detail": "They must die before they collide or finish To Ashes. Kill one, then the other promptly.",
             "cues": ["adds"],
-            "castActionIds": [11201, 11204],
+            "castActionIds": [11240, 11243],
             "castBar": {
               "abilityName": "Midnight Haze",
               "followupAbilityNames": ["To Ashes"],
@@ -119,6 +125,82 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "Two linked clouds drift toward each other.",
+              "do": "Kill both clouds before they meet.",
+              "say": "When they meet or finish To Ashes, everyone gets hit hard.",
+              "cases": [
+                {
+                  "casts": [11243],
+                  "see": "A cloud casts To Ashes.",
+                  "do": "Kill the cloud before its cast ends.",
+                  "say": "Otherwise everyone gets hit hard."
+                }
+              ]
+            }
+          },
+          {
+            "id": "lead-of-the-underworld-line-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Lead of the Underworld",
+            "command": "Stand in the line with the marked player.",
+            "see": "Tsukuyomi holds a gun and a line marker points at one player",
+            "detail": "Everyone shares this hit by standing in the line between Tsukuyomi and the marked player. It can come while fans go off or while the floor is black and white.",
+            "cues": ["line-stack"],
+            "castActionIds": [11238],
+            "castBar": {
+              "abilityName": "Lead of the Underworld",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A line marker points at one player.",
+              "do": "Stand in the line together.",
+              "say": "Everyone shares this hit. Fans can go off at the same time, so line up where no circle is."
+            }
+          },
+          {
+            "id": "torment-unto-death-unmarked-cone",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Torment unto Death",
+            "command": "Only the main tank stands in front of her.",
+            "see": "The tank gets a marker as she casts Torment unto Death",
+            "detail": "A heavy tank hit that also hits everyone else in a big cone in front of her. The floor shows no marking for it.",
+            "cues": ["tankbuster", "cleave"],
+            "castActionIds": [11235, 11955],
+            "castBar": {
+              "abilityName": "Torment unto Death",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Tsukuyomi casts Torment unto Death at the tank.",
+              "do": "Stay out from in front of her.",
+              "say": "A tank hit in a big cone that isn’t marked on the floor.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Turn her away and brace.",
+                  "say": "A heavy hit on you. It’s a big cone that isn’t marked on the floor, so keep everyone else out of it."
+                },
+                "healer": {
+                  "do": "Get ready to heal the tank.",
+                  "say": "A heavy hit in a big cone that isn’t marked on the floor. Stay out from in front of her."
+                }
+              }
             }
           },
           {
@@ -130,12 +212,32 @@
             "see": "Nightbloom stuns the party and spectral enemies appear",
             "detail": "The Suffering gauge rises throughout this phase. Clear every wave quickly; a full gauge wipes, and its final damage scales with its value.",
             "cues": ["adds", "raidwide"],
-            "castActionIds": [11207],
+            "castActionIds": [11246, 11440],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She casts Nightbloom, then spirits appear.",
+              "do": "Kill every spirit right away.",
+              "say": "The Suffering gauge rises the whole time. If it fills up, everyone dies. The fuller it is, the harder the hit that ends this phase.",
+              "cases": [
+                {
+                  "casts": [11440],
+                  "see": "The spirits are gone and Nightbloom comes.",
+                  "do": "Be at full health.",
+                  "say": "A big hit on everyone, harder the fuller the Suffering gauge is.",
+                  "roles": {
+                    "healer": {
+                      "do": "Heal everyone to full.",
+                      "say": "A big hit on everyone, harder the fuller the Suffering gauge is."
+                    }
+                  }
+                }
+              ]
             }
           },
           {
@@ -147,7 +249,7 @@
             "see": "The platform splits into light and dark halves",
             "detail": "Stay on the new color until its next moon-stack tick to reset your old stacks. Change around three stacks so another mechanic does not trap you on a lethal side.",
             "cues": ["sequence"],
-            "castActionIds": [11213],
+            "castActionIds": [11249],
             "castBar": {
               "abilityName": "Selenomancy",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
@@ -157,6 +259,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The floor splits into a black and a white half.",
+              "do": "Change sides at three stacks.",
+              "say": "Five stacks kill you. Stay on the new side until the next mark appears over your head, only then are the old stacks gone."
             }
           },
           {
@@ -166,9 +274,9 @@
             "mechanicName": "Lunacy",
             "command": "Stack and stay stacked for every hit.",
             "see": "A player receives the stack marker",
-            "detail": "Lunacy hits repeatedly, including two quick follow-ups after a brief pause. Keep the party together until the sequence ends.",
+            "detail": "Lunacy hits three times the first time, with a short pause after the first hit, then four and later five times. Keep the party together until the sequence ends.",
             "cues": ["stack", "sequence"],
-            "castActionIds": [11228],
+            "castActionIds": [11259],
             "castBar": {
               "abilityName": "Lunacy",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
@@ -178,6 +286,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stack, and stay until the last hit.",
+              "say": "It hits three times at first and more often later. If fans go off too, stack where no circle is."
             }
           },
           {
@@ -189,7 +302,7 @@
             "see": "Tsukuyomi readies a dark or bright sword cleave",
             "detail": "Each blade covers slightly more than half the arena. Read which side its wide cleave will strike and leave that side before it resolves.",
             "cues": ["cleave"],
-            "castActionIds": [11226, 11227],
+            "castActionIds": [11257, 11258],
             "castBar": {
               "abilityName": "Dark Blade",
               "alternateAbilityNames": ["Bright Blade"],
@@ -200,6 +313,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "More than half of the floor lights up.",
+              "do": "Run to the part without a mark.",
+              "say": "She cuts a bit more than half of the platform, either side of her. A hit makes the next ones hurt more."
             }
           }
         ]
@@ -209,10 +327,10 @@
       {
         "id": "cgwiki",
         "title": "Castrum Fluminis",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Castrum_Fluminis",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Castrum_Fluminis?oldid=1599622",
         "kind": "wiki",
-        "revision": "oldid 1435558",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599622",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -220,7 +338,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/castrum-fluminis",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -229,6 +347,38 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Castrum Fluminis",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Trial/T04Tsukuyomi.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Castrum Fluminis",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/tsukuyomi.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv",
+        "title": "ffxiv.guide: Castrum Fluminis",
+        "url": "https://ffxiv.guide/sb/tsukuyomi",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: Castrum Fluminis",
+        "url": "https://web.archive.org/web/2023/https://guidestrats.com/ffxiv-castrum-fluminis/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

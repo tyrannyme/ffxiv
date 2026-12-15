@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,7 +52,7 @@
             "see": "Target Search markers chase players as Tail Laser begins",
             "detail": "The circles detonate into lingering puddles while the scorpion fires long lanes from its front and rear. Leave the middle usable for the overlap.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [8262, 8264],
+            "castActionIds": [8262, 8264, 8265, 8266],
             "castBar": {
               "abilityName": "Target Search",
               "followupAbilityNames": ["Tail Laser"],
@@ -62,6 +63,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "A circle follows every player.",
+              "do": "Take your circle to the edge.",
+              "say": "It follows you for about six seconds, then blows up and leaves fire behind. Step out when it stops, and keep the middle free.",
+              "cases": [
+                {
+                  "casts": [8264, 8265, 8266],
+                  "see": "Lines in front of the Scorpion and behind it.",
+                  "do": "Go to the Scorpion's side.",
+                  "say": "The laser keeps firing there for a while, so don't step back in. If a circle still follows you, don't leave it where the others stand safe."
+                }
+              ]
             }
           }
         ]
@@ -102,6 +116,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The boss throws you out of your body.",
+              "do": "Follow your tether back to your body.",
+              "say": "You can't act until you are back, and too long means death. Claws that follow you and lines on the floor both stun you, so go around them.",
+              "cases": [
+                {
+                  "casts": [8272],
+                  "see": "Magitek Disruptor: a stun and a pull to the boss.",
+                  "do": "Get ready to run back.",
+                  "say": "You can't dodge this one. Right after it, the boss throws you out of your body."
+                }
+              ]
             }
           },
           {
@@ -109,14 +137,18 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Order to Fire + Demimagicks",
-            "command": "Spread first; dodge the Bit circles and donuts",
-            "see": "Bits activate while every player receives a circle marker",
-            "detail": "The Bits resolve a targeted circle then a donut around themselves. Do not overlap your Demimagicks marker while fitting into the remaining safe space.",
+            "command": "Dodge the Bit circles and donuts, and stay spread",
+            "see": "Bits activate. Later in the fight every player also receives a circle marker",
+            "detail": "The Bits fire circles at the floor and donuts around themselves, with the safe space close to the Bit. Later some donuts come first, and Demimagicks goes off together with the last ones, so do not overlap your marker in the remaining safe space.",
             "cues": ["spread", "sequence"],
-            "castActionIds": [8280, 8282, 8283, 8286],
+            "castActionIds": [8280, 8282, 8283, 8285, 8286],
             "castBar": {
               "abilityName": "Order to Fire",
-              "followupAbilityNames": ["Aetherochemical Grenado", "Integrated Aetheromodulator"],
+              "followupAbilityNames": [
+                "Aetherochemical Grenado",
+                "Integrated Aetheromodulator",
+                "Demimagicks"
+              ],
               "sourceIds": ["thonky", "game8", "bossmod"]
             },
             "trust": {
@@ -124,6 +156,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "The Bits around the arena get ready to fire.",
+              "do": "Get ready to dodge twice.",
+              "say": "Big circles land on the floor, and the Bits put rings around themselves. The wide middle of a ring is safe.",
+              "cases": [
+                {
+                  "casts": [8282],
+                  "see": "Big circles on the floor.",
+                  "do": "Get out of the circles.",
+                  "say": "The rings around the Bits go off right after, later even together with the circles. So head for a spot near the Bits."
+                },
+                {
+                  "casts": [8283],
+                  "see": "Wide rings around the Bits.",
+                  "do": "Get inside the rings, near the Bits.",
+                  "say": "Only the ring itself hurts. With several Bits, find the spot that no ring touches."
+                },
+                {
+                  "casts": [8285, 8286],
+                  "see": "A circle around every player.",
+                  "do": "Move apart.",
+                  "say": "It goes off together with the last rings. Find a spot inside the rings that you don't share with anybody."
+                }
+              ]
             }
           }
         ]
@@ -153,11 +210,30 @@
             "see": "Zenos becomes untargetable and three swords appear with a gauge",
             "detail": "The sword copies also use the Storm, Swell, and Sword attacks. Keep handling their visible telegraphs while burning the swords.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [8304],
+            "castBar": {
+              "abilityName": "Storm, Swell, Sword",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "game8", "drcoker", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three swords appear, and a gauge starts to fill.",
+              "do": "Kill all three swords.",
+              "say": "If the gauge is full while they still stand, the last attack can kill the whole party. Zenos's copies attack meanwhile, so dodge those too.",
+              "cases": [
+                {
+                  "casts": [8304],
+                  "see": "Storm, Swell, Sword: a very big hit.",
+                  "do": "Heal up and brace.",
+                  "say": "It hits everyone, and you can't dodge it. He doesn’t stop after it, so keep healing and finish him."
+                }
+              ]
             }
           },
           {
@@ -169,7 +245,7 @@
             "see": "Zenos begins the Art of the Swell cast",
             "detail": "The arena edge is a persistent damage zone, so being knocked back from too far out is costly.",
             "cues": ["knockback"],
-            "castActionIds": [8293],
+            "castActionIds": [8293, 9606],
             "castBar": {
               "abilityName": "Art of the Swell",
               "sourceIds": ["thonky", "game8", "bossmod"]
@@ -179,6 +255,53 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "Zenos casts Art of the Swell.",
+              "do": "Stand close to Zenos.",
+              "say": "It throws you far back, and the outer edge makes you bleed and weakens you. Later his copies blow up right after, so run back in to him.",
+              "cases": [
+                {
+                  "casts": [9606],
+                  "see": "One of Zenos's copies casts Art of the Swell.",
+                  "do": "Stand close to that copy.",
+                  "say": "It throws you far away from the copy, not from Zenos. Keep clear floor behind you, because the outer edge makes you bleed."
+                }
+              ]
+            }
+          },
+          {
+            "id": "zenos-art-of-storm",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Art of the Storm",
+            "command": "Get away from Zenos.",
+            "see": "Zenos begins the Art of the Storm cast, with a blue circle around him",
+            "detail": "It hits and paralyzes everyone close to him. The Swell wants you close, so go by the name in the cast bar.",
+            "cues": ["cleave"],
+            "castActionIds": [8294, 9607],
+            "castBar": {
+              "abilityName": "Art of the Storm",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Zenos casts Art of the Storm, blue circle around him.",
+              "do": "Get away from Zenos.",
+              "say": "It paralyzes whoever is close. Don't mix it up with the Swell, where you stay close. Later his copies blow up right after, so step back in.",
+              "cases": [
+                {
+                  "casts": [9607],
+                  "see": "One of Zenos's copies has a blue circle around it.",
+                  "do": "Get away from that copy.",
+                  "say": "The other copy pushes you or cuts lines about two seconds before this goes off, so don't end up in here."
+                }
+              ]
             }
           },
           {
@@ -190,7 +313,7 @@
             "see": "Zenos begins the Art of the Sword cast",
             "detail": "Each player is targeted by a line attack, so overlapping lines can hit party members more than once.",
             "cues": ["spread", "lane"],
-            "castActionIds": [8296],
+            "castActionIds": [8296, 9608],
             "castBar": {
               "abilityName": "Art of the Sword",
               "sourceIds": ["thonky", "game8", "bossmod"]
@@ -200,6 +323,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "Zenos casts Art of the Sword.",
+              "do": "Spread out around Zenos.",
+              "say": "He cuts a line at each of you. Two people in the same direction both get hit twice.",
+              "cases": [
+                {
+                  "casts": [9608],
+                  "see": "One of Zenos's copies casts Art of the Sword.",
+                  "do": "Spread out around that copy.",
+                  "say": "It cuts a line at each of you. Two people in the same direction both get hit twice."
+                }
+              ]
             }
           },
           {
@@ -209,7 +345,7 @@
             "mechanicName": "Lightless Spark",
             "command": "Tethered player: bait the cone away from the party",
             "see": "Zenos tethers a player, then starts Lightless Spark",
-            "detail": "The cone follows the tether target. The marked player should move to an empty direction; everyone else stays clear of it.",
+            "detail": "The cone points at the tethered player, who moves to an empty direction while everyone else stays clear. Once the cone shows on the floor it no longer turns, so the tethered player steps out too.",
             "cues": ["cleave"],
             "castActionIds": [8299],
             "castBar": {
@@ -221,6 +357,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "Zenos ties himself to one player.",
+              "do": "Tied? Turn him away from the others.",
+              "say": "A wide cone comes at that player. Everyone else stays out of that direction.",
+              "cases": [
+                {
+                  "casts": [8299],
+                  "see": "A wide cone shows on the floor.",
+                  "do": "Get out of the cone.",
+                  "say": "It doesn't turn any more now, so the tied player can step out too."
+                }
+              ]
             }
           }
         ]
@@ -233,7 +382,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/ala-mhigo",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game8",
@@ -241,7 +390,7 @@
         "url": "https://game8.jp/ff14/328344",
         "kind": "article",
         "author": "Game8 FF14 editorial team",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "drcoker",
@@ -253,12 +402,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Ala Mhigo dungeon modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Stormblood/Dungeon/D06AlaMhigo",
+        "title": "BossMod: Ala Mhigo",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Dungeon/D06AlaMhigo",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -267,6 +416,30 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Ala Mhigo",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Ala_Mhigo?oldid=1513147",
+        "kind": "wiki",
+        "revision": "oldid 1513147",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Ala Mhigo",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/dungeon/ala_mhigo.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv",
+        "title": "ffxiv.guide: Ala Mhigo",
+        "url": "https://ffxiv.guide/sb/ala-mhigo",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

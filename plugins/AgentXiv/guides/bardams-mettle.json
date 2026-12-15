@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,11 +52,29 @@
             "see": "Garula fixes a long charge line on a player",
             "detail": "Rush hits harder at close range. The target takes it to the edge while everyone else clears the lane; animals then begin their own telegraphed attacks.",
             "cues": ["lane", "proximity"],
+            "castActionIds": [7929, 7932],
+            "castBar": {
+              "abilityName": "Rush",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "samurai-gamers", "bossmod"]
+            },
+            "glance": {
+              "see": "A spiky line ties Garula to one player.",
+              "do": "Tied? Run far from Garula.",
+              "say": "Up close the charge hits far harder. The line turns from pink to purple when you are far enough. Everyone else stays out of its path.",
+              "cases": [
+                {
+                  "casts": [7932],
+                  "see": "An animal is about to charge in a line.",
+                  "do": "Get out of its line.",
+                  "say": "Garula's quake stuns you first. You still have time afterwards, so pick your way out while you can't move."
+                }
+              ]
             }
           }
         ]
@@ -90,6 +109,71 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ff14a", "samurai-gamers"]
+            },
+            "glance": {
+              "see": "The Hunter appears, and you can't use any actions.",
+              "do": "Don't attack, only dodge.",
+              "say": "Two hits in one trial and you are chained until it ends. If that happens to all of you, you start over."
+            }
+          },
+          {
+            "id": "hunter-tremblor",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tremblor",
+            "command": "Stay just outside the circle, then step into the ring's middle.",
+            "see": "A circle marks the floor around the Hunter, then a ring around it",
+            "detail": "The inner circle goes off first and the outer ring right after it, so step in the moment the circle is gone. In the last trial only the ring comes, while two Warriors swing from the sides.",
+            "cues": ["donut", "sequence"],
+            "castActionIds": [9596, 9595, 9605],
+            "castBar": {
+              "abilityName": "Tremblor",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A circle around the Hunter, then a ring around that.",
+              "do": "Stay just outside, then step in.",
+              "say": "The circle goes off first and the ring right after. Step in the moment the circle is gone, with your back to the Hunter.",
+              "cases": [
+                {
+                  "casts": [9595, 9605],
+                  "see": "A wide ring around a clear middle.",
+                  "do": "Get into the middle of the ring.",
+                  "say": "If there is a circle in the middle too, let that go off first. In the last trial two Warriors swing at the same time, so mind their cones."
+                }
+              ]
+            }
+          },
+          {
+            "id": "hunter-empty-gaze",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Empty Gaze",
+            "command": "Turn your back to the Hunter before the cast ends.",
+            "see": "The Hunter of Bardam starts casting Empty Gaze",
+            "detail": "Only the end of the cast counts. The ring and the spears land around the same time, so take your safe spot first and then turn.",
+            "cues": ["sequence"],
+            "castActionIds": [7940],
+            "castBar": {
+              "abilityName": "Empty Gaze",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "The Hunter casts Empty Gaze.",
+              "do": "Turn your back to the Hunter.",
+              "say": "Only the moment the bar fills counts. The ring or the spears land around then too, so find a safe spot first and then turn."
             }
           },
           {
@@ -101,11 +185,22 @@
             "see": "Three tower circles appear across the arena",
             "detail": "An empty tower strikes the party. Spread early so each circle is covered before the hits resolve.",
             "cues": ["spread"],
+            "castActionIds": [7937],
+            "castBar": {
+              "abilityName": "Sacrifice",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ff14a", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three towers appear.",
+              "do": "One player into each tower.",
+              "say": "One empty tower hurts everyone, two start the trial over. Right after, stand together: each of you gets a ring, and only its middle is safe."
             }
           },
           {
@@ -117,11 +212,21 @@
             "see": "Looming Shadow begins its long meteor fall",
             "detail": "The remaining Star Shard is line-of-sight cover for the final meteor. Move behind it before the impact rather than standing beside it.",
             "cues": ["raidwide", "sequence"],
+            "castActionIds": [9602],
+            "castBar": {
+              "abilityName": "Meteor Impact",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ff14a", "bossmod"]
+            },
+            "glance": {
+              "see": "A shadow on the floor, with a very long cast.",
+              "do": "Find the last big rock.",
+              "say": "It takes 30 seconds to fall, and the other rocks break before that. At the end, put the last one between you and the shadow."
             }
           }
         ]
@@ -148,14 +253,32 @@
             "placement": "reference",
             "mechanicName": "Flutterfall",
             "command": "Spread your marked circle from the party.",
-            "see": "A red marker appears over every player",
+            "see": "A marker appears over every player",
             "detail": "Each marker resolves as a personal circle. Separate before they land so overlapping hits do not overwhelm the party.",
             "cues": ["spread"],
+            "castActionIds": [7947, 7952, 7954],
+            "castBar": {
+              "abilityName": "Flutterfall",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ff14a", "bossmod"]
+            },
+            "glance": {
+              "see": "A marker appears over every player.",
+              "do": "Move apart.",
+              "say": "Each marker blows up around its player, and two on the same spot hit you twice.",
+              "cases": [
+                {
+                  "casts": [7952, 7954],
+                  "see": "Circles drop along the edge of the arena.",
+                  "do": "Stay near the middle.",
+                  "say": "The circles walk around the outside. Kill both wings in the meantime."
+                }
+              ]
             }
           },
           {
@@ -167,11 +290,21 @@
             "see": "An eye appears as Yol prepares its gaze",
             "detail": "Looking at Yol causes Confusion. Keep watching the feather lanes with your camera while your character faces away.",
             "cues": ["lane"],
+            "castActionIds": [7949],
+            "castBar": {
+              "abilityName": "Eye of the Fierce",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ff14a", "bossmod"]
+            },
+            "glance": {
+              "see": "An eye appears on Yol.",
+              "do": "Turn your back to Yol.",
+              "say": "If you look at it, you lose control and may hit your own party. The feathers shoot lines at the same time, so find a clear spot first."
             }
           },
           {
@@ -180,17 +313,43 @@
             "placement": "reference",
             "mechanicName": "Add phase dive",
             "command": "When Yol appears at the edge, leave its flight line.",
-            "see": "Yol returns at an arena edge while eagles are active",
-            "detail": "Yol's pass through the arena has no floor telegraph. Keep the add pack controlled, but react to Yol's position and move out of its path.",
+            "see": "Yol returns at an arena edge while an eagle is active",
+            "detail": "Yol's pass through the arena has no floor telegraph. Fight the eagle, but react to Yol's position and move out of its path.",
             "cues": ["adds", "lane"],
             "roleNotes": {
-              "tank": "Keep the eagles gathered while still leaving Yol's flight path."
+              "tank": "Keep the eagle on you while still leaving Yol's flight path."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ff14a", "arutora", "bossmod"]
+            },
+            "glance": {
+              "see": "Yol shows up at the edge while you fight an eagle.",
+              "do": "Step out of its flight line.",
+              "say": "It flies straight through the middle of the arena, and nothing on the floor shows it."
+            }
+          },
+          {
+            "id": "yol-wingbeat",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wingbeat",
+            "command": "Marked player: turn the blast away from the others.",
+            "see": "A green marker appears over one player while the wings can be attacked",
+            "detail": "Yol hits a wide cone toward the marked player and throws them to the edge. Circles move around out there, so get back toward the middle.",
+            "cues": ["knockback", "cleave"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A green marker appears over one player.",
+              "do": "Marked? Move away from the others.",
+              "say": "Yol blasts a wide cone at that player and throws them to the edge. Circles go around out there, so run back in."
             }
           }
         ]
@@ -207,20 +366,20 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Bardam's Mettle modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Stormblood/Dungeon/D03BardamsMettle",
+        "title": "BossMod: Bardam's Mettle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Dungeon/D03BardamsMettle",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "console-games-wiki",
         "title": "Bardam's Mettle",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Bardam%27s_Mettle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Bardam%27s_Mettle?oldid=1599372",
         "kind": "wiki",
-        "revision": "retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599372",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ff14a",
@@ -228,7 +387,7 @@
         "url": "https://ff14a.net/dungeons-bardams-mettle",
         "kind": "article",
         "author": "攻略:ark",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "samurai-gamers",
@@ -236,7 +395,7 @@
         "url": "https://jp.samurai-gamers.com/finalfantasy/ff14/ff14-bardamsmettle/",
         "kind": "article",
         "author": "SAMURAI GAMERS",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "arutora",
@@ -245,6 +404,22 @@
         "kind": "article",
         "author": "ARUTORA",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Bardam's Mettle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/dungeon/bardams_mettle.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: Bardam's Mettle",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/bardams-mettle",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

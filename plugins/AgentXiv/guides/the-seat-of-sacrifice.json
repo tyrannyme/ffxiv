@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,6 +52,7 @@
             "see": "The party is dropped to 1 HP and gains True Walking Dead",
             "detail": "This is a full-heal check, not ordinary raid damage. Players still carrying the status when its timer ends die.",
             "cues": ["raidwide"],
+            "castActionIds": [20263],
             "roleNotes": {
               "healer": "Use party healing immediately; everyone must be at full HP."
             },
@@ -59,6 +61,72 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima"]
+            },
+            "glance": {
+              "deadly": true,
+              "job": "healer",
+              "see": "Everyone drops to 1 HP and gets a timer.",
+              "do": "Get everyone healed to full.",
+              "say": "Whoever is not at full health when the timer ends dies. Use your own healing too, if you have any.",
+              "roles": {
+                "healer": {
+                  "do": "Heal everyone all the way up.",
+                  "say": "Only full health takes the effect off. Whoever still has it when the timer ends dies. Use your group heals right away."
+                }
+              }
+            }
+          },
+          {
+            "id": "coruscant-saber-in-or-out",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Coruscant Saber / Imbued Coruscance",
+            "command": "Rings around the sword: get under him. No rings: get out.",
+            "see": "He raises his sword, with or without rings around it",
+            "detail": "With rings around the sword, only the 5 yalms around him are safe. Without rings, he hits a circle of 10 yalms. Imbued Coruscance is the same with the stored fire or ice on top: first get to the safe spot, then stand still for fire or keep moving for ice.",
+            "cues": ["donut", "sequence"],
+            "castActionIds": [20240, 20241, 20299, 20300],
+            "castBar": {
+              "abilityName": "Coruscant Saber",
+              "alternateAbilityNames": ["Imbued Coruscance"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He raises his sword, with or without rings.",
+              "do": "Rings: under him. No rings: get out.",
+              "say": "Rings mean only the spot right under him is safe. Without rings he hits a circle around himself.",
+              "cases": [
+                {
+                  "casts": [20240],
+                  "see": "He raises his sword. There are no rings on it.",
+                  "do": "Get away from him.",
+                  "say": "He hits a circle of 10 yalms around himself."
+                },
+                {
+                  "casts": [20241],
+                  "see": "He raises his sword, with rings around it.",
+                  "do": "Get right under him.",
+                  "say": "He hits everything except the 5 yalms around him."
+                },
+                {
+                  "casts": [20299],
+                  "see": "His charged sword has no rings on it.",
+                  "do": "Get out. Then fire: stop, ice: move.",
+                  "say": "He hits a circle around himself and lets the stored spell go. If it was fire, stand still and do nothing. If it was ice, keep walking."
+                },
+                {
+                  "casts": [20300],
+                  "see": "His charged sword has rings around it.",
+                  "do": "Get under him. Fire: stop, ice: move.",
+                  "say": "Only the spot under him is safe, and the stored spell goes off too. If it was fire, do nothing at all. If it was ice, keep walking in there."
+                }
+              ]
             }
           },
           {
@@ -68,13 +136,98 @@
             "mechanicName": "Absolute Fire III / Absolute Blizzard III",
             "command": "Fire: stop completely · Blizzard: keep moving",
             "see": "Every player gets a countdown with a pause or play symbol",
-            "detail": "When the countdown resolves, Fire applies Pyretic, which punishes movement and actions; Blizzard freezes players who are not moving. The same rule returns with an imbued Coruscance.",
+            "detail": "When the countdown resolves, Fire applies Pyretic for 3 seconds, which punishes movement and actions; Blizzard freezes players who are not moving. The Imbued versions store the spell in his sword, and it goes off with the next Imbued Coruscance, without symbols.",
             "cues": ["sequence"],
+            "castActionIds": [20270, 20269, 20242, 20243],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima"]
+            },
+            "glance": {
+              "see": "A pause or a play sign appears over your head.",
+              "do": "Pause: do nothing. Play: keep moving.",
+              "say": "Pause is fire: moving or attacking hurts you. Play is ice: standing still freezes you.",
+              "cases": [
+                {
+                  "casts": [20270],
+                  "see": "A pause sign counts down over your head.",
+                  "do": "Stop. Don’t move and don’t attack.",
+                  "say": "For 3 seconds everything you do hurts you, your auto-attacks too. Get out of any marked floor before the countdown ends."
+                },
+                {
+                  "casts": [20269],
+                  "see": "A play sign counts down over your head.",
+                  "do": "Keep moving until it has hit.",
+                  "say": "Whoever stands still when the countdown ends gets frozen."
+                },
+                {
+                  "casts": [20242],
+                  "see": "He charges his sword with fire.",
+                  "do": "Remember: fire. Stop at the next hit.",
+                  "say": "Nothing happens yet. It goes off with his next big sword attack, and then you must not move or attack."
+                },
+                {
+                  "casts": [20243],
+                  "see": "He charges his sword with ice.",
+                  "do": "Remember: ice. Move at the next hit.",
+                  "say": "Nothing happens yet. It goes off with his next big sword attack, and then you have to keep walking."
+                }
+              ]
+            }
+          },
+          {
+            "id": "sword-of-light-triangle",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sword of Light",
+            "command": "Stay out of the triangle that the sword draws.",
+            "see": "It gets dark and a sword of light flies over the floor",
+            "detail": "The sword goes from the middle of one edge to both far corners and back. The triangle in between then hits extremely hard. The corners next to its starting point are outside. Later there are two swords at once, so look for the floor that both leave out.",
+            "cues": ["sequence"],
+            "castActionIds": [20290],
+            "castBar": {
+              "abilityName": "Sword of Light",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A sword of light draws lines on the floor.",
+              "do": "Get out of the triangle it draws.",
+              "say": "Everything inside the lines gets hit extremely hard. The corners beside its starting point are outside. With two swords, find the spot outside both."
+            }
+          },
+          {
+            "id": "summon-wyrm-half",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Summon Wyrm",
+            "command": "Go to the half without the black dragon.",
+            "see": "A black dragon appears at one edge",
+            "detail": "It flies across and hits half of the arena. In the second phase circles grow in two opposite corners at the same time: go to the corner that has neither a circle nor the dragon in front of it.",
+            "cues": ["cleave"],
+            "castActionIds": [20289, 20261],
+            "castBar": {
+              "abilityName": "Summon Wyrm",
+              "alternateAbilityNames": ["Cauterize"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A black dragon appears at one edge.",
+              "do": "Go to the half without the dragon.",
+              "say": "It flies straight across and hits the whole half in front of it. If circles grow in two corners, go to the free corner without the dragon."
             }
           },
           {
@@ -86,11 +239,18 @@
             "see": "The party is fettered and the Active Time Maneuver appears",
             "detail": "Press inputs repeatedly for the full timer. One player failing the maneuver wipes the party.",
             "cues": ["sequence"],
+            "castActionIds": [21297, 21298],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Chains hold everyone and a gauge appears.",
+              "do": "Mash buttons until the time is up.",
+              "say": "Don’t stop when it looks full, because it keeps going down. If one single player runs out, all of you die."
             }
           },
           {
@@ -102,6 +262,7 @@
             "see": "The boss's four Limit Break gauges finish charging",
             "detail": "The party cannot survive Ultimate Crossover without the tank Limit Break. This also establishes the phase-two checkpoint.",
             "cues": ["raidwide"],
+            "castActionIds": [21627, 21628],
             "roleNotes": {
               "tank": "Use Tank Limit Break 3 as the boss's gauges finish."
             },
@@ -110,22 +271,88 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "prima"]
+            },
+            "glance": {
+              "deadly": true,
+              "job": "tank",
+              "see": "He fills four Limit Break gauges.",
+              "do": "A tank uses Limit Break 3.",
+              "say": "Nobody survives this hit without it. Everyone else leaves the Limit Break alone.",
+              "roles": {
+                "tank": {
+                  "do": "Use Limit Break 3 now.",
+                  "say": "One of you, once the text says to transcend your limits. Without it everyone dies. Too early, and it runs out before the hit."
+                }
+              }
             }
           },
           {
             "id": "specter-twincast-towers",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Specter of Light: Twincast",
+            "mechanicName": "Twincast",
             "command": "Put two players in each meteor tower",
             "see": "Four meteor towers appear around the arena",
-            "detail": "Each tower needs two players to soak it. Read the tower indicators if a different required count is displayed.",
+            "detail": "Each tower needs two players to soak it, or the whole party gets hurt and takes more damage afterwards. They go off one after another, about 3 seconds apart. Read the tower indicators if a different required count is displayed.",
             "cues": ["stack"],
+            "castActionIds": [20284, 20285],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "prima", "hungrychad"]
+            },
+            "glance": {
+              "see": "Four meteor circles appear, one after another.",
+              "do": "Two people in each circle.",
+              "say": "They go off one after another, so split into pairs and take one each. If one is missing somebody, the whole group gets hurt."
+            }
+          },
+          {
+            "id": "deluge-and-holy-split",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Deluge of Death / Absolute Holy",
+            "command": "Big marker: run to a far corner. Everyone else: stack.",
+            "see": "One player gets a big marker, another one a stack marker",
+            "detail": "Deluge of Death hurts less the farther you are from the marked player. Absolute Holy is shared by everyone else at the same time, so the two players must be in different corners. Katon: San is the same stack later, without the big marker.",
+            "cues": ["proximity", "stack"],
+            "castActionIds": [20283, 20256, 20267, 20281, 20253],
+            "castBar": {
+              "abilityName": "Deluge of Death",
+              "alternateAbilityNames": ["Absolute Holy"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One of you gets a big marker, another a stack.",
+              "do": "Big marker: far corner. Others: stack.",
+              "say": "The big one hurts less the farther away it is, so it has to leave the group. Keep clear of the growing circles on the way.",
+              "cases": [
+                {
+                  "casts": [20283, 20256],
+                  "see": "One of you gets a big marker.",
+                  "do": "Marked? Run to a far, free corner.",
+                  "say": "It hurts less the farther away it is. Everyone else stays together, because a stack comes at the same time."
+                },
+                {
+                  "casts": [20267],
+                  "see": "A stack marker appears on somebody.",
+                  "do": "Stack, unless you have the big marker.",
+                  "say": "Everyone without the big marker shares this one. With the big marker, stay in your far corner."
+                },
+                {
+                  "casts": [20281, 20253],
+                  "see": "A stack marker appears on somebody.",
+                  "do": "Stack together.",
+                  "say": "It comes right after the big wave pushes you, so come back together fast."
+                }
+              ]
             }
           },
           {
@@ -137,11 +364,91 @@
             "see": "The boss charges one, two, or three Limit Break gauges",
             "detail": "One gauge marks players for separate cones (Radiant Braver); two marks the healers for separate line stacks (Radiant Desperado); three marks four players with large meteors, while unmarked players stay clear (Radiant Meteor).",
             "cues": ["spread", "line-stack"],
+            "castActionIds": [20276, 21076, 20277, 20829, 20278, 20250, 20251],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "prima", "hungrychad"]
+            },
+            "glance": {
+              "see": "He fills one, two or three Limit Break gauges.",
+              "do": "Count the gauges.",
+              "say": "One: cones on marked players, spread. Two: share a line with one healer. Three: four big circles, take yours to a corner.",
+              "cases": [
+                {
+                  "casts": [20276, 21076],
+                  "see": "He has one gauge, and some get red arrows.",
+                  "do": "Marked? Aim your cone away from all.",
+                  "say": "Each marked player gets a wide cone from the middle. Without a mark, keep away from those who have one."
+                },
+                {
+                  "casts": [20277, 20829],
+                  "see": "He has two gauges, and both healers are marked.",
+                  "do": "Share the line of one healer.",
+                  "say": "Split into two groups. Take only one line: after the first, the second hurts you much more.",
+                  "roles": {
+                    "healer": {
+                      "do": "Move away from the other healer.",
+                      "say": "You each get a line, and your half of the group shares it with you. The two lines must not overlap."
+                    }
+                  }
+                },
+                {
+                  "casts": [20278, 20250, 20251],
+                  "see": "He has three gauges, and four get huge circles.",
+                  "do": "Marked? Own corner. Others: middle.",
+                  "say": "The circles reach 20 yalms. From the corners they leave a spot free in the middle."
+                }
+              ]
+            }
+          },
+          {
+            "id": "suiton-wave-push",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Suiton: San",
+            "command": "Stand at the edge the water comes from.",
+            "see": "A wall of water rises at one edge",
+            "detail": "The wave throws you 30 yalms straight across, and the arena is only 40 wide. Stand close to the edge it comes from, or use knockback immunity. Katon: San, a stack, follows right after.",
+            "cues": ["knockback"],
+            "castActionIds": [20280, 20252],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A wall of water rises at one edge.",
+              "do": "Stand close to the water.",
+              "say": "It throws you 30 yalms across, and the arena is only 40 wide. Arm’s Length or Surecast stops it. Then stack."
+            }
+          },
+          {
+            "id": "flare-breath-tethers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Flare Breath",
+            "command": "Tethered: point your dragon away from the group.",
+            "see": "Four small dragons tether to players",
+            "detail": "Each of them breathes a cone of 90 degrees towards the player it is tethered to. The four players go to different sides, and nobody else stands near them.",
+            "cues": ["cleave", "spread"],
+            "castActionIds": [20287, 21073, 20260],
+            "castBar": {
+              "abilityName": "Flare Breath",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Small dragons tether to four players.",
+              "do": "Tethered? Aim it away from the group.",
+              "say": "Each dragon breathes a wide cone at its player. The four of you take different sides. Without a tether, keep away from them."
             }
           }
         ]
@@ -159,9 +466,10 @@
       {
         "id": "cgwiki",
         "title": "The Seat of Sacrifice",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Seat_of_Sacrifice",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Seat_of_Sacrifice?oldid=1439420",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1439420"
       },
       {
         "id": "thonky",
@@ -169,7 +477,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-seat-of-sacrifice",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "prima",
@@ -187,7 +495,25 @@
         "kind": "article",
         "author": "Chad",
         "revision": "2020-08-13",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Seat of Sacrifice",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Trial/T05WarriorOfLight.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Seat of Sacrifice",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/wol.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -56,6 +57,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "ravens"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The floor turns black and bright circles appear.",
+              "do": "Fill every circle.",
+              "say": "Everyone has Doom. It only goes away when somebody stands in each of the five circles at the same time. One empty circle and you all die."
             }
           },
           {
@@ -64,9 +71,10 @@
             "placement": "support",
             "mechanicName": "Captivity",
             "command": "Kill the Aetherial Gaols before Chorus of the Lost.",
-            "see": "Two players are pulled into glowing dark prisons at the arena center",
-            "detail": "The trapped players cannot act. Swap to each target immediately; anyone still trapped when Chorus of the Lost resolves is executed.",
+            "see": "Two players get a big circle and are then pulled into a dark prison",
+            "detail": "The two marked players and everyone within 8 yalms of them are locked up and cannot act. Swap to the prison immediately; anyone still trapped when Chorus of the Lost resolves is executed. From the second time on, the Doom circles appear together with the prison, and those come first.",
             "cues": ["adds"],
+            "castActionIds": [16744, 16748],
             "castBar": {
               "abilityName": "Captivity",
               "followupAbilityNames": ["Chorus of the Lost"],
@@ -77,6 +85,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Two players get a big circle around them.",
+              "do": "Keep away from the marked players.",
+              "say": "They get locked up, together with everyone near them. Then the rest has 30 seconds to break the prison.",
+              "cases": [
+                {
+                  "casts": [16744],
+                  "see": "Two players get a big circle around them.",
+                  "do": "Keep away from the marked players.",
+                  "say": "They get locked up, together with everyone near them. Marked? Move away from the others."
+                },
+                {
+                  "casts": [16748],
+                  "see": "Players are locked in a dark prison.",
+                  "do": "Break the prison.",
+                  "say": "Whoever is still inside when the 30-second cast ends dies. If the floor is black with Doom circles, fill those first."
+                }
+              ]
             }
           },
           {
@@ -88,6 +115,7 @@
             "see": "Hades lifts one arm and stretches it across the arena",
             "detail": "The sweep covers nearly the whole platform; the narrow space behind the outstretched arm is safe.",
             "cues": ["cleave"],
+            "castActionIds": [16739, 16740],
             "castBar": {
               "abilityName": "Echo of the Lost",
               "sourceIds": ["cgwiki", "thonky", "ravens"]
@@ -97,19 +125,39 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "ravens"]
+            },
+            "glance": {
+              "see": "Hades lifts one arm over the floor.",
+              "do": "Run behind the raised arm.",
+              "say": "The arm sweeps over the rest of the floor. Only the edge behind it is safe, and the floor doesn’t show it.",
+              "cases": [
+                {
+                  "casts": [16739],
+                  "see": "Hades lifts the arm on your left.",
+                  "do": "Go far left, behind the arm.",
+                  "say": "Left as you face him. The arm sweeps over everything else, and the floor doesn’t show it."
+                },
+                {
+                  "casts": [16740],
+                  "see": "Hades lifts the arm on your right.",
+                  "do": "Go far right, behind the arm.",
+                  "say": "Right as you face him. The arm sweeps over everything else, and the floor doesn’t show it."
+                }
+              ]
             }
           },
           {
             "id": "hades-line-safe-side",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Shadowstream → Polydegmon's Purgation",
-            "command": "Shadowstream: move to a flank; Purgation: take center.",
+            "mechanicName": "Shadow Stream → Polydegmon's Purgation",
+            "command": "Shadow Stream: move to a flank; Purgation: take center.",
             "see": "A dark orb forms before Hades's face, or both arms rise to strike the sides",
-            "detail": "Shadowstream fires straight ahead, while Polydegmon's Purgation hits both sides and leaves only the center column safe. Re-read the tell each time rather than relying on Hades's facing alone.",
+            "detail": "Shadow Stream fires straight ahead, while Polydegmon's Purgation hits both sides and leaves only the center column safe. Re-read the tell each time rather than relying on Hades's facing alone.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [16732, 16752, 16753, 16754],
             "castBar": {
-              "abilityName": "Shadowstream",
+              "abilityName": "Shadow Stream",
               "alternateAbilityNames": ["Polydegmon's Purgation"],
               "sourceIds": ["cgwiki", "thonky", "twinfinite"]
             },
@@ -118,6 +166,101 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "twinfinite"]
+            },
+            "glance": {
+              "see": "A dark orb at his face, or both arms go up.",
+              "do": "Orb: go to a side. Arms: middle.",
+              "say": "The floor doesn’t light up for either of them, so watch him or read the name of the cast.",
+              "cases": [
+                {
+                  "casts": [16732],
+                  "see": "A dark orb grows in front of his face.",
+                  "do": "Get out of the middle, to a side.",
+                  "say": "He fires it straight down the middle of the floor, and the floor doesn’t show it."
+                },
+                {
+                  "casts": [16752, 16753, 16754],
+                  "see": "Hades lifts both arms over the sides.",
+                  "do": "Go to the middle, in front of his face.",
+                  "say": "His arms smash both sides. Only a lane down the middle is safe, and the floor doesn’t show it."
+                }
+              ]
+            }
+          },
+          {
+            "id": "hades-hellborn-yawp",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hellborn Yawp",
+            "command": "Tanks aim both cones off the group.",
+            "see": "Both tanks get a shaking arrow marker",
+            "detail": "A cone of 60 degrees goes from Hades towards each of the two tanks. Anyone else in it takes a tank-sized hit, so tanks go to the outside and everyone else stays clear of the lines to them.",
+            "cues": ["tankbuster", "cleave"],
+            "castActionIds": [16750, 16751],
+            "castBar": {
+              "abilityName": "Hellborn Yawp",
+              "sourceIds": ["bossmod"]
+            },
+            "roleNotes": {
+              "tank": "Move to the outside, near Hades, so that the cone misses the group."
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Both tanks get a marker over their heads.",
+              "do": "Stay away from both tanks.",
+              "say": "A wide cone goes from Hades towards each tank. Don’t stand anywhere between him and a tank, or behind a tank.",
+              "roles": {
+                "tank": {
+                  "do": "Take your cone to the outside.",
+                  "say": "It goes from Hades through you, and it hits hard. Move to the edge near him, so that it misses the group, and use a cooldown."
+                }
+              }
+            }
+          },
+          {
+            "id": "hades-wail-knockback",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wail of the Lost",
+            "command": "Stand where the push starts.",
+            "see": "His hands go to the middle or one arm to the edge, and a push pattern shows on the floor",
+            "detail": "There is no railing any more. From the edge it pushes you most of the way across, from the middle about half of it. Stand right at the arm or right in the middle, or use knockback immunity.",
+            "cues": ["knockback"],
+            "castActionIds": [16741, 16742, 16743],
+            "castBar": {
+              "abilityName": "Wail of the Lost",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cactbot", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A push pattern covers the floor.",
+              "do": "Stand where the push starts.",
+              "say": "If he put an arm at the edge, stand right beside it. If his hands are in the middle, stand there. Otherwise you fly off the platform.",
+              "cases": [
+                {
+                  "casts": [16741, 16742],
+                  "see": "One arm goes to the edge of the floor.",
+                  "do": "Stand right beside that arm.",
+                  "say": "It pushes you away from the arm, most of the way across the platform. There is no railing to stop you."
+                },
+                {
+                  "casts": [16743],
+                  "see": "His hands go to the middle of the floor.",
+                  "do": "Stand in the very middle.",
+                  "say": "It pushes you away from there, about half of the floor. There is no railing to stop you."
+                }
+              ]
             }
           },
           {
@@ -129,6 +272,7 @@
             "see": "Two walls appear with arrows or sharp sides facing outward",
             "detail": "Each wall fires a line attack from its sharp side. Use the protected side of either wall, not the direction its arrows indicate.",
             "cues": ["lane"],
+            "castActionIds": [16713, 16714, 16715, 16716],
             "castBar": {
               "abilityName": "Bad Faith",
               "sourceIds": ["thonky", "twinfinite", "ravens"]
@@ -138,6 +282,54 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "twinfinite", "ravens"]
+            },
+            "glance": {
+              "see": "Two walls of spikes appear next to Hades.",
+              "do": "Stand behind a wall, on the blunt side.",
+              "say": "Each wall shoots its spikes across half the floor, the way they point. One shoots forward and the other back."
+            }
+          },
+          {
+            "id": "hades-ancients-adds",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shadow of the Ancients",
+            "command": "Kill the adds before the gauge reaches 100.",
+            "see": "Hades goes to the middle and groups of shadows appear",
+            "detail": "A gauge rises while they live, and at 100 everyone dies. In between come circles on some players and one stack: marked players stay out of the stack, everyone else joins it. The gauge also makes the Ancient Dark IV at the end hit harder.",
+            "cues": ["adds", "stack", "spread"],
+            "castActionIds": [17811, 17812, 17813, 17815],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Groups of shadows appear at the edges.",
+              "do": "Kill the shadows quickly.",
+              "say": "A gauge rises the whole time, and if it gets to 100 you all die. Pull them together in the middle.",
+              "cases": [
+                {
+                  "casts": [17811, 17812],
+                  "see": "Some get a circle, one gets a stack marker.",
+                  "do": "Circle: stay out. Everyone else: stack.",
+                  "say": "Two circles on one person hurt twice, so take yours away from the stack. If you have none, share the stack."
+                },
+                {
+                  "casts": [17813],
+                  "see": "Lines cross the floor, and markers appear.",
+                  "do": "Leave the line, then stack or spread.",
+                  "say": "The line hits first. Then take your own circle away from the others, or share the stack if you have none."
+                },
+                {
+                  "casts": [17815],
+                  "see": "Hades casts Ancient Dark IV.",
+                  "do": "Heal everyone up.",
+                  "say": "A big hit on everyone, and it is harder the fuller the gauge was. After it he turns into a giant."
+                }
+              ]
             }
           },
           {
@@ -149,6 +341,7 @@
             "see": "Chains bind the whole party and the active-time prompt appears",
             "detail": "Rapidly press inputs until the gauge fills. The final burn follows, with persistent party damage and a Black Cauldron enrage.",
             "cues": ["raidwide"],
+            "castActionIds": [16757, 16763],
             "castBar": {
               "abilityName": "Life in Captivity",
               "followupAbilityNames": ["Black Cauldron"],
@@ -159,6 +352,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "twinfinite"]
+            },
+            "glance": {
+              "see": "Chains hold everyone and a gauge appears.",
+              "do": "Mash buttons until the gauge is full.",
+              "say": "If you don’t fill it, you die. Then he is nearly down: the whole group keeps taking damage until he is dead.",
+              "cases": [
+                {
+                  "casts": [16757],
+                  "see": "Chains hold everyone and a gauge appears.",
+                  "do": "Mash buttons until the gauge is full.",
+                  "say": "If you don’t fill it, you die. Then he is nearly down: the whole group keeps taking damage until he is dead."
+                },
+                {
+                  "casts": [16763],
+                  "see": "Hades casts Black Cauldron for 45 seconds.",
+                  "do": "Give it everything you have.",
+                  "say": "When this cast ends, everyone dies. Nothing else comes any more, so just kill him."
+                }
+              ]
             }
           }
         ]
@@ -168,10 +380,10 @@
       {
         "id": "cgwiki",
         "title": "The Dying Gasp",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Dying_Gasp",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Dying_Gasp?oldid=1599488",
         "kind": "wiki",
-        "revision": "retrieved-2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599488",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -180,7 +392,7 @@
         "kind": "article",
         "author": "Thonky",
         "revision": "retrieved-2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ravens",
@@ -189,7 +401,7 @@
         "kind": "community",
         "author": "Raven's Reminders",
         "revision": "retrieved-2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "twinfinite",
@@ -207,6 +419,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Dying Gasp",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Trial/T03Hades.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Dying Gasp",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/hades.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: The Dying Gasp",
+        "url": "https://ffxiv.gamerescape.com/wiki/The_Dying_Gasp",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

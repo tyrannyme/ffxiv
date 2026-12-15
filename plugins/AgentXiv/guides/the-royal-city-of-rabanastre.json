@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -44,19 +45,176 @@
         },
         "cards": [
           {
+            "id": "mateus-ice-azers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ice Azer",
+            "command": "Kill the Ice Azers, then step out of the circle.",
+            "see": "Small ice spirits attack the group",
+            "detail": "A dying one explodes over about 9 yalms after five seconds. The hit puts you to sleep.",
+            "cues": ["adds", "cleave"],
+            "castActionIds": [9784, 9785],
+            "castBar": {
+              "abilityName": "Hypothermal Combustion",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Small Ice Azers attack you.",
+              "do": "Kill them, then step away from them.",
+              "say": "When one is dead it blows up after five seconds, in a wide circle. Being hit puts you to sleep."
+            }
+          },
+          {
             "id": "mateus-aqua-sphere-and-ice",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Unbind: spheres and ice",
             "command": "Pop your nearby Aqua Sphere; avoid the ice track.",
             "see": "Blue orbs, water pillars, and a spiraling ice dancer appear",
-            "detail": "Stay with your alliance's side. Take two blue orbs each; if the dancer freezes a water pillar, three players must soak it before White Whisper finishes.",
+            "detail": "Stay with your alliance’s side. Take two blue orbs each. Three players stand together in each water pillar before the dancer gets there. If she freezes one, kill the ice pillar before White Whisper finishes, or the tethered players turn into snowmen.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [9779, 10030],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki", "cavendish"]
+            },
+            "glance": {
+              "see": "An ice spiral, blue orbs and water pillars appear.",
+              "do": "Pop it all before the dancer gets there.",
+              "say": "Kill the big Aqua Sphere near you, run through the small orbs, and stand three together in a water pillar. Keep off the ice track.",
+              "cases": [
+                {
+                  "casts": [10030],
+                  "see": "An ice pillar ties itself to some of you.",
+                  "do": "Kill the ice pillar.",
+                  "say": "If it finishes its cast, everyone tied to it turns into a snowman. Standing in it doesn’t help any more, so attack it."
+                }
+              ]
+            }
+          },
+          {
+            "id": "mateus-blizzard-iv",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dualcast and Blizzard IV",
+            "command": "Run to a spot without a marker, mostly at the walls.",
+            "see": "Mateus casts Dualcast, then orange markers cover most of the arena",
+            "detail": "Every marker hurts less the farther you are from it. One or more places at the walls have none. Anything the dancer froze before makes this hit harder.",
+            "cues": ["proximity", "raidwide"],
+            "castActionIds": [9788, 9789, 9790],
+            "castBar": {
+              "abilityName": "Blizzard IV",
+              "alternateAbilityNames": ["Dualcast"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Orange markers appear nearly everywhere.",
+              "do": "Run to a wall spot without a marker.",
+              "say": "The farther you are from the markers, the less it hurts. Look for the side or corner that has none, and stay there."
+            }
+          },
+          {
+            "id": "mateus-flume-toads",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Flume Toad",
+            "command": "Kill a toad, then step into its bubble.",
+            "see": "The arena is flooded, and you collect stacks of Breathless",
+            "detail": "At 10 stacks you die. A toad leaves a bubble when it dies, and standing in it takes your stacks away. Lines from the icicles pop the bubbles, so nobody lets a line pass through one.",
+            "cues": ["adds", "lane"],
+            "castActionIds": [9792],
+            "castBar": {
+              "abilityName": "Snowpierce",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You are under water and your Breathless counts up.",
+              "do": "Kill a toad, then step into its bubble.",
+              "say": "At 10 you die. The bubble of a dead toad brings the count back to zero, so go in when you get near 6.",
+              "cases": [
+                {
+                  "casts": [9792],
+                  "see": "An icicle aims a line at you.",
+                  "do": "Turn the line away from the bubbles.",
+                  "say": "The line follows you and pops every bubble that it hits. You need those to breathe. Keep it off the others too."
+                }
+              ]
+            }
+          },
+          {
+            "id": "mateus-blizzard-sphere",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Blizzard Sphere",
+            "command": "Tethered: run away from the ice ball, aim it away from others.",
+            "see": "Ice balls tether to players and drift towards them",
+            "detail": "Each ball follows its player and shoots a long, narrow cone at them, which freezes everyone who is still wet. If a ball touches its player, that player dies.",
+            "cues": ["cleave"],
+            "castActionIds": [9798],
+            "castBar": {
+              "abilityName": "Chill",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A ball of ice is tied to you and follows you.",
+              "do": "Run from it, away from the others.",
+              "say": "If it touches you, you die. It also shoots a long cone at you that freezes whoever it hits, so nobody should stand near your line."
+            }
+          },
+          {
+            "id": "mateus-azure-guards",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Azure Guard",
+            "command": "Pull the guards apart. Kill them before the gauge fills.",
+            "see": "Mateus goes to the middle and three Azure Guards appear",
+            "detail": "Two guards close to each other tether and take less damage, so each alliance pulls one away. If his Aether gauge reaches 100, Frostwave wipes everyone.",
+            "cues": ["adds", "raidwide"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three Azure Guards appear, and a gauge fills.",
+              "do": "One per alliance. Pull them apart.",
+              "say": "Close together they take less damage. If his gauge is full before all three are dead, he kills everyone. Kill the small Ice Azers too.",
+              "roles": {
+                "tank": {
+                  "do": "Pull yours far away from the others.",
+                  "say": "Two guards close together take less damage. If his gauge is full before all three are dead, he kills everyone."
+                }
+              }
             }
           }
         ]
@@ -79,6 +237,59 @@
         },
         "cards": [
           {
+            "id": "hashmal-control-tower",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Control Tower",
+            "command": "Watch which way a tower slides, and step to its side.",
+            "see": "One to three towers rise, and Hashmal cuts through them",
+            "detail": "A cut tower slides a little way to the side it will fall to, and crashes down a few seconds later, 40 yalms long and 10 wide. Who is under it dies. The marker only appears at the last moment.",
+            "cues": ["lane", "raidwide"],
+            "castActionIds": [9665, 9666],
+            "castBar": {
+              "abilityName": "Control Tower",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Towers rise, and he cuts through them.",
+              "do": "See where it slides, step to its side.",
+              "say": "A tower slides a little and then falls that way, 40 yalms long. Under it you die. The floor shows it only at the last moment."
+            }
+          },
+          {
+            "id": "hashmal-earth-hammer",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Earth Hammer",
+            "command": "Get far away from the shadow.",
+            "see": "One to three hammers form in a cloud of dust and cast a shadow",
+            "detail": "Each hammer falls on its shadow, and the closer you are, the harder it hits. With more than one, they fall one after another, so move on after each.",
+            "cues": ["proximity", "sequence"],
+            "castActionIds": [9675, 9676],
+            "castBar": {
+              "abilityName": "Earth Hammer",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A hammer forms in dust, its shadow on the floor.",
+              "do": "Get far away from the shadow.",
+              "say": "The closer you are when it lands, the harder it hits. Later there are up to three, so stay away from all the shadows."
+            }
+          },
+          {
             "id": "hashmal-sand-spheres",
             "type": "lead",
             "placement": "lead",
@@ -87,11 +298,18 @@
             "see": "Three Sand Spheres spawn at the alliance sectors",
             "detail": "Each alliance takes one. A Sphere that completes To Dust causes a raid wipe; return to the Command Tower after it dies.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [9673],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki", "cavendish"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three Sand Spheres appear and start a long cast.",
+              "do": "Kill the Sphere of your alliance.",
+              "say": "One for each alliance. If a single one finishes its cast, everyone dies. After that go back to the tower, if it still stands."
             }
           },
           {
@@ -103,11 +321,160 @@
             "see": "Hashmal vanishes to an edge with one arm burning",
             "detail": "He charges across the arena and burns the side of the glowing arm. Sprint early if you are far from the safe side.",
             "cues": ["lane"],
+            "castActionIds": [9678, 9680],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki", "cavendish"]
+            },
+            "glance": {
+              "see": "He jumps to the edge, one arm on fire.",
+              "do": "Run to the side of his other arm.",
+              "say": "He charges right across and burns half the arena, on the side of the burning arm. Use Sprint if you are on the wrong side."
+            }
+          },
+          {
+            "id": "hashmal-command-tower",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Command Tower",
+            "command": "Away from the center, then kill the tower.",
+            "see": "A huge tower lifts Hashmal up in the middle of the arena",
+            "detail": "It hits everyone and throws them back. If the Mana gauge is full before the tower dies, Landwaster wipes everyone. The tower hits with three cones and then with three more in the gaps.",
+            "cues": ["adds", "knockback", "cleave", "raidwide"],
+            "castActionIds": [9660, 9838, 9672, 9669, 9670],
+            "castBar": {
+              "abilityName": "Command Tower",
+              "alternateAbilityNames": ["Earth Shaker", "Landwaster"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A huge tower rises in the middle with him on top.",
+              "do": "Get away from the middle, then kill it.",
+              "say": "It throws you back. Attack the tower from your alliance’s side. If his gauge is full before it falls, he kills everyone.",
+              "cases": [
+                {
+                  "casts": [9672],
+                  "see": "Three cones light up around the tower.",
+                  "do": "Stand in a gap, at the edge of a cone.",
+                  "say": "Later three more cones hit the gaps. Then step over to where the first ones just went off."
+                },
+                {
+                  "casts": [9669, 9670],
+                  "see": "The tower is down, he casts Landwaster.",
+                  "do": "Heal up and use your shields.",
+                  "say": "A big hit on everyone. The fuller his gauge got, the harder it hits."
+                }
+              ]
+            }
+          },
+          {
+            "id": "hashmal-falling-boulder",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Falling Boulder / Falling Rock",
+            "command": "Boulder: stack with your alliance. Rock: get away from others.",
+            "see": "Players get a stack marker or a circle of their own",
+            "detail": "Falling Boulder puts one stack marker on each alliance. Don’t let two of them overlap. Falling Rock puts circles of 8 yalms on several players, who spread out.",
+            "cues": ["stack", "spread"],
+            "castActionIds": [9682, 9683],
+            "castBar": {
+              "abilityName": "Falling Boulder",
+              "alternateAbilityNames": ["Falling Rock"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "You get a stack marker, or a circle of your own.",
+              "do": "Stack marker: together. Circle: apart.",
+              "say": "Boulder is a stack, one for each alliance. Rock is a circle that you keep away from everyone else.",
+              "cases": [
+                {
+                  "casts": [9682],
+                  "see": "One of each alliance gets a stack marker.",
+                  "do": "Stand with the marker of your alliance.",
+                  "say": "Share the hit, and keep hitting your Sand Sphere. Don’t let two markers overlap, because two hits at once are too much."
+                },
+                {
+                  "casts": [9683],
+                  "see": "Several of you get a circle.",
+                  "do": "Circle on you? Get away from everyone.",
+                  "say": "It reaches 8 yalms around you. Without one, keep your distance from those who have one."
+                }
+              ]
+            }
+          },
+          {
+            "id": "hashmal-golems",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Pennantstone Golem",
+            "command": "Kill both Golems fast.",
+            "see": "Hashmal casts Summon and two Golems appear",
+            "detail": "Every Demolish hits everyone and makes the Golem bigger and stronger. A tank picks them up.",
+            "cues": ["adds", "raidwide"],
+            "castActionIds": [9684, 9686],
+            "castBar": {
+              "abilityName": "Summon",
+              "alternateAbilityNames": ["Demolish"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "He casts Summon, and two Golems appear.",
+              "do": "Kill both Golems fast.",
+              "say": "Again and again they hit everyone, and each time they grow and hit harder. Leave Hashmal alone until they are dead.",
+              "roles": {
+                "tank": {
+                  "do": "Pick up the Golems.",
+                  "say": "Keep them in one place, so that everyone can kill them fast. They hit everyone again and again, harder each time."
+                }
+              }
+            }
+          },
+          {
+            "id": "hashmal-submission-tower",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Submission Tower",
+            "command": "Go to your alliance’s third and stay out of the lines.",
+            "see": "Three wide lines cut the arena into three parts",
+            "detail": "Three towers fall inwards, each 16 yalms wide. Standing under one kills you, and the floor there keeps burning. Each alliance kills the Sand Sphere in its part right after.",
+            "cues": ["lane", "raidwide", "adds"],
+            "castActionIds": [9837, 9674],
+            "castBar": {
+              "abilityName": "Submission Tower",
+              "alternateAbilityNames": ["Towerfall"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Three wide lines cut the arena in three.",
+              "do": "Go to your alliance’s part, off a line.",
+              "say": "A tower falls on every line and kills whoever is there, and the floor keeps burning. Then kill the Sand Sphere in your part."
             }
           }
         ]
@@ -130,6 +497,93 @@
         },
         "cards": [
           {
+            "id": "rofocale-chariot",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Chariot and Cry of Victory",
+            "command": "Marked: run to him. Then everyone goes behind him.",
+            "see": "One player gets a marker, and a line follows them",
+            "detail": "He charges along the line at the marked player. Right after that he hits the whole half of the arena in front of him, towards a random player, so everyone wants to be close to him.",
+            "cues": ["lane", "cleave", "sequence"],
+            "castActionIds": [9844, 9845, 10060],
+            "castBar": {
+              "abilityName": "Chariot",
+              "alternateAbilityNames": ["Cry of Victory"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "One player is marked, and a line follows them.",
+              "do": "Marked? Run to him. Others: step aside.",
+              "say": "He charges at the marked player. Right after that he hits the whole half in front of him, so stay close and go behind him.",
+              "cases": [
+                {
+                  "casts": [9845, 10060],
+                  "see": "He casts Cry of Victory.",
+                  "do": "Get behind him.",
+                  "say": "It hits the whole half of the arena in front of him, and he may turn to anyone. Close to him it is only a few steps."
+                }
+              ]
+            }
+          },
+          {
+            "id": "rofocale-trample",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Trample",
+            "command": "Stand ten yalms or more to his left or right.",
+            "see": "Rofocale turns and casts Trample",
+            "detail": "He rides a figure eight with one loop in front of him and one behind him. Safe are the places to his left and right, at least ten yalms away, and the hole in the middle of each loop. A hit throws you back.",
+            "cues": ["sequence", "knockback"],
+            "castActionIds": [9846],
+            "castBar": {
+              "abilityName": "Trample",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "He casts Trample.",
+              "do": "Go to his side, ten yalms away.",
+              "say": "He rides a figure eight, one loop in front of him and one behind. Right next to him you get hit too. The holes of the eight are safe."
+            }
+          },
+          {
+            "id": "rofocale-maverick",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Maverick",
+            "command": "Stand past the end of the row of copies.",
+            "see": "Rofocale is gone and copies of him line up at the edge",
+            "detail": "Every copy charges straight across the arena, 16 yalms wide. Early on and after Dark Geas the row covers nearly everything, and only a small space beside its first and last copy is free. At other times two copies charge through the middle, and both sides are free.",
+            "cues": ["lane"],
+            "castActionIds": [9865, 10022],
+            "castBar": {
+              "abilityName": "Maverick",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Copies of him line up at the edge.",
+              "do": "Stand beside the first or last copy.",
+              "say": "They all charge straight across. Only the space past the ends of their row is safe. If they take the middle, go left or right."
+            }
+          },
+          {
             "id": "rofocale-dark-geas",
             "type": "lead",
             "placement": "lead",
@@ -138,27 +592,55 @@
             "see": "The arena darkens and dark circular interactables appear",
             "detail": "Interact with every circle, then move for the following clone charges. Leaving circles alive lets the escalating bleed wipe the alliance.",
             "cues": ["raidwide", "sequence"],
+            "castActionIds": [9864],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki", "cavendish"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "It gets dark, and dark circles lie on the floor.",
+              "do": "Click every dark circle.",
+              "say": "You keep losing health until all of them are gone, and if that takes too long, everyone dies. Right after that his copies charge."
             }
           },
           {
             "id": "rofocale-archaeodemons",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Archaeodemmons",
+            "mechanicName": "Archaeodemon",
             "command": "Kill your isolated Archaeodemon before the gauge fills.",
-            "see": "Three shielded Archaeodemmons appear as Rofocale circles the arena",
+            "see": "Three shielded Archaeodemons appear as Rofocale circles the arena",
             "detail": "Each alliance is locked to one add. Keep dodging Rofocale's laps; a full Aetherial Acceleration gauge makes Heavenly Subjugation a wipe.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [9842, 9843, 9866],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three Archaeodemons appear, walls close around them.",
+              "do": "Go to your demon and kill it.",
+              "say": "One per alliance, the others can’t get in to help. If his gauge fills up, everyone dies. He rides around the outside, so keep inwards.",
+              "cases": [
+                {
+                  "casts": [9842],
+                  "see": "The demon casts Karma.",
+                  "do": "Get out from in front of it.",
+                  "say": "It hits a wide cone. Keep killing the demon, and stay out of the way of Rofocale on his rounds."
+                },
+                {
+                  "casts": [9866],
+                  "see": "He is up in the air and dives at the arena.",
+                  "do": "Run to the side, out of his path.",
+                  "say": "The fuller his gauge got, the harder it hits. At the side of his path you avoid most of it."
+                }
+              ]
             }
           }
         ]
@@ -194,6 +676,105 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A face shows up, then a sign over your head.",
+              "do": "White angel: obey. Dark demon: opposite.",
+              "say": "Eye with the angel: look away from him, arrow: keep moving. With the demon, look at him, or stand still and stop attacking."
+            }
+          },
+          {
+            "id": "argath-trepidation",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Trepidation",
+            "command": "One player stands in each green ring.",
+            "see": "Green rings appear and a meteor falls towards each",
+            "detail": "One player in a ring takes a small hit. An empty ring hits everyone hard. They land one after another.",
+            "cues": ["sequence", "raidwide"],
+            "castActionIds": [9762],
+            "castBar": {
+              "abilityName": "Trepidation",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Green rings appear, and meteors fall on them.",
+              "do": "One player stands in each ring.",
+              "say": "That costs a little health. If a ring stays empty, everyone gets a big hit. They come down one after another."
+            }
+          },
+          {
+            "id": "argath-judgment-blade",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Judgment Blade and Coldblood",
+            "command": "Swords: drop them in the middle. Then go far from the marker.",
+            "see": "Two players get blue swords over their heads, squares light up",
+            "detail": "Each sword becomes a big cross of lines where its player stands, so drop them together in the middle and then stand in a corner. Stay off the squares, they make you bleed. Coldblood falls on a marker right after, and the closer you are, the more it hurts.",
+            "cues": ["lane", "proximity", "sequence"],
+            "castActionIds": [9769, 9778, 9767],
+            "castBar": {
+              "abilityName": "Judgment Blade",
+              "alternateAbilityNames": ["Heartless", "Coldblood"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Two of you get blue swords, squares light up.",
+              "do": "Sword? Drop it in the middle and leave.",
+              "say": "Each sword shoots a cross of lines from where you leave it. Everyone stays off the squares and goes to a corner between the lines.",
+              "cases": [
+                {
+                  "casts": [9778],
+                  "see": "The swords stand there and shoot lines.",
+                  "do": "Stand between the arms of the cross.",
+                  "say": "The lines go through the whole arena. Stay off the squares too, and go away from the big marker."
+                },
+                {
+                  "casts": [9767],
+                  "see": "A big marker shows where he will land.",
+                  "do": "Get far away from the marker.",
+                  "say": "The closer you are, the harder it hits. On the way there, stay out of the lines of the swords and off the squares."
+                }
+              ]
+            }
+          },
+          {
+            "id": "argath-shades",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shade",
+            "command": "Kill the Shades before they finish their cast.",
+            "see": "Argath casts Royal Blood, and Shades tether to players",
+            "detail": "A Shade that finishes Unholy Sacrifice hits everyone hard and gives you a stack of Unnerved, the same as a failed command.",
+            "cues": ["adds", "raidwide"],
+            "castActionIds": [9758, 9776],
+            "castBar": {
+              "abilityName": "Royal Blood",
+              "alternateAbilityNames": ["Unholy Sacrifice"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Shades appear, each tied to a player.",
+              "do": "Kill the Shades fast.",
+              "say": "If one finishes its cast, it hits everyone hard and counts like a command you got wrong. Bring them together and hit them all."
             }
           },
           {
@@ -205,11 +786,76 @@
             "see": "Shards of Emptiness spawn and the Emptiness gauge begins rising",
             "detail": "The shards are the priority: a full gauge makes Empty Soul wipe the alliance.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [9759],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Shards appear all around, and a gauge fills.",
+              "do": "Kill the Shards, nothing else.",
+              "say": "If the gauge is full before all of them are dead, everyone dies. Group hits help, because they lie close to you."
+            }
+          },
+          {
+            "id": "argath-glowing-edge",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Glowing edge",
+            "command": "Never touch the glowing edge.",
+            "see": "The edge of the arena glows after Empty Soul",
+            "detail": "It stays until the end of the fight. Touching it turns you into a monster that attacks other players, and after that you die.",
+            "cues": ["poison"],
+            "castActionIds": [9760],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The edge of the arena starts to glow.",
+              "do": "Never touch the edge.",
+              "say": "It turns you into a monster that attacks your own group, and a few seconds later you die. It stays like that."
+            }
+          },
+          {
+            "id": "argath-gnawing-dread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Gnawing Dread",
+            "command": "Tap until the hand points right, then walk.",
+            "see": "A spinning hand appears over your head",
+            "detail": "You can only walk the way the hand pointed when you started. After some of these Argath jumps away and the whole floor gets hit, except for one small circle.",
+            "cues": ["sequence", "donut"],
+            "castActionIds": [9761, 9766],
+            "castBar": {
+              "abilityName": "Gnawing Dread",
+              "alternateAbilityNames": ["Coldblood"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A hand spins over your head.",
+              "do": "Start walking when it points right.",
+              "say": "You can only walk the way it points at that moment. Wrong way? Stop and try again. Don’t walk into the glowing edge.",
+              "cases": [
+                {
+                  "casts": [9766],
+                  "see": "Everything lights up except one small circle.",
+                  "do": "Get into the small circle.",
+                  "say": "You still walk where the hand points. Let go of the keys until it points to the circle, then walk in and stop."
+                }
+              ]
             }
           }
         ]
@@ -227,23 +873,49 @@
       {
         "id": "console-games-wiki",
         "title": "The Royal City of Rabanastre",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Royal_City_of_Rabanastre",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Royal_City_of_Rabanastre?oldid=1579954",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1579954"
       },
       {
         "id": "pocket-guide",
         "title": "The Royal City of Rabanastre (Normal)",
         "url": "https://ffxiv.guide/sb/the-royal-city-of-rabanastre",
         "kind": "community",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cavendish",
         "title": "Return to Ivalice",
         "url": "https://cavendishquests.wordpress.com/instances/alliance-raids/return-to-ivalice/",
         "kind": "community",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Royal City of Rabanastre",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Alliance",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Royal City of Rabanastre",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/alliance/royal_city_of_rabanastre.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: The Royal City of Rabanastre",
+        "url": "https://ffxiv.gamerescape.com/wiki/The_Royal_City_of_Rabanastre",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

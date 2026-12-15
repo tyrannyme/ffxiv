@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss",
@@ -47,6 +48,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Blue orbs appear on the platform.",
+              "do": "Take one orb if you have no Vril.",
+              "say": "You can only hold one charge. A second orb is wasted, and somebody else needs it to survive."
             }
           }
         ]
@@ -72,15 +79,21 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Alluring Embrace",
-            "command": "Use Vril before the cutscene ends",
-            "see": "Lakshmi leaves the platform and blows a kiss",
-            "detail": "This attack kills anyone without Vril. Wait until Lakshmi's departure cue, then activate it; using it too early can let the short protection expire during the cutscene.",
+            "command": "Use Vril before the cutscene starts",
+            "see": "Lakshmi leaves the platform and cannot be targeted",
+            "detail": "This attack kills anyone without Vril. Activate it after Lakshmi has left, and before she blows the kiss: from then on you are in the cutscene and can't. Using it too early can let the short protection expire during the cutscene.",
             "cues": ["raidwide"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Lakshmi leaves and you can’t target her.",
+              "do": "Wait a moment, then use Vril.",
+              "say": "Without it you die. Once the cutscene starts it’s too late to press, and much too early it runs out before the end."
             }
           },
           {
@@ -92,6 +105,7 @@
             "see": "Lakshmi moves to center; the whole platform glows",
             "detail": "Vril greatly reduces the room-wide damage and knockback, but the reduced push can still throw you off. Replacements appear before this normal-mode use.",
             "cues": ["knockback", "raidwide"],
+            "castActionIds": [9349],
             "castBar": {
               "abilityName": "Divine Denial",
               "sourceIds": ["thonky"]
@@ -101,6 +115,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Lakshmi is in the middle and the whole floor glows.",
+              "do": "Use Vril and stand near the middle.",
+              "say": "It throws everyone outward. With Vril the push is short, without it you fly off the platform. No charge? Grab an orb now."
             }
           },
           {
@@ -112,11 +132,36 @@
             "see": "Cross lines or circular markers attach to players",
             "detail": "Keep line markers still once placed so others can find a safe space. Keep circular markers apart; both shapes hurt overlapping players.",
             "cues": ["spread", "lane"],
+            "castActionIds": [9352, 9350, 9351],
+            "castBar": {
+              "abilityName": "Alluring Arm",
+              "alternateAbilityNames": ["Hand of Grace", "Hand of Beauty"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Lakshmi casts Alluring Arm.",
+              "do": "Marked? Go to an empty edge and stop.",
+              "say": "Two players get a cross and two a circle. Stand still, so that the others can find room. Run from the puddle after the hit, it grows.",
+              "cases": [
+                {
+                  "casts": [9350],
+                  "see": "Lakshmi casts Hand of Grace.",
+                  "do": "Marked? Go to an empty edge and stop.",
+                  "say": "Two players get a cross that reaches over the whole floor. Stand still, so that the others can find room between the lines."
+                },
+                {
+                  "casts": [9351],
+                  "see": "Lakshmi casts Hand of Beauty.",
+                  "do": "Marked? Take the circle to the edge.",
+                  "say": "Don’t let the two circles overlap. Run out after the hit, because the puddle it leaves grows and makes you bleed."
+                }
+              ]
             }
           },
           {
@@ -124,15 +169,25 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "the Pall of Light",
-            "command": "Stack on the marked player",
+            "command": "No marker of your own? Stack on the marked player",
             "see": "A large orange marker with inward arrows appears",
-            "detail": "This is shared damage; do not confuse it with the circular markers from Alluring Arm.",
+            "detail": "This is shared damage; do not confuse it with the circular markers from Alluring Arm. It can come together with crosses or circles: players who carry one of those stay out of the stack.",
             "cues": ["stack"],
+            "castActionIds": [9360, 9361],
+            "castBar": {
+              "abilityName": "the Pall of Light",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "A big orange marker appears on one player.",
+              "do": "Stack with the marked player.",
+              "say": "Everyone shares the hit. Do you have a cross or a circle yourself? Then stay away, or you hit them all."
             }
           }
         ]
@@ -142,9 +197,10 @@
       {
         "id": "cgwiki",
         "title": "Emanation",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Emanation",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Emanation?oldid=1599621",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599621"
       },
       {
         "id": "thonky",
@@ -152,7 +208,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/emanation",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -161,6 +217,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Emanation",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Trial/T02Lakshmi.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Emanation",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/lakshmi.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv",
+        "title": "ffxiv.guide: Emanation",
+        "url": "https://ffxiv.guide/sb/sri-lakshmi",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

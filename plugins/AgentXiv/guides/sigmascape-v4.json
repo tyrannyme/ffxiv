@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,7 +52,9 @@
             "see": "The circular or line telegraphs and Kefka's floating orbs show ???",
             "detail": "Kefka reverses the marked danger only when the telegraphs and orbs carry question marks. For a normal Blizzard Blitz, take the safe side of the circle or donut; for normal Thrumming Thunder, stand between the lines.",
             "cues": ["donut", "lane"],
-            "castActionIds": [10435, 10442],
+            "castActionIds": [
+              10519, 10515, 10516, 10517, 10518, 10520, 10521, 10522, 10523, 10524, 10525
+            ],
             "castBar": {
               "abilityName": "Blizzard Blitz",
               "alternateAbilityNames": ["Thrumming Thunder"],
@@ -62,6 +65,89 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "seagm", "square-enix-forum", "game-data"]
+            },
+            "glance": {
+              "see": "Purple ice or lightning is marked on the floor.",
+              "do": "Dodge it, but stand in question marks.",
+              "say": "With question marks the marked part is safe and the rest gets hit. A hit makes the next ones hurt more.",
+              "cases": [
+                {
+                  "casts": [10515, 10516],
+                  "see": "A circle with question marks lies around Kefka.",
+                  "do": "Stand close to Kefka.",
+                  "say": "It’s a trick. Everything outside the marked circle gets hit."
+                },
+                {
+                  "casts": [10517, 10518],
+                  "see": "A ring with question marks fills the outside.",
+                  "do": "Get away from Kefka.",
+                  "say": "It’s a trick. The marked ring is safe and the middle gets hit."
+                },
+                {
+                  "casts": [10520],
+                  "see": "A solid purple circle lies around Kefka.",
+                  "do": "Get away from Kefka.",
+                  "say": "No question marks, so it hits where it’s marked."
+                },
+                {
+                  "casts": [10521],
+                  "see": "A solid purple ring fills the outside.",
+                  "do": "Stand close to Kefka.",
+                  "say": "No question marks, so only the middle is safe."
+                },
+                {
+                  "casts": [10523, 10524],
+                  "see": "Lines with question marks cross the floor.",
+                  "do": "Stand in a marked line.",
+                  "say": "It’s a trick. The lightning hits beside the marked lines."
+                },
+                {
+                  "casts": [10525],
+                  "see": "Solid purple lines cross the floor.",
+                  "do": "Get out of the lines.",
+                  "say": "No question marks, so it hits where it’s marked. Stand between the lines or beside them."
+                }
+              ]
+            }
+          },
+          {
+            "id": "flagrant-fire-spread-or-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Flagrant Fire",
+            "command": "Orange markers: spread. One stack marker: share it.",
+            "see": "Fire markers appear on several players, or a stack marker on one",
+            "detail": "The same cast comes in two versions. With orange markers, each marked player keeps away from everyone else. With one stack marker, the group shares the hit. Ice or lightning is usually marked on the floor at the same time, so do it in the safe part.",
+            "cues": ["spread", "stack"],
+            "castActionIds": [10526, 10527, 10528],
+            "castBar": {
+              "abilityName": "Flagrant Fire",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "Kefka casts Flagrant Fire.",
+              "do": "Look for a marker on yourself.",
+              "say": "Orange marker on you: keep away from everyone. A stack marker on one player: everyone goes there.",
+              "cases": [
+                {
+                  "casts": [10527],
+                  "see": "Orange markers are on several players.",
+                  "do": "Marked? Get away from everyone.",
+                  "say": "Not marked? Keep away from those who are. Stay in the safe part of the ice or lightning."
+                },
+                {
+                  "casts": [10528],
+                  "see": "One player has a stack marker.",
+                  "do": "Stack with the marked player.",
+                  "say": "Everyone shares this hit. Ice or lightning can be marked too, so stack in the safe part."
+                }
+              ]
             }
           },
           {
@@ -71,9 +157,9 @@
             "mechanicName": "Graven Image",
             "command": "Read the statue; solve its tell while dodging Kefka.",
             "see": "“Power builds in the graven image...” appears as Kefka casts Graven Image",
-            "detail": "At the bottom tier, move toward the side with the first blue orb for its knockback. At the middle tier, stand on the half without the colored orb. At the top tier, look away from a purple eye, but look at a yellow ??? eye.",
+            "detail": "At the bottom tier, a blue orb charges on one side and can jump to the other side. Go to the side where it ends up, because its knockback pushes you away from there and off the platform. At the middle tier, stand on the half without the colored orb. At the top tier, look away from a purple eye, but look at a yellow ??? eye.",
             "cues": ["knockback", "sequence"],
-            "castActionIds": [10455],
+            "castActionIds": [10533, 10535, 10536, 10537, 10538, 10539, 10540],
             "castBar": {
               "abilityName": "Graven Image",
               "sourceIds": ["consolegameswiki", "seagm", "game-data"]
@@ -83,6 +169,50 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "seagm", "square-enix-forum", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A statue behind the arena charges an attack.",
+              "do": "Watch the statue.",
+              "say": "Blue orb: go to its side. Purple or yellow orb: go to the half without it. Purple eye: look away. Yellow eye with a question mark: look at it.",
+              "cases": [
+                {
+                  "casts": [10535],
+                  "see": "A blue orb glows on one side of the statue.",
+                  "do": "Go to the side where the orb ends up.",
+                  "say": "It can jump to the other side first. The blast throws you far across the floor, and from the wrong side you fall off."
+                },
+                {
+                  "casts": [10536],
+                  "see": "Lines from the statue aim at players.",
+                  "do": "Step out of the line, on the orb’s side.",
+                  "say": "The blue orb goes off right after it and throws you far across. From the other side you fall off."
+                },
+                {
+                  "casts": [10537],
+                  "see": "A purple orb glows on the west side.",
+                  "do": "Go to the east half.",
+                  "say": "The whole half with the orb gets hit."
+                },
+                {
+                  "casts": [10538],
+                  "see": "A yellow orb glows on the east side.",
+                  "do": "Go to the west half.",
+                  "say": "The whole half with the orb gets hit."
+                },
+                {
+                  "casts": [10540],
+                  "see": "A purple eye appears on the statue.",
+                  "do": "Look away from the statue.",
+                  "say": "It hurts if you face the statue when the cast ends."
+                },
+                {
+                  "casts": [10539],
+                  "see": "A yellow eye with a question mark appears.",
+                  "do": "Look at the statue.",
+                  "say": "It’s a trick. It hurts if you don’t face the statue when the cast ends."
+                }
+              ]
             }
           },
           {
@@ -94,7 +224,7 @@
             "see": "Kefka and an empty edge marker are enclosed by black-and-white circles",
             "detail": "Move behind Kefka's destination before he appears to avoid the immediate frontal cone. If he instead begins casting Aero Assault, move between him and the arena center so its knockback cannot send you off the platform.",
             "cues": ["cleave", "knockback"],
-            "castActionIds": [10451, 10454],
+            "castActionIds": [10529, 10530, 10532],
             "castBar": {
               "abilityName": "Timely Teleport",
               "followupAbilityNames": ["Aero Assault"],
@@ -105,6 +235,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "seagm", "square-enix-forum", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Black and white circles appear, one near the edge.",
+              "do": "Go behind the circle near the edge.",
+              "say": "Kefka appears there and at once hits a big cone in front of him. If he casts Aero Assault next, step in front of him.",
+              "cases": [
+                {
+                  "casts": [10532],
+                  "see": "Kefka is back and casts Aero Assault.",
+                  "do": "Stand between Kefka and the middle.",
+                  "say": "It throws everyone away from him. From behind him you fall off the platform."
+                }
+              ]
             }
           },
           {
@@ -116,7 +260,7 @@
             "see": "Kefka starts casting Hyperdrive on his primary target",
             "detail": "Use personal mitigation; the rest of the party has no special positioning job for it.",
             "cues": ["tankbuster"],
-            "castActionIds": [10472],
+            "castActionIds": [10542],
             "castBar": {
               "abilityName": "Hyperdrive",
               "sourceIds": ["consolegameswiki", "seagm", "game-data"]
@@ -129,6 +273,18 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["consolegameswiki", "seagm", "game-data"]
+            },
+            "glance": {
+              "see": "Kefka casts Hyperdrive at the tank.",
+              "do": "Tank, use a cooldown.",
+              "say": "A heavy hit on the tank alone. Nobody else has to move.",
+              "job": "tank",
+              "roles": {
+                "healer": {
+                  "do": "Get ready to heal the tank.",
+                  "say": "A heavy hit on the tank alone. Nobody else has to move."
+                }
+              }
             }
           }
         ]
@@ -138,9 +294,10 @@
       {
         "id": "consolegameswiki",
         "title": "Sigmascape V4.0",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Sigmascape_V4.0",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Sigmascape_V4.0?oldid=1335643",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1335643"
       },
       {
         "id": "seagm",
@@ -149,7 +306,7 @@
         "kind": "article",
         "author": "Yong Chi Winn",
         "revision": "2018-02-13",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "square-enix-forum",
@@ -158,7 +315,7 @@
         "kind": "community",
         "author": "KageTokage",
         "revision": "2018-02-02",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -168,6 +325,31 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Sigmascape V4.0",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Raid/O8NKefka/O8NKefka.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Sigmascape V4.0",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/raid/o8n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv",
+        "title": "ffxiv.guide: Sigmascape V4.0",
+        "url": "https://ffxiv.guide/sb/o8",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

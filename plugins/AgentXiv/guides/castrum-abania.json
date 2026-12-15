@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -52,13 +53,24 @@
             "detail": "Wild Speed does not end until a cannon shot hits the stationary Roader. The boss is invulnerable while moving, so do not spend the cannon shot during a charge.",
             "cues": ["adds", "lane"],
             "roleNotes": {
-              "tank": "Keep the Roader's charge lanes clear while the party kills the Optios."
+              "tank": "You can't target the Roader during the charges. Take the Optios instead."
+            },
+            "castActionIds": [8318, 7960],
+            "castBar": {
+              "abilityName": "Wild Speed",
+              "alternateAbilityNames": ["Haywire"],
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzean-tavern", "game-data"]
+            },
+            "glance": {
+              "see": "The Roader charges in lines, gunners man the cannons.",
+              "do": "Kill the gunners, then use a cannon.",
+              "say": "The charges only stop when a cannon hits the Roader. Shoot while it stands still, and keep off the lines on the floor."
             }
           }
         ]
@@ -88,7 +100,9 @@
             "see": "The partywide Elemental Overload leaves Fire, Ice, or Lightning Loaded",
             "detail": "Fire means cone dodges then stack; Ice means grid dodges then spread; Lightning means towers then spread line AoEs. The later Serial Magicks repeats that element's pattern under more pressure.",
             "cues": ["sequence", "raidwide"],
-            "castActionIds": [33448, 33449, 33450, 33451, 33452, 33453],
+            "castActionIds": [
+              33448, 33449, 33450, 33451, 33452, 33453, 33454, 33455, 33456, 33457, 33458, 33747
+            ],
             "castBar": {
               "abilityName": "Elemental Overload",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
@@ -98,6 +112,67 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Big hit on everyone, and the boss takes on an element.",
+              "do": "Heal up and look at the element.",
+              "say": "Fire means cones and a stack. Ice means a grid and then circles on you. Lightning means towers and then lines on you.",
+              "cases": [
+                {
+                  "casts": [33449, 33452],
+                  "see": "Elemental Overload, and the boss takes on fire.",
+                  "do": "Heal up, then get ready for cones.",
+                  "say": "Everyone takes a hit. Next come three cones, then a stack marker on one player, and then both together."
+                },
+                {
+                  "casts": [33448, 33451],
+                  "see": "Elemental Overload, and the boss takes on ice.",
+                  "do": "Heal up, then get ready for lines.",
+                  "say": "Everyone takes a hit. Next comes a grid of lines, then a circle on each of you, and then both together."
+                },
+                {
+                  "casts": [33450, 33453],
+                  "see": "Elemental Overload, and the boss takes on lightning.",
+                  "do": "Heal up, then get ready for towers.",
+                  "say": "Everyone takes a hit. Next come two towers, then a line at each of you, and then both together."
+                },
+                {
+                  "casts": [33457],
+                  "see": "Three cones on the floor.",
+                  "do": "Stand between two cones.",
+                  "say": "A stack marker comes next, so stay where the others can reach you."
+                },
+                {
+                  "casts": [33458],
+                  "see": "A stack marker over one player.",
+                  "do": "Stand together on the marked player.",
+                  "say": "The hit is shared by everyone who stands there."
+                },
+                {
+                  "casts": [33747],
+                  "see": "Three cones, and three more right after.",
+                  "do": "Dodge twice, then stack.",
+                  "say": "Step into the first cones as soon as they have gone off. The stack marker goes off just after the second set."
+                },
+                {
+                  "casts": [33454],
+                  "see": "A grid of lines on the floor.",
+                  "do": "Stand in a gap of the grid.",
+                  "say": "Each of you gets a circle next, so don't all pick the same gap."
+                },
+                {
+                  "casts": [33455],
+                  "see": "A circle around every player.",
+                  "do": "Move apart.",
+                  "say": "Two circles on one spot hit you twice."
+                },
+                {
+                  "casts": [33456],
+                  "see": "A grid of lines, and a second one right after.",
+                  "do": "Dodge twice, and stay apart.",
+                  "say": "Step over as soon as the first grid has gone off. Your circles go off just after the second one."
+                }
+              ]
             }
           },
           {
@@ -108,12 +183,32 @@
             "command": "Take one tower each; keep your line away from others.",
             "see": "Two opposite lightning towers appear, then everyone receives a line AoE",
             "detail": "An empty tower causes high partywide damage. In Serial Magicks, two pairs of opposite towers overlap with the personal lines, so claim a tower without aiming your line through another player.",
-            "cues": ["line-stack", "spread"],
+            "cues": ["lane", "spread"],
+            "castActionIds": [33748, 33749, 33750],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Two towers appear across from each other.",
+              "do": "One player into each tower.",
+              "say": "An empty tower hits the whole group hard. A line at each of you comes next, so leave room between you.",
+              "cases": [
+                {
+                  "casts": [33749],
+                  "see": "A line is aimed at every player.",
+                  "do": "Spread out in different directions.",
+                  "say": "Two people in the same direction both get hit twice."
+                },
+                {
+                  "casts": [33750],
+                  "see": "Two towers, then two more, with a line on everyone.",
+                  "do": "Fill the towers, keep lines apart.",
+                  "say": "First two towers, then your lines, then two more towers. One player each, and keep your line off everyone else."
+                }
+              ]
             }
           }
         ]
@@ -147,11 +242,29 @@
               "tank": "Keep Inferno controlled while tethered players keep distance from their claws.",
               "healer": "Watch tethered players; a caught claw incapacitates its target."
             },
+            "castActionIds": [8487],
+            "castBar": {
+              "abilityName": "Quick Charge",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Two claws chase players, a Packer walks to the back.",
+              "do": "Run from your claw, kill the Packer.",
+              "say": "A claw that catches you holds you until somebody kills it. If the Packer gets its job done, Inferno becomes stronger early.",
+              "cases": [
+                {
+                  "casts": [8487],
+                  "see": "The Packer starts charging the machine.",
+                  "do": "Kill the Packer now.",
+                  "say": "You have 15 seconds. If it finishes, Inferno becomes stronger at once."
+                }
+              ]
             }
           },
           {
@@ -167,12 +280,83 @@
               "tank": "Use a cooldown before the empowered tankbuster.",
               "healer": "Plan a burst heal and Esuna for Empowered Ketu Slash."
             },
-            "castActionIds": [7974, 8331],
+            "castActionIds": [7974, 8331, 8332],
+            "castBar": {
+              "abilityName": "Ketu Slash",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Inferno casts Ketu Slash at the tank.",
+              "do": "Use a defensive cooldown.",
+              "say": "A heavy hit on you alone, and it leaves a bleed. Later you also take more damage for a while afterwards.",
+              "job": "tank",
+              "roles": {
+                "healer": {
+                  "do": "Heal the tank, cleanse the bleed.",
+                  "say": "Esuna takes the bleed off. Later the tank also takes more damage for a while after the hit."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [7974],
+                  "see": "Inferno casts Ketu Slash at the tank.",
+                  "do": "Use a defensive cooldown.",
+                  "say": "A heavy hit on you alone. It leaves no bleed yet.",
+                  "roles": {
+                    "healer": {
+                      "do": "Heal the tank.",
+                      "say": "It leaves no bleed yet. That comes after Inferno's first trip to the machine."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "inferno-ketu-rahu",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ketu & Rahu",
+            "command": "Dodge the shapes; spread, or run from the floor marker.",
+            "see": "Cones or large circles appear together with a marker on a player or on the floor",
+            "detail": "A red circle on a player hits everyone near them. A marker on the floor instead hits harder the closer you are, and once Inferno is stronger it also pushes you away from it just before the cones and circles go off.",
+            "cues": ["spread", "proximity", "knockback"],
+            "castActionIds": [7973, 7979, 8328, 8329],
+            "castBar": {
+              "abilityName": "Ketu & Rahu",
+              "alternateAbilityNames": ["Rahu Comet"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Cones or big circles, and a marker with them.",
+              "do": "Get out of the shapes, stay apart.",
+              "say": "A red circle on you hits everyone near you. If the marker lies on the floor instead, get far away from it.",
+              "cases": [
+                {
+                  "casts": [7979],
+                  "see": "A marker lies on the floor.",
+                  "do": "Get far away from the marker.",
+                  "say": "The closer you are, the harder it hits. Keep out of the cones and circles that come with it."
+                },
+                {
+                  "casts": [8328, 8329],
+                  "see": "A marker lies on the floor.",
+                  "do": "Get far away from the marker.",
+                  "say": "It also pushes you back, just before the cones and circles go off. Stand so that you land on clear floor."
+                }
+              ]
             }
           }
         ]
@@ -182,9 +366,10 @@
       {
         "id": "cgwiki",
         "title": "Castrum Abania",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Castrum_Abania",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Castrum_Abania?oldid=1599376",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599376"
       },
       {
         "id": "thonky",
@@ -192,7 +377,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/castrum-abania",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -211,12 +396,21 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Castrum Abania modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Stormblood/Dungeon/D05CastrumAbania",
+        "title": "BossMod: Castrum Abania",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Dungeon/D05CastrumAbania",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Castrum Abania",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/dungeon/castrum_abania.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -49,8 +50,9 @@
             "mechanicName": "Adamant Purge",
             "command": "Teleport to the platform opposite the glowing claw.",
             "see": "A red claw glows on one side as Adamant Purge begins",
-            "detail": "That side is cut away for a lethal hit. Use the teleporter even when another mechanic is resolving; the safe platform can change during Articulated Bits.",
+            "detail": "Everyone on that deck gets hit very hard about ten seconds after the cast. Use the teleporter even when another mechanic is resolving; the safe platform can change during Articulated Bits. The same cast can also mean a line to share (glowing chest) or a circle on everyone (glowing shoulders).",
             "cues": ["cleave", "sequence"],
+            "castActionIds": [24474, 24475],
             "castBar": {
               "abilityName": "Adamant Purge",
               "sourceIds": ["cgwiki", "prima", "game-data"]
@@ -60,6 +62,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "digital-trends", "game-data"]
+            },
+            "glance": {
+              "see": "A giant red claw glows on one side of it.",
+              "do": "Teleport to the deck without the claw.",
+              "say": "The whole deck on the claw’s side gets hit. You have about ten seconds, and after a jump the teleporter won’t take you back for a moment.",
+              "cases": [
+                {
+                  "casts": [24474],
+                  "see": "The claw glows on the east side.",
+                  "do": "Be on the west deck.",
+                  "say": "The whole east deck gets hit about ten seconds after this cast. Use a teleporter if you are over there."
+                },
+                {
+                  "casts": [24475],
+                  "see": "The claw glows on the west side.",
+                  "do": "Be on the east deck.",
+                  "say": "The whole west deck gets hit about ten seconds after this cast. Use a teleporter if you are over there."
+                }
+              ]
             }
           },
           {
@@ -71,6 +92,7 @@
             "see": "Both tanks receive large circular Photon Burst markers",
             "detail": "The tank hits are heavy and wide. Tanks can use the other platform; everyone else must stay out of both circles.",
             "cues": ["tankbuster", "spread"],
+            "castActionIds": [24488, 24544],
             "castBar": {
               "abilityName": "Photon Burst",
               "sourceIds": ["cgwiki", "prima", "game-data"]
@@ -80,6 +102,39 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "digital-trends", "game-data"]
+            },
+            "glance": {
+              "see": "Both tanks get a big flare marker.",
+              "do": "Get far away from both tanks.",
+              "say": "It hurts less the farther you are from them. The gap between the decks is plenty.",
+              "roles": {
+                "tank": {
+                  "do": "Go far away from everyone.",
+                  "say": "Use a cooldown, because it hits very hard. One of you, or both, can take the other deck. Don’t stand together."
+                }
+              }
+            }
+          },
+          {
+            "id": "diamond-flash-share-line",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Diamond Flash",
+            "command": "Share the line together.",
+            "see": "Adamant Purge with a yellow glow in its chest",
+            "detail": "A line goes from the weapon through one random player about ten seconds after the cast, and everyone shares the damage. The second time it starts while the meteor circles are still up, so take those first.",
+            "cues": ["line-stack"],
+            "castActionIds": [24477],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Its chest opens and glows yellow.",
+              "do": "Line up together and share the beam.",
+              "say": "It hits about ten seconds after the cast, on one random player. If meteor circles are up, take those first and line up after them."
             }
           },
           {
@@ -87,10 +142,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Auri Cyclone",
-            "command": "Hug the blue circle to survive the knockback.",
+            "command": "Hug the blue circle, but stay out of it.",
             "see": "A blue knockback circle appears on the platform",
-            "detail": "Stand just outside the circle, toward the long edge, or use knockback immunity. Being too far away sends you off the deck.",
+            "detail": "Stand just outside the circle, so that it throws you along the length of the deck or over to the other deck, or use knockback immunity. From a corner, or from too far away, you fly off.",
             "cues": ["knockback"],
+            "castActionIds": [24505, 24550, 24551],
             "castBar": {
               "abilityName": "Auri Cyclone",
               "sourceIds": ["cgwiki", "prima", "game-data"]
@@ -100,6 +156,39 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "digital-trends", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A big blue circle appears on each deck.",
+              "do": "Stand at its edge, just outside.",
+              "say": "It throws you very far. Fly along the length of the deck or across to the other one. From a corner, or from too far away, you fall."
+            }
+          },
+          {
+            "id": "airships-bane-leave-deck",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Airship's Bane",
+            "command": "Teleport off the marked deck.",
+            "see": "One whole deck turns orange",
+            "detail": "The marked deck is destroyed together with everyone on it. It comes right after Auri Cyclone. Wait for the mark before you use a teleporter, because it won’t take you back right away.",
+            "cues": ["cleave"],
+            "castActionIds": [24574, 24552],
+            "castBar": {
+              "abilityName": "Airship's Bane",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "One whole deck turns orange.",
+              "do": "Teleport to the other deck.",
+              "say": "The orange deck is destroyed, and whoever is still on it dies. Don’t jump before you see which one it is."
             }
           },
           {
@@ -107,10 +196,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Auri Arts",
-            "command": "Wait in the open lane, then cross after the dashes.",
-            "see": "Zig-zag dash paths mark the deck beneath you",
-            "detail": "With the magitek field, the final straight dash covers one side beside the safe lane. Stay in that lane through the zig-zags, then immediately cross to the other side.",
+            "command": "Wait in the gap, then leave the last line's side.",
+            "see": "Zig-zag lines flash across the deck, or one line and a big circle",
+            "detail": "With the magitek field, the dashes follow the zig-zag lines, and a last straight dash runs down one half. Wait in a gap between the lines, then go to the half without the last line. Without the field it is one dash down the middle and a circle of 16 yalms: stand beside the line, away from the circle. Every hit pushes you back.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [24495, 24568, 24498, 24913, 24914],
             "castBar": {
               "abilityName": "Auri Arts",
               "sourceIds": ["cgwiki", "prima", "game-data"]
@@ -120,6 +210,58 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "digital-trends", "game-data"]
+            },
+            "glance": {
+              "see": "Red lines flash zig-zag across the deck.",
+              "do": "Wait in a gap, then switch halves.",
+              "say": "The last line is straight and covers one half. When the zig-zag has passed, get out of that half. Every hit throws you back, so stay off the edge.",
+              "cases": [
+                {
+                  "casts": [24495, 24568],
+                  "see": "Red lines flash zig-zag across the deck.",
+                  "do": "Stand in a gap between the lines.",
+                  "say": "Remember the last line, a straight one down one half. When the zig-zag has passed, get out of that half. Every hit throws you back."
+                },
+                {
+                  "casts": [24498],
+                  "see": "It gets ready for the last dash.",
+                  "do": "Get out of the half with the last line.",
+                  "say": "It dashes straight down that half of the deck and throws back whoever it hits."
+                },
+                {
+                  "casts": [24913, 24914],
+                  "see": "A line runs down the deck, with a big circle.",
+                  "do": "Get out of the line and the circle.",
+                  "say": "Stand beside the line, at the end without the circle. Both hits throw you back, and then you can fall."
+                }
+              ]
+            }
+          },
+          {
+            "id": "vertical-cleave-diagonal",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Vertical Cleave",
+            "command": "Hug the marker and aim for a far corner.",
+            "see": "A knockback marker at one side of the deck",
+            "detail": "It pushes you 15 yalms away from the marked spot, and the deck is only 22 wide. Stand right next to the spot and let it push you slantwise towards a far corner, or use knockback immunity.",
+            "cues": ["knockback"],
+            "castActionIds": [24534, 24549],
+            "castBar": {
+              "abilityName": "Vertical Cleave",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A push marker appears at one side of the deck.",
+              "do": "Stand close to it, aim for a far corner.",
+              "say": "It throws you 15 yalms and the deck is only 22 wide. From right beside the marker, slantwise, there is enough floor behind you."
             }
           },
           {
@@ -128,14 +270,20 @@
             "placement": "support",
             "mechanicName": "Diamond Shrapnel",
             "command": "Marked players kite along edges away from everyone.",
-            "see": "Two players receive chasing AoEs",
-            "detail": "Keep moving through the repeated strikes and place the final large blasts in separated corners; use the other platform if that creates more room.",
+            "see": "Two players get a big circle that then chases them",
+            "detail": "Keep moving: five hits of the same size (8 yalms) follow each of the two. Stay apart from the other marked player; use the other platform if that creates more room. Adamant Purge comes in the middle of it.",
             "cues": ["spread", "sequence"],
+            "castActionIds": [24492, 24545],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "digital-trends"]
+            },
+            "glance": {
+              "see": "Two of you get a circle that chases them.",
+              "do": "Marked? Keep running along the edge.",
+              "say": "Five hits follow you, one after another, so lead them away from the others. A claw hits one whole deck right after, so be ready to teleport."
             }
           },
           {
@@ -147,6 +295,7 @@
             "see": "Rows of small claws line one half of each platform",
             "detail": "Their straight shots cover the half they face, then shift for another set. Watch the main weapon's claw too: Adamant Purge can require a platform swap mid-pattern.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [24489, 24533],
             "castBar": {
               "abilityName": "Articulated Bits",
               "sourceIds": ["cgwiki", "prima", "game-data"]
@@ -156,6 +305,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "digital-trends", "game-data"]
+            },
+            "glance": {
+              "see": "Small claws line up along each deck.",
+              "do": "Go to the half they don’t aim at.",
+              "say": "They shoot straight ahead, then line up again for a second round. A giant claw hits one whole deck in between, so watch for that too."
             }
           },
           {
@@ -167,11 +321,39 @@
             "see": "Four meteor circles appear, two on each platform",
             "detail": "Split across both platforms and do not leave a circle empty. The normal-mode pattern needs one player per circle.",
             "cues": ["proximity"],
+            "castActionIds": [24900],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "digital-trends"]
+            },
+            "glance": {
+              "see": "Meteor circles appear, two on each deck.",
+              "do": "One person in each circle.",
+              "say": "Four circles, so split up over both decks. Stay in yours until it goes off, about ten seconds after the cast."
+            }
+          },
+          {
+            "id": "homing-laser-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Homing Laser",
+            "command": "Spread out over both decks.",
+            "see": "Adamant Purge with a red glow at its shoulders",
+            "detail": "Every player gets a circle of 5 yalms about ten seconds after the cast. Use both decks to keep them apart.",
+            "cues": ["spread"],
+            "castActionIds": [24476, 24539],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Its shoulders open and glow red.",
+              "do": "Spread out.",
+              "say": "Everyone gets a circle. Two circles on one person hurt twice, so use the space on both decks."
             }
           }
         ]
@@ -181,9 +363,10 @@
       {
         "id": "cgwiki",
         "title": "The Cloud Deck",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Cloud_Deck",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Cloud_Deck?oldid=1583070",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1583070"
       },
       {
         "id": "prima",
@@ -191,7 +374,7 @@
         "url": "https://primagames.com/gaming/final-fantasy-diamond-weapon-guide",
         "kind": "article",
         "author": "Tim McDonald",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "digital-trends",
@@ -199,7 +382,7 @@
         "url": "https://www.digitaltrends.com/gaming/ffxiv-diamond-weapon-normal-guide-boss-strategy-attacks/",
         "kind": "article",
         "author": "Josh Brown",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -208,6 +391,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Cloud Deck",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Shadowbringers/Trial/T07DiamondWeapon/T07DiamondWeapon.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Cloud Deck",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/diamond_weapon.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: The Cloud Deck",
+        "url": "https://ffxiv.gamerescape.com/wiki/The_Cloud_Deck",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

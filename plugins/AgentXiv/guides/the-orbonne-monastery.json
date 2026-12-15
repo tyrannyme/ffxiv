@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -50,12 +51,85 @@
             "see": "Your circular ground marker has one open side; Mustadio moves to the arena edge",
             "detail": "Find him, then point the gap at him before the shot. The first use gives a cinematic cue; later uses leave much less time.",
             "cues": ["sequence"],
-            "castActionIds": [14135],
+            "castActionIds": [14133, 14135],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "raven", "action-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A ring around you has one gap.",
+              "do": "Turn the gap towards Mustadio.",
+              "say": "He jumps to the edge and shoots everyone. Find him first, then turn so that the gap faces him. With the gap anywhere else, the shot kills you."
+            }
+          },
+          {
+            "id": "mustadio-handgonne",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Right / Left Handgonne",
+            "command": "Right: go to his left. Left: go to his right.",
+            "see": "Mustadio casts Right Handgonne or Left Handgonne",
+            "detail": "The shot covers 210 degrees: the named side, and a piece of his front and back too. So stand well on the other side, not straight in front or behind. The other side often follows right after.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [14142, 14143],
+            "castBar": {
+              "abilityName": "Right Handgonne",
+              "alternateAbilityNames": ["Left Handgonne"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He casts Right Handgonne or Left Handgonne.",
+              "do": "Go to his other side.",
+              "say": "It means his own right or left, and it also covers a piece of his front and back. The other side often comes right after.",
+              "cases": [
+                {
+                  "casts": [14142],
+                  "see": "He casts Right Handgonne.",
+                  "do": "Go to his left side.",
+                  "say": "His own left, not yours when you face him. Stand well on that side, because it also covers part of his front and back."
+                },
+                {
+                  "casts": [14143],
+                  "see": "He casts Left Handgonne.",
+                  "do": "Go to his right side.",
+                  "say": "His own right, not yours when you face him. Stand well on that side, because it also covers part of his front and back."
+                }
+              ]
+            }
+          },
+          {
+            "id": "mustadio-maintenance",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Maintenance",
+            "command": "Find the floor that no tethered machine covers.",
+            "see": "Mustadio tethers himself to machines at the edge and in the corners",
+            "detail": "A tethered construct at the edge hits a lane 15 yalms wide across the whole floor. A tethered turret near a corner hits its whole quarter. The floor only shows it 2 seconds before, so read the tethers.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [14132],
+            "castBar": {
+              "abilityName": "Maintenance",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He tethers to machines around the floor.",
+              "do": "Stand where no tethered machine hits.",
+              "say": "A machine at the edge hits a wide lane straight across. One near a corner hits its whole quarter. The floor only shows it at the very end."
             }
           }
         ]
@@ -84,11 +158,146 @@
             "see": "Your alliance is pulled into a separate room with a Doom timer",
             "detail": "Use the Swordbearer duty action on Taintless Souls; kill moving Tainted Souls before they reach the center. The alliance returns only after every add dies.",
             "cues": ["adds"],
+            "castActionIds": [14420, 14421],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "raven"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Your alliance is pulled into another room with Doom.",
+              "do": "Kill every ghost.",
+              "say": "You get out when all of them are dead, and if the Doom timer ends first you die. White ones need the sword, so step into the sword circle for it.",
+              "cases": [
+                {
+                  "casts": [14420],
+                  "see": "One alliance gets marked and pulled away.",
+                  "do": "If it’s you: kill every ghost.",
+                  "say": "You have one minute before Doom kills you. White ones need the sword from a sword circle. Stop the black ones before they reach the middle."
+                },
+                {
+                  "casts": [14421],
+                  "see": "A white ghost casts Dark Flare.",
+                  "do": "Hit the white ghosts with the sword.",
+                  "say": "Step into the sword circle and use the new action. Nothing else really hurts them."
+                }
+              ]
+            }
+          },
+          {
+            "id": "agrias-free-the-crystals",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Consecration",
+            "command": "Not trapped? Get the sword and break the crystals.",
+            "see": "One alliance is locked in crystals and knights line up to hit them",
+            "detail": "While one alliance fights the ghosts, a second one is locked in crystals. The third takes Swordbearer and breaks them before Northswain's Strike ends, about 15 seconds later.",
+            "cues": ["adds", "lane"],
+            "castActionIds": [14416, 14982, 14419],
+            "castBar": {
+              "abilityName": "Consecration",
+              "alternateAbilityNames": ["Northswain's Strike"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Some of you are locked in crystals.",
+              "do": "Get the sword and break the crystals.",
+              "say": "Step into the sword circle and use the new action on them. You have about 15 seconds before lines hit everyone inside."
+            }
+          },
+          {
+            "id": "agrias-hallowed-bolt",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hallowed Bolt",
+            "command": "Marked: go to the middle. Others: dodge circle and ring.",
+            "see": "Two players get a red arrow over their heads",
+            "detail": "Each marked player gets a circle of 15 yalms and a ring around it from 15 to 30, one right after the other, in either order. Marked players go to the middle together, so that everyone else can step out and in.",
+            "cues": ["donut", "sequence"],
+            "castActionIds": [14426, 14427, 14428],
+            "castBar": {
+              "abilityName": "Hallowed Bolt",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two of you get a red arrow.",
+              "do": "Marked? Go to the middle.",
+              "say": "A circle and a ring hit around the marks, one right after the other. The rest of you stands at 15 yalms and steps out or in.",
+              "cases": [
+                {
+                  "casts": [14426],
+                  "see": "Two of you get a red arrow.",
+                  "do": "Marked? Go to the middle.",
+                  "say": "A circle and a ring hit around the marks, one right after the other. The rest of you stands at 15 yalms and steps out or in."
+                },
+                {
+                  "casts": [14427],
+                  "see": "A circle lights up around the marks.",
+                  "do": "Get out of the circle.",
+                  "say": "It reaches 15 yalms. If the ring hasn’t come yet, step back in right after."
+                },
+                {
+                  "casts": [14428],
+                  "see": "A ring lights up around the marks.",
+                  "do": "Get close to the marks.",
+                  "say": "It hits everything from 15 to 30 yalms. If the circle hasn’t come yet, step back out right after."
+                }
+              ]
+            }
+          },
+          {
+            "id": "agrias-shield-the-blade",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Judgment Blade / Divine Ruination",
+            "command": "Take the shield, face Agrias and use it.",
+            "see": "Two circles with shields appear while Agrias casts",
+            "detail": "Step into a Shieldbearer circle to get the shield action. It only blocks from the front, and moving or any other action ends it. Judgment Blade hits everyone and throws them back. Divine Ruination shoots a line at each tethered player.",
+            "cues": ["raidwide", "knockback", "lane"],
+            "castActionIds": [14423, 14424],
+            "castBar": {
+              "abilityName": "Judgment Blade",
+              "alternateAbilityNames": ["Divine Ruination"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Circles with shields appear on the floor.",
+              "do": "Get the shield, face her and use it.",
+              "say": "Step into a shield circle first. The shield only works to the front, and it drops when you move or do anything else.",
+              "cases": [
+                {
+                  "casts": [14423],
+                  "see": "She casts Judgment Blade, shield circles appear.",
+                  "do": "Get the shield, face her and use it.",
+                  "say": "It hits everyone and throws you back. The shield only works to the front, and it drops when you move or do anything else."
+                },
+                {
+                  "casts": [14424],
+                  "see": "She ties herself to one player of each alliance.",
+                  "do": "Tied? Use the shield, facing her.",
+                  "say": "A line shoots at every tied player. Get the shield from its circle and don’t move. Everyone else stays away from them."
+                }
+              ]
             }
           },
           {
@@ -100,12 +309,32 @@
             "see": "The Holy Blade meter rises as Sword Knights and a Shield Knight appear",
             "detail": "Take Shieldbearer for the Sword Knights' large circles, then take Swordbearer and destroy the shields tethered to the Shield Knight. A full meter wipes the raid.",
             "cues": ["adds"],
-            "castActionIds": [14432],
+            "castActionIds": [14430, 14432, 14433],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "raven", "action-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A gauge fills and three knights appear.",
+              "do": "Shield first, then get the sword.",
+              "say": "If the gauge fills up, everyone dies. Block the sword knights’ big hit with the shield, then break the tethered shields with the sword.",
+              "cases": [
+                {
+                  "casts": [14430],
+                  "see": "The sword knights cast Mortal Blow.",
+                  "do": "Face the knights and use the shield.",
+                  "say": "It hits far around them. After that take the sword from its circle and break the shields that protect the third knight."
+                },
+                {
+                  "casts": [14432, 14433],
+                  "see": "She casts Heavenly Judgment.",
+                  "do": "Heal up.",
+                  "say": "A big hit on everyone. The fuller the gauge got, the harder it hits."
+                }
+              ]
             }
           }
         ]
@@ -140,6 +369,150 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "raven", "action-data"]
+            },
+            "glance": {
+              "see": "He holds his swords in a new way.",
+              "do": "Ground: in. Sideways: out. Raised: off.",
+              "say": "Swords in the ground mean go close to him. Held sideways means the far edge of your platform. Hanging over a platform means get off it.",
+              "cases": [
+                {
+                  "casts": [14160],
+                  "see": "His swords are stuck in the ground.",
+                  "do": "Go close to him.",
+                  "say": "Only the inner edge of each platform is safe."
+                },
+                {
+                  "casts": [14159],
+                  "see": "He holds his swords sideways.",
+                  "do": "Go to the far edge of your platform.",
+                  "say": "He hits everything near him. Only the outer part of each platform is safe."
+                },
+                {
+                  "casts": [14153, 14154],
+                  "see": "Swords hang over every second platform.",
+                  "do": "Get off a platform with a sword over it.",
+                  "say": "The platforms on both sides of it are safe. Don’t stop on the narrow bridge, because that gets hit too."
+                },
+                {
+                  "casts": [14156, 14157],
+                  "see": "The swords point at one platform.",
+                  "do": "Go to the platforms behind him.",
+                  "say": "He hits three platforms in a row, one after another: two in front of him and the next one at his side. The ones behind him stay safe."
+                }
+              ]
+            }
+          },
+          {
+            "id": "thunder-god-cleansing-strike",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Cleansing Strike",
+            "command": "Heal everyone to full before Doom ends.",
+            "see": "Everyone drops to 1 HP and gets Doom",
+            "detail": "Only full health removes the Doom. Stand together on your platform, so that group heals reach everyone.",
+            "cues": ["raidwide"],
+            "castActionIds": [14161],
+            "castBar": {
+              "abilityName": "Cleansing Strike",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "job": "healer",
+              "see": "Everyone drops to 1 HP and gets Doom.",
+              "do": "Stand together and get healed to full.",
+              "say": "Only full health takes the Doom off. Whoever still has it when the timer ends dies.",
+              "roles": {
+                "healer": {
+                  "do": "Heal everyone all the way up.",
+                  "say": "Only full health takes the Doom off. Whoever still has it when the timer ends dies. Use your group heals right away."
+                }
+              }
+            }
+          },
+          {
+            "id": "thunder-god-shadowblade",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shadowblade",
+            "command": "Marked: drop it at the far edge. Bubbles must not touch.",
+            "see": "One or two players of each alliance get a big dark marker",
+            "detail": "Each marked player leaves a bubble that grows to 12 yalms. Two bubbles that touch hurt the whole alliance badly and leave a bleed. Drop one at the outer edge of each of your platforms, and walk away from it.",
+            "cues": ["spread", "sequence"],
+            "castActionIds": [14173],
+            "castBar": {
+              "abilityName": "Shadowblade",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A big dark marker appears on one or two of you.",
+              "do": "Marked? Drop it at the far outer edge.",
+              "say": "It leaves a bubble that grows. When two bubbles touch, the whole alliance takes heavy damage. If two of you are marked, use two platforms."
+            }
+          },
+          {
+            "id": "thunder-god-duskblade",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Duskblade",
+            "command": "Three players on each of the six inner circles.",
+            "see": "A dark circle appears at the inner edge of every platform",
+            "detail": "Each of the six circles needs three players when the 10-second cast ends. Every alliance fills two. The hit on everyone gets worse with every circle that is short, and it can wipe the raid.",
+            "cues": ["stack", "raidwide"],
+            "castActionIds": [14177],
+            "castBar": {
+              "abilityName": "Duskblade",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A dark circle appears on every platform.",
+              "do": "Three people in each circle.",
+              "say": "Six circles, so each alliance fills two. Every circle without three people makes the hit on the whole raid harder, and that can kill everyone."
+            }
+          },
+          {
+            "id": "thunder-god-crush-weapon",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Crush Weapon",
+            "command": "Marked: run in a straight line, away from everyone.",
+            "see": "One player of each alliance gets a dark three-pronged marker",
+            "detail": "Four big circles hit in quick succession and follow the marked player. Each hit makes the next one hurt more. Running around on one platform is not enough, so go straight to the next platform.",
+            "cues": ["sequence"],
+            "castActionIds": [14165, 14166],
+            "castBar": {
+              "abilityName": "Crush Weapon",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player of each alliance gets a dark marker.",
+              "do": "Marked? Run straight, away from all.",
+              "say": "Four hits chase you, and each one makes the next worse. Running in a small circle isn’t enough. The others stay out of the way."
             }
           },
           {
@@ -151,11 +524,119 @@
             "see": "The Thunder God launches the raid to a flat arena and a Swordplay gauge appears",
             "detail": "Each alliance also handles its marked AoEs at the edge. Balance Asunder scales with the gauge and wipes at 100.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [14181, 14182, 14183, 14179],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "raven"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He throws everyone onto a big flat floor.",
+              "do": "Kill the knights.",
+              "say": "A gauge fills while they live, and at 100 everyone dies. Each alliance takes one knight and keeps its marks away from the others.",
+              "cases": [
+                {
+                  "casts": [14181],
+                  "see": "One player of each alliance gets a red arrow.",
+                  "do": "Marked? Stay at the edge of the floor.",
+                  "say": "A circle and a ring hit around you, one right after the other. The rest stands at 15 yalms and steps out or in. Then you all stack."
+                },
+                {
+                  "casts": [14182],
+                  "see": "A circle lights up around the mark.",
+                  "do": "Get out of the circle.",
+                  "say": "It reaches 15 yalms. If the ring hasn’t come yet, step back in right after. Then you all stack."
+                },
+                {
+                  "casts": [14183],
+                  "see": "A ring lights up around the mark.",
+                  "do": "Get close to the mark.",
+                  "say": "It hits everything from 15 to 30 yalms. If the circle hasn’t come yet, step back out right after. Then you all stack."
+                },
+                {
+                  "casts": [14179],
+                  "see": "A knight ties itself to one of you.",
+                  "do": "Tied? Point the line away from all.",
+                  "say": "A wide line shoots from the knight through you. Stay at the edge, so that it doesn’t cross another alliance."
+                }
+              ]
+            }
+          },
+          {
+            "id": "thunder-god-crush-armor",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Crush Armor",
+            "command": "Tank: pass the tether. Then swap it after every hit.",
+            "see": "A tether goes from the boss to the tank of each alliance",
+            "detail": "The tether hits four times, and every hit makes the next one hurt much more. Another player takes it from the tank, and after each hit somebody new takes it over.",
+            "cues": ["tankbuster", "sequence"],
+            "castActionIds": [14168],
+            "castBar": {
+              "abilityName": "Crush Armor",
+              "sourceIds": ["bossmod"]
+            },
+            "roleNotes": {
+              "tank": "Give the tether away at once. The vulnerability makes his normal attacks deadly for you."
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A tether goes from him to your tank.",
+              "do": "Take the tether for one hit, then swap.",
+              "say": "It hits four times and each hit makes the next far worse. One person takes one hit. Step between him and the player who has it.",
+              "roles": {
+                "tank": {
+                  "do": "Give the tether to somebody else.",
+                  "say": "Every hit makes you take much more damage, and his normal attacks would then kill you. It hits four times, for four other people."
+                }
+              }
+            }
+          },
+          {
+            "id": "thunder-god-crush-accessory",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Crush Accessory",
+            "command": "Stand at the far outer edge, then kill the ice wolves.",
+            "see": "Ice spreads over all platforms except a spot at each outer edge",
+            "detail": "Only a small spot at the outermost point of each platform stays free of ice. Then three Icewolves start a 24-second cast that hits the whole raid, and the ice stays until they are dead.",
+            "cues": ["donut", "adds"],
+            "castActionIds": [14170, 14171, 14172],
+            "castBar": {
+              "abilityName": "Crush Accessory",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Ice spreads over all platforms.",
+              "do": "Stand at the outermost edge.",
+              "say": "Only a small spot at the far end of each platform stays free. Then kill the three ice wolves, because the ice stays until they are dead.",
+              "cases": [
+                {
+                  "casts": [14170, 14171],
+                  "see": "Ice spreads over all platforms.",
+                  "do": "Stand at the outermost edge.",
+                  "say": "Only a small spot at the far end of each platform stays free. Then kill the three ice wolves, because the ice stays until they are dead."
+                },
+                {
+                  "casts": [14172],
+                  "see": "Ice wolves cast Burst.",
+                  "do": "Kill the ice wolves.",
+                  "say": "If their 24-second cast ends, it hits the whole raid hard. The ice goes away when all three are dead."
+                }
+              ]
             }
           }
         ]
@@ -176,6 +657,191 @@
         },
         "cards": [
           {
+            "id": "ultima-grand-cross",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Grand Cross",
+            "command": "Find the square outside every row and column of a crystal.",
+            "see": "Squares light up one after another and crystals fall on them",
+            "detail": "Think of the floor as 4 by 4 squares. A falling crystal kills whoever is under it. When all three are down, each one hits its whole row and its whole column, and one square is left. In the last phase Eastward or Westward March moves the first two crystals over by one square.",
+            "cues": ["sequence", "lane"],
+            "castActionIds": [14508, 14536],
+            "castBar": {
+              "abilityName": "Grand Cross",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Crystals fall onto the floor, one after another.",
+              "do": "Share no row or column with a crystal.",
+              "say": "The crystals kill whoever is under them. Then each one hits its whole row and column, and only one square of the floor is free.",
+              "cases": [
+                {
+                  "casts": [14508],
+                  "see": "Crystals fall onto the floor, one after another.",
+                  "do": "Share no row or column with a crystal.",
+                  "say": "The crystals kill whoever is under them. Then each one hits its whole row and column, and only one square of the floor is free."
+                },
+                {
+                  "casts": [14536],
+                  "see": "Crystals fall onto the floor, one after another.",
+                  "do": "Find the free square after the march.",
+                  "say": "Her March moves the first two crystals one square over. After that, stand where no crystal shares your row or column."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ultima-time-eruption",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Time Eruption",
+            "command": "Stand on a slow clock, then step onto a fast one.",
+            "see": "Clocks cover the floor, some turn fast and some slow",
+            "detail": "The fast clocks go off first, the slow ones 3 seconds later. She drops circles at the same time, so stand near the border between the two.",
+            "cues": ["sequence"],
+            "castActionIds": [14543, 14544, 14545],
+            "castBar": {
+              "abilityName": "Time Eruption",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Clocks cover the floor, some fast, some slow.",
+              "do": "Slow clock first, then a fast one.",
+              "say": "The fast ones go off first and the slow ones 3 seconds later. Stand at the border, so that it is only one step."
+            }
+          },
+          {
+            "id": "ultima-towerfall",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Control Tower",
+            "command": "Stay out of the way the cut towers will fall.",
+            "see": "Hashmal cuts two towers, and they start to lean",
+            "detail": "A cut tower falls over a few seconds later and crushes a line 45 yalms long and 10 wide in the direction it leans. The floor does not show it.",
+            "cues": ["lane"],
+            "castActionIds": [14548, 14549],
+            "castBar": {
+              "abilityName": "Control Tower",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two towers appear and get cut through.",
+              "do": "Get out of the way they lean.",
+              "say": "They fall over a few seconds later and crush a long line. The floor doesn’t show it."
+            }
+          },
+          {
+            "id": "ultima-flare-iv",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Flare IV",
+            "command": "Marked: get far away from everyone.",
+            "see": "Two players get a flare marker",
+            "detail": "It hurts less the farther away it is. During the maze, when everyone stands at Ultima, the marked players run back into the maze with it.",
+            "cues": ["proximity"],
+            "castActionIds": [14492, 14535, 14493],
+            "castBar": {
+              "abilityName": "Flare IV",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two of you get a flare marker.",
+              "do": "Marked? Get far away from everyone.",
+              "say": "It hurts less the farther away it is. If you are all gathered at Ultima after the maze, run back into the maze with it."
+            }
+          },
+          {
+            "id": "ultima-dark-cannonade",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dark Cannonade",
+            "command": "Red triangle: stand on somebody else who has one.",
+            "see": "One party gets red triangles over their heads",
+            "detail": "Everyone with a triangle has to touch at least one other player with a triangle, or takes heavy damage and is thrown into the air.",
+            "cues": ["stack"],
+            "castActionIds": [14541],
+            "castBar": {
+              "abilityName": "Dark Cannonade",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One party gets red triangles.",
+              "do": "Triangle? Stack with another triangle.",
+              "say": "Alone you take a heavy hit and fly into the air. No triangle? Then you have nothing to do here."
+            }
+          },
+          {
+            "id": "ultima-extreme-edge",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Extreme Edge",
+            "command": "Go to the half on the side of his normal arm.",
+            "see": "Hashmal stands at the east or west edge with one burning arm",
+            "detail": "He runs through the arena and hits the middle and the whole half on the side of his burning arm, 36 yalms wide.",
+            "cues": ["cleave"],
+            "castActionIds": [14554, 14555, 15479, 15480],
+            "castBar": {
+              "abilityName": "Extreme Edge",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Hashmal is at the edge, one arm on fire.",
+              "do": "Go to the half without the burning arm.",
+              "say": "He runs straight across and hits the middle and the whole half on the side of that arm. So go well into the other half.",
+              "cases": [
+                {
+                  "casts": [14554, 14555],
+                  "see": "Hashmal is at the edge, one arm on fire.",
+                  "do": "Go to the half without the burning arm.",
+                  "say": "He runs straight across and hits the middle and the whole half on the side of that arm. So go well into the other half."
+                },
+                {
+                  "casts": [15479, 15480],
+                  "see": "One of each alliance gets a red arrow.",
+                  "do": "Marked? Keep moving away from the group.",
+                  "say": "Three circles hit under you, one after another. Right after that, go to the half where Hashmal has no burning arm."
+                }
+              ]
+            }
+          },
+          {
             "id": "ultima-ultimate-illusion",
             "type": "lead",
             "placement": "lead",
@@ -190,6 +856,77 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "raven", "action-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She starts a very long cast, and a bubble forms.",
+              "do": "Get into the bubble.",
+              "say": "Outside it you die, and the floor disappears. Then kill the Ruination that bites into it. If the bubble breaks first, everyone dies.",
+              "roles": {
+                "healer": {
+                  "do": "Get into the bubble and heal hard.",
+                  "say": "Outside it you die. Everyone keeps taking damage in there, until the Ruination that bites into the bubble is dead."
+                }
+              }
+            }
+          },
+          {
+            "id": "ultima-demi-virgo",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Demi-Virgo",
+            "command": "Lines: watch for the march. Arrows: fill each circle. Tether: tank.",
+            "see": "Angels appear: at the edges, above moving arrows, or tethered to a player",
+            "detail": "It is one of three. Angels at the edges hit straight lines. Small arrows run over the floor and end in circles, and every circle needs one player. A single angel drains the player it is tethered to, and a tank should take the tether.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [14530],
+            "castBar": {
+              "abilityName": "Demi-Virgo",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Angels appear, and it is one of three things.",
+              "do": "Lines: dodge. Circles: one person each.",
+              "say": "Angels at the edge shoot lines. If arrows run over the floor, each ends in a circle that needs one person, or all of you get hit hard.",
+              "roles": {
+                "tank": {
+                  "do": "Tether: take it. Circles: one each.",
+                  "say": "One angel may drain the player it is tied to, so take that tether. If arrows run over the floor, each ends in a circle for one person."
+                }
+              }
+            }
+          },
+          {
+            "id": "ultima-march",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Eastward March / Westward March",
+            "command": "Everything slides over. Stand where the lines are now.",
+            "see": "She casts Eastward March or Westward March while angels or crystals are out",
+            "detail": "The angels at the edge move by exactly one lane, so the lanes marked before are the safe ones. Crystals of Grand Cross that are already down move by one square in that direction; the third one falls afterwards.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [14494, 14495, 14502, 14503],
+            "castBar": {
+              "abilityName": "Eastward March",
+              "alternateAbilityNames": ["Westward March"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "She casts Eastward or Westward March.",
+              "do": "Stand in a lane that was marked.",
+              "say": "All the angels slide over by one lane before they shoot. Crystals that are already down slide one square the same way."
             }
           },
           {
@@ -199,14 +936,19 @@
             "mechanicName": "Cataclysm",
             "command": "Run the maze; stop moving when Acceleration Bomb resolves",
             "see": "You are knocked back, stunned, and a party receives Acceleration Bomb",
-            "detail": "Reach Ultima through the maze before the rear AoE catches you. Abilities return only inside her hitbox; move marked Holy IV or Flare IV into the maze.",
+            "detail": "Reach Ultima through the maze before the rear AoE catches you. Abilities return only inside her hitbox; once there, anyone who gets a circle or a flare marker goes back into the maze with it.",
             "cues": ["sequence"],
-            "castActionIds": [14500],
+            "castActionIds": [14500, 14504, 14505],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "action-data"]
+            },
+            "glance": {
+              "see": "You are thrown back, and ice walls make a maze.",
+              "do": "Run through the maze to Ultima.",
+              "say": "You can’t use anything until you stand on the lit floor at her. Don’t dawdle, the back gets hit. With a bomb timer, stand still as it ends."
             }
           }
         ]
@@ -216,10 +958,10 @@
       {
         "id": "cgwiki",
         "title": "The Orbonne Monastery",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Orbonne_Monastery",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Orbonne_Monastery?oldid=1536668",
         "kind": "wiki",
-        "revision": "2026-07-15",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1536668",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "raven",
@@ -227,7 +969,7 @@
         "url": "https://ravensreminders.com/tldrguide/orbonne-monastery-the/",
         "kind": "article",
         "author": "Raven's Reminders",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "action-data",
@@ -236,6 +978,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Orbonne Monastery",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Alliance",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Orbonne Monastery",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/alliance/orbonne_monastery.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: The Orbonne Monastery",
+        "url": "https://ffxiv.gamerescape.com/wiki/The_Orbonne_Monastery",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

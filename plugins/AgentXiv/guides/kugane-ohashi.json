@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -71,11 +72,17 @@
             "mechanicName": "Enchain → Hells' Gate",
             "command": "Kill Iron Chains before Hells' Gate finishes.",
             "see": "Tanks and healers tether to Gilgamesh, then become chained",
-            "detail": "Chained players die when Hells' Gate completes. DPS should immediately target the chains; chained players move away from Gilgamesh and stack together so the chains are weaker and easier to clear.",
+            "detail": "Chained players die when Hells' Gate completes. DPS should immediately target the chains; the tethered players run away from Gilgamesh before they are bound, so the chains are weaker and easier to clear.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [14401, 14402],
+            "castBar": {
+              "abilityName": "Enchain",
+              "followupAbilityNames": ["Hells' Gate"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "roleNotes": {
-              "tank": "Move away from Gilgamesh and stack with the chained healers.",
-              "healer": "Move away from Gilgamesh and stack with the chained tanks.",
+              "tank": "Run far away from Gilgamesh while you are tethered.",
+              "healer": "Run far away from Gilgamesh while you are tethered.",
               "melee": "Swap to the targetable Iron Chains immediately.",
               "ranged": "Swap to the targetable Iron Chains immediately.",
               "caster": "Swap to the targetable Iron Chains immediately."
@@ -85,6 +92,40 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Gilgamesh ties himself to the tanks and healers.",
+              "do": "Get ready to kill the chains.",
+              "say": "The tied players get wrapped in Iron Chains. Kill those before Hells’ Gate is cast, or the players inside die.",
+              "roles": {
+                "tank": {
+                  "do": "Run far away from Gilgamesh.",
+                  "say": "The chain that wraps you is tougher the closer you are to him, and you die if it isn’t broken in time."
+                },
+                "healer": {
+                  "do": "Run far away from Gilgamesh.",
+                  "say": "The chain that wraps you is tougher the closer you are to him, and you die if it isn’t broken in time."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [14402],
+                  "see": "Tanks and healers are wrapped in Iron Chains.",
+                  "do": "Kill the Iron Chains.",
+                  "say": "When the cast of Hells’ Gate ends, everyone who is still chained dies.",
+                  "roles": {
+                    "tank": {
+                      "do": "Hold on until your chain breaks.",
+                      "say": "You can’t move now. Everyone who is still chained when the cast ends dies."
+                    },
+                    "healer": {
+                      "do": "Hold on until your chain breaks.",
+                      "say": "You can’t move now. Everyone who is still chained when the cast ends dies."
+                    }
+                  }
+                }
+              ]
             }
           },
           {
@@ -96,27 +137,91 @@
             "see": "Four butterflies land on players before dropping large circles",
             "detail": "Starting together clusters their landing points and leaves more bridge to escape. Once the butterflies settle, spread out of each large circle; the hit is heavy enough to kill lower-health players.",
             "cues": ["spread"],
+            "castActionIds": [14377, 14378],
+            "castBar": {
+              "abilityName": "Inoshikacho",
+              "alternateAbilityNames": ["Fragility"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Yojimbo calls butterflies onto four players.",
+              "do": "Stand loosely together.",
+              "say": "Then they all land in one area and the rest of the bridge stays free. Once they’re down, get away from them.",
+              "cases": [
+                {
+                  "casts": [14378],
+                  "see": "The butterflies are down, with big circles.",
+                  "do": "Get out of the circles.",
+                  "say": "They hit hard."
+                }
+              ]
             }
           },
           {
             "id": "icewind-gekko-move-then-hold-spread",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Icewind + Gekko",
-            "command": "Take an Icewind gap; spread and hold your donut center.",
+            "mechanicName": "Yukikaze + Gekko",
+            "command": "Take a gap between the lines; spread and hold your donut center.",
             "see": "Crisscrossing white lines appear as every player gets a Gekko circle",
-            "detail": "Move from the first Icewind safe squares to the new safe squares after its follow-up. Gekko's initial circles must not overlap, then each player must remain in the small safe center of their own pink donut.",
+            "detail": "Move from the first Yukikaze safe squares to the new safe squares after its follow-up. Gekko's initial circles must not overlap, then each player must remain in the small safe center of their own pink donut. The donuts reach about ten yalms, so spread wide or a neighbor's covers your center.",
             "cues": ["lane", "spread"],
+            "castActionIds": [14386, 14388],
+            "castBar": {
+              "abilityName": "Yukikaze",
+              "alternateAbilityNames": ["Kasha"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "White lines cross the floor and you get a circle.",
+              "do": "Find a gap, then change gaps.",
+              "say": "The second lines hit where the first gaps were. Right after, the circles go off, so be well away from everyone and then stay put.",
+              "cases": [
+                {
+                  "casts": [14388],
+                  "see": "Pink rings appear where the circles went off.",
+                  "do": "Stay in the middle of your own ring.",
+                  "say": "It’s the only safe spot around you. If somebody’s ring covers it, go where there is no pink."
+                }
+              ]
+            }
+          },
+          {
+            "id": "tiny-song-stand-together",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tiny Song",
+            "command": "Stand right next to other players.",
+            "see": "Everybody gets a red arrow over their head",
+            "detail": "Whoever stands alone when the cast ends is shrunk by Minimum. Later it comes while the dragon heads cross the bridge, so meet in one of their gaps.",
+            "cues": ["stack"],
+            "castActionIds": [14389],
+            "castBar": {
+              "abilityName": "Tiny Song",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Everybody gets a red arrow over their head.",
+              "do": "Stand right next to the others.",
+              "say": "Alone you get shrunk. If dragon heads are crossing the bridge, meet in a gap between them."
             }
           },
           {
@@ -126,8 +231,13 @@
             "mechanicName": "Embodiment → Ame-no-Murakumo",
             "command": "Tanks separate; burn both Embodiments quickly.",
             "see": "Both tanks receive Flare markers and an Embodiment jumps to each",
-            "detail": "Put the proximity hits in opposite corners and keep the adds apart: together they become almost invulnerable. Kill both before Divine Epicness fills to reduce the following Ame-no-Murakumo raidwide.",
+            "detail": "Put the proximity hits in opposite corners and keep the adds apart. Kill both before Divine Epicness fills, or the party wipes; the lower it is, the weaker the following Ame-no-Murakumo raidwide. Right after that he jumps on the main tank with another proximity hit.",
             "cues": ["adds", "proximity"],
+            "castActionIds": [14397],
+            "castBar": {
+              "abilityName": "Ame-no-Murakumo",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "roleNotes": {
               "tank": "Take your Flare to an opposite corner and keep the adds separated.",
               "healer": "Prepare for two proximity hits, then Ame-no-Murakumo."
@@ -137,6 +247,84 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Both tanks get a marker and Gilgamesh jumps away.",
+              "do": "Stay away from the tanks, kill both.",
+              "say": "A copy of him lands on each tank and hurts most up close. Both must be dead before the Divine Epicness gauge is full, or you wipe.",
+              "roles": {
+                "tank": {
+                  "do": "Take it to opposite corners.",
+                  "say": "A copy lands on each of you and hurts most up close. Keep the two apart, they have to die before the gauge is full."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [14397],
+                  "see": "Gilgamesh swings a giant sword.",
+                  "do": "Brace, then get away from the tank.",
+                  "say": "A big hit on everyone, harder the fuller the gauge is. After it he jumps on the main tank, and that hurts most up close.",
+                  "roles": {
+                    "tank": {
+                      "do": "Brace, then take the jump far away.",
+                      "say": "A big hit on everyone. After it the main tank gets a marker and he jumps there. It hurts most up close, so get away from the others."
+                    },
+                    "healer": {
+                      "do": "Heal everyone, then leave the tank.",
+                      "say": "A big hit on everyone, harder the fuller the gauge is. After it he jumps on the main tank, and that hurts most up close."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "epic-stormsplitter-line-then-strip",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Zanma Zanmai → Epic Stormsplitter",
+            "command": "Heal up. Leave the blue line, then step onto it.",
+            "see": "Everyone drops to 1 HP, then a blue line runs down the middle",
+            "detail": "Zanma Zanmai leaves everyone at 1 HP. Epic Stormsplitter then hits a thin line, and a moment later both sides of it. Only the strip where the line was stays safe, so move onto it after the first hit and not before.",
+            "cues": ["sequence", "lane"],
+            "castActionIds": [14404, 14405, 14409],
+            "castBar": {
+              "abilityName": "Zanma Zanmai",
+              "followupAbilityNames": ["Epic Stormsplitter", "Seasplitter"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Gilgamesh casts Zanma Zanmai.",
+              "do": "Get ready to dodge a line.",
+              "say": "It leaves everyone at 1 health, so the next thing that hits you can kill you. A blue line down the middle comes next.",
+              "roles": {
+                "healer": {
+                  "do": "Heal everyone right after it.",
+                  "say": "It leaves everyone at 1 health, and the next attack comes within seconds. After that, dodge the blue line."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [14405],
+                  "see": "A thin blue line runs down the middle.",
+                  "do": "Step just beside the blue line.",
+                  "say": "Stay close to it. Once it has hit, both sides get hit and only the strip where it was is safe."
+                },
+                {
+                  "casts": [14409],
+                  "see": "Both sides of the line light up.",
+                  "do": "Line gone? Step onto its strip.",
+                  "say": "The sides get hit next. Going in before the blue line has hit hurts just as much."
+                }
+              ]
             }
           }
         ]
@@ -146,17 +334,17 @@
       {
         "id": "console-games-wiki",
         "title": "Kugane Ohashi",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Kugane_Ohashi",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Kugane_Ohashi?oldid=1437490",
         "kind": "wiki",
         "revision": "oldid 1437490",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
         "title": "Kugane Ohashi Guide – Yojimbo & Gilgamesh Trial Mechanics",
         "url": "https://eorzeantavern.com/kugane-ohashi/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -173,6 +361,31 @@
         "kind": "code",
         "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Kugane Ohashi",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Trial/T05Yojimbo/T05Yojimbo.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Kugane Ohashi",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/yojimbo.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: Kugane Ohashi",
+        "url": "https://web.archive.org/web/2023/https://guidestrats.com/ffxiv-kugane-ohashi/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

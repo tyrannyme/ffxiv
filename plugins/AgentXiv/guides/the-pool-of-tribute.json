@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -48,8 +49,13 @@
             "mechanicName": "Clashing → Ame-no-Murakumo",
             "command": "Tank take the crystal; everyone burn the sword.",
             "see": "A flower-shaped crystal appears as Susano takes the giant sword",
-            "detail": "The tank who claims the crystal enters Clashing and must keep the active-time input going while taking damage. Kill Ame-no-Murakumo before its cast finishes; a failed clash or a living sword wipes the party.",
+            "detail": "The tank who claims the crystal enters Clashing and must keep the active-time input going while taking damage. Kill Ame-no-Murakumo before its cast finishes; a failed clash or a living sword wipes the party. After the first sword, the crystal and a second sword come again.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [9506],
+            "castBar": {
+              "abilityName": "Ame-no-Murakumo",
+              "sourceIds": ["bossmod", "game-data"]
+            },
             "roleNotes": {
               "tank": "Claim the crystal, keep the active-time input going, and use mitigation.",
               "healer": "Keep the Clashing tank alive while the party burns the sword."
@@ -59,6 +65,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "pocket-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Susano swings a giant sword down at the platform.",
+              "do": "Kill the sword.",
+              "say": "If it still stands when the cast ends, everyone dies. It comes twice in a row.",
+              "roles": {
+                "tank": {
+                  "do": "Take the crystal on the floor.",
+                  "say": "Mash your keys until the sword is dead. It comes twice. The other tank runs into the purple orbs."
+                },
+                "healer": {
+                  "do": "Heal the tank who holds the sword.",
+                  "say": "That tank keeps taking damage, and everyone dies if they fall. The sword has to be dead before its cast ends. It comes twice."
+                }
+              }
             }
           },
           {
@@ -68,13 +90,31 @@
             "mechanicName": "Yata No Kagami → Brightstorm",
             "command": "Use the knockback lane, then stack on its target.",
             "see": "A player is marked after “The seas part for we alone!”",
-            "detail": "The marked player's knockback path leaves the narrow safe lane for the following platform-wide hit. Immediately afterward, stack on that same player to share Brightstorm. Do not linger in the lightning puddles left by Rasen Kaikyo.",
+            "detail": "The marked player's knockback path leaves the narrow safe lane for the following platform-wide hit. Afterward, stack on that same player to share Brightstorm. When circles appear under everyone, step out of them; they and the platform-wide hit leave Lightning Resistance Down.",
             "cues": ["knockback", "stack"],
+            "castActionIds": [8232, 9661],
+            "castBar": {
+              "abilityName": "Seasplitter",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "pocket-guide"]
+            },
+            "glance": {
+              "see": "A red marker appears on one player.",
+              "do": "Stand where they get thrown along.",
+              "say": "Their path is the only thin safe strip when the floor gets hit. After that, share the hit on the same player.",
+              "cases": [
+                {
+                  "casts": [8232, 9661],
+                  "see": "The floor lights up except for a thin strip.",
+                  "do": "Get onto the thin free strip.",
+                  "say": "The hit throws you in the air and weakens you against lightning. Then stack on the player who was thrown back."
+                }
+              ]
             }
           },
           {
@@ -86,6 +126,11 @@
             "see": "Purple orbs spawn around the edge during the sword clash",
             "detail": "The off-tank runs into Shock Orbs before they reach the group while everyone else keeps damaging the sword. When the clash ends, leave the large red line through the platform; it kills players standing in it.",
             "cues": ["adds", "lane"],
+            "castActionIds": [8588],
+            "castBar": {
+              "abilityName": "Ame-no-Murakumo",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "roleNotes": {
               "tank": "The free tank intercepts Shock Orbs; do not let them reach the party."
             },
@@ -94,6 +139,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "pocket-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A big red line crosses the platform.",
+              "do": "Get out of the red line.",
+              "say": "It kills whoever stands in it. The big hit on everyone lands just as it appears.",
+              "roles": {
+                "tank": {
+                  "do": "Get out of the red line.",
+                  "say": "It kills whoever stands in it. Before that, while the swords are up, the free tank runs into the purple orbs."
+                },
+                "healer": {
+                  "do": "Get out of the red line.",
+                  "say": "It kills whoever stands in it. The big hit on everyone lands just as it appears, so heal up while you move."
+                }
+              }
             }
           },
           {
@@ -103,7 +164,7 @@
             "mechanicName": "Ama-no-iwato → the Sealed Gate",
             "command": "Find the marked prison and break it fast.",
             "see": "A chained stone traps a player, then shuffles with two decoys",
-            "detail": "Only the prison that held the player needs damage. Keep it targeted through the shuffle (it is the bottom-most target in the enemy list); the trapped player dies if the Sealed Gate finishes.",
+            "detail": "Only the prison that held the player needs damage. Keep it targeted through the shuffle; the trapped player dies if the Sealed Gate finishes.",
             "cues": ["adds"],
             "castActionIds": [8229],
             "castBar": {
@@ -115,6 +176,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "pocket-guide", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three rocks stand on the floor, one with a player in it.",
+              "do": "Break the rock with the player in it.",
+              "say": "It was marked before the three changed places, so follow it with your eyes. The player dies when its cast ends."
             }
           },
           {
@@ -140,6 +207,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "pocket-guide", "game-data"]
+            },
+            "glance": {
+              "see": "Susano casts Stormsplitter at the tank.",
+              "do": "Stay out from in front of Susano.",
+              "say": "A heavy hit in a line from Susano through the tank.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Turn Susano away and brace.",
+                  "say": "A heavy hit on you, in a line that also hits everyone between and behind you."
+                },
+                "healer": {
+                  "do": "Get ready to heal the tank.",
+                  "say": "A heavy hit on the tank. Keep out of the line between Susano and the tank."
+                }
+              }
             }
           }
         ]
@@ -157,10 +240,10 @@
       {
         "id": "consolegameswiki",
         "title": "The Pool of Tribute",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Pool_of_Tribute",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Pool_of_Tribute?oldid=1599618",
         "kind": "wiki",
-        "revision": "oldid 858242",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599618",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "pocket-guide",
@@ -168,7 +251,32 @@
         "url": "https://ffxiv.guide/sb/susano",
         "kind": "article",
         "author": "FFXIV Pocket Guide",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Pool of Tribute",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Trial/T01Susano.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Pool of Tribute",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/susano.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: The Pool of Tribute",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-pool-of-tribute",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

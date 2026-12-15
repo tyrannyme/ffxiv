@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -48,15 +49,52 @@
             "placement": "lead",
             "mechanicName": "Phoenix Down → Scarlet Ladies",
             "command": "Kill every revived Scarlet Lady immediately.",
-            "see": "Phoenix Down leaves plumes on the platform and phoenixes revive",
-            "detail": "Keep the revived birds together when practical and use area damage. A surviving Scarlet Lady casts Ashes to Ashes, a likely wipe; avoid letting Phoenix Down revive or strengthen another corpse.",
+            "see": "Eternal Flame wakes the dead phoenixes; later Phoenix Down covers the floor with feathers",
+            "detail": "Pull the birds to the middle and kill them together. A surviving Scarlet Lady casts Ashes to Ashes, a likely wipe. When Phoenix Down drops feathers, destroy the one over the dead birds: a feather that goes off on a corpse revives it with more health, and the gap is the safe spot.",
             "cues": ["adds", "sequence"],
-            "castActionIds": [12836, 12834],
+            "castActionIds": [12836, 12834, 12837, 12831],
+            "castBar": {
+              "abilityName": "Eternal Flame",
+              "alternateAbilityNames": ["Phoenix Down", "Wing and a Prayer", "Ashes to Ashes"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "final-fantasy-insider", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The dead birds get up.",
+              "do": "Pull the birds together and kill them.",
+              "say": "The ones that live cast Ashes to Ashes and can wipe the party. Let them die in one spot in the middle.",
+              "cases": [
+                {
+                  "casts": [12834],
+                  "see": "Suzaku casts Eternal Flame.",
+                  "do": "Kill the birds in the middle.",
+                  "say": "They get up and can wipe the party if they live too long. The second time they fly off, so go and stand in a circle with an arrow."
+                },
+                {
+                  "casts": [12836, 12837],
+                  "see": "Big feathers cover the floor.",
+                  "do": "Destroy the feather over the dead birds.",
+                  "say": "A dead bird in a blast gets up again with more health. The spot without a feather is safe for you too."
+                },
+                {
+                  "casts": [12831],
+                  "see": "A bird casts Ashes to Ashes.",
+                  "do": "Kill the birds that are still up.",
+                  "say": "It hits everyone hard and makes the next hits worse.",
+                  "roles": {
+                    "healer": {
+                      "do": "Heal everyone right away.",
+                      "say": "It hits everyone hard and makes the next hits worse. Each bird that is still up does it."
+                    }
+                  }
+                }
+              ]
             }
           },
           {
@@ -68,12 +106,63 @@
             "see": "You stand in a floor circle with an arrow and incoming orb",
             "detail": "Turn your character, not just the camera, for every orb. Misses add to Suzaku's Scarlet Melody gauge, making the following Scarlet Fever raidwide much more dangerous.",
             "cues": ["sequence", "raidwide"],
-            "castActionIds": [12834, 12844],
+            "castActionIds": [12844],
+            "castBar": {
+              "abilityName": "Scarlet Fever",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "final-fantasy-insider", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Circles with arrows appear and orbs fly in.",
+              "do": "Turn your character to the arrow.",
+              "say": "One player in each circle, seven orbs each. Every miss fills her gauge, and a full gauge kills everyone.",
+              "cases": [
+                {
+                  "casts": [12844],
+                  "see": "The dance is over and Scarlet Fever comes.",
+                  "do": "Get out of the middle.",
+                  "say": "A big hit on everyone, harder with each missed orb. The floor in the middle breaks away with it, so don’t stand there.",
+                  "roles": {
+                    "healer": {
+                      "do": "Out of the middle, and heal everyone.",
+                      "say": "A big hit on everyone, harder with each missed orb. The floor in the middle breaks away with it."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "suzaku-ruthless-refrain-knockback",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ruthless Refrain",
+            "command": "Stand close to the hole in the middle.",
+            "see": "Suzaku moves to the middle and casts Ruthless Refrain",
+            "detail": "It throws everyone outward by about eight yalms. Near the edge you fall off the platform. The middle has a hole too, so stand beside it and not in it.",
+            "cues": ["knockback"],
+            "castActionIds": [12848],
+            "castBar": {
+              "abilityName": "Ruthless Refrain",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Suzaku casts Ruthless Refrain in the middle.",
+              "do": "Stand close to the hole.",
+              "say": "It throws everyone outward, and near the edge you fall off. Don’t step into the hole in the middle."
             }
           },
           {
@@ -85,11 +174,43 @@
             "see": "A phoenix flies toward a rune on the transformed platform",
             "detail": "The matching section explodes when the phoenix reaches its rune. Do not stand on that section early; use it as the safe spot immediately after the eruption, and remember the central hole and outer edge can both kill.",
             "cues": ["sequence", "lane"],
+            "castActionIds": [12856],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "final-fantasy-insider"]
+            },
+            "glance": {
+              "see": "A phoenix circles the platform past colored runes.",
+              "do": "Step into the part that just burned.",
+              "say": "When the bird touches a rune, that quarter of the floor burns. Wait right next to it, and don’t fall into the hole or off the edge."
+            }
+          },
+          {
+            "id": "suzaku-incandescent-interlude-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Incandescent Interlude",
+            "command": "One player in each of the four circles.",
+            "see": "Four meteor circles appear while players get circles of their own",
+            "detail": "Every meteor circle needs somebody in it when it lands, or the whole party gets hit. The circles on the players go off about three seconds earlier, so don’t overlap them.",
+            "cues": ["spread"],
+            "castActionIds": [12860],
+            "castBar": {
+              "abilityName": "Incandescent Interlude",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Four meteor circles appear around Suzaku.",
+              "do": "Put somebody in each circle.",
+              "say": "An empty one hits the whole party. Circles on the players go off first, so don’t stand on top of each other."
             }
           }
         ]
@@ -99,10 +220,10 @@
       {
         "id": "cgwiki",
         "title": "Hells' Kier",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Hells%27_Kier",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Hells%27_Kier?oldid=1436842",
         "kind": "wiki",
-        "revision": "retrieved-2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1436842",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "final-fantasy-insider",
@@ -110,7 +231,7 @@
         "url": "https://finalfaninsider.com/game-guides/suzaku-ffxiv-guide/",
         "kind": "article",
         "author": "Candela Maldonado",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -119,6 +240,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Hells' Kier",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Trial/T08Suzaku/T08Suzaku.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Hells' Kier",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/suzaku.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: Hells' Kier",
+        "url": "https://web.archive.org/web/2023/https://guidestrats.com/ffxiv-hells-kier/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

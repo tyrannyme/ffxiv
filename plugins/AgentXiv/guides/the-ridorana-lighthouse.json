@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -48,11 +49,11 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Tsunami",
-            "command": "Move out of the amphora's aimed quadrant.",
-            "see": "Famfrit is knocked to center and aims his water-filled amphora",
-            "detail": "After the knockback, the amphora's direction predicts the following column or half-arena attack. The edge is dangerous, so move early instead of relying on knockback immunity.",
+            "command": "Get away from where the amphora points.",
+            "see": "Famfrit moves to the center, knocks everyone back and swings his amphora",
+            "detail": "After the knockback of 15 yalms, the amphora stops and points at one side. Water pours over a third of the arena there, hits again and again and pushes you to the edge, which hurts too. It comes up to three times in a row, so look again after each one.",
             "cues": ["knockback", "lane"],
-            "castActionIds": [11336],
+            "castActionIds": [11336, 11337, 11338, 11339, 11344],
             "castBar": {
               "abilityName": "Tsunami",
               "sourceIds": ["game-data", "pocket-guide", "console-wiki"]
@@ -62,6 +63,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "pocket-guide", "console-wiki", "lodestone"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He swings a big water jug over his head.",
+              "do": "Get away from where the jug points.",
+              "say": "When it stops, water pours over a third of the arena on that side. It can kill you. This comes up to three times, so look again after each one.",
+              "cases": [
+                {
+                  "casts": [11344],
+                  "see": "He moves to the middle and casts Tsunami.",
+                  "do": "Stand near the middle.",
+                  "say": "It throws you 15 yalms back, and the edge hurts. Right after that, look where his water jug points and get away from there."
+                }
+              ]
             }
           },
           {
@@ -73,7 +88,7 @@
             "see": "Dark Rain adds spawn as blue puddles cover the arena",
             "detail": "Each alliance normally takes one. Letting an add finish its cast deals heavy raid damage and applies Magic Vulnerability Up, making the following overlap far less recoverable.",
             "cues": ["adds", "poison"],
-            "castActionIds": [11327],
+            "castActionIds": [11327, 11349, 11328, 11334],
             "castBar": {
               "abilityName": "Darkening Rainfall",
               "sourceIds": ["game-data", "pocket-guide"]
@@ -83,6 +98,45 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "pocket-guide", "gameskinny"]
+            },
+            "glance": {
+              "see": "Three slimes called Dark Rain appear.",
+              "do": "Kill the slime close to you.",
+              "say": "Each alliance takes one. If a slime finishes its long cast, it hits everyone hard, and the next magic hits hurt even more.",
+              "cases": [
+                {
+                  "casts": [11328, 11334],
+                  "see": "He casts Dark Rain, circles appear under you.",
+                  "do": "Keep walking out of the circles.",
+                  "say": "Some of you get a circle under them, a few times in a row. Don’t lead yours into the others."
+                }
+              ]
+            }
+          },
+          {
+            "id": "famfrit-dark-cannonade",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dark Cannonade",
+            "command": "Red triangle: stand on somebody else who has one.",
+            "see": "Some players get red triangles over their heads",
+            "detail": "Two players with a triangle are enough to share the hit. Alone you take more damage and are thrown into the air.",
+            "cues": ["stack"],
+            "castActionIds": [11330],
+            "castBar": {
+              "abilityName": "Dark Cannonade",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Some players get red triangles.",
+              "do": "Triangle? Stack with another triangle.",
+              "say": "Two of you are enough. Alone you take a harder hit and fly into the air. No triangle? Keep killing the slimes."
             }
           }
         ]
@@ -113,7 +167,7 @@
             "see": "Every floor square gains a clock with fast or slow hands",
             "detail": "Fast clocks explode first. Use a slow square until they clear, then immediately take the space the fast clocks vacated before the slow clocks detonate.",
             "cues": ["sequence"],
-            "castActionIds": [11486],
+            "castActionIds": [11486, 11487, 11488, 11485],
             "castBar": {
               "abilityName": "Time Eruption",
               "sourceIds": ["game-data", "pocket-guide", "lodestone"]
@@ -123,6 +177,45 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "pocket-guide", "gameskinny", "lodestone"]
+            },
+            "glance": {
+              "see": "Every square of the floor shows a ticking clock.",
+              "do": "Wait on a slow clock, then swap.",
+              "say": "The squares with fast hands blow up first. Right after that, step over onto one of them, because then the slow ones go.",
+              "cases": [
+                {
+                  "casts": [11485],
+                  "see": "Fire circles appear under some of you.",
+                  "do": "Walk out of the circles.",
+                  "say": "They come a few times in a row, so keep moving until they stop."
+                }
+              ]
+            }
+          },
+          {
+            "id": "belias-crimson-cyclone",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Crimson Cyclone",
+            "command": "Follow both paths: to the arrow, then where it points.",
+            "see": "Two copies of Belias appear at the edge, and big arrows lie on the floor",
+            "detail": "Each copy charges straight to the arrow in front of it, stops for a moment and then charges on where the arrow points. Both paths are 20 yalms wide. A hit slows you and makes you take more damage.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [11490],
+            "castBar": {
+              "abilityName": "Crimson Cyclone",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Two copies at the edge, big arrows on the floor.",
+              "do": "Stand where neither copy will run.",
+              "say": "Each one charges to the arrow in front of it, stops, and then charges where the arrow points. Both paths are 20 yalms wide."
             }
           },
           {
@@ -144,6 +237,72 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "pocket-guide", "lodestone"]
+            },
+            "glance": {
+              "see": "Nails in the floor tie themselves to players.",
+              "do": "Tied? Run far away from your nail.",
+              "say": "The closer you are to it, the more it burns and slows you. Not tied? Don’t touch any of the lines, they freeze you for a while."
+            }
+          },
+          {
+            "id": "belias-gigas",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Gigas",
+            "command": "Pull the three Gigas apart and kill them fast.",
+            "see": "Belias can’t be attacked and three Gigas appear",
+            "detail": "Two Gigas close to each other tether and take less damage, so each alliance pulls one away. His Mana gauge keeps filling while they live, and the fuller it is, the harder he hits everyone afterwards.",
+            "cues": ["adds", "raidwide"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki", "pocket-guide"]
+            },
+            "glance": {
+              "see": "Three Gigas appear while he fills a gauge.",
+              "do": "One per alliance. Pull them apart.",
+              "say": "Close together they take less damage. Kill them fast, because the fuller his gauge gets, the harder he hits everyone afterwards.",
+              "roles": {
+                "tank": {
+                  "do": "Pull yours far away from the others.",
+                  "say": "Two of them close together take less damage. Everyone has to kill them fast, because his gauge decides how hard his next hit is."
+                }
+              }
+            }
+          },
+          {
+            "id": "belias-time-bomb",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Time Bomb",
+            "command": "Step into a circle to turn its hand away from the group.",
+            "see": "Four circles with a clock hand appear around the middle",
+            "detail": "Each circle hits a quarter of the arena where its hand points. The hand turns by a quarter each time somebody steps in, but not while somebody already stands there. Standing in the circle itself doesn’t hurt.",
+            "cues": ["cleave"],
+            "castActionIds": [11494, 11495],
+            "castBar": {
+              "abilityName": "Time Bomb",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Four circles with a clock hand appear.",
+              "do": "Step in to turn the hand outwards.",
+              "say": "Each one hits a wide cone where its hand points. Every step into a circle turns it by a quarter. The circle itself doesn’t hurt.",
+              "cases": [
+                {
+                  "casts": [11495],
+                  "see": "The four clocks are about to go off.",
+                  "do": "Get out of where the hands point.",
+                  "say": "Each one hits a wide cone, all the way across. A hit makes you take more damage from the next one."
+                }
+              ]
             }
           }
         ]
@@ -166,15 +325,123 @@
         },
         "cards": [
           {
+            "id": "construct-7-accelerate",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Accelerate",
+            "command": "Orange circle: away. Everyone else: share the stack.",
+            "see": "One player gets a stack marker and several others orange circles",
+            "detail": "The orange circles reach 10 yalms, so take yours away from everyone. All others stand with the player who has the stack marker.",
+            "cues": ["stack", "spread"],
+            "castActionIds": [11365],
+            "castBar": {
+              "abilityName": "Accelerate",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "One gets a stack marker, others orange circles.",
+              "do": "Orange? Go away. Everyone else: stack.",
+              "say": "The orange circles reach 10 yalms, so take yours far from the others. Without one, stand on the player with the stack marker."
+            }
+          },
+          {
+            "id": "construct-7-pulverize",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Pulverize and Compress",
+            "command": "Get out, dodge the circles, then get out of his line.",
+            "see": "Construct 7 casts Pulverize and no marker shows on the floor",
+            "detail": "It hits everything within 15 yalms of him. Then circles land on the players farthest away, and right after that he shoots a line straight through the arena. After his add phase that line is a cross.",
+            "cues": ["cleave", "lane", "sequence"],
+            "castActionIds": [11361, 11362, 11356, 11357],
+            "castBar": {
+              "abilityName": "Pulverize",
+              "alternateAbilityNames": ["Compress"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "He casts Pulverize. The floor shows nothing.",
+              "do": "Get 15 yalms away from him.",
+              "say": "Next, circles land on the players farthest away. Then he shoots a line through the arena. Later in the fight it is a cross.",
+              "cases": [
+                {
+                  "casts": [11362],
+                  "see": "Circles appear under the farthest players.",
+                  "do": "Step out of the circles.",
+                  "say": "Don’t stop in front of him either: he shoots a line through the arena right after. Later in the fight it is a cross."
+                },
+                {
+                  "casts": [11356],
+                  "see": "He casts Compress.",
+                  "do": "Step out of the line he shoots.",
+                  "say": "It is narrow, but it goes through the whole arena and hits hard."
+                },
+                {
+                  "casts": [11357],
+                  "see": "He casts Compress, now as a cross.",
+                  "do": "Stand between two arms of the cross.",
+                  "say": "It shoots in four directions at once, through the whole arena. The arms are narrow, but they hit hard."
+                }
+              ]
+            }
+          },
+          {
+            "id": "construct-7-lithobrake",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ignite and Lithobrake",
+            "command": "Out of his lane, then to the edge, away from the marker.",
+            "see": "Construct 7 jumps to the edge, and blue circles with cogs appear",
+            "detail": "He charges through a lane 20 yalms wide. Then he lands in the middle, and the closer you are to it, the harder it hits. Players with an orange circle keep away from the others, and nobody stands in a cog’s circle. After that, run to his back.",
+            "cues": ["lane", "proximity", "spread"],
+            "castActionIds": [11366, 11368, 11550],
+            "castBar": {
+              "abilityName": "Lithobrake",
+              "alternateAbilityNames": ["Ignite"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "A big marker appears in the middle.",
+              "do": "Go to the edge, away from the marker.",
+              "say": "The closer you are, the harder it hits. Orange circle on you? Keep away from the others too. Run to his back right after.",
+              "cases": [
+                {
+                  "casts": [11366],
+                  "see": "He stands at the edge and aims at the arena.",
+                  "do": "Get out of the wide lane before him.",
+                  "say": "He charges right across, 20 yalms wide. The blue circles under the cogs shock you, so don’t wait in one of them."
+                }
+              ]
+            }
+          },
+          {
             "id": "construct-7-computation",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Computation Mode",
             "command": "Add a pad number only if it solves the command.",
             "see": "Your HP becomes one digit and 1–4 pads appear",
-            "detail": "Use your displayed HP plus a pad to satisfy Divide by 3, 4, or 5; for Indivisible, make a prime (2, 3, 5, 7, 11, or 13). Do not enter a pad if your HP already works. Failure gives Computation Error before Incinerate.",
+            "detail": "Use your displayed HP plus a pad to satisfy Divide by 3, 4, or 5; for Indivisible, make a prime (2, 3, 5, 7, 11, or 13). Do not enter a pad if your HP already works, and stay in it until the cast ends. A mistake weakens you until you die. He does it twice, and then hits everyone hard, so heal up.",
             "cues": ["sequence", "raidwide"],
-            "castActionIds": [11351, 20677, 20678, 20679, 20680],
+            "castActionIds": [11351, 11372, 11466, 11468, 11469, 11470, 11464, 11613],
             "castBar": {
               "abilityName": "Computation Mode",
               "alternateAbilityNames": ["Indivisible"],
@@ -186,6 +453,97 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "console-wiki", "gameskinny", "lodestone"]
+            },
+            "glance": {
+              "see": "Your HP drops to one digit, four circles appear.",
+              "do": "Wait for his task, then do the sum.",
+              "say": "A circle adds 1, 2, 3 or 4 to your HP while you stand in it. He asks for a multiple of 3, 4 or 5, or for a prime number.",
+              "cases": [
+                {
+                  "casts": [11466],
+                  "see": "He casts Divide by Three.",
+                  "do": "Make 3, 6, 9 or 12 with your HP.",
+                  "say": "With 1, 4 or 7 HP go to circle 2. With 2, 5 or 8 HP go to circle 1. With 3 or 6 HP stay out of all the circles."
+                },
+                {
+                  "casts": [11468],
+                  "see": "He casts Divide by Four.",
+                  "do": "Make 4, 8 or 12 with your HP.",
+                  "say": "With 1 or 5 HP go to circle 3. With 2 or 6 HP go to circle 2. With 3 or 7 HP go to circle 1. With 4 or 8 HP stay out of all of them."
+                },
+                {
+                  "casts": [11469],
+                  "see": "He casts Divide by Five.",
+                  "do": "Make 5 or 10 with your HP.",
+                  "say": "With 1 or 6 HP go to circle 4. With 2 or 7 go to circle 3. With 3 or 8 go to circle 2. With 4 go to circle 1. With 5 stay out."
+                },
+                {
+                  "casts": [11470],
+                  "see": "He casts Indivisible.",
+                  "do": "Make 2, 3, 5, 7 or 11 with your HP.",
+                  "say": "With 1, 4 or 6 HP go to circle 1. With 8 HP go to circle 3. With 2, 3, 5 or 7 HP stay out. The number 1 doesn’t count."
+                },
+                {
+                  "casts": [11464, 11613],
+                  "see": "The sums are over, he casts Incinerate.",
+                  "do": "Heal everyone up.",
+                  "say": "You get your normal HP back, but not full. He hits everyone hard at the end of this cast."
+                }
+              ]
+            }
+          },
+          {
+            "id": "construct-7-tartarus",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Construct 7.1",
+            "command": "Kill your Construct 7.1, then step into the blue orb.",
+            "see": "A black hole pulls each alliance onto its own platform",
+            "detail": "If it isn’t dead in time, or you don’t step into the orb between the platforms, you die there. Alliance A: go close to your tethered partner if your signs match, far away if they don’t. B: dodge the missiles. C: stop everything before the timer ends.",
+            "cues": ["adds", "sequence"],
+            "castActionIds": [11352, 11555, 11442, 11556],
+            "castBar": {
+              "abilityName": "Tartarus Mode",
+              "alternateAbilityNames": ["Ferrofluid", "Ballistic Missile", "Acceleration Bomb"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Your alliance fights a Construct 7.1 alone.",
+              "do": "Kill it, then step into the blue orb.",
+              "say": "The orb is between the three platforms. If the Construct isn’t dead in time, or you are too late for the orb, you die there.",
+              "cases": [
+                {
+                  "casts": [11352],
+                  "see": "A black hole pulls everyone in.",
+                  "do": "Get ready to fight with your alliance.",
+                  "say": "Each alliance lands on its own platform with a Construct 7.1. Kill it fast, then step into the blue orb between the platforms."
+                },
+                {
+                  "casts": [11555],
+                  "see": "You are tied to a partner, with a plus or a minus.",
+                  "do": "Same sign: close. Different sign: far.",
+                  "say": "Look at the sign over you and over your partner. Plus and plus, or minus and minus, stand together. Plus and minus run apart."
+                },
+                {
+                  "casts": [11442],
+                  "see": "Missiles appear at the sides.",
+                  "do": "Dodge the missiles.",
+                  "say": "They fly across the platform and blow up when they touch you. Look for the gap between them."
+                },
+                {
+                  "casts": [11556],
+                  "see": "You get a timer that counts down.",
+                  "do": "Stop everything before it ends.",
+                  "say": "Don’t move, attack or turn when it reaches zero, or it hits you hard. Auto-attacks count too, so put your weapon away."
+                }
+              ]
             }
           },
           {
@@ -195,9 +553,9 @@
             "mechanicName": "Dispose",
             "command": "Get behind Construct 7 and follow its rotation.",
             "see": "Construct 7 lands center and begins rotating its upper body",
-            "detail": "Dispose is an untelegraphed, arena-long rotating cleave and can kill. Stay at the rear; if clipped, run with the rotation so it passes you rather than hitting repeatedly.",
+            "detail": "Dispose is an untelegraphed, arena-long rotating cleave and can kill. Stay at the rear and keep moving with him. If it clips you, run against the rotation, to where it has just hit: running along with it gets you hit again. After his add phase he turns faster and goes round twice.",
             "cues": ["cleave", "sequence"],
-            "castActionIds": [11359],
+            "castActionIds": [11359, 11497],
             "castBar": {
               "abilityName": "Dispose",
               "sourceIds": ["game-data", "console-wiki", "lodestone"]
@@ -207,6 +565,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "console-wiki", "lodestone"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He lands in the middle and turns his upper body.",
+              "do": "Get to his back, and stay there.",
+              "say": "He shoots a cone all around him, and it can kill you. Walk along behind him. Hit anyway? Run against his turn, to where it just was.",
+              "cases": [
+                {
+                  "casts": [11497],
+                  "see": "He lands in the middle and turns his upper body.",
+                  "do": "Get to his back, and stay there.",
+                  "say": "Now he turns faster and goes round twice. Walk along behind him until he stops. Hit anyway? Run against his turn, to where it just was."
+                }
+              ]
             }
           }
         ]
@@ -229,15 +601,41 @@
         },
         "cards": [
           {
+            "id": "yiazmat-stone-breath",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Stone Breath",
+            "command": "Get behind Yiazmat when he stands up.",
+            "see": "Yiazmat turns to a random player and rises on his hind legs",
+            "detail": "He breathes over a very wide cone in front of him, and no marker shows it. A hit turns you to stone.",
+            "cues": ["cleave"],
+            "castActionIds": [11305],
+            "castBar": {
+              "abilityName": "Stone Breath",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "He turns around and stands on his hind legs.",
+              "do": "Get behind him.",
+              "say": "He breathes over everything in front of him, and the floor doesn’t show it. A hit turns you to stone."
+            }
+          },
+          {
             "id": "yiazmat-magnetic-lysis",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Magnetic Lysis",
             "command": "Take the half opposite your polarity mark.",
             "see": "You gain a red plus or blue minus as the floor splits colors",
-            "detail": "Plus goes blue and minus goes red. The matching side applies levitation; clear it on the opposite half even after the floor colors fade, or Cyclone can throw you from the arena.",
+            "detail": "Plus goes blue and minus goes red. The matching side makes you float. Get rid of that on the opposite half before the colors fade, because afterwards it stays on you, and Cyclone throws everyone who floats out of the arena.",
             "cues": ["sequence", "push"],
-            "castActionIds": [11306],
+            "castActionIds": [11306, 11299],
             "castBar": {
               "abilityName": "Magnetic Lysis",
               "sourceIds": ["game-data", "console-wiki", "pocket-guide"]
@@ -247,6 +645,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "console-wiki", "pocket-guide", "lodestone"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You get a plus or a minus, the floor two colours.",
+              "do": "Plus: blue half. Minus: red half.",
+              "say": "On the wrong half you start to float. Cross over before the colours fade, or it stays, and Cyclone throws you out to your death.",
+              "cases": [
+                {
+                  "casts": [11299],
+                  "see": "He casts Cyclone in the middle.",
+                  "do": "Heal everyone up.",
+                  "say": "It whirls everyone around and hurts a lot. Anyone who still floats from the plus and minus is thrown out and dies."
+                }
+              ]
             }
           },
           {
@@ -268,6 +680,81 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "console-wiki", "pocket-guide", "gameskinny"]
+            },
+            "glance": {
+              "see": "He casts White Breath.",
+              "do": "Get right under him.",
+              "say": "His breath covers everything outside his own circle and hits hard. If the floor has two colours, stay on your half of him."
+            }
+          },
+          {
+            "id": "yiazmat-rake",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Rake",
+            "command": "Keep out of his path. Arrows show his next turn.",
+            "see": "A big arrow appears at Yiazmat, and he leaps across the arena",
+            "detail": "He jumps several times straight ahead and hits 10 yalms around each landing. Arrows that spin around him show which way he turns next. A hit throws you back, maybe into the next landing. Without the arrow, Rake is a heavy hit on the tank.",
+            "cues": ["lane", "sequence", "tankbuster"],
+            "castActionIds": [11324, 11826, 11302, 11598],
+            "castBar": {
+              "abilityName": "Rake",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "A big arrow appears at him, and he casts Rake.",
+              "do": "Get out of his path, go behind him.",
+              "say": "He leaps ahead again and again and hits wide around each landing. Arrows circling him show which way he turns next.",
+              "cases": [
+                {
+                  "casts": [11302, 11598],
+                  "see": "He casts Rake at the tank, with no arrow.",
+                  "do": "Keep away from the tank.",
+                  "say": "A heavy hit on the tank that also hits whoever stands within five yalms.",
+                  "roles": {
+                    "tank": {
+                      "do": "Use a defensive, away from the others.",
+                      "say": "It hits you hard, and everyone within five yalms of you too."
+                    },
+                    "healer": {
+                      "do": "Keep the tank healthy.",
+                      "say": "It hits the tank hard, and everyone within five yalms too. So don’t stand close."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "yiazmat-death-strike",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Death Strike",
+            "command": "Share the hit with the marked player.",
+            "see": "One player gets a stack marker",
+            "detail": "Stand on the marked player, but stay on your half while the floor has two colors.",
+            "cues": ["stack"],
+            "castActionIds": [11316],
+            "castBar": {
+              "abilityName": "Death Strike",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stand with the marked player.",
+              "say": "The more of you share it, the less it hurts."
             }
           },
           {
@@ -279,11 +766,38 @@
             "see": "Three Archaeodemons arrive after Cyclone",
             "detail": "Keep the demons apart: nearby pairs become invulnerable. Kill all three, then immediately destroy the Heart of the Dragon before its Mana meter fills; breaking it ends the phase and heavily damages Yiazmat.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [9842, 9843, 11308],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "gameskinny"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three demons appear while he fills a gauge.",
+              "do": "Pull the demons apart and kill them.",
+              "say": "Close together nothing hurts them. Then kill the Heart of the Dragon. If his gauge fills up before that, it can kill everyone.",
+              "roles": {
+                "tank": {
+                  "do": "Pull yours far away from the others.",
+                  "say": "Close together nothing hurts them. When all three are dead, the Heart has to die before his gauge fills up."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [9842],
+                  "see": "A demon casts Karma.",
+                  "do": "Get out from in front of it.",
+                  "say": "It hits a wide cone. Keep killing the demons, and keep them apart."
+                },
+                {
+                  "casts": [11308],
+                  "see": "He casts Solar Storm.",
+                  "do": "Heal everyone up.",
+                  "say": "It hits everyone, and the fuller his gauge was, the harder."
+                }
+              ]
             }
           }
         ]
@@ -293,16 +807,17 @@
       {
         "id": "console-wiki",
         "title": "The Ridorana Lighthouse",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Ridorana_Lighthouse",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Ridorana_Lighthouse?oldid=1588336",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1588336"
       },
       {
         "id": "pocket-guide",
         "title": "The Ridorana Lighthouse (Normal)",
         "url": "https://ffxiv.guide/sb/the-ridorana-lighthouse",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "lodestone",
@@ -310,14 +825,14 @@
         "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/4025957/",
         "kind": "community",
         "author": "Tiercel Noire",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gameskinny",
         "title": "FFXIV Ridorana Lighthouse Raid Guide",
         "url": "https://www.gameskinny.com/tips/ffxiv-ridorana-lighthouse-raid-guide/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -327,6 +842,31 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Ridorana Lighthouse",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Alliance",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Ridorana Lighthouse",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/alliance/ridorana_lighthouse.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: The Ridorana Lighthouse",
+        "url": "https://ffxiv.gamerescape.com/wiki/The_Ridorana_Lighthouse",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
