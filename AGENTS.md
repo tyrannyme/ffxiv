@@ -32,7 +32,7 @@ Run them from the root.
 Agent XIV knows things and shows things. It doesn't play for you, because a game that plays itself isn't worth playing.
 
 **Never:**
-- move the player: no walking, teleporting or travel
+- move the player: no walking and no travel. The one exception is below
 - get items for the player: no gathering, crafting, buying or looting
 - fight for the player
 - solve fight mechanics for the player: no moving to the safe spot, and no markers on the ground that show it
@@ -41,6 +41,7 @@ Agent XIV knows things and shows things. It doesn't play for you, because a game
 **Fine:**
 - finding out anything, from the game or the web
 - putting a flag on the map
+- a button that teleports to an aetheryte, which only the player can press
 - Raid Mode, in the browser: what a cast does and what the guide says about it
 - organizing the inventory
 

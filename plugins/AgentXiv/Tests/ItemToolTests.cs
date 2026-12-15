@@ -19,7 +19,7 @@ internal static class MadeUpGame
         new Dictionary<uint, string> { [7] = "Moon Harbor", [8] = "Quiet Pier" },
         ["Moonworld", "North-America"],
         [new JobMatch(200, "MKN", "Moon Knight", "tank")],
-        Zones: [new Zone(1, 2, "Moon Harbor", 0, 0, 100, [new ZoneAetheryte("Old Pier", 30, 30), new ZoneAetheryte("Harbor Gate", 12, 12)])],
+        Zones: [new Zone(1, 2, "Moon Harbor", 0, 0, 100, [new ZoneAetheryte(3, "Old Pier", 30, 30), new ZoneAetheryte(4, "Harbor Gate", 12, 12)])],
         FightNames: new Names()));
 
     private sealed class Names : IFightNames
@@ -59,7 +59,7 @@ public sealed class ItemToolTests
         // The other offer and what the chair itself buys are not ways to get it.
         var exchange = Assert.Single(sources["exchanges"]!.AsArray())!;
         Assert.Equal("""[{"name":"Moon Nut","amount":300}]""", exchange["costs"]!.ToJsonString());
-        Assert.Equal("""[{"name":"Mona","zone":"Moon Harbor","spot":"Quiet Pier","x":13.9,"y":13.49,"aetheryte":"Harbor Gate"}]""", exchange["by"]!.ToJsonString());
+        Assert.Equal("""[{"name":"Mona","zone":"Moon Harbor","spot":"Quiet Pier","x":13.9,"y":13.49,"aetheryte":"Harbor Gate","teleport":"/teleport/4"}]""", exchange["by"]!.ToJsonString());
         var recipe = Assert.Single(sources["recipes"]!.AsArray())!;
         Assert.Equal("Carpenter", (string?)recipe["job"]);
         Assert.Equal("""[{"name":"Moon Plank","amount":3}]""", recipe["ingredients"]!.ToJsonString());

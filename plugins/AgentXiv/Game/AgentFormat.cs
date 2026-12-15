@@ -734,11 +734,11 @@ internal static class AgentFormat
             return ("No aetherytes unlocked (or list empty).", new { count = 0, aetherytes = Array.Empty<object>() });
 
         var sb = new StringBuilder();
-        sb.AppendLine($"{a.Count} unlocked aetherytes (id · name @ territory):");
+        sb.AppendLine($"{a.Count} unlocked aetherytes (teleport address · name @ territory):");
         foreach (var e in a.Aetherytes)
         {
             var fav = e.IsFavourite ? "★ " : "";
-            sb.Append("• #").Append(e.AetheryteId).Append(' ').Append(fav)
+            sb.Append("• /teleport/").Append(e.AetheryteId).Append(' ').Append(fav)
                 .Append(e.Name ?? "(unnamed)");
             if (e.TerritoryName is not null)
                 sb.Append(" @ ").Append(e.TerritoryName);
@@ -937,9 +937,9 @@ internal static class AgentFormat
     {
         if (flag is null)
             return ("No flag is set on the map.", new { set = false });
-        var near = flag.Aetheryte is null ? "" : $" The nearest aetheryte is {flag.Aetheryte}.";
+        var near = flag.Aetheryte is null ? "" : $" The nearest aetheryte is {flag.Aetheryte.Name} ({flag.Aetheryte.Button}).";
         return ($"The flag is in {flag.Zone} at X {flag.X:0.0}, Y {flag.Y:0.0}.{near}",
-            new { set = true, zone = flag.Zone, x = Math.Round(flag.X, 1), y = Math.Round(flag.Y, 1), aetheryte = flag.Aetheryte });
+            new { set = true, zone = flag.Zone, x = Math.Round(flag.X, 1), y = Math.Round(flag.Y, 1), aetheryte = flag.Aetheryte?.Name, teleport = flag.Aetheryte?.Button });
     }
 
     public static (string Text, object? Facts) EmoteSearch(AgentXiv.Game.Actions.EmoteSearchSnapshot s)

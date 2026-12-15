@@ -24,7 +24,7 @@ It looks at your game when that helps, and looks things up instead of guessing.
 
 It can look at your game when you ask: your character, what's around you, the game's chat and pictures of the screen. It can also put a flag on your map, target, emote and change gear for you.
 
-It won't play the game for you. It tells you where to go and what to do, and the walking, fighting, crafting, buying and chatting are yours.
+It won't play the game for you. It tells you where to go, with a button to teleport to the nearest aetheryte if you press it. The walking, fighting, crafting, buying and chatting are yours.
 
 **It can't open, change or run anything on your computer.** Everything it can do is on [one fixed list](Tests/approved-tools.txt).
 

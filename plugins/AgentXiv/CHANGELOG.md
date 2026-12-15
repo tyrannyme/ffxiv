@@ -17,6 +17,8 @@
 - Ask about the weather in any zone, gathering nodes that come and go, the next ocean fishing boats, and when a fish bites.
 - It sees what you have left today and this week, such as roulettes, custom deliveries and Wondrous Tails. So ask it what to do in the next half hour.
 - Ask for the best gear for your job, with materia and food, for the current patch.
+- An answer about a place can have a button that teleports you to the nearest aetheryte, for the game's normal price. Only you can press it.
+- For a duty without a guide, the AI can write one from pages on the web. It says what it found on one page only.
 - Ask about maintenance, events and patch news. It reads the Lodestone as it is now.
 - The pages an answer is based on are listed below it.
 

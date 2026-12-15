@@ -205,6 +205,23 @@ public sealed class App : IDisposable
             return;
         }
 
+        if (request.Method is "GET" or "POST" && request.Path.Split('/') is ["", "api", "teleport", var asked] && uint.TryParse(asked, NumberStyles.None, CultureInfo.InvariantCulture, out var aetheryte))
+        {
+            // The guard lets only our own page send a POST, and the page does so only when the player presses the button.
+            JsonObject? place;
+            try
+            {
+                place = options.Game is { } game ? await game.TeleportAsync(aetheryte, request.Method == "POST", ct).ConfigureAwait(false) : null;
+            }
+            catch (TimeoutException)
+            {
+                place = null;
+            }
+
+            await response.JsonAsync(200, place ?? new JsonObject { ["problem"] = "Your game isn't ready for this." }).ConfigureAwait(false);
+            return;
+        }
+
         if (request.Method == "DELETE" && request.Path.Split('/') is ["", "api", "raid", "guides", var unwanted] && uint.TryParse(unwanted, NumberStyles.None, CultureInfo.InvariantCulture, out var duty))
         {
             guides.Delete(duty);

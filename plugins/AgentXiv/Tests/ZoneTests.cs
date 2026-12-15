@@ -5,7 +5,7 @@ namespace AgentXiv.Tests;
 
 public sealed class ZoneTests
 {
-    private static readonly Zone Harbor = new(1, 2, "Moon Harbor", 0, 0, 100, [new ZoneAetheryte("Old Pier", 30, 30), new ZoneAetheryte("Harbor Gate", 12, 12)]);
+    private static readonly Zone Harbor = new(1, 2, "Moon Harbor", 0, 0, 100, [new ZoneAetheryte(3, "Old Pier", 30, 30), new ZoneAetheryte(4, "Harbor Gate", 12, 12)]);
 
     [Fact]
     public void The_middle_of_the_world_is_the_middle_of_the_map()
@@ -31,9 +31,9 @@ public sealed class ZoneTests
     [Fact]
     public void Names_the_nearest_aetheryte()
     {
-        Assert.Equal("Harbor Gate", Harbor.FindAetheryte(13, 14));
-        Assert.Equal("Old Pier", Harbor.FindAetheryte(28, 31));
-        Assert.Equal("Next Door", (Harbor with { Aetherytes = [new ZoneAetheryte("Next Door")] }).FindAetheryte(13, 14));
-        Assert.Null((Harbor with { Aetherytes = [] }).FindAetheryte(13, 14));
+        Assert.Equal("Harbor Gate", Harbor.FindAetheryte(13, 14)?.Name);
+        Assert.Equal("Old Pier", Harbor.FindAetheryte(28, 31)?.Name);
+        Assert.Equal("Next Door", (Harbor with { Aetherytes = [new ZoneAetheryte(5, "Next Door")] }).FindAetheryte(13, 14)?.Name);
+        Assert.Null((Harbor with { Aetherytes = [] }).FindAetheryte(13, 14)?.Name);
     }
 }

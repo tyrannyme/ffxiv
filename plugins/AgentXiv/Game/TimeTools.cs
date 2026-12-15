@@ -311,7 +311,7 @@ public sealed class TimeTools(GameFiles files, PlayerClock clock, ILiveGame? gam
     private string DescribeNode(GatheringNode node) =>
         $"{node.Job} {node.Level}, {(node.Hours.Count > 0 ? $"{node.Kind.ToString().ToLowerInvariant()} node at " : "")}{node.Spot}, {node.Zone} ({node.X:0.0}, {node.Y:0.0}){Near(node.Zone, node.X, node.Y)}{(node.Book is null ? "" : $", needs {node.Book}")}";
 
-    private string Near(string zone, double x, double y) => files.Zones.Find(zone)?.FindAetheryte(x, y) is { } aetheryte ? $" near the {aetheryte} aetheryte" : "";
+    private string Near(string zone, double x, double y) => files.Zones.Find(zone)?.FindAetheryte(x, y) is { } aetheryte ? $" near the {aetheryte.Name} aetheryte ({aetheryte.Button})" : "";
 
     private string NameItem(uint id) => files.FindItem(id)?.Name ?? "an unknown item";
 }

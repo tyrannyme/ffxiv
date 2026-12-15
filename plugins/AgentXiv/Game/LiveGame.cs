@@ -34,6 +34,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     private readonly IPlayerState playerState;
     private readonly RunRecorder? recorder;
     private readonly OpenTasksReader openTasks;
+    private readonly TeleportService teleport;
     private volatile bool disposed;
 
     public LiveGame(
@@ -64,6 +65,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
         this.framework = framework;
         this.clientState = clientState;
         this.playerState = playerState;
+        teleport = new TeleportService(aetherytes, condition, data);
         openTasks = new OpenTasksReader(playerState, data, log);
         State = new GameStateService(
             clientState, playerState, data, objects, condition, targets, party, buddies, duty, fates, inventory, aetherytes, unlocks, chat, gui, addons, log);
@@ -184,6 +186,9 @@ public sealed class LiveGame : ILiveGame, IDisposable
         ct);
 
     public Task<OpenTasks?> GetOpenTasksAsync(CancellationToken ct) => RunAsync(() => playerState.IsLoaded ? openTasks.Read() : null, ct);
+
+    public Task<JsonObject?> TeleportAsync(uint aetheryte, bool go, CancellationToken ct) =>
+        RunAsync(() => !playerState.IsLoaded ? null : go ? teleport.Teleport(aetheryte) : teleport.Describe(aetheryte), ct);
 
     public Task<JsonObject?> GetDutyUnlocksAsync(IReadOnlyList<uint> duties, CancellationToken ct) => RunAsync(
         () => playerState.IsLoaded

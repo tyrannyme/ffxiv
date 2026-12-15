@@ -81,7 +81,7 @@ internal sealed class GameTools(LiveGame game)
             Schema.Object(), FreshnessKeys.Equipment, _ => game.State.GetEquipment(), AgentFormat.Equipment),
 
         Read("ingame_get_aetherytes",
-            "The aetherytes the player can teleport to, with what each costs.",
+            "The aetherytes the player can teleport to, with what each costs and the address for its button.",
             Schema.Object(Text("nameContains", "Part of an aetheryte or zone name.")),
             FreshnessKeys.Aetherytes, arguments => game.State.GetAetherytes(arguments.Text("nameContains")), AgentFormat.Aetherytes),
 

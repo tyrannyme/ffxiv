@@ -627,7 +627,7 @@ public sealed class PlayerActionService
 // ── DTOs ──────────────────────────────────────────────────────────────────
 
 /// <summary>X and Y are what the map shows.</summary>
-public sealed record MapFlagSnapshot(string Zone, double X, double Y, string? Aetheryte);
+public sealed record MapFlagSnapshot(string Zone, double X, double Y, ZoneAetheryte? Aetheryte);
 
 public sealed record EmoteRowDto(ushort Id, string Name);
 

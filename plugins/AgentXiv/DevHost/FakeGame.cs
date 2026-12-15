@@ -34,6 +34,9 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
             Ears: Quetzalli Earring of Fending i710. Neck: Quetzalli Choker of Fending i710. Wrists: Quetzalli Bracelet of Fending i710.
             Right ring: Quetzalli Ring of Fending i710. Left ring: Archeo Kingdom Ring of Fending i710.
             """),
+        Canned("ingame_get_aetherytes", "The aetherytes the player can teleport to, with what each costs.",
+            Schema.Object(Schema.Text("nameContains", "Part of an aetheryte or zone name.")),
+            "Unlocked aetherytes (teleport address · name @ territory):\n• /teleport/8 Limsa Lominsa Lower Decks (400 gil)\n• /teleport/216 Tuliyollal (400 gil)\n• /teleport/217 Solution Nine (400 gil)"),
         Canned("ingame_get_currency", "Gil, Grand Company seals, tomestones with their weekly cap and reset, MGP and crystals.",
             Schema.Object(Schema.Text("nameContains", "Part of a name, such as seal or Poetics.")),
             "Gil 1842300. Storm Seals 41200/90000. Allagan Tomestone of Poetics 1480/2000. MGP 35210. This week's limited tomestone 120/450."),
@@ -85,6 +88,21 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
     });
 
     /// <summary>The bosses of the duty in its guide. Boss 1 after one step, boss 2 after two, and cleared after the last.</summary>
+    /// <summary>Every third aetheryte isn't unlocked, to see what the button does then.</summary>
+    public Task<JsonObject?> TeleportAsync(uint aetheryte, bool go, CancellationToken ct)
+    {
+        if (files.Zones.FindAetheryte(aetheryte) is not { } place)
+            return Task.FromResult<JsonObject?>(null);
+        var answer = new JsonObject { ["id"] = aetheryte, ["name"] = place.Name };
+        if (aetheryte % 3 == 0)
+            answer["problem"] = "You haven't unlocked this aetheryte yet.";
+        else
+            answer["gil"] = 400;
+        if (go && aetheryte % 3 != 0)
+            answer["started"] = true;
+        return Task.FromResult<JsonObject?>(answer);
+    }
+
     private JsonObject[] Bosses => [.. new RaidGuides().Find(duty)!["sections"]!.AsArray().Where(section => (string)section!["kind"]! == "boss").Select(section => section!.AsObject())];
     private int Step => (int)(run.Elapsed / StepTime);
 

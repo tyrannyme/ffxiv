@@ -18,6 +18,12 @@ public interface ILiveGame
     /// <summary>What the player has left today and this week, or null when no character is in the world.</summary>
     Task<OpenTasks?> GetOpenTasksAsync(CancellationToken ct);
 
+    /// <summary>
+    /// For the teleport button in an answer: the name of an aetheryte, its cost in gil, and why the game doesn't allow it
+    /// when it doesn't. With go, the player pressed it, and the cast starts. Null when no character is in the world or no aetheryte has this number.
+    /// </summary>
+    Task<JsonObject?> TeleportAsync(uint aetheryte, bool go, CancellationToken ct);
+
     /// <summary>Whether the character has unlocked and cleared these duties, by ContentFinderCondition number.</summary>
     Task<JsonObject?> GetDutyUnlocksAsync(IReadOnlyList<uint> duties, CancellationToken ct);
 }
