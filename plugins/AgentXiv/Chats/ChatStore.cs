@@ -115,7 +115,7 @@ public sealed class ChatStore
     public void Delete(string id)
     {
         foreach (var message in Messages(id))
-            DeleteFiles(message);
+            DeleteFiles(message.Parts);
         Run("DELETE FROM chat WHERE id = $id", ("$id", id));
     }
 
@@ -141,7 +141,7 @@ public sealed class ChatStore
 
     public void DeleteMessage(string chatId, ChatMessage message)
     {
-        DeleteFiles(message);
+        DeleteFiles(message.Parts);
         Run("DELETE FROM message WHERE chat_id = $chat AND id = $id", ("$chat", chatId), ("$id", message.Id));
     }
 
@@ -175,9 +175,9 @@ public sealed class ChatStore
     };
 
     /// <summary>Deletes what the player attached to a message, and the pictures that tools took for it.</summary>
-    private void DeleteFiles(ChatMessage message)
+    public void DeleteFiles(IEnumerable<JsonNode?> parts)
     {
-        foreach (var part in message.Parts)
+        foreach (var part in parts)
         {
             if ((FindFile((string?)part?["url"]) ?? FindFile((string?)part?["picture"])) is { } path)
                 File.Delete(path);

@@ -12,7 +12,8 @@ using AgentXiv.ChatGpt;
 
 namespace AgentXiv.Chats;
 
-public sealed record Upload(string Name, string MediaType, byte[] Data);
+/// <param name="Kept">The address of a file that a waiting message has already and keeps. Then there is no data.</param>
+public sealed record Upload(string Name, string MediaType, byte[] Data, string? Kept = null);
 
 /// <summary>
 /// Runs the chats. Answers are written here and not in a browser tab, so closing the tab doesn't stop one
@@ -53,7 +54,7 @@ public sealed class ChatService : IDisposable
     private bool disposed;
 
     /// <summary>A message that waits for its turn.</summary>
-    private sealed record Queued(string Id, string Text, IReadOnlyList<Upload> Uploads, string Model, string Reasoning);
+    private sealed record Queued(ChatMessage Message, string Model, string Reasoning);
 
     private sealed record Listener(string? ChatId, Channel<JsonObject> Events);
 
@@ -64,6 +65,9 @@ public sealed class ChatService : IDisposable
         public CancellationTokenSource Stop { get; } = new();
         public TaskCompletionSource Finished { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public bool NewPart { get; set; }
+
+        /// <summary>The player pressed Stop, so the messages that wait go on waiting.</summary>
+        public bool IsPaused { get; set; }
 
         /// <summary>The pictures that tools took, by their data URL, and the file each is saved in.</summary>
         public Dictionary<string, string> Pictures { get; } = [];
@@ -111,6 +115,11 @@ public sealed class ChatService : IDisposable
         }
 
         Task.WaitAll(finishing, TimeSpan.FromSeconds(2));
+        lock (gate)
+        {
+            foreach (var chatId in queues.Keys.ToArray())
+                ClearQueue(chatId);
+        }
     }
 
     /// <summary>
@@ -148,24 +157,56 @@ public sealed class ChatService : IDisposable
 
     /// <summary>
     /// Sends the player's message, starting the chat if it is new. While an answer is being written the message
-    /// waits behind it, or cuts it short when it steers.
+    /// waits behind it, or cuts it short when it steers. With the ID of a message that waits, it changes that one.
     /// </summary>
-    public void Send(string chatId, string text, IReadOnlyList<Upload> uploads, string model, string reasoning, bool steer = false)
+    /// <param name="messageId">The page's own ID for it. One that is sent already isn't sent again.</param>
+    /// <returns>False when it wants to keep a file that the waiting message doesn't have.</returns>
+    public bool Send(string chatId, string text, IReadOnlyList<Upload> uploads, string model, string reasoning, bool steer = false, string? messageId = null)
     {
         lock (gate)
         {
-            if (!queues.TryGetValue(chatId, out var queue))
-                queues[chatId] = queue = [];
-            queue.Insert(steer ? 0 : queue.Count, new Queued(Guid.NewGuid().ToString(), text, uploads, model, reasoning));
-            if (!runs.TryGetValue(chatId, out var run))
+            if (messageId is not null && store.Messages(chatId).Any(message => message.Id == messageId))
+                return true;
+            var queue = queues.GetValueOrDefault(chatId, []);
+            var place = queue.FindIndex(queued => queued.Message.Id == messageId);
+            var before = place < 0 ? [] : queue[place].Message.Parts.OfType<JsonObject>().Where(part => part["url"] is not null).ToDictionary(part => (string)part["url"]!);
+            if (uploads.Any(upload => upload.Kept is not null && !before.ContainsKey(upload.Kept)))
+                return false;
+
+            var parts = new JsonArray([.. uploads.Select(upload => upload.Kept is not null ? before[upload.Kept].DeepClone() : new JsonObject
+            {
+                ["type"] = "file",
+                ["filename"] = upload.Name,
+                ["mediaType"] = upload.MediaType,
+                ["size"] = upload.Data.Length,
+                ["url"] = store.SaveFile(upload.Data, upload.MediaType),
+            })]);
+            if (text.Length > 0)
+                parts.Add(new JsonObject { ["type"] = "text", ["text"] = text });
+            store.DeleteFiles(before.Values.Where(part => uploads.All(upload => upload.Kept != (string?)part["url"])));
+
+            var message = CreateMessage("user", parts);
+            var next = new Queued(messageId is null ? message : message with { Id = messageId }, model, reasoning);
+            queues[chatId] = queue;
+            if (place >= 0)
+                queue.RemoveAt(place);
+            queue.Insert(steer ? 0 : place >= 0 ? place : queue.Count, next);
+
+            var run = runs.GetValueOrDefault(chatId);
+            var isOnlyChange = place >= 0 && !steer;
+            if (run is null && !isOnlyChange)
             {
                 SendNext(chatId);
-                return;
+                return true;
             }
 
             PublishQueue(chatId);
+            // Whoever sends something after pressing Stop wants to go on.
+            if (run is not null && !isOnlyChange)
+                run.IsPaused = false;
             if (steer)
-                run.Stop.Cancel();
+                run?.Stop.Cancel();
+            return true;
         }
     }
 
@@ -173,48 +214,45 @@ public sealed class ChatService : IDisposable
     {
         lock (gate)
         {
-            if (queues.TryGetValue(chatId, out var queue) && queue.RemoveAll(queued => queued.Id == queuedId) > 0)
-                PublishQueue(chatId);
+            if (!queues.TryGetValue(chatId, out var queue) || queue.Find(queued => queued.Message.Id == queuedId) is not { } found)
+                return;
+            queue.Remove(found);
+            store.DeleteFiles(found.Message.Parts);
+            PublishQueue(chatId);
         }
+    }
+
+    /// <summary>Forgets the messages that wait, with their files.</summary>
+    private void ClearQueue(string chatId)
+    {
+        if (queues.Remove(chatId, out var queue))
+            store.DeleteFiles(queue.SelectMany(queued => queued.Message.Parts));
     }
 
     private void SendNext(string chatId)
     {
         if (disposed || !queues.TryGetValue(chatId, out var queue) || queue.Count == 0)
             return;
-        var (_, text, uploads, model, reasoning) = queue[0];
+        var (message, model, reasoning) = queue[0];
         queue.RemoveAt(0);
-        PublishQueue(chatId);
 
         var now = DateTimeOffset.UtcNow;
+        var text = (string?)message.Parts.FirstOrDefault(part => (string?)part!["type"] == "text")?["text"] ?? "";
         var existing = store.Get(chatId);
         var chat = existing ?? new Chat
         {
             Id = chatId,
-            Title = CreateTitle(text, uploads),
+            Title = CreateTitle(text, (string?)message.Parts[0]!["filename"]),
             Model = model,
             Reasoning = reasoning,
             CreatedAt = now,
             UpdatedAt = now,
         };
         SaveChat(chat with { Model = model, Reasoning = reasoning, UpdatedAt = now });
-
-        var parts = new JsonArray();
-        foreach (var upload in uploads)
-        {
-            parts.Add(new JsonObject
-            {
-                ["type"] = "file",
-                ["filename"] = upload.Name,
-                ["mediaType"] = upload.MediaType,
-                ["size"] = upload.Data.Length,
-                ["url"] = store.SaveFile(upload.Data, upload.MediaType),
-            });
-        }
-
-        if (text.Length > 0)
-            parts.Add(new JsonObject { ["type"] = "text", ["text"] = text });
-        SaveMessage(chatId, CreateMessage("user", parts));
+        message.Content["createdAt"] = now;
+        // The message first, so that a tab never has neither of the two.
+        SaveMessage(chatId, message);
+        PublishQueue(chatId);
         if (existing is null && text.Length > 0)
             _ = Task.Run(() => NameAsync(chatId, chat.Title, text));
         Start(chatId, new AgentOptions(model, reasoning, instructions));
@@ -237,13 +275,14 @@ public sealed class ChatService : IDisposable
         }
     }
 
-    /// <summary>Stops the answer, keeping what there is of it, and waits until it has stopped.</summary>
+    /// <summary>Stops the answer, keeping what there is of it, and waits until it has stopped. The messages that wait go on waiting.</summary>
     public Task StopAsync(string chatId)
     {
         lock (gate)
         {
             if (!runs.TryGetValue(chatId, out var run))
                 return Task.CompletedTask;
+            run.IsPaused = true;
             run.Stop.Cancel();
             return run.Finished.Task;
         }
@@ -261,7 +300,7 @@ public sealed class ChatService : IDisposable
     public async Task DeleteAsync(string chatId)
     {
         lock (gate)
-            queues.Remove(chatId);
+            ClearQueue(chatId);
         await StopAsync(chatId).ConfigureAwait(false);
         lock (gate)
         {
@@ -364,7 +403,7 @@ public sealed class ChatService : IDisposable
             }
 
             // After a failure the next message would most likely fail too, so it waits for the player.
-            if (state != "failed")
+            if (state != "failed" && !run.IsPaused)
                 SendNextSafely(chatId);
         }
     }
@@ -701,12 +740,7 @@ public sealed class ChatService : IDisposable
     private void PublishQueue(string chatId) =>
         Publish(chatId, new JsonObject { ["type"] = "queue", ["queue"] = DescribeQueue(chatId) });
 
-    private JsonArray DescribeQueue(string chatId) => new([.. queues.GetValueOrDefault(chatId, []).Select(queued => new JsonObject
-    {
-        ["id"] = queued.Id,
-        // A message can be files alone.
-        ["text"] = queued.Text.Length > 0 ? queued.Text : string.Join(", ", queued.Uploads.Select(upload => upload.Name)),
-    })]);
+    private JsonArray DescribeQueue(string chatId) => new([.. queues.GetValueOrDefault(chatId, []).Select(queued => Describe(queued.Message))]);
 
     private static JsonObject Describe(ChatMessage message)
     {
@@ -736,11 +770,11 @@ public sealed class ChatService : IDisposable
         }
     }
 
-    private static string CreateTitle(string text, IReadOnlyList<Upload> uploads)
+    private static string CreateTitle(string text, string? file)
     {
         var line = string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
         if (line.Length == 0)
-            return uploads.Count > 0 ? uploads[0].Name : "New conversation";
+            return file ?? "New conversation";
         if (line.Length <= MaxTitleLength)
             return line;
         var space = line.LastIndexOf(' ', MaxTitleLength);

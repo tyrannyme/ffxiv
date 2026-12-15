@@ -257,6 +257,113 @@ public sealed class ChatTests : IAsyncLifetime
         Assert.Empty(errors);
     }
 
+    /// <summary>What waits, as a tab that just opened sees it.</summary>
+    private async Task<JsonArray> ReadQueueAsync()
+    {
+        await foreach (var change in chats.WatchAsync(id, default))
+            return change["queue"]!.DeepClone().AsArray();
+        return [];
+    }
+
+    private string[] Asked() => [.. store.Messages(id).Where(message => message.Role == "user").Select(message => (string)message.Parts[^1]!["text"]!)];
+
+    private int CountFiles() => Directory.GetFiles(Path.Combine(folder, "files")).Length;
+
+    [Fact]
+    public async Task Stop_keeps_the_queue_waiting_until_the_player_goes_on()
+    {
+        openAi.NextAnswers.Enqueue(Hang("Let me think"));
+        Send("potion");
+        await WaitForTextAsync("Let me think");
+        Send("second");
+        await chats.StopAsync(id);
+        await Task.Delay(100);
+        Assert.Equal(["potion"], Asked());
+        Assert.Equal("second", (string?)Assert.Single(await ReadQueueAsync())!["parts"]![0]!["text"]);
+
+        Send("third");
+        await WaitAsync(() => store.Messages(id).Count == 6);
+        await FinishAsync();
+        Assert.Equal(["potion", "second", "third"], Asked());
+    }
+
+    [Fact]
+    public async Task Sending_while_the_answer_still_stops_goes_on()
+    {
+        openAi.NextAnswers.Enqueue(Hang("Let me think"));
+        Send("potion");
+        await WaitForTextAsync("Let me think");
+        var stopping = chats.StopAsync(id);
+        Send("second");
+        await stopping;
+        await WaitAsync(() => store.Messages(id).Count == 4);
+        await FinishAsync();
+        Assert.Equal(["potion", "second"], Asked());
+    }
+
+    [Fact]
+    public async Task A_message_keeps_the_ID_of_the_page_and_is_sent_once()
+    {
+        var mine = Guid.NewGuid().ToString();
+        Assert.True(chats.Send(id, "potion", [], "fake-large", "low", messageId: mine));
+        Assert.True(chats.Send(id, "potion", [], "fake-large", "low", steer: true, messageId: mine));
+        await FinishAsync();
+        Assert.Equal(2, store.Messages(id).Count);
+        Assert.Equal(mine, store.Messages(id)[0].Id);
+        Assert.Empty(await ReadQueueAsync());
+    }
+
+    [Fact]
+    public async Task A_waiting_message_can_be_changed_where_it_stands_and_sent_now()
+    {
+        var mine = Guid.NewGuid().ToString();
+        openAi.NextAnswers.Enqueue(Hang("Let me think"));
+        Send("potion");
+        await WaitForTextAsync("Let me think");
+        chats.Send(id, "old", [new("a.png", "image/png", [1]), new("b.png", "image/png", [2])], "fake-large", "low", messageId: mine);
+        Send("last");
+        var files = (await ReadQueueAsync())[0]!["parts"]!.AsArray().Where(part => part!["url"] is not null).Select(part => (string)part!["url"]!).ToArray();
+        Assert.Equal(2, CountFiles());
+
+        // A file of nobody changes nothing.
+        Assert.False(chats.Send(id, "bad", [new("", "", [], "/files/other.png")], "fake-large", "low", messageId: mine));
+        Assert.False(chats.Send(id, "bad", [new("", "", [], files[0])], "fake-large", "low"));
+
+        Assert.True(chats.Send(id, "new", [new("", "", [], files[1])], "fake-large", "low", messageId: mine));
+        var queue = await ReadQueueAsync();
+        Assert.Equal([mine, (string)queue[1]!["id"]!], queue.Select(one => (string)one!["id"]!));
+        Assert.Equal(["b.png", null], queue[0]!["parts"]!.AsArray().Select(part => (string?)part!["filename"]));
+        Assert.Equal("user", (string?)queue[0]!["role"]);
+        Assert.Equal(1, CountFiles());
+        Assert.Equal(["potion"], Asked());
+
+        await chats.StopAsync(id);
+        // Changing it doesn't send it, not even when nothing runs.
+        Assert.True(chats.Send(id, "newer", [new("", "", [], files[1])], "fake-large", "low", messageId: mine));
+        Assert.Equal(["potion"], Asked());
+        Assert.True(chats.Send(id, "newest", [new("", "", [], files[1])], "fake-large", "low", steer: true, messageId: mine));
+        await WaitAsync(() => store.Messages(id).Count == 6);
+        await FinishAsync();
+        Assert.Equal(["potion", "newest", "last"], Asked());
+        Assert.Equal(1, CountFiles());
+        Assert.Empty(errors);
+    }
+
+    [Fact]
+    public async Task Files_of_a_message_that_is_never_sent_are_deleted()
+    {
+        openAi.NextAnswers.Enqueue(Hang("Let me think"));
+        Send("potion");
+        await WaitForTextAsync("Let me think");
+        Send("one", uploads: new Upload("a.png", "image/png", [1]));
+        Send("two", uploads: new Upload("b.png", "image/png", [2]));
+        Assert.Equal(2, CountFiles());
+        chats.Unqueue(id, (string)(await ReadQueueAsync())[0]!["id"]!);
+        Assert.Equal(1, CountFiles());
+        await chats.DeleteAsync(id);
+        Assert.Equal(0, CountFiles());
+    }
+
     [Fact]
     public async Task After_a_problem_the_next_message_waits_for_the_player()
     {
@@ -264,9 +371,8 @@ public sealed class ChatTests : IAsyncLifetime
         Send("potion");
         await WaitForTextAsync("Let me think");
         openAi.NextAnswers.Enqueue(response => FakeOpenAi.ErrorAsync(response, 429, "subscription_sharing_usage_limit_exceeded"));
-        Send("second");
         Send("third");
-        await chats.StopAsync(id);
+        chats.Send(id, "second", [], "fake-large", "low", steer: true);
         for (var i = 0; i < 500 && store.Messages(id).Count(message => (string?)message.Content["state"] == "failed") == 0; i++)
             await Task.Delay(10);
         Assert.Equal(4, store.Messages(id).Count);

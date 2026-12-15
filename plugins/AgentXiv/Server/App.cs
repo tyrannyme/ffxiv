@@ -395,15 +395,21 @@ public sealed class App : IDisposable
                 var uploads = (body["files"] as JsonArray ?? []).OfType<JsonObject>().Select(ReadUpload).ToArray();
                 if (text.Length == 0 && uploads.Length == 0)
                     throw new BadRequestException(400, "Write a message first.");
+                string? messageId = null;
+                if (body["id"] is { } wanted)
+                    messageId = Guid.TryParseExact($"{wanted}", "D", out var known) ? known.ToString() : throw new BadRequestException(400, "That is no ID for a message.");
                 clock.Read(body["clock"]);
-                chats.Send(
+                var isSent = chats.Send(
                     id,
                     text,
                     uploads,
                     // Without a model the account's default answers.
                     (string?)body["model"] ?? "",
                     (string?)body["reasoning"] ?? "",
-                    (bool?)body["steer"] == true);
+                    (bool?)body["steer"] == true,
+                    messageId);
+                if (!isSent)
+                    throw new BadRequestException(400, "That file couldn't be read.");
                 break;
             case ("POST", "stop"):
                 await chats.StopAsync(id).ConfigureAwait(false);
@@ -448,11 +454,16 @@ public sealed class App : IDisposable
         await response.JsonAsync(200, new JsonObject()).ConfigureAwait(false);
     }
 
-    /// <summary>Files arrive as data URLs: data:image/png;base64,…</summary>
+    /// <summary>
+    /// Files arrive as data URLs: data:image/png;base64,…
+    /// A message that waits can also keep a file it has, by its address here. The chat knows which those are.
+    /// </summary>
     private static Upload ReadUpload(JsonObject file)
     {
         var url = (string?)file["url"] ?? "";
         var comma = url.IndexOf(',');
+        if (url.StartsWith("/files/", StringComparison.Ordinal))
+            return new Upload("", "", [], url);
         try
         {
             if (url.StartsWith("data:", StringComparison.Ordinal) && comma > 0)
