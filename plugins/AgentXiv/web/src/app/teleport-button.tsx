@@ -93,7 +93,7 @@ export function TeleportButton({ children, id }: Readonly<{ children: ReactNode;
           )}
         </span>
       </Button>
-      <span className="text-sm text-muted-foreground" role="status">
+      <span className="text-sm text-muted-foreground empty:absolute" role="status">
         {!isCasting && problem}
       </span>
     </span>

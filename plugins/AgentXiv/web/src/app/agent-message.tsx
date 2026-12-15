@@ -180,7 +180,9 @@ function CopyMessageAction({ text }: Readonly<{ text: string }>) {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(text.replace(/\[([^\]]+)\]\(\/teleport\/\d+\)/gu, "$1"));
+      await navigator.clipboard.writeText(
+        text.replace(/\[([^\]]+)\]\(\/(?:teleport|item)\/\d+\)/gu, "$1"),
+      );
       setCopied(true);
     } catch {
       toast.error("Couldn’t copy this message.");
@@ -276,8 +278,8 @@ function Answer({
   if (!shown.trim()) return placeholder;
 
   return (
-    <Bubble align="start" variant="ghost">
-      <BubbleContent className={cn(fades && "answer-pieces")}>
+    <Bubble align="start" className="w-full" variant="ghost">
+      <BubbleContent className={cn("w-full", fades && "answer-pieces")}>
         <MessageResponse mode={mode} parseIncompleteMarkdown={false}>
           {shown}
         </MessageResponse>

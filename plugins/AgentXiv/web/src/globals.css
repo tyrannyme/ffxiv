@@ -36,6 +36,8 @@
   --color-foreground: var(--foreground);
   --color-background: var(--background);
   --color-brand: var(--brand);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
   --color-brand-foreground: var(--brand-foreground);
   --color-brand-highlight: var(--brand-highlight);
   --color-brand-shadow: var(--brand-shadow);
@@ -75,6 +77,7 @@
   --role: light-dark(#2c5cc5, #6c9bf5);
   --role-deep: light-dark(#2c5cc5, #27437d);
   --good: light-dark(#1d7a45, #57d08c);
+  --warn: light-dark(#9a4a00, #ffb35c);
   --brand: var(--role);
   --brand-foreground: #ffffff;
   --brand-highlight: var(--role);
@@ -191,6 +194,47 @@
   .teleport-cast {
     animation: none;
   }
+}
+
+/* A card opens to its full height when its facts arrive, so the text below it moves once and slowly. */
+.item-card-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.item-card-open {
+  grid-template-rows: 1fr;
+}
+@media (prefers-reduced-motion: reduce) {
+  .item-card-more {
+    transition: none;
+  }
+}
+
+/* The game's map is brown paper, so it takes the colors of the page. */
+.place-map {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  filter: grayscale(1) contrast(1.15);
+}
+@media (prefers-color-scheme: dark) {
+  .place-map {
+    filter: grayscale(1) invert(1) brightness(1.25) contrast(1.4);
+    opacity: 0.85;
+  }
+}
+.place-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50% 50% 50% 0;
+  background: var(--role);
+  box-shadow: 0 0 0 3px #fff;
+  transform: translate(-50%, -120%) rotate(-45deg);
 }
 
 /* Answers are read, not filed: a table has lines between its rows and no boxes around it, and code has one frame. */
