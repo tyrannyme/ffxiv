@@ -21,6 +21,7 @@
     "variant": "party-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss",
@@ -95,6 +96,17 @@
                   "actionIds": [40449]
                 }
               ]
+            },
+            {
+              "id": "diamond-floor-again",
+              "order": 3,
+              "name": "Diamond Floor Again",
+              "enterWhen": [
+                {
+                  "type": "cast",
+                  "actionIds": [40455]
+                }
+              ]
             }
           ]
         },
@@ -104,11 +116,11 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Blade of Darkness",
-            "command": "Read her arms: low hand safe; crossed arms, go out.",
+            "command": "Low hand: close beside it. Crossed arms: get out.",
             "see": "One hand is held low, or both arms cross before her",
-            "detail": "A raised arm leaves safety behind the opposite, low hand. Crossed arms instead signal a point-blank attack, so leave the boss. Do not assume the opener's order; the two versions alternate.",
+            "detail": "With one arm raised, only a small spot right beside the other, low hand is safe, within about 12 yalms of it. Crossed arms instead signal a point-blank attack, so leave the boss. A hit leaves a damage-over-time effect. The order is not fixed, so read every cast. An Enaero IV or Endeath IV from before goes off right after it. In one of the two patterns, lines from clouds at the back of the diamond go off right before it.",
             "cues": ["cleave", "donut"],
-            "castActionIds": [40443, 40445, 40447],
+            "castActionIds": [40443, 40444, 40445, 40446, 40447, 40448],
             "castBar": {
               "abilityName": "Blade of Darkness",
               "sourceIds": ["icy-veins", "bossmod"]
@@ -120,10 +132,29 @@
               "sourceIds": ["icy-veins", "console-wiki", "bossmod"]
             },
             "glance": {
-              "deadly": true,
               "see": "One hand hangs low, or both arms cross.",
-              "do": "Low hand: go to it. Crossed: get out.",
-              "say": "The side of her low hand is safe. When both arms cross in front of her, get away from her instead. The two take turns, so read her arms every time."
+              "do": "Low hand: right beside it. Crossed: out.",
+              "say": "With one arm up, only a small spot close to her low hand is safe. With both arms crossed, get away from her. A hit keeps hurting you for a while.",
+              "cases": [
+                {
+                  "casts": [40443, 40444],
+                  "see": "Her hand on your right hangs low.",
+                  "do": "Go right, close beside her low hand.",
+                  "say": "Right as you face her. Only the small spot near that hand is safe, and further out on the same side still gets hit."
+                },
+                {
+                  "casts": [40445, 40446],
+                  "see": "Her hand on your left hangs low.",
+                  "do": "Go left, close beside her low hand.",
+                  "say": "Left as you face her. Only the small spot near that hand is safe, and further out on the same side still gets hit."
+                },
+                {
+                  "casts": [40447, 40448],
+                  "see": "Both her arms cross in front of her.",
+                  "do": "Get far away from her.",
+                  "say": "She hits everything close to her. A hit keeps hurting you for a while."
+                }
+              ]
             }
           },
           {
@@ -133,9 +164,9 @@
             "mechanicName": "Deluge of Darkness",
             "command": "Move onto the unmarked floor before it resolves.",
             "see": "Orange floor sections appear during a raidwide cast",
-            "detail": "The orange sections disappear at the hit. The remaining floor is the only safe footing; being on a removed section drops you into the void. Mitigate and heal the raidwide and its damage-over-time effect.",
+            "detail": "The orange sections disappear at the hit. The remaining floor is the only safe footing; being on a removed section drops you into the void. Mitigate and heal the raidwide and its damage-over-time effect. On the tile floor in the middle, each tile holds one person: with two on it, or after about 44 seconds with one, it breaks. The last Deluge, with the long 12-second cast, is the enrage.",
             "cues": ["raidwide", "sequence"],
-            "castActionIds": [40509, 40449],
+            "castActionIds": [40509, 40449, 40533],
             "castBar": {
               "abilityName": "Deluge of Darkness",
               "sourceIds": ["icy-veins", "bossmod"]
@@ -156,7 +187,202 @@
                   "do": "Leave the orange floor, then heal.",
                   "say": "The orange parts disappear with the hit. Everyone takes damage, and it keeps ticking afterwards."
                 }
-              }
+              },
+              "cases": [
+                {
+                  "casts": [40509],
+                  "see": "The floor around a big diamond turns orange.",
+                  "do": "Get onto the diamond.",
+                  "say": "Everything around it disappears with the hit, and whoever stands there falls. Everyone takes damage, and it keeps ticking afterwards.",
+                  "roles": {
+                    "healer": {
+                      "do": "Get onto the diamond, then heal.",
+                      "say": "Everything around it disappears with the hit. Everyone takes damage, and it keeps ticking afterwards."
+                    }
+                  }
+                },
+                {
+                  "casts": [40449],
+                  "see": "Two platforms and a grid of tiles stay clear.",
+                  "do": "Go to your platform or your own tile.",
+                  "say": "A tile holds one person. With two on it, it breaks and you both fall. It also breaks after about 40 seconds, so step onto a fresh one when it warns you.",
+                  "roles": {
+                    "healer": {
+                      "do": "Take your place, then heal everyone.",
+                      "say": "A tile holds one person, or it breaks and you fall. It also breaks after about 40 seconds. The hit keeps ticking on everyone."
+                    }
+                  }
+                },
+                {
+                  "casts": [40533],
+                  "see": "She casts Deluge of Darkness for 12 seconds.",
+                  "do": "Finish her now.",
+                  "say": "This is the last one. When the cast ends, it kills everyone."
+                }
+              ]
+            }
+          },
+          {
+            "id": "swap-tanks-on-the-diamond",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Lightning Resistance Down",
+            "command": "Swap tanks at about five stacks.",
+            "see": "Her normal hits stack a debuff on the tank of each alliance",
+            "detail": "On the diamond she hits a tank of every alliance, and each hit leaves a stack that makes the next ones hurt more. The other tank of the alliance provokes at about five stacks. This goes on for the whole diamond phase, both times.",
+            "cues": ["tankbuster"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cactbot", "bossmod", "console-wiki"]
+            },
+            "glance": {
+              "see": "Lightning Resistance Down stacks on the tank.",
+              "do": "Swap with your other tank.",
+              "say": "Every normal hit on the diamond adds a stack, and the next ones hurt more. The other tank of the alliance provokes at about five.",
+              "job": "tank"
+            }
+          },
+          {
+            "id": "grim-embrace-step-through-the-hand",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Grim Embrace",
+            "command": "Aim the hand away, then step out as it appears.",
+            "see": "She holds a crystal and twelve players get tethered to her",
+            "detail": "She casts it twice, each time for half the raid. When the Deadly Embrace timer ends, a hand strikes 8 yalms in front of you or behind you, and the version you were tethered by decides which. Move when the hand appears, not before, because it comes where you stand and face. A hit gives a Doom that lasts about 5 seconds and can be cleansed.",
+            "cues": ["sequence"],
+            "castActionIds": [40505, 40506],
+            "castBar": {
+              "abilityName": "Grim Embrace",
+              "sourceIds": ["bossmod"]
+            },
+            "roleNotes": {
+              "healer": "Keep Esuna ready: the Doom from a hand lasts about 5 seconds."
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She ties you to her and you get a timer.",
+              "do": "Aim it away. Step out when it appears.",
+              "say": "At the end of the timer a hand strikes in front of you or behind you. Step to the other side. A hit gives you Doom, and it has to be cleansed fast.",
+              "roles": {
+                "healer": {
+                  "do": "Aim yours away, then cleanse Doom.",
+                  "say": "Whoever is hit by a hand gets a Doom of about 5 seconds. Esuna takes it off. Step out of your own hand as it appears."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [40505],
+                  "see": "Her hand is under the crystal and pulls it in.",
+                  "do": "If tied: step back when it ends.",
+                  "say": "At the end of your timer a hand strikes in front of you. Face the edge, away from the others, and step back as it appears. A hit means Doom."
+                },
+                {
+                  "casts": [40506],
+                  "see": "Her hand is in front of the crystal and pushes.",
+                  "do": "If tied: step forward when it ends.",
+                  "say": "At the end of your timer a hand strikes behind you. Keep your back to the edge, and step forward as it appears. A hit means Doom."
+                }
+              ]
+            }
+          },
+          {
+            "id": "flare-then-unholy-darkness",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Flare / Unholy Darkness",
+            "command": "Flare: far corner. Unholy Darkness: split and stack.",
+            "see": "One player in each alliance gets a flare marker, or the healers get stack markers",
+            "detail": "Flare hurts less the farther away you are, and a badly placed one can kill many. The three marked players take different corners of the diamond, everyone else stays together away from them. When Unholy Darkness follows, its stacks are on the healers and need four people each, so every alliance splits in two.",
+            "cues": ["proximity", "stack"],
+            "castActionIds": [40536, 41261],
+            "castBar": {
+              "abilityName": "Flare",
+              "alternateAbilityNames": ["Unholy Darkness"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "One of each alliance gets a flare marker.",
+              "do": "Marked? Run to your own far corner.",
+              "say": "It hurts less the farther away it is. A flare too close to the others can kill many of you. Unmarked, stay away from all three.",
+              "cases": [
+                {
+                  "casts": [40536],
+                  "see": "She casts Flare, and three of you get marked.",
+                  "do": "Marked? Run to your own far corner.",
+                  "say": "It hurts less the farther away it is. A flare too close to the others can kill many of you. Unmarked, stay away from all three."
+                },
+                {
+                  "casts": [41261],
+                  "see": "The healers get stack markers.",
+                  "do": "Stack in your group of four.",
+                  "say": "Every alliance splits in two, one group on each healer. Keep the two circles apart, or they hit you twice."
+                }
+              ]
+            }
+          },
+          {
+            "id": "death-or-aero-from-the-middle",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Death IV / Aero IV",
+            "command": "Death: far out, then in. Aero: close in, corner behind.",
+            "see": "She casts Death IV or Aero IV, and the middle of the diamond gets hit",
+            "detail": "Both come from the middle of the diamond. Death IV pulls you 15 yalms in, then hits a 6-yalm circle there and everything around it right after, so start near the west, east or south corner and step in once the circle has gone off. Aero IV pushes you 15 yalms out and hits an 8-yalm circle in the middle, so start just outside that circle with the west, east or south corner behind you. The north side is cut off: from its two corners the pull leaves you inside the circle, and the push throws you off. Early in a phase, clouds at the back of the diamond shoot lines across it at the same time. Arm's Length and Surecast stop the push and the pull, but may be needed more after the next Blade of Darkness.",
+            "cues": ["knockback", "push", "donut", "sequence"],
+            "castActionIds": [
+              40515, 40516, 40517, 40518, 40519, 40520, 40521, 40524, 40522, 40523, 40525, 40526
+            ],
+            "castBar": {
+              "abilityName": "Death IV",
+              "alternateAbilityNames": ["Aero IV"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She casts Death IV or Aero IV.",
+              "do": "Death: out, then in. Aero: near middle.",
+              "say": "Death pulls you in, then hits the middle first and the rest second. Aero throws you out, so have the west, east or south corner behind you.",
+              "cases": [
+                {
+                  "casts": [40515, 40516, 40517, 40518, 40519, 40520, 40521],
+                  "see": "She casts Death IV and pulls you to the middle.",
+                  "do": "Start far out. Step in after the circle.",
+                  "say": "Start at the west, east or south corner. From the north you land in the first circle. Step in right after it, the rest gets hit next. A hit means Doom.",
+                  "roles": {
+                    "healer": {
+                      "do": "Start far out. Step in after the circle.",
+                      "say": "Start at the west, east or south corner. From the north you land in the first circle. Cleanse whoever gets Doom, fast."
+                    }
+                  }
+                },
+                {
+                  "casts": [40524, 40522, 40523, 40525, 40526],
+                  "see": "She casts Aero IV and the middle blows up.",
+                  "do": "Stand near the middle, not in it.",
+                  "say": "It throws you 15 yalms. Have the west, east or south corner behind you, the north is too short and you fall off. The middle itself can kill you."
+                }
+              ]
             }
           },
           {
@@ -166,7 +392,7 @@
             "mechanicName": "Enaero IV / Endeath IV",
             "command": "Remember the stored push or pull for after Blade.",
             "see": "Enaero IV or Endeath IV is cast before the next Blade",
-            "detail": "Enaero stores Aero's knockback; Endeath stores Death's pull. The stored effect resolves without its own cast bar after Blade of Darkness, so choose the Blade safe spot with your landing or pull path already clear.",
+            "detail": "Enaero stores Aero's knockback; Endeath stores Death's pull. The stored effect goes off about 2 seconds after the next Blade of Darkness without its own cast bar on her. Enaero pushes 15 yalms away from the middle of the diamond. Endeath pulls 15 yalms towards it, hits a circle there, then everything around it. Either way, use the west, east or south corner, because the north side is too short. Arm's Length or Surecast stops the push or the pull.",
             "cues": ["knockback", "push"],
             "castActionIds": [40532, 40531],
             "castBar": {
@@ -183,21 +409,149 @@
             "glance": {
               "see": "She casts Enaero IV or Endeath IV.",
               "do": "Remember it for after the next Blade.",
-              "say": "Enaero pushes you away, Endeath pulls you in. It comes right after the next Blade of Darkness, without a cast bar, so leave yourself room to land.",
+              "say": "Enaero pushes you from the middle, Endeath pulls you in. It comes right after the next Blade of Darkness. Arm’s Length or Surecast stops either.",
               "cases": [
                 {
                   "casts": [40532],
                   "see": "She casts Enaero IV.",
                   "do": "You get pushed after the next Blade.",
-                  "say": "The push has no cast bar of its own. Pick a safe spot for the Blade that has floor behind it."
+                  "say": "It throws you 15 yalms from the middle. Have the west, east or south corner behind you, the north is too short. Arm’s Length or Surecast stops it."
                 },
                 {
                   "casts": [40531],
                   "see": "She casts Endeath IV.",
                   "do": "You get pulled in after the next Blade.",
-                  "say": "The pull has no cast bar of its own. Pick a safe spot for the Blade that has a clear way in."
+                  "say": "A circle hits the middle after the pull, then all around it. Start at the west, east or south corner, then step in. Arm’s Length or Surecast stops the pull."
                 }
               ]
+            }
+          },
+          {
+            "id": "break-look-away",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Break IV",
+            "command": "Look away from her and from both eyes.",
+            "see": "Two eyes appear at the edge of the diamond while she casts Break IV",
+            "detail": "She and the two eyes each turn to stone whoever looks at them when the cast ends. Face a part of the edge where none of the three is.",
+            "cues": ["sequence"],
+            "castActionIds": [40527, 40528, 40529, 40530],
+            "castBar": {
+              "abilityName": "Break IV",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Two eyes appear at the edge of the floor.",
+              "do": "Look away from her and both eyes.",
+              "say": "Whoever looks at one of the three when the cast ends turns to stone. Face an empty part of the edge."
+            }
+          },
+          {
+            "id": "rapid-sequence-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Rapid-sequence Particle Beam",
+            "command": "Stack with your alliance, tanks in front.",
+            "see": "She casts Rapid-sequence Particle Beam",
+            "detail": "One line per alliance hits four times, 2 seconds apart. The first two players it reaches take the most, so both tanks stand in front with cooldowns. Keep the three lines apart.",
+            "cues": ["line-stack", "sequence"],
+            "castActionIds": [40512],
+            "castBar": {
+              "abilityName": "Rapid-sequence Particle Beam",
+              "sourceIds": ["bossmod"]
+            },
+            "roleNotes": {
+              "tank": "Both tanks of the alliance stand in front with cooldowns."
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "She casts Rapid-sequence Particle Beam.",
+              "do": "Line up with your alliance.",
+              "say": "Each alliance shares its own line, and it hits four times. Stay behind your tanks and stay in until the fourth.",
+              "roles": {
+                "tank": {
+                  "do": "Stand at the front of your alliance.",
+                  "say": "The first two in the line take the hardest hits. It hits four times, so use cooldowns and don’t step out early."
+                },
+                "healer": {
+                  "do": "Line up, and heal between the hits.",
+                  "say": "Each alliance shares its own line. It hits four times, 2 seconds apart. Stay behind your tanks."
+                }
+              }
+            }
+          },
+          {
+            "id": "atomos-kill-on-the-ring",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Atomos",
+            "command": "Outer platforms: kill every Atomos quickly.",
+            "see": "Atomos appear on the outer ring",
+            "detail": "Each one ties itself to a player and drains them, and after a while it heals the boss. They come back several times. Ranged players on the platforms take them. A dead one leaves a puddle that teleports whoever steps in, so keep out of it.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cactbot", "bossmod", "console-wiki"]
+            },
+            "glance": {
+              "see": "Atomos appear on the outer ring.",
+              "do": "On a platform, kill it fast.",
+              "say": "It drains a player and later heals the boss. Keep out of the puddle it leaves, because that teleports you.",
+              "roles": {
+                "ranged": {
+                  "do": "On a platform, kill it first.",
+                  "say": "This is your job. It drains a player and later heals the boss. Keep out of the puddle it leaves, because that teleports you."
+                },
+                "caster": {
+                  "do": "On a platform, kill it first.",
+                  "say": "This is your job. It drains a player and later heals the boss. Keep out of the puddle it leaves, because that teleports you."
+                }
+              }
+            }
+          },
+          {
+            "id": "dark-dominion-leave-the-ring",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dark Dominion",
+            "command": "Off the outer ring before the cast ends.",
+            "see": "She casts Dark Dominion on the floor of platforms and tiles",
+            "detail": "It hits everyone hard, and about a second later the ring that joins the two platforms becomes deadly ground with a strong bleed. It becomes safe again some seconds after the towers or the Third Art of Darkness that follow.",
+            "cues": ["raidwide"],
+            "castActionIds": [40456],
+            "castBar": {
+              "abilityName": "Dark Dominion",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "She casts Dark Dominion.",
+              "do": "Get off the outer ring.",
+              "say": "A big hit on everyone. Then the ring around the platforms burns whoever stands on it, so stay on your platform or tile until it fades.",
+              "roles": {
+                "healer": {
+                  "do": "Get off the outer ring and heal up.",
+                  "say": "A big hit on everyone, and it keeps ticking. The ring around the platforms burns whoever stands on it until it fades."
+                }
+              }
             }
           },
           {
@@ -207,7 +561,7 @@
             "mechanicName": "Particle Concentration",
             "command": "Fill your assigned tower with its required count.",
             "see": "Towers appear across the platforms and center tiles",
-            "detail": "The center uses one- and two-player towers; the outer platforms use three-player towers. Follow the agreed PF priority when a one-player tower is not already on its owner's tile. An unfilled tower hits the whole raid.",
+            "detail": "The center uses one- and two-player towers; the outer platforms use three-player towers. Follow the agreed PF priority when a one-player tower is not already on its owner's tile. A tower without enough people hits the whole raid and leaves everyone with Vulnerability Up, so each further miss hurts more. If several will be missed, a tank Limit Break helps.",
             "cues": ["spread", "sequence"],
             "castActionIds": [40472],
             "castBar": {
@@ -223,7 +577,73 @@
             "glance": {
               "see": "Towers appear on the platforms and in the middle.",
               "do": "Stand in your tower.",
-              "say": "The outer towers take three people, the ones in the middle one or two. A tower without enough people hits the whole raid."
+              "say": "Three people in each outer tower, one or two in the middle ones. Each missed tower hits the whole raid, and everyone takes more damage after it."
+            }
+          },
+          {
+            "id": "third-art-three-hits-in-order",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "the Third Art of Darkness",
+            "command": "Remember the three glows and dodge them in order.",
+            "see": "A Stygian Shadow lights up one arm, both arms or its body, three times",
+            "detail": "Three hits follow 3 seconds apart, in the order of the glows. One glowing arm means that half of the platform gets hit. Both arms mean pairs, on the three players closest to the Shadow. A glowing body means a line at each of the six players, so spread around it. Two of the three are always half-platform hits.",
+            "cues": ["cleave", "spread", "stack", "sequence"],
+            "castActionIds": [40480, 40483],
+            "castBar": {
+              "abilityName": "the Third Art of Darkness",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "The Shadow lights up its arms or body three times.",
+              "do": "Remember all three. Dodge in that order.",
+              "say": "One arm: go to the other side. Both arms: stand in pairs. Its body: spread out around it. The hits come 3 seconds apart, so move right after each one."
+            }
+          },
+          {
+            "id": "ghastly-gloom-cross-or-donut",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ghastly Gloom",
+            "command": "Ring: go close. Cross: go to the corners.",
+            "see": "Clouds around her form a ring or a cross",
+            "detail": "The ring hits everything more than 21 yalms from her, so tile players step close to her and platform players hug the inner edge of their platform. The cross is 30 yalms wide and covers both platforms, so platform players go onto the outer ring and tile players onto the corner tiles, one to a tile. On the two outer tiles of a corner the outer half is safe, on the one between them only its outermost quarter. The next Ghastly Gloom can be the other shape.",
+            "cues": ["donut", "cleave"],
+            "castActionIds": [40457, 40458, 40459, 40460],
+            "castBar": {
+              "abilityName": "Ghastly Gloom",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Clouds around her form a ring or a cross.",
+              "do": "Ring: go close. Cross: to the corners.",
+              "say": "With the ring, only the floor near her is safe. With the cross, only the corners are, and both platforms get hit.",
+              "cases": [
+                {
+                  "casts": [40457, 40458],
+                  "see": "The clouds around her form a cross.",
+                  "do": "Go to the corners.",
+                  "say": "From a platform step onto the outer ring, towards a corner. On the tiles, one to a corner tile, on the outer half. On the middle one, only its far corner."
+                },
+                {
+                  "casts": [40459, 40460],
+                  "see": "The clouds around her form a ring.",
+                  "do": "Get close to her.",
+                  "say": "Only the floor near her is safe. On a platform, hug the inner edge. On the tiles, take one close to her, one person each."
+                }
+              ]
             }
           },
           {
@@ -286,13 +706,60 @@
             }
           },
           {
+            "id": "evil-seed-and-thorny-vine",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Evil Seed / Thorny Vine",
+            "command": "Seed: drop it, then get out. Vine: run until it snaps.",
+            "see": "Eight players get purple marks, and later the brambles tether to players",
+            "detail": "Evil Seed puts a 5-yalm circle where the marked players stand, and brambles stay there. Get out as soon as the circle appears. A tile under a bramble counts as taken, so stepping on it breaks it. Thorny Vine then ties each bramble to the player closest to it, and ties two pairs of tile players to each other. Run about 25 yalms apart to break a tether, along the outer ring or across the tiles.",
+            "cues": ["sequence"],
+            "castActionIds": [40490, 40491, 40492],
+            "castBar": {
+              "abilityName": "Evil Seed",
+              "alternateAbilityNames": ["Thorny Vine"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Eight of you get purple marks over your heads.",
+              "do": "Marked? Drop it at your spot and leave.",
+              "say": "Get out as soon as the circle appears, because brambles stay there. On the tiles they count as a person, so don’t step onto a tile that has them.",
+              "cases": [
+                {
+                  "casts": [40490],
+                  "see": "Eight of you get purple marks over your heads.",
+                  "do": "Marked? Drop it at your spot and leave.",
+                  "say": "Get out as soon as the circle appears, because brambles stay there. On the tiles they count as a person, so don’t step onto a tile that has them."
+                },
+                {
+                  "casts": [40491],
+                  "see": "Circles appear where the marked players stood.",
+                  "do": "Get out of the circles.",
+                  "say": "Brambles stay there afterwards. On the tiles they count as a person, so don’t step onto a tile that has them."
+                },
+                {
+                  "casts": [40492],
+                  "see": "The brambles reach for whoever is closest.",
+                  "do": "Tied? Run far away until it snaps.",
+                  "say": "Start close, then run about 25 yalms. On the tiles two of you can be tied to each other, so the others leave the way free."
+                }
+              ]
+            }
+          },
+          {
             "id": "particle-beam-spread-or-stack",
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Particle Beam",
             "command": "Diffusive-force: spread · Chaos-condensed: line stack",
-            "see": "The Particle Beam cast names its spread or line-stack pattern",
-            "detail": "Diffusive-force Particle Beam is the spread; Chaos-condensed Particle Beam is the group line stack. For the line stack, tanks take the front and mitigate the heavier closest hit. Use the PF's group positions rather than crossing the tile grid ad hoc.",
+            "see": "Dark orbs circle her for the spread, an orange glow for the line stack",
+            "detail": "“Begone with you!” and dark orbs mean Diffusive-force Particle Beam, the spread. “Darkest Darkness awaits!” and an orange glow mean Chaos-condensed Particle Beam, the group line stack. The name may not show in a cast bar. For the line stack, tanks take the front and mitigate the heavier closest hit. Use the PF's group positions rather than crossing the tile grid ad hoc.",
             "cues": ["spread", "line-stack"],
             "castActionIds": [40464, 40461],
             "castBar": {
@@ -310,19 +777,19 @@
               "sourceIds": ["icy-veins", "bossmod"]
             },
             "glance": {
-              "see": "She casts a Particle Beam.",
-              "do": "Diffusive: spread. Condensed: line up.",
-              "say": "The name says which one it is. Diffusive-force means spread out. Chaos-condensed means share it in a line with your group.",
+              "see": "Dark orbs circle her, or she glows orange.",
+              "do": "Dark orbs: spread. Orange: line up.",
+              "say": "“Begone with you!” means spread out. “Darkest Darkness awaits!” means share it in a line with your group, the tank in front.",
               "roles": {
                 "tank": {
-                  "do": "Diffusive: spread. Condensed: in front.",
+                  "do": "Dark orbs: spread. Orange: in front.",
                   "say": "In the line, whoever is closest takes the hardest hit. That is your place, with a cooldown up."
                 }
               },
               "cases": [
                 {
                   "casts": [40464],
-                  "see": "She casts Diffusive-force Particle Beam.",
+                  "see": "“Begone with you!” and dark orbs circle her.",
                   "do": "Spread out.",
                   "say": "Go to the spot your group gave you instead of running across the tiles.",
                   "scene": {
@@ -391,9 +858,9 @@
                 },
                 {
                   "casts": [40461],
-                  "see": "She casts Chaos-condensed Particle Beam.",
+                  "see": "“Darkest Darkness awaits!” and she glows orange.",
                   "do": "Line up with your group.",
-                  "say": "Share the hit in one line, with the tank in front.",
+                  "say": "Share the hit in one line, with the tank in front. On the tiles it is still one person per tile.",
                   "roles": {
                     "tank": {
                       "do": "Stand at the front of the line.",
@@ -446,15 +913,129 @@
             }
           },
           {
+            "id": "active-pivot-follow-the-beams",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Active-pivot Particle Beam",
+            "command": "Follow behind the beams as they turn.",
+            "see": "Arrows around her show which way two wide beams will turn",
+            "detail": "The two beams are 18 yalms wide and go out on opposite sides of her, first over the two platforms. They hit five times and turn a quarter circle in the direction of the arrows. Stand on the side they turn away from. Platform players dodge their Shadow's Phaser first and then go onto the outer ring; tile players move one to a tile.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [40467, 40469],
+            "castBar": {
+              "abilityName": "Active-pivot Particle Beam",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Arrows around her show which way she will turn.",
+              "do": "Go to the side they turn away from.",
+              "say": "Two wide beams hit both platforms first, then turn a quarter circle in five hits. Walk in behind them.",
+              "cases": [
+                {
+                  "casts": [40467],
+                  "see": "The arrows around her turn clockwise.",
+                  "do": "Stand counterclockwise of the beams.",
+                  "say": "Two wide beams hit both platforms first, then turn clockwise in five hits. From a platform step onto the outer ring, and don’t run ahead of them."
+                },
+                {
+                  "casts": [40469],
+                  "see": "The arrows around her turn counterclockwise.",
+                  "do": "Stand clockwise of the beams.",
+                  "say": "Two wide beams hit both platforms first, then turn counterclockwise in five hits. From a platform step onto the outer ring, and don’t run ahead of them."
+                }
+              ]
+            }
+          },
+          {
+            "id": "phaser-front-or-sides-first",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Core-lateral / Lateral-core Phaser",
+            "command": "The first word gets hit first. Then swap.",
+            "see": "The Stygian Shadow jumps to the outside of its platform and casts a Phaser",
+            "detail": "Core-lateral hits in front of the Shadow first, then its sides. Lateral-core hits the sides first, then the front. The second part comes 1.5 seconds after the first, so stand next to the line between the two and swap at once. Patch 7.16 corrected the two names, which were the wrong way round before.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [40495, 40496],
+            "castBar": {
+              "abilityName": "Core-lateral Phaser",
+              "alternateAbilityNames": ["Lateral-core Phaser"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "The Shadow jumps to the outside and casts a Phaser.",
+              "do": "Dodge the first hit, then swap.",
+              "say": "Core is the front, lateral is the sides. The first word gets hit first, and the other only 1.5 seconds later.",
+              "cases": [
+                {
+                  "casts": [40495],
+                  "see": "The Shadow casts Core-lateral Phaser.",
+                  "do": "Side first, then in front of it.",
+                  "say": "It hits the front first and the sides 1.5 seconds later. Stand just beside the middle and step in right after the first hit."
+                },
+                {
+                  "casts": [40496],
+                  "see": "The Shadow casts Lateral-core Phaser.",
+                  "do": "In front of it first, then to a side.",
+                  "say": "It hits the sides first and the front 1.5 seconds later. Step out to a side right after the first hit."
+                }
+              ]
+            }
+          },
+          {
+            "id": "excruciate-away-from-the-group",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Excruciate",
+            "command": "Platform tank: cooldown, and away from the others.",
+            "see": "The Stygian Shadow marks its tank and casts Excruciate",
+            "detail": "A hard hit on the tank of each Stygian Shadow that also hits everyone within 4 yalms. It comes right after the beams have turned.",
+            "cues": ["tankbuster"],
+            "castActionIds": [40502],
+            "castBar": {
+              "abilityName": "Excruciate",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "A Stygian Shadow casts Excruciate at its tank.",
+              "do": "Keep away from that tank.",
+              "say": "The hit also lands on everyone within 4 yalms of the tank.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Use a cooldown, away from the others.",
+                  "say": "If you hold a Stygian Shadow, this one is for you, and it also hits everyone within 4 yalms of you."
+                }
+              }
+            }
+          },
+          {
             "id": "looming-chaos-provoke",
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Looming Chaos",
-            "command": "Return to your PF spot; tanks provoke after the swap.",
+            "command": "Stand at your swap spot; tanks provoke after the swap.",
             "see": "Paired tethers appear during Looming Chaos",
-            "detail": "The tethered pairs exchange positions according to the pre-agreed layout. The swap resets aggro, so tanks must immediately establish control of the boss and their Stygian Shadow before autos run loose.",
+            "detail": "It hits everyone, and the tethered pairs exchange places, which can put you on the other part of the floor. Stand where the agreed layout wants you before the cast ends, then take over the jobs of the place you land in. The swap resets aggro, so tanks must immediately take the boss when they land on the tiles, or the Stygian Shadow when they land on a platform, before autos run loose.",
             "cues": ["sequence", "tankbuster"],
-            "castActionIds": [41674],
+            "castActionIds": [41674, 41673],
             "castBar": {
               "abilityName": "Looming Chaos",
               "sourceIds": ["icy-veins", "bossmod"]
@@ -470,14 +1051,40 @@
             },
             "glance": {
               "see": "Tethers join people in pairs.",
-              "do": "Go back to your agreed spot.",
-              "say": "Each pair swaps places, and the enemies forget who they were hitting.",
+              "do": "Stand on your agreed swap spot.",
+              "say": "Everyone gets hit and each pair trades places. You can land on the other part of the floor, and then you take over the jobs there.",
               "roles": {
                 "tank": {
                   "do": "Provoke the moment you’ve swapped.",
-                  "say": "The enemies forget who they were hitting. Take back the boss and your Stygian Shadow before they pick someone else."
+                  "say": "The enemies forget who they were hitting. On the tiles take the boss, on a platform take the Stygian Shadow, before they pick someone else."
                 }
               }
+            }
+          },
+          {
+            "id": "feint-particle-beam-run",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Feint Particle Beam",
+            "command": "Marked: run and keep running. Others: make way.",
+            "see": "One player in each corner of the tiles gets a marker",
+            "detail": "Small circles chase each marked player about 18 times, less than half a second apart. Start running as soon as you are marked and don't stop. Most groups run clockwise around the tiles, while everyone else tucks into the corners, one to a tile.",
+            "cues": ["sequence"],
+            "castActionIds": [40477, 40478],
+            "castBar": {
+              "abilityName": "Feint Particle Beam",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "One of you in each corner of the tiles is marked.",
+              "do": "Marked? Run, and don’t stop.",
+              "say": "Circles chase you for several seconds. Most groups run clockwise around the tiles. If it isn’t you, tuck into the corner and leave the way free."
             }
           },
           {
@@ -487,9 +1094,9 @@
             "mechanicName": "Stygian Shadow: Flood of Darkness",
             "command": "Interrupt your Shadow's Flood of Darkness.",
             "see": "A Stygian Shadow begins casting Flood of Darkness",
-            "detail": "This add cast is interruptible and damages the raid if allowed through. Coordinate the interrupt on each outer platform; it is not a Cloud of Darkness arena-transition cast.",
+            "detail": "This add cast is interruptible and damages the raid if allowed through. Coordinate the interrupt on each outer platform. The Cloud of Darkness has a cast of the same name that nobody can interrupt: it hits everyone and brings the whole floor back at the end of a phase.",
             "cues": ["raidwide"],
-            "castActionIds": [40503],
+            "castActionIds": [40503, 40510, 40455],
             "castBar": {
               "abilityName": "Flood of Darkness",
               "sourceIds": ["icy-veins", "bossmod"]
@@ -512,7 +1119,33 @@
                   "do": "Use Interject on your Shadow.",
                   "say": "If the cast finishes, it hurts the whole raid. Call for help if Interject isn’t ready."
                 }
-              }
+              },
+              "cases": [
+                {
+                  "casts": [40503],
+                  "see": "A Stygian Shadow casts Flood of Darkness.",
+                  "do": "Interrupt it.",
+                  "say": "If the cast finishes, it hurts the whole raid. Each outer platform stops its own.",
+                  "roles": {
+                    "tank": {
+                      "do": "Use Interject on your Shadow.",
+                      "say": "If the cast finishes, it hurts the whole raid. Call for help if Interject isn’t ready."
+                    }
+                  }
+                },
+                {
+                  "casts": [40510, 40455],
+                  "see": "The Cloud herself casts Flood of Darkness.",
+                  "do": "Heal up.",
+                  "say": "A big hit on everyone that nobody can interrupt. The whole floor comes back with it, and the next Deluge follows.",
+                  "roles": {
+                    "tank": {
+                      "do": "Use a cooldown for the party.",
+                      "say": "A big hit on everyone, and Interject does nothing here. The whole floor comes back with it."
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -531,18 +1164,19 @@
       {
         "id": "console-wiki",
         "title": "The Cloud of Darkness (Chaotic)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Cloud_of_Darkness_(Chaotic)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Cloud_of_Darkness_%28Chaotic%29?oldid=1536657",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1536657"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Cloud of Darkness (Chaotic)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Dawntrail/Chaotic/Ch01CloudOfDarkness",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Chaotic/Ch01CloudOfDarkness/Ch01CloudOfDarkness.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -552,6 +1186,44 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Cloud of Darkness (Chaotic)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/alliance/cloud_of_darkness_chaotic.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "wtfdig",
+        "title": "WTFDIG: The Cloud of Darkness (Chaotic)",
+        "url": "https://github.com/mczub/wtfdig/tree/b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "kind": "code",
+        "revision": "b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "materiaraiding-pages",
+        "title": "materiaraiding.pages.dev: The Cloud of Darkness (Chaotic)",
+        "url": "https://materiaraiding.pages.dev/chaotic/cod",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: The Cloud of Darkness (Chaotic)",
+        "url": "https://game8.jp/ff14/641317",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "mmogah",
+        "title": "mmogah.com: The Cloud of Darkness (Chaotic)",
+        "url": "https://www.mmogah.com/news/ffxiv/a-guide-to-ffxiv-cloud-of-darkness-chaotic-alliance-raid",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

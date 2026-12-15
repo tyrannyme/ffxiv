@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -132,7 +133,7 @@
             "mechanicName": "Titan's Heart",
             "command": "Target the Heart. Break Gaols, then resume.",
             "see": "Titan becomes untargetable and his Heart appears",
-            "detail": "Destroy the Heart before Earthen Fury or the party wipes. If someone is trapped, free them first and return to the Heart immediately.",
+            "detail": "Destroy the Heart before Earthen Fury or the party wipes. If someone is trapped, free them first and return to the Heart immediately. Titan still uses Landslide and Weight of the Land meanwhile.",
             "cues": ["adds", "raidwide"],
             "castActionIds": [1366],
             "trust": {
@@ -143,7 +144,7 @@
             },
             "glance": {
               "deadly": true,
-              "see": "Titan is gone and his Heart appears.",
+              "see": "You can’t target Titan, and his Heart appears.",
               "do": "Kill the Heart.",
               "say": "If it is still alive when Earthen Fury goes off, everyone dies. When someone is stuck in a rock, free them first and go straight back to the Heart."
             }
@@ -350,10 +351,10 @@
       {
         "id": "cgwiki",
         "title": "The Navel (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Navel_(Hard)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Navel_%28Hard%29?oldid=1586618",
         "kind": "wiki",
-        "revision": "oldid 1439385",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1586618",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -361,16 +362,25 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-navel-hard",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Navel (Hard)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Trial/T07TitanH/T07TitanH.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Trial/T13TitanH/T13TitanH.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Navel (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/trial/titan-hm.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

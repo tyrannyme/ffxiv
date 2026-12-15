@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -199,7 +200,7 @@
             "mechanicName": "Liquefy → Repel",
             "command": "Dodge center, then sides · Center for Repel.",
             "see": "Dark floor lanes alternate before the Repel cast",
-            "detail": "The fixed loop is center Liquefy, side Liquefy, center, side, then Repel. Stand on the narrow centerline for Repel so the push sends you straight back instead of off an edge.",
+            "detail": "The fixed loop is center Liquefy, side Liquefy, center, side, then Repel. Stand on the narrow centerline for Repel so the push sends you straight back instead of off an edge. It pushes 20 yalms, and after the second one a dark pool covers the far end, so stand close to the wall too.",
             "cues": ["lane", "knockback"],
             "castActionIds": [1045, 1046, 1047],
             "castBar": {
@@ -331,8 +332,8 @@
                 {
                   "casts": [1047],
                   "see": "The wall casts Repel.",
-                  "do": "Stay in the middle.",
-                  "say": "It pushes you straight back. From the side you go off the edge.",
+                  "do": "Middle, and close to the wall.",
+                  "say": "It pushes you 20 yalms straight back. From the side you go off the edge. After the second one there is a dark pool at the far end, so start close.",
                   "scene": {
                     "floor": "hall",
                     "safe": [
@@ -418,7 +419,7 @@
             "mechanicName": "Imminent Catastrophe",
             "command": "Hide behind an intact statue before it resolves.",
             "see": "Anantaboga casts as a large red-purple orb forms in the center",
-            "detail": "Break line of sight to the center orb with any remaining statue. One statue wakes as a Dark Helot afterward; kill it, then keep the surviving statues available as cover.",
+            "detail": "Break line of sight to the center orb with any remaining statue. One statue wakes as a Dark Helot after each cast; kill it. There are four statues, so after the fourth there is no cover left.",
             "cues": ["raidwide", "adds"],
             "castActionIds": [1074],
             "castBar": {
@@ -435,7 +436,7 @@
               "deadly": true,
               "see": "A big red and purple orb grows in the middle.",
               "do": "Hide behind a statue.",
-              "say": "Keep a statue that isn’t broken between you and the orb. One statue wakes up afterwards: kill it, and leave the others standing for next time.",
+              "say": "Keep a statue that isn’t broken between you and the orb. One statue wakes up after each blast: kill it. After the fourth there is nowhere left to hide.",
               "scene": {
                 "floor": "open",
                 "danger": [
@@ -488,7 +489,7 @@
             "placement": "support",
             "mechanicName": "Plague Dance",
             "command": "Tethered player: drop the orb away from everyone.",
-            "see": "A purple tether connects Anantaboga to one non-tank player",
+            "see": "A purple tether connects Anantaboga to one player",
             "detail": "Run away from the party and every intact statue until the Dark Nova drops, then leave its persistent damage zone. Placing it beside cover can make the next Catastrophe unsafe.",
             "cues": ["spread"],
             "trust": {
@@ -503,8 +504,8 @@
               "say": "Run from the party and from every statue until the orb drops, then leave it behind. It stays on the floor, and next to a statue it spoils your hiding place.",
               "roles": {
                 "tank": {
-                  "do": "Leave the tied player room.",
-                  "say": "It never goes to a tank. The tied player has to drop an orb far from the party and from every statue."
+                  "do": "Not you? Leave the tied player room.",
+                  "say": "The tied player has to drop an orb far from the party and from every statue. Don’t take the boss near it, because the orb keeps hurting whoever is close."
                 }
               }
             }
@@ -549,10 +550,10 @@
       {
         "id": "cgwiki",
         "title": "Amdapor Keep",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Amdapor_Keep?oldid=1485571",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Amdapor_Keep?oldid=1586612",
         "kind": "wiki",
-        "revision": "oldid 1485571",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1586612",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "raven",
@@ -560,7 +561,7 @@
         "url": "https://ravensreminders.com/tldrguide/amdapor-keep/",
         "kind": "article",
         "author": "Raven's Reminders",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
@@ -568,7 +569,7 @@
         "url": "https://www.ffxivinfo.com/dungeons/amdapor-keep",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxivguild",
@@ -577,7 +578,7 @@
         "kind": "article",
         "author": "Mahiko San",
         "revision": "2018-04-12",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "lodestone-trash",
@@ -586,7 +587,7 @@
         "kind": "community",
         "author": "Soma Jan",
         "revision": "2013-09-21",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "official-forum",
@@ -599,12 +600,28 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Amdapor Keep modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D16Amdapor",
+        "title": "BossMod: Amdapor Keep",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D16Amdapor",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Amdapor Keep",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/amdapor_keep.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "forum-square-enix",
+        "title": "forum.square-enix.com: Amdapor Keep",
+        "url": "https://forum.square-enix.com/ffxiv/threads/100075",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
