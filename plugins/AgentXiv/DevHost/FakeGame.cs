@@ -103,6 +103,14 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
         return Task.FromResult<JsonObject?>(answer);
     }
 
+    public Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct) => Task.FromResult<Belongings?>(new(
+        21, [.. Enumerable.Range(0, 13).Where(slot => slot is not 1 and not 5).Select(slot => new WornItem(slot, slot == 0 ? "Skyruin Axe" : "Quetzalli Gear of Fending", 710))],
+        // 21 is Warrior and 1 is gil. Of everything else they have a little.
+        items.ToDictionary(item => item, item => item == 1 ? 1_842_300L : item % 50)));
+
+    public Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct) => Task.FromResult(
+        files.Zones.Find(zone) is not { } place ? "The game has no zone with that name." : x >= 1 && y >= 1 && x <= place.Size && y <= place.Size ? null : "That is not on the map.");
+
     private JsonObject[] Bosses => [.. new RaidGuides().Find(duty)!["sections"]!.AsArray().Where(section => (string)section!["kind"]! == "boss").Select(section => section!.AsObject())];
     private int Step => (int)(run.Elapsed / StepTime);
 

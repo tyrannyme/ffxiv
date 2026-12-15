@@ -60,6 +60,21 @@ public sealed class TeleportButtonTests : IDisposable
         Assert.Empty(game.Asked);
     }
 
+    [Fact]
+    public async Task Only_our_page_can_set_the_flag()
+    {
+        const string spot = """{"zone":"Moon Harbor","x":10.2,"y":11.3}""";
+        using (var refused = await PostAsync("/api/flag", "https://example.com", spot))
+            Assert.Equal(HttpStatusCode.Forbidden, refused.StatusCode);
+        Assert.Empty(game.Asked);
+
+        using var set = await PostAsync("/api/flag", app.Address.TrimEnd('/'), spot);
+        Assert.Equal("""{"set":true}""", await set.Content.ReadAsStringAsync());
+        using var nowhere = await PostAsync("/api/flag", app.Address.TrimEnd('/'), """{"zone":"Moon Harbor","x":"here"}""");
+        Assert.Contains("problem", await nowhere.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        Assert.Single(game.Asked);
+    }
+
     [Theory]
     [InlineData("/teleport/4")]
     [InlineData("/api/teleport/Limsa")]
@@ -70,9 +85,9 @@ public sealed class TeleportButtonTests : IDisposable
         Assert.Empty(game.Asked);
     }
 
-    private async Task<HttpResponseMessage> PostAsync(string path, string? origin)
+    private async Task<HttpResponseMessage> PostAsync(string path, string? origin, string? body = null)
     {
-        using var request = new HttpRequestMessage(HttpMethod.Post, path);
+        using var request = new HttpRequestMessage(HttpMethod.Post, path) { Content = body is null ? null : new StringContent(body) };
         if (origin is not null)
             request.Headers.Add("Origin", origin);
         return await http.SendAsync(request);
@@ -95,6 +110,14 @@ public sealed class TeleportButtonTests : IDisposable
         {
             Asked.Add((aetheryte, go));
             return Task.FromResult<JsonObject?>(new JsonObject { ["name"] = "Harbor Gate", ["gil"] = 400 });
+        }
+
+        public Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct) => Task.FromResult<Belongings?>(null);
+
+        public Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct)
+        {
+            Asked.Add((0, true));
+            return Task.FromResult<string?>(zone == "Moon Harbor" ? null : "No such zone.");
         }
 
         public Task<JsonObject?> GetRaidModeAsync(CancellationToken ct) => Task.FromResult<JsonObject?>(null);

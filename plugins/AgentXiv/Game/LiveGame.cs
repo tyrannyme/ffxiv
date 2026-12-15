@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
@@ -189,6 +190,19 @@ public sealed class LiveGame : ILiveGame, IDisposable
 
     public Task<JsonObject?> TeleportAsync(uint aetheryte, bool go, CancellationToken ct) =>
         RunAsync(() => !playerState.IsLoaded ? null : go ? teleport.Teleport(aetheryte) : teleport.Describe(aetheryte), ct);
+
+    public Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct) => RunAsync(
+        () => !playerState.IsLoaded ? null : new Belongings(
+            State.GetPlayer().ClassJob.Id,
+            [.. State.GetEquipment().Slots.Select(slot => new WornItem(slot.SlotIndex, slot.ItemName ?? "", slot.ItemLevel))],
+            items.ToDictionary(item => item, BelongingsReader.Count)),
+        ct);
+
+    public async Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct)
+    {
+        var result = await RunAsync(() => Actions.SetMapFlagAt(zone, x, y, openMap: true), ct).ConfigureAwait(false);
+        return result.Ok ? null : result.Text;
+    }
 
     public Task<JsonObject?> GetDutyUnlocksAsync(IReadOnlyList<uint> duties, CancellationToken ct) => RunAsync(
         () => playerState.IsLoaded

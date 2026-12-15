@@ -16,8 +16,12 @@ public sealed record ItemMatch(uint Id, string Name, uint Icon, string Category,
 /// <param name="Role">tank, healer, melee, ranged, caster, crafter or gatherer.</param>
 public sealed record JobMatch(uint Id, string Short, string Name, string Role);
 
+/// <param name="Slots">Where it can be worn, as places in the game's list of worn gear.</param>
+/// <param name="Jobs">The number of every class and job that can wear it.</param>
+public sealed record GearMatch(IReadOnlyList<int> Slots, IReadOnlySet<uint> Jobs);
+
 /// <summary>What the game calls things. Markets are the worlds, data centers and regions with a market board to compare.</summary>
-public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null);
+public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null, IReadOnlyDictionary<uint, GearMatch>? Gear = null);
 
 /// <summary>Reads the player's own copy of the game: its tables and its pictures.</summary>
 public sealed class GameFiles(GameData data, GameNames? madeUp = null)
@@ -155,6 +159,20 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
     /// <summary>The picture Duty Finder shows, by the duty's ContentFinderCondition number.</summary>
     public byte[]? GetDutyPicture(uint dutyId) =>
         data.GetExcelSheet<ContentFinderCondition>()!.GetRowOrDefault(dutyId) is { Image: > 0 } duty ? GetIcon(duty.Image) : null;
+
+    /// <summary>Where an item is worn and by whom, or null when nobody wears it.</summary>
+    public GearMatch? FindGear(uint itemId)
+    {
+        if (madeUp is not null)
+            return madeUp.Gear?.GetValueOrDefault(itemId);
+        if (data.GetExcelSheet<Item>()!.GetRowOrDefault(itemId) is not { EquipSlotCategory: { RowId: > 0, ValueNullable: { } slot }, ClassJobCategory.ValueNullable: { } category })
+            return null;
+        // 5 was the waist.
+        sbyte[] slots = [slot.MainHand, slot.OffHand, slot.Head, slot.Body, slot.Gloves, 0, slot.Legs, slot.Feet, slot.Ears, slot.Neck, slot.Wrists, slot.FingerR, slot.FingerL];
+        // The sheet has a column for each job, named after its three letters.
+        var wearers = jobs.Value.Where(job => typeof(ClassJobCategory).GetProperty(job.Short)?.GetValue(category) is true).Select(job => job.Id);
+        return new GearMatch([.. Enumerable.Range(0, slots.Length).Where(index => slots[index] == 1)], wearers.ToHashSet());
+    }
 
     /// <summary>The map of the zone with this name, and how many map coordinates it is wide and high, starting at 1.</summary>
     public (uint Id, double Size)? FindMap(string zone)

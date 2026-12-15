@@ -71,6 +71,7 @@ public sealed class App : IDisposable
     private readonly SignIn signIn;
     private readonly Agent agent;
     private readonly RaidGuides guides;
+    private readonly ItemCards cards;
     private readonly PlayerClock clock = new();
     private readonly Moment moment;
     private readonly Portraits portraits;
@@ -84,6 +85,7 @@ public sealed class App : IDisposable
         webRoot = Path.GetFullPath(options.WebRoot) + Path.DirectorySeparatorChar;
         store = new CredentialStore(options.DataFolder, options.Protector);
         guides = new RaidGuides(options.Files.FightNames, Path.Combine(options.DataFolder, "guides"));
+        cards = new ItemCards(options.Files, http, options.Game);
         signIn = new SignIn(http, store, options.OpenAi);
         agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, clock, options.Game));
         portraits = new Portraits(http, Path.Combine(options.DataFolder, "portraits"));
@@ -202,6 +204,34 @@ public sealed class App : IDisposable
         if (request.Path.StartsWith("/api/chats/", StringComparison.Ordinal))
         {
             await ChangeChatAsync(request, response, ct).ConfigureAwait(false);
+            return;
+        }
+
+        if (request.Method == "GET" && request.Path.Split('/') is ["", "api", "item", var wanted] && uint.TryParse(wanted, NumberStyles.None, CultureInfo.InvariantCulture, out var item))
+        {
+            await response.JsonAsync(200, await cards.DescribeAsync(item, ct).ConfigureAwait(false)).ConfigureAwait(false);
+            return;
+        }
+
+        if (request.Method == "POST" && request.Path == "/api/flag")
+        {
+            // Like the teleport button: only a press on our own page gets here.
+            var spot = request.Json();
+            string? problem = "Your game isn't ready for this.";
+            try
+            {
+                if (options.Game is { } game)
+                    problem = await game.SetFlagAsync(spot.Need("zone"), spot.NeedNumber("x"), spot.NeedNumber("y"), ct).ConfigureAwait(false);
+            }
+            catch (TimeoutException)
+            {
+            }
+            catch (ArgumentException)
+            {
+                problem = "That isn't a place on a map.";
+            }
+
+            await response.JsonAsync(200, problem is null ? new JsonObject { ["set"] = true } : new JsonObject { ["problem"] = problem }).ConfigureAwait(false);
             return;
         }
 

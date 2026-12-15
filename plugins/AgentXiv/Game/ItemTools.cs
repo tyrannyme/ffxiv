@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Net.Http;
 using System.Text.Json.Nodes;
+using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 
@@ -30,10 +31,11 @@ public sealed class ItemTools(GameFiles files, HttpClient http)
             Schema.Object(Schema.Text("item", "The exact name or the ID, from search_items or the game.").Required()),
             (arguments, ct) => AnswerAsync(arguments, async item =>
             {
-                var page = await Sites.ReadAsync(http, $"https://www.garlandtools.org/db/doc/item/en/3/{item.Id}.json", ct).ConfigureAwait(false) as JsonObject;
-                return page is null
-                    ? Problem($"Garland Tools doesn't know {item.Name}.")
-                    : DescribeSources(page, item, files);
+                if (await ReadSourcesAsync(http, item, files, ct).ConfigureAwait(false) is not { } sources)
+                    return Problem($"Garland Tools doesn't know {item.Name}.");
+                // As a link in an answer this becomes a card.
+                sources["card"] = $"/item/{item.Id}";
+                return sources;
             })),
 
         new Tool("game", "get_market_prices",
@@ -59,6 +61,11 @@ public sealed class ItemTools(GameFiles files, HttpClient http)
                     : DescribePrices(page, item, market, DateTimeOffset.UtcNow);
             })),
     ];
+
+    /// <summary>How to get an item, or null when Garland Tools doesn't know it.</summary>
+    internal static async Task<JsonObject?> ReadSourcesAsync(HttpClient http, ItemMatch item, GameFiles files, CancellationToken ct) =>
+        await Sites.ReadAsync(http, $"https://www.garlandtools.org/db/doc/item/en/3/{item.Id}.json", ct).ConfigureAwait(false) is JsonObject page
+            ? DescribeSources(page, item, files) : null;
 
     private async Task<ToolResult> AnswerAsync(JsonObject arguments, Func<ItemMatch, Task<JsonObject>> describe)
     {
@@ -94,16 +101,23 @@ public sealed class ItemTools(GameFiles files, HttpClient http)
         if (List(entry["vendors"]).Count > 0 && Number(entry["price"]) is { } price)
             answer["soldForGil"] = new JsonObject { ["price"] = price, ["by"] = Pick("vendors", "npc", Person) };
 
-        Add("exchanges", List(entry["tradeShops"]).OfType<JsonObject>().SelectMany(shop => List(shop["listings"])
-            .OfType<JsonObject>()
-            .Where(offer => List(offer["item"]).OfType<JsonObject>().Any(gives => $"{gives["id"]}" == $"{item.Id}"))
-            .Select(offer => (JsonNode?)new JsonObject
-            {
-                ["shop"] = Copy(shop["shop"]),
-                ["gives"] = Amounts(offer["item"]),
-                ["costs"] = Amounts(offer["currency"]),
-                ["by"] = People(shop["npcs"], Person),
-            })));
+        // Shops the game no longer uses are filled with potions for 999 scrips. They have no seller, but neither have some real
+        // ones, so only what is also sold for gil is left out.
+        var isSold = answer.ContainsKey("soldForGil");
+        Add("exchanges", List(entry["tradeShops"]).OfType<JsonObject>()
+            .Where(shop => !isSold || List(shop["npcs"]).Count > 0)
+            .OrderBy(shop => List(shop["npcs"]).Count > 0 ? 0 : 1)
+            .SelectMany(shop => List(shop["listings"])
+                .OfType<JsonObject>()
+                .Where(offer => List(offer["item"]).OfType<JsonObject>().Any(gives => $"{gives["id"]}" == $"{item.Id}"))
+                .Select(offer => new JsonObject
+                {
+                    ["shop"] = Copy(shop["shop"]),
+                    ["gives"] = Amounts(offer["item"]),
+                    ["costs"] = Amounts(offer["currency"]),
+                    ["by"] = People(shop["npcs"], Person),
+                }))
+            .DistinctBy(offer => $"{offer["gives"]?.ToJsonString()}{offer["costs"]?.ToJsonString()}{offer["by"]?.ToJsonString()}"));
 
         Add("recipes", List(entry["craft"]).OfType<JsonObject>().Select(recipe => (JsonNode?)Tidy(new JsonObject
         {

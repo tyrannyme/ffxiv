@@ -20,7 +20,8 @@ internal static class MadeUpGame
         ["Moonworld", "North-America"],
         [new JobMatch(200, "MKN", "Moon Knight", "tank")],
         Zones: [new Zone(1, 2, "Moon Harbor", 0, 0, 100, [new ZoneAetheryte(3, "Old Pier", 30, 30), new ZoneAetheryte(4, "Harbor Gate", 12, 12)])],
-        FightNames: new Names()));
+        FightNames: new Names(),
+        Gear: new Dictionary<uint, GearMatch> { [100] = new([11, 12], new HashSet<uint> { 200 }) }));
 
     private sealed class Names : IFightNames
     {
@@ -65,6 +66,24 @@ public sealed class ItemToolTests
         Assert.Equal("""[{"name":"Moon Plank","amount":3}]""", recipe["ingredients"]!.ToJsonString());
         Assert.Null(sources["soldForGil"]);
         Assert.Null(sources["problem"]);
+    }
+
+    [Theory]
+    [InlineData("[5]", "[\"Nut Exchange\"]")]
+    [InlineData("[]", "[\"Nut Exchange\",\"Empty shelf\"]")]
+    public void Leaves_out_shops_without_a_seller_for_what_gil_buys(string vendors, string shops)
+    {
+        var page = JsonNode.Parse($$"""
+            { "item": { "price": 20, "vendors": {{vendors}}, "tradeShops": [
+                { "shop": "Empty shelf", "npcs": [], "listings": [{ "item": [{ "id": "100", "amount": 1 }], "currency": [{ "id": "101", "amount": 999 }] }] },
+                { "shop": "Empty shelf 2", "npcs": [], "listings": [{ "item": [{ "id": "100", "amount": 1 }], "currency": [{ "id": "101", "amount": 999 }] }] },
+                { "shop": "Nut Exchange", "npcs": [5], "listings": [{ "item": [{ "id": "100", "amount": 1 }], "currency": [{ "id": "101", "amount": 300 }] }] }] },
+              "partials": [{ "type": "npc", "id": "5", "obj": { "i": 5, "n": "Mona", "l": 7, "a": 8, "c": ["13.9", 13.49] } }] }
+            """)!.AsObject();
+
+        var found = ItemTools.DescribeSources(page, Chair, MadeUpGame.Files)["exchanges"]!.AsArray();
+
+        Assert.Equal(shops, new JsonArray([.. found.Select(one => one!["shop"]!.DeepClone())]).ToJsonString());
     }
 
     [Fact]
