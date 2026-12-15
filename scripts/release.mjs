@@ -47,6 +47,8 @@ const steps = {
     for (const needed of [`${plugin}.dll`, `${plugin}.json`, "LICENSE", "THIRD_PARTY_NOTICES.md"])
       if (!files.includes(needed)) throw new Error(`${needed} is missing.`);
     const manifest = JSON.parse(run("unzip", ["-p", zip, `${plugin}.json`]));
+    if (manifest.InternalName !== plugin || manifest.AssemblyVersion !== `${version}.0`)
+      throw new Error(`The download has ${manifest.InternalName} ${manifest.AssemblyVersion}.`);
     for (const [link, url] of Object.entries(manifestLinks(plugin)))
       if (manifest[link] !== url)
         throw new Error(`${plugin}.json has ${link} ${manifest[link]}, not ${url}.`);

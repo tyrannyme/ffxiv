@@ -47,7 +47,7 @@ public sealed class TrustTests : IDisposable
         // The real tools and the real code behind them, with a recorder in place of every Dalamud service.
         var constructor = typeof(LiveGame).GetConstructors().Single();
         game = (LiveGame)constructor.Invoke([.. constructor.GetParameters().Select(service => Recorder.Create(service.ParameterType, this))]);
-        tools = AgentTools.Create(MadeUpGame.Files, new HttpClient(sites), game);
+        tools = AgentTools.Create(MadeUpGame.Files, new RaidGuides(), new HttpClient(sites), game);
     }
 
     public void Dispose()

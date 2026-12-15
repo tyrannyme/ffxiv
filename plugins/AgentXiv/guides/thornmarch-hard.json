@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "duty": {
+    "schemaVersion": 1,
+    "id": "cfc:66",
+    "cfcId": 66,
+    "bannerImageId": 112031,
+    "territoryIds": [1067],
+    "name": "Thornmarch (Hard)",
+    "expansion": "A Realm Reborn",
+    "contentType": "trial",
+    "difficulty": "hard",
+    "level": 50,
+    "itemLevel": 54
+  },
+  "guide": {
+    "schemaVersion": 3,
+    "id": "thornmarch-hard-en-generated-1",
+    "dutyId": "cfc:66",
+    "locale": "en",
+    "variant": "duty-finder",
+    "origin": "generated",
+    "reviewState": "unreviewed",
+    "createdAt": "2026-08-09T00:00:00.000Z",
+    "tracking": {
+      "mode": "single-boss"
+    },
+    "sections": [
+      {
+        "id": "mogglesguard-and-king",
+        "order": 10,
+        "kind": "boss",
+        "name": "Mogglesguard → Good King Moggle Mog XII",
+        "bossNameId": 725,
+        "watch": {
+          "enterWhen": [
+            {
+              "type": "target",
+              "names": ["Good King Moggle Mog XII"],
+              "nameIds": [725, 2752]
+            }
+          ]
+        },
+        "cards": [
+          {
+            "id": "pom-meteor-soak-every-circle",
+            "type": "lead",
+            "placement": "lead",
+            "mechanicName": "Pom Meteor",
+            "command": "Put one player in every meteor circle.",
+            "see": "Four red circles appear as moogle heads fall toward them",
+            "detail": "Soak every circle in the guard phase and again during the King's third decree; an unsoaked head causes raid damage. The circles brighten when occupied.",
+            "cues": ["proximity"],
+            "castActionIds": [29193],
+            "castBar": {
+              "abilityName": "Pom Meteor",
+              "sourceIds": ["thonky", "cgwiki"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["thonky", "cgwiki", "bossmod"]
+            }
+          },
+          {
+            "id": "guard-clear-waves-no-legacy-order",
+            "type": "duty-note",
+            "placement": "support",
+            "when": "Before the King appears",
+            "severity": "important",
+            "command": "Clear each guard wave; do not chase a legacy kill order.",
+            "see": "New groups of targetable Mogglesguard enter the arena",
+            "detail": "The 6.1 rework removed the former specific kill order. After the guard falls, the King arrives; keep attacking him when the revived guard becomes untargetable.",
+            "cues": ["adds", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["thonky", "cgwiki"]
+            }
+          },
+          {
+            "id": "moogle-go-round-follow-last-circle",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Moogle-Go-Round",
+            "command": "Stand in the last circle, then follow the cleared circle.",
+            "see": "Huge circle AoEs appear in sequence during the second decree",
+            "detail": "The circles resolve one at a time. Start in the final circle to appear, then step into the neighboring space as it clears; leave room to run from the follow-up line attack.",
+            "cues": ["sequence"],
+            "castActionIds": [29196, 29197],
+            "castBar": {
+              "abilityName": "Moogle-Go-Round",
+              "sourceIds": ["thonky", "cgwiki"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["thonky", "cgwiki", "bossmod"]
+            }
+          },
+          {
+            "id": "pom-stone-move-into-cleared-band",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Pom Stone III",
+            "command": "After a circle clears, move into its cleared band.",
+            "see": "The center and outer edge are marked, then a second donut follows",
+            "detail": "Wait for either the center or outer marker to resolve, then use the space it vacated before the middle donut hits.",
+            "cues": ["donut", "sequence"],
+            "castActionIds": [29200, 29201, 29202, 29619],
+            "castBar": {
+              "abilityName": "Pom Stone III",
+              "sourceIds": ["thonky", "cgwiki"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "medium",
+              "sourceIds": ["thonky", "cgwiki", "bossmod"]
+            }
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "thonky",
+        "title": "Thornmarch (Hard) - Trial Guide",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/thornmarch-hard",
+        "kind": "article",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Thornmarch (Hard)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Thornmarch_%28Hard%29",
+        "kind": "wiki",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Thornmarch (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Trial/T08ThornmarchH/T08ThornmarchH.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "game-data",
+        "title": "FFXIV game data: CFC 66, King BNpcName rows, and Thornmarch actions",
+        "url": "https://github.com/xivapi/ffxiv-datamining",
+        "kind": "game-data",
+        "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      }
+    ]
+  }
+}

@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Sockets;
+using System.Text;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
@@ -17,7 +18,7 @@ namespace AgentXiv.Server;
 public sealed record AppOptions
 {
     /// <summary>The old app uses this port too, and so does a second copy of the game.</summary>
-    public const int DefaultPort = 7414;
+    public const int DefaultPort = Variant.Port;
 
     /// <summary>The folder with index.html.</summary>
     public required string WebRoot { get; init; }
@@ -69,6 +70,7 @@ public sealed class App : IDisposable
     private readonly CredentialStore store;
     private readonly SignIn signIn;
     private readonly Agent agent;
+    private readonly RaidGuides guides = new();
     private readonly ChatStore chatStore;
     private readonly ChatService chats;
     private readonly LocalServer server;
@@ -79,7 +81,7 @@ public sealed class App : IDisposable
         webRoot = Path.GetFullPath(options.WebRoot) + Path.DirectorySeparatorChar;
         store = new CredentialStore(options.DataFolder, options.Protector);
         signIn = new SignIn(http, store, options.OpenAi);
-        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, http, options.Game));
+        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, options.Game));
         chatStore = new ChatStore(options.DataFolder);
         chats = new ChatService(
             chatStore, agent, ReadInstructions(), async ct => (await store.ReadAsync(ct).ConfigureAwait(false)).ActiveClientId, options.OnError);
@@ -101,9 +103,9 @@ public sealed class App : IDisposable
 
     private LocalServer Listen(int port)
     {
-        // Another program can have the port, or a second copy of the game. The next ones are tried in order, so that
-        // the address stays the same for bookmarks and for what the browser remembers.
-        for (var next = port; next != 0 && next < port + 10; next++)
+        // Another program can have the port, or a second copy of the game. Every tenth is tried in order, so that the
+        // address stays the same for bookmarks and what the browser remembers, and the Dev copy keeps its own.
+        for (var next = port; next != 0 && next < port + 100; next += 10)
         {
             try
             {
@@ -181,12 +183,56 @@ public sealed class App : IDisposable
 
         if (request.Method is not ("GET" or "HEAD"))
             return;
+        if (request.Path.StartsWith("/api/raid/", StringComparison.Ordinal))
+        {
+            await AnswerRaidModeAsync(request.Path.Split('/')[3..], response, ct).ConfigureAwait(false);
+            return;
+        }
+
         if (request.Path.StartsWith("/game/", StringComparison.Ordinal))
             await ServeGamePictureAsync(request, response).ConfigureAwait(false);
         else if (chatStore.FindFile(request.Path) is { } file)
             await ServeChatFileAsync(file, response, ct).ConfigureAwait(false);
         else
             await ServeFileAsync(request.Path, response, ct).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// /api/raid/duties and /api/raid/guides/{number} come with the plugin. /api/raid/now and /api/raid/unlocks read the
+    /// running game, and are empty while no character is in the world.
+    /// </summary>
+    private async Task AnswerRaidModeAsync(string[] path, Response response, CancellationToken ct)
+    {
+        JsonNode? answer;
+        switch (path)
+        {
+            case ["duties"]:
+                answer = guides.DescribeDuties();
+                break;
+            case ["guides", var id]:
+                answer = uint.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out var duty) ? guides.Find(duty) : null;
+                if (answer is null)
+                    return;
+                break;
+            case ["now" or "unlocks"]:
+                try
+                {
+                    answer = options.Game is not { } game ? null
+                        : path[0] == "now" ? await game.GetRaidModeAsync(ct).ConfigureAwait(false)
+                        : await game.GetDutyUnlocksAsync(guides.Ids, ct).ConfigureAwait(false);
+                }
+                catch (TimeoutException)
+                {
+                    // The game is loading. The page asks again soon.
+                    answer = null;
+                }
+
+                break;
+            default:
+                return;
+        }
+
+        await response.JsonAsync(200, answer ?? new JsonObject()).ConfigureAwait(false);
     }
 
     private async Task FinishSignInAsync(Request request, Response response, CancellationToken ct)
@@ -341,6 +387,15 @@ public sealed class App : IDisposable
             file.EndsWith(".png", StringComparison.Ordinal) && uint.TryParse(file.AsSpan(0, file.Length - 4), NumberStyles.None, CultureInfo.InvariantCulture, out var id) ? id : null;
     }
 
+    /// <summary>The icon with "DEV" over it, for the browser's tab and the page.</summary>
+    private static byte[] AddDevBadge(byte[] icon) => Encoding.UTF8.GetBytes($"""
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+          <image href="data:image/png;base64,{Convert.ToBase64String(icon)}" width="64" height="64"/>
+          <rect y="36" width="64" height="28" rx="6" fill="#d6248a"/>
+          <text x="32" y="59" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="#fff">DEV</text>
+        </svg>
+        """);
+
     private async Task ServeFileAsync(string path, Response response, CancellationToken ct)
     {
         var file = Path.GetFullPath(Path.Combine(webRoot, path == "/" ? "index.html" : path.TrimStart('/')));
@@ -348,10 +403,15 @@ public sealed class App : IDisposable
             || !ContentTypes.TryGetValue(Path.GetExtension(file), out var contentType)
             || !File.Exists(file))
             return;
+        var content = await File.ReadAllBytesAsync(file, ct).ConfigureAwait(false);
+        if (Variant.IsDev && path == "/")
+            content = Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(content).Replace("<title>Agent XIV</title>", $"<title>{Variant.Name}</title>", StringComparison.Ordinal));
+        if (Variant.IsDev && path == "/favicon.png")
+            (contentType, content) = (ContentTypes[".svg"], AddDevBadge(content));
         // Vite puts a hash in the name of everything under assets.
         response.Headers["Cache-Control"] = path.StartsWith("/assets/", StringComparison.Ordinal)
             ? "private, max-age=31536000, immutable"
             : "no-cache";
-        await response.BytesAsync(200, contentType, await File.ReadAllBytesAsync(file, ct).ConfigureAwait(false)).ConfigureAwait(false);
+        await response.BytesAsync(200, contentType, content).ConfigureAwait(false);
     }
 }

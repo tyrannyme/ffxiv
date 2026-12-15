@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using AgentXiv.ChatGpt;
+using AgentXiv.Chats;
 using AgentXiv.Game;
 using AgentXiv.Server;
 using Dalamud.Game.Command;
@@ -11,8 +12,6 @@ namespace AgentXiv;
 
 public sealed class Plugin : IDalamudPlugin
 {
-    private const string Command = "/agentxiv";
-
     private readonly IDalamudPluginInterface pluginInterface;
     private readonly ICommandManager commands;
     private readonly LiveGame game;
@@ -28,6 +27,8 @@ public sealed class Plugin : IDalamudPlugin
         game = pluginInterface.Create<LiveGame>() ?? throw new InvalidOperationException("The game's services are missing.");
         try
         {
+            if (Variant.IsDev)
+                CopyChats(log);
             app = new App(new AppOptions
             {
                 WebRoot = Path.Combine(pluginInterface.AssemblyLocation.DirectoryName!, "web"),
@@ -45,22 +46,36 @@ public sealed class Plugin : IDalamudPlugin
             throw;
         }
 
-        commands.AddHandler(Command, new CommandInfo((_, _) => Open()) { HelpMessage = "Open Agent XIV in your browser." });
+        commands.AddHandler(Variant.Command, new CommandInfo((_, _) => Open()) { HelpMessage = $"Open {Variant.Name} in your browser." });
         pluginInterface.UiBuilder.OpenMainUi += Open;
         pluginInterface.UiBuilder.OpenConfigUi += OpenSettings;
-        log.Information("Agent XIV is at {Address}", app.Address);
+        log.Information("{Name} is at {Address}", Variant.Name, app.Address);
     }
 
     public void Dispose()
     {
         pluginInterface.UiBuilder.OpenConfigUi -= OpenSettings;
         pluginInterface.UiBuilder.OpenMainUi -= Open;
-        commands.RemoveHandler(Command);
+        commands.RemoveHandler(Variant.Command);
         app.Dispose();
         game.Dispose();
     }
 
+    /// <summary>Gives the Dev copy the chats of the installed one, once. It can't change those.</summary>
+    private void CopyChats(IPluginLog log)
+    {
+        try
+        {
+            var folder = pluginInterface.ConfigDirectory;
+            ChatStore.CopyOnce(Path.Combine(folder.Parent!.FullName, nameof(AgentXiv)), folder.FullName);
+        }
+        catch (Exception error)
+        {
+            log.Warning(error, "The chats could not be copied");
+        }
+    }
+
     private void Open() => messages.Open(app.Address);
 
-    private void OpenSettings() => messages.Open($"{app.Address}?settings", "Agent XIV's settings are");
+    private void OpenSettings() => messages.Open($"{app.Address}?settings", $"{Variant.Name}'s settings are");
 }

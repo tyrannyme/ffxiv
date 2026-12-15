@@ -65,6 +65,28 @@ public sealed class ChatStore
             """);
     }
 
+    /// <summary>Copies the chats in another folder, unless this one has any already. Changes nothing there.</summary>
+    public static void CopyOnce(string from, string to)
+    {
+        var (source, target) = (Path.Combine(from, "chats.sqlite"), Path.Combine(to, "chats.sqlite"));
+        if (File.Exists(target) || !File.Exists(source))
+            return;
+        Directory.CreateDirectory(Path.Combine(to, "files"));
+        foreach (var file in new DirectoryInfo(Path.Combine(from, "files")).EnumerateFiles())
+            file.CopyTo(Path.Combine(to, "files", file.Name), overwrite: true);
+        // The other copy may be writing, so SQLite makes this one.
+        var unfinished = target + ".tmp";
+        File.Delete(unfinished);
+        using (var reader = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = source, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString()))
+        using (var writer = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = unfinished, Pooling = false }.ToString()))
+        {
+            reader.Open();
+            reader.BackupDatabase(writer);
+        }
+
+        File.Move(unfinished, target);
+    }
+
     /// <summary>Which changes to older chats are done.</summary>
     public long Version
     {

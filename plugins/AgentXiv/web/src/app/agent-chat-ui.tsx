@@ -53,7 +53,9 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Separator } from "@/components/ui/separator";
+import { APP_NAME } from "@/lib/app-name";
 import { cn } from "@/lib/utils";
+import { RaidModeButton } from "@/raid/raid-mode";
 import {
   type AgentSettings,
   describeProblem,
@@ -106,12 +108,15 @@ export const AgentChatHeader = memo(function AgentChatHeader({
         <img alt="" height={24} src="/favicon.png" width={24} />
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground" translate="no">
-            Agent XIV
+            {APP_NAME}
           </p>
           <h1 className="truncate text-sm font-medium tracking-tight">{title}</h1>
         </div>
       </div>
-      {account}
+      <div className="flex shrink-0 items-center gap-2">
+        <RaidModeButton />
+        {account}
+      </div>
     </header>
   );
 });

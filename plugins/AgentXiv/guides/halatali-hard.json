@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "duty": {
+    "schemaVersion": 1,
+    "id": "cfc:21",
+    "cfcId": 21,
+    "bannerImageId": 112049,
+    "territoryIds": [360],
+    "name": "Halatali (Hard)",
+    "expansion": "A Realm Reborn",
+    "contentType": "dungeon",
+    "difficulty": "hard",
+    "level": 50,
+    "itemLevel": 55
+  },
+  "guide": {
+    "schemaVersion": 3,
+    "id": "halatali-hard-en-generated-1",
+    "dutyId": "cfc:21",
+    "locale": "en",
+    "variant": "duty-finder",
+    "origin": "generated",
+    "reviewState": "unreviewed",
+    "createdAt": "2026-08-09T00:00:00.000Z",
+    "tracking": {
+      "mode": "sequence"
+    },
+    "sections": [
+      {
+        "id": "dungeon-trash",
+        "order": 1,
+        "kind": "trash",
+        "name": "Dungeon trash",
+        "cards": [
+          {
+            "id": "falling-iron-ball",
+            "type": "duty-note",
+            "placement": "lead",
+            "when": "The opening route beneath the falling iron ball",
+            "severity": "useful",
+            "command": "Park enemies under it; step out before it lands.",
+            "see": "The suspended iron ball drops over the pull",
+            "detail": "The hit applies Vulnerability Up to enemies and players. Tanks can use it to soften the pack, but everyone should leave its landing area before impact.",
+            "cues": ["adds", "proximity"],
+            "roleNotes": {
+              "tank": "Hold the pack beneath the ball while keeping yourself clear of its landing."
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["game8-jp", "beginner-jp"]
+            }
+          }
+        ]
+      },
+      {
+        "id": "pyracmon",
+        "order": 10,
+        "kind": "boss",
+        "name": "Pyracmon",
+        "bossNameId": 2597,
+        "watch": {
+          "objectiveIndex": 1,
+          "enterWhen": [
+            {
+              "type": "target",
+              "names": ["Pyracmon"],
+              "nameIds": [2597]
+            }
+          ]
+        },
+        "cards": [
+          {
+            "id": "pyracmon-manawall",
+            "type": "lead",
+            "placement": "lead",
+            "mechanicName": "1000-tonze Swing",
+            "command": "Pull the lever, then enter the mammet's blue aura.",
+            "see": "The arena tints blue and the long cast begins",
+            "detail": "Save the Mammet Activator for this cast. The aura takes a moment to grant Manawall, so stay inside until you receive the protection; activating the lever early can leave it unavailable when needed.",
+            "cues": ["raidwide"],
+            "castActionIds": [2075],
+            "castBar": {
+              "abilityName": "1000-tonze Swing",
+              "sourceIds": ["xivapi-actions", "cgwiki", "game8-jp"]
+            },
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["xivapi-actions", "cgwiki", "game8-jp", "beginner-jp", "eorzea-tavern"]
+            }
+          }
+        ]
+      },
+      {
+        "id": "catoblepas",
+        "order": 20,
+        "kind": "boss",
+        "name": "Catoblepas",
+        "bossNameId": 2598,
+        "watch": {
+          "objectiveIndex": 3,
+          "enterWhen": [
+            {
+              "type": "target",
+              "names": ["Catoblepas"],
+              "nameIds": [2598]
+            }
+          ]
+        },
+        "cards": [
+          {
+            "id": "catoblepas-demon-eye",
+            "type": "lead",
+            "placement": "lead",
+            "mechanicName": "Demon Eye",
+            "command": "Use your own Shadowy Orb during the cast.",
+            "see": "The long cast begins and four orb pedestals surround the room",
+            "detail": "Claim a different pedestal before the pull. Interact during Demon Eye to gain the protective Gloam effect; missing the interaction leaves you petrified and vulnerable.",
+            "cues": ["spread"],
+            "castActionIds": [2099],
+            "castBar": {
+              "abilityName": "Demon Eye",
+              "sourceIds": ["xivapi-actions", "cgwiki", "game8-jp"]
+            },
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["xivapi-actions", "cgwiki", "game8-jp", "beginner-jp", "eorzea-tavern"]
+            }
+          },
+          {
+            "id": "catoblepas-tainted-eye",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tainted Eye",
+            "command": "Switch to the Tainted Eye and destroy it.",
+            "see": "The eye on Catoblepas becomes targetable and changes color",
+            "detail": "Leaving the eye alive lets Catoblepas repeat Bestial Roar and stack Vulnerability Up across the party. Return to the boss as soon as the eye breaks.",
+            "cues": ["adds", "raidwide"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "game8-jp", "beginner-jp", "eorzea-tavern"]
+            }
+          }
+        ]
+      },
+      {
+        "id": "final-test",
+        "order": 30,
+        "kind": "boss",
+        "name": "Mumuepo the Beholden & Narasimha",
+        "bossNameId": 2602,
+        "watch": {
+          "objectiveIndex": 5,
+          "enterWhen": [
+            {
+              "type": "target",
+              "names": [
+                "Franz the Fair",
+                "Langloisiert the Lionheart",
+                "U'linbho the Sand Devil",
+                "Silent Moss the Solemn",
+                "Mumuepo the Beholden",
+                "Narasimha"
+              ],
+              "nameIds": [2604, 2605, 2606, 2607, 2602, 2603]
+            }
+          ]
+        },
+        "cards": [
+          {
+            "id": "mumuepo-scepters",
+            "type": "lead",
+            "placement": "lead",
+            "mechanicName": "Standstill → Thal's Fury",
+            "command": "Free players: click each scepter, then flee.",
+            "see": "Players are chained and Thal's Scepter appears",
+            "detail": "Follow each chain and interact with its scepter to release the bound player before Thal's Fury resolves, then leave the large circle. Focus Mumuepo first to stop the mechanic from repeating.",
+            "cues": ["sequence", "proximity"],
+            "castActionIds": [2127, 2128],
+            "castBar": {
+              "abilityName": "Standstill",
+              "followupAbilityNames": ["Thal's Fury"],
+              "sourceIds": ["xivapi-actions", "cgwiki", "game8-jp", "beginner-jp"]
+            },
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["xivapi-actions", "cgwiki", "game8-jp", "beginner-jp", "ffxivinfo"]
+            }
+          },
+          {
+            "id": "gladiator-kill-order",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Opening gladiators",
+            "command": "Kill Silent Moss first; bring the lancer into AoE.",
+            "see": "Four named gladiators enter before Mumuepo",
+            "detail": "Silent Moss heals the group. Langloisiert ignores normal enmity and pursues a random player, so that player should stay near the tank instead of dragging him away.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "beginner-jp", "ffxivinfo", "eorzea-tavern"]
+            }
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lodestone",
+        "title": "Eorzea Database: Halatali (Hard)",
+        "url": "https://na.finalfantasyxiv.com/lodestone/playguide/db/duty/d536b8f0cc8/",
+        "kind": "official",
+        "author": "Square Enix",
+        "revision": "Patch 7.51 database page",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "patch-7-1",
+        "title": "FINAL FANTASY XIV Patch 7.1 Notes",
+        "url": "https://na.finalfantasyxiv.com/lodestone/topics/detail/4ae80e9471306053afa281e8704dd0ed13ce530a/",
+        "kind": "official",
+        "author": "Square Enix",
+        "revision": "2024-11-12",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "xivapi-duty",
+        "title": "XIVAPI: ContentFinderCondition 21",
+        "url": "https://v2.xivapi.com/api/sheet/ContentFinderCondition/21?fields=Name%2CImage%2CClassJobLevelRequired%2CItemLevelRequired%2CTerritoryType%2CContentType",
+        "kind": "game-data",
+        "author": "XIVAPI",
+        "revision": "game c3f948214b90e498",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "xivapi-bnpc",
+        "title": "XIVAPI: Halatali (Hard) BNpcName rows",
+        "url": "https://v2.xivapi.com/api/sheet/BNpcName?rows=2597%2C2598%2C2602%2C2603%2C2604%2C2605%2C2606%2C2607&fields=Singular&language=en",
+        "kind": "game-data",
+        "author": "XIVAPI",
+        "revision": "game c3f948214b90e498",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "xivapi-actions",
+        "title": "XIVAPI: Halatali (Hard) reaction-cue Action rows",
+        "url": "https://v2.xivapi.com/api/sheet/Action?rows=2075%2C2099%2C2127%2C2128&fields=Name%2CCast100ms%2CCastType%2CEffectRange&language=en",
+        "kind": "game-data",
+        "author": "XIVAPI",
+        "revision": "game c3f948214b90e498",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Halatali (Hard)",
+        "url": "https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Halatali_(Hard)&oldid=1487919",
+        "kind": "wiki",
+        "revision": "oldid 1487919",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "game8-jp",
+        "title": "Halatali (Hard) Strategy Guide",
+        "url": "https://game8.jp/ff14/328230",
+        "kind": "article",
+        "author": "Game8 FF14 Strategy Team",
+        "revision": "2025-11-20",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "beginner-jp",
+        "title": "Halatali (Hard) Guide and Pull Notes",
+        "url": "https://ff14beginnersite.com/dungeons-halatali-hard/",
+        "kind": "article",
+        "author": "FF14 Beginner Strategy",
+        "revision": "retrieved 2026-08-09",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "eorzea-tavern",
+        "title": "Halatali (Hard) Dungeon Guide",
+        "url": "https://eorzeantavern.com/dungeons/a-realm-reborn/halatali-hard/",
+        "kind": "article",
+        "author": "Eorzea Tavern",
+        "revision": "current page retrieved 2026-08-09",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "ffxivinfo",
+        "title": "Halatali (Hard) Dungeon Guide",
+        "url": "https://www.ffxivinfo.com/dungeons/halatali-hard",
+        "kind": "article",
+        "author": "FFXIV Info",
+        "revision": "current page retrieved 2026-08-09",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      }
+    ]
+  }
+}

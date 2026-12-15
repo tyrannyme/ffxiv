@@ -14,7 +14,7 @@ namespace AgentXiv;
 internal sealed class GameMessages(IChatGui chat, IFramework framework, IPluginLog log)
 {
     /// <summary>Opens one of our own pages, and says so.</summary>
-    public void Open(string address, string what = "Agent XIV is") => Task.Run(() =>
+    public void Open(string address, string what = $"{Variant.Name} is") => Task.Run(() =>
     {
         try
         {
@@ -32,7 +32,7 @@ internal sealed class GameMessages(IChatGui chat, IFramework framework, IPluginL
     public void AnswerFailed(PlanProblem problem, string address) => framework.RunOnFrameworkThread(() =>
     {
         if (IsGameInFront())
-            chat.PrintError($"Agent XIV couldn't finish its answer: {Describe(problem)} {address}");
+            chat.PrintError($"{Variant.Name} couldn't finish its answer: {Describe(problem)} {address}");
     });
 
     internal static string Describe(PlanProblem problem) => problem switch

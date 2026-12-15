@@ -10,6 +10,6 @@ namespace AgentXiv.Game;
 /// </summary>
 public static class AgentTools
 {
-    public static IReadOnlyList<Tool> Create(GameFiles files, HttpClient http, ILiveGame? game) =>
-        [.. files.CreateTools(), .. new ItemTools(files, http).Create(), .. game?.Tools ?? []];
+    public static IReadOnlyList<Tool> Create(GameFiles files, RaidGuides guides, HttpClient http, ILiveGame? game) =>
+        [.. files.CreateTools(), .. new ItemTools(files, http).Create(), .. guides.CreateTools(), .. game?.Tools ?? []];
 }

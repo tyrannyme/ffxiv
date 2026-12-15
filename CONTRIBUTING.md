@@ -44,6 +44,14 @@ Agent Bridge works the same way with `AgentBridge` in both paths. On Linux the g
 
 To update, run `git pull` and build again.
 
+### Work on Agent XIV while you use it
+
+`pnpm build:dev` makes **Agent XIV Dev**, a copy that runs next to the one you installed. It has its own command (`/agentxivdev`), address (`127.0.0.1:7415`), settings and ChatGPT sign-in. The first time, it copies your chats from the installed one, and it never writes to those.
+
+Add the full path of `plugins/AgentXiv/bin/Dev/AgentXivDev.dll` under **Dev Plugin Locations**, then turn the plugin on and switch on its automatic reload in `/xlplugins`. From then on each `pnpm build:dev` loads the new build in the game, and the open page refreshes itself.
+
+[`Variant.cs`](plugins/AgentXiv/Variant.cs) has what differs. A release build can't make this copy.
+
 ## Run Agent XIV
 
 Agent XIV is still an app next to the game. It's becoming a single plugin, in [`plugins/AgentXiv`](plugins/AgentXiv). The app needs a ChatGPT subscription signed in through the [Codex CLI](https://github.com/openai/codex).

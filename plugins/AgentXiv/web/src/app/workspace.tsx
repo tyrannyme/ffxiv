@@ -31,7 +31,8 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { type AgentSettings, api, type Chat, checkSettings, REASONING_LABELS } from "@/lib/api";
-import { navigate, useSearch } from "@/lib/router";
+import { APP_NAME } from "@/lib/app-name";
+import { navigate } from "@/lib/router";
 import { useAgentXiv } from "@/lib/use-agent-xiv";
 import { AccountMenu, PlanNotice, Settings } from "./account";
 import { AgentChat } from "./agent-chat";
@@ -56,8 +57,7 @@ function loadSettings(): AgentSettings {
 const showError = (error: unknown) =>
   void toast.error(error instanceof Error ? error.message : "That didn’t work. Try again.");
 
-export function Workspace() {
-  const search = useSearch();
+export function Workspace({ search }: Readonly<{ search: URLSearchParams }>) {
   // A chat has its ID before its first message, so that nothing moves when the plugin saves it.
   const [draftId, setDraftId] = useState(() => crypto.randomUUID());
   const requestedId = search.get("thread");
@@ -82,7 +82,7 @@ export function Workspace() {
   const title = chat?.title ?? NEW_CHAT_TITLE;
 
   useEffect(() => {
-    document.title = chat ? `${chat.title} · Agent XIV` : "Agent XIV";
+    document.title = chat ? `${chat.title} · ${APP_NAME}` : APP_NAME;
   }, [chat]);
 
   const createConversation = useCallback(() => {
@@ -158,7 +158,7 @@ export function Workspace() {
             className="border-b border-border bg-muted px-4 py-2 text-center text-sm"
             role="status"
           >
-            Agent XIV isn’t running. This page comes back when the game does.
+            {APP_NAME} isn’t running. This page comes back when the game does.
           </p>
         )}
         <div className="min-h-0 flex-1">

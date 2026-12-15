@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "duty": {
+    "schemaVersion": 1,
+    "id": "cfc:763",
+    "cfcId": 763,
+    "bannerImageId": 112420,
+    "territoryIds": [935],
+    "name": "Castrum Marinum (Extreme)",
+    "expansion": "Shadowbringers",
+    "contentType": "trial",
+    "difficulty": "extreme",
+    "level": 80,
+    "itemLevel": 500
+  },
+  "guide": {
+    "schemaVersion": 3,
+    "id": "castrum-marinum-extreme-en-generated-1",
+    "dutyId": "cfc:763",
+    "locale": "en",
+    "variant": "duty-finder",
+    "origin": "generated",
+    "reviewState": "unreviewed",
+    "createdAt": "2026-08-09T00:00:00.000Z",
+    "tracking": {
+      "mode": "single-boss"
+    },
+    "sections": [
+      {
+        "id": "emerald-weapon",
+        "order": 10,
+        "kind": "boss",
+        "name": "Castrum Marinum (Extreme)",
+        "bossNameId": 9696,
+        "watch": {
+          "enterWhen": [
+            {
+              "type": "target",
+              "names": ["the Emerald Weapon"],
+              "nameIds": [9696]
+            }
+          ]
+        },
+        "cards": [
+          {
+            "id": "aetheroplasm-alternate-colors",
+            "type": "lead",
+            "placement": "lead",
+            "mechanicName": "Aetheroplasm Production",
+            "command": "Take alternating colors with your assigned pair.",
+            "see": "Blue and yellow orbs appear around the edge",
+            "detail": "Soak every orb with the agreed pair or light party plan. Taking the same color twice kills the player; leaving an orb up wipes the raid.",
+            "cues": ["sequence"],
+            "castActionIds": [21930, 21931],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gamepur", "xiv-jp-raids", "game-data"]
+            }
+          },
+          {
+            "id": "magitek-magnetism-read-polarity",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Magitek Magnetism",
+            "command": "Read the signs; take the safe gap after the mines move.",
+            "see": "Mines spawn with plus or minus signs overhead",
+            "detail": "Like signs repel and opposite signs attract. If you receive a line marker during the mine pattern, bait it away from the safe gap before moving in.",
+            "cues": ["sequence", "lane"],
+            "castActionIds": [21908, 21909],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gamepur", "game-data"]
+            }
+          },
+          {
+            "id": "divide-et-impera-tanks-stack-party-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Divide Et Impera",
+            "command": "Tanks stack and mitigate; everyone else spreads.",
+            "see": "A red shared marker appears on the main tank",
+            "detail": "The two tanks share the buster. The remaining players receive simultaneous personal damage, so use assigned clock spots or a loose radial spread.",
+            "cues": ["tankbuster", "spread"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gamepur", "xiv-jp-raids", "game-data"]
+            }
+          },
+          {
+            "id": "primus-terminus-est-arrows",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Primus Terminus Est",
+            "command": "Put your arrow at an edge and aim it across safely.",
+            "see": "Blue directional arrows appear beneath non-tanks",
+            "detail": "Spread along the walls without touching the lethal boundary, and aim the resulting line and knockback away from other players. Avoid corners so adjacent lanes remain clear.",
+            "cues": ["knockback", "lane"],
+            "castActionIds": [21957],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gamepur", "game-data"]
+            }
+          },
+          {
+            "id": "tertius-terminus-est-swords",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tertius Terminus Est",
+            "command": "Read sword order; move into a cleared pattern.",
+            "see": "Three waves of plus- and x-shaped swords land",
+            "detail": "The sword waves detonate in landing order. Use the final wave's safe space or wait beside the first and step into its cleared area; do not commit to a fixed pattern before seeing the order.",
+            "cues": ["sequence", "lane"],
+            "castActionIds": [21964],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gamepur", "reddit-guide", "game-data"]
+            }
+          },
+          {
+            "id": "sidescathe-glowing-wing",
+            "type": "mechanic",
+            "placement": "reference",
+            "mechanicName": "Sidescathe",
+            "command": "Move to the half away from the glowing wing.",
+            "see": "One wing glows after Emerald Weapon splits",
+            "detail": "The glow, not a ground telegraph, marks the half that will be hit. This can overlap the next sword sequence, so resolve the wing first and keep reading the swords.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [21972, 21973],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "reddit-guide", "game-data"]
+            }
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "cgwiki",
+        "title": "Castrum Marinum (Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Castrum_Marinum_(Extreme)",
+        "kind": "wiki",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "gamepur",
+        "title": "How to beat Emerald Weapon (Extreme) in Final Fantasy XIV",
+        "url": "https://www.gamepur.com/guides/how-to-beat-emerald-weapon-extreme-in-final-fantasy-xiv",
+        "kind": "article",
+        "author": "Chanel Ferguson",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "xiv-jp-raids",
+        "title": "Emerald Weapon EX",
+        "url": "https://xivjpraids.com/5.0_shadowbringers/extreme_trials/emerald_weapon/",
+        "kind": "community",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "reddit-guide",
+        "title": "Emerald Weapon (Extreme) Full Guide with Clear PoVs",
+        "url": "https://www.reddit.com/r/ffxiv/comments/k94952/emerald_weapon_extreme_full_guide_with_clear_povs/",
+        "kind": "community",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "game-data",
+        "title": "FFXIV game data: ContentFinderCondition, BNpcName, and Action",
+        "url": "https://github.com/xivapi/ffxiv-datamining",
+        "kind": "game-data",
+        "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      }
+    ]
+  }
+}

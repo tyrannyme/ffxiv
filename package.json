@@ -9,6 +9,7 @@
     "sync": "pnpm --filter agent-xiv sync",
     "build": "pnpm build:app && pnpm build:web && pnpm build:plugins",
     "build:app": "pnpm --filter agent-xiv build",
+    "build:dev": "pnpm build:web && dotnet build plugins/AgentXiv/AgentXiv.csproj -p:Dev=true",
     "build:site": "node scripts/build-site.mjs",
     "build:web": "pnpm --filter agent-xiv-web build",
     "build:plugins": "dotnet build plugins/plugins.slnx",

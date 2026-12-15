@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "duty": {
+    "schemaVersion": 1,
+    "id": "cfc:134",
+    "cfcId": 134,
+    "bannerImageId": 112126,
+    "territoryIds": [517],
+    "name": "Containment Bay S1T7",
+    "expansion": "Heavensward",
+    "contentType": "trial",
+    "difficulty": "normal",
+    "level": 60,
+    "itemLevel": 190
+  },
+  "guide": {
+    "schemaVersion": 3,
+    "id": "containment-bay-s1t7-en-generated-1",
+    "dutyId": "cfc:134",
+    "locale": "en",
+    "variant": "duty-finder",
+    "origin": "generated",
+    "reviewState": "unreviewed",
+    "createdAt": "2026-08-09T00:00:00.000Z",
+    "tracking": {
+      "mode": "single-boss"
+    },
+    "sections": [
+      {
+        "id": "sephirot",
+        "order": 10,
+        "kind": "boss",
+        "name": "Sephirot",
+        "bossNameId": 4776,
+        "watch": {
+          "enterWhen": [
+            {
+              "type": "target",
+              "names": ["Sephirot"],
+              "nameIds": [4776]
+            }
+          ]
+        },
+        "cards": [
+          {
+            "id": "storm-of-words-kill",
+            "type": "lead",
+            "placement": "lead",
+            "mechanicName": "Storm of Words",
+            "command": "Kill Storm of Words before Revelation finishes.",
+            "see": "Storm of Words appears during the giant phase",
+            "detail": "Revelation is a wipe. Once it is dead, use its arrow-marked air current to avoid Sephirot's following arm sweep.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "eorzean-tavern"]
+            }
+          },
+          {
+            "id": "ain-behind",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ain",
+            "command": "Get behind Sephirot when he raises both arms.",
+            "see": "Sephirot faces a player and holds both arms up",
+            "detail": "The frontal blast covers much of the arena and gives Vulnerability Up. It has no useful cast bar or ground indicator.",
+            "cues": ["cleave"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "eorzean-tavern"]
+            }
+          },
+          {
+            "id": "transition-add-order",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Binah and Cochma",
+            "command": "Kill Binah first, then Cochma.",
+            "see": "Binah and Cochma appear near Sephirot's phase change",
+            "detail": "Finish the transition adds before the giant phase begins.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "eorzean-tavern"]
+            }
+          },
+          {
+            "id": "pillar-of-mercy-inside",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Pillar of Mercy",
+            "command": "Stand beside blue circles, toward the arena center.",
+            "see": "Blue circles appear where Sephirot's fists will strike",
+            "detail": "Do not stand inside a circle. Its hit and knockback can throw you from the now-open platform.",
+            "cues": ["knockback", "proximity"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "eorzean-tavern"]
+            }
+          },
+          {
+            "id": "red-pillars-soak",
+            "type": "mechanic",
+            "placement": "reference",
+            "mechanicName": "Red pillars",
+            "command": "Put one player in each red pillar.",
+            "see": "Two large red pillars appear",
+            "detail": "An empty pillar causes heavy raid damage. Tanks are a practical default for the two soaks.",
+            "cues": ["stack"],
+            "roleNotes": {
+              "tank": "Take a red pillar when the party has not assigned another soaker."
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "eorzean-tavern"]
+            }
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lodestone",
+        "title": "Eorzea Database: Containment Bay S1T7",
+        "url": "https://na.finalfantasyxiv.com/lodestone/playguide/db/duty/08c9d224d28/",
+        "kind": "official",
+        "author": "Square Enix",
+        "revision": "Patch 7.55",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Containment Bay S1T7",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Containment_Bay_S1T7",
+        "kind": "wiki",
+        "revision": "oldid 1435698",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "eorzean-tavern",
+        "title": "Containment Bay S1T7 Guide — Sephirot Trial Mechanics",
+        "url": "https://eorzeantavern.com/containment-bay-s1t7/",
+        "kind": "article",
+        "author": "Eorzean Tavern",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "game-data",
+        "title": "FFXIV game data: ContentFinderCondition, TerritoryType, and BNpcName",
+        "url": "https://github.com/xivapi/ffxiv-datamining",
+        "kind": "game-data",
+        "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      }
+    ]
+  }
+}

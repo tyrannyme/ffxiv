@@ -30,6 +30,11 @@ jobs:
       - run: pnpm build:web
       - run: dotnet build plugins/plugins.slnx -p:RestoreLockedMode=true
       - run: dotnet test plugins/AgentXiv/Tests/AgentXiv.Tests.csproj -p:RestoreLockedMode=true
+      - run: dotnet build plugins/AgentXiv/AgentXiv.csproj -p:RestoreLockedMode=true -p:Dev=true
+      - name: Check that the Dev copy can't be released
+        run: |
+          log="$(dotnet build plugins/AgentXiv/AgentXiv.csproj -c Release -p:RestoreLockedMode=true -p:Dev=true)" && exit 1
+          grep -q "The Dev copy is never released" <<< "$log"
       - run: pnpm build:site
         env:
           GH_TOKEN: ${{ github.token }}

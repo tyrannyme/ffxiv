@@ -100,6 +100,28 @@ public sealed class ChatTests : IAsyncLifetime
     }
 
     [Fact]
+    public void The_Dev_copy_gets_the_chats_once()
+    {
+        var (installed, dev) = (Path.Combine(folder, "installed"), Path.Combine(folder, "dev"));
+        ChatStore.CopyOnce(installed, dev);
+        Assert.False(Directory.Exists(dev));
+
+        var chat = new Chat { Id = "a", Title = "Mine", Model = "", Reasoning = "low", CreatedAt = default, UpdatedAt = default };
+        var before = new ChatStore(installed);
+        before.Save(chat);
+        var picture = before.SaveFile([1, 2, 3], "image/png");
+        ChatStore.CopyOnce(installed, dev);
+        var copy = new ChatStore(dev);
+        Assert.Equal("Mine", copy.Get("a")!.Title);
+        Assert.True(File.Exists(copy.FindFile(picture)));
+
+        copy.Delete("a");
+        ChatStore.CopyOnce(installed, dev);
+        Assert.Empty(copy.List());
+        Assert.Single(before.List());
+    }
+
+    [Fact]
     public async Task A_message_starts_a_chat_and_gets_an_answer()
     {
         Send("Where do I buy a potion in Limsa Lominsa if I am a new player in a hurry?");

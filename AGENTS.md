@@ -13,6 +13,7 @@ Run them from the root.
 | `pnpm app` | Starts Agent XIV on `127.0.0.1:7414` |
 | `pnpm sync` | Downloads game data and pictures for Agent XIV |
 | `dotnet build plugins/plugins.slnx` | Builds every plugin |
+| `pnpm build:dev` | Builds Agent XIV Dev, which runs next to the installed plugin |
 | `pnpm build:site` | Makes ffxiv.tyranny.me in `site/dist` from `site/` and the published releases |
 
 ## Rules

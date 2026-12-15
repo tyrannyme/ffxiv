@@ -7,6 +7,30 @@
     <!-- These are projects of their own. -->
     <DefaultItemExcludes>$(DefaultItemExcludes);Tests/**;DevHost/**;web/**</DefaultItemExcludes>
   </PropertyGroup>
+  <!-- "pnpm build:dev" makes a copy that runs next to the installed plugin. Variant.cs has the rest of what differs. -->
+  <PropertyGroup Condition="'$(Dev)' == 'true'">
+    <AssemblyName>AgentXivDev</AssemblyName>
+    <RootNamespace>AgentXiv</RootNamespace>
+    <DefineConstants>$(DefineConstants);DEV</DefineConstants>
+    <OutputPath>bin\Dev\</OutputPath>
+    <IntermediateOutputPath>obj\Dev\</IntermediateOutputPath>
+    <!-- Its manifest. -->
+    <Author>Tyranny</Author>
+    <Name>Agent XIV Dev</Name>
+    <Punchline>The development copy of Agent XIV, with its own chats and sign-in.</Punchline>
+    <Description>The development copy of Agent XIV. Type /agentxivdev to open it.</Description>
+  </PropertyGroup>
+  <Target Name="CheckVariant" BeforeTargets="BeforeBuild" Condition="'$(Dev)' == 'true' and '$(Configuration)' == 'Release'">
+    <Error Text="The Dev copy is never released." />
+  </Target>
+  <!-- Dalamud loads the plugin again when its DLL changes, so this comes last, also when only the interface changed. -->
+  <Target Name="ReloadDev" AfterTargets="DefaultDalamudPackagerDebug" Condition="'$(Dev)' == 'true'">
+    <Touch Files="$(TargetPath)" />
+  </Target>
+  <!-- Names in the interface have a hash, so old files would stay. -->
+  <Target Name="RemoveOldWeb" BeforeTargets="BeforeBuild">
+    <RemoveDir Directories="$(OutputPath)web" />
+  </Target>
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.6" />
@@ -20,6 +44,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="AgentXiv.Tests" />
     <EmbeddedResource Include="instructions.md" LogicalName="instructions.md" />
+    <EmbeddedResource Include="guides\*.json" LogicalName="guides/%(Filename).json" />
     <EmbeddedResource Include="web\src\lib\thread-icons.json" LogicalName="thread-icons.json" />
   </ItemGroup>
   <Target Name="CheckWeb" BeforeTargets="Build" Condition="!Exists('web\dist\index.html')">

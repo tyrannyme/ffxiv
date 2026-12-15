@@ -60,7 +60,7 @@ public sealed class SignIn(HttpClient http, CredentialStore store, OpenAiEndpoin
         {
             ["client_id"] = returning?.ClientId ?? NewClient,
             // Only for a new registration, and the same on every installation.
-            ["agent_name_hint"] = returning is null ? "Agent XIV" : null,
+            ["agent_name_hint"] = returning is null ? Variant.Name : null,
             // id_token_hint would skip the account page, but it puts a token in a URL.
             ["login_hint"] = returning?.Email,
             ["ext_agent_host_id"] = credentials.HostId,

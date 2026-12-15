@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "duty": {
+    "schemaVersion": 1,
+    "id": "cfc:14",
+    "cfcId": 14,
+    "bannerImageId": 112015,
+    "territoryIds": [167],
+    "name": "Amdapor Keep",
+    "expansion": "A Realm Reborn",
+    "contentType": "dungeon",
+    "difficulty": "normal",
+    "level": 50,
+    "itemLevel": 45
+  },
+  "guide": {
+    "schemaVersion": 3,
+    "id": "amdapor-keep-en-generated-1",
+    "dutyId": "cfc:14",
+    "locale": "en",
+    "variant": "duty-finder",
+    "origin": "generated",
+    "reviewState": "unreviewed",
+    "createdAt": "2026-08-09T00:00:00.000Z",
+    "tracking": {
+      "mode": "sequence"
+    },
+    "sections": [
+      {
+        "id": "lunatic-followers",
+        "order": 1,
+        "kind": "trash",
+        "name": "Lunatic Followers",
+        "cards": [
+          {
+            "id": "lunatic-follower-void-call",
+            "type": "duty-note",
+            "placement": "lead",
+            "when": "A staff-bearing Lunatic Follower begins Void Call",
+            "severity": "important",
+            "command": "Kill the caster; stun Void Call before it finishes.",
+            "see": "One red-robed cultist with a staff stops for a long summon cast",
+            "detail": "A completed cast adds a Soul Collector to the pull. Focus the staff user first; practitioner reports agree that stun works while silence does not.",
+            "cues": ["adds"],
+            "roleNotes": {
+              "tank": "Use Low Blow if the caster will survive to finish Void Call.",
+              "melee": "Leg Sweep can stop a cast the group will not kill in time."
+            },
+            "castBar": {
+              "abilityName": "Void Call",
+              "sourceIds": ["lodestone-trash", "official-forum"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "medium",
+              "sourceIds": ["cgwiki", "lodestone-trash", "official-forum"]
+            }
+          }
+        ]
+      },
+      {
+        "id": "psycheflayer",
+        "order": 10,
+        "kind": "boss",
+        "name": "Lunatic Priest and Psycheflayer",
+        "bossNameId": 1689,
+        "watch": {
+          "objectiveIndex": 0,
+          "enterWhen": [
+            {
+              "type": "target",
+              "names": ["Lunatic Priest", "Psycheflayer"],
+              "nameIds": [1690, 1689]
+            }
+          ]
+        },
+        "cards": [
+          {
+            "id": "psycheflayer-plaincracker",
+            "type": "lead",
+            "placement": "lead",
+            "mechanicName": "Megalith Marionette / Plaincracker",
+            "command": "Ignore the giant; leave Plaincracker and burn boss.",
+            "see": "The giant golem begins a long, enormous point-blank cast",
+            "detail": "Keep killing the smaller Stone and Marble Marionettes, but do not swap to the Megalith. Move far outside Plaincracker and finish Psycheflayer; the giant disappears with the boss.",
+            "cues": ["adds"],
+            "castActionIds": [1087],
+            "castBar": {
+              "abilityName": "Plaincracker",
+              "sourceIds": ["bossmod", "xivapi-actions"]
+            },
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivinfo", "bossmod", "xivapi-actions"]
+            }
+          },
+          {
+            "id": "psycheflayer-obliterate",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Obliterate",
+            "command": "Stun Obliterate; kill the Marble Marionette.",
+            "see": "A smaller Marble Marionette begins a room-wide cast",
+            "detail": "Swap to each small golem as it wakes. Stopping Obliterate prevents avoidable party damage while the group clears the add.",
+            "cues": ["adds", "raidwide"],
+            "castActionIds": [1088],
+            "castBar": {
+              "abilityName": "Obliterate",
+              "sourceIds": ["bossmod", "xivapi-actions"]
+            },
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "official-forum", "bossmod", "xivapi-actions"]
+            }
+          }
+        ]
+      },
+      {
+        "id": "demon-wall",
+        "order": 20,
+        "kind": "boss",
+        "name": "Demon Wall",
+        "bossNameId": 1694,
+        "watch": {
+          "objectiveIndex": 1,
+          "enterWhen": [
+            {
+              "type": "target",
+              "names": ["Demon Wall"],
+              "nameIds": [1694]
+            }
+          ]
+        },
+        "cards": [
+          {
+            "id": "demon-wall-liquefy-repel",
+            "type": "lead",
+            "placement": "lead",
+            "mechanicName": "Liquefy → Repel",
+            "command": "Dodge center, then sides · Center for Repel.",
+            "see": "Dark floor lanes alternate before the Repel cast",
+            "detail": "The fixed loop is center Liquefy, side Liquefy, center, side, then Repel. Stand on the narrow centerline for Repel so the push sends you straight back instead of off an edge.",
+            "cues": ["lane", "knockback"],
+            "castActionIds": [1045, 1046, 1047],
+            "castBar": {
+              "abilityName": "Liquefy",
+              "followupAbilityNames": ["Repel"],
+              "sourceIds": ["bossmod", "xivapi-actions"]
+            },
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "raven", "ffxivinfo", "bossmod", "xivapi-actions"]
+            }
+          },
+          {
+            "id": "demon-wall-thunderstorm",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Bloodlappers / Thunderstorm",
+            "command": "Stun Thunderstorm; kill both Bloodlappers.",
+            "see": "Two adds appear after the second Repel and cast an AoE",
+            "detail": "Thunderstorm can inflict Paralysis and compound the shrinking-arena pressure. Swap off the wall long enough to stop the casts and clear both adds.",
+            "cues": ["adds"],
+            "castBar": {
+              "abilityName": "Thunderstorm",
+              "sourceIds": ["cgwiki", "raven"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "raven", "ffxivguild"]
+            }
+          }
+        ]
+      },
+      {
+        "id": "anantaboga",
+        "order": 30,
+        "kind": "boss",
+        "name": "Anantaboga",
+        "bossNameId": 1696,
+        "watch": {
+          "objectiveIndex": 2,
+          "enterWhen": [
+            {
+              "type": "target",
+              "names": ["Anantaboga"],
+              "nameIds": [1696]
+            }
+          ]
+        },
+        "cards": [
+          {
+            "id": "anantaboga-imminent-catastrophe",
+            "type": "lead",
+            "placement": "lead",
+            "mechanicName": "Imminent Catastrophe",
+            "command": "Hide behind an intact statue before it resolves.",
+            "see": "Anantaboga casts as a large red-purple orb forms in the center",
+            "detail": "Break line of sight to the center orb with any remaining statue. One statue wakes as a Dark Helot afterward; kill it, then keep the surviving statues available as cover.",
+            "cues": ["raidwide", "adds"],
+            "castActionIds": [1074],
+            "castBar": {
+              "abilityName": "Imminent Catastrophe",
+              "sourceIds": ["bossmod", "xivapi-actions"]
+            },
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "raven", "ffxivinfo", "bossmod", "xivapi-actions"]
+            }
+          },
+          {
+            "id": "anantaboga-plague-dance",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Plague Dance",
+            "command": "Tethered player: drop the orb away from everyone.",
+            "see": "A purple tether connects Anantaboga to one non-tank player",
+            "detail": "Run away from the party and every intact statue until the Dark Nova drops, then leave its persistent damage zone. Placing it beside cover can make the next Catastrophe unsafe.",
+            "cues": ["spread"],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "raven", "ffxivinfo", "bossmod"]
+            }
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "lodestone",
+        "title": "Eorzea Database: Amdapor Keep",
+        "url": "https://na.finalfantasyxiv.com/lodestone/playguide/db/duty/ae8a92122ec/",
+        "kind": "official",
+        "author": "Square Enix",
+        "revision": "Patch 7.55",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "xivapi-cfc",
+        "title": "XIVAPI: ContentFinderCondition 14",
+        "url": "https://v2.xivapi.com/api/sheet/ContentFinderCondition/14?fields=Name%2CImage%2CTerritoryType%2CContentType%2CClassJobLevelRequired%2CClassJobLevelSync%2CItemLevelRequired",
+        "kind": "game-data",
+        "revision": "exdschema cf037c37",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "xivapi-bnpc",
+        "title": "XIVAPI: Amdapor Keep BNpcName rows",
+        "url": "https://v2.xivapi.com/api/sheet/BNpcName?rows=1689%2C1690%2C1694%2C1696&fields=Singular&language=en",
+        "kind": "game-data",
+        "revision": "exdschema cf037c37",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "xivapi-actions",
+        "title": "XIVAPI: Amdapor Keep reaction-cue actions",
+        "url": "https://v2.xivapi.com/api/sheet/Action?rows=1045%2C1046%2C1047%2C1074%2C1075%2C1087%2C1088&fields=Name%2CCast100ms%2CCastType%2CEffectRange&language=en",
+        "kind": "game-data",
+        "revision": "exdschema cf037c37",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Amdapor Keep",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Amdapor_Keep?oldid=1485571",
+        "kind": "wiki",
+        "revision": "oldid 1485571",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "raven",
+        "title": "Amdapor Keep TLDR Guide",
+        "url": "https://ravensreminders.com/tldrguide/amdapor-keep/",
+        "kind": "article",
+        "author": "Raven's Reminders",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "ffxivinfo",
+        "title": "Amdapor Keep Dungeon Guide",
+        "url": "https://www.ffxivinfo.com/dungeons/amdapor-keep",
+        "kind": "article",
+        "author": "Xenor",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "ffxivguild",
+        "title": "FFXIV ARR Amdapor Keep",
+        "url": "https://ffxivguild.com/ff14-arr-amdapor-keep-guide/",
+        "kind": "article",
+        "author": "Mahiko San",
+        "revision": "2018-04-12",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "lodestone-trash",
+        "title": "Amdapor Keep Trash Mobs",
+        "url": "https://na.finalfantasyxiv.com/lodestone/character/1849108/blog/202461/",
+        "kind": "community",
+        "author": "Soma Jan",
+        "revision": "2013-09-21",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "official-forum",
+        "title": "Fellow Tanks, a few things to consider in Amdapor",
+        "url": "https://forum.square-enix.com/ffxiv/threads/100075-Fellow-Tanks-a-few-things-to-consider-in-Amdapor?mode=hybrid",
+        "kind": "community",
+        "author": "Alerith and contributors",
+        "revision": "2013-10-03",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Amdapor Keep modules",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D16Amdapor",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
+        "retrievedAt": "2026-08-09T00:00:00.000Z"
+      }
+    ]
+  }
+}

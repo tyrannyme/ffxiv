@@ -238,6 +238,7 @@ const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: stri
   ingame_unlocks: ["Checking your unlocks", "Checked your unlocks"],
   search_items: ["Looking up items", "Looked up items"],
   get_item_sources: ["Finding out how to get it", "Found out how to get it"],
+  get_raid_guide: ["Reading the raid guide", "Read the raid guide"],
   get_market_prices: ["Checking market prices", "Checked market prices"],
   web_search: ["Searching the web", "Searched the web"],
 };

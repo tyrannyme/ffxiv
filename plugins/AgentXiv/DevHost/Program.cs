@@ -15,12 +15,12 @@ using Lumina;
 using Lumina.Excel.Sheets;
 using Action = Lumina.Excel.Sheets.Action;
 
-// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414]   the whole app with a made-up game
+// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16]   the whole app with a made-up game
 // DevHost check <sqpack folder> [picture folder]                        what the game files give, and how fast
 
 if (args is not [var mode, var sqpack, ..])
 {
-    Console.Error.WriteLine("Usage: serve <sqpack folder> <data folder> [--fake] [--no-game] [--port n] | check <sqpack folder> [picture folder]");
+    Console.Error.WriteLine("Usage: serve <sqpack folder> <data folder> [--fake] [--no-game] [--port n] [--duty n] | check <sqpack folder> [picture folder]");
     return 1;
 }
 
@@ -34,14 +34,14 @@ if (mode == "check")
 }
 
 using var fake = args.Contains("--fake") ? new FakeOpenAi() : null;
-var port = Array.IndexOf(args, "--port") is >= 0 and var at ? int.Parse(args[at + 1]) : AppOptions.DefaultPort;
+var port = ReadNumber("--port", AppOptions.DefaultPort);
 using var app = new App(new AppOptions
 {
     WebRoot = Path.Combine(AppContext.BaseDirectory, "web"),
     DataFolder = args[2],
     Protector = new WindowsProtector(),
     Files = files,
-    Game = args.Contains("--no-game") ? null : new FakeGame(files),
+    Game = args.Contains("--no-game") ? null : new FakeGame(files, (uint)ReadNumber("--duty", 0)),
     OnError = (message, error) => Console.Error.WriteLine($"{message}: {error}"),
     Port = port,
     OpenAi = fake?.Endpoints ?? new OpenAiEndpoints(),
@@ -49,6 +49,9 @@ using var app = new App(new AppOptions
 Console.WriteLine($"Agent XIV is at {app.Address}{(fake is null ? "" : " with a fake OpenAI")}");
 await Task.Delay(Timeout.Infinite);
 return 0;
+
+int ReadNumber(string option, int otherwise) =>
+    Array.IndexOf(args, option) is >= 0 and var at ? int.Parse(args[at + 1]) : otherwise;
 
 async Task CheckAsync()
 {

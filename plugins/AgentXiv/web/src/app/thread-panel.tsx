@@ -35,6 +35,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { type Chat, REASONING_LABELS } from "@/lib/api";
 import { navigate, useSearch } from "@/lib/router";
+import { APP_NAME } from "@/lib/app-name";
 import { cn } from "@/lib/utils";
 import { getThreadIcon } from "@/lib/thread-icons";
 
@@ -102,7 +103,7 @@ export function ThreadPanel({
         <span className="relative flex min-w-0 items-center gap-2">
           <img alt="" height={20} src="/favicon.png" width={20} />
           <span className="truncate text-sm font-medium tracking-tight" translate="no">
-            Agent XIV
+            {APP_NAME}
           </span>
         </span>
         <PlusIcon aria-hidden="true" className="relative" data-icon="inline-end" />
@@ -410,7 +411,7 @@ function ThreadHoverPanel({ thread }: Readonly<{ thread: Chat }>) {
       <div className="mt-2 flex flex-col gap-1.5 text-xs text-muted-foreground">
         <span className="flex items-center gap-2">
           <img alt="" height={14} src="/favicon.png" width={14} />
-          <span translate="no">Agent XIV</span>
+          <span translate="no">{APP_NAME}</span>
         </span>
         <span className="flex items-center gap-2">
           <OpenAiProviderIcon className="size-3.5" />
