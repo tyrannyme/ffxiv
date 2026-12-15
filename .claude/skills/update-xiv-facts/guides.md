@@ -33,6 +33,7 @@ A card is confirmed when the game's data or the code of BossMod or cactbot has w
 1. Go through each claim of each card: name, what it looks like, what to do, why, the note for each role, the cast IDs. Look above all for in or out, left or right, near or far, stack or spread, look at or away, who takes it, how many hits, and which phase.
 2. Right: leave it alone. Wrong, or nothing proves it: change only those words.
 3. Go through every mechanic of the fight. One that can kill somebody or wipe the group, or that the group has to do together, gets a card if it has none. Plain hits on everyone, plain tank hits and slow circles on the floor don't: fewer good cards beat complete ones.
+   Check the boss too: a section opens when the player targets what its `watch` names, so that has to be who the player fights. BossMod says it as `NameID` in `ModuleInfo`. In AAC Heavyweight M2 it was the name of the pair, which nobody can target, and no card came up.
 4. When nothing proves which side is safe, don't write a side. When nothing proves the mechanic, write no card, and list it as open.
 5. Write the short sentences (`glance`) from what is confirmed now. The limits are in `web/src/raid/glance.test.ts`.
 6. Somebody else checks a sample: a different agent, with the guide and the sources, and without the first one's reasons. A new card goes wrong the same way as an old one.
