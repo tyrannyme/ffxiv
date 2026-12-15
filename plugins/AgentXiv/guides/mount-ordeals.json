@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,6 +52,7 @@
             "see": "A flame follows the ring fuses toward one outer rune",
             "detail": "The marked rune fires a cone through the arena. Stay to either side of that rune, not in front of it; Penance then prevents movement. On later casts, trace the fuse after the ring rotation.",
             "cues": ["sequence"],
+            "castActionIds": [31940, 33000, 31941],
             "castBar": {
               "abilityName": "Ordeal of Purgation",
               "sourceIds": ["icy-veins", "thonky"]
@@ -60,6 +62,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamespot", "thonky"]
+            },
+            "glance": {
+              "see": "A line of flame points from him to a shape outside.",
+              "do": "Find the lit shape, stand beside it.",
+              "say": "It fires a cone straight through the middle. When the cast ends you can’t move any more, so be in place before that. Don’t step off the edge.",
+              "cases": [
+                {
+                  "casts": [31940],
+                  "see": "A line of flame points from him to a shape outside.",
+                  "do": "Follow the line, stand beside its shape.",
+                  "say": "The line can bend in the middle ring, so follow it to the end. When the cast ends you can’t move any more."
+                },
+                {
+                  "casts": [33000],
+                  "see": "The middle ring has arrows and will turn.",
+                  "do": "Stand by the shape it points at first.",
+                  "say": "The turning ring sends the fire one shape to the side, so the spot at the first shape, out at the edge, is safe. You can’t move when the cast ends."
+                },
+                {
+                  "casts": [31941],
+                  "see": "The shape at the edge fires.",
+                  "do": "Stay beside the shape that fires.",
+                  "say": "The cone goes from it through the middle. You can’t move now, but you can keep fighting."
+                }
+              ]
             }
           },
           {
@@ -71,11 +98,80 @@
             "see": "Rubicante becomes untargetable and four Flamesent appear",
             "detail": "The Power gauge fills during the add phase and strengthens Blazing Rapture. Tanks pick up the adds; avoid the ground circles while the party burns them down.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [31956, 31954],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamespot", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He is gone and four Flamesent appear.",
+              "do": "Kill them quickly.",
+              "say": "If his power gauge fills up, everyone dies. The big one keeps hitting the whole party, so it can go first when healing gets hard.",
+              "roles": {
+                "tank": {
+                  "do": "Pick up the adds, then kill them.",
+                  "say": "If his power gauge fills up, everyone dies. One of them also hits a tank hard."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [31956],
+                  "see": "The Greater Flamesent casts Ghastly Torch.",
+                  "do": "Heal up and keep killing them.",
+                  "say": "It hits everyone again and again and leaves a burn. If his power gauge fills up, everyone dies."
+                },
+                {
+                  "casts": [31954],
+                  "see": "He casts Blazing Rapture.",
+                  "do": "Heal up, a big hit comes.",
+                  "say": "It hits everyone, and harder the fuller his gauge is.",
+                  "roles": {
+                    "healer": {
+                      "do": "Fill everyone up and shield them.",
+                      "say": "It hits everyone, and harder the fuller his gauge is. A burn comes with it."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "inferno-second-form-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Inferno",
+            "command": "Circles on everyone: spread out.",
+            "see": "Each player gets a circle that follows them",
+            "detail": "In his second form, Inferno puts a circle on every player that also leaves a bleed. In his first form, it is a hit on everyone.",
+            "cues": ["spread"],
+            "castActionIds": [31962, 31978],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He casts Inferno.",
+              "do": "Circles: spread. No circles: heal up.",
+              "say": "In his second form, everyone gets a circle. In his first, it simply hits everyone.",
+              "cases": [
+                {
+                  "casts": [31962],
+                  "see": "Everyone gets a circle.",
+                  "do": "Spread out.",
+                  "say": "It also makes you bleed, so you don’t want a second one from somebody else."
+                },
+                {
+                  "casts": [31978],
+                  "see": "He casts Inferno without circles.",
+                  "do": "Heal up, it hits everyone.",
+                  "say": "It can’t be dodged, so there is no need to spread out this time."
+                }
+              ]
             }
           },
           {
@@ -87,6 +183,7 @@
             "see": "The spinning arrow under Rubicante stops and points a line",
             "detail": "Stay close to the first line's edge. After it resolves, its space is safe from the outward follow-up lines.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [31965, 31967, 31968, 31969],
             "castBar": {
               "abilityName": "Flamerake",
               "sourceIds": ["gamespot", "thonky"]
@@ -96,6 +193,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamespot", "thonky"]
+            },
+            "glance": {
+              "see": "Arrows spin under him, then stop in one direction.",
+              "do": "Stand by that line, then step into it.",
+              "say": "The first hit goes along the arrows. Then it rolls outwards on both sides, one second after the other, so get in right after the first."
             }
           },
           {
@@ -105,13 +207,33 @@
             "mechanicName": "Soulscald",
             "command": "Spread your line, then move into a gap.",
             "see": "Each player gets an outward-facing line marker",
-            "detail": "Do not overlap the first lines. They repeat toward the center, so move between the original lines after they fire.",
+            "detail": "Do not overlap the first lines. They repeat across the whole arena, also on the far side of Rubicante, so move between them after they fire.",
             "cues": ["spread", "lane"],
+            "castActionIds": [31974, 31977],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamespot", "thonky"]
+            },
+            "glance": {
+              "see": "Everyone gets a line that points outwards.",
+              "do": "Spread out around him.",
+              "say": "Right after the first hit the lines come again, this time across the whole floor. Step into a gap then.",
+              "cases": [
+                {
+                  "casts": [31974],
+                  "see": "Everyone gets a line that points outwards.",
+                  "do": "Spread out around him.",
+                  "say": "Right after the first hit the lines come again, this time across the whole floor. Step into a gap then."
+                },
+                {
+                  "casts": [31977],
+                  "see": "Blue lines appear across the whole floor.",
+                  "do": "Step into a gap between the lines.",
+                  "say": "They lie where the first ones were, but now also reach to the other side of him."
+                }
+              ]
             }
           },
           {
@@ -123,11 +245,35 @@
             "see": "One half of the arena is marked while a stack or circles appear",
             "detail": "Take the stack marker into the unmarked half and share it. If everyone has circles instead, spread within that same safe half.",
             "cues": ["stack", "spread"],
+            "castActionIds": [31970, 31972, 31971, 31973],
+            "castBar": {
+              "abilityName": "Sweeping Immolation",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamespot", "thonky"]
+            },
+            "glance": {
+              "see": "Half the floor lights up and markers appear.",
+              "do": "Go behind him, then stack or spread.",
+              "say": "He burns the half in front of him. One shared marker: stack. A circle on everyone: spread out. Both on the safe half.",
+              "cases": [
+                {
+                  "casts": [31970, 31972],
+                  "see": "Half the floor lights up, everyone gets a circle.",
+                  "do": "Go behind him and spread out.",
+                  "say": "He burns the half in front of him. Keep your circle off the others, but stay on the safe half."
+                },
+                {
+                  "casts": [31971, 31973],
+                  "see": "Half the floor lights up, one stack marker.",
+                  "do": "Go behind him and stack.",
+                  "say": "He burns the half in front of him. The marked player has to come to the safe half as well."
+                }
+              ]
             }
           },
           {
@@ -137,15 +283,28 @@
             "mechanicName": "Dualfire",
             "command": "Tanks separate the cones; everyone else stays clear.",
             "see": "Both tanks receive large cone markers",
+            "cues": ["tankbuster", "cleave"],
+            "castActionIds": [32149],
             "roleNotes": {
               "tank": "Use mitigation and aim your cone away from the other tank and party."
             },
-            "cues": ["tankbuster", "cleave"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamespot", "thonky"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Both tanks get a large cone.",
+              "do": "Stay out of the tanks’ cones.",
+              "say": "Both cones are wide and reach across the arena. Stand where no tank is.",
+              "roles": {
+                "tank": {
+                  "do": "Split up, cones away from the party.",
+                  "say": "You each get a wide cone. They must not hit the other tank or the party. Use a cooldown."
+                }
+              }
             }
           }
         ]
@@ -185,7 +344,33 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/mount-ordeals",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Mount Ordeals",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Mount_Ordeals?oldid=1438024",
+        "kind": "wiki",
+        "revision": "oldid 1438024",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Mount Ordeals",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Trial/T05Rubicante.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Mount Ordeals",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/rubicante.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

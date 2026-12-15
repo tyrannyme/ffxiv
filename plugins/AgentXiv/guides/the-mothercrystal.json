@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -98,22 +99,75 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "eorzean-tavern", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Her weapon changes and a colored sign circles her.",
+              "do": "Red: go in. Green: out. Blue: diagonal.",
+              "say": "Nothing is drawn on the floor. Red hits all but her feet, green hits around her, blue hits a wide plus. Dodge this before any marker on you."
+            }
+          },
+          {
+            "id": "mousas-scorn-tank-share",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mousa's Scorn",
+            "command": "Both tanks stand together and share it.",
+            "see": "A shared hit is marked on the tank",
+            "detail": "Both tanks take this hit together. Everyone else stays away from them.",
+            "cues": ["tankbuster", "stack"],
+            "castActionIds": [26070],
+            "castBar": {
+              "abilityName": "Mousa's Scorn",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "A shared hit is marked on the main tank.",
+              "do": "Stay away from the tanks.",
+              "say": "Only the two tanks share this one.",
+              "roles": {
+                "tank": {
+                  "do": "Both tanks stand together.",
+                  "say": "You share this hit. Use a cooldown, and keep it away from the party."
+                }
+              }
             }
           },
           {
             "id": "crystals-destroy-and-read-ray",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Crystals of Light",
+            "mechanicName": "Crystal of Light",
             "command": "Destroy all six crystals; for the Ray, get far from its line.",
             "see": "Six crystals appear and a bright line forms through the arena",
             "detail": "The Conviction gauge reaching 100 wipes the party. Keep damage on the crystals while moving to the edge away from Hydaelyn's Ray; stack for Crystalline Stone III and spread Crystalline Blizzard III circles.",
             "cues": ["adds", "line-stack"],
+            "castActionIds": [26060],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "eorzean-tavern", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Six crystals appear and she is gone.",
+              "do": "Destroy all six crystals.",
+              "say": "If the gauge fills up before they are gone, everyone dies. Keep hitting them while you dodge.",
+              "cases": [
+                {
+                  "casts": [26060],
+                  "see": "A bright line appears across the floor.",
+                  "do": "Go far to the side of the line.",
+                  "say": "The closer you are to the line, the more it hurts. Don’t touch the edge of the arena, that kills you. Then back to the crystals."
+                }
+              ]
             }
           },
           {
@@ -125,11 +179,69 @@
             "see": "A delayed stack or personal circles appear with the next weapon change",
             "detail": "Earth is the stack and ice is the party spread. Do not pre-position for either marker: Dawn Mantle resolves first, then the delayed mechanic follows immediately.",
             "cues": ["stack", "spread"],
+            "castActionIds": [26012, 26014, 27855, 27737, 27854, 27738],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "eorzean-tavern", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "She casts Crystallize.",
+              "do": "Remember: stack or spread comes later.",
+              "say": "Her weapon attack comes first. Dodge that, then take care of the marker, right after it.",
+              "cases": [
+                {
+                  "casts": [26012],
+                  "see": "She casts Crystallize with ice.",
+                  "do": "Remember: you will spread later.",
+                  "say": "Her weapon attack comes first. Dodge that, then spread out right away."
+                },
+                {
+                  "casts": [26014],
+                  "see": "She casts Crystallize with earth.",
+                  "do": "Remember: you will stack later.",
+                  "say": "Her weapon attack comes first. Dodge that, then run together right away."
+                },
+                {
+                  "casts": [27855, 27737],
+                  "see": "One player gets a stack marker.",
+                  "do": "Stack on the marked player.",
+                  "say": "If her weapon attack is still to come, dodge that first. There are about three seconds in between."
+                },
+                {
+                  "casts": [27854, 27738],
+                  "see": "Everyone gets a circle.",
+                  "do": "Spread out.",
+                  "say": "If her weapon attack is still to come, dodge that first. There are about three seconds in between."
+                }
+              ]
+            }
+          },
+          {
+            "id": "parhelic-circle-line-ends",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Parhelic Circle",
+            "command": "Stay out of the middle and off the line ends.",
+            "see": "A shape of green lines like a snowflake appears on the floor",
+            "detail": "An orb bursts in the middle and at the end of every line, almost at once after it shows. Stand in a gap between the longer lines.",
+            "cues": ["sequence"],
+            "castActionIds": [26028, 26061],
+            "castBar": {
+              "abilityName": "Parhelic Circle",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Green lines like a snowflake cover the floor.",
+              "do": "Stand in a gap, away from the line ends.",
+              "say": "An orb bursts in the middle and at the tip of each line, almost as soon as it shows. Be in the gap before that."
             }
           },
           {
@@ -141,7 +253,7 @@
             "see": "Hydaelyn casts Parhelion and three chakram lanes appear in order",
             "detail": "The same lanes return as Subparhelion in their original order. Start just outside the first lane, then move into it after it fires; this avoids the later two waves.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [26032, 27734],
+            "castActionIds": [26032, 26062, 27734, 26063],
             "castBar": {
               "abilityName": "Parhelion",
               "followupAbilityNames": ["Subparhelion"],
@@ -152,6 +264,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "eorzean-tavern", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Chakrams fly out in three sets of lines.",
+              "do": "Stand between the lines.",
+              "say": "Remember where the first set was. All three come back in the same order, so step into the first lines once they have fired.",
+              "cases": [
+                {
+                  "casts": [26032, 26062],
+                  "see": "Chakrams fly out in three sets of lines.",
+                  "do": "Stand between the lines.",
+                  "say": "Remember where the first set was. All three come back in the same order."
+                },
+                {
+                  "casts": [27734, 26063],
+                  "see": "The chakrams fire back through the arena.",
+                  "do": "Wait by the first lines, then step in.",
+                  "say": "Together the three sets cover nearly everything. The lines that have just fired are the safe place for the other two."
+                }
+              ]
             }
           },
           {
@@ -163,7 +294,7 @@
             "see": "Hydaelyn casts Lightwave as staggered waves form at the edge",
             "detail": "Echoes is a repeated stack immediately after Lightwave. Finish all its hits before moving: the waves travel slowly enough to relocate afterward, and leaving early can split the stack.",
             "cues": ["stack", "sequence"],
-            "castActionIds": [26260],
+            "castActionIds": [26259, 26260, 26261, 26037, 26038, 26039],
             "castBar": {
               "abilityName": "Lightwave",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
@@ -173,6 +304,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "eorzean-tavern", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Waves of light appear at the edges.",
+              "do": "Stack first, then dodge the waves.",
+              "say": "The waves are slow and don’t start together. The stack hits five times, so stay for all of it and then go where no wave is heading.",
+              "cases": [
+                {
+                  "casts": [26259, 26260, 26261],
+                  "see": "Waves of light appear at the edges.",
+                  "do": "Look where no wave is heading.",
+                  "say": "They are slow and don’t start together. First comes a stack with five hits. Stay for all of it, then go to that spot."
+                },
+                {
+                  "casts": [26037, 26038, 26039],
+                  "see": "One player gets a stack marker.",
+                  "do": "Stack up and stay for all five hits.",
+                  "say": "Leaving early puts the damage on the others. The waves are slow, there is time to dodge them afterwards."
+                }
+              ]
             }
           }
         ]
@@ -190,12 +340,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Mothercrystal modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Endwalker/Trial/T02Hydaelyn",
+        "title": "BossMod: The Mothercrystal",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Trial/T02Hydaelyn.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -215,11 +365,41 @@
       },
       {
         "id": "cgwiki",
-        "title": "Console Games Wiki: The Mothercrystal",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Mothercrystal",
+        "title": "The Mothercrystal",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Mothercrystal?oldid=1599518",
         "kind": "wiki",
-        "revision": "oldid=1439382",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599518",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Mothercrystal",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/hydaelyn.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ludo",
+        "title": "ludo.guide: The Mothercrystal",
+        "url": "https://www.ludo.guide/guide/final-fantasy-xiv-endwalker/hydaelyn-trial-the-mothercrystal",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "primagames",
+        "title": "primagames.com: The Mothercrystal",
+        "url": "https://primagames.com/gaming/endwalker-the-mothercrystal-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thegamer",
+        "title": "thegamer.com: The Mothercrystal",
+        "url": "https://www.thegamer.com/final-fantasy-14-endwalker-the-mothercrystal-hydaelyn-trial-guide-walkthrough/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

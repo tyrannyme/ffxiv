@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -89,7 +90,7 @@
             "see": "One huge orb or many small orbs rise around Phoinix",
             "detail": "The huge orb explodes in the center. Small orbs resolve around the edge before the final blast under Phoinix: wait in the center, then move into an edge space cleared by the first explosions.",
             "cues": ["sequence"],
-            "castActionIds": [26262, 26264],
+            "castActionIds": [26262, 26263, 26264, 26265],
             "castBar": {
               "abilityName": "Experimental Fireplume",
               "sourceIds": ["icy-veins", "gamer-guides"]
@@ -99,6 +100,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "see": "One huge fireball or many small ones rise.",
+              "do": "One: go out. Many: go to the middle.",
+              "say": "The single big one lands in the middle. The small ones burst around the edge first, and the last one hits the middle.",
+              "cases": [
+                {
+                  "casts": [26262, 26263],
+                  "see": "One huge fireball rises over him.",
+                  "do": "Get out of the middle.",
+                  "say": "It lands in the middle a moment after the cast and is large. Don’t touch the edge of the arena, that kills you."
+                },
+                {
+                  "casts": [26264, 26265],
+                  "see": "Many small fireballs circle him.",
+                  "do": "Middle first, then out.",
+                  "say": "They burst around the edge, pair after pair. Step to where the first pair went off before the last one hits the middle."
+                }
+              ]
             }
           },
           {
@@ -110,7 +130,7 @@
             "see": "Four dark flames appear and four players receive black markers",
             "detail": "Put each marked AoE on a darkened fire to destroy it before Darkened Blaze finishes. Unmarked players stay clear of the marked players' circles.",
             "cues": ["adds", "spread"],
-            "castActionIds": [26297, 26300],
+            "castActionIds": [28378, 28379, 28380],
             "castBar": {
               "abilityName": "Darkened Fire",
               "followupAbilityNames": ["Brightened Fire"],
@@ -121,6 +141,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "see": "Four dark flames appear, then four players get marked.",
+              "do": "Marked: stand on a dark flame.",
+              "say": "Your circle puts the flame out. Take one that nobody else is using. If flames are left, they hit everyone. Not marked: keep away from the marked ones."
             }
           },
           {
@@ -143,17 +168,41 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "see": "He casts Left or Right Cinderwing.",
+              "do": "Go to his other side.",
+              "say": "It burns the half with that name. Left and right count from where he looks, not from where you stand.",
+              "cases": [
+                {
+                  "casts": [26292],
+                  "see": "He casts Right Cinderwing.",
+                  "do": "Go to his left side.",
+                  "say": "His left, the way he is looking. If you stand in front and face him, that is on your right."
+                },
+                {
+                  "casts": [26293],
+                  "see": "He casts Left Cinderwing.",
+                  "do": "Go to his right side.",
+                  "say": "His right, the way he is looking. If you stand in front and face him, that is on your left."
+                }
+              ]
             }
           },
           {
             "id": "sunbirds-separate-and-kill",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Sunbirds",
+            "mechanicName": "Sunbird",
             "command": "Tanks split the sunbirds; kill them apart.",
             "see": "Two targetable sunbirds appear during the Phoinix Fire gauge",
-            "detail": "Take one to each side so their large circles do not overlap. After they die, place the next pair in empty spaces; their death circles leave the center safe for Dead Rebirth.",
+            "detail": "Take one to each side so their large circles do not overlap. After they die, pull the next pair away from each other and from the dead ones. Birds that died too close together make Dead Rebirth stronger, which hits everyone and can kill the party. Don't let the Phoinix Fire gauge get full: at 100 it kills everyone.",
             "cues": ["adds"],
+            "castActionIds": [26281, 28382],
+            "castBar": {
+              "abilityName": "Dead Rebirth",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "roleNotes": {
               "tank": "Pick up one each and keep the two sunbirds apart."
             },
@@ -162,6 +211,32 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two Sunbirds with big circles appear.",
+              "do": "Kill the birds quickly.",
+              "say": "If the Phoinix Fire bar gets full, everyone dies. Birds also have to die apart, away from dead ones too, or the big hit afterwards can kill you all.",
+              "roles": {
+                "tank": {
+                  "do": "Take one each and pull them apart.",
+                  "say": "Their circles must not overlap, not even with the birds that are already dead. Otherwise the big hit afterwards can kill everyone."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [26281, 28382],
+                  "see": "He casts Dead Rebirth.",
+                  "do": "Heal up, a big hit comes.",
+                  "say": "It hits everyone, wherever you stand. It’s stronger when birds died close together.",
+                  "roles": {
+                    "healer": {
+                      "do": "Fill everyone up and shield them.",
+                      "say": "It hits everyone, wherever they stand. It’s stronger when birds died close together."
+                    }
+                  }
+                }
+              ]
             }
           },
           {
@@ -169,9 +244,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Fledgling Flight",
-            "command": "Start at the last bird; follow the first blast.",
+            "command": "Start at the second bird; go across from the first.",
             "see": "Sparkfledged appear one at a time around the arena",
-            "detail": "Their inward cones resolve in spawn order. Stand by the last bird, then move into the space cleared by the first cone.",
+            "detail": "Their inward cones resolve in spawn order. The first cone misses the spot at the second bird, so wait there. Once the first cone has fired, move across from the first bird, where it just hit.",
             "cues": ["sequence"],
             "castActionIds": [26282, 26283],
             "castBar": {
@@ -184,6 +259,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "see": "Birds appear around the arena, one after another.",
+              "do": "Start at the second bird.",
+              "say": "The first blast misses you there. Right after it, run to the spot across from the first bird, where it just hit. The blasts are two seconds apart."
             }
           },
           {
@@ -195,7 +275,7 @@
             "see": "Flame lines advance inward from the cardinal edges",
             "detail": "The lines form a plus through the center, leaving intercardinal quadrants safe. If Searing Breeze follows, move as the ground AoEs are placed rather than staying in the quadrant.",
             "cues": ["lane", "spread"],
-            "castActionIds": [26270, 26271],
+            "castActionIds": [26270, 26271, 28034, 26294, 26295],
             "castBar": {
               "abilityName": "Devouring Brand",
               "followupAbilityNames": ["Searing Breeze"],
@@ -206,6 +286,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "see": "Lines of fire creep in from four sides.",
+              "do": "Stand between the lines, away from them.",
+              "say": "They meet as a plus in the middle and then get wider. The four corners between them are safe.",
+              "cases": [
+                {
+                  "casts": [26270, 26271, 28034],
+                  "see": "Lines of fire creep in from four sides.",
+                  "do": "Stand between the lines, away from them.",
+                  "say": "They meet as a plus in the middle and then get wider. The four corners between them are safe."
+                },
+                {
+                  "casts": [26294, 26295],
+                  "see": "He casts Searing Breeze.",
+                  "do": "Step out of the circle under you.",
+                  "say": "The circles stay where you stood when they appeared. If there are fire lines on the floor, don’t step into those."
+                }
+              ]
             }
           },
           {
@@ -228,6 +327,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "see": "He flies off and hovers at the edge.",
+              "do": "Find him, go to the side of his path.",
+              "say": "He dives through the middle of the arena, in a wide line. Later in the fight, some players also get circles: spread out along the safe sides.",
+              "cases": [
+                {
+                  "casts": [26285, 26286, 26287],
+                  "see": "He hovers at the edge, about to dive.",
+                  "do": "Go to the side of his path.",
+                  "say": "He dives through the middle of the arena, in a wide line. Left and right of it are safe."
+                },
+                {
+                  "casts": [26288],
+                  "see": "Purple markers appear on players.",
+                  "do": "Spread out, beside his path.",
+                  "say": "Keep your circle off the others, and stay out of the middle line he dives through."
+                }
+              ]
             }
           },
           {
@@ -252,6 +370,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Both tanks get marked for a big hit.",
+              "do": "Stay away from both tanks.",
+              "say": "Each hit also burns everyone who stands close.",
+              "roles": {
+                "tank": {
+                  "do": "Split up and use a cooldown.",
+                  "say": "Each of you gets a circle. Keep them apart from each other and from the party."
+                }
+              }
             }
           }
         ]
@@ -273,7 +403,7 @@
         "url": "https://www.icy-veins.com/ffxiv/the-third-circle-normal-raid-guide",
         "kind": "article",
         "author": "Lyra",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-guides",
@@ -282,6 +412,46 @@
         "kind": "article",
         "author": "Matt Chard",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Asphodelos: The Third Circle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Asphodelos:_The_Third_Circle?oldid=1583177",
+        "kind": "wiki",
+        "revision": "oldid 1583177",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Asphodelos: The Third Circle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Raid/P3NPhoinix.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Asphodelos: The Third Circle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p3n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "techraptor",
+        "title": "techraptor.net: Asphodelos: The Third Circle",
+        "url": "https://techraptor.net/gaming/guides/final-fantasy-xiv-asphodelos-third-circle-raid-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gamepur",
+        "title": "gamepur.com: Asphodelos: The Third Circle",
+        "url": "https://gamepur.com/?p=274170",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

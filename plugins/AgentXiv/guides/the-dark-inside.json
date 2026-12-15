@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -50,7 +51,7 @@
             "see": "Paradeigma hazards are out and arrows show the floor's rotation",
             "detail": "You are held in place while the floor turns 90 degrees, but the snakes or behemoths turn with it. Choose a position that will be safe after their new orientation, then move once the bind ends.",
             "cues": ["sequence"],
-            "castActionIds": [26210, 26211],
+            "castActionIds": [28361, 26159, 26160, 26568, 26559],
             "castBar": {
               "abilityName": "Astral Flow",
               "sourceIds": ["cgwiki", "icy-veins"]
@@ -60,6 +61,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "gamer-guides"]
+            },
+            "glance": {
+              "see": "Big arrows circle the arena.",
+              "do": "Move to where it will be safe.",
+              "say": "The floor and the beasts on it turn a quarter, the way the arrows point, and you stay where you are. Stand wrong? Run as soon as you can move.",
+              "cases": [
+                {
+                  "casts": [26568],
+                  "see": "Two behemoths or two snakes appear.",
+                  "do": "Stand clear of them. Nothing turns yet.",
+                  "say": "Behemoths burst over their own corner and a bit more: go deep into a free one. Snakes fire a wide line ahead: stand beside or between the lines."
+                },
+                {
+                  "casts": [26559],
+                  "see": "Two behemoths or two snakes appear.",
+                  "do": "Wait for the arrows. The floor turns.",
+                  "say": "The beasts strike only after the floor has turned a quarter and taken them along. Big arrows show which way."
+                }
+              ]
             }
           },
           {
@@ -67,11 +87,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Exoterikos",
-            "command": "Read the rune: triangle north/south; square opposite.",
+            "command": "Triangle: go to a corner beside it. Square: go opposite.",
             "see": "A colored beam points to a triangle or square rune at an edge",
-            "detail": "The triangle fires a broad cone from its edge and leaves the two side strips safe. The square covers its half of the arena, so cross to the other half.",
+            "detail": "The triangle fires a broad cone from its edge to both far corners, so the corners next to it are safe. The square covers its half of the arena, so cross to the other half. Trimorphos Exoterikos puts up three runes, which fire one after another.",
             "cues": ["lane"],
-            "castActionIds": [26561],
+            "castActionIds": [27702, 26561, 26562, 26571, 26572],
             "castBar": {
               "abilityName": "Exoterikos",
               "sourceIds": ["cgwiki", "gamer-guides"]
@@ -81,6 +101,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "gamer-guides"]
+            },
+            "glance": {
+              "see": "A beam points to a shape at the edge.",
+              "do": "Triangle: beside it. Square: opposite.",
+              "say": "The triangle fires a cone into both far corners, so go to a corner next to it. The square hits its whole half of the floor.",
+              "cases": [
+                {
+                  "casts": [27702, 26561],
+                  "see": "A beam points to a shape at the edge.",
+                  "do": "Triangle: beside it. Square: opposite.",
+                  "say": "The triangle fires a cone into both far corners, so go to a corner next to it. The square hits its whole half of the floor."
+                },
+                {
+                  "casts": [26562],
+                  "see": "Three shapes appear, one after another.",
+                  "do": "Dodge them in the order they came.",
+                  "say": "They fire about four seconds apart. Triangle: a corner next to it. Square: the other half. Move on as soon as one has fired."
+                },
+                {
+                  "casts": [26572],
+                  "see": "The triangle is about to fire.",
+                  "do": "Go to a corner right beside it.",
+                  "say": "Its cone gets wider the farther it goes and covers both far corners. If behemoths are out too, take the corner without one."
+                },
+                {
+                  "casts": [26571],
+                  "see": "The square is about to fire.",
+                  "do": "Cross to the other half.",
+                  "say": "It hits the whole half that it is on. With two big circles, stand in the middle of the north or south edge. With behemoths, take a corner without one."
+                }
+              ]
             }
           },
           {
@@ -92,7 +143,7 @@
             "see": "Small AoEs begin appearing beneath each player",
             "detail": "Each wave follows your current position. Keep a clear path and avoid running through the group while the three waves chase you.",
             "cues": ["sequence", "spread"],
-            "castActionIds": [26603],
+            "castActionIds": [26576, 26575, 26574],
             "castBar": {
               "abilityName": "Phlegethon",
               "sourceIds": ["cgwiki", "gamer-guides"]
@@ -102,6 +153,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "gamer-guides"]
+            },
+            "glance": {
+              "see": "Circles appear under everyone.",
+              "do": "Keep moving until the third wave.",
+              "say": "Each wave lands where you stood when it appeared. Run one way with free floor, not through the others."
             }
           },
           {
@@ -113,7 +169,7 @@
             "see": "A large stack marker appears on one player",
             "detail": "Styx hits the stack repeatedly and heavily. Arrive promptly and stay together for the full sequence; tanks mitigate and healers prepare sustained party healing.",
             "cues": ["stack", "sequence"],
-            "castActionIds": [26611],
+            "castActionIds": [26587, 26586],
             "castBar": {
               "abilityName": "Styx",
               "sourceIds": ["icy-veins", "gamer-guides"]
@@ -127,6 +183,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "One player gets a big stack marker.",
+              "do": "Stack up and stay for all five hits.",
+              "say": "It hits five times and very hard. With people missing, the group dies. Use what you have to take less damage.",
+              "roles": {
+                "healer": {
+                  "do": "Stack, shield and keep healing.",
+                  "say": "It hits everyone five times in about five seconds. Put shields up before, and heal through all of it."
+                }
+              }
             }
           },
           {
@@ -138,7 +206,7 @@
             "see": "Zodiark begins the Kokytos cast",
             "detail": "Kokytos reduces every party member to 1 HP. It is not immediately followed by damage, but heal the party promptly before later attacks overlap it.",
             "cues": ["raidwide"],
-            "castActionIds": [27744],
+            "castActionIds": [27687, 27743],
             "castBar": {
               "abilityName": "Kokytos",
               "sourceIds": ["cgwiki", "icy-veins"]
@@ -151,6 +219,110 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "gamer-guides"]
+            },
+            "glance": {
+              "see": "He casts Kokytos.",
+              "do": "Everyone drops to 1 HP. Heal up.",
+              "say": "It can’t be stopped and doesn’t kill by itself. The next hit that touches you does, until you are healed.",
+              "roles": {
+                "healer": {
+                  "do": "Heal the whole party right after it.",
+                  "say": "Everyone is left with 1 HP. There is a little time before the next attack."
+                }
+              }
+            }
+          },
+          {
+            "id": "triple-esoteric-ray-order",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Triple Esoteric Ray",
+            "command": "Start where the last rune appears, then step over.",
+            "see": "Three green runes appear along the edge in front of Zodiark, the middle one or the two outer ones first",
+            "detail": "Each rune fires a line as wide as a third of the arena, and nothing on the floor shows it. They fire in the order they appeared, about three seconds apart. Wait in front of a rune that came last and step into a lane that has just fired.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [26564, 26570],
+            "castBar": {
+              "abilityName": "Triple Esoteric Ray",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Green shapes appear in front of him.",
+              "do": "Stand at the one that came last.",
+              "say": "The floor doesn’t show their lines. Once the first has fired, step over into its lane. A triangle can fire with the first one: stay out of its cone too."
+            }
+          },
+          {
+            "id": "algedon-side-corner",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Algedon",
+            "command": "Run to a corner he isn’t in and isn’t facing.",
+            "see": "Zodiark moves to a front corner of the arena",
+            "detail": "He strikes from his corner to the opposite one, over more than half the floor. Whoever is hit gets thrown off the arena. Only the two other corners are safe.",
+            "cues": ["lane", "knockback"],
+            "castActionIds": [26577, 26578, 26579],
+            "castBar": {
+              "abilityName": "Algedon",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He moves to one corner of the arena.",
+              "do": "Run to a corner beside him, not across.",
+              "say": "He strikes from his corner to the opposite one. Whoever gets hit flies off the arena. Only the two other corners are safe.",
+              "cases": [
+                {
+                  "casts": [26577],
+                  "see": "He moves to one corner of the arena.",
+                  "do": "Run to the northeast corner.",
+                  "say": "He strikes the other diagonal, and whoever gets hit flies off the arena. Southwest is safe too, if you’re closer to it."
+                },
+                {
+                  "casts": [26578],
+                  "see": "He moves to one corner of the arena.",
+                  "do": "Run to the northwest corner.",
+                  "say": "He strikes the other diagonal, and whoever gets hit flies off the arena. Southeast is safe too, if you’re closer to it."
+                }
+              ]
+            }
+          },
+          {
+            "id": "astral-eclipse-star-grid",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Astral Eclipse",
+            "command": "Find the stars at each arrow; stand clear of them.",
+            "see": "Zodiark flies around the arena, and arrows point down from patterns of stars at three sides",
+            "detail": "Think of the floor as a grid of three by three. Each star drops a circle on one part of it. The three patterns fall one after another, about four seconds apart, in the order they appeared. The first leaves the east and west edges free, the second hits only the corners, and the third hits everything but the corners.",
+            "cues": ["sequence"],
+            "castActionIds": [26563, 26573],
+            "castBar": {
+              "abilityName": "Astral Eclipse",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He flies around, arrows point down from stars.",
+              "do": "Start at the east or west edge.",
+              "say": "Stay in the middle of that edge for the first two hits. The second takes only the corners. Right after it, run deep into a corner: the third hits the rest."
             }
           }
         ]
@@ -168,10 +340,10 @@
       {
         "id": "cgwiki",
         "title": "The Dark Inside",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Dark_Inside",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Dark_Inside?oldid=1439269",
         "kind": "wiki",
         "revision": "oldid 1439269",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -196,6 +368,45 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Dark Inside",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Trial/T01Zodiark.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Dark Inside",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/zodiark.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: The Dark Inside",
+        "url": "https://thonky.com/final-fantasy-xiv/duties/the-dark-inside",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "primagames",
+        "title": "primagames.com: The Dark Inside",
+        "url": "https://primagames.com/gaming/endwalker-the-dark-inside-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gamepur",
+        "title": "gamepur.com: The Dark Inside",
+        "url": "https://gamepur.com/?p=265555",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

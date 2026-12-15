@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,7 +52,7 @@
             "see": "The detached head and body point in different directions",
             "detail": "The head cleaves the half of the arena it faces, while the body fires a line. The open quadrant is behind the head's arrow and off either side of the body's arrow. Use the drains to reach it when the arena is flooded.",
             "cues": ["cleave", "lane"],
-            "castActionIds": [26615, 26616, 26617],
+            "castActionIds": [26615, 26616, 26617, 26621, 26622],
             "castBar": {
               "abilityName": "Spoken Cataract",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
@@ -61,6 +62,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "see": "A second head shows up and arrows circle the boss.",
+              "do": "Go behind the head, beside the body.",
+              "say": "The head hits the half it faces. The body hits a wide line in front and behind it. Stay well out to the side. With water around, use the grates."
             }
           },
           {
@@ -82,6 +88,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "see": "He starts to flood the arena.",
+              "do": "Get onto a platform or a grate.",
+              "say": "It hits everyone once, and then the water hurts as long as you stand in it. Stay on the platforms and grates until it drains."
             }
           },
           {
@@ -90,10 +101,10 @@
             "placement": "support",
             "mechanicName": "Tainted Flood → Predatory Sight",
             "command": "Spread circles, then pair up for triangle markers.",
-            "see": "Personal circles resolve, then everyone gains a triangle marker",
-            "detail": "First leave space between marked players. Then regroup with at least one other player for Predatory Sight; on the flooded arena, use the same safe platform or a drain rather than crossing water.",
+            "see": "Personal circles appear; at another time everyone gains a triangle marker",
+            "detail": "For the circles, leave space between marked players. Predatory Sight comes after them, but another attack can be in between: then regroup with at least one other player. On the flooded arena, use the same safe platform or a drain rather than crossing water.",
             "cues": ["spread", "stack"],
-            "castActionIds": [26632, 26634],
+            "castActionIds": [26632, 26633, 26634, 26635],
             "castBar": {
               "abilityName": "Tainted Flood",
               "followupAbilityNames": ["Predatory Sight"],
@@ -104,6 +115,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "see": "Circles or triangles appear over players.",
+              "do": "Circles: spread out. Triangles: pair up.",
+              "say": "The two need the opposite, so look at the marker over your head. Stay out of the water while you move.",
+              "cases": [
+                {
+                  "casts": [26632, 26633],
+                  "see": "Circles appear on players.",
+                  "do": "Spread out.",
+                  "say": "Keep your circle off the others. With water around, use the platforms and the grates between them."
+                },
+                {
+                  "casts": [26634, 26635],
+                  "see": "Everyone gets a triangle over their head.",
+                  "do": "Stand with at least one other player.",
+                  "say": "Alone it hurts more and leaves you open to the next hits. Stand close together on the same dry spot."
+                }
+              ]
             }
           },
           {
@@ -115,7 +145,7 @@
             "see": "The detached head waits at an arena edge; a platform gains a knockback marker",
             "detail": "Dissociation cleaves the half facing the detached head, so take the opposite half before it dashes. When Shockwave overlaps it, either negate the knockback or line up to land across a drain—not into floodwater.",
             "cues": ["knockback", "sequence"],
-            "castActionIds": [26628, 26631],
+            "castActionIds": [26628, 26630, 26631],
             "castBar": {
               "abilityName": "Dissociation",
               "followupAbilityNames": ["Shockwave"],
@@ -126,6 +156,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A head flies off, or a platform gets a push marker.",
+              "do": "Head: other half. Marker: start close.",
+              "say": "The head hits the half it looks down. The push throws you away from the marker, so aim along a grate. The arena edge kills.",
+              "cases": [
+                {
+                  "casts": [26628, 26630],
+                  "see": "A head flies off and waits at the arena edge.",
+                  "do": "Go to the half it isn’t facing.",
+                  "say": "After a moment it dives through half the arena. If a push comes first, let it throw you into the safe half."
+                },
+                {
+                  "casts": [26631],
+                  "see": "A platform gets a marker and he jumps there.",
+                  "do": "Start close, in line with a grate.",
+                  "say": "You get thrown away from where he lands. Aim for dry floor, and for the half that no head is facing. Touching the arena edge kills you."
+                }
+              ]
             }
           },
           {
@@ -150,6 +200,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "see": "A tank gets a marker, and a line points at somebody.",
+              "do": "Stack in the line, away from the tank.",
+              "say": "Everyone but the marked tank shares the line. The hit around the tank gets weaker the farther away you are.",
+              "roles": {
+                "tank": {
+                  "do": "Marked: run from the group, cooldown.",
+                  "say": "Your hit spreads out and hurts everyone close to you. If the marker isn’t on you, share the line with the others."
+                }
+              }
             }
           },
           {
@@ -174,6 +235,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "game-data"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "A shared hit is marked on the main tank.",
+              "do": "Stay away from the tanks.",
+              "say": "Only the two tanks share this one.",
+              "roles": {
+                "tank": {
+                  "do": "Both tanks stand together.",
+                  "say": "You share this hit. Use a cooldown, and keep it away from the party."
+                }
+              }
             }
           }
         ]
@@ -205,6 +278,46 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Asphodelos: The Second Circle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Asphodelos:_The_Second_Circle?oldid=1583175",
+        "kind": "wiki",
+        "revision": "oldid 1583175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Asphodelos: The Second Circle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Raid/P2NHippokampos.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Asphodelos: The Second Circle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p2n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "techraptor",
+        "title": "techraptor.net: Asphodelos: The Second Circle",
+        "url": "https://techraptor.net/gaming/guides/final-fantasy-xiv-asphodelos-raid-guide-second-circle",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "sirusgaming",
+        "title": "sirusgaming.com: Asphodelos: The Second Circle",
+        "url": "https://sirusgaming.com/ffxiv-raid-pandaemonium-asphodelos-the-second-circle-guide/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

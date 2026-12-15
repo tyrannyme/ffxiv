@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -45,10 +46,11 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Pinax",
-            "command": "Read the lit well; take its matching safe spot.",
-            "see": "One or more elemental quadrants are exposed and Pinax begins casting",
-            "detail": "Stay out of every elemental quadrant. Lightning: move to a corner for the center proximity hit. Water: stand near center to land in a corner, or prevent the knockback. Poison: spread. Fire: stack on the marked player. With several wells, the one that erupts resolves next.",
+            "command": "Read the lit well; answer its element.",
+            "see": "One or more corners of the arena have an elemental well and Pinax begins casting",
+            "detail": "Keep off the well in the middle of each changed quadrant, and off the spikes at the arena edge. Lightning: move to a corner for the center proximity hit. Water: stand just off the center, lined up with a gap between two wells, or prevent the knockback. Poison: spread. Fire: stack on the marked player. With several wells, the one that lights up resolves next.",
             "cues": ["sequence", "knockback"],
+            "castActionIds": [27087, 27199, 27195, 27198, 27194, 27196, 27192, 27197, 27193],
             "castBar": {
               "abilityName": "Pinax",
               "sourceIds": ["icy-veins", "gamer-guides"]
@@ -58,6 +60,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A well lights up in one corner of the floor.",
+              "do": "Look which well lights up.",
+              "say": "Lightning: run to a corner. Water: it pushes you from the middle. Poison: spread out. Fire: stack up. Stay off the wells themselves.",
+              "cases": [
+                {
+                  "casts": [27199, 27195],
+                  "see": "The lightning well lights up.",
+                  "do": "Run to a corner.",
+                  "say": "It hits hardest in the middle. Stop before the spikes at the edge, touching them kills you, and stay off the well."
+                },
+                {
+                  "casts": [27198, 27194],
+                  "see": "The water well lights up.",
+                  "do": "Stand just off the middle.",
+                  "say": "It throws you outwards a fair bit. Line up with a gap between two wells, so that you don’t land on one or in the spikes."
+                },
+                {
+                  "casts": [27196, 27192],
+                  "see": "The poison well lights up.",
+                  "do": "Spread out.",
+                  "say": "Everyone gets a circle. Being hit by two of them kills you. Stay off the wells while you move."
+                },
+                {
+                  "casts": [27197, 27193],
+                  "see": "The fire well lights up.",
+                  "do": "Stack on the marked player.",
+                  "say": "You share this hit. Stay off the wells while you run there."
+                }
+              ]
             }
           },
           {
@@ -69,11 +103,42 @@
             "see": "A direction marker appears at an arena edge with a sword or cloak",
             "detail": "Hesperos shifts to that marker. A sword is a broad cone toward center, so move to its side. A cloak knocks away from the marker, so stand directly in front of it to be pushed safely toward center instead of the wall.",
             "cues": ["cleave", "knockback"],
+            "castActionIds": [27210, 27211, 27212, 27213, 27214, 28078, 28079, 28080, 28081, 28082],
+            "castBar": {
+              "abilityName": "Northerly Shift",
+              "alternateAbilityNames": [
+                "Southerly Shift",
+                "Easterly Shift",
+                "Westerly Shift",
+                "Shifting Strike"
+              ],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A sword or a cloak appears at one edge.",
+              "do": "Go to that edge and read the sign.",
+              "say": "Sword: stand at his side along that wall. Cloak: stand right in front of him. He jumps there when the cast ends.",
+              "cases": [
+                {
+                  "casts": [27210, 27211, 27212, 27213, 27214],
+                  "see": "A sword appears at one edge.",
+                  "do": "Go to that edge, beside the sword.",
+                  "say": "He cuts nearly the whole arena from there. Only the corners next to him along that wall are safe. Don’t touch the spikes."
+                },
+                {
+                  "casts": [28078, 28079, 28080, 28081, 28082],
+                  "see": "A cloak appears at one edge.",
+                  "do": "Stand right in front of the cloak.",
+                  "say": "He throws everyone far away from there. Stand close and in line with the middle, or you fly into the spikes and die."
+                }
+              ]
             }
           },
           {
@@ -85,11 +150,18 @@
             "see": "Four center towers each show a crossed-out role icon",
             "detail": "Every tower needs a player. Do not enter the one marked with your own role: sword bars DPS, shield bars tanks, and cross bars healers.",
             "cues": ["stack"],
+            "castActionIds": [27101, 27204, 27205, 27206],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four circles with crossed-out role signs in the middle.",
+              "do": "Stand in a circle that isn’t your role.",
+              "say": "Each circle needs somebody. The crossed-out sign is the role that may not stand there. With your own sign on it, it kills you."
             }
           },
           {
@@ -101,11 +173,17 @@
             "see": "An orb tethered to a player shows a crossed-out role icon",
             "detail": "Match with or pop an orb whose barred role is not yours. Each extra orb inflicts Thrice-come Ruin; reaching three stacks causes Doom.",
             "cues": ["sequence"],
+            "castActionIds": [27097],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["icy-veins", "gamer-guides", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Green orbs with crossed-out role signs fly in.",
+              "do": "Touch one orb that isn’t your role.",
+              "say": "The crossed-out sign is the role that may not take it. Take one and then keep away from the rest, because the third one kills you."
             }
           },
           {
@@ -116,6 +194,7 @@
             "command": "Tank: mitigate Elegant Evisceration.",
             "see": "Hesperos begins Elegant Evisceration on the tank",
             "cues": ["tankbuster"],
+            "castActionIds": [27216],
             "roleNotes": {
               "tank": "Use a personal defensive cooldown before the hit."
             },
@@ -124,6 +203,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-guides", "console-games-wiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "He winds up a big hit on the tank.",
+              "do": "Stay away from the tank.",
+              "say": "It hurts everyone close to the tank too.",
+              "roles": {
+                "tank": {
+                  "do": "Use a cooldown, away from the others.",
+                  "say": "A heavy hit on you, and it also hurts everyone who stands close."
+                }
+              }
             }
           }
         ]
@@ -159,9 +250,10 @@
       {
         "id": "console-games-wiki",
         "title": "Asphodelos: The Fourth Circle",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Asphodelos:_The_Fourth_Circle",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Asphodelos:_The_Fourth_Circle?oldid=1583179",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1583179"
       },
       {
         "id": "game-data",
@@ -171,6 +263,38 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Asphodelos: The Fourth Circle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Raid/P4NHesperos.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Asphodelos: The Fourth Circle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p4n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "sirusgaming",
+        "title": "sirusgaming.com: Asphodelos: The Fourth Circle",
+        "url": "https://sirusgaming.com/ffxiv-raid-pandaemonium-asphodelos-the-fourth-circle-guide/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gamepur",
+        "title": "gamepur.com: Asphodelos: The Fourth Circle",
+        "url": "https://gamepur.com/?p=274310",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
