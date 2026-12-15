@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -56,6 +57,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["official-blog", "cgwiki", "game-data"]
+            },
+            "glance": {
+              "see": "Rathalos flies and the edge of the arena burns.",
+              "do": "Drink Mega Potions. Nothing else heals.",
+              "say": "Your healers can’t bring your health back any more. You have ten for the whole fight, so drink while you can still survive the next hit.",
+              "roles": {
+                "healer": {
+                  "do": "Clear Burns and poison, and attack.",
+                  "say": "Your heals do nothing from here on. You can still remove Burns and poison. Everyone drinks their own Mega Potions."
+                }
+              }
             }
           },
           {
@@ -73,6 +85,51 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["official-blog", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "He turns to someone and gets ready to charge.",
+              "do": "Step sideways out of his path.",
+              "say": "He runs all the way to that player and throws back everyone on the way. He doesn’t care who the tank is, so watch where he looks."
+            }
+          },
+          {
+            "id": "mangle-right-side",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mangle",
+            "command": "Go to his right side, or back off.",
+            "see": "Rathalos lifts his tail and opens his mouth",
+            "detail": "He bites in front, and his tail hits behind him and on his left at the same time. Only his right side or 12 yalms of distance is safe. In the air it is only a swipe to the front. Nothing on the floor shows it, and players who are hit too often get stunned.",
+            "cues": ["cleave"],
+            "castActionIds": [10346, 10362],
+            "castBar": {
+              "abilityName": "Mangle",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He lifts his tail and opens his mouth.",
+              "do": "Go to his right, or back off.",
+              "say": "He bites in front while his tail hits behind him and on his left. From 12 yalms away nothing reaches you.",
+              "cases": [
+                {
+                  "casts": [10346],
+                  "see": "He lifts his tail and opens his mouth.",
+                  "do": "Go to his right, or back off.",
+                  "say": "He bites in front while his tail hits behind him and on his left. From 12 yalms away nothing reaches you."
+                },
+                {
+                  "casts": [10362],
+                  "see": "In the air, he draws back for a swipe.",
+                  "do": "Get out from in front of him.",
+                  "say": "It comes in about a second and a half. His sides and his back are safe, and so is far away."
+                }
+              ]
             }
           },
           {
@@ -80,9 +137,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Tail Swing",
-            "command": "Leave the rear when his tail rises.",
+            "command": "Back off when his tail goes up. He sweeps twice.",
             "see": "Rathalos raises his tail before the spin",
-            "detail": "The spin has no ground marker. Melee can favor his left flank between attacks, but move clear when the tail comes up instead of trying to finish a cast.",
+            "detail": "The spin has no ground marker. The first sweep covers his whole right side, then he turns around and sweeps the other half. Back off about 12 yalms. Close to him only his left flank is safe, and only for the first sweep.",
             "cues": ["cleave"],
             "castActionIds": [10348, 11451],
             "trust": {
@@ -90,6 +147,63 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["official-blog", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Rathalos lifts his tail.",
+              "do": "Run well away from him, 12 yalms.",
+              "say": "He sweeps his right side first, then turns and sweeps the other half too. His left side is only safe for the first one. Nothing on the floor shows it."
+            }
+          },
+          {
+            "id": "flaming-recoil-get-behind",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Flaming Recoil",
+            "command": "Get behind him.",
+            "see": "Rathalos turns to a player, lowers his body and holds still",
+            "detail": "He jumps back and blasts fire at the ground in front of him. It throws players back and burns them. Nothing on the floor shows it, and you have about two seconds.",
+            "cues": ["cleave", "knockback"],
+            "castActionIds": [10352, 10354],
+            "castBar": {
+              "abilityName": "Flaming Recoil",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He turns to someone, crouches and holds still.",
+              "do": "Get behind him.",
+              "say": "He jumps back and blasts fire where he was looking. It throws you back and burns you, and you only have two seconds."
+            }
+          },
+          {
+            "id": "fire-breath-away",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Fire Breath",
+            "command": "Take the marker away from everyone.",
+            "see": "A marker appears over a player while Rathalos is on the ground",
+            "detail": "The fire hits the marked player and everyone within 5 yalms, and leaves Burns. This is the one on the ground. The fireball in the air is shared instead.",
+            "cues": ["spread"],
+            "castActionIds": [10350],
+            "castBar": {
+              "abilityName": "Fire Breath",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A marker over a player, and he is on the ground.",
+              "do": "Marked? Walk away from everyone.",
+              "say": "The fire hits you and everyone within 5 yalms, and you burn for a while after it. Nobody else should stand near you."
             }
           },
           {
@@ -97,16 +211,21 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Fireball",
-            "command": "Take the fireball marker away from others.",
-            "see": "An overhead marker appears on a player",
-            "detail": "The impact splashes nearby players and leaves Burns. Spread first, then use a Mega Potion later if the flying-phase healing lockout makes the damage unsafe.",
-            "cues": ["spread", "poison"],
+            "command": "Share the fireball, then leave the fire.",
+            "see": "He is in the air, and a stack marker appears on a player",
+            "detail": "In the flying phase the fireball is shared, so stand together. It leaves a burning puddle with Burns where it lands: step out of it after the hit. Use a Mega Potion if you are low, because nobody can heal you. Only the marker from before he flies, Fire Breath, is carried away from the others.",
+            "cues": ["stack", "poison"],
             "castActionIds": [10358, 11450],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A stack marker on someone while he flies.",
+              "do": "Share it, then step out of the fire.",
+              "say": "Alone it hurts a lot, and healers can’t heal you now. It leaves burning ground right where you stand, so move as soon as it has landed."
             }
           },
           {
@@ -121,11 +240,66 @@
             "roleNotes": {
               "tank": "Pick up the adds; Rathalos cannot be tanked and ignores enmity."
             },
+            "castActionIds": [10365],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Wild animals run in and fight too.",
+              "do": "Kill the Coeurl, the big cat, first.",
+              "say": "Its blast reaches across most of the arena. The animals and Rathalos also hurt each other, so fight them close to him.",
+              "roles": {
+                "tank": {
+                  "do": "Grab the animals, turn the cat away.",
+                  "say": "Rathalos ignores you, but the animals don’t. Keep them close to him, and keep the cat’s face away from the others."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [10365],
+                  "see": "The big cat draws a huge cone on the floor.",
+                  "do": "Get out from in front of the cat.",
+                  "say": "It reaches 31 yalms, so running back doesn’t help. Go around it to its side or its back."
+                }
+              ]
+            }
+          },
+          {
+            "id": "garula-king-of-the-skies",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Garula → King of the Skies",
+            "command": "Mount Rathalos, kill Garula, then hide behind its body.",
+            "see": "Garula charges in from the east and knocks Rathalos down",
+            "detail": "One player uses Foothold to ride Rathalos and does the button prompts, while the others kill Garula. If nobody does, or Garula lives too long, the party wipes. Then Rathalos flies up and burns the whole arena: stand so that Garula’s body is between you and him.",
+            "cues": ["adds", "raidwide"],
+            "roleNotes": {
+              "tank": "Pick up Garula at once and keep its front away from the party and from the player on Rathalos."
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A big beast charges in from the east.",
+              "do": "One rides him, the rest kill Garula.",
+              "say": "Then hide behind Garula’s dead body, so that it lies between you and Rathalos. If nobody rides, or you stand in the open, his fire kills you.",
+              "roles": {
+                "tank": {
+                  "do": "Grab Garula and turn it away.",
+                  "say": "It hits very hard in front and can hit the one riding Rathalos. When it’s dead, hide behind its body from his fire."
+                },
+                "healer": {
+                  "do": "Keep the rider and the tank alive.",
+                  "say": "The rider loses health the whole time, and if they fall the fight is lost. When Garula is dead, hide behind its body."
+                }
+              }
             }
           },
           {
@@ -142,6 +316,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "The gauge is full and he falls to the ground.",
+              "do": "Hit the tail with all you have.",
+              "say": "He takes much less damage in the air, so save your big attacks for now. Breaking the tail takes off a big part of his health."
             }
           }
         ]
@@ -166,6 +345,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data"]
+            },
+            "glance": {
+              "see": "Rathalos is dead and lies on the ground.",
+              "do": "Carve his body before you leave.",
+              "say": "That gives you Rathalos scales, and you trade those for the rewards."
             }
           }
         ]
@@ -179,14 +363,15 @@
         "kind": "official",
         "author": "FINAL FANTASY XIV Community Team",
         "revision": "Patch 4.36",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "The Great Hunt",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Great_Hunt",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Great_Hunt?oldid=1579405",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1579405"
       },
       {
         "id": "game-data",
@@ -199,11 +384,20 @@
       {
         "id": "bossmod",
         "title": "BossMod: The Great Hunt",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Stormblood/Trial/T05Rathalos.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Trial/T06Rathalos.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Great Hunt",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/rathalos.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

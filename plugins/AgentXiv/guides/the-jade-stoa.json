@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,13 +50,40 @@
             "mechanicName": "State of Shock → Highest Stakes → Sweep the Leg",
             "command": "Stack at the landing marker, then run behind Byakko.",
             "see": "Byakko grabs a player and a stack marker appears elsewhere",
-            "detail": "Soak the slam with the grabbed player; an unsoaked landing can kill them. Sweep the Leg follows immediately, leaving the cone behind Byakko safe.",
+            "detail": "Soak the slam with the grabbed player; an unsoaked landing can kill them. Sweep the Leg follows, leaving the cone behind Byakko safe. Late in the fight he grabs and slams twice in a row before he kicks.",
             "cues": ["stack", "cleave"],
+            "castActionIds": [10208, 10210, 10798],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv-guide", "gamer-escape"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Byakko lunges at a player and grabs them.",
+              "do": "Stand on the stack marker together.",
+              "say": "He slams the player down there, and without help that can kill them. After the slam he kicks, so get behind him.",
+              "cases": [
+                {
+                  "casts": [10208],
+                  "see": "Byakko lunges at a player and grabs them.",
+                  "do": "Get ready to stack.",
+                  "say": "A stack marker shows where he slams them down. Without help the grabbed player can die, so all of you stand there."
+                },
+                {
+                  "casts": [10210],
+                  "see": "A stack marker appears on the floor.",
+                  "do": "Stand on the marker, all of you.",
+                  "say": "He slams the grabbed player down there, and without help they can die. After that he kicks, so get behind him, or he grabs the next one."
+                },
+                {
+                  "casts": [10798],
+                  "see": "Byakko gets ready for a wide kick.",
+                  "do": "Get behind Byakko.",
+                  "say": "The kick hits in front of him and on both sides, across the whole arena. Only right behind him is safe."
+                }
+              ]
             }
           },
           {
@@ -71,11 +99,63 @@
               "tank": "Pick up Hakutei promptly and keep its frontal cleave away from the party.",
               "healer": "Prepare party healing for Roar of Thunder and again after the landing raidwide."
             },
+            "castActionIds": [10827],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Byakko leaves, and a white tiger comes in.",
+              "do": "Kill the tiger quickly.",
+              "say": "Its roar hits everyone, harder the more health it has left, and that can kill the whole group. Don’t stand in the puddles it leaves.",
+              "roles": {
+                "tank": {
+                  "do": "Grab the tiger and turn it away.",
+                  "say": "Its claws hit everyone in front of it. Then kill it fast, because its roar hits harder the more health it has left."
+                },
+                "healer": {
+                  "do": "Heal everyone up before the roar.",
+                  "say": "The roar hits everyone, and right after it you are thrown into the air, where you can’t heal."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [10827],
+                  "see": "The tiger stands in the middle with a long cast.",
+                  "do": "Kill it before the cast is over.",
+                  "say": "You have 20 seconds. The roar hits everyone, harder the more health the tiger has left.",
+                  "roles": {
+                    "healer": {
+                      "do": "Get everyone to full health.",
+                      "say": "The roar hits everyone, and right after it you are thrown into the air, where you can’t heal."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "white-herald-leave-marked",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "White Herald",
+            "command": "Marked: go to the edge. Everyone else: get far away.",
+            "see": "The tiger jumps away and a flare marker appears on a player",
+            "detail": "The tiger lands on the marked player and hits everyone, harder the closer they are. Right after it lands, it aims a wide line at someone, so be ready to step aside.",
+            "cues": ["proximity"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "The tiger jumps up, and someone gets a marker.",
+              "do": "Get far away from the marked player.",
+              "say": "The tiger lands on them, and it hurts more the closer you are. Marked yourself? Run to the edge, away from the others."
             }
           },
           {
@@ -85,13 +165,34 @@
             "mechanicName": "Free Fall",
             "command": "Stay off the outer ring; move into the donut's center.",
             "see": "The party is launched into free fall and cannot use actions",
-            "detail": "Dodge the rising orbs and the tiger's line while falling. Touching the outer ring is lethal; when Byakko creates the donut, his center is safe. Heal and shield after landing for Fell Swoop.",
+            "detail": "Dodge the rising orbs and the tiger's line while falling. Touching the outer ring is lethal; when Byakko creates the donut, his center is safe. Fell Swoop hits everyone at the end of the fall, so every hit you avoid on the way down counts.",
             "cues": ["donut", "lane"],
+            "castActionIds": [10822, 10819],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv-guide", "gamer-escape"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You fall through the sky and can’t attack or heal.",
+              "do": "Stay away from the outer ring.",
+              "say": "Touching it kills you. Dodge the orbs that come up, because at the end of the fall a big hit on everyone follows.",
+              "cases": [
+                {
+                  "casts": [10822],
+                  "see": "Byakko jumps up to you while you fall.",
+                  "do": "Get into the middle.",
+                  "say": "The ring around him hits everything except the small circle in the middle. Leave again when it’s over, the tiger’s line comes next."
+                },
+                {
+                  "casts": [10819],
+                  "see": "A line through the arena while you fall.",
+                  "do": "Step sideways out of the line.",
+                  "say": "The tiger runs along it in three seconds. The line is narrow, so a few steps are enough. Don’t run into the outer ring."
+                }
+              ]
             }
           },
           {
@@ -103,11 +204,17 @@
             "see": "Two sets of ground arrows show outward lightning paths",
             "detail": "The two patterns fire in sequence. Let the first pass, then step into the space it cleared to avoid the delayed second wave; do not overlap Bombogenesis markers while doing so.",
             "cues": ["sequence", "spread"],
+            "castActionIds": [10808],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv-guide"]
+            },
+            "glance": {
+              "see": "Two sets of arrows on the floor.",
+              "do": "Wait, then step where the first hit.",
+              "say": "The explosions run outward along the arrows. The second set starts three seconds after the first, so don’t stay in its way."
             }
           },
           {
@@ -119,11 +226,17 @@
             "see": "A wide lightning donut forms around Byakko",
             "detail": "The usual safe space is inside the donut. If Byakko is at the edge, the far side of the arena can also be outside it, but the hitbox is the reliable default.",
             "cues": ["donut"],
+            "castActionIds": [10800],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv-guide"]
+            },
+            "glance": {
+              "see": "A wide ring of lightning forms around Byakko.",
+              "do": "Run right up to Byakko.",
+              "say": "Only the small circle at his feet is safe. If you have a marker of your own, let it go off first, away from the others, then run in."
             }
           }
         ]
@@ -142,10 +255,10 @@
       {
         "id": "console-games-wiki",
         "title": "The Jade Stoa",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Jade_Stoa",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Jade_Stoa?oldid=1439340",
         "kind": "wiki",
         "revision": "oldid 1439340",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxiv-guide",
@@ -169,6 +282,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Jade Stoa",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Trial/T07Byakko/T07Byakko.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Jade Stoa",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/byakko.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -48,15 +49,44 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Hydrobomb",
-            "command": "If marked, kite Cetus's bombs away from everyone.",
-            "see": "A green crosshair marks a player as Cetus chases them",
-            "detail": "Keep moving and leave the circles at the arena edge. Their knockback and repeated hits can quickly kill clustered players.",
+            "command": "If marked, lead Cetus's line of bombs away from everyone.",
+            "see": "A green crosshair marks a player while Cetus is in the air",
+            "detail": "Cetus aims at the marked player and drops a straight line of bombs that way. Wait at the arena edge, then leave the line once the bombs start. Each one knocks back.",
             "cues": ["knockback", "spread"],
+            "castActionIds": [5157],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv100", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "Three Hybodus, and a green mark on one player.",
+              "do": "Marked? Go to the edge, away from all.",
+              "say": "Cetus drops a straight line of bombs towards you. When the first one falls, step sideways out of the line. Everyone else: kill the Hybodus."
+            }
+          },
+          {
+            "id": "cetus-hydrocore",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hydrocore",
+            "command": "Break the core inside and the four spheres outside.",
+            "see": "One group is pulled into the middle and walled in",
+            "detail": "The players inside are being throttled and die if the Hydrocore lasts too long. Each Hydrosphere outside makes it take less damage.",
+            "cues": ["adds"],
+            "castActionIds": [5168],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "One group is locked up in the middle.",
+              "do": "Inside: the core. Outside: the spheres.",
+              "say": "The ones inside die if the core isn’t broken in time. The four spheres outside protect it, so they have to go right away."
             }
           }
         ]
@@ -83,13 +113,18 @@
             "mechanicName": "Ventilator buttons",
             "command": "Clear the Knot, then use buttons only to purge poison.",
             "see": "A Pagan's Knot survives long enough to poison the air",
-            "detail": "Each group covers its button. Do not stand on one during static: it kills the player standing there.",
+            "detail": "Each group covers its button. The poison stops when all three are pressed.",
             "cues": ["poison", "sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "A Pagan’s Knot grows at the foot of the trees.",
+              "do": "Kill the Knot before anything else.",
+              "say": "Left alone, it poisons the air for everyone. If that happens, each group stands on its own button until the poison is gone."
             }
           }
         ]
@@ -110,6 +145,65 @@
         },
         "cards": [
           {
+            "id": "modification-cell-ambush",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ambush",
+            "command": "Get off the shaking ground.",
+            "see": "Sawtooth digs his heads in, and the ground shakes in circles",
+            "detail": "Players caught are eaten. They come back with a parasite that makes them attack the others, which spreads it, and the boss gets stronger.",
+            "castActionIds": [5172],
+            "castBar": {
+              "abilityName": "Ambush",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Sawtooth digs in, and the ground shakes.",
+              "do": "Get off the shaking ground at once.",
+              "say": "He eats whoever is on it. You come back with a parasite that makes you attack your friends, and the boss gets stronger too."
+            }
+          },
+          {
+            "id": "modification-cell-mucus",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mucus Bomb and Mucus Spray",
+            "command": "Spread for the bomb, go to Sawtooth for the spray.",
+            "see": "Slimy circles on three players, or Mucus Spray in the cast bar",
+            "detail": "Both tie players together so that they cannot move or act. Someone who is free has to run through the lines to break them. The spray is a ring around Sawtooth that the floor does not show.",
+            "cues": ["spread", "donut"],
+            "castActionIds": [5206],
+            "castBar": {
+              "abilityName": "Mucus Spray",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Slimy circles on three players.",
+              "do": "Spread out, then free the others.",
+              "say": "Anyone hit gets tied to others and can’t act. If you are free, run through the lines between them to break them.",
+              "cases": [
+                {
+                  "casts": [5206],
+                  "see": "Mucus Spray in Sawtooth’s cast bar.",
+                  "do": "Run right up to Sawtooth.",
+                  "say": "A ring of slime comes, and the floor doesn’t show it. Anyone hit gets tied up, so run through the lines between them to free them."
+                }
+              ]
+            }
+          },
+          {
             "id": "modification-cell-shockwave-stomp",
             "type": "lead",
             "placement": "lead",
@@ -118,11 +212,18 @@
             "see": "Irminsul becomes shielded as Sawtooth charges an attack",
             "detail": "Irminsul is the line-of-sight cover. Players exposed to the stomp take lethal damage.",
             "cues": ["raidwide"],
+            "castActionIds": [5213],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv100", "lodestone-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Irminsul glows, and Sawtooth charges up.",
+              "do": "Hide behind Irminsul.",
+              "say": "The big trunk in the middle has to be between you and Sawtooth. Anyone he can see when the cast ends dies. You have 15 seconds."
             }
           }
         ]
@@ -145,6 +246,104 @@
         },
         "cards": [
           {
+            "id": "cuchulainn-corrosive-bile",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Corrosive Bile",
+            "command": "Stay beside or behind him until he has stopped.",
+            "see": "Cuchulainn casts Corrosive Bile",
+            "detail": "The floor does not show the cone in front of him. It hits again and again for several seconds, and every hit adds poison.",
+            "cues": ["cleave", "poison"],
+            "castActionIds": [5174],
+            "castBar": {
+              "abilityName": "Corrosive Bile",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Corrosive Bile in his cast bar.",
+              "do": "Get out of his front.",
+              "say": "The floor doesn’t show it. He throws up for several seconds and every hit poisons you more, so stay beside or behind him until it stops."
+            }
+          },
+          {
+            "id": "cuchulainn-idol-of-impurity",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Idol of Impurity",
+            "command": "Kill the four Gyrtowers at once.",
+            "see": "Four Gyrtowers appear in the room",
+            "detail": "Each Gyrtower that stands adds a stack to the bleeding that everyone has.",
+            "cues": ["adds"],
+            "castActionIds": [5180],
+            "castBar": {
+              "abilityName": "Idol of Impurity",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Four Gyrtowers appear in the room.",
+              "do": "Kill the towers at once.",
+              "say": "Everyone is bleeding in this fight, and every tower that stands makes it worse. A healer can’t take it off."
+            }
+          },
+          {
+            "id": "cuchulainn-void-pact",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Void Pact",
+            "command": "Kill the Foobars before he can eat them.",
+            "see": "Black portals open over the platforms, and Foobars come out",
+            "detail": "Beckon pulls everything in a wide cone to his mouth. Every Foobar he eats makes Pestilence, the hit on everyone, much harder.",
+            "cues": ["adds", "sequence"],
+            "castActionIds": [5183, 5184, 5188],
+            "castBar": {
+              "abilityName": "Void Pact",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Portals open over the platforms.",
+              "do": "Kill the Foobars that come out.",
+              "say": "He pulls them in and eats them. Every one he eats makes his next big hit on everyone much harder.",
+              "cases": [
+                {
+                  "casts": [5183],
+                  "see": "Portals open over the platforms.",
+                  "do": "Kill the Foobars that come out.",
+                  "say": "He pulls them in and eats them. Every one he eats makes his next big hit on everyone much harder."
+                },
+                {
+                  "casts": [5184],
+                  "see": "A wide cone appears in front of him.",
+                  "do": "Get out, and take the Foobars along.",
+                  "say": "Everything in the cone is pulled to his mouth. Every Foobar he eats makes the next big hit on everyone harder."
+                },
+                {
+                  "casts": [5188],
+                  "see": "Pestilence in his cast bar.",
+                  "do": "Heal up, he hits everyone.",
+                  "say": "It hits the whole room, and much harder if he has eaten Foobars."
+                }
+              ]
+            }
+          },
+          {
             "id": "cuchulainn-bile-below",
             "type": "lead",
             "placement": "lead",
@@ -153,11 +352,18 @@
             "see": "Green bile spreads across the arena floor",
             "detail": "The platforms are the safe ground for Bile Below. Stay near one so the otherwise lethal floorwide is recoverable.",
             "cues": ["poison", "raidwide"],
+            "castActionIds": [5181],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv100", "mmogah"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Green bile floods the floor.",
+              "do": "Get up on a raised platform.",
+              "say": "There are four of them around the room. Anyone still on the floor when the cast ends dies."
             }
           },
           {
@@ -169,11 +375,17 @@
             "see": "Eight red Black Phlegm orbs appear around the arena",
             "detail": "Defusing an orb hurts nearby players, but unattended orbs explode, bind the alliance, and add vulnerability.",
             "cues": ["raidwide", "spread"],
+            "castActionIds": [5182],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv100", "mmogah"]
+            },
+            "glance": {
+              "see": "Eight red orbs appear around the room.",
+              "do": "Touch an orb that nobody has.",
+              "say": "Touching it hurts, so go with full health or with a friend. Every orb left over blows up, hits everyone and holds them in place."
             }
           }
         ]
@@ -196,6 +408,53 @@
         },
         "cards": [
           {
+            "id": "echidna-abyssal-reaper",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Abyssal Reaper",
+            "command": "Get at least 14 yalms away from her.",
+            "see": "Echidna casts Abyssal Reaper",
+            "detail": "She hits everything around her. The floor does not show it, and it leaves you taking more damage.",
+            "cues": ["cleave"],
+            "castActionIds": [5144],
+            "castBar": {
+              "abilityName": "Abyssal Reaper",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Abyssal Reaper in her cast bar.",
+              "do": "Get away from her.",
+              "say": "She hits 14 yalms around her, and the floor doesn’t show it. If it gets you, everything after it hurts more."
+            }
+          },
+          {
+            "id": "echidna-demonic-descent",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Demonic Descent",
+            "command": "Stand together with the marked player.",
+            "see": "Echidna leaves, and an orange arrow marks one player",
+            "detail": "She comes down on the marked player, and the hit is shared by everyone within 10 yalms.",
+            "cues": ["stack"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "An orange arrow over one player.",
+              "do": "Stand together with that player.",
+              "say": "Echidna comes down on them, and the hit is split between everyone there. Marked yourself? Let the others come to you."
+            }
+          },
+          {
             "id": "echidna-split",
             "type": "lead",
             "placement": "lead",
@@ -212,6 +471,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv100", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "Echidna splits into three.",
+              "do": "One for each group, far apart.",
+              "say": "Near each other they get tied together and take less damage. Stay with your own tank, and kill yours.",
+              "roles": {
+                "tank": {
+                  "do": "Pull yours far away from the others.",
+                  "say": "One of them comes to you by itself, and you can’t provoke the others. Near each other they take less damage."
+                }
+              }
             }
           },
           {
@@ -223,11 +493,17 @@
             "see": "Echidna begins Petrifaction",
             "detail": "Looking at Echidna petrifies you and gives Vulnerability Up. The gaze can still occur during the split phase.",
             "cues": ["raidwide"],
+            "castActionIds": [5154, 5374],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv100", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "Petrifaction in Echidna’s cast bar.",
+              "do": "Turn your back to her.",
+              "say": "If you look at her when the cast ends, you turn to stone. The small Echidna does it too, while she is split."
             }
           }
         ]
@@ -245,16 +521,17 @@
       {
         "id": "console-games-wiki",
         "title": "The Void Ark",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Void_Ark",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Void_Ark?oldid=1550960",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1550960"
       },
       {
         "id": "ffxiv100",
         "title": "Final Fantasy XIV Raid Visual Guide: Void Ark",
         "url": "https://www.ffxiv100.com/2015/11/16/final-fantasy-xiv-raid-visual-guide-void-ark/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "lodestone-guide",
@@ -269,6 +546,29 @@
         "url": "https://www.mmogah.com/news/ffxiv/final-fantasy-xiv-trail-strategy-the-void-ark",
         "kind": "article",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Void Ark",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Alliance",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: The Void Ark",
+        "url": "https://game8.jp/ff14/298089",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameranbu",
+        "title": "gameranbu.jp: The Void Ark",
+        "url": "https://gameranbu.jp/ff14/b516f0972776a4cf0e95",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

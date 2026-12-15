@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -64,7 +65,7 @@
             "see": "Blue Orochi line one edge and arrows point across the island",
             "detail": "The current covers the platform and pushes away from the snakes. Starting on their side keeps the landing on the central island instead of in the water.",
             "cues": ["knockback", "push"],
-            "castActionIds": [14350],
+            "castActionIds": [14350, 14349, 14325, 14626, 14627, 14288],
             "castBar": {
               "abilityName": "Coursing River",
               "sourceIds": ["gamerescape", "bossmod"]
@@ -74,6 +75,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "bossmod"]
+            },
+            "glance": {
+              "see": "Snakes line up along one edge of the island.",
+              "do": "Go to the snakes’ side.",
+              "say": "They push you 25 yalms straight across. From their side you stay on the island, from anywhere else you land in the water, which stuns you."
             }
           },
           {
@@ -83,13 +89,79 @@
             "mechanicName": "Sigils",
             "command": "Serpent eye: go in. Yin-yang: move out.",
             "see": "Seiryu jumps to a player and a symbol appears around him",
-            "detail": "The black-and-white yin-yang is a point-blank blast. The ring of dragons is a donut: stand in melee range around Seiryu, or at maximum caster range.",
+            "detail": "The black-and-white yin-yang is a point-blank blast of 12 yalms. The ring of dragons is a donut: only the spot right next to Seiryu is safe, and it reaches 30 yalms.",
             "cues": ["donut"],
+            "castActionIds": [14855, 14856],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "He jumps to a player, and a sign appears.",
+              "do": "Yin-yang: away. Ring of snakes: close.",
+              "say": "Read the sign first, because the two are opposites. The yin-yang blows up around him, the ring hits everything except right next to him.",
+              "cases": [
+                {
+                  "casts": [14855],
+                  "see": "A black and white yin-yang sign around him.",
+                  "do": "Get away from him.",
+                  "say": "A big circle around him blows up, 12 yalms wide to every side."
+                },
+                {
+                  "casts": [14856],
+                  "see": "A ring of snakes appears around him.",
+                  "do": "Run right up to him.",
+                  "say": "Everything is hit except the spot next to him. It reaches 30 yalms, so running away doesn’t help."
+                }
+              ]
+            }
+          },
+          {
+            "id": "summon-shiki-tethers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Summon Shiki",
+            "command": "Red tether: point it away. Everyone else: share the blue line.",
+            "see": "Wheels and rock giants appear and tie themselves to players",
+            "detail": "The blue wheel shoots a line that the group shares. The red wheels run through their own player and throw them 15 yalms, and later there is water around the island. Rock giants hit a big circle around themselves, then aim a wide cone at the player on their tether.",
+            "cues": ["line-stack", "knockback", "cleave"],
+            "castActionIds": [14286, 14285, 15392],
+            "castBar": {
+              "abilityName": "Summon Shiki",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "Wheels or rock giants appear, with tethers.",
+              "do": "Red tether: away. No tether: share blue.",
+              "say": "Everyone without a red tether lines up with the blue one. Red runs you over and throws you back, so point it away from the group.",
+              "cases": [
+                {
+                  "casts": [14286],
+                  "see": "Red and blue wheels appear, with tethers.",
+                  "do": "Red tether: away. No tether: share blue.",
+                  "say": "Everyone without a red tether lines up with the blue one. Then rock giants come: leave their circles, and take their tethers to the edge."
+                },
+                {
+                  "casts": [14285],
+                  "see": "Two rock giants come back during the fight.",
+                  "do": "Leave their circles, then watch tethers.",
+                  "say": "Take a rock tether to the edge. Then the wheels come again, and the red one throws you 15 yalms, so keep enough island behind you."
+                },
+                {
+                  "casts": [15392],
+                  "see": "A rock giant has a tether to a player.",
+                  "do": "Tether? Run to the edge.",
+                  "say": "It aims a wide cone at that player. Turn it away from the group, then step out of the cone when it’s drawn."
+                }
+              ]
             }
           },
           {
@@ -109,6 +181,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "tjpedia"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Mud heads appear, and a gauge starts to fill.",
+              "do": "Kill the heads, one after the other.",
+              "say": "Each one hurts everyone when it dies, the big ones much more. But all eight must be dead before the gauge is full, or you all die.",
+              "roles": {
+                "healer": {
+                  "do": "Heal after every head that dies.",
+                  "say": "Each death hurts everyone, and the big one hurts the most. All eight must be dead before the gauge is full, or you all die."
+                }
+              }
             }
           },
           {
@@ -120,11 +204,45 @@
             "see": "Yama-no-shiki raises a hand over one half of the island",
             "detail": "Its unmarked hand slam covers either the east or west half. Stay near the center line so you can step to the other side, then avoid taking repeated hits with Blunt Resistance Down.",
             "cues": ["sequence"],
+            "castActionIds": [14343, 14344, 14287],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A giant at the edge raises one arm.",
+              "do": "Go to the half under the other arm.",
+              "say": "He slams the half below the raised arm, and nothing marks it. He does it several times, and a second hit can kill you, so look up every time."
+            }
+          },
+          {
+            "id": "force-of-nature-ring",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Force of Nature",
+            "command": "Stand just outside the small circle in the middle.",
+            "see": "The giant raises his fist over the middle of the island",
+            "detail": "The small circle in the middle kills. Around it you are pushed 10 yalms outward, and the island is only 20 wide to each side, so stand close to the circle.",
+            "cues": ["knockback"],
+            "castActionIds": [14345, 14346],
+            "castBar": {
+              "abilityName": "Force of Nature",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "consolegameswiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The giant’s fist comes down on the middle.",
+              "do": "Stand just outside the small circle.",
+              "say": "Inside it you die. Outside you are thrown 10 yalms outward, so stay close to the circle or you land in the water."
             }
           },
           {
@@ -136,11 +254,17 @@
             "see": "Four blue circles appear around the island after Force of Nature",
             "detail": "Assign one player to each circle. An empty circle explodes for heavy party damage and gives everyone Damage Down.",
             "cues": ["spread"],
+            "castActionIds": [15397],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "tjpedia"]
+            },
+            "glance": {
+              "see": "Four blue circles appear on the island.",
+              "do": "One player into each circle.",
+              "say": "Each empty circle hurts everyone and makes you all do less damage. Right before this you get pushed, so run back in at once."
             }
           },
           {
@@ -150,13 +274,18 @@
             "mechanicName": "Forbidden Arts",
             "command": "Stay stacked through both line-stack hits.",
             "see": "A player receives the line-stack marker",
-            "detail": "It resolves twice. Pre-stack before Coursing River when both are happening, so the group is together before the knockback.",
+            "detail": "It resolves twice, two seconds apart. When it comes with Coursing River, you are pushed first and the hits follow a few seconds later, so gather again as soon as you land.",
             "cues": ["line-stack"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "A long line marker points at one player.",
+              "do": "Line up together and stay there.",
+              "say": "It hits twice in a row, so don’t walk away after the first. If the snakes push you just before, gather again as soon as you land."
             }
           }
         ]
@@ -166,10 +295,11 @@
       {
         "id": "consolegameswiki",
         "title": "The Wreath of Snakes",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Wreath_of_Snakes",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Wreath_of_Snakes?oldid=1439485",
         "kind": "wiki",
         "author": "FFXIV Online Wiki contributors",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1439485"
       },
       {
         "id": "gamerescape",
@@ -189,12 +319,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Wreath of Snakes normal module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Stormblood/Trial/T09Seiryu.cs",
+        "title": "BossMod: The Wreath of Snakes",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Trial/T09Seiryu.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -204,6 +334,15 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Wreath of Snakes",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/seiryu.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

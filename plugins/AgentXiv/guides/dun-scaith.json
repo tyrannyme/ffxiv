@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -56,11 +57,77 @@
               "abilityName": "Void Death",
               "sourceIds": ["console-wiki", "pocket-guide"]
             },
+            "castActionIds": [7294, 7295, 7312],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pocket-guide", "ravens-reminders"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A red and black hole opens in the middle.",
+              "do": "Run away from the middle, keep running.",
+              "say": "It pulls you back in twice, then everyone inside dies. Don’t stop after the first pull. Watch the open sides of the ship too."
+            }
+          },
+          {
+            "id": "deathgaze-doomsay",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Doomsay",
+            "command": "Cleanse Doom at once.",
+            "see": "Doomsay hits everyone, and one or two players get Doom",
+            "detail": "Players with Doom die when its timer runs out. Esuna removes it.",
+            "cues": ["raidwide"],
+            "castActionIds": [7300, 7301],
+            "castBar": {
+              "abilityName": "Doomsay",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "One or two players get Doom.",
+              "do": "Doom on you? Stay near a healer.",
+              "say": "Only a healer can take it off you, and you die when its timer runs out.",
+              "job": "healer",
+              "roles": {
+                "healer": {
+                  "do": "Esuna the players with Doom.",
+                  "say": "They die when the timer runs out, so do it before any healing."
+                }
+              }
+            }
+          },
+          {
+            "id": "deathgaze-void-aero-iii",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Void Aero III",
+            "command": "Stand near an end wall, in line with it.",
+            "see": "A green wind gathers in the middle of the ship",
+            "detail": "It blows you straight away from the middle, and close to it you take heavy damage. Only the two ends of the ship have walls, the long sides are open. Later Deathgaze also stands at one end and fires across it, so take the other end.",
+            "cues": ["knockback", "proximity"],
+            "castActionIds": [7290, 7291, 7309, 7302, 7303, 7315],
+            "castBar": {
+              "abilityName": "Void Aero III",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "A green wind gathers in the middle.",
+              "do": "Go to a wall at the end of the ship.",
+              "say": "It blows you straight away from the middle, and only the two ends have walls. If he stands at one end, go to the other."
             }
           },
           {
@@ -68,19 +135,40 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Void Aero IV",
-            "command": "Stand behind an ice crystal for the knockback.",
+            "command": "Stand between Deathgaze and an ice crystal.",
             "see": "Ice crystals land on one side before a ship-wide knockback",
-            "detail": "The knockback can throw you off the unrailed deck. Put the crystal between yourself and Deathgaze; knockback immunity is the fallback if you cannot reach one.",
+            "detail": "The knockback throws you 37 yalms, right off the unrailed deck. The crystal has to be at your back, so that you fly into it and stop there; behind it you are thrown off. Knockback immunity is the fallback if you cannot reach one.",
             "cues": ["knockback"],
             "castBar": {
               "abilityName": "Void Aero IV",
               "sourceIds": ["console-wiki", "pocket-guide"]
             },
+            "castActionIds": [7286, 7287, 7307, 7292, 7293, 7311],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pocket-guide", "ravens-reminders"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Ice crystals land on one side of the ship.",
+              "do": "Stand between him and a crystal.",
+              "say": "He blows you straight off the ship. With the crystal at your back you fly into it and stop there. Behind it you fall.",
+              "cases": [
+                {
+                  "casts": [7286, 7287, 7307],
+                  "see": "Markers show where ice crystals will land.",
+                  "do": "Line up with a marker, on the far side.",
+                  "say": "It hurts more the closer you are to it. Then he blows you across the ship, and the crystal has to be right behind you to stop you."
+                },
+                {
+                  "casts": [7292, 7293, 7311],
+                  "see": "He moves to one side and draws breath.",
+                  "do": "Stand between him and a crystal.",
+                  "say": "Have the crystal straight at your back. You fly into it and stop. Anywhere else you fly off the ship."
+                }
+              ]
             }
           },
           {
@@ -96,11 +184,18 @@
               "abilityName": "Void Death IV",
               "sourceIds": ["console-wiki", "pocket-guide"]
             },
+            "castActionIds": [7298, 7299],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pocket-guide", "ravens-reminders"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The dark squares on the floor light up.",
+              "do": "Get off the dark squares.",
+              "say": "You have about four seconds. Anyone still on a square dies. Before this cast they do nothing, but there are more of them every time."
             }
           }
         ]
@@ -131,11 +226,17 @@
             "see": "Everyone gets a fire or water resistance-down debuff and colored puddles appear",
             "detail": "With Fire Resistance Down, make every puddle blue; with Water Resistance Down, make every puddle red. Flameflow's raid damage rises for every puddle left wrong.",
             "cues": ["sequence"],
+            "castActionIds": [7334, 7335],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pocket-guide", "ravens-reminders"]
+            },
+            "glance": {
+              "see": "Colored puddles, and everyone gets a debuff.",
+              "do": "Weak to fire: blue. Weak to water: red.",
+              "say": "Step on each puddle of the wrong color once, and it changes. Every wrong one left makes the hit on everyone harder."
             }
           },
           {
@@ -143,15 +244,66 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Wormhole",
-            "command": "Blue tether: away. Yellow tether: underneath.",
+            "command": "Ring: go under the other Atomos of that color. Ball: away from it.",
             "see": "A colored Atomos tethers to a blue ball or yellow ring",
-            "detail": "Use the other Atomos of that same color: avoid its large blue-circle attack, or stand under its yellow-donut attack. With two tethers, use the safe gap between blue circles; a yellow tether still points to its same-color partner.",
+            "detail": "The attack comes out of the other Atomos of the same color, the one without a tether. A blue ball hits 20 yalms around it, so get away. A yellow ring hits everywhere except right at it, so stand under it. With two balls, use the gap between the circles. When there is a ring, always go by the ring.",
             "cues": ["donut", "sequence"],
+            "castActionIds": [7322, 7327, 7328],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pocket-guide", "ravens-reminders"]
+            },
+            "glance": {
+              "see": "An Atomos is tied to a blue ball or yellow ring.",
+              "do": "Find the other Atomos of that color.",
+              "say": "The hit comes out of that one. Ring: stand right under it. Ball: get far away from it. If there is a ring, always go by the ring.",
+              "cases": [
+                {
+                  "casts": [7322],
+                  "see": "Blue and yellow Atomos appear.",
+                  "do": "See which one is tied to a ball or ring.",
+                  "say": "The hit comes out of the other one of the same color. Ring: stand right under it. Ball: get far away from it."
+                },
+                {
+                  "casts": [7328],
+                  "see": "A yellow ring is tied to an Atomos.",
+                  "do": "Go under the other one of that color.",
+                  "say": "The ring comes out there and hits everything else. Take the one without a tether, in the color of the one that has it."
+                },
+                {
+                  "casts": [7327],
+                  "see": "A blue ball is tied to an Atomos.",
+                  "do": "Get away from the other of that color.",
+                  "say": "A circle of 20 yalms comes out there. With two balls, stand in the gap between them. If there is a ring too, go by the ring."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ferdiad-petrifying-eye",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Petrifying Eye",
+            "command": "Turn your back to the one casting it.",
+            "see": "One of Ferdiad’s fools casts Petrifying Eye",
+            "detail": "Whoever looks at it turns to stone and can’t move while the other fools charge through the room.",
+            "castActionIds": [7779],
+            "castBar": {
+              "abilityName": "Petrifying Eye",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-wiki"]
+            },
+            "glance": {
+              "see": "One of the small ones casts Petrifying Eye.",
+              "do": "Turn your back to it.",
+              "say": "If you look at it when the cast ends, you turn to stone and can’t dodge what comes next."
             }
           }
         ]
@@ -174,6 +326,32 @@
         },
         "cards": [
           {
+            "id": "scathach-shadespin",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shadespin",
+            "command": "Stand where no wing reaches, then get away from her.",
+            "see": "Her wings grow big",
+            "detail": "She hits two opposite quarters around her: front and right plus back and left, or the other way round. Nothing marks it until the last second. Often a wide slam around her follows, so move out 15 yalms afterwards.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [7454, 7455],
+            "castBar": {
+              "abilityName": "Shadespin",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Her wings grow big.",
+              "do": "Stand in the gap between her wings.",
+              "say": "The wings hit two opposite quarters, so one step to the side is enough. Afterwards get 15 yalms away from her, she often slams next."
+            }
+          },
+          {
             "id": "scathach-shadow-links",
             "type": "lead",
             "placement": "lead",
@@ -187,6 +365,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pocket-guide", "ravens-reminders"]
+            },
+            "glance": {
+              "see": "“Shadows gather on the floor”, and it turns dark.",
+              "do": "Stand still until the floor is clear.",
+              "say": "If you move, hands come out of the floor, slow you down and make you bleed. Attacks that move you count as well."
             }
           },
           {
@@ -201,11 +384,46 @@
             "roleNotes": {
               "tank": "Pick up Connla and keep it separated from Scathach."
             },
+            "castActionIds": [7377, 7378],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pocket-guide", "ravens-reminders"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A marker in the arena, then Connla appears there.",
+              "do": "Get away from the marker, then kill her.",
+              "say": "The closer you are when it lands, the more it hurts. Keep her far from Scathach, and kill her first, or she can wipe everyone.",
+              "roles": {
+                "tank": {
+                  "do": "Pull Connla away from Scathach.",
+                  "say": "If the two come together, Scathach hits harder. Keep at least 15 yalms between them until Connla is dead."
+                }
+              }
+            }
+          },
+          {
+            "id": "scathach-shadow-limb",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shadow Limb",
+            "command": "Tied to a hand: look at it. The others kill it.",
+            "see": "A huge shadow hand is tied to a player",
+            "detail": "It stops while its player looks at it. If it reaches that player, they die. It can pick another player later.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A huge shadow hand is tied to a player.",
+              "do": "Tied to it? Look at the hand.",
+              "say": "It stands still while you look at it, and kills you if it reaches you. Everyone else: kill the hand."
             }
           },
           {
@@ -222,6 +440,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pocket-guide", "ravens-reminders"]
+            },
+            "glance": {
+              "see": "She hides in a cocoon, and beasts appear.",
+              "do": "Kill the beasts, fill the circles.",
+              "say": "At least one player has to be in each circle on the floor, or everyone takes the hit. The beasts must die before she comes out."
             }
           }
         ]
@@ -244,19 +467,58 @@
         },
         "cards": [
           {
+            "id": "diabolos-nightmare",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Nightmare",
+            "command": "Turn away from Diabolos.",
+            "see": "Diabolos casts Nightmare",
+            "detail": "Whoever looks at him when the cast ends falls asleep.",
+            "castActionIds": [7182],
+            "castBar": {
+              "abilityName": "Nightmare",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Nightmare in his cast bar.",
+              "do": "Turn your back to Diabolos.",
+              "say": "If you look at him when the cast ends, you fall asleep and can’t avoid what comes next."
+            }
+          },
+          {
             "id": "diabolos-lifegate",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Lifegate and Deathgates",
             "command": "Burn Lifegate; kill every Deathgate immediately.",
             "see": "Diabolos leaves and a central Lifegate appears with side Deathgates",
-            "detail": "The Lifegate must be defeated repeatedly to stop the wipe. Deathgates summon adds if ignored, so switch to them as they spawn before returning to the Lifegate.",
+            "detail": "The Lifegate fills up again and has to be defeated several times before it stays down. Deathgates summon adds if ignored, so switch to them as they spawn before returning to the Lifegate.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [7188],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pocket-guide", "ravens-reminders"]
+            },
+            "glance": {
+              "see": "Diabolos leaves, and a big gate stands there.",
+              "do": "Small gates first, then the big one.",
+              "say": "The small Deathgates call beasts if you leave them alone. The big Lifegate fills up again, so bring it down several times.",
+              "cases": [
+                {
+                  "casts": [7188],
+                  "see": "A small gate is casting Void Call.",
+                  "do": "Kill the small gate now.",
+                  "say": "When the cast is over, beasts come out of it. You have nine seconds. Then go back to the big gate."
+                }
+              ]
             }
           }
         ]
@@ -287,11 +549,112 @@
             "see": "A large central Diabolic Gate opens with a glowing circle",
             "detail": "Send a group through while the rest kill the outside Deathgates. Failure to kill the add inside wipes the raid; the portal arena's outer edge is lethal.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [7189, 7188],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "pocket-guide", "ravens-reminders"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A big gate with a glowing circle in the middle.",
+              "do": "Step in and kill the dragon inside.",
+              "say": "If it isn’t dead in time, everyone dies. Inside, don’t touch the outer edge, it kills you. The others kill the small gates outside.",
+              "cases": [
+                {
+                  "casts": [7189],
+                  "see": "A big gate with a glowing circle in the middle.",
+                  "do": "Step in and kill the dragon inside.",
+                  "say": "You have 28 seconds, or everyone dies. Inside, don’t touch the outer edge, it kills you. The others kill the small gates outside."
+                },
+                {
+                  "casts": [7188],
+                  "see": "A small gate is casting Void Call.",
+                  "do": "Kill the small gate now.",
+                  "say": "When the cast is over, beasts come out of it. You have nine seconds."
+                }
+              ]
+            }
+          },
+          {
+            "id": "diabolos-hollow-nightmare",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hollow Nightmare",
+            "command": "Turn away from Diabolos.",
+            "see": "Diabolos Hollow casts Hollow Nightmare",
+            "detail": "Whoever looks at him when the cast ends gets Doom and dies if no healer removes it in time.",
+            "castActionIds": [7200],
+            "castBar": {
+              "abilityName": "Hollow Nightmare",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Hollow Nightmare in his cast bar.",
+              "do": "Turn your back to Diabolos.",
+              "say": "If you look at him when the cast ends, you get Doom and die unless a healer takes it off in time.",
+              "roles": {
+                "healer": {
+                  "do": "Turn away, then Esuna any Doom.",
+                  "say": "Whoever looked at him has Doom now and dies when the timer runs out."
+                }
+              }
+            }
+          },
+          {
+            "id": "diabolos-hollow-night",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hollow Night",
+            "command": "Stand with the marked player, and look away from them.",
+            "see": "A stack marker with an eye appears on a player",
+            "detail": "The hit has to be shared, and looking at the marked player when it lands is harmful, like a gaze attack.",
+            "cues": ["stack"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "A stack marker with an eye on a player.",
+              "do": "Stand with them, but look away.",
+              "say": "You share the hit, but it’s a gaze too, so nobody may look at the marked player when it lands. Marked yourself? Stand still."
+            }
+          },
+          {
+            "id": "diabolos-hollow-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Particle Beam",
+            "command": "Stand in the circles. The middle one is for tanks.",
+            "see": "Circles appear on the floor, one in the middle",
+            "detail": "Each circle needs at least one player, or everyone takes the hit. The middle one hits much harder and needs several tanks.",
+            "cues": ["sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-wiki", "cactbot"]
+            },
+            "glance": {
+              "see": "Circles appear on the floor, one in the middle.",
+              "do": "One player into each outer circle.",
+              "say": "An empty circle hits everyone. Leave the one in the middle to the tanks, it hits harder.",
+              "roles": {
+                "tank": {
+                  "do": "Go into the middle circle together.",
+                  "say": "It hits much harder than the others, so share it with the other tanks."
+                }
+              }
             }
           }
         ]
@@ -301,16 +664,17 @@
       {
         "id": "console-wiki",
         "title": "Dun Scaith",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Dun_Scaith",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Dun_Scaith?oldid=1536722",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1536722"
       },
       {
         "id": "pocket-guide",
         "title": "Dun Scaith (Normal)",
         "url": "https://ffxiv.guide/hw/dun-scaith",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ravens-reminders",
@@ -318,7 +682,7 @@
         "url": "https://ravensreminders.com/tldrguide/dun-scaith/",
         "kind": "article",
         "author": "Raven's Reminders",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -328,6 +692,24 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Dun Scaith",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Alliance",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Dun Scaith",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/alliance/dun_scaith.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
