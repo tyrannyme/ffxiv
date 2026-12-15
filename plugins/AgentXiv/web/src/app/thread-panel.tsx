@@ -304,7 +304,7 @@ function ThreadListItem({
                     alt=""
                     className="size-5 shrink-0 rounded-sm"
                     height={20}
-                    src={getThreadIcon(thread.icon).path}
+                    src={getThreadIcon(thread.icon)}
                     width={20}
                   />
                   <span className="thread-title-marquee min-w-0 flex-1">

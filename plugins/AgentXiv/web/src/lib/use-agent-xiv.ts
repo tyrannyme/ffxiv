@@ -80,6 +80,14 @@ function applyEvent(live: Live, event: Action): Live {
   return live;
 }
 
+/** Loads the page again when the plugin was updated, but never throws away what the player is typing. */
+async function refreshInterface() {
+  const script = document.querySelector("script[type=module]")?.getAttribute("src");
+  const page = await fetch("/", { cache: "no-store" }).then((response) => response.text());
+  if (!script || page.includes(script) || document.querySelector("textarea")?.value) return;
+  window.location.reload();
+}
+
 /** Follows the plugin: the list of chats, one chat's messages, and who is signed in. */
 export function useAgentXiv(chatId: string) {
   const [live, dispatch] = useReducer(applyEvent, initialLive);
@@ -124,6 +132,8 @@ export function useAgentXiv(chatId: string) {
         if (event.type === "account") void refreshAccount();
         dispatch(event);
       });
+      // Without an answer, the next connection tries again.
+      source.addEventListener("open", () => void refreshInterface().catch(() => undefined));
       source.addEventListener("error", () => dispatch({ type: "disconnected" }));
     };
 

@@ -24,6 +24,7 @@ public sealed class ChatTests : IAsyncLifetime
     private readonly List<string> errors = [];
     private readonly string id = Guid.NewGuid().ToString();
     private ChatService chats = null!;
+    private byte[]? picture;
 
     public ChatTests()
     {
@@ -37,9 +38,11 @@ public sealed class ChatTests : IAsyncLifetime
         using var response = await http.GetAsync(await signIn.StartAsync("http://127.0.0.1:7414/auth/callback", null, default));
         await signIn.FinishAsync(LocalServer.ParseForm(response.Headers.Location!.Query.TrimStart('?')), default);
         var tool = new Tool("game", "search_items", "Find items.", new JsonObject { ["type"] = "object" },
-            (_, _) => Task.FromResult("""[{"name":"Potion","itemLevel":5}]"""));
+            (_, _) => Task.FromResult(picture is null
+                ? new ToolResult("""[{"name":"Potion","itemLevel":5}]""")
+                : new ToolResult("""[{"name":"Potion","itemLevel":5}]""", picture)));
         var agent = new Agent(http, signIn, openAi.Endpoints, [tool]) { Wait = (_, _) => Task.CompletedTask };
-        chats = new ChatService(store, agent, async ct => (await credentials.ReadAsync(ct)).ActiveClientId, (message, _) => errors.Add(message));
+        chats = new ChatService(store, agent, "Be kind.", async ct => (await credentials.ReadAsync(ct)).ActiveClientId, (message, _) => errors.Add(message));
     }
 
     public Task DisposeAsync()
@@ -105,7 +108,6 @@ public sealed class ChatTests : IAsyncLifetime
         Assert.Equal("done", (string?)answer["state"]);
         Assert.Equal("The closest match is Potion, item level 5.", TextOf(answer));
         Assert.Equal("output-available", (string?)answer["parts"]!.AsArray().Single(part => (string?)part!["type"] == "dynamic-tool")!["state"]);
-        Assert.Equal("Where do I buy a potion in Limsa Lominsa if I am a new…", Assert.Single(store.List()).Title);
         Assert.Empty(openAi.Problems);
         Assert.Empty(errors);
     }
@@ -242,7 +244,131 @@ public sealed class ChatTests : IAsyncLifetime
         var now = DateTimeOffset.UtcNow;
         store.Save(new Chat { Id = id, Title = "Old", Model = "m", Reasoning = "low", CreatedAt = now, UpdatedAt = now });
         store.Save(id, new ChatMessage("1", new JsonObject { ["role"] = "assistant", ["state"] = "running", ["parts"] = new JsonArray() }, null));
-        using var restarted = new ChatService(store, null!, _ => Task.FromResult<string?>(null), (_, _) => { });
+        using var restarted = new ChatService(store, null!, "", _ => Task.FromResult<string?>(null), (_, _) => { });
         Assert.Equal("stopped", (string?)store.Messages(id).Single().Content["state"]);
+    }
+
+    private async Task WaitAsync(Func<bool> done)
+    {
+        for (var i = 0; i < 500 && !done(); i++)
+            await Task.Delay(10);
+        Assert.True(done());
+    }
+
+    [Fact]
+    public async Task A_new_chat_gets_a_name_and_an_icon()
+    {
+        Send("Where do I buy a potion in Limsa Lominsa if I am a new player in a hurry?");
+        await FinishAsync();
+        await WaitAsync(() => store.List() is [{ Icon: not null }]);
+        Assert.Equal(("Shopping For Potions", "potion"), (store.List()[0].Title, store.List()[0].Icon));
+        Assert.Equal("fake-small", (string?)openAi.SmallRequests.Single()["model"]);
+    }
+
+    [Fact]
+    public async Task The_players_own_name_for_a_chat_stays()
+    {
+        Send("Where do I buy a potion in Limsa Lominsa if I am a new player in a hurry?");
+        chats.Change(id, chat => chat with { Title = "Mine" });
+        await FinishAsync();
+        await WaitAsync(() => store.List() is [{ Icon: not null }]);
+        Assert.Equal("Mine", store.List()[0].Title);
+    }
+
+    [Fact]
+    public async Task A_model_that_is_gone_is_replaced_instead_of_failing()
+    {
+        Send("potion", "fake-gone");
+        Assert.Equal("done", (string?)(await FinishAsync())["state"]);
+        Assert.Equal(("", ""), (store.List()[0].Model, store.List()[0].Reasoning));
+        Assert.Equal("fake-daily", (string?)openAi.Requests[0]["model"]);
+    }
+
+    [Fact]
+    public async Task Only_a_choice_the_player_made_is_kept()
+    {
+        Send("potion", "");
+        await FinishAsync();
+        Assert.Equal("fake-daily", (string?)openAi.Requests[0]["model"]);
+        Assert.Equal("", store.List()[0].Model);
+
+        Send("potion", "fake-large");
+        await FinishAsync();
+        Assert.Equal("fake-large", (string?)openAi.Requests[^1]["model"]);
+        Assert.Equal("fake-large", store.List()[0].Model);
+    }
+
+    [Fact]
+    public void Chats_that_the_first_builds_put_on_the_first_model_follow_the_default()
+    {
+        var models = ModelList.Parse(JsonNode.Parse("""{"models":[{"slug":"first","visibility":"list"},{"slug":"other","visibility":"list"}]}"""));
+        Save("first", "medium");
+        Save("other", "medium");
+        Save("first", "high");
+        chats.ForgetFirstDefault(models);
+        Assert.Equal(["", "first", "other"], store.List().Select(chat => chat.Model).Order(StringComparer.Ordinal));
+
+        // From now on the same choice is the player's own.
+        Save("first", "medium");
+        chats.ForgetFirstDefault(models);
+        Assert.Equal(2, store.List().Count(chat => chat.Model == "first"));
+
+        void Save(string model, string reasoning) => store.Save(new Chat
+        {
+            Id = Guid.NewGuid().ToString(), Title = "Old", Model = model, Reasoning = reasoning, CreatedAt = DateTimeOffset.UtcNow, UpdatedAt = DateTimeOffset.UtcNow,
+        });
+    }
+
+    [Fact]
+    public async Task A_picture_from_a_tool_reaches_the_player_and_the_model()
+    {
+        picture = [1, 2, 3];
+        Send("potion");
+        var part = (await FinishAsync())["parts"]!.AsArray().Single(part => (string?)part!["type"] == "dynamic-tool")!;
+        Assert.Equal([1, 2, 3], File.ReadAllBytes(store.FindFile((string?)part["picture"])!));
+        Assert.Contains("data:image/jpeg;base64,AQID", openAi.Requests[1]["input"]!.ToJsonString());
+        Assert.DoesNotContain("AQID", store.Messages(id)[1].Items!.ToJsonString());
+
+        Send("thanks");
+        await FinishAsync();
+        Assert.Contains("data:image/jpeg;base64,AQID", openAi.Requests[2]["input"]!.ToJsonString());
+
+        await chats.DeleteAsync(id);
+        Assert.Empty(Directory.GetFiles(Path.Combine(folder, "files")));
+    }
+
+    [Fact]
+    public async Task A_full_conversation_goes_on_from_a_summary()
+    {
+        openAi.NextAnswers.Enqueue(async response =>
+        {
+            await response.StartEventsAsync();
+            await response.EventAsync(JsonNode.Parse("""{"type":"response.output_text.delta","delta":"A long answer."}""")!);
+            await response.EventAsync(JsonNode.Parse("""{"type":"response.completed","response":{"usage":{"input_tokens":900,"output_tokens":50}}}""")!);
+        });
+        Send("first", "fake-daily");
+        Assert.False((await FinishAsync()).ContainsKey("summary"));
+        Send("second", "fake-daily");
+        await WaitAsync(() => store.Messages(id) is [.., var last] && (string?)last.Content["state"] == "done");
+
+        var input = openAi.Requests[1]["input"]!.ToJsonString();
+        Assert.Contains("The player wants potions.", input);
+        Assert.Contains("second", input);
+        Assert.DoesNotContain("first", input);
+        Assert.Equal(4, store.Messages(id).Count);
+        Assert.Empty(openAi.Problems);
+        Assert.Empty(errors);
+    }
+
+    [Fact]
+    public async Task The_player_can_ask_for_a_summary()
+    {
+        Send("potion");
+        await FinishAsync();
+        await chats.SumUpAsync(id, default);
+        Assert.True((bool?)(await FinishAsync())["summary"]);
+        Send("thanks");
+        await FinishAsync();
+        Assert.Equal(2, openAi.Requests[2]["input"]!.AsArray().Count);
     }
 }

@@ -4,17 +4,18 @@ import { Progress } from "@/components/ui/progress";
 import type { Usage } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
-/** Beyond this a conversation gets slow and forgetful, whatever the model allows. */
-const FULL_TOKENS = 200_000;
 const CIRCUMFERENCE = 2 * Math.PI * 10;
 
 const compact = new Intl.NumberFormat(undefined, { notation: "compact" });
 const percent = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1, style: "percent" });
 
 /** How full the conversation is. */
-export function ContextUsage({ usage }: Readonly<{ usage?: Usage }>) {
+export function ContextUsage({
+  contextTokens,
+  usage,
+}: Readonly<{ contextTokens: number; usage?: Usage }>) {
   const used = usage?.contextTokens ?? 0;
-  const share = Math.min(1, used / FULL_TOKENS);
+  const share = Math.min(1, used / contextTokens);
   const color =
     share >= 0.9
       ? "text-destructive"
@@ -60,7 +61,7 @@ export function ContextUsage({ usage }: Readonly<{ usage?: Usage }>) {
         <div className="mb-2 flex justify-between gap-3">
           <span>{percent.format(share)}</span>
           <span className="font-mono text-muted-foreground">
-            {compact.format(used)} / {compact.format(FULL_TOKENS)}
+            {compact.format(used)} / {compact.format(contextTokens)}
           </span>
         </div>
         <Progress className="bg-muted" value={share * 100} />

@@ -20,17 +20,35 @@ public sealed record Upload(string Name, string MediaType, byte[] Data);
 /// </summary>
 public sealed class ChatService : IDisposable
 {
-    private const string Instructions = "You are Agent XIV, a companion for Final Fantasy XIV players. Look items up instead of guessing.";
     private const int MaxTitleLength = 60;
+
+    /// <summary>How full a conversation gets before it is summed up.</summary>
+    private const double FullShare = 0.8;
+
+    private const string SummaryRequest = """
+        The conversation is getting long, so it will go on from your summary alone. Sum it up for yourself: what the player wants,
+        what they decided, every fact, name, number and ID that still matters and where it came from, and what is left to do.
+        Leave out greetings and anything that is settled. Write only the summary.
+        """;
+
+    private static readonly string NameRequest = $"""
+        Name the conversation that starts with the player's message. Answer with two lines and nothing else.
+        Line 1: the ID of the one icon that fits best, from the list below.
+        Line 2: a title of 2 to 6 words in title case, in the player's language, that says what it is about instead of repeating their words.
+
+        {ReadIcons()}
+        """;
 
     private readonly ChatStore store;
     private readonly Agent agent;
     private readonly Func<CancellationToken, Task<string?>> getAccount;
+    private readonly string instructions;
     private readonly Action<string, Exception> onError;
     private readonly Lock gate = new();
     private readonly Dictionary<string, Run> runs = [];
     private readonly Dictionary<string, List<Queued>> queues = [];
     private readonly List<Listener> listeners = [];
+    private readonly CancellationTokenSource unloading = new();
     private bool disposed;
 
     /// <summary>A message that waits for its turn.</summary>
@@ -45,12 +63,16 @@ public sealed class ChatService : IDisposable
         public CancellationTokenSource Stop { get; } = new();
         public TaskCompletionSource Finished { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public bool NewPart { get; set; }
+
+        /// <summary>The pictures that tools took, by their data URL, and the file each is saved in.</summary>
+        public Dictionary<string, string> Pictures { get; } = [];
     }
 
     /// <param name="getAccount">Tells which ChatGPT account answers.</param>
-    public ChatService(ChatStore store, Agent agent, Func<CancellationToken, Task<string?>> getAccount, Action<string, Exception> onError)
+    public ChatService(
+        ChatStore store, Agent agent, string instructions, Func<CancellationToken, Task<string?>> getAccount, Action<string, Exception> onError)
     {
-        (this.store, this.agent, this.getAccount, this.onError) = (store, agent, getAccount, onError);
+        (this.store, this.agent, this.instructions, this.getAccount, this.onError) = (store, agent, instructions, getAccount, onError);
 
         // The game closed while these were being written.
         foreach (var chat in store.List())
@@ -69,6 +91,7 @@ public sealed class ChatService : IDisposable
         lock (gate)
         {
             disposed = true;
+            unloading.Cancel();
             foreach (var run in runs.Values)
                 run.Stop.Cancel();
             finishing = [.. runs.Values.Select(run => run.Finished.Task)];
@@ -153,7 +176,8 @@ public sealed class ChatService : IDisposable
         PublishQueue(chatId);
 
         var now = DateTimeOffset.UtcNow;
-        var chat = store.Get(chatId) ?? new Chat
+        var existing = store.Get(chatId);
+        var chat = existing ?? new Chat
         {
             Id = chatId,
             Title = CreateTitle(text, uploads),
@@ -180,7 +204,9 @@ public sealed class ChatService : IDisposable
         if (text.Length > 0)
             parts.Add(new JsonObject { ["type"] = "text", ["text"] = text });
         SaveMessage(chatId, CreateMessage("user", parts));
-        Start(chatId, new AgentOptions(model, reasoning, Instructions));
+        if (existing is null && text.Length > 0)
+            _ = Task.Run(() => NameAsync(chatId, chat.Title, text));
+        Start(chatId, new AgentOptions(model, reasoning, instructions));
     }
 
     /// <summary>Throws the last answer away and writes another.</summary>
@@ -192,11 +218,11 @@ public sealed class ChatService : IDisposable
                 return;
             if (store.Messages(chatId) is [.., { Role: "assistant" } last])
             {
-                store.DeleteMessage(chatId, last.Id);
+                store.DeleteMessage(chatId, last);
                 Publish(chatId, new JsonObject { ["type"] = "message-removed", ["id"] = last.Id });
             }
 
-            Start(chatId, new AgentOptions(chat.Model, chat.Reasoning, Instructions));
+            Start(chatId, new AgentOptions(chat.Model, chat.Reasoning, instructions));
         }
     }
 
@@ -259,6 +285,8 @@ public sealed class ChatService : IDisposable
         JsonObject? problem = null;
         try
         {
+            options = await CheckModelAsync(chatId, options, run.Stop.Token).ConfigureAwait(false);
+            await SumUpIfFullAsync(chatId, earlier, options, run.Stop.Token).ConfigureAwait(false);
             var author = $"{await getAccount(run.Stop.Token).ConfigureAwait(false)}/{options.Model}";
             lock (gate)
                 run.Answer.Content["author"] = author;
@@ -301,6 +329,7 @@ public sealed class ChatService : IDisposable
                 }
 
                 var items = KeepComplete([.. conversation.Skip(before).Select(item => item!.DeepClone())]);
+                KeepPicturesAsFiles(items, run.Pictures);
                 // The text of a request that didn't finish isn't in the conversation yet.
                 if (state != "done" && run.Answer.Parts is [.., var last] && (string?)last!["type"] == "text")
                     items.Add(new JsonObject { ["role"] = "assistant", ["content"] = (string?)last["text"] });
@@ -320,6 +349,120 @@ public sealed class ChatService : IDisposable
             if (state != "failed")
                 SendNextSafely(chatId);
         }
+    }
+
+    /// <summary>
+    /// The first preview builds started every chat on the first model in the list, with medium reasoning, and saved
+    /// that as if the player had chosen it.
+    /// </summary>
+    public void ForgetFirstDefault(ModelList models)
+    {
+        lock (gate)
+        {
+            if (models.All.Count == 0 || store.Version > 0)
+                return;
+            foreach (var chat in store.List())
+            {
+                if (chat.Model == models.All[0].Id && chat.Reasoning == "medium")
+                    SaveChat(chat with { Model = "", Reasoning = "" });
+            }
+
+            store.Version = 1;
+        }
+    }
+
+    /// <summary>Finds the model to ask. A choice that is gone from the account is forgotten instead of failing.</summary>
+    private async Task<AgentOptions> CheckModelAsync(string chatId, AgentOptions wanted, CancellationToken ct)
+    {
+        var models = await agent.GetRecentModelsAsync(ct).ConfigureAwait(false);
+        var options = models.Check(wanted);
+        if (wanted.Model.Length > 0 && options != wanted)
+        {
+            var kept = options.Model == wanted.Model;
+            Change(chatId, chat => chat with { Model = kept ? options.Model : "", Reasoning = kept ? options.Reasoning : "" });
+        }
+
+        return options;
+    }
+
+    /// <summary>Sums the conversation up before the new message when the last answer left little room.</summary>
+    private async Task SumUpIfFullAsync(string chatId, List<ChatMessage> messages, AgentOptions options, CancellationToken ct)
+    {
+        if (messages.Count < 2 || messages[^2] is not { Role: "assistant" } last || last.Content["summary"] is not null)
+            return;
+        var room = (await agent.GetRecentModelsAsync(ct).ConfigureAwait(false)).All.FirstOrDefault(model => model.Id == options.Model)?.ContextTokens;
+        if ((long?)last.Content["usage"]?["contextTokens"] > room * FullShare)
+            await SumUpAsync(chatId, messages[..^1], options, ct).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sums the conversation up now. The messages stay for the player, but the model only sees the summary and
+    /// what comes after it.
+    /// </summary>
+    public async Task SumUpAsync(string chatId, CancellationToken ct)
+    {
+        Chat? chat;
+        List<ChatMessage> messages;
+        lock (gate)
+        {
+            chat = runs.ContainsKey(chatId) ? null : store.Get(chatId);
+            messages = store.Messages(chatId);
+        }
+
+        if (chat is null || messages.Count == 0 || messages[^1].Content["summary"] is not null)
+            return;
+        var options = await CheckModelAsync(chatId, new AgentOptions(chat.Model, chat.Reasoning, instructions), ct).ConfigureAwait(false);
+        await SumUpAsync(chatId, messages, options, ct).ConfigureAwait(false);
+    }
+
+    private async Task SumUpAsync(string chatId, List<ChatMessage> messages, AgentOptions options, CancellationToken ct)
+    {
+        var conversation = CreateConversation(messages, $"{await getAccount(ct).ConfigureAwait(false)}/{options.Model}");
+        conversation.Add(new JsonObject { ["role"] = "user", ["content"] = SummaryRequest });
+        var summary = await agent.WriteAsync(options, conversation, ct).ConfigureAwait(false);
+        lock (gate)
+        {
+            messages[^1].Content["summary"] = summary;
+            if (store.Get(chatId) is not null)
+                SaveMessage(chatId, messages[^1]);
+        }
+    }
+
+    /// <summary>Gives a new chat a better title than its first words, and an icon. Without them the chat works as well.</summary>
+    private async Task NameAsync(string chatId, string firstTitle, string message)
+    {
+        try
+        {
+            if ((await agent.GetRecentModelsAsync(unloading.Token).ConfigureAwait(false)).Quick is not { } model)
+                return;
+            var answer = await agent.WriteAsync(
+                new AgentOptions(model.Id, model.Reasoning[0], NameRequest),
+                [new JsonObject { ["role"] = "user", ["content"] = message[..Math.Min(message.Length, 2000)] }],
+                unloading.Token).ConfigureAwait(false);
+            if (answer.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) is not [var icon, var title, ..])
+                return;
+            title = title.Trim('"', '\'', '`', '*', '.', ' ');
+            Change(chatId, chat => chat with
+            {
+                Icon = icon.Trim('`', '.', ' '),
+                // The player may have typed one meanwhile.
+                Title = chat.Title == firstTitle && title.Length is > 0 and <= MaxTitleLength ? title : chat.Title,
+            });
+        }
+        catch (Exception error) when (error is PlanException or OperationCanceledException)
+        {
+            // The answer itself shows what is wrong.
+        }
+        catch (Exception error)
+        {
+            onError("A chat could not be named", error);
+        }
+    }
+
+    private static string ReadIcons()
+    {
+        using var stream = typeof(ChatService).Assembly.GetManifestResourceStream("thread-icons.json")!;
+        return string.Join('\n', JsonNode.Parse(stream)!.AsObject().Select(icon => $"{icon.Key}: {icon.Value}"));
     }
 
     private void SendNextSafely(string chatId)
@@ -362,7 +505,9 @@ public sealed class ChatService : IDisposable
             case AgentEvent.ToolFinished tool:
                 var part = parts.OfType<JsonObject>().Last(part => (string?)part["toolCallId"] == tool.CallId);
                 part["state"] = tool.Failed ? "output-error" : "output-available";
-                part[tool.Failed ? "errorText" : "output"] = tool.Failed ? tool.Output : ParseOrText(tool.Output);
+                part[tool.Failed ? "errorText" : "output"] = tool.Failed ? tool.Result.Text : ParseOrText(tool.Result.Text);
+                if (tool.Result.Picture is { } picture)
+                    part["picture"] = run.Pictures[ToDataUrl(tool.Result.PictureType, picture)] = store.SaveFile(picture, tool.Result.PictureType);
                 SaveMessage(chatId, run.Answer);
                 break;
             case AgentEvent.StepFinished step:
@@ -397,7 +542,10 @@ public sealed class ChatService : IDisposable
     private JsonArray CreateConversation(List<ChatMessage> messages, string author)
     {
         var conversation = new JsonArray();
-        foreach (var message in messages)
+        var summary = messages.FindLastIndex(message => message.Content["summary"] is not null);
+        if (summary >= 0)
+            conversation.Add(new JsonObject { ["role"] = "user", ["content"] = $"Our conversation so far, summed up by you:\n\n{messages[summary].Content["summary"]}" });
+        foreach (var message in messages.Skip(summary + 1))
         {
             if (message.Role == "user")
             {
@@ -415,6 +563,13 @@ public sealed class ChatService : IDisposable
                             continue;
                         // With its ID, OpenAI would miss the reasoning that belongs to it.
                         item.Remove("id");
+                    }
+
+                    foreach (var picture in PicturesIn(item))
+                    {
+                        picture["image_url"] = store.FindFile((string?)picture["image_url"]) is { } path
+                            ? ToDataUrl(path.EndsWith(".png", StringComparison.Ordinal) ? "image/png" : "image/jpeg", File.ReadAllBytes(path))
+                            : EmptyPicture;
                     }
 
                     conversation.Add(item);
@@ -444,7 +599,7 @@ public sealed class ChatService : IDisposable
         if (mediaType.StartsWith("text/", StringComparison.Ordinal))
             return new JsonObject { ["type"] = "input_text", ["text"] = $"File {name}:\n{File.ReadAllText(path)}" };
 
-        var data = $"data:{mediaType};base64,{Convert.ToBase64String(File.ReadAllBytes(path))}";
+        var data = ToDataUrl(mediaType, File.ReadAllBytes(path));
         return mediaType.StartsWith("image/", StringComparison.Ordinal)
             ? new JsonObject { ["type"] = "input_image", ["image_url"] = data }
             : new JsonObject { ["type"] = "input_file", ["filename"] = name, ["file_data"] = data };
@@ -461,6 +616,23 @@ public sealed class ChatService : IDisposable
         while (kept is [.., var last] && (string?)last["type"] == "reasoning")
             kept.RemoveAt(kept.Count - 1);
         return [.. kept];
+    }
+
+    private const string EmptyPicture = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
+    private static string ToDataUrl(string mediaType, byte[] data) => $"data:{mediaType};base64,{Convert.ToBase64String(data)}";
+
+    private static IEnumerable<JsonObject> PicturesIn(JsonNode? item) =>
+        (item?["output"] as JsonArray ?? []).OfType<JsonObject>().Where(part => (string?)part["type"] == "input_image");
+
+    /// <summary>Pictures are too large for the database, so the saved conversation only says which file each one is.</summary>
+    private static void KeepPicturesAsFiles(JsonArray items, Dictionary<string, string> files)
+    {
+        foreach (var picture in items.SelectMany(PicturesIn))
+        {
+            if (files.TryGetValue((string?)picture["image_url"] ?? "", out var file))
+                picture["image_url"] = file;
+        }
     }
 
     private List<ChatMessage> Messages(string chatId)
@@ -507,6 +679,9 @@ public sealed class ChatService : IDisposable
         var description = message.Content.DeepClone().AsObject();
         description["id"] = message.Id;
         description.Remove("author");
+        // The player sees that there is a summary, and their own messages above it.
+        if (description["summary"] is not null)
+            description["summary"] = true;
         return description;
     }
 

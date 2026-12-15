@@ -1,0 +1,683 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
+using AgentXiv.Game.Events;
+using AgentXiv.Game.State;
+using AgentXiv.Game.Navigation;
+using Dalamud.Game.ClientState.Objects.Types;
+using Dalamud.Plugin.Services;
+using FFXIVClientStructs.FFXIV.Client.Game.Character;
+using FFXIVClientStructs.FFXIV.Client.Game.Control;
+using FFXIVClientStructs.FFXIV.Client.Game.Object;
+using FFXIVClientStructs.FFXIV.Client.UI.Agent;
+using FFXIVClientStructs.FFXIV.Client.UI.Misc;
+using Lumina.Excel.Sheets;
+using AchievementSheet = Lumina.Excel.Sheets.Achievement;
+using AchievementUi = FFXIVClientStructs.FFXIV.Client.Game.UI.Achievement;
+using Character = FFXIVClientStructs.FFXIV.Client.Game.Character.Character;
+
+namespace AgentXiv.Game.Actions;
+
+/// <summary>
+/// Map flag, targeting, emotes, gear sets and achievements.
+/// All members must be used on the framework thread.
+/// </summary>
+public sealed class PlayerActionService
+{
+    private readonly GameStateService gameState;
+    private readonly VnavmeshClient vnav;
+    private readonly IObjectTable objectTable;
+    private readonly ITargetManager targetManager;
+    private readonly IDataManager dataManager;
+    private readonly IClientState clientState;
+    private readonly IUnlockState unlockState;
+    private readonly IPluginLog log;
+    private readonly GameEventWatcher? events;
+
+    public PlayerActionService(
+        GameStateService gameState,
+        VnavmeshClient vnav,
+        IObjectTable objectTable,
+        ITargetManager targetManager,
+        IDataManager dataManager,
+        IClientState clientState,
+        IUnlockState unlockState,
+        IPluginLog log,
+        GameEventWatcher? events = null)
+    {
+        this.gameState = gameState;
+        this.vnav = vnav;
+        this.objectTable = objectTable;
+        this.targetManager = targetManager;
+        this.dataManager = dataManager;
+        this.clientState = clientState;
+        this.unlockState = unlockState;
+        this.log = log;
+        this.events = events;
+    }
+
+    // ── Map flag / pin ────────────────────────────────────────────────────
+
+    public MapFlagSnapshot GetMapFlag()
+    {
+        unsafe
+        {
+            var map = AgentMap.Instance();
+            if (map is null || map->FlagMarkerCount == 0)
+            {
+                return new MapFlagSnapshot(false, null, null, null, null, null);
+            }
+
+            var marker = map->FlagMapMarkers[0];
+            Vector3? world = null;
+            if (marker.TerritoryId == clientState.TerritoryType && vnav.IsPluginLoaded)
+                world = vnav.FlagToPoint();
+
+            // XFloat and YFloat are the world X and Z. The flag itself has no height.
+            world ??= new Vector3(marker.XFloat, 0, marker.YFloat);
+
+            return new MapFlagSnapshot(
+                true,
+                marker.TerritoryId,
+                marker.MapId,
+                marker.XFloat,
+                marker.YFloat,
+                world is { } w ? new Vec3Dto(w.X, w.Y, w.Z) : null);
+        }
+    }
+
+    /// <summary>Place the red map pin at world coordinates (current territory/map).</summary>
+    public NavActionResult SetMapFlag(float x, float y, float z, bool openMap = false)
+    {
+        if (!clientState.IsLoggedIn)
+            return NavActionResult.Fail("Not logged in.");
+
+        var territoryId = clientState.TerritoryType;
+        var mapId = clientState.MapId;
+        if (territoryId == 0 || mapId == 0)
+            return NavActionResult.Fail("No current territory/map.");
+
+        unsafe
+        {
+            var agent = AgentMap.Instance();
+            if (agent is null)
+                return NavActionResult.Fail("AgentMap unavailable.");
+
+            agent->SetFlagMapMarker(territoryId, mapId, new Vector3(x, y, z));
+            if (openMap)
+                agent->OpenMap(mapId, territoryId);
+
+            return NavActionResult.Success(
+                $"Map pin set at ({x:F1}, {y:F1}, {z:F1}) on map {mapId} / territory {territoryId}.");
+        }
+    }
+
+    public NavActionResult SetMapFlagHere(bool openMap = false)
+    {
+        var player = gameState.GetPlayer();
+        if (player.Position is not { } p)
+            return NavActionResult.Fail("No local player position.");
+        return SetMapFlag(p.X, p.Y, p.Z, openMap);
+    }
+
+    public NavActionResult ClearMapFlag()
+    {
+        unsafe
+        {
+            var agent = AgentMap.Instance();
+            if (agent is null)
+                return NavActionResult.Fail("AgentMap unavailable.");
+            agent->FlagMarkerCount = 0;
+            return NavActionResult.Success("Map pin cleared.");
+        }
+    }
+
+    // ── Targeting ─────────────────────────────────────────────────────────
+
+    public NavActionResult SetTarget(uint? entityId, string? name, string slot = "hard")
+    {
+        IGameObject? obj = null;
+        if (entityId is > 0)
+            obj = objectTable.SearchByEntityId(entityId.Value);
+        else if (!string.IsNullOrWhiteSpace(name))
+            obj = FindNearestByName(name.Trim());
+        else
+            return NavActionResult.Fail("Need entityId or name.");
+
+        if (obj is null || !obj.IsValid())
+            return NavActionResult.Fail(
+                entityId is > 0
+                    ? $"No object with entity id {entityId}. Client-only objects have no id of their own; use the name."
+                    : $"No targetable “{name}” nearby.");
+
+        try
+        {
+            switch (slot.Trim().ToLowerInvariant())
+            {
+                case "soft":
+                    targetManager.SoftTarget = obj;
+                    break;
+                case "focus":
+                    targetManager.FocusTarget = obj;
+                    break;
+                case "hard":
+                    targetManager.Target = obj;
+                    break;
+                default:
+                    return NavActionResult.Fail($"Unknown slot “{slot}”. Use hard, soft or focus.");
+            }
+
+            return NavActionResult.Success(
+                $"Set {slot} target to {obj.Name.TextValue} [id {obj.EntityId}].");
+        }
+        catch (Exception ex)
+        {
+            log.Warning(ex, "SetTarget failed");
+            return NavActionResult.Fail($"Set target failed: {ex.Message}");
+        }
+    }
+
+    public NavActionResult ClearTarget(string slot = "hard")
+    {
+        try
+        {
+            switch (slot.Trim().ToLowerInvariant())
+            {
+                case "soft":
+                    targetManager.SoftTarget = null;
+                    break;
+                case "focus":
+                    targetManager.FocusTarget = null;
+                    break;
+                case "all":
+                    targetManager.Target = null;
+                    targetManager.SoftTarget = null;
+                    targetManager.FocusTarget = null;
+                    break;
+                case "hard":
+                    targetManager.Target = null;
+                    break;
+                default:
+                    return NavActionResult.Fail($"Unknown slot “{slot}”. Use hard, soft, focus or all.");
+            }
+
+            return NavActionResult.Success($"Cleared {slot} target.");
+        }
+        catch (Exception ex)
+        {
+            return NavActionResult.Fail($"Clear target failed: {ex.Message}");
+        }
+    }
+
+    // ── Emotes ────────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Search the Emote sheet. When <paramref name="unlockedOnly"/> is true, only returns
+    /// playable emotes the local player has unlocked (same idea as the in-game emote list).
+    /// </summary>
+    public EmoteSearchSnapshot SearchEmotes(string? query, int limit = 25, bool unlockedOnly = false)
+    {
+        limit = Math.Clamp(limit, 1, unlockedOnly ? 400 : 80);
+        var sheet = dataManager.GetExcelSheet<Emote>();
+        var needle = query?.Trim() ?? "";
+        var hits = new List<EmoteRowDto>();
+
+        foreach (var row in sheet)
+        {
+            if (row.RowId == 0)
+                continue;
+            // Unused rows that count as unlocked but cannot be played.
+            if (row.RowId is 218 or 219)
+                continue;
+
+            var name = row.Name.ToString();
+            if (string.IsNullOrWhiteSpace(name))
+                continue;
+            if (needle.Length > 0 && name.IndexOf(needle, StringComparison.OrdinalIgnoreCase) < 0)
+                continue;
+
+            if (unlockedOnly)
+            {
+                // Every emote a player can use has a text command.
+                if (!row.TextCommand.IsValid || row.TextCommand.RowId == 0)
+                    continue;
+                try
+                {
+                    if (!unlockState.IsEmoteUnlocked(row))
+                        continue;
+                }
+                catch (Exception ex)
+                {
+                    log.Debug(ex, "IsEmoteUnlocked failed for emote {Id}", row.RowId);
+                    continue;
+                }
+            }
+
+            hits.Add(new EmoteRowDto((ushort)row.RowId, name));
+            if (hits.Count >= limit)
+                break;
+        }
+
+        return new EmoteSearchSnapshot(needle, hits, unlockedOnly);
+    }
+
+    public NavActionResult ExecuteEmote(ushort? emoteId, string? name)
+    {
+        ushort id = emoteId ?? 0;
+        string? resolvedName = null;
+
+        if (id == 0 && !string.IsNullOrWhiteSpace(name))
+        {
+            var needle = name.Trim();
+            var sheet = dataManager.GetExcelSheet<Emote>();
+            Emote? exact = null;
+            Emote? partial = null;
+            foreach (var row in sheet)
+            {
+                var n = row.Name.ToString();
+                if (string.IsNullOrWhiteSpace(n))
+                    continue;
+                if (n.Equals(needle, StringComparison.OrdinalIgnoreCase))
+                {
+                    exact = row;
+                    break;
+                }
+
+                if (partial is null && n.Contains(needle, StringComparison.OrdinalIgnoreCase))
+                    partial = row;
+            }
+
+            var pick = exact ?? partial;
+            if (pick is null)
+                return NavActionResult.Fail($"No emote matching “{needle}”.");
+            id = (ushort)pick.Value.RowId;
+            resolvedName = pick.Value.Name.ToString();
+        }
+
+        if (id == 0)
+            return NavActionResult.Fail("Need emoteId or name.");
+
+        if (resolvedName is null)
+        {
+            if (!dataManager.GetExcelSheet<Emote>().TryGetRow(id, out var row))
+                return NavActionResult.Fail($"There is no emote #{id}.");
+            resolvedName = row.Name.ToString();
+        }
+
+        unsafe
+        {
+            var em = EmoteManager.Instance();
+            if (em is null)
+                return NavActionResult.Fail("EmoteManager unavailable.");
+
+            if (!em->CanExecuteEmote(id))
+                return NavActionResult.Fail($"Cannot execute emote “{resolvedName}” (#{id}) right now.");
+
+            // The game only plays an emote toward the current target when it is passed along here.
+            EmoteController.PlayEmoteOption* optPtr = null;
+            EmoteController.PlayEmoteOption opt = default;
+            string? toward = null;
+            var target = targetManager.Target ?? targetManager.SoftTarget;
+            if (target is not null && target.IsValid())
+            {
+                opt = new EmoteController.PlayEmoteOption
+                {
+                    VirtualTable = EmoteController.PlayEmoteOption.StaticVirtualTablePointer,
+                    TargetId = (GameObjectId)target.GameObjectId,
+                };
+                optPtr = &opt;
+                toward = string.IsNullOrWhiteSpace(target.Name.TextValue)
+                    ? $"id {target.EntityId}"
+                    : target.Name.TextValue;
+
+                var localPlayer = objectTable.LocalPlayer;
+                var local = (Character*)(localPlayer?.Address ?? nint.Zero);
+                if (local is not null)
+                {
+                    var resolvedId = local->ResolveTargetedEmoteId(id, optPtr);
+                    if (resolvedId != 0)
+                        id = resolvedId;
+                }
+            }
+
+            if (!em->ExecuteEmote(id, optPtr))
+                return NavActionResult.Fail($"Emote “{resolvedName}” (#{id}) failed.");
+
+            return NavActionResult.Success(
+                toward is null
+                    ? $"Emote “{resolvedName}” (#{id}) started."
+                    : $"Emote “{resolvedName}” (#{id}) toward {toward}.");
+        }
+    }
+
+    // ── Gearsets ──────────────────────────────────────────────────────────
+
+    public GearsetListSnapshot ListGearsets(string? query, int limit = 40)
+    {
+        limit = Math.Clamp(limit, 1, 100);
+        var needle = query?.Trim() ?? "";
+        var list = new List<GearsetRowDto>();
+
+        unsafe
+        {
+            var gsm = RaptureGearsetModule.Instance();
+            if (gsm is null)
+                return new GearsetListSnapshot(needle, list, null);
+
+            var active = gsm->CurrentGearsetIndex;
+
+            for (var i = 0; i < 100; i++)
+            {
+                if (!gsm->IsValidGearset(i))
+                    continue;
+                var gs = gsm->GetGearset(i);
+                if (gs is null)
+                    continue;
+
+                var name = GearsetName(gs);
+                if (string.IsNullOrWhiteSpace(name))
+                    name = $"Gearset {i + 1}";
+
+                if (needle.Length > 0 && name.IndexOf(needle, StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+
+                string? jobAbbr = null;
+                if (dataManager.GetExcelSheet<ClassJob>().TryGetRow(gs->ClassJob, out var job))
+                    jobAbbr = job.Abbreviation.ToString();
+
+                list.Add(new GearsetRowDto(i, name, jobAbbr, gs->ItemLevel, i == active));
+                if (list.Count >= limit)
+                    break;
+            }
+
+            return new GearsetListSnapshot(needle, list, active >= 0 ? active : null);
+        }
+    }
+
+    public NavActionResult EquipGearset(int? index, string? name)
+    {
+        unsafe
+        {
+            var gsm = RaptureGearsetModule.Instance();
+            if (gsm is null)
+                return NavActionResult.Fail("RaptureGearsetModule unavailable.");
+
+            var idx = index ?? -1;
+            string? resolved = null;
+
+            if (idx < 0 && !string.IsNullOrWhiteSpace(name))
+            {
+                var needle = name.Trim();
+                int? exact = null;
+                int? partial = null;
+                string? exactName = null;
+                string? partialName = null;
+                for (var i = 0; i < 100; i++)
+                {
+                    if (!gsm->IsValidGearset(i))
+                        continue;
+                    var gs = gsm->GetGearset(i);
+                    if (gs is null)
+                        continue;
+                    var n = GearsetName(gs);
+                    if (string.IsNullOrWhiteSpace(n))
+                        continue;
+                    if (n.Equals(needle, StringComparison.OrdinalIgnoreCase))
+                    {
+                        exact = i;
+                        exactName = n;
+                        break;
+                    }
+
+                    if (partial is null && n.Contains(needle, StringComparison.OrdinalIgnoreCase))
+                    {
+                        partial = i;
+                        partialName = n;
+                    }
+                }
+
+                idx = exact ?? partial ?? -1;
+                resolved = exactName ?? partialName;
+                if (idx < 0)
+                    return NavActionResult.Fail($"No gearset matching “{needle}”.");
+            }
+
+            if (idx < 0 || !gsm->IsValidGearset(idx))
+                return NavActionResult.Fail("Need a valid gearset index or name.");
+
+            if (resolved is null)
+            {
+                var gs = gsm->GetGearset(idx);
+                resolved = gs is not null ? GearsetName(gs) : $"#{idx}";
+            }
+
+            var result = gsm->EquipGearset(idx);
+            // 0 is success, -1 is failure.
+            if (result != 0)
+                return NavActionResult.Fail($"Equip gearset “{resolved}” (index {idx}) returned {result}.");
+
+            events?.SuppressEquipmentChanges(TimeSpan.FromSeconds(4));
+            return NavActionResult.Success($"Equipping gearset “{resolved}” (index {idx}).");
+        }
+    }
+
+    // ── Achievements ──────────────────────────────────────────────────────
+
+    public AchievementSearchSnapshot SearchAchievements(string? query, int limit = 25)
+    {
+        limit = Math.Clamp(limit, 1, 80);
+        var needle = query?.Trim() ?? "";
+        var sheet = dataManager.GetExcelSheet<AchievementSheet>();
+        var hits = new List<AchievementRowDto>();
+
+        unsafe
+        {
+            var ach = AchievementUi.Instance();
+            var listLoaded = unlockState.IsAchievementListLoaded;
+
+            foreach (var row in sheet)
+            {
+                if (row.RowId == 0)
+                    continue;
+                var name = row.Name.ToString();
+                if (string.IsNullOrWhiteSpace(name))
+                    continue;
+
+                var (titleId, titleLabel) = ResolveAchievementTitle(row);
+                if (needle.Length > 0
+                    && name.IndexOf(needle, StringComparison.OrdinalIgnoreCase) < 0
+                    && !row.Description.ToString().Contains(needle, StringComparison.OrdinalIgnoreCase)
+                    && (titleLabel is null
+                        || titleLabel.IndexOf(needle, StringComparison.OrdinalIgnoreCase) < 0))
+                    continue;
+
+                bool? complete = null;
+                if (listLoaded && ach is not null)
+                {
+                    try { complete = ach->IsComplete((int)row.RowId); }
+                    catch { complete = null; }
+                }
+
+                hits.Add(new AchievementRowDto(
+                    row.RowId,
+                    name,
+                    row.Description.ToString(),
+                    row.Points,
+                    complete,
+                    titleId,
+                    titleLabel));
+
+                if (hits.Count >= limit)
+                    break;
+            }
+
+            return new AchievementSearchSnapshot(needle, listLoaded, hits);
+        }
+    }
+
+    public AchievementDetailSnapshot GetAchievement(uint id, bool requestProgress = true)
+    {
+        if (!dataManager.GetExcelSheet<AchievementSheet>().TryGetRow(id, out var row))
+            return new AchievementDetailSnapshot(
+                id, null, null, 0, null, null, null, false, false, null, null);
+
+        var name = row.Name.ToString();
+        var desc = row.Description.ToString();
+        var points = row.Points;
+        var (titleId, titleLabel) = ResolveAchievementTitle(row);
+        bool? complete = null;
+        uint? progCur = null;
+        uint? progMax = null;
+        var listLoaded = unlockState.IsAchievementListLoaded;
+
+        unsafe
+        {
+            var ach = AchievementUi.Instance();
+            if (ach is not null)
+            {
+                if (listLoaded)
+                {
+                    try { complete = ach->IsComplete((int)id); }
+                    catch { /* ignore */ }
+                }
+
+                // The server sends progress for one achievement at a time, some time after a request.
+                if (ach->ProgressAchievementId == id
+                    && ach->ProgressRequestState == AchievementUi.AchievementState.Loaded)
+                {
+                    progCur = ach->ProgressCurrent;
+                    progMax = ach->ProgressMax;
+                }
+                else if (requestProgress && complete is not true)
+                {
+                    try { ach->RequestAchievementProgress(id); }
+                    catch (Exception ex)
+                    {
+                        log.Debug(ex, "RequestAchievementProgress({Id}) failed", id);
+                    }
+                }
+            }
+        }
+
+        return new AchievementDetailSnapshot(
+            id,
+            name,
+            desc,
+            points,
+            complete,
+            progCur,
+            progMax,
+            listLoaded,
+            requestProgress,
+            titleId,
+            titleLabel);
+    }
+
+    private static (uint? TitleId, string? TitleLabel) ResolveAchievementTitle(AchievementSheet row)
+    {
+        try
+        {
+            if (!row.Title.IsValid || row.Title.RowId == 0)
+                return (null, null);
+            var title = row.Title.Value;
+            var masculine = title.Masculine.ToString()?.Trim();
+            var feminine = title.Feminine.ToString()?.Trim();
+            string? label = null;
+            if (!string.IsNullOrWhiteSpace(masculine) && !string.IsNullOrWhiteSpace(feminine)
+                && !string.Equals(masculine, feminine, StringComparison.Ordinal))
+                label = $"{masculine} / {feminine}";
+            else if (!string.IsNullOrWhiteSpace(masculine))
+                label = masculine;
+            else if (!string.IsNullOrWhiteSpace(feminine))
+                label = feminine;
+            return (row.Title.RowId, label);
+        }
+        catch
+        {
+            return (null, null);
+        }
+    }
+
+    // ── helpers ───────────────────────────────────────────────────────────
+
+    private static unsafe string GearsetName(RaptureGearsetModule.GearsetEntry* gs)
+    {
+        if (gs is null)
+            return "";
+        return gs->NameString;
+    }
+
+    private IGameObject? FindNearestByName(string name)
+    {
+        var player = gameState.GetPlayer();
+        if (player.Position is not { } p)
+            return null;
+
+        var origin = new Vector3(p.X, p.Y, p.Z);
+        IGameObject? best = null;
+        var bestDist = float.MaxValue;
+
+        foreach (var obj in objectTable)
+        {
+            if (obj is null || !obj.IsValid() || !obj.IsTargetable)
+                continue;
+            if (!obj.Name.TextValue.Equals(name, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            var d = Vector3.Distance(origin, obj.Position);
+            if (d < bestDist)
+            {
+                bestDist = d;
+                best = obj;
+            }
+        }
+
+        return best;
+    }
+}
+
+// ── DTOs ──────────────────────────────────────────────────────────────────
+
+public sealed record MapFlagSnapshot(
+    bool Set,
+    uint? TerritoryId,
+    uint? MapId,
+    float? MapX,
+    float? MapY,
+    Vec3Dto? World);
+
+public sealed record EmoteRowDto(ushort Id, string Name);
+
+public sealed record EmoteSearchSnapshot(string Query, IReadOnlyList<EmoteRowDto> Emotes, bool UnlockedOnly = false);
+
+public sealed record GearsetRowDto(int Index, string Name, string? Job, short ItemLevel, bool Active);
+
+public sealed record GearsetListSnapshot(string Query, IReadOnlyList<GearsetRowDto> Gearsets, int? ActiveIndex);
+
+public sealed record AchievementRowDto(
+    uint Id,
+    string Name,
+    string Description,
+    uint Points,
+    bool? Complete,
+    uint? TitleId = null,
+    string? Title = null);
+
+public sealed record AchievementSearchSnapshot(
+    string Query,
+    bool ListLoaded,
+    IReadOnlyList<AchievementRowDto> Achievements);
+
+public sealed record AchievementDetailSnapshot(
+    uint Id,
+    string? Name,
+    string? Description,
+    uint Points,
+    bool? Complete,
+    uint? ProgressCurrent,
+    uint? ProgressMax,
+    bool ListLoaded,
+    bool ProgressRequested,
+    uint? TitleId = null,
+    string? Title = null);

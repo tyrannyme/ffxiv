@@ -4,7 +4,6 @@ using AgentXiv.ChatGpt;
 using AgentXiv.Game;
 using AgentXiv.Server;
 using Dalamud.Game.Command;
-using Dalamud.IoC;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
 using Dalamud.Utility;
@@ -17,6 +16,7 @@ public sealed class Plugin : IDalamudPlugin
 
     private readonly IDalamudPluginInterface pluginInterface;
     private readonly ICommandManager commands;
+    private readonly LiveGame game;
     private readonly App app;
 
     public Plugin(IDalamudPluginInterface pluginInterface, ICommandManager commands, IDataManager data, IPluginLog log)
@@ -24,26 +24,41 @@ public sealed class Plugin : IDalamudPlugin
         this.pluginInterface = pluginInterface;
         this.commands = commands;
 
-        app = new App(new AppOptions
+        game = pluginInterface.Create<LiveGame>() ?? throw new InvalidOperationException("The game's services are missing.");
+        try
         {
-            WebRoot = Path.Combine(pluginInterface.AssemblyLocation.DirectoryName!, "web"),
-            DataFolder = pluginInterface.ConfigDirectory.FullName,
-            Protector = new WindowsProtector(),
-            Files = new GameFiles(data.GameData),
-            OnError = (message, error) => log.Error(error, "{Message}", message),
-        });
+            app = new App(new AppOptions
+            {
+                WebRoot = Path.Combine(pluginInterface.AssemblyLocation.DirectoryName!, "web"),
+                DataFolder = pluginInterface.ConfigDirectory.FullName,
+                Protector = new WindowsProtector(),
+                Files = new GameFiles(data.GameData),
+                Game = game,
+                OnError = (message, error) => log.Error(error, "{Message}", message),
+            });
+        }
+        catch
+        {
+            game.Dispose();
+            throw;
+        }
 
         commands.AddHandler(Command, new CommandInfo((_, _) => Open()) { HelpMessage = "Open Agent XIV in your browser." });
         pluginInterface.UiBuilder.OpenMainUi += Open;
+        pluginInterface.UiBuilder.OpenConfigUi += OpenSettings;
         log.Information("Agent XIV is at {Address}", app.Address);
     }
 
     public void Dispose()
     {
+        pluginInterface.UiBuilder.OpenConfigUi -= OpenSettings;
         pluginInterface.UiBuilder.OpenMainUi -= Open;
         commands.RemoveHandler(Command);
         app.Dispose();
+        game.Dispose();
     }
 
     private void Open() => Util.OpenLink(app.Address);
+
+    private void OpenSettings() => Util.OpenLink($"{app.Address}?settings");
 }

@@ -56,6 +56,12 @@ pnpm app    # opens on http://127.0.0.1:7414
 
 [Its README](apps/agent-xiv) explains what works without the download and without the game.
 
+## What the AI can do
+
+Agent XIV is becoming a single plugin, in [`plugins/AgentXiv`](plugins/AgentXiv). There, the AI can look at your game when you ask: your character, what's around you, the game's chat and pictures of the screen. It can also walk, travel, target, emote and change gear for you.
+
+It can't open, change or run anything on your computer. Its abilities are [one fixed list](plugins/AgentXiv/Tests/approved-tools.txt), and none of them takes a file name or a command.
+
 ## Work on them
 
 | Where | What's there |

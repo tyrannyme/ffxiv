@@ -55,6 +55,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import {
+  type AgentSettings,
   describeProblem,
   type Model,
   type Problem,
@@ -63,7 +64,7 @@ import {
   type Usage,
 } from "@/lib/api";
 import { ContinueWithChatGpt } from "./account";
-import { type AgentSettings, AgentSettingsPicker } from "./agent-settings-picker";
+import { AgentSettingsPicker } from "./agent-settings-picker";
 import {
   type AgentSkillOption,
   ComposerCommandMenu,
@@ -318,7 +319,13 @@ export const AgentChatComposer = memo(function AgentChatComposer({
               />
             </PromptInputTools>
             <div className="flex items-center gap-1">
-              <ContextUsage usage={usage} />
+              <ContextUsage
+                contextTokens={
+                  models.find((candidate) => candidate.id === settings.model)?.contextTokens ??
+                  200_000
+                }
+                usage={usage}
+              />
               {isBusy ? (
                 <Button
                   aria-label="Stop generating"

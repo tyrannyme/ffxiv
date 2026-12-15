@@ -16,6 +16,7 @@ namespace AgentXiv.Server;
 
 public sealed record AppOptions
 {
+    /// <summary>The old app uses this port too, and so does a second copy of the game.</summary>
     public const int DefaultPort = 7414;
 
     /// <summary>The folder with index.html.</summary>
@@ -23,6 +24,9 @@ public sealed record AppOptions
     public required string DataFolder { get; init; }
     public required IProtector Protector { get; init; }
     public required GameFiles Files { get; init; }
+
+    /// <summary>The running game. The interface and the guides work without it.</summary>
+    public ILiveGame? Game { get; init; }
     public required Action<string, Exception> OnError { get; init; }
     public int Port { get; init; } = DefaultPort;
     public OpenAiEndpoints OpenAi { get; init; } = new();
@@ -72,10 +76,10 @@ public sealed class App : IDisposable
         webRoot = Path.GetFullPath(options.WebRoot) + Path.DirectorySeparatorChar;
         store = new CredentialStore(options.DataFolder, options.Protector);
         signIn = new SignIn(http, store, options.OpenAi);
-        agent = new Agent(http, signIn, options.OpenAi, options.Files.CreateTools());
+        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, options.Game));
         chatStore = new ChatStore(options.DataFolder);
         chats = new ChatService(
-            chatStore, agent, async ct => (await store.ReadAsync(ct).ConfigureAwait(false)).ActiveClientId, options.OnError);
+            chatStore, agent, ReadInstructions(), async ct => (await store.ReadAsync(ct).ConfigureAwait(false)).ActiveClientId, options.OnError);
         server = Listen(options.Port);
     }
 
@@ -93,15 +97,27 @@ public sealed class App : IDisposable
 
     private LocalServer Listen(int port)
     {
-        try
+        // Another program can have the port, or a second copy of the game. The next ones are tried in order, so that
+        // the address stays the same for bookmarks and for what the browser remembers.
+        for (var next = port; next != 0 && next < port + 10; next++)
         {
-            return new LocalServer(port, HandleAsync, options.OnError);
+            try
+            {
+                return new LocalServer(next, HandleAsync, options.OnError);
+            }
+            catch (SocketException)
+            {
+                // Taken.
+            }
         }
-        catch (SocketException) when (port != 0)
-        {
-            // Another program has the port, or a second copy of the game.
-            return new LocalServer(0, HandleAsync, options.OnError);
-        }
+
+        return new LocalServer(0, HandleAsync, options.OnError);
+    }
+
+    private static string ReadInstructions()
+    {
+        using var reader = new StreamReader(typeof(App).Assembly.GetManifestResourceStream("instructions.md")!);
+        return reader.ReadToEnd();
     }
 
     private async Task HandleAsync(Request request, Response response, CancellationToken ct)
@@ -131,14 +147,14 @@ public sealed class App : IDisposable
                     return;
                 case ("POST", "/api/sign-out"):
                     var revoked = await signIn.SignOutAsync(ct).ConfigureAwait(false);
+                    agent.ForgetModels();
                     chats.Announce(new JsonObject { ["type"] = "account" });
                     await response.JsonAsync(200, new JsonObject { ["revoked"] = revoked }).ConfigureAwait(false);
                     return;
                 case ("GET", "/api/models"):
-                    var models = new JsonArray();
-                    foreach (var (id, name) in await agent.GetModelsAsync(ct).ConfigureAwait(false))
-                        models.Add(new JsonObject { ["id"] = id, ["name"] = name });
-                    await response.JsonAsync(200, models).ConfigureAwait(false);
+                    var models = await agent.GetModelsAsync(ct).ConfigureAwait(false);
+                    chats.ForgetFirstDefault(models);
+                    await response.JsonAsync(200, models.Describe()).ConfigureAwait(false);
                     return;
                 case ("GET", "/api/stream"):
                     await response.StartEventsAsync().ConfigureAwait(false);
@@ -155,14 +171,14 @@ public sealed class App : IDisposable
 
         if (request.Path.StartsWith("/api/chats/", StringComparison.Ordinal))
         {
-            await ChangeChatAsync(request, response).ConfigureAwait(false);
+            await ChangeChatAsync(request, response, ct).ConfigureAwait(false);
             return;
         }
 
         if (request.Method is not ("GET" or "HEAD"))
             return;
         if (request.Path.StartsWith("/game/", StringComparison.Ordinal))
-            await ServeGamePictureAsync(request.Path, response).ConfigureAwait(false);
+            await ServeGamePictureAsync(request, response).ConfigureAwait(false);
         else if (chatStore.FindFile(request.Path) is { } file)
             await ServeChatFileAsync(file, response, ct).ConfigureAwait(false);
         else
@@ -176,6 +192,7 @@ public sealed class App : IDisposable
         try
         {
             await signIn.FinishAsync(request.Query, ct).ConfigureAwait(false);
+            agent.ForgetModels();
         }
         catch (SignInException error)
         {
@@ -192,7 +209,7 @@ public sealed class App : IDisposable
     }
 
     /// <summary>Handles /api/chats/{id} and /api/chats/{id}/{action}.</summary>
-    private async Task ChangeChatAsync(Request request, Response response)
+    private async Task ChangeChatAsync(Request request, Response response, CancellationToken ct)
     {
         var parts = request.Path.Split('/');
         if (parts.Length is not (4 or 5 or 6) || !Guid.TryParseExact(parts[3], "D", out _))
@@ -210,12 +227,25 @@ public sealed class App : IDisposable
                     id,
                     text,
                     uploads,
-                    (string?)body["model"] is { Length: > 0 } model ? model : throw new BadRequestException(400, "Choose a model."),
-                    (string?)body["reasoning"] ?? "medium",
+                    // Without a model the account's default answers.
+                    (string?)body["model"] ?? "",
+                    (string?)body["reasoning"] ?? "",
                     (bool?)body["steer"] == true);
                 break;
             case ("POST", "stop"):
                 await chats.StopAsync(id).ConfigureAwait(false);
+                break;
+            case ("POST", "sum-up"):
+                try
+                {
+                    await chats.SumUpAsync(id, ct).ConfigureAwait(false);
+                }
+                catch (PlanException problem)
+                {
+                    await response.JsonAsync(502, Describe(problem)).ConfigureAwait(false);
+                    return;
+                }
+
                 break;
             case ("POST", "retry"):
                 chats.Retry(id);
@@ -286,16 +316,15 @@ public sealed class App : IDisposable
         ["email"] = credentials.Active?.Email,
     };
 
-    private async Task ServeGamePictureAsync(string path, Response response)
+    /// <summary>Serves /game/icon/{number}.png, /game/duty/{number}.png and /game/item-icon?name={name}.</summary>
+    private async Task ServeGamePictureAsync(Request request, Response response)
     {
-        var parts = path.Split('/');
-        if (parts.Length != 4 || !parts[3].EndsWith(".png", StringComparison.Ordinal)
-            || !uint.TryParse(parts[3].AsSpan(0, parts[3].Length - 4), NumberStyles.None, CultureInfo.InvariantCulture, out var id))
-            return;
-        var picture = parts[2] switch
+        var parts = request.Path.Split('/');
+        var picture = parts switch
         {
-            "icon" => options.Files.GetIcon(id),
-            "duty" => options.Files.GetDutyPicture(id),
+            [_, _, "icon", var file] when ReadNumber(file) is { } id => options.Files.GetIcon(id),
+            [_, _, "duty", var file] when ReadNumber(file) is { } id => options.Files.GetDutyPicture(id),
+            [_, _, "item-icon"] when options.Files.FindItemIcon(request.Query.GetValueOrDefault("name") ?? "") is { } id => options.Files.GetIcon(id),
             _ => null,
         };
         if (picture is null)
@@ -303,6 +332,9 @@ public sealed class App : IDisposable
         // The same picture until a game patch, so a day is short enough.
         response.Headers["Cache-Control"] = "private, max-age=86400";
         await response.BytesAsync(200, "image/png", picture).ConfigureAwait(false);
+
+        static uint? ReadNumber(string file) =>
+            file.EndsWith(".png", StringComparison.Ordinal) && uint.TryParse(file.AsSpan(0, file.Length - 4), NumberStyles.None, CultureInfo.InvariantCulture, out var id) ? id : null;
     }
 
     private async Task ServeFileAsync(string path, Response response, CancellationToken ct)

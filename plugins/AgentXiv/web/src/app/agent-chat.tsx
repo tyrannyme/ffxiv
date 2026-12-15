@@ -2,6 +2,7 @@ import { type ReactNode, useCallback } from "react";
 import { toast } from "sonner";
 
 import type { PromptInputMessage } from "@/components/ai-elements/prompt-input";
+import { Marker, MarkerContent } from "@/components/ui/marker";
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -12,6 +13,7 @@ import {
 } from "@/components/ui/message-scroller";
 import {
   type Account,
+  type AgentSettings,
   api,
   type Message,
   type Model,
@@ -26,7 +28,6 @@ import {
   AgentChatProblem,
 } from "./agent-chat-ui";
 import { AgentMessage } from "./agent-message";
-import type { AgentSettings } from "./agent-settings-picker";
 import { AgentWorkingIndicator } from "./agent-turn-activity";
 import type { ComposerCommandId } from "./composer-command-menu";
 
@@ -37,6 +38,7 @@ export function AgentChat({
   account,
   accountMenu,
   chatId,
+  choice,
   loaded,
   messages,
   models,
@@ -52,6 +54,8 @@ export function AgentChat({
   account?: Account;
   accountMenu: ReactNode;
   chatId: string;
+  /** What the player chose. Empty when they left it to us. */
+  choice: AgentSettings;
   loaded: boolean;
   messages: readonly Message[];
   models: readonly Model[];
@@ -62,6 +66,7 @@ export function AgentChat({
   onSent: () => void;
   onSettingsChange: (settings: AgentSettings) => void;
   queue: readonly QueuedMessage[];
+  /** What answers: the choice, or the default. */
   settings: AgentSettings;
   title: string;
 }>) {
@@ -74,10 +79,15 @@ export function AgentChat({
   const send = useCallback(
     async (message: PromptInputMessage, steer: boolean) => {
       if (!settings.model) throw new Error("ChatGPT isn’t ready yet. Try again in a moment.");
-      await api("POST", `${path}/messages`, { ...message, ...settings, steer });
+      await api("POST", `${path}/messages`, {
+        ...message,
+        model: choice.model,
+        reasoning: choice.reasoning,
+        steer,
+      });
       onSent();
     },
-    [onSent, path, settings],
+    [choice.model, choice.reasoning, onSent, path, settings.model],
   );
   const retry = useCallback(() => void api("POST", `${path}/retry`).catch(showError), [path]);
   const stop = useCallback(() => void api("POST", `${path}/stop`).catch(showError), [path]);
@@ -101,12 +111,18 @@ export function AgentChat({
   const runCommand = useCallback(
     (command: ComposerCommandId) => {
       if (command === "new") onCreateThread();
+      else if (command === "compact")
+        toast.promise(api("POST", `${path}/sum-up`), {
+          error: (error) => (error instanceof Error ? error.message : "That didn’t work."),
+          loading: "Summing up the conversation…",
+          success: "Summed up.",
+        });
       else
         toast("Commands", {
           description: "Type / at the start of a message to see them.",
         });
     },
-    [onCreateThread],
+    [onCreateThread, path],
   );
 
   return (
@@ -147,6 +163,11 @@ export function AgentChat({
                         onRegenerate={retry}
                       />
                     ) : null}
+                    {message.summary ? (
+                      <Marker className="mt-4" variant="separator">
+                        <MarkerContent>Summed up to here</MarkerContent>
+                      </Marker>
+                    ) : null}
                     {message === last && message.problem ? (
                       <AgentChatProblem onRetry={retry} problem={message.problem} />
                     ) : null}
@@ -178,7 +199,7 @@ export function AgentChat({
           onSubmit={submit}
           queue={queue}
           settings={settings}
-          usage={messages.findLast((message) => message.usage)?.usage}
+          usage={last?.summary ? undefined : messages.findLast((message) => message.usage)?.usage}
         />
       )}
     </main>

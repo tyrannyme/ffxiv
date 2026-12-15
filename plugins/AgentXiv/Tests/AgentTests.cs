@@ -30,7 +30,7 @@ public sealed class AgentTests : IAsyncLifetime
         store = new CredentialStore(folder, new TestProtector());
         signIn = new SignIn(http, store, openAi.Endpoints);
         agent = new Agent(http, signIn, openAi.Endpoints,
-            [new Tool("game", "search_items", "Find items.", new JsonObject { ["type"] = "object" }, (_, _) => Task.FromResult(tool()))])
+            [new Tool("game", "search_items", "Find items.", new JsonObject { ["type"] = "object" }, (_, _) => Task.FromResult<ToolResult>(tool()))])
         {
             Wait = (_, _) => Task.CompletedTask,
         };
@@ -153,7 +153,33 @@ public sealed class AgentTests : IAsyncLifetime
 
     [Fact]
     public async Task Lists_the_models_meant_for_people() =>
-        Assert.Equal(["fake-large", "fake-small"], (await agent.GetModelsAsync(CancellationToken.None)).Select(model => model.Id));
+        Assert.Equal(
+            ["fake-large", "fake-old", "fake-daily", "fake-small"], (await agent.GetModelsAsync(CancellationToken.None)).All.Select(model => model.Id));
+
+    [Fact]
+    public async Task Chooses_models_by_what_OpenAI_says_about_them()
+    {
+        var models = await agent.GetModelsAsync(CancellationToken.None);
+        Assert.Equal("fake-daily", models.Default?.Id);
+        Assert.Equal("fake-small", models.Quick?.Id);
+        Assert.Equal(["fake-old"], models.All.Where(model => model.IsOlder).Select(model => model.Id));
+        Assert.Equal(["low", "medium", "high", "xhigh"], models.All[0].Reasoning);
+    }
+
+    [Theory]
+    [InlineData("fake-large", "high", "fake-large", "high")]
+    [InlineData("fake-gone", "high", "fake-daily", "low")]
+    [InlineData("", "", "fake-daily", "low")]
+    [InlineData("fake-small", "xhigh", "fake-small", "medium")]
+    public async Task A_choice_that_is_gone_becomes_the_default(string model, string reasoning, string expected, string expectedReasoning)
+    {
+        var options = (await agent.GetModelsAsync(CancellationToken.None)).Check(new AgentOptions(model, reasoning, ""));
+        Assert.Equal((expected, expectedReasoning), (options.Model, options.Reasoning));
+    }
+
+    [Fact]
+    public void Without_descriptions_the_first_model_answers() =>
+        Assert.Equal("a", ModelList.Parse(JsonNode.Parse("""{"models":[{"slug":"a","visibility":"list"},{"slug":"b","visibility":"list"}]}""")).Default?.Id);
 
     private static async Task ScriptAsync(Response response, params JsonNode[] events)
     {

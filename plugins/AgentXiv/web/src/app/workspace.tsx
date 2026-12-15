@@ -30,12 +30,11 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { api, type Chat, DEFAULT_REASONING, REASONING_LABELS } from "@/lib/api";
+import { type AgentSettings, api, type Chat, checkSettings, REASONING_LABELS } from "@/lib/api";
 import { navigate, useSearch } from "@/lib/router";
 import { useAgentXiv } from "@/lib/use-agent-xiv";
-import { AccountMenu, PlanNotice } from "./account";
+import { AccountMenu, PlanNotice, Settings } from "./account";
 import { AgentChat } from "./agent-chat";
-import type { AgentSettings } from "./agent-settings-picker";
 import { ThreadPanel, threadHref } from "./thread-panel";
 
 const SETTINGS_KEY = "agent-xiv:settings";
@@ -47,13 +46,10 @@ function loadSettings(): AgentSettings {
     const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "{}") as Partial<AgentSettings>;
     return {
       model: typeof saved.model === "string" ? saved.model : "",
-      reasoning:
-        saved.reasoning && saved.reasoning in REASONING_LABELS
-          ? saved.reasoning
-          : DEFAULT_REASONING,
+      reasoning: saved.reasoning && saved.reasoning in REASONING_LABELS ? saved.reasoning : "low",
     };
   } catch {
-    return { model: "", reasoning: DEFAULT_REASONING };
+    return { model: "", reasoning: "low" };
   }
 }
 
@@ -80,11 +76,8 @@ export function Workspace() {
     [chats],
   );
   const chat = chats?.find((candidate) => candidate.id === chatId);
-  const wanted = chat ?? newSettings;
-  const model = models.some((candidate) => candidate.id === wanted.model)
-    ? wanted.model
-    : (models[0]?.id ?? wanted.model);
-  const { reasoning } = wanted;
+  const choice = chat ?? newSettings;
+  const { model, reasoning } = checkSettings(models, choice);
   const settings = useMemo(() => ({ model, reasoning }), [model, reasoning]);
   const title = chat?.title ?? NEW_CHAT_TITLE;
 
@@ -173,6 +166,7 @@ export function Workspace() {
             account={account}
             accountMenu={account?.signedIn ? <AccountMenu account={account} /> : null}
             chatId={chatId}
+            choice={choice}
             key={chatId}
             loaded={loaded && live.chatId === chatId}
             messages={messages}
@@ -190,6 +184,7 @@ export function Workspace() {
       </div>
 
       <PlanNotice />
+      <Settings account={account} />
 
       <AlertDialog
         onOpenChange={(open) => {

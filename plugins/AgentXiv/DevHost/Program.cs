@@ -14,12 +14,12 @@ using Lumina;
 using Lumina.Excel.Sheets;
 using Action = Lumina.Excel.Sheets.Action;
 
-// DevHost serve <sqpack folder> <data folder> [--fake] [--port 7414]   the whole app, without the game
+// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414]   the whole app with a made-up game
 // DevHost check <sqpack folder> [picture folder]                        what the game files give, and how fast
 
 if (args is not [var mode, var sqpack, ..])
 {
-    Console.Error.WriteLine("Usage: serve <sqpack folder> <data folder> [--fake] [--port n] | check <sqpack folder> [picture folder]");
+    Console.Error.WriteLine("Usage: serve <sqpack folder> <data folder> [--fake] [--no-game] [--port n] | check <sqpack folder> [picture folder]");
     return 1;
 }
 
@@ -40,6 +40,7 @@ using var app = new App(new AppOptions
     DataFolder = args[2],
     Protector = new WindowsProtector(),
     Files = files,
+    Game = args.Contains("--no-game") ? null : new FakeGame(files),
     OnError = (message, error) => Console.Error.WriteLine($"{message}: {error}"),
     Port = port,
     OpenAi = fake?.Endpoints ?? new OpenAiEndpoints(),

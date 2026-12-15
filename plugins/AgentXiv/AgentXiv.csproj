@@ -17,6 +17,11 @@
     <!-- The interface, served by the plugin. "pnpm build:web" makes it. -->
     <None Include="web\dist\**" Link="web\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AgentXiv.Tests" />
+    <EmbeddedResource Include="instructions.md" LogicalName="instructions.md" />
+    <EmbeddedResource Include="web\src\lib\thread-icons.json" LogicalName="thread-icons.json" />
+  </ItemGroup>
   <Target Name="CheckWeb" BeforeTargets="Build" Condition="!Exists('web\dist\index.html')">
     <Error Condition="'$(Configuration)' == 'Release'" Text="The interface is missing. Run &quot;pnpm build:web&quot; first." />
     <Warning Condition="'$(Configuration)' != 'Release'" Text="The interface is missing. Run &quot;pnpm build:web&quot; to see it." />

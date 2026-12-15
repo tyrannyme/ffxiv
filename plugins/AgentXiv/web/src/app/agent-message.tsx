@@ -1,4 +1,4 @@
-import { CheckIcon, CopyIcon, FileIcon, RefreshCwIcon } from "lucide-react";
+import { CheckIcon, CopyIcon, DownloadIcon, FileIcon, RefreshCwIcon } from "lucide-react";
 import { memo, useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -11,6 +11,7 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from "@/components/ui/attachment";
+import { Button } from "@/components/ui/button";
 import { Bubble, BubbleContent, BubbleGroup } from "@/components/ui/bubble";
 import { Marker, MarkerContent } from "@/components/ui/marker";
 import { Message, MessageContent, MessageFooter, MessageHeader } from "@/components/ui/message";
@@ -62,6 +63,11 @@ export const AgentMessage = memo(function AgentMessage({
               ))}
             </AgentTurnActivity>
           ) : null}
+          {message.parts.map((part) =>
+            part.type === "dynamic-tool" && part.picture ? (
+              <GamePicture key={part.toolCallId} url={part.picture} />
+            ) : null,
+          )}
           {message.parts.map((part, index) =>
             !isUser && isActivityPart(part, index, lastTextIndex) ? null : (
               <AgentMessagePart
@@ -199,20 +205,46 @@ function isActivityPart(part: MessagePart, index: number, lastTextIndex: number)
   return part.type !== "file" && (part.type !== "text" || index !== lastTextIndex);
 }
 
-function toolTitle(part: ToolPart) {
-  const running = part.state === "input-available";
-  const failed = part.state === "output-error";
+/** What a tool is doing, and what it has done. */
+const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: string]>> = {
+  ingame_achievement: ["Checking achievements", "Checked achievements"],
+  ingame_emote: ["Using an emote", "Emotes"],
+  ingame_gearset: ["Checking gearsets", "Gearsets"],
+  ingame_get_aetherytes: ["Checking aetherytes", "Checked aetherytes"],
+  ingame_get_appearance: ["Looking at their outfit", "Looked at their outfit"],
+  ingame_get_chat: ["Reading the game’s chat", "Read the game’s chat"],
+  ingame_get_currency: ["Counting your money", "Counted your money"],
+  ingame_get_duty: ["Checking the duty", "Checked the duty"],
+  ingame_get_equipment: ["Looking at your gear", "Looked at your gear"],
+  ingame_get_events: ["Checking what happened", "Checked what happened"],
+  ingame_get_examine: ["Looking at their gear", "Looked at their gear"],
+  ingame_get_fates: ["Looking for FATEs", "Looked for FATEs"],
+  ingame_get_inventory: ["Looking in your bags", "Looked in your bags"],
+  ingame_get_nearby: ["Looking around you", "Looked around you"],
+  ingame_get_party: ["Looking at your party", "Looked at your party"],
+  ingame_get_player: ["Looking at your character", "Looked at your character"],
+  ingame_get_raid_mode: ["Watching the fight", "Watched the fight"],
+  ingame_get_situation: ["Checking where you are", "Checked where you are"],
+  ingame_get_targets: ["Looking at your target", "Looked at your target"],
+  ingame_get_world: ["Checking time and weather", "Checked time and weather"],
+  ingame_interact: ["Interacting", "Interacted"],
+  ingame_map_flag: ["Using your map", "Used your map"],
+  ingame_navigate: ["Finding the way", "Walking"],
+  ingame_quest: ["Checking your quests", "Checked your quests"],
+  ingame_screenshot: ["Looking at your game", "Looked at your game"],
+  ingame_social: ["Checking your friends", "Checked your friends"],
+  ingame_target: ["Changing your target", "Changed your target"],
+  ingame_travel: ["Starting to travel", "Started to travel"],
+  ingame_unlocks: ["Checking your unlocks", "Checked your unlocks"],
+  search_items: ["Looking up items", "Looked up items"],
+  web_search: ["Searching the web", "Searched the web"],
+};
 
-  switch (part.toolName) {
-    case "search_items":
-      return running ? "Looking up items" : failed ? "Item lookup failed" : "Looked up items";
-    case "web_search":
-      return running ? "Searching the web" : failed ? "Search unavailable" : "Searched the web";
-    default: {
-      const name = humanizeIdentifier(part.toolName);
-      return running ? `Running ${name}` : failed ? `${name} didn’t finish` : name;
-    }
-  }
+function toolTitle({ state, toolName }: ToolPart) {
+  const name = humanizeIdentifier(toolName.replace(/^ingame_(get_)?/u, ""));
+  const [running, done] = TOOL_TITLES[toolName] ?? [name, name];
+  if (state === "input-available") return running;
+  return state === "output-error" ? `${running}: that didn’t work` : done;
 }
 
 function ReasoningSummary({ text }: Readonly<{ text: string }>) {
@@ -292,6 +324,28 @@ function humanizeIdentifier(identifier: string) {
 function titleCaseWord(word: string) {
   const normalized = word.toLowerCase();
   return `${normalized.charAt(0).toUpperCase()}${normalized.slice(1)}`;
+}
+
+/** What the agent photographed in the game, for the player to see and keep. */
+function GamePicture({ url }: Readonly<{ url: string }>) {
+  return (
+    <figure className="group/picture relative w-full max-w-xl overflow-hidden rounded-xl border border-border/70">
+      <a href={url} rel="noreferrer" target="_blank">
+        <img alt="Your game just now" className="aspect-video w-full object-cover" src={url} />
+      </a>
+      <Button
+        aria-label="Save picture"
+        className="absolute right-2 bottom-2 bg-background/80 backdrop-blur-sm"
+        nativeButton={false}
+        render={<a download={`agent-xiv-${url.split("/").at(-1)}`} href={url} />}
+        size="sm"
+        variant="outline"
+      >
+        <DownloadIcon data-icon="inline-start" />
+        Save
+      </Button>
+    </figure>
+  );
 }
 
 function AttachmentPart({ part }: Readonly<{ part: FilePart }>) {

@@ -1,4 +1,9 @@
-import { CircleHelpIcon, MessageSquarePlusIcon, SparklesIcon } from "lucide-react";
+import {
+  CircleHelpIcon,
+  FoldVerticalIcon,
+  MessageSquarePlusIcon,
+  SparklesIcon,
+} from "lucide-react";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -15,7 +20,7 @@ export type AgentSkillOption = {
   name: string;
 };
 
-export type ComposerCommandId = "help" | "new";
+export type ComposerCommandId = "help" | "new" | "compact";
 
 type ComposerCommand = {
   description: string;
@@ -30,6 +35,12 @@ const COMMANDS: readonly ComposerCommand[] = [
     icon: MessageSquarePlusIcon,
     id: "new",
     label: "New conversation",
+  },
+  {
+    description: "Sum up a long conversation so that it can go on",
+    icon: FoldVerticalIcon,
+    id: "compact",
+    label: "Sum up",
   },
   {
     description: "Show the available composer commands",

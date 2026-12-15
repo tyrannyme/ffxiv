@@ -14,6 +14,7 @@ public sealed record Chat
     public required string Title { get; init; }
     public string? Icon { get; init; }
     public bool Pinned { get; init; }
+    /// <summary>The player's choice. Empty until they make one: then the account's default answers.</summary>
     public required string Model { get; init; }
     public required string Reasoning { get; init; }
     public required DateTimeOffset CreatedAt { get; init; }
@@ -64,6 +65,13 @@ public sealed class ChatStore
             """);
     }
 
+    /// <summary>Which changes to older chats are done.</summary>
+    public long Version
+    {
+        get => Query("PRAGMA user_version", row => row.GetInt64(0))[0];
+        set => Run($"PRAGMA user_version = {value}");
+    }
+
     public List<Chat> List() => Query("SELECT data FROM chat", Read<Chat>);
 
     public Chat? Get(string id) => Query("SELECT data FROM chat WHERE id = $id", Read<Chat>, ("$id", id)) is [var chat, ..] ? chat : null;
@@ -76,11 +84,7 @@ public sealed class ChatStore
     public void Delete(string id)
     {
         foreach (var message in Messages(id))
-        {
-            foreach (var part in message.Parts)
-                DeleteFile((string?)part?["url"]);
-        }
-
+            DeleteFiles(message);
         Run("DELETE FROM chat WHERE id = $id", ("$id", id));
     }
 
@@ -104,8 +108,11 @@ public sealed class ChatStore
         ("$content", message.Content.ToJsonString()),
         ("$items", message.Items?.ToJsonString()));
 
-    public void DeleteMessage(string chatId, string id) =>
-        Run("DELETE FROM message WHERE chat_id = $chat AND id = $id", ("$chat", chatId), ("$id", id));
+    public void DeleteMessage(string chatId, ChatMessage message)
+    {
+        DeleteFiles(message);
+        Run("DELETE FROM message WHERE chat_id = $chat AND id = $id", ("$chat", chatId), ("$id", message.Id));
+    }
 
     /// <summary>Keeps a file and returns its address on our own server.</summary>
     public string SaveFile(byte[] data, string mediaType)
@@ -136,10 +143,14 @@ public sealed class ChatStore
         _ => "txt",
     };
 
-    private void DeleteFile(string? url)
+    /// <summary>Deletes what the player attached to a message, and the pictures that tools took for it.</summary>
+    private void DeleteFiles(ChatMessage message)
     {
-        if (FindFile(url) is { } path)
-            File.Delete(path);
+        foreach (var part in message.Parts)
+        {
+            if ((FindFile((string?)part?["url"]) ?? FindFile((string?)part?["picture"])) is { } path)
+                File.Delete(path);
+        }
     }
 
     private static T Read<T>(SqliteDataReader row) => JsonSerializer.Deserialize<T>(row.GetString(0), Json)!;

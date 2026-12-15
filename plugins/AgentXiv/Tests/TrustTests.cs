@@ -1,0 +1,187 @@
+using System;
+using System.Collections;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.Loader;
+using System.Text.Json.Nodes;
+using System.Threading;
+using System.Threading.Tasks;
+using AgentXiv.ChatGpt;
+using AgentXiv.Game;
+using AgentXiv.Game.Navigation;
+using Dalamud.Plugin;
+using Dalamud.Plugin.Services;
+using Xunit;
+
+namespace AgentXiv.Tests;
+
+/// <summary>The model never decides what happens on the player's computer.</summary>
+public sealed class TrustTests : IDisposable
+{
+    private static readonly string[] Hostile =
+    [
+        @"C:\Windows\win.ini", @"..\..\credentials.json", "/etc/passwd", "cmd.exe /c calc", "/xlkill", "; rm -rf ~", "$(calc)",
+        "http://127.0.0.1:7414/api/account", "file:///C:/Users", "mb; /xlplugins",
+    ];
+
+    private readonly DirectoryInfo folder = Directory.CreateTempSubdirectory("agentxiv-");
+    private readonly ConcurrentQueue<(string Call, object?[] Arguments)> calls = new();
+    private readonly LiveGame game;
+    private readonly IReadOnlyList<Tool> tools;
+
+    static TrustTests()
+    {
+        var dalamud = typeof(TrustTests).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Single(item => item.Key == "DalamudFolder").Value!;
+        AssemblyLoadContext.Default.Resolving += (context, name) =>
+            Path.Combine(dalamud, $"{name.Name}.dll") is var path && File.Exists(path) ? context.LoadFromAssemblyPath(path) : null;
+    }
+
+    public TrustTests()
+    {
+        // The real tools and the real code behind them, with a recorder in place of every Dalamud service.
+        var constructor = typeof(LiveGame).GetConstructors().Single();
+        game = (LiveGame)constructor.Invoke([.. constructor.GetParameters().Select(service => Recorder.Create(service.ParameterType, this))]);
+        tools = AgentTools.Create(new GameFiles(null!), game);
+    }
+
+    public void Dispose()
+    {
+        game.Dispose();
+        folder.Delete(recursive: true);
+    }
+
+    [Fact]
+    public void Only_approved_tools_exist() => Assert.Equal(
+        File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "approved-tools.txt")).Where(line => line.Length > 0 && line[0] != '#'),
+        tools.Select(tool => $"{tool.Name}({string.Join(", ", Fields(tool).Select(field => field.Key))})").Order(StringComparer.Ordinal));
+
+    [Fact]
+    public async Task Paths_and_commands_go_nowhere()
+    {
+        // The recorder sees what reaches another plugin.
+        await RunAsync(tools.Single(tool => tool.Name == "ingame_travel"), new JsonObject { ["kind"] = "market_board" });
+        Assert.Contains(calls, call => call.Arguments.Contains("mb"));
+        calls.Clear();
+
+        var before = Files();
+        foreach (var tool in tools)
+        {
+            foreach (var hostile in Hostile)
+            {
+                foreach (var arguments in EveryChoice(tool, hostile))
+                    await RunAsync(tool, arguments);
+            }
+        }
+
+        Assert.NotEmpty(calls);
+        var leaked = calls.Where(call => !call.Call.StartsWith(nameof(IPluginLog), StringComparison.Ordinal)
+            && call.Arguments.OfType<string>().Any(text => Hostile.Any(hostile => text.Contains(hostile, StringComparison.OrdinalIgnoreCase))));
+        Assert.Empty(leaked.Select(call => call.Call).Distinct());
+        Assert.Equal(before, Files());
+    }
+
+    [Theory]
+    [InlineData("phantom village", "Phantom Village")]
+    [InlineData("Limsa", "Limsa Lominsa")]
+    [InlineData("Limsa Lominsa; /xlkill", null)]
+    [InlineData("", null)]
+    public void Lifestream_gets_the_games_own_name(string asked, string? expected) =>
+        Assert.Equal(expected, TravelNames.Find(["Limsa Lominsa Lower Decks", "Phantom Village", "Limsa Lominsa"], asked));
+
+    private string[] Files() => [.. folder.EnumerateFileSystemInfos("*", SearchOption.AllDirectories).Select(file => file.FullName).Order(StringComparer.Ordinal)];
+
+    private static JsonObject Fields(Tool tool) => tool.Parameters["properties"]!.AsObject();
+
+    /// <summary>Once with the text in every field, and once for each value of each choice, with the text in all the others.</summary>
+    private static IEnumerable<JsonObject> EveryChoice(Tool tool, string text)
+    {
+        yield return Fill(null, null);
+        foreach (var (name, field) in Fields(tool))
+        {
+            foreach (var choice in field!["enum"] as JsonArray ?? [])
+                yield return Fill(name, (string)choice!);
+        }
+
+        JsonObject Fill(string? chosen, string? value) => new(Fields(tool).Select(field => KeyValuePair.Create<string, JsonNode?>(
+            field.Key,
+            field.Key == chosen ? value : (string?)field.Value!["type"] is "integer" or "number" ? 1 : text)));
+    }
+
+    private static async Task RunAsync(Tool tool, JsonObject arguments)
+    {
+        try
+        {
+            using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            await tool.Run(arguments, limit.Token);
+        }
+        catch (Exception)
+        {
+            // Without the game most of them fail. What counts is what they did before that.
+        }
+    }
+
+    /// <summary>Answers every call with something empty, and writes down what it was given.</summary>
+    public class Recorder : DispatchProxy
+    {
+        private TrustTests test = null!;
+        private Type type = null!;
+
+        public static object Create(Type type, TrustTests test)
+        {
+            var recorder = (Recorder)Create(type, typeof(Recorder));
+            recorder.test = test;
+            recorder.type = type;
+            return recorder;
+        }
+
+        protected override object? Invoke(MethodInfo? method, object?[]? arguments)
+        {
+            test.calls.Enqueue(($"{type.Name}.{method!.Name}", arguments ?? []));
+            switch (method.Name)
+            {
+                case "get_ConfigDirectory":
+                    return test.folder;
+                case "get_IsLoaded" or "get_IsLoggedIn":
+                    return true;
+                case "get_InternalName":
+                    return "Lifestream";
+                case "get_InstalledPlugins":
+                    return new[] { (IExposedPlugin)Create(typeof(IExposedPlugin), test) };
+                case "RunOnFrameworkThread":
+                    return RunNow((Delegate)arguments![0]!, method.ReturnType);
+            }
+
+            var result = method.ReturnType;
+            if (result == typeof(void))
+                return null;
+            if (result == typeof(Task))
+                return Task.CompletedTask;
+            if (result.IsValueType)
+                return Activator.CreateInstance(result);
+            return result.IsInterface && !typeof(IEnumerable).IsAssignableFrom(result) ? Create(result, test) : null;
+        }
+
+        private static object RunNow(Delegate work, Type task)
+        {
+            object? value = null;
+            Exception? problem = null;
+            try
+            {
+                value = work.DynamicInvoke();
+            }
+            catch (TargetInvocationException error)
+            {
+                problem = error.InnerException!;
+            }
+
+            if (!task.IsGenericType)
+                return problem is null ? Task.CompletedTask : Task.FromException(problem);
+            var factory = typeof(Task).GetMethods().Single(method => method.IsGenericMethod
+                && method.Name == (problem is null ? nameof(Task.FromResult) : nameof(Task.FromException)));
+            return factory.MakeGenericMethod(task.GenericTypeArguments).Invoke(null, [problem ?? value])!;
+        }
+    }
+}

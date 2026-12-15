@@ -19,7 +19,13 @@ public sealed record Tool(
     string Name,
     string Description,
     JsonObject Parameters,
-    Func<JsonObject, CancellationToken, Task<string>> Run);
+    Func<JsonObject, CancellationToken, Task<ToolResult>> Run);
+
+/// <summary>What a tool gives back: text, and sometimes a picture for the model to look at.</summary>
+public sealed record ToolResult(string Text, byte[]? Picture = null, string PictureType = "image/jpeg")
+{
+    public static implicit operator ToolResult(string text) => new(text);
+}
 
 /// <summary>What happens while the model answers, in order.</summary>
 public abstract record AgentEvent
@@ -32,7 +38,7 @@ public abstract record AgentEvent
     /// <summary>The next text or summary is a new one.</summary>
     public sealed record NewPart : AgentEvent;
     public sealed record ToolStarted(string CallId, string Name, string Arguments) : AgentEvent;
-    public sealed record ToolFinished(string CallId, string Output, bool Failed) : AgentEvent;
+    public sealed record ToolFinished(string CallId, ToolResult Result, bool Failed) : AgentEvent;
 
     /// <summary>One request is done, and what it used. Its answer is now in the conversation.</summary>
     public sealed record StepFinished(long InputTokens, long CachedTokens, long OutputTokens) : AgentEvent;
@@ -53,22 +59,43 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
 
     private static readonly Dictionary<string, string> GroupDescriptions = new()
     {
-        ["game"] = "Looks things up in the player's own copy of Final Fantasy XIV.",
+        ["game"] = "Final Fantasy XIV as it runs on the player's PC: what is happening now, the game's own data, and actions.",
     };
 
     /// <summary>Waits before another try. Tests replace it.</summary>
     public Func<int, CancellationToken, Task> Wait { get; init; } =
         (attempt, ct) => Task.Delay(TimeSpan.FromSeconds(2 * (attempt + 1)), ct);
 
-    /// <summary>The models this account can use, in OpenAI's order.</summary>
-    public async Task<IReadOnlyList<(string Id, string Name)>> GetModelsAsync(CancellationToken ct)
+    private static readonly TimeSpan ModelsAge = TimeSpan.FromHours(1);
+    private (ModelList List, DateTimeOffset At)? models;
+
+    /// <summary>Another account can have other models.</summary>
+    public void ForgetModels() => models = null;
+
+    /// <summary>The models this account can use, straight from OpenAI.</summary>
+    public async Task<ModelList> GetModelsAsync(CancellationToken ct)
     {
         using var response = await SendAsync(() => new HttpRequestMessage(HttpMethod.Get, $"{endpoints.Api}/models"), ct).ConfigureAwait(false);
-        var body = JsonNode.Parse(await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false));
-        return [.. (body?["models"] as JsonArray ?? [])
-            .OfType<JsonObject>()
-            .Where(model => (string?)model["visibility"] == "list" && model["slug"] is not null)
-            .Select(model => ((string)model["slug"]!, (string?)model["display_name"] ?? (string)model["slug"]!))];
+        var list = ModelList.Parse(JsonNode.Parse(await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false)));
+        models = (list, DateTimeOffset.UtcNow);
+        return list;
+    }
+
+    /// <summary>The list from a moment ago, or a new one.</summary>
+    public async Task<ModelList> GetRecentModelsAsync(CancellationToken ct) =>
+        models is { } known && DateTimeOffset.UtcNow - known.At < ModelsAge ? known.List : await GetModelsAsync(ct).ConfigureAwait(false);
+
+    /// <summary>Asks for text only, without tools.</summary>
+    public async Task<string> WriteAsync(AgentOptions options, JsonArray conversation, CancellationToken ct)
+    {
+        var text = new StringBuilder();
+        await foreach (var message in StreamAsync(CreateBody(options, conversation, []), ct).ConfigureAwait(false))
+        {
+            if ((string?)message["type"] == "response.output_text.delta")
+                text.Append((string?)message["delta"]);
+        }
+
+        return text.ToString();
     }
 
     /// <param name="conversation">
@@ -99,6 +126,15 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
                     case "response.completed":
                         usage = message["response"]?["usage"];
                         break;
+                    // OpenAI searches the web itself, so there is nothing to run here.
+                    case "response.output_item.added" when message["item"] is JsonObject search && (string?)search["type"] == "web_search_call":
+                        yield return new AgentEvent.ToolStarted((string?)search["id"] ?? "", "web_search", "{}");
+                        break;
+                    case "response.output_item.done" when message["item"] is JsonObject search && (string?)search["type"] == "web_search_call":
+                        output.Add((JsonObject)search.DeepClone());
+                        yield return new AgentEvent.ToolFinished(
+                            (string?)search["id"] ?? "", search["action"]?.ToJsonString() ?? "", (string?)search["status"] == "failed");
+                        break;
                     case "response.output_item.done" when message["item"] is JsonObject item:
                         output.Add((JsonObject)item.DeepClone());
                         if ((string?)item["type"] == "function_call")
@@ -123,7 +159,7 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
                 var arguments = (string?)call["arguments"] ?? "{}";
                 yield return new AgentEvent.ToolStarted(id, (string)call["name"]!, arguments);
                 var (result, failed) = await CallAsync(call, arguments, ct).ConfigureAwait(false);
-                conversation.Add(new JsonObject { ["type"] = "function_call_output", ["call_id"] = id, ["output"] = result });
+                conversation.Add(new JsonObject { ["type"] = "function_call_output", ["call_id"] = id, ["output"] = CreateOutput(result) });
                 yield return new AgentEvent.ToolFinished(id, result, failed);
             }
         }
@@ -131,7 +167,13 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
         throw new PlanException(PlanProblem.Failed, "too_many_steps");
     }
 
-    private async Task<(string Output, bool Failed)> CallAsync(JsonObject call, string arguments, CancellationToken ct)
+    private static JsonNode CreateOutput(ToolResult result) => result.Picture is not { } picture
+        ? result.Text
+        : new JsonArray(
+            new JsonObject { ["type"] = "input_text", ["text"] = result.Text },
+            new JsonObject { ["type"] = "input_image", ["image_url"] = $"data:{result.PictureType};base64,{Convert.ToBase64String(picture)}" });
+
+    private async Task<(ToolResult Result, bool Failed)> CallAsync(JsonObject call, string arguments, CancellationToken ct)
     {
         var tool = tools.FirstOrDefault(tool => tool.Name == (string?)call["name"] && tool.Group == ((string?)call["namespace"] ?? tool.Group));
         if (tool is null)
@@ -181,7 +223,8 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
                 ["description"] = tool.Description,
                 ["parameters"] = tool.Parameters.DeepClone(),
             })]),
-        })]);
+        }),
+            new JsonObject { ["type"] = "web_search" }]);
         return body;
     }
 

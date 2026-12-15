@@ -1,4 +1,4 @@
-import { ChartNoAxesColumnIcon, LogOutIcon, UserRoundPlusIcon } from "lucide-react";
+import { ChartNoAxesColumnIcon, LogOutIcon, SettingsIcon, UserRoundPlusIcon } from "lucide-react";
 import { type ComponentProps, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -115,6 +115,10 @@ export function AccountMenu({ account }: Readonly<{ account: Account }>) {
             </span>
             <span className="block truncate font-normal">{account.email}</span>
           </DropdownMenuLabel>
+          <DropdownMenuItem onClick={() => navigate("/?settings")}>
+            <SettingsIcon aria-hidden="true" />
+            Settings
+          </DropdownMenuItem>
           <DropdownMenuItem render={<a href={USAGE_URL} rel="noreferrer" target="_blank" />}>
             <ChartNoAxesColumnIcon aria-hidden="true" />
             Manage usage
@@ -161,6 +165,72 @@ export function PlanNotice() {
         <DialogFooter>
           <DialogClose render={<Button ref={confirmRef} />}>Got it</DialogClose>
         </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+/** The plugin installer's settings button opens this. */
+export function Settings({ account }: Readonly<{ account?: Account }>) {
+  const search = useSearch();
+  return (
+    <Dialog
+      onOpenChange={(open) => {
+        if (!open) navigate("/", { replace: true });
+      }}
+      open={search.has("settings")}
+    >
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Settings</DialogTitle>
+          <DialogDescription>
+            Your chats and your sign-in stay on this computer. Agent XIV has no server of its own.
+          </DialogDescription>
+        </DialogHeader>
+        <section aria-labelledby="settings-account" className="flex flex-col items-start gap-3">
+          <div className="space-y-1">
+            <h3 className="text-sm font-medium">What the AI can do</h3>
+            <p className="text-sm text-pretty text-muted-foreground">
+              When you ask, it can look at your game: your character, what’s around you, the game’s
+              chat and pictures of the screen. It can also walk, travel, target, emote and change
+              gear for you. It can’t open, change or run anything on your computer.
+            </p>
+          </div>
+          <div className="space-y-1">
+            <h3 className="text-sm font-medium" id="settings-account">
+              ChatGPT
+            </h3>
+            <p className="text-sm text-pretty text-muted-foreground">
+              {account?.signedIn
+                ? `Signed in${account.email ? ` as ${account.email}` : ""}. Answers count towards this account’s plan.`
+                : "Sign in to chat with your ChatGPT Plus or Pro plan. Raid guides work without it."}
+            </p>
+          </div>
+          {account?.signedIn ? (
+            <div className="flex flex-wrap gap-2">
+              <Button
+                nativeButton={false}
+                render={<a href={USAGE_URL} rel="noreferrer" target="_blank" />}
+                size="sm"
+                variant="outline"
+              >
+                Manage usage
+              </Button>
+              <Button
+                onClick={() => void startSignIn().catch(() => undefined)}
+                size="sm"
+                variant="outline"
+              >
+                Use another account
+              </Button>
+              <Button onClick={() => void signOut()} size="sm" variant="outline">
+                Sign out
+              </Button>
+            </div>
+          ) : (
+            <ContinueWithChatGpt size="sm" />
+          )}
+        </section>
       </DialogContent>
     </Dialog>
   );

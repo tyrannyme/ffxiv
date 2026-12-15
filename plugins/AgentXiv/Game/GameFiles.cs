@@ -39,6 +39,10 @@ public sealed class GameFiles(GameData data)
             .Take(limit)];
     }
 
+    /// <summary>The icon of the item with exactly this name, or null when there is none.</summary>
+    public uint? FindItemIcon(string name) =>
+        items.Value.FirstOrDefault(item => item.Name.Equals(name.Trim(), StringComparison.OrdinalIgnoreCase))?.Icon;
+
     /// <summary>A game icon as PNG, or null when the game has no icon with that number.</summary>
     public byte[]? GetIcon(uint id) =>
         FindIcon(id) is { } path && data.GetFile<TexFile>(path) is { } texture
@@ -70,21 +74,14 @@ public sealed class GameFiles(GameData data)
         new Tool(
             "game",
             "search_items",
-            "Find items by name in the player's copy of the game. Returns item IDs, levels, categories and whether they can be traded.",
-            (JsonObject)JsonNode.Parse("""
-                {
-                  "type": "object",
-                  "properties": { "query": { "type": "string", "description": "Words from the item's name" } },
-                  "required": ["query"],
-                  "additionalProperties": false
-                }
-                """)!,
-            (arguments, _) => System.Threading.Tasks.Task.FromResult(new JsonArray([.. FindItems((string?)arguments["query"] ?? "", 10)
+            "Find items by name in the player's copy of the game. Returns item IDs, levels, categories, whether they can be traded, and the address of each item's icon.",
+            Schema.Object(Schema.Text("query", "Words from the item's name.").Required()),
+            (arguments, _) => System.Threading.Tasks.Task.FromResult<ToolResult>(new JsonArray([.. FindItems((string?)arguments["query"] ?? "", 10)
                 .Select(item => new JsonObject
                 {
                     ["id"] = item.Id,
                     ["name"] = item.Name,
-                    ["icon"] = item.Icon,
+                    ["picture"] = $"/game/icon/{item.Icon}.png",
                     ["category"] = item.Category,
                     ["itemLevel"] = item.ItemLevel,
                     ["equipLevel"] = item.EquipLevel,

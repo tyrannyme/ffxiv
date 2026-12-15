@@ -27,6 +27,8 @@ export type ToolPart = {
   input?: unknown;
   output?: unknown;
   errorText?: string;
+  /** What a tool photographed, such as the game. */
+  picture?: string;
 };
 export type MessagePart = TextPart | FilePart | ToolPart;
 
@@ -40,6 +42,8 @@ export type Message = {
   finishedAt?: string;
   problem?: Problem;
   usage?: Usage;
+  /** The model no longer sees this message or the ones above it, only a summary. */
+  summary?: true;
 };
 
 export type Usage = {
@@ -70,16 +74,38 @@ export type Account = {
   email: string | null;
 };
 
-export type Model = { id: string; name: string };
+export type Model = {
+  id: string;
+  name: string;
+  /** What OpenAI says it is good for. */
+  description: string | null;
+  /** For everyday questions, quick and light on the plan. */
+  isDefault: boolean;
+  isOlder: boolean;
+  reasoning: Reasoning[];
+  defaultReasoning: Reasoning;
+  contextTokens: number;
+};
 
 export const REASONING_LABELS = {
   low: "Low",
   medium: "Medium",
   high: "High",
   xhigh: "Extra High",
+  max: "Max",
 } as const;
 export type Reasoning = keyof typeof REASONING_LABELS;
-export const DEFAULT_REASONING: Reasoning = "medium";
+
+/** The wanted choice, or the account's default when the model is gone. The plugin decides the same. */
+export function checkSettings(models: readonly Model[], wanted: AgentSettings): AgentSettings {
+  const model = models.find((candidate) => candidate.id === wanted.model);
+  if (model?.reasoning.includes(wanted.reasoning)) return wanted;
+  const next = model ?? models.find((candidate) => candidate.isDefault);
+  return next ? { model: next.id, reasoning: next.defaultReasoning } : wanted;
+}
+
+/** `model` is empty until the player has chosen one. */
+export type AgentSettings = { model: string; reasoning: Reasoning };
 
 export type StreamEvent =
   | {

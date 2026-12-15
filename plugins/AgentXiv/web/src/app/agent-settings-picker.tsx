@@ -1,5 +1,5 @@
 import { ChevronDownIcon } from "lucide-react";
-import { memo, useCallback, useEffect, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
 
 import { PromptInputButton } from "@/components/ai-elements/prompt-input";
 import { OpenAiProviderIcon } from "@/components/provider-icons";
@@ -25,17 +25,13 @@ import {
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import {
-  DEFAULT_REASONING,
-  REASONING_LABELS,
-  USAGE_URL,
+  type AgentSettings,
   type Model,
   type Reasoning,
+  REASONING_LABELS,
+  USAGE_URL,
 } from "@/lib/api";
 import { cn } from "@/lib/utils";
-
-export type AgentSettings = { model: string; reasoning: Reasoning };
-
-const REASONING_LEVELS = Object.keys(REASONING_LABELS) as Reasoning[];
 
 export const AgentSettingsPicker = memo(function AgentSettingsPicker({
   model,
@@ -50,14 +46,31 @@ export const AgentSettingsPicker = memo(function AgentSettingsPicker({
 }>) {
   const [modelSelectorOpen, setModelSelectorOpen] = useState(false);
   const disabled = models.length === 0;
-  const modelName = models.find((candidate) => candidate.id === model)?.name ?? model;
+  const selected = models.find((candidate) => candidate.id === model);
+  const [showOlder, setShowOlder] = useState(false);
+  const [search, setSearch] = useState("");
+  const olderVisible = showOlder || search !== "" || selected?.isOlder === true;
+  // The shortcuts follow what is on the screen.
+  const listed = useMemo(() => {
+    const current = models.filter((candidate) => !candidate.isOlder);
+    return olderVisible
+      ? [...current, ...models.filter((candidate) => candidate.isOlder)]
+      : current;
+  }, [models, olderVisible]);
 
   const selectModel = useCallback(
-    (nextModel: string) => {
-      onChange({ model: nextModel, reasoning });
+    (next: Model) => {
+      onChange({
+        model: next.id,
+        // A level that the player chose stays when the next model has it too.
+        reasoning:
+          reasoning !== selected?.defaultReasoning && next.reasoning.includes(reasoning)
+            ? reasoning
+            : next.defaultReasoning,
+      });
       setModelSelectorOpen(false);
     },
-    [onChange, reasoning],
+    [onChange, reasoning, selected],
   );
 
   useEffect(() => {
@@ -65,24 +78,33 @@ export const AgentSettingsPicker = memo(function AgentSettingsPicker({
 
     const handleShortcut = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey)) return;
-      const candidate = models[Number(event.key) - 1];
+      const candidate = listed[Number(event.key) - 1];
       if (!candidate) return;
       event.preventDefault();
-      selectModel(candidate.id);
+      selectModel(candidate);
     };
 
     window.addEventListener("keydown", handleShortcut);
     return () => window.removeEventListener("keydown", handleShortcut);
-  }, [modelSelectorOpen, models, selectModel]);
+  }, [modelSelectorOpen, listed, selectModel]);
 
   return (
     <>
-      <Popover onOpenChange={setModelSelectorOpen} open={modelSelectorOpen}>
+      <Popover
+        onOpenChange={(open) => {
+          setModelSelectorOpen(open);
+          if (!open) {
+            setShowOlder(false);
+            setSearch("");
+          }
+        }}
+        open={modelSelectorOpen}
+      >
         <PopoverTrigger
           render={
             <PromptInputButton aria-label="Choose model" disabled={disabled} size="sm">
               <OpenAiProviderIcon data-icon="inline-start" />
-              <span className="max-w-32 truncate">{modelName || "Model"}</span>
+              <span className="max-w-32 truncate">{selected?.name ?? "Model"}</span>
               <ChevronDownIcon aria-hidden="true" data-icon="inline-end" />
             </PromptInputButton>
           }
@@ -94,25 +116,47 @@ export const AgentSettingsPicker = memo(function AgentSettingsPicker({
           sideOffset={10}
         >
           <Command className="rounded-none p-1">
-            <CommandInput placeholder="Search models…" />
-            <CommandList className="max-h-72">
+            <CommandInput onValueChange={setSearch} placeholder="Search models…" value={search} />
+            <CommandList className="max-h-80">
               <CommandEmpty>No models found.</CommandEmpty>
               <CommandGroup>
-                {models.map((candidate, index) => (
+                {listed
+                  .filter((candidate) => !candidate.isOlder)
+                  .map((candidate, index) => (
+                    <ModelItem
+                      isSelected={candidate === selected}
+                      key={candidate.id}
+                      model={candidate}
+                      onSelect={selectModel}
+                      shortcut={index + 1}
+                    />
+                  ))}
+                {!olderVisible && listed.length < models.length ? (
                   <CommandItem
-                    className={cn(
-                      "min-h-10 items-center px-2.5",
-                      candidate.id === model && "bg-muted",
-                    )}
-                    key={candidate.id}
-                    onSelect={() => selectModel(candidate.id)}
-                    value={`${candidate.name} ${candidate.id}`}
+                    className="min-h-9 px-2.5 text-muted-foreground"
+                    onSelect={() => setShowOlder(true)}
+                    value="More models"
                   >
-                    <span className="min-w-0 flex-1 truncate font-medium">{candidate.name}</span>
-                    {index < 9 ? <Kbd>Ctrl+{index + 1}</Kbd> : null}
+                    <span className="flex-1">More models</span>
+                    <ChevronDownIcon aria-hidden="true" />
                   </CommandItem>
-                ))}
+                ) : null}
               </CommandGroup>
+              {olderVisible && listed.some((candidate) => candidate.isOlder) ? (
+                <CommandGroup heading="More models">
+                  {listed.map((candidate, index) =>
+                    candidate.isOlder ? (
+                      <ModelItem
+                        isSelected={candidate === selected}
+                        key={candidate.id}
+                        model={candidate}
+                        onSelect={selectModel}
+                        shortcut={index + 1}
+                      />
+                    ) : null,
+                  )}
+                </CommandGroup>
+              ) : null}
             </CommandList>
           </Command>
           <PlanNote />
@@ -149,11 +193,11 @@ export const AgentSettingsPicker = memo(function AgentSettingsPicker({
         >
           <SelectGroup>
             <SelectLabel>Reasoning</SelectLabel>
-            {REASONING_LEVELS.map((level) => (
+            {(selected?.reasoning ?? []).map((level) => (
               <SelectItem className="min-h-8" key={level} value={level}>
                 <span className="flex flex-1 items-center justify-between gap-3">
                   {REASONING_LABELS[level]}
-                  {level === DEFAULT_REASONING ? (
+                  {level === selected?.defaultReasoning ? (
                     <Badge className="h-5 px-1.5 text-muted-foreground" variant="secondary">
                       Default
                     </Badge>
@@ -167,6 +211,41 @@ export const AgentSettingsPicker = memo(function AgentSettingsPicker({
     </>
   );
 });
+
+function ModelItem({
+  isSelected,
+  model,
+  onSelect,
+  shortcut,
+}: Readonly<{
+  isSelected: boolean;
+  model: Model;
+  onSelect: (model: Model) => void;
+  shortcut: number;
+}>) {
+  return (
+    <CommandItem
+      className={cn("items-start gap-3 px-2.5 py-2", isSelected && "bg-muted")}
+      onSelect={() => onSelect(model)}
+      value={`${model.name} ${model.id}`}
+    >
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="flex items-center gap-2 font-medium">
+          <span className="truncate">{model.name}</span>
+          {model.isDefault ? (
+            <Badge className="h-5 px-1.5 text-muted-foreground" variant="secondary">
+              Default
+            </Badge>
+          ) : null}
+        </span>
+        {model.description ? (
+          <span className="text-xs text-pretty text-muted-foreground">{model.description}</span>
+        ) : null}
+      </span>
+      {shortcut < 10 ? <Kbd>Ctrl+{shortcut}</Kbd> : null}
+    </CommandItem>
+  );
+}
 
 /** OpenAI asks for this next to the models whenever a plan is in use. */
 function PlanNote() {

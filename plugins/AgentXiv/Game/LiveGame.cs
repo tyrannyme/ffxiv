@@ -1,0 +1,183 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+using System.Threading;
+using System.Threading.Tasks;
+using AgentXiv.ChatGpt;
+using AgentXiv.Game.Actions;
+using AgentXiv.Game.Events;
+using AgentXiv.Game.Navigation;
+using AgentXiv.Game.State;
+using Dalamud.Plugin;
+using Dalamud.Plugin.Services;
+
+namespace AgentXiv.Game;
+
+/// <summary>Reads and drives the running game. Everything that touches the game runs on its framework thread.</summary>
+public sealed class LiveGame : ILiveGame, IDisposable
+{
+    /// <summary>A loading screen can hold the game up for a long time, and an answer shouldn't wait for it.</summary>
+    private static readonly TimeSpan GameTimeout = TimeSpan.FromSeconds(5);
+
+    /// <summary>Between two zones there is no character for a moment.</summary>
+    private static readonly TimeSpan ZoningTimeout = TimeSpan.FromSeconds(20);
+
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
+    {
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
+    };
+
+    private readonly IFramework framework;
+    private readonly IClientState clientState;
+    private readonly IPlayerState playerState;
+    private volatile bool disposed;
+
+    public LiveGame(
+        IDalamudPluginInterface pluginInterface,
+        IClientState clientState,
+        IPlayerState playerState,
+        IDataManager data,
+        IObjectTable objects,
+        ICondition condition,
+        ITargetManager targets,
+        IPartyList party,
+        IBuddyList buddies,
+        IDutyState duty,
+        IFateTable fates,
+        IGameInventory inventory,
+        IAetheryteList aetherytes,
+        IUnlockState unlocks,
+        IChatGui chat,
+        IToastGui toasts,
+        IMarketBoard marketBoard,
+        IGameGui gui,
+        IFramework framework,
+        IAddonLifecycle addons,
+        ITextureProvider textures,
+        ITextureReadbackProvider readback,
+        IPluginLog log)
+    {
+        this.framework = framework;
+        this.clientState = clientState;
+        this.playerState = playerState;
+        State = new GameStateService(
+            clientState, playerState, data, objects, condition, targets, party, buddies, duty, fates, inventory, aetherytes, unlocks, chat, gui, addons, log);
+        Events = new GameEventLog(
+            pluginInterface.ConfigDirectory.FullName, log, onAppend: () => State.Freshness.MarkRevalidated(FreshnessKeys.Events, "game_event"));
+        var vnavmesh = new VnavmeshClient(pluginInterface, log);
+        var lifestream = new LifestreamClient(pluginInterface, log);
+        Watcher = new GameEventWatcher(
+            Events, State, lifestream, clientState, data, objects, condition, targets, buddies, duty, inventory, marketBoard, chat, toasts, framework, addons, log);
+        Navigation = new NavigationService(vnavmesh, lifestream, new TravelNames(data), State, objects, targets, gui, framework, log, Watcher);
+        Actions = new PlayerActionService(State, vnavmesh, objects, targets, data, clientState, unlocks, log, Watcher);
+        Quests = new QuestService(data, log);
+        Camera = new Camera(textures, readback, framework);
+        Tools = new GameTools(this).Create();
+    }
+
+    public IReadOnlyList<Tool> Tools { get; }
+
+    internal GameStateService State { get; }
+    internal GameEventLog Events { get; }
+    internal GameEventWatcher Watcher { get; }
+    internal NavigationService Navigation { get; }
+    internal PlayerActionService Actions { get; }
+    internal QuestService Quests { get; }
+    internal Camera Camera { get; }
+
+    /// <summary>Runs on the framework thread, as plugins are unloaded there.</summary>
+    public void Dispose()
+    {
+        disposed = true;
+        Camera.Dispose();
+        Navigation.Dispose();
+        Watcher.Dispose();
+        Events.Dispose();
+        State.Dispose();
+    }
+
+    /// <summary>Answers a tool: the text for the model, and the IDs and numbers for what it does next.</summary>
+    internal async Task<ToolResult> AnswerAsync<T>(string source, Func<T> read, Func<T, (string Text, object? Facts)> format, CancellationToken ct)
+    {
+        if (!await WaitForCharacterAsync(ct).ConfigureAwait(false))
+            return NoCharacter;
+        return await RunAsync(
+            () =>
+            {
+                var snapshot = read();
+                State.Freshness.TouchLiveRead(source);
+                var (text, facts) = format(snapshot);
+                return Write(text, source, AgentFormat.FormatFreshness(State.Freshness.GetMeta(source)), facts);
+            },
+            ct).ConfigureAwait(false);
+    }
+
+    internal static ToolResult NoCharacter { get; } =
+        "No character is in the world: the game is at the title screen, at character selection or still loading.";
+
+    internal static string Write(string text, string source, string? freshness, object? facts) =>
+        JsonSerializer.Serialize(new { text, source, freshness, facts }, Json);
+
+    /// <summary>False at the title screen and at character selection.</summary>
+    internal async Task<bool> WaitForCharacterAsync(CancellationToken ct)
+    {
+        var end = DateTime.UtcNow + ZoningTimeout;
+        while (true)
+        {
+            var (loggedIn, loaded) = await RunAsync(() => (clientState.IsLoggedIn, playerState.IsLoaded), ct).ConfigureAwait(false);
+            if (loaded || !loggedIn || DateTime.UtcNow > end)
+                return loaded;
+            await Task.Delay(500, ct).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Runs something on the framework thread. A call that was given up on never runs later, because the model
+    /// was told that it didn't happen.
+    /// </summary>
+    internal async Task<T> RunAsync<T>(Func<T> read, CancellationToken ct)
+    {
+        var claimed = 0;
+        var running = framework.RunOnFrameworkThread(() =>
+        {
+            if (Interlocked.Exchange(ref claimed, 1) != 0 || disposed)
+                throw new OperationCanceledException();
+            return read();
+        });
+        var finished = await Task.WhenAny(running, Task.Delay(GameTimeout, ct)).ConfigureAwait(false);
+        if (finished != running && Interlocked.Exchange(ref claimed, 1) == 0)
+        {
+            _ = running.ContinueWith(static task => _ = task.Exception, TaskScheduler.Default);
+            ct.ThrowIfCancellationRequested();
+            throw new TimeoutException("The game didn't answer. It may be loading.");
+        }
+
+        return await running.ConfigureAwait(false);
+    }
+
+    public Task<JsonObject?> GetRaidModeAsync(CancellationToken ct) => RunAsync(
+        () =>
+        {
+            if (!playerState.IsLoaded)
+                return null;
+            return JsonSerializer.SerializeToNode(
+                new
+                {
+                    session = AgentFormat.Session(State.GetSession()).Facts,
+                    player = AgentFormat.Player(State.GetPlayer()).Facts,
+                    duty = AgentFormat.Duty(State.GetDuty()).Facts,
+                    targets = AgentFormat.Targets(State.GetTargets()).Facts,
+                },
+                Json) as JsonObject;
+        },
+        ct);
+
+    public Task<JsonObject?> GetDutyUnlocksAsync(IReadOnlyList<uint> duties, CancellationToken ct) => RunAsync(
+        () => playerState.IsLoaded
+            ? JsonSerializer.SerializeToNode(AgentFormat.DutyUnlocks(State.GetDutyUnlocks(duties)).Facts, Json) as JsonObject
+            : null,
+        ct);
+}

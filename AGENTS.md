@@ -22,6 +22,7 @@ Run them from the root.
 - A plugin's internal name never changes after release: Dalamud stores its settings under it. New mods are named Tyr plus what they do.
 - Read and change game state on the framework thread. Window pointers are only safe inside the game's own callback for that window.
 - Nothing accepts a duty for the player.
+- The AI never decides what happens on the player's computer. Its tools are compiled in and listed in `plugins/AgentXiv/Tests/approved-tools.txt`. None runs a program, and none takes a path, file name, address or command. Our code may read and write files, and picks them itself. Names and IDs from the model are matched with known ones, and what is passed on is the known one. Tools that go online use fixed sites.
 
 ## Agent XIV
 

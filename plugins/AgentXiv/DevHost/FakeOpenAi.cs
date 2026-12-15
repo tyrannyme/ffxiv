@@ -26,6 +26,21 @@ public sealed class FakeOpenAi : IDisposable
         "user", "previous_response_id",
     ];
 
+    /// <summary>A guessed number with the right name, a name that isn't an item, another site, and an icon that isn't there.</summary>
+    private const string Icons = """
+        ![Potion icon](https://xivapi.com/i/000000/000001.png) The right icon, by name.
+
+        ![Not an item](https://xivapi.com/i/020000/020609.png)
+
+        ![Potion](https://example.com/potion.png)
+
+        ![Potion](/game/icon/999999999.png)
+
+        - ![Potion](/game/item-icon?name=Potion) In a list.
+
+        The end.
+        """;
+
     private const string Guide = """
         ## A quick opener
 
@@ -93,6 +108,9 @@ public sealed class FakeOpenAi : IDisposable
     public string? WrongNonce { get; set; }
     public string? WrongAudience { get; set; }
     public bool WrongSignature { get; set; }
+
+    /// <summary>Requests without tools: names for chats, and summaries.</summary>
+    public List<JsonObject> SmallRequests { get; } = [];
 
     /// <summary>Answers the next requests to the Responses API instead of the usual script.</summary>
     public Queue<Func<Response, Task>> NextAnswers { get; } = new();
@@ -256,9 +274,16 @@ public sealed class FakeOpenAi : IDisposable
         ? ErrorAsync(response, 401, "subscription_sharing_invalid_user")
         : response.JsonAsync(200, JsonNode.Parse("""
             {"models":[
-              {"slug":"fake-large","display_name":"Fake Large","visibility":"list"},
-              {"slug":"fake-hidden","display_name":"Hidden","visibility":"hide"},
-              {"slug":"fake-small","display_name":"Fake Small","visibility":"list"}
+              {"slug":"fake-large","display_name":"Fake Large","visibility":"list","description":"Our most capable model.",
+               "default_reasoning_level":"medium","context_window":272000,
+               "supported_reasoning_levels":[{"effort":"low"},{"effort":"medium"},{"effort":"high"},{"effort":"xhigh"},{"effort":"persistent"}]},
+              {"slug":"fake-hidden","display_name":"Hidden","visibility":"hide","description":"Made for everyday secrets."},
+              {"slug":"fake-old","display_name":"Fake Old","visibility":"list","description":"Legacy model for everyday work."},
+              {"slug":"fake-daily","display_name":"Fake Daily","visibility":"list","description":"Fast, go-to model for everyday work.",
+               "default_reasoning_level":"low","context_window":1000,
+               "supported_reasoning_levels":[{"effort":"low"},{"effort":"medium"},{"effort":"high"}]},
+              {"slug":"fake-small","display_name":"Fake Small","visibility":"list","description":"Fast and affordable model for easier tasks.",
+               "supported_reasoning_levels":[{"effort":"low"},{"effort":"medium"}]}
             ]}
             """)!);
 
@@ -271,6 +296,12 @@ public sealed class FakeOpenAi : IDisposable
         }
 
         var body = request.Json();
+        if (!body.ContainsKey("tools"))
+        {
+            await RespondToSmallWorkAsync(body, response).ConfigureAwait(false);
+            return;
+        }
+
         Requests.Add(body);
         if (NextAnswers.TryDequeue(out var answer))
         {
@@ -285,7 +316,7 @@ public sealed class FakeOpenAi : IDisposable
             return;
         }
 
-        // The script: "limit" hits the usage limit, "guide" gets a long answer, and anything else is looked up as an item.
+        // The script: "limit" hits the usage limit, "guide" gets a long answer, "picture" takes one, "icons" shows some, and anything else is looked up as an item.
         var input = body["input"]!.AsArray();
         var content = input.OfType<JsonObject>().Last(item => (string?)item["role"] == "user")["content"];
         var question = content is JsonArray parts ? (string?)parts.LastOrDefault()?["text"] ?? "" : (string?)content ?? "";
@@ -307,6 +338,10 @@ public sealed class FakeOpenAi : IDisposable
 
             await WriteAsync(Guide).ConfigureAwait(false);
         }
+        else if (question == "icons")
+        {
+            await WriteAsync(Icons).ConfigureAwait(false);
+        }
         else if (input[^1] is not JsonObject result || (string?)result["type"] != "function_call_output")
         {
             await ItemAsync(new JsonObject { ["type"] = "reasoning", ["id"] = "rs_1", ["summary"] = new JsonArray(), ["encrypted_content"] = "sealed" }).ConfigureAwait(false);
@@ -316,14 +351,18 @@ public sealed class FakeOpenAi : IDisposable
                 ["id"] = "fc_1",
                 ["call_id"] = "call_1",
                 ["namespace"] = "game",
-                ["name"] = "search_items",
+                ["name"] = question == "picture" ? "ingame_screenshot" : "search_items",
                 ["arguments"] = new JsonObject { ["query"] = question }.ToJsonString(),
             }).ConfigureAwait(false);
+        }
+        else if (result["output"] is JsonArray)
+        {
+            await WriteAsync("That looks like the inside of a ship.").ConfigureAwait(false);
         }
         else
         {
             var first = (JsonNode.Parse((string)result["output"]!) as JsonArray)?.FirstOrDefault();
-            var text = first is null ? "I found nothing." : $"The closest match is {first["name"]}, item level {first["itemLevel"]}.";
+            var text = first is null ? "I found nothing." : $"{(first["picture"] is { } picture ? $"![{first["name"]}]({picture}) " : "")}The closest match is {first["name"]}, item level {first["itemLevel"]}.";
             await WriteAsync(text).ConfigureAwait(false);
         }
 
@@ -348,6 +387,22 @@ public sealed class FakeOpenAi : IDisposable
 
         Task ItemAsync(JsonObject item) =>
             response.EventAsync(new JsonObject { ["type"] = "response.output_item.done", ["item"] = item });
+    }
+
+    private async Task RespondToSmallWorkAsync(JsonObject body, Response response)
+    {
+        if (FindUnsupported(body) is { } problem)
+            Problems.Add(problem);
+        lock (gate)
+            SmallRequests.Add(body);
+        var isName = ((string?)body["instructions"])?.StartsWith("Name ", StringComparison.Ordinal) == true;
+        await response.StartEventsAsync().ConfigureAwait(false);
+        await response.EventAsync(new JsonObject
+        {
+            ["type"] = "response.output_text.delta",
+            ["delta"] = isName ? "potion\nShopping For Potions" : "The player wants potions.",
+        }).ConfigureAwait(false);
+        await response.EventAsync(new JsonObject { ["type"] = "response.completed", ["response"] = new JsonObject() }).ConfigureAwait(false);
     }
 
     private static string? FindUnsupported(JsonObject body)
