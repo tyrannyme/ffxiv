@@ -170,6 +170,12 @@ public sealed class App : IDisposable
                 case ("GET", "/api/character"):
                     await response.JsonAsync(200, await DescribeCharacterAsync(ct).ConfigureAwait(false)).ConfigureAwait(false);
                     return;
+                case ("GET", "/api/dev/moment") when Variant.IsDev:
+                    // To compare with the game's own windows: what the AI gets with a message, and what is left to do.
+                    var left = options.Game is { } running ? await running.GetOpenTasksAsync(ct).ConfigureAwait(false) : null;
+                    await response.BytesAsync(200, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes(
+                        $"{await moment.DescribeAsync(ct).ConfigureAwait(false)}\n\n{left?.Describe(clock, DateTimeOffset.UtcNow, withChallenges: true)}")).ConfigureAwait(false);
+                    return;
                 case ("GET", "/api/map"):
                     // A spot at (x, y) is (x - 1) / size of the width from the left, and (y - 1) / size of the height from the top.
                     await response.JsonAsync(200, options.Files.FindMap(request.Query.GetValueOrDefault("zone") ?? "") is { } map
