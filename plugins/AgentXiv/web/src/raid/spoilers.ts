@@ -36,5 +36,9 @@ export function useSeenDuties(live: string | undefined, cleared: readonly number
   useEffect(() => {
     if (cleared) add(cleared);
   }, [add, cleared]);
-  return { reveal: useCallback((duty: number) => add([duty]), [add]), seen };
+  return {
+    isKnown: character !== null,
+    reveal: useCallback((duty: number) => add([duty]), [add]),
+    seen,
+  };
 }

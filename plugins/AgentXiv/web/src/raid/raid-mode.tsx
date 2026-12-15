@@ -40,7 +40,7 @@ export function RaidMode({ chatHref }: Readonly<{ chatHref: string }>) {
   const [panelOpen, setPanelOpen] = useState(false);
   const { duties, failed, reload } = useDuties();
   const { asked, now } = useNow();
-  const { reveal, seen } = useSeenDuties(now?.character, useCleared(now?.character));
+  const { isKnown, reveal, seen } = useSeenDuties(now?.character, useCleared(now?.character));
 
   const find = (id: number | undefined) => duties?.find((duty) => duty.cfcId === id);
   const live = find(now?.duty?.contentFinderConditionId);
@@ -105,6 +105,7 @@ export function RaidMode({ chatHref }: Readonly<{ chatHref: string }>) {
       activeId={dutyId}
       chatHref={chatHref}
       duties={duties ?? []}
+      isKnown={isKnown}
       live={live}
       onSelect={(id) => {
         navigate(raidHref(id));

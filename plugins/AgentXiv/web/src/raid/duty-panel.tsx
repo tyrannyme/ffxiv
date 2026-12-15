@@ -22,6 +22,7 @@ export function DutyPanel({
   activeId,
   chatHref,
   duties,
+  isKnown,
   live,
   onSelect,
   seen,
@@ -29,6 +30,8 @@ export function DutyPanel({
   activeId?: number;
   chatHref: string;
   duties: readonly DutyCatalogEntry[];
+  /** A character was in the game at some time, so the list can say which duties it has cleared. */
+  isKnown: boolean;
   live?: DutyCatalogEntry;
   onSelect: (duty: number) => void;
   seen: readonly number[];
@@ -66,22 +69,29 @@ export function DutyPanel({
       <CharacterPortrait />
       {live ? button(live, true) : null}
 
-      <label className="flex h-9 shrink-0 cursor-text items-center gap-2 rounded-lg px-2.5 text-muted-foreground focus-within:bg-sidebar-accent focus-within:text-foreground hover:bg-sidebar-accent">
-        <SearchIcon aria-hidden="true" className="size-4 shrink-0" />
-        <input
-          aria-label="Search duties"
-          autoComplete="off"
-          className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search duties"
-          type="search"
-          value={query}
-        />
-      </label>
+      {isKnown ? (
+        <label className="flex h-9 shrink-0 cursor-text items-center gap-2 rounded-lg px-2.5 text-muted-foreground focus-within:bg-sidebar-accent focus-within:text-foreground hover:bg-sidebar-accent">
+          <SearchIcon aria-hidden="true" className="size-4 shrink-0" />
+          <input
+            aria-label="Search duties"
+            autoComplete="off"
+            className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search duties"
+            type="search"
+            value={query}
+          />
+        </label>
+      ) : null}
 
       <ScrollArea className="-mx-1 min-h-0 flex-1 px-1">
         <nav aria-label="Duties" className="flex flex-col gap-3">
-          {groups.map((group) => (
+          {isKnown ? null : (
+            <p className="px-2.5 py-2 text-sm text-pretty text-muted-foreground">
+              Your duties are here once you’re in the game.
+            </p>
+          )}
+          {(isKnown ? groups : []).map((group) => (
             <section aria-label={group.expansion} key={group.expansion}>
               <h3 className="px-2.5 pb-1 text-sm text-muted-foreground">{group.expansion}</h3>
               <ul className="flex flex-col gap-px">

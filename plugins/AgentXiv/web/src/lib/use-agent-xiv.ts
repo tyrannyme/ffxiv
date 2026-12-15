@@ -44,7 +44,16 @@ function applyEvent(live: Live, event: Action): Live {
     case "open":
       return openChat(live, event.chatId);
     case "disconnected":
-      return { ...live, connected: false };
+      return {
+        ...live,
+        connected: false,
+        // Nobody is writing it any more. What became of it comes with the next snapshot.
+        messages: live.messages.map((message) =>
+          message.state === "running"
+            ? { ...message, finishedAt: new Date().toISOString(), state: "steered" }
+            : message,
+        ),
+      };
     case "snapshot":
       return {
         ...live,
