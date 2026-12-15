@@ -22,7 +22,8 @@ public sealed record Tool(
     Func<JsonObject, CancellationToken, Task<ToolResult>> Run);
 
 /// <summary>What a tool gives back: text, and sometimes a picture for the model to look at.</summary>
-public sealed record ToolResult(string Text, byte[]? Picture = null, string PictureType = "image/jpeg")
+/// <param name="LastWords">Ends the answer, with this as the last thing the player reads.</param>
+public sealed record ToolResult(string Text, byte[]? Picture = null, string PictureType = "image/jpeg", string? LastWords = null)
 {
     public static implicit operator ToolResult(string text) => new(text);
 }
@@ -162,6 +163,7 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
             if (calls.Count == 0)
                 yield break;
 
+            string? lastWords = null;
             foreach (var call in calls)
             {
                 var id = (string)call["call_id"]!;
@@ -170,6 +172,14 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
                 var (result, failed) = await CallAsync(call, arguments, ct).ConfigureAwait(false);
                 conversation.Add(new JsonObject { ["type"] = "function_call_output", ["call_id"] = id, ["output"] = CreateOutput(result) });
                 yield return new AgentEvent.ToolFinished(id, result, failed);
+                lastWords = result.LastWords ?? lastWords;
+            }
+
+            if (lastWords is not null)
+            {
+                yield return new AgentEvent.NewPart();
+                yield return new AgentEvent.Text(lastWords);
+                yield break;
             }
         }
 

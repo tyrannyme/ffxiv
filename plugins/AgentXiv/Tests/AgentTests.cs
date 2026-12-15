@@ -30,7 +30,10 @@ public sealed class AgentTests : IAsyncLifetime
         store = new CredentialStore(folder, new TestProtector());
         signIn = new SignIn(http, store, openAi.Endpoints);
         agent = new Agent(http, signIn, openAi.Endpoints,
-            [new Tool("game", "search_items", "Find items.", new JsonObject { ["type"] = "object" }, (_, _) => Task.FromResult<ToolResult>(tool()))])
+            [
+                new Tool("game", "search_items", "Find items.", new JsonObject { ["type"] = "object" }, (_, _) => Task.FromResult<ToolResult>(tool())),
+                .. Game.QuestionTool.Create(),
+            ])
         {
             Wait = (_, _) => Task.CompletedTask,
         };
@@ -98,6 +101,32 @@ public sealed class AgentTests : IAsyncLifetime
         Assert.True(events.OfType<AgentEvent.ToolFinished>().Single().Failed);
         Assert.Contains("No such sheet.", openAi.Requests[1].ToJsonString());
         Assert.Equal("Sorry.", TextOf(events));
+    }
+
+    [Fact]
+    public async Task A_question_ends_the_answer()
+    {
+        static JsonObject Ask(string choices) => new()
+        {
+            ["type"] = "response.output_item.done",
+            ["item"] = new JsonObject
+            {
+                ["type"] = "function_call", ["call_id"] = choices, ["namespace"] = "game", ["name"] = "ask_question",
+                ["arguments"] = $$"""{"question":"Which job?","choices":[{{choices}}]}""",
+            },
+        };
+        // One choice is refused, so the model asks again.
+        openAi.NextAnswers.Enqueue(response => ScriptAsync(response, Ask("""{"label":"Warrior"}"""), new JsonObject { ["type"] = "response.completed" }));
+        openAi.NextAnswers.Enqueue(response => ScriptAsync(response, Ask("""{"label":"Warrior"},{"label":"Sage"}"""), new JsonObject { ["type"] = "response.completed" }));
+
+        var events = await AskAsync();
+        Assert.Equal([true, false], events.OfType<AgentEvent.ToolFinished>().Select(done => done.Failed));
+        Assert.Equal("Which job?", TextOf(events));
+        Assert.Equal(2, openAi.Requests.Count);
+
+        conversation.Add(new JsonObject { ["role"] = "user", ["content"] = "Sage" });
+        await AskAsync();
+        Assert.Empty(openAi.Problems);
     }
 
     [Fact]
