@@ -343,6 +343,17 @@
   }
 }
 
+/* The second line of an entry stands below the first, and not below its mark. */
+:is([data-streamdown="ordered-list"], [data-streamdown="unordered-list"]) {
+  list-style-position: outside;
+  padding-inline-start: 1.5em;
+
+  > li::marker {
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 /* Answers are read, not filed: a table has lines between its rows and no boxes around it, and code has one frame. */
 [data-streamdown="table-wrapper"],
 [data-streamdown="table-wrapper"] > div {

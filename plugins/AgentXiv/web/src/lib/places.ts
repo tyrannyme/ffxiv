@@ -108,7 +108,7 @@ export function repairFlagLinks(markdown: string) {
 /** The AI's links that are buttons or cards on the page. Outside of it only their words make sense. */
 export function removeAppLinks(markdown: string) {
   return repairFlagLinks(markdown).replace(
-    /\[([^\]]+)\]\(\/(?:(?:teleport|item)\/\d+|flag\/[^)\s]+)\)/gu,
+    /\[([^\]]+)\]\(\/(?:(?:teleport|item|time)\/\d+|flag\/[^)\s]+)\)/gu,
     "$1",
   );
 }
