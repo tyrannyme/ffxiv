@@ -35,12 +35,13 @@ Agent XIV knows things and shows things. It doesn't play for you, because a game
 - move the player: no walking, teleporting or travel
 - get items for the player: no gathering, crafting, buying or looting
 - fight for the player
-- solve fight mechanics for the player
+- solve fight mechanics for the player: no moving to the safe spot, and no markers on the ground that show it
 - chat for the player
 
 **Fine:**
 - finding out anything, from the game or the web
 - putting a flag on the map
+- Raid Mode, in the browser: what a cast does and what the guide says about it
 - organizing the inventory
 
 Anything else that acts inside the game is decided case by case by the project's owner, before it's built. `Tests/approved-tools.txt` is the list of what has been approved.
