@@ -18,11 +18,13 @@ public sealed class QuestService
     private const int MsqIcon = 61412;
 
     private readonly IDataManager dataManager;
+    private readonly Zones zones;
     private readonly IPluginLog log;
 
-    public QuestService(IDataManager dataManager, IPluginLog log)
+    public QuestService(IDataManager dataManager, Zones zones, IPluginLog log)
     {
         this.dataManager = dataManager;
+        this.zones = zones;
         this.log = log;
     }
 
@@ -316,7 +318,8 @@ public sealed class QuestService
             sequence,
             level == 0 ? null : level,
             expansion,
-            isMsq);
+            isMsq,
+            accepted && !complete ? QuestPlaces.Find(dataManager.GameData, zones, row.RowId, sequence) : null);
     }
 
     private bool TryResolveQuest(uint idOrRow, out Quest row, out ushort shortId)
@@ -345,7 +348,8 @@ public sealed record QuestStatusDto(
     byte Sequence,
     ushort? Level,
     string? Expansion,
-    bool IsMsq);
+    bool IsMsq,
+    QuestPlace? Next = null);
 
 public sealed record QuestJournalSnapshot(IReadOnlyList<QuestStatusDto> Quests, int Count);
 

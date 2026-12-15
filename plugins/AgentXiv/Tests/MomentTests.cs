@@ -26,7 +26,7 @@ public sealed class MomentTests
     }
 
     private static string Line(string name, PlayerClock clock, DateTimeOffset now, uint? region = null) =>
-        FixedTimes.Describe(clock, region, now).Single(line => line.StartsWith($"- {name}:", StringComparison.Ordinal));
+        FixedTimes.Describe(clock, region, now).Single(line => line.StartsWith($"- {name}:", StringComparison.Ordinal)).WithoutTimeLinks();
 
     [Theory]
     [InlineData(14, 59, "today 15:00, in 1 min")]
@@ -34,6 +34,10 @@ public sealed class MomentTests
     [InlineData(15, 1, "tomorrow 15:00, in 23 h 59 min")]
     public void The_daily_reset_moves_on_when_it_happens(int hour, int minute, string expected) =>
         Assert.Contains(expected, Line("Daily reset", Clock(0), Utc(12, 15, hour, minute)), StringComparison.Ordinal);
+
+    [Fact]
+    public void A_moment_has_its_address_for_the_page() => Assert.Equal(
+        $"today [15:00](/time/{Utc(12, 15, 15).ToUnixTimeSeconds()}), in 1 h", Clock(0).Describe(Utc(12, 15, 15), Utc(12, 15, 14)));
 
     [Fact]
     public void Times_are_the_players_own()
@@ -86,7 +90,7 @@ public sealed class MomentTests
     [InlineData(12, 15, 12, "closed, opens tomorrow 15:00")]
     [InlineData(12, 16, 15, "open now, until Monday 15:00, in 5 d")]
     public void The_housing_lottery_is_open_for_five_days_of_nine(int month, int day, int hour, string expected) => Assert.Contains(
-        expected, FixedTimes.Describe(Clock(0), null, Utc(month, day, hour), all: true).Single(line => line.Contains("lottery", StringComparison.Ordinal)), StringComparison.Ordinal);
+        expected, FixedTimes.Describe(Clock(0), null, Utc(month, day, hour), all: true).Single(line => line.Contains("lottery", StringComparison.Ordinal)).WithoutTimeLinks(), StringComparison.Ordinal);
 
     [Fact]
     public void Resets_go_over_the_end_of_a_month()

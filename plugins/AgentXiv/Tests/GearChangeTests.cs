@@ -9,9 +9,9 @@ public sealed class GearChangeTests
     [Fact]
     public void Gear_never_changes_in_a_fight_or_a_duty()
     {
-        Assert.Equal("You're in combat.", GearChange.FindProblem(flag => flag == ConditionFlag.InCombat));
+        Assert.Equal(GearChange.InCombat, GearChange.FindProblem(flag => flag == ConditionFlag.InCombat));
         foreach (var duty in new[] { ConditionFlag.BoundByDuty, ConditionFlag.BoundByDuty56, ConditionFlag.BoundByDuty95 })
-            Assert.Equal("You're in a duty.", GearChange.FindProblem(flag => flag == duty));
+            Assert.Equal("You're in a duty, so gear stays as it is until you're out.", GearChange.FindProblem(flag => flag == duty));
         Assert.Null(GearChange.FindProblem(flag => flag == ConditionFlag.Mounted));
     }
 

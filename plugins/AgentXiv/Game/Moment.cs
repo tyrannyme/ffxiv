@@ -35,6 +35,10 @@ public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game)
         return Describe(state, tasks, DateTimeOffset.UtcNow);
     }
 
+    private const string Voice =
+        "Now answer as their friend on the couch: chatty but quick, with your own take on it, the way you'd say it out loud. " +
+        "If a line could stand in a manual or a support ticket, say it differently. Skip what you can't do or see, unless they'd plan wrong without knowing.";
+
     internal string Describe(JsonObject? state, OpenTasks? tasks, DateTimeOffset now)
     {
         var world = (string?)state?["player"]?["world"];
@@ -53,6 +57,8 @@ public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game)
             lines.Add(left);
         lines.Add("What happens next at fixed times:");
         lines.AddRange(FixedTimes.Describe(clock, region?.Id, now));
+        // Last, right before their message, because the voice fades when it's only in the instructions.
+        lines.Add(Voice);
         return string.Join('\n', lines);
     }
 

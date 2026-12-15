@@ -40,7 +40,7 @@ public sealed class TeleportService(IAetheryteList aetherytes, ICondition condit
         // The number that goes to the game is from its own list of what this character has unlocked.
         place["started"] = Telepo.Instance()->Teleport(Find(id)!.AetheryteId, 0);
         if (!(bool)place["started"]!)
-            place["problem"] = "The game doesn't allow it right now.";
+            place["problem"] = "The game isn't having it right now. Stand still for a second and try again.";
         return place;
     }
 
@@ -49,16 +49,16 @@ public sealed class TeleportService(IAetheryteList aetherytes, ICondition condit
     private unsafe string? FindProblem(IAetheryteEntry? entry)
     {
         if (entry is null)
-            return "You haven't unlocked this aetheryte yet.";
+            return "You haven't been to this aetheryte yet. Touch it once and it's yours.";
         // The game decides. The conditions only give its reason in plain words.
         var status = ActionManager.Instance()->GetActionStatus(ActionType.Action, TeleportAction);
         if (status == 0)
-            return InventoryManager.Instance()->GetGil() < entry.GilCost ? "You don't have enough gil." : null;
+            return InventoryManager.Instance()->GetGil() < entry.GilCost ? "You're a bit short on gil for this one." : null;
         if (condition[ConditionFlag.InCombat])
-            return "You can't teleport in combat.";
+            return "You're in the middle of a fight. Finish it and you're off.";
         if (condition[ConditionFlag.BoundByDuty] || condition[ConditionFlag.BoundByDuty56] || condition[ConditionFlag.BoundByDuty95])
-            return "You can't teleport in a duty.";
+            return "You're still in a duty. Once you're out, this works.";
         return data.GetExcelSheet<LogMessage>().GetRowOrDefault(status)?.Text.ExtractText() is { Length: > 0 } reason ? reason
-            : "The game doesn't allow it right now.";
+            : "The game isn't having it right now. Stand still for a second and try again.";
     }
 }

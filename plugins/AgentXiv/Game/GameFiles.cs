@@ -102,6 +102,10 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
 
     public Zones Zones { get; } = new(() => data, madeUp is null ? null : madeUp.Zones ?? []);
 
+    /// <summary>Where a quest goes on from a step, or null when the files don't say.</summary>
+    public (string Name, QuestPlace? Next)? FindQuest(uint quest, byte step) =>
+        madeUp is null && data.GetExcelSheet<Quest>()!.GetRowOrDefault(quest) is { } row ? (row.Name.ExtractText(), QuestPlaces.Find(data, Zones, quest, step)) : null;
+
     public ItemMatch? FindItem(string nameOrId) =>
         uint.TryParse(nameOrId, NumberStyles.None, CultureInfo.InvariantCulture, out var id)
             ? FindItem(id)

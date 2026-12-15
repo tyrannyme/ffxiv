@@ -145,15 +145,15 @@ public sealed class TimeToolTests
     [Fact]
     public void A_boat_is_boarding_for_a_quarter_of_an_hour()
     {
-        Assert.Contains("- boarding now, until today 12:15, in 5 min: Indigo", Tools.DescribeSchedule("boats", null, null, "moon bay day", null, Utc(12, 15, 12, 10)), StringComparison.Ordinal);
-        Assert.Contains("- today 14:00, in 1 h 45 min: Ruby", Tools.DescribeSchedule("boats", null, null, "ruby", null, Utc(12, 15, 12, 15)), StringComparison.Ordinal);
+        Assert.Contains("- boarding now, until today 12:15, in 5 min: Indigo", Tools.DescribeSchedule("boats", null, null, "moon bay day", null, Utc(12, 15, 12, 10)).WithoutTimeLinks(), StringComparison.Ordinal);
+        Assert.Contains("- today 14:00, in 1 h 45 min: Ruby", Tools.DescribeSchedule("boats", null, null, "ruby", null, Utc(12, 15, 12, 15)).WithoutTimeLinks(), StringComparison.Ordinal);
     }
 
     [Fact]
     public void Starts_at_the_moment_they_ask_about()
     {
-        Assert.Contains("- tomorrow 20:00, in 1 d 8 h: Indigo", Tools.DescribeSchedule("boats", null, "2026-12-16 18:30", null, null, Utc(12, 15, 12)), StringComparison.Ordinal);
-        Assert.Contains("GATE at the Gold Saucer: today 18:40, in 6 h 40 min (one of Leap of Faith, The Slice Is Right or Air Force One)", Tools.DescribeSchedule("events", null, "18:30", null, null, Utc(12, 15, 12)), StringComparison.Ordinal);
+        Assert.Contains("- tomorrow 20:00, in 1 d 8 h: Indigo", Tools.DescribeSchedule("boats", null, "2026-12-16 18:30", null, null, Utc(12, 15, 12)).WithoutTimeLinks(), StringComparison.Ordinal);
+        Assert.Contains("GATE at the Gold Saucer: today 18:40, in 6 h 40 min (one of Leap of Faith, The Slice Is Right or Air Force One)", Tools.DescribeSchedule("events", null, "18:30", null, null, Utc(12, 15, 12)).WithoutTimeLinks(), StringComparison.Ordinal);
         Assert.Contains("is over", Tools.DescribeSchedule("boats", null, "2026-12-14 18:30", null, null, Utc(12, 15, 12)), StringComparison.Ordinal);
         Assert.Contains("too far ahead", Tools.DescribeSchedule("boats", null, "2027-12-14 18:30", null, null, Utc(12, 15, 12)), StringComparison.Ordinal);
         Assert.Contains("isn't a time", Tools.DescribeSchedule("boats", null, "soon", null, null, Utc(12, 15, 12)), StringComparison.Ordinal);
@@ -260,7 +260,7 @@ public sealed class TimeToolTests
             "until the daily reset today 16:00, in 3 h", "bonus left for Leveling.", "gathered today 15:00, in 2 h", "all 450 earned", "Small Bills taken, 2 of 5 marks done",
             "Big Bill not taken", "1 entries open: Moon Log", "100 of 100 allowances, full", "Pebble is back; Thimble isn't away", "Allied Society quests: 0 of 12 left",
         })
-            Assert.Contains(line, answer, StringComparison.Ordinal);
+            Assert.Contains(line, answer.WithoutTimeLinks(), StringComparison.Ordinal);
         Assert.DoesNotContain("UTC", answer, StringComparison.Ordinal);
     }
 

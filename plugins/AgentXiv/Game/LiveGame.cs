@@ -80,7 +80,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
             recorder = new RunRecorder(System.IO.Path.Combine(pluginInterface.ConfigDirectory.FullName, "raid-runs"), State, framework, log);
         Zones = new Zones(() => data.GameData);
         Actions = new PlayerActionService(State, Zones, objects, targets, data, clientState, condition, unlocks, log, Watcher);
-        Quests = new QuestService(data, log);
+        Quests = new QuestService(data, Zones, log);
         Camera = new Camera(textures, readback, framework);
         var kinds = new ItemKinds(() => data.GameData);
         Organizer = new Organizer(new LiveBags(this, kinds, playerState, condition, config, data), new ItemNotes(pluginInterface.ConfigDirectory.FullName));
@@ -127,7 +127,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     }
 
     internal static ToolResult NoCharacter { get; } =
-        "No character is in the world: the game is at the title screen, at character selection or still loading.";
+        "No character is in the world. They're at the title screen, picking a character or still loading.";
 
     internal static string Write(string text, string source, string? freshness, object? facts) =>
         JsonSerializer.Serialize(new { text, source, freshness, facts }, Json);

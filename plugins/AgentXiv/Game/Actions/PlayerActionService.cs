@@ -101,7 +101,7 @@ public sealed class PlayerActionService
             return ActionResult.Fail("No character is in the world.");
         var agent = AgentMap.Instance();
         if (agent is null)
-            return ActionResult.Fail("The map isn't ready.");
+            return ActionResult.Fail("The game isn't ready for that yet. It usually works a moment later.");
         agent->SetFlagMapMarker(territoryId, mapId, new Vector3(worldX, 0, worldZ));
         if (openMap)
             agent->OpenMap(mapId, territoryId);
@@ -112,7 +112,7 @@ public sealed class PlayerActionService
     {
         var player = gameState.GetPlayer();
         if (player.Position is not { } p)
-            return ActionResult.Fail("No local player position.");
+            return ActionResult.Fail("The game isn't ready for that yet. It usually works a moment later.");
         return SetMapFlag(p.X, p.Y, p.Z, openMap);
     }
 
@@ -122,7 +122,7 @@ public sealed class PlayerActionService
         {
             var agent = AgentMap.Instance();
             if (agent is null)
-                return ActionResult.Fail("AgentMap unavailable.");
+                return ActionResult.Fail("The game isn't ready for that yet. It usually works a moment later.");
             agent->FlagMarkerCount = 0;
             return ActionResult.Success("Map pin cleared.");
         }
@@ -131,7 +131,7 @@ public sealed class PlayerActionService
     // ── Targeting ─────────────────────────────────────────────────────────
 
     /// <summary>Picking targets in a fight is fighting for the player.</summary>
-    private const string NoTargetsInCombat = "The player is in combat, and picks their own targets there. Nothing changed.";
+    public const string NoTargetsInCombat = "They're in the middle of a fight, where they pick their own targets. Nothing changed.";
 
     public ActionResult SetTarget(uint? entityId, string? name, string slot = "hard")
     {
@@ -314,10 +314,10 @@ public sealed class PlayerActionService
         {
             var em = EmoteManager.Instance();
             if (em is null)
-                return ActionResult.Fail("EmoteManager unavailable.");
+                return ActionResult.Fail("The game isn't ready for that yet. It usually works a moment later.");
 
             if (!em->CanExecuteEmote(id))
-                return ActionResult.Fail($"Cannot execute emote “{resolvedName}” (#{id}) right now.");
+                return ActionResult.Fail($"“{resolvedName}” doesn't work right now. They may be sitting, riding, busy, or not have it yet.");
 
             // The game only plays an emote toward the current target when it is passed along here.
             var opt = new EmoteController.PlayEmoteOption
@@ -346,7 +346,7 @@ public sealed class PlayerActionService
             }
 
             if (!em->ExecuteEmote(id, &opt))
-                return ActionResult.Fail($"Emote “{resolvedName}” (#{id}) failed.");
+                return ActionResult.Fail($"“{resolvedName}” didn't start. Standing still usually helps.");
 
             return ActionResult.Success(
                 toward is null
@@ -407,7 +407,7 @@ public sealed class PlayerActionService
         {
             var gsm = RaptureGearsetModule.Instance();
             if (gsm is null)
-                return ActionResult.Fail("RaptureGearsetModule unavailable.");
+                return ActionResult.Fail("The game isn't ready for that yet. It usually works a moment later.");
 
             var idx = index ?? -1;
             string? resolved = null;
@@ -466,7 +466,7 @@ public sealed class PlayerActionService
             var result = gsm->EquipGearset(idx);
             // 0 is success, -1 is failure.
             if (result != 0)
-                return ActionResult.Fail($"Equip gearset “{resolved}” (index {idx}) returned {result}.");
+                return ActionResult.Fail($"The game didn't put on “{resolved}”. Nothing changed.");
 
             events?.SuppressEquipmentChanges(TimeSpan.FromSeconds(4));
             return ActionResult.Success($"Equipping gearset “{resolved}” (index {idx}).");

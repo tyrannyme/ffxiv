@@ -1020,7 +1020,7 @@ internal static class AgentFormat
             var msq = q.IsMsq ? " [MSQ]" : "";
             var lvl = q.Level is not null ? $" Lv{q.Level}" : "";
             sb.Append("• ").Append(q.Name).Append(" (#").Append(q.QuestId).Append(" step ")
-                .Append(q.Sequence).Append(')').Append(lvl).AppendLine(msq);
+                .Append(q.Sequence).Append(')').Append(lvl).Append(msq).AppendLine(q.Next is null ? "" : $": {q.Next}");
         }
 
         return (
@@ -1084,7 +1084,7 @@ internal static class AgentFormat
         if (q.Complete)
             sb.AppendLine("Status: complete.");
         else if (q.Accepted)
-            sb.Append("Status: accepted, step ").Append(q.Sequence).AppendLine(".");
+            sb.Append("Status: accepted, step ").Append(q.Sequence).AppendLine(q.Next is null ? "." : $", {q.Next}.");
         else
             sb.AppendLine("Status: not started / not on journal.");
 

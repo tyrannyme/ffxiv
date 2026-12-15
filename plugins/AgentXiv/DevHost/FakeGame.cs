@@ -9,6 +9,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
+using AgentXiv.Game.Actions;
 using AgentXiv.Game.Inventory;
 
 namespace AgentXiv.DevHost;
@@ -20,11 +21,12 @@ namespace AgentXiv.DevHost;
 /// <param name="job">The three letters of the character's job.</param>
 /// <param name="has">Gear in their bags, by its number.</param>
 /// <param name="at">Where they stand, as zone/x/y.</param>
+/// <param name="fight">They are fighting, and the tools that then refuse do.</param>
 /// <param name="world">Where the character is. A real world makes prices and times work.</param>
 /// <param name="bags">What the character carries.</param>
 public sealed class FakeGame(
     GameFiles files, uint duty = 0, string world = "Exampleworld", string? gear = null, string job = "WAR", int level = 100, string at = "Tuliyollal/13.9/13.4",
-    IReadOnlyList<uint>? has = null, MadeUpBags? bags = null) : ILiveGame
+    IReadOnlyList<uint>? has = null, MadeUpBags? bags = null, bool fight = false) : ILiveGame
 {
     private static readonly string[] SlotNames = ["Main Hand", "Off Hand", "Head", "Body", "Hands", "", "Legs", "Feet", "Ears", "Neck", "Wrists", "Right Ring", "Left Ring"];
 
@@ -55,7 +57,7 @@ public sealed class FakeGame(
     private Tool[] Canned() =>
     [
         Canned("ingame_get_situation", "Live snapshot: zone, player status and current target. Call it first when the player may be talking about something they see in the game.",
-            Schema.Object(), $"In Tuliyollal, map 856. Client is idle.\nMossy Quill ({job} {level}) on {world}. HP 250000/250000, MP 10000/10000.\nNo target."),
+            Schema.Object(), $"In Tuliyollal, map 856. Client is {(fight ? "in combat" : "idle")}.\nMossy Quill ({job} {level}) on {world}. HP 250000/250000, MP 10000/10000.\nNo target."),
         Canned("ingame_get_player", "The player's character: name, job, HP and MP, position, Free Company, minion and statuses.",
             Schema.Object(), $"Mossy Quill ({job} {level}) on {world}. HP 250000/250000, MP 10000/10000. Statuses: Well Fed."),
         Canned("ingame_get_equipment", "The gear the player wears now: each slot's item, item level, materia and condition, and the average item level.",
@@ -68,7 +70,13 @@ public sealed class FakeGame(
             "Gil 1842300. Storm Seals 41200/90000. Allagan Tomestone of Poetics 1480/2000. MGP 35210. This week's limited tomestone 120/450."),
         Canned("ingame_quest", "The player's journal, their place in the main story (msq), quests by name (search), one quest (get), and what still blocks a quest (gate).",
             Schema.Object(Schema.Choice("action", null, "journal", "msq", "search", "get", "gate").Required(), Schema.Text("q"), Schema.Integer("id")),
-            "Main story: Dawntrail complete up to patch 7.1. Journal: 4 quests, none of them main story. Stormblood complete, all of its aether currents found, flying unlocked in every zone there."),
+            "Main story: Dawntrail complete up to patch 7.1. Stormblood complete, all of its aether currents found, flying unlocked in every zone there.\n" + DescribeJournal(files)),
+        Canned("ingame_target", "Selects somebody by entityId or name, or clears a target. Not in combat.",
+            Schema.Object(Schema.Choice("action", null, "set", "clear").Required(), Schema.Integer("entityId"), Schema.Text("name"), Schema.Choice("slot", "hard when left out. all only clears.", "hard", "soft", "focus", "all")),
+            fight ? PlayerActionService.NoTargetsInCombat : "Nobody with that name is close enough to target."),
+        Canned("ingame_gearset", "Lists the player's gearsets, or switches to one by index or name. Not in combat or in a duty, and not when a piece is missing.",
+            Schema.Object(Schema.Choice("action", null, "list", "equip").Required(), Schema.Text("q", "Part of a name."), Schema.Integer("index"), Schema.Text("name")),
+            fight ? GearChange.InCombat : "1 gearset: #0 Raid WAR i710 (active)."),
         Canned("ingame_unlocks", "The mounts, minions, emotes or duties this character has.",
             Schema.Object(Schema.Choice("kind", null, "mount", "minion", "fashion", "orchestrion", "title", "emote", "duty").Required(), Schema.Text("q"), Schema.Flag("unlockedOnly")),
             "No match among what this character has."),
@@ -78,6 +86,14 @@ public sealed class FakeGame(
 
     private string Worn => gear ?? (bags is null ? Gear : string.Join("\n", bags.Now.Stacks.Where(stack => stack.Key.Place == Place.Worn).OrderBy(stack => stack.Key.Index)
         .Select(stack => $"• {SlotNames.ElementAtOrDefault(stack.Key.Index) ?? "Soul Crystal"}: {stack.Value} (i{stack.Value.Kind.ItemLevel}) · cond {stack.Value.Condition}%")));
+
+    /// <summary>Four real quests at a made-up step, one of them done and waiting to be handed in.</summary>
+    private static string DescribeJournal(GameFiles files)
+    {
+        (uint Id, byte Step)[] quests = [(70273, 2), (70233, 1), (70209, QuestPlaces.LastStep), (70185, 1)];
+        return "4 accepted quest(s):\n" + string.Join('\n', quests.Select(quest => files.FindQuest(quest.Id, quest.Step) is { } found
+            ? $"• {found.Name} (#{quest.Id & 0xFFFF} step {quest.Step}){(found.Next is null ? "" : $": {found.Next}")}" : ""));
+    }
 
     private static Tool Canned(string name, string description, JsonObject parameters, string text) => new("game", name, description, parameters,
         (_, _) => Task.FromResult<ToolResult>(new JsonObject { ["text"] = text, ["source"] = name, ["freshness"] = "live · last revalidated just now" }.ToJsonString()));

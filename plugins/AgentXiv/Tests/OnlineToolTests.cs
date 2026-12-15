@@ -26,7 +26,7 @@ public sealed class OnlineToolTests
 
         var maintenance = NewsTool.DescribeMaintenance(page, clock, Now);
 
-        Assert.Equal("tomorrow 08:00, in 19 h", (string?)Assert.Single(maintenance["The game"]!.AsArray())!["starts"]);
+        Assert.Equal("tomorrow 08:00, in 19 h", ((string)Assert.Single(maintenance["The game"]!.AsArray())!["starts"]!).WithoutTimeLinks());
         Assert.Equal("it has started", (string?)maintenance["Online store and Mog Station"]![0]!["starts"]);
         Assert.Equal("nothing announced", (string?)maintenance["The Lodestone"]);
         Assert.Equal("unknown", (string?)maintenance["Companion app"]);

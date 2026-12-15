@@ -67,7 +67,10 @@ public sealed class PlayerClock
     public string DescribeNow(DateTimeOffset now) =>
         $"{ToLocal(now).ToString("dddd, MMMM d, yyyy", CultureInfo.InvariantCulture)}, {DescribeTime(now)}";
 
-    /// <summary>Such as "today 12:00, in 1 h 45 min".</summary>
+    /// <summary>
+    /// Such as "today [12:00](/time/1772452800), in 1 h 45 min". In an answer the page turns the link into the time and a countdown
+    /// that stays right, so the model only has to copy it.
+    /// </summary>
     public string Describe(DateTimeOffset time, DateTimeOffset now)
     {
         var day = (ToLocal(time).Date - ToLocal(now).Date).Days switch
@@ -77,7 +80,7 @@ public sealed class PlayerClock
             < 7 => ToLocal(time).ToString("dddd", CultureInfo.InvariantCulture),
             _ => ToLocal(time).ToString("dddd, MMMM d", CultureInfo.InvariantCulture),
         };
-        return $"{day} {DescribeTime(time)}, in {DescribeSpan(time - now)}";
+        return $"{day} [{DescribeTime(time)}](/time/{time.ToUnixTimeSeconds()}), in {DescribeSpan(time - now)}";
     }
 
     private string DescribeTime(DateTimeOffset time) =>
