@@ -50,18 +50,11 @@ Look first and change nothing yet. For every group, write down what is right, wh
 
 ### Raid guides: the advice
 
-The check above can't tell whether the advice is right. For each duty that a patch changed:
-
-- compare every card with the patch notes and two current guides that don't copy each other
-- fix the wrong card, and only that card, in your own words
-- fix its short sentences, `glance`, in the same go. They are what a player reads in the fight, so a wrong one does the most harm. They say only what you confirmed, and `web/src/raid/glance.test.ts` has their limits
-- update its sources, with the date you read them
-
-The code of BossMod and cactbot proves which casts there are, their order, shapes and sizes. Who takes what, and why, needs a written guide.
+The check above can't tell whether the advice is right. [guides.md](guides.md) says how to check a guide, how the old ones were wrong, and what gathers the proof. Do that for each duty that a patch changed, and for each guide without `checkedOn`.
 
 For a new duty, write a guide only when two sources that don't copy each other agree on its mechanics. In the first weeks of a hard fight they often don't, so list it as waiting. New and changed guides stay `unreviewed`: only somebody who has run the duty can say more.
 
-The AI can also write a guide for a player, with `save_raid_guide`. Those are on the player's computer and not part of this.
+The AI can also write a guide for a player, with `save_raid_guide`. Those are on the player's computer and not part of this. A guide that an AI writes for this repository gets the same check as the others before it ships.
 
 Then pick ten guides at random that no patch touched, and check their advice the same way. Old mistakes don't show up in patch notes. If more than two of the ten are wrong, say so clearly in the report, because the other guides need the same look.
 
