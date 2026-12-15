@@ -8,32 +8,60 @@ import { formatMessageTime } from "@/lib/clock";
 import { formatBytes } from "@/lib/format-bytes";
 import { cn } from "@/lib/utils";
 import { PictureButton } from "./picture-viewer";
+import { readMessage } from "./use-draft";
+import { findLocalUrl } from "./use-sending";
 
 /** A message only folds when opening it shows at least this much more. */
 const FOLDED_HEIGHT = 176;
 
-/** What the player sent: the pictures, then the files, then the words, as one message. */
 export function UserMessage({ message }: Readonly<{ message: Message }>) {
-  const files = message.parts.filter((part) => part.type === "file");
+  const { text } = readMessage(message);
+  return (
+    <SentMessage message={message}>
+      <div className="flex items-center gap-1 opacity-0 transition-opacity duration-200 group-hover/sent:opacity-100 focus-within:opacity-100 motion-reduce:transition-none pointer-coarse:opacity-100">
+        <MessageTime date={message.createdAt} />
+        {text ? <CopyButton text={text} /> : null}
+      </div>
+    </SentMessage>
+  );
+}
+
+/** What the player wrote: the pictures, then the files, then the words, as one message. */
+export function SentMessage({
+  children,
+  isEditing = false,
+  isWaiting = false,
+  message,
+}: Readonly<{
+  /** What can be done with it, below it. */
+  children: ReactNode;
+  isEditing?: boolean;
+  /** It isn't sent yet, so it is only an outline. */
+  isWaiting?: boolean;
+  message: Message;
+}>) {
+  const files = message.parts
+    .filter((part) => part.type === "file")
+    .map((file, index) => ({ ...file, url: findLocalUrl(message.id, index) ?? file.url }));
   const pictures = files.filter((file) => file.mediaType.startsWith("image/"));
   const others = files.filter((file) => !file.mediaType.startsWith("image/"));
-  const text = message.parts
-    .map((part) => (part.type === "text" ? part.text : ""))
-    .join("\n")
-    .trim();
+  const text = readMessage(message).text.trim();
 
   return (
     <div className="group/sent flex flex-col items-end gap-1">
       <h2 className="sr-only">You</h2>
       {pictures.length > 0 ? (
         <SentPictures
-          className={cn((text || others.length > 0) && "rounded-br-md")}
+          className={cn((text || others.length > 0) && "rounded-br-md", isWaiting && "opacity-60")}
           pictures={pictures}
         />
       ) : null}
       {others.map((file, index) => (
         <SentFile
-          className={cn((text || index < others.length - 1) && "rounded-br-md")}
+          className={cn(
+            (text || index < others.length - 1) && "rounded-br-md",
+            isWaiting && "opacity-60",
+          )}
           file={file}
           key={file.url}
         />
@@ -41,17 +69,18 @@ export function UserMessage({ message }: Readonly<{ message: Message }>) {
       {text ? (
         <div
           className={cn(
-            "max-w-[80%] min-w-0 rounded-2xl bg-primary p-3 text-primary-foreground",
+            "max-w-[80%] min-w-0 rounded-2xl p-3",
+            isWaiting
+              ? "border border-dashed border-muted-foreground/50 text-muted-foreground"
+              : "bg-primary text-primary-foreground",
+            isEditing && "border-ring text-foreground",
             files.length > 0 && "rounded-tr-md",
           )}
         >
           <FoldedText>{text}</FoldedText>
         </div>
       ) : null}
-      <div className="flex items-center gap-1 pe-1 opacity-0 transition-opacity duration-200 group-hover/sent:opacity-100 focus-within:opacity-100 motion-reduce:transition-none pointer-coarse:opacity-100">
-        <MessageTime date={message.createdAt} />
-        {text ? <CopyButton text={text} /> : null}
-      </div>
+      <div className="flex items-center gap-1 pe-1">{children}</div>
     </div>
   );
 }

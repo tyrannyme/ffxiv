@@ -1,179 +1,64 @@
-import {
-  CircleHelpIcon,
-  FoldVerticalIcon,
-  MessageSquarePlusIcon,
-  SparklesIcon,
-} from "lucide-react";
-import type { RefObject } from "react";
+import { CircleHelpIcon, FoldVerticalIcon, MessageSquarePlusIcon } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import {
-  PromptInputCommand,
-  PromptInputCommandEmpty,
-  PromptInputCommandGroup,
-  PromptInputCommandItem,
-  PromptInputCommandList,
-} from "@/components/ai-elements/prompt-input";
+import { Command, CommandGroup, CommandItem, CommandList } from "@/components/ui/command";
 
-export type AgentSkillOption = {
-  description: string;
-  name: string;
-};
-
-export type ComposerCommandId = "help" | "new" | "compact";
-
-type ComposerCommand = {
-  description: string;
-  icon: typeof CircleHelpIcon;
-  id: ComposerCommandId;
-  label: string;
-};
-
-const COMMANDS: readonly ComposerCommand[] = [
-  {
-    description: "Start a new conversation",
-    icon: MessageSquarePlusIcon,
-    id: "new",
-    label: "New conversation",
-  },
+const COMMANDS = [
+  { description: "Start a new conversation", icon: MessageSquarePlusIcon, id: "new" },
   {
     description: "Sum up a long conversation so that it can go on",
     icon: FoldVerticalIcon,
     id: "compact",
-    label: "Sum up",
   },
-  {
-    description: "Show the available composer commands",
-    icon: CircleHelpIcon,
-    id: "help",
-    label: "Command help",
-  },
+  { description: "Show the available composer commands", icon: CircleHelpIcon, id: "help" },
 ] as const;
 
-type ActiveSuggestion =
-  | { kind: "command"; query: string; signature: string; start: number }
-  | { kind: "skill"; query: string; signature: string; start: number };
+export type ComposerCommandId = (typeof COMMANDS)[number]["id"];
 
-type SuggestionItem =
-  | { command: ComposerCommand; id: string; kind: "command" }
-  | { id: string; kind: "skill"; skill: AgentSkillOption };
-
-export function getComposerSuggestion(value: string, caret: number): ActiveSuggestion | undefined {
-  const beforeCaret = value.slice(0, caret);
-  const commandMatch = /^\/([^\s]*)$/u.exec(beforeCaret);
-  if (commandMatch) {
-    return {
-      kind: "command",
-      query: commandMatch[1]?.toLocaleLowerCase() ?? "",
-      signature: beforeCaret,
-      start: 0,
-    };
-  }
-
-  const skillMatch = /(?:^|\s)\$([\p{L}\p{N}_-]*)$/u.exec(beforeCaret);
-  if (!skillMatch) return undefined;
-  const token = skillMatch[0].trimStart();
-  return {
-    kind: "skill",
-    query: skillMatch[1]?.toLocaleLowerCase() ?? "",
-    signature: `${caret}:${token}`,
-    start: caret - token.length,
-  };
-}
-
+/** What a message that starts with a slash can do instead of being sent. */
 export function ComposerCommandMenu({
-  active,
-  dismissedSignature,
+  isFocused,
   onCommand,
-  onDismiss,
-  onValueChange,
-  skills,
-  textareaRef,
-  value,
+  text,
 }: Readonly<{
-  active: ActiveSuggestion | undefined;
-  dismissedSignature?: string;
-  onCommand: (command: ComposerCommandId) => void | Promise<void>;
-  onDismiss: (signature: string) => void;
-  onValueChange: (value: string, caret?: number) => void;
-  skills: readonly AgentSkillOption[];
-  textareaRef: RefObject<HTMLTextAreaElement | null>;
-  value: string;
+  isFocused: boolean;
+  onCommand: (command: ComposerCommandId) => void;
+  text: string;
 }>) {
-  const items = useMemo<SuggestionItem[]>(() => {
-    if (!active) return [];
-    if (active.kind === "command") {
-      return COMMANDS.filter((command) => command.id.startsWith(active.query)).map((command) => ({
-        command,
-        id: `command:${command.id}`,
-        kind: "command",
-      }));
-    }
+  const [dismissed, setDismissed] = useState<string>();
+  const [selected, setSelected] = useState<string>();
+  const commands = useMemo(() => {
+    const typed = /^\/(\S*)$/.exec(text)?.[1]?.toLowerCase();
+    return typed === undefined ? [] : COMMANDS.filter(({ id }) => id.startsWith(typed));
+  }, [text]);
+  const isOpen = isFocused && commands.length > 0 && dismissed !== text;
+  const index = Math.max(
+    0,
+    commands.findIndex(({ id }) => id === selected),
+  );
 
-    return skills
-      .filter(
-        (skill) =>
-          skill.name.toLocaleLowerCase().includes(active.query) ||
-          skill.description.toLocaleLowerCase().includes(active.query),
-      )
-      .map((skill) => ({ id: `skill:${skill.name}`, kind: "skill", skill }));
-  }, [active, skills]);
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  useEffect(() => setSelectedIndex(0), [active?.signature]);
-
-  const isOpen =
-    active !== undefined &&
-    active.signature !== dismissedSignature &&
-    (items.length > 0 || active.kind === "skill");
-  const selectedItem = items[Math.min(selectedIndex, Math.max(0, items.length - 1))];
-
-  const selectItem = useCallback(
-    (item: SuggestionItem | undefined) => {
-      if (!active || !item) return;
-      if (item.kind === "command") {
-        onValueChange("", 0);
-        void onCommand(item.command.id);
-        return;
-      }
-
-      const nextCaret = active.start + item.skill.name.length + 2;
-      onValueChange(
-        `${value.slice(0, active.start)}$${item.skill.name} ${value.slice(active.start + active.query.length + 1)}`,
-        nextCaret,
-      );
-      requestAnimationFrame(() => {
-        textareaRef.current?.focus();
-        textareaRef.current?.setSelectionRange(nextCaret, nextCaret);
-      });
+  const run = useCallback(
+    (command: ComposerCommandId | undefined) => {
+      if (command) onCommand(command);
     },
-    [active, onCommand, onValueChange, textareaRef, value],
+    [onCommand],
   );
 
   useEffect(() => {
-    if (!isOpen || items.length === 0) return undefined;
+    if (!isOpen) return undefined;
+    // Before the composer sees the key.
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.target !== textareaRef.current || event.isComposing) return;
-      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-        event.preventDefault();
-        const delta = event.key === "ArrowDown" ? 1 : -1;
-        setSelectedIndex((index) => (index + delta + items.length) % items.length);
-        return;
-      }
-      if (event.key === "Enter" || event.key === "Tab") {
-        event.preventDefault();
-        selectItem(selectedItem);
-        return;
-      }
-      if (event.key === "Escape" && active) {
-        event.preventDefault();
-        onDismiss(active.signature);
-      }
+      if (event.isComposing) return;
+      const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+      if (step) setSelected(commands.at((index + step) % commands.length)?.id);
+      else if (event.key === "Enter" || event.key === "Tab") run(commands[index]?.id);
+      else if (event.key === "Escape") setDismissed(text);
+      else return;
+      event.preventDefault();
     };
-
     window.addEventListener("keydown", handleKeyDown, { capture: true });
     return () => window.removeEventListener("keydown", handleKeyDown, { capture: true });
-  }, [active, isOpen, items.length, onDismiss, selectItem, selectedItem, textareaRef]);
+  }, [commands, index, isOpen, run, text]);
 
   if (!isOpen) return null;
 
@@ -182,58 +67,31 @@ export function ComposerCommandMenu({
       className="absolute inset-x-0 bottom-[calc(100%+0.5rem)] z-20"
       onPointerDown={(event) => event.preventDefault()}
     >
-      <PromptInputCommand
-        aria-label={active.kind === "command" ? "Composer commands" : "Available skills"}
+      <Command
+        aria-label="Commands"
         className="h-auto max-h-72 rounded-xl ring-1 ring-foreground/10 shadow-xl"
         shouldFilter={false}
-        value={selectedItem?.id}
+        value={commands[index]?.id}
       >
-        <PromptInputCommandList>
-          <PromptInputCommandEmpty>
-            {active.kind === "skill" ? "No matching skills." : "No matching commands."}
-          </PromptInputCommandEmpty>
-          <PromptInputCommandGroup heading={active.kind === "command" ? "Commands" : "Skills"}>
-            {items.map((item, index) => {
-              if (item.kind === "command") {
-                const Icon = item.command.icon;
-                return (
-                  <PromptInputCommandItem
-                    key={item.id}
-                    onMouseEnter={() => setSelectedIndex(index)}
-                    onSelect={() => selectItem(item)}
-                    value={item.id}
-                  >
-                    <Icon aria-hidden="true" />
-                    <span className="flex min-w-0 flex-col">
-                      <span>/{item.command.id}</span>
-                      <span className="truncate text-xs text-muted-foreground">
-                        {item.command.description}
-                      </span>
-                    </span>
-                  </PromptInputCommandItem>
-                );
-              }
-
-              return (
-                <PromptInputCommandItem
-                  key={item.id}
-                  onMouseEnter={() => setSelectedIndex(index)}
-                  onSelect={() => selectItem(item)}
-                  value={item.id}
-                >
-                  <SparklesIcon aria-hidden="true" />
-                  <span className="flex min-w-0 flex-col">
-                    <span translate="no">${item.skill.name}</span>
-                    <span className="truncate text-xs text-muted-foreground">
-                      {item.skill.description}
-                    </span>
-                  </span>
-                </PromptInputCommandItem>
-              );
-            })}
-          </PromptInputCommandGroup>
-        </PromptInputCommandList>
-      </PromptInputCommand>
+        <CommandList>
+          <CommandGroup heading="Commands">
+            {commands.map(({ description, icon: Icon, id }) => (
+              <CommandItem
+                key={id}
+                onMouseMove={() => setSelected(id)}
+                onSelect={() => run(id)}
+                value={id}
+              >
+                <Icon aria-hidden="true" />
+                <span className="flex min-w-0 flex-col">
+                  <span>/{id}</span>
+                  <span className="truncate text-xs text-muted-foreground">{description}</span>
+                </span>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        </CommandList>
+      </Command>
     </div>
   );
 }

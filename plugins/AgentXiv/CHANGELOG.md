@@ -15,7 +15,11 @@
 - Answers are short, and quick when no search is needed.
 - Answers arrive in finished pieces instead of letter by letter, below one line that says what it is doing.
 - Pictures you send show in the chat as pictures. Press one to see it in full size.
-- Enter while it answers changes its course. Ctrl+Enter asks your question after the answer.
+- Your message shows the moment you send it. If it can't be sent, you get it back.
+- Enter while it answers changes its course. Ctrl+Enter asks your question after the answer. A question that waits can be changed, removed or sent now, and Stop holds it back.
+- What you wrote but didn't send is still there when you come back to the chat, and a chat opens where you left it.
+- Paste or drop files anywhere in the chat. "Add pictures or files" works again.
+- The up arrow brings back what you sent before.
 - It knows the time on your clock, and when the resets, Fashion Report, GATEs and the Jumbo Cactpot are.
 - Ask about the weather in any zone, gathering nodes that come and go, the next ocean fishing boats, and when a fish bites.
 - It sees what you have left today and this week, such as roulettes, custom deliveries and Wondrous Tails. So ask it what to do in the next half hour.

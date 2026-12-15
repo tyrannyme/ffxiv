@@ -70,8 +70,6 @@ export type Problem = {
   requestId?: string | null;
 };
 
-export type QueuedMessage = { id: string; text: string };
-
 export type Account = {
   signedIn: boolean;
   canUsePlan: boolean;
@@ -116,14 +114,15 @@ export type StreamEvent =
       type: "snapshot";
       chats: Chat[];
       messages: Message[] | null;
-      queue: QueuedMessage[] | null;
+      /** What the player wants to ask after the answer. */
+      queue: Message[] | null;
     }
   | { type: "chat"; chat: Chat }
   | { type: "chat-removed"; id: string }
   | { type: "message"; message: Message }
   | { type: "message-removed"; id: string }
   | { type: "delta"; id: string; part: number; delta: string }
-  | { type: "queue"; queue: QueuedMessage[] }
+  | { type: "queue"; queue: Message[] }
   | { type: "account" };
 
 /** A request the plugin refused. `problem` is set when ChatGPT was the reason. */

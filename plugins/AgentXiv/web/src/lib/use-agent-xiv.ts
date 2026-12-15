@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useState } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useState } from "react";
 
 import {
   api,
@@ -8,7 +8,6 @@ import {
   type Message,
   type Model,
   type Problem,
-  type QueuedMessage,
   type StreamEvent,
 } from "./api";
 
@@ -20,12 +19,22 @@ type Live = {
   chatId?: string;
   loaded: boolean;
   messages: Message[];
-  queue: QueuedMessage[];
+  queue: Message[];
 };
 
 type Action = StreamEvent | { type: "open"; chatId: string } | { type: "disconnected" };
 
 const initialLive: Live = { connected: true, loaded: false, messages: [], queue: [] };
+
+/** The chats that were open since the page was, so that going back to one is instant. */
+const visited = new Map<string, Pick<Live, "messages" | "queue">>();
+const MAX_VISITED = 20;
+
+function openChat(live: Live, chatId: string): Live {
+  if (live.chatId === chatId) return live;
+  const { messages = [], queue = [] } = visited.get(chatId) ?? {};
+  return { ...live, chatId, loaded: visited.has(chatId), messages, queue };
+}
 
 const RETRY_MS = 15_000;
 const signedOut: Account = { canUsePlan: false, email: null, signedIn: false };
@@ -33,9 +42,7 @@ const signedOut: Account = { canUsePlan: false, email: null, signedIn: false };
 function applyEvent(live: Live, event: Action): Live {
   switch (event.type) {
     case "open":
-      return live.chatId === event.chatId
-        ? live
-        : { ...live, chatId: event.chatId, loaded: false, messages: [], queue: [] };
+      return openChat(live, event.chatId);
     case "disconnected":
       return { ...live, connected: false };
     case "snapshot":
@@ -91,6 +98,15 @@ async function refreshInterface() {
 /** Follows the plugin: the list of chats, one chat's messages, and who is signed in. */
 export function useAgentXiv(chatId: string) {
   const [live, dispatch] = useReducer(applyEvent, initialLive);
+  // The chat of this very render, before the plugin has sent anything about it.
+  const shown = useMemo(() => openChat(live, chatId), [live, chatId]);
+  useEffect(() => {
+    if (!live.loaded || !live.chatId) return;
+    visited.delete(live.chatId);
+    visited.set(live.chatId, { messages: live.messages, queue: live.queue });
+    const [oldest] = visited.keys();
+    if (visited.size > MAX_VISITED && oldest) visited.delete(oldest);
+  }, [live]);
   const [account, setAccount] = useState<Account>();
   const [models, setModels] = useState<Model[]>([]);
 
@@ -155,5 +171,5 @@ export function useAgentXiv(chatId: string) {
     };
   }, [chatId, refreshAccount]);
 
-  return { ...live, account, models, modelsProblem };
+  return { ...shown, account, models, modelsProblem };
 }

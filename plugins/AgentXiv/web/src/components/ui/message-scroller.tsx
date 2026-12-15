@@ -71,7 +71,7 @@ function MessageScrollerItem({
       data-slot="message-scroller-item"
       scrollAnchor={scrollAnchor}
       className={cn(
-        "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [content-visibility:auto]",
+        "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [content-visibility:auto] in-data-restoring:[content-visibility:visible]",
         className,
       )}
       {...props}
@@ -85,7 +85,7 @@ function MessageScrollerButton({
   children,
   render,
   variant = "secondary",
-  size = "icon-sm",
+  size = "xs",
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Button> &
   Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
@@ -101,15 +101,15 @@ function MessageScrollerButton({
         "absolute inset-s-1/2 -translate-x-1/2 border-border bg-popover text-foreground shadow-md transition-[opacity,visibility] delay-150 duration-0 hover:bg-muted data-[active=false]:invisible data-[active=false]:opacity-0 data-[active=false]:delay-0 data-[direction=end]:bottom-1 data-[direction=start]:top-4 rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
         className,
       )}
+      // The composer keeps the keyboard.
+      onPointerDown={(event) => event.preventDefault()}
       render={render ?? <Button variant={variant} size={size} />}
       {...props}
     >
       {children ?? (
         <>
           <ArrowDownIcon />
-          <span className="sr-only">
-            {direction === "end" ? "Scroll to end" : "Scroll to start"}
-          </span>
+          {direction === "end" ? "Scroll to end" : "Scroll to start"}
         </>
       )}
     </MessageScrollerPrimitive.Button>

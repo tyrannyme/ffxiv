@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { finishedLength } from "./finished-text";
+import { finishedLength, removeLooseMark } from "./finished-text";
 
 const shown = (text: string, paused = false) => text.slice(0, finishedLength(text, paused));
 
@@ -52,4 +52,11 @@ void test("what is shown never shrinks while the answer grows", () => {
     assert.ok(next >= before, answer.slice(0, length));
     before = next;
   }
+});
+
+void test("drops the mark of a list item that never came", () => {
+  assert.equal(removeLooseMark("Buy these:\n\n- Iron\n- "), "Buy these:\n\n- Iron");
+  assert.equal(removeLooseMark("1. Go\n2."), "1. Go");
+  assert.equal(removeLooseMark("It costs 2."), "It costs 2.");
+  assert.equal(removeLooseMark("- Iron"), "- Iron");
 });

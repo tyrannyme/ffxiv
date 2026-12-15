@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import type { PromptInputMessage } from "@/components/ai-elements/prompt-input";
 import { Marker, MarkerContent } from "@/components/ui/marker";
 import {
   MessageScroller,
@@ -19,19 +18,23 @@ import {
   type Message,
   type Model,
   type Problem,
-  type QueuedMessage,
 } from "@/lib/api";
 import { readClock } from "@/lib/clock";
+import { readForSending } from "@/lib/draft-files";
 import { SignInCard } from "./account";
 import {
-  AgentChatComposer,
   AgentChatGreeting,
   AgentChatHeader,
   AgentChatIdeas,
   AgentChatProblem,
 } from "./agent-chat-ui";
 import { AgentMessage } from "./agent-message";
+import { Composer } from "./composer";
 import type { ComposerCommandId } from "./composer-command-menu";
+import { QueuedMessages } from "./queued-messages";
+import { hasPlace, ScrollMemory } from "./scroll-memory";
+import { endEdit, findEdit, readMessage, rescueEdit, startEdit } from "./use-draft";
+import { type Outgoing, useSending } from "./use-sending";
 
 const showError = (error: unknown) =>
   void toast.error(error instanceof Error ? error.message : "That didn’t work. Try again.");
@@ -40,6 +43,7 @@ export function AgentChat({
   account,
   chatId,
   choice,
+  draftKey,
   loaded,
   messages,
   models,
@@ -57,6 +61,8 @@ export function AgentChat({
   chatId: string;
   /** What the player chose. Empty when they left it to us. */
   choice: AgentSettings;
+  /** Where the unsent message is kept. */
+  draftKey: string;
   loaded: boolean;
   messages: readonly Message[];
   models: readonly Model[];
@@ -66,7 +72,7 @@ export function AgentChat({
   onOpenThreads: () => void;
   onSent: () => void;
   onSettingsChange: (settings: AgentSettings) => void;
-  queue: readonly QueuedMessage[];
+  queue: readonly Message[];
   /** What answers: the choice, or the default. */
   settings: AgentSettings;
   /** The list of chats is beside this one, with the title in it. */
@@ -77,11 +83,93 @@ export function AgentChat({
   const path = `/api/chats/${chatId}`;
   const last = messages.at(-1);
   const isBusy = last?.state === "running";
-  const isEmpty = messages.length === 0;
   const canChat = account === undefined || (account.signedIn && account.canUsePlan);
 
   const composerRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const [isRestoring, setIsRestoring] = useState(() => hasPlace(chatId));
+  const endRestoring = useCallback(() => setIsRestoring(false), []);
   const sentFrom = useRef<number>(undefined);
+
+  const deliver = useCallback(
+    async ({ files, id, text }: Outgoing, waits: boolean) => {
+      await api("POST", `${path}/messages`, {
+        clock: readClock(),
+        files: await Promise.all(files.map(readForSending)),
+        id,
+        model: choice.model,
+        reasoning: choice.reasoning,
+        // Ahead of what waits, and into the answer that is being written.
+        steer: !waits,
+        text,
+      });
+      onSent();
+    },
+    [choice.model, choice.reasoning, onSent, path],
+  );
+  const { send: sendMessage, shown, waiting } = useSending({ deliver, messages, queue });
+  const isEmpty = shown.length === 0 && waiting.length === 0;
+
+  const send = useCallback(
+    (message: Outgoing, waits: boolean) => {
+      sentFrom.current = composerRef.current?.getBoundingClientRect().top;
+      return sendMessage(message, waits);
+    },
+    [sendMessage],
+  );
+  const retry = useCallback(
+    () => void api("POST", `${path}/retry`, { clock: readClock() }).catch(showError),
+    [path],
+  );
+  const stop = useCallback(() => void api("POST", `${path}/stop`).catch(showError), [path]);
+  const sendText = useCallback(
+    (text: string) =>
+      void send({ files: [], id: crypto.randomUUID(), text }, false).catch(showError),
+    [send],
+  );
+
+  const [editing, setEditing] = useState(() => findEdit(chatId));
+  const endEditing = useCallback(() => {
+    if (editing) endEdit(editing);
+    setEditing(undefined);
+  }, [editing]);
+  const wasSent = loaded && editing && !waiting.some((message) => message.id === editing.id);
+  useLayoutEffect(() => {
+    if (!wasSent) return;
+    const rescued = rescueEdit(editing, draftKey);
+    setEditing(undefined);
+    if (rescued?.isKept) toast("That message was sent before you saved it. Your change is here.");
+    else if (rescued)
+      toast("That message was sent before you saved your change.", {
+        action: {
+          label: "Copy change",
+          onClick: () => void navigator.clipboard.writeText(rescued.text),
+        },
+        duration: Number.POSITIVE_INFINITY,
+      });
+  }, [draftKey, editing, wasSent]);
+  const sendNow = useCallback(
+    (message: Message) =>
+      void send({ ...readMessage(message), id: message.id }, false).catch(showError),
+    [send],
+  );
+  const removeWaiting = useCallback(
+    (id: string) => void api("DELETE", `${path}/queue/${id}`).catch(showError),
+    [path],
+  );
+  const firstWaiting = waiting[0];
+  const resume = useMemo(
+    () => (isBusy || !firstWaiting ? undefined : () => sendNow(firstWaiting)),
+    [firstWaiting, isBusy, sendNow],
+  );
+  const sent = useMemo(
+    () =>
+      shown
+        .filter((message) => message.role === "user")
+        .map((message) => readMessage(message).text.trim())
+        .filter((text, index, all) => text !== "" && text !== all[index - 1]),
+    [shown],
+  );
 
   // The first message brings the composer from the middle of the page to its end.
   useLayoutEffect(() => {
@@ -96,43 +184,6 @@ export function AgentChat({
     );
   }, [isEmpty]);
 
-  const send = useCallback(
-    async (message: PromptInputMessage, steer: boolean) => {
-      sentFrom.current = composerRef.current?.getBoundingClientRect().top;
-      if (!settings.model) throw new Error("ChatGPT isn’t ready yet. Try again in a moment.");
-      await api("POST", `${path}/messages`, {
-        ...message,
-        clock: readClock(),
-        model: choice.model,
-        reasoning: choice.reasoning,
-        steer,
-      });
-      onSent();
-    },
-    [choice.model, choice.reasoning, onSent, path, settings.model],
-  );
-  const retry = useCallback(
-    () => void api("POST", `${path}/retry`, { clock: readClock() }).catch(showError),
-    [path],
-  );
-  const stop = useCallback(() => void api("POST", `${path}/stop`).catch(showError), [path]);
-  const removeQueued = useCallback(
-    (id: string) => void api("DELETE", `${path}/queue/${id}`).catch(showError),
-    [path],
-  );
-  const submit = useCallback(
-    (message: PromptInputMessage, steer: boolean) =>
-      send(message, steer).catch((error: unknown) => {
-        showError(error);
-        // Puts the text back in the composer.
-        throw error;
-      }),
-    [send],
-  );
-  const sendSuggestion = useCallback(
-    (text: string) => void send({ files: [], text }, false).catch(showError),
-    [send],
-  );
   const runCommand = useCallback(
     (command: ComposerCommandId) => {
       if (command === "new") onCreateThread();
@@ -163,23 +214,23 @@ export function AgentChat({
         <AgentChatGreeting />
       ) : (
         <MessageScrollerProvider
-          autoScroll
-          defaultScrollPosition="last-anchor"
+          autoScroll={!isRestoring}
+          defaultScrollPosition={hasPlace(chatId) ? "start" : "end"}
           scrollPreviousItemPeek={64}
         >
-          <ScrollToSent messages={messages} />
+          <ScrollToSent messages={shown} />
           <MessageScroller className="min-h-0 flex-1">
-            <MessageScrollerViewport>
+            <MessageScrollerViewport ref={viewportRef}>
               <MessageScrollerContent
                 aria-busy={isBusy}
                 className="mx-auto w-full max-w-[46rem] px-4 pt-8 pb-6 sm:px-6"
               >
-                {messages.map((message) => (
+                {shown.map((message) => (
                   <MessageScrollerItem
                     key={message.id}
                     messageId={message.id}
                     // Only a chat's first answer fills the page downwards. Later ones are followed to the end.
-                    scrollAnchor={message === messages[0]}
+                    scrollAnchor={message === shown[0]}
                   >
                     {message.state !== "failed" || message.parts.length > 0 ? (
                       <AgentMessage
@@ -187,7 +238,7 @@ export function AgentChat({
                         message={message}
                         onAnswer={
                           canChat && message === last && message.state === "done"
-                            ? sendSuggestion
+                            ? sendText
                             : undefined
                         }
                         onRegenerate={retry}
@@ -203,10 +254,22 @@ export function AgentChat({
                     ) : null}
                   </MessageScrollerItem>
                 ))}
+                <QueuedMessages
+                  editing={editing?.id}
+                  messages={waiting}
+                  onCancelEdit={endEditing}
+                  onEdit={(message) => {
+                    startEdit(chatId, message);
+                    setEditing(message);
+                  }}
+                  onRemove={removeWaiting}
+                  onSendNow={sendNow}
+                />
               </MessageScrollerContent>
             </MessageScrollerViewport>
             <MessageScrollerButton />
           </MessageScroller>
+          <ScrollMemory chatId={chatId} onDone={endRestoring} viewportRef={viewportRef} />
         </MessageScrollerProvider>
       )}
 
@@ -218,22 +281,26 @@ export function AgentChat({
       {account && !canChat ? (
         <SignInCard account={account} />
       ) : (
-        <AgentChatComposer
+        <Composer
+          draftKey={draftKey}
+          editing={editing}
           isBusy={isBusy}
+          key={editing?.id ?? "draft"}
           models={models}
           onCommand={runCommand}
-          onRemoveQueued={removeQueued}
+          onEdited={endEditing}
+          onResume={resume}
+          onSend={send}
           onSettingsChange={onSettingsChange}
           onStop={stop}
-          onSubmit={submit}
-          queue={queue}
           ref={composerRef}
+          sent={sent}
           settings={settings}
           usage={last?.summary ? undefined : messages.findLast((message) => message.usage)?.usage}
         />
       )}
       {loaded && isEmpty ? (
-        <AgentChatIdeas onIdea={canChat && models.length > 0 ? sendSuggestion : undefined} />
+        <AgentChatIdeas onIdea={canChat && models.length > 0 ? sendText : undefined} />
       ) : null}
     </main>
   );

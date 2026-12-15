@@ -53,6 +53,10 @@ export function finishedLength(text: string, paused = false): number {
   return finished;
 }
 
+/** An answer that was stopped can end in the mark of a list item that never came. */
+export const removeLooseMark = (text: string) =>
+  text.replace(/(^|\n)[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]*$/u, "");
+
 /** Between two pieces, so that the eye has time to land. */
 const GAP_MS = 400;
 /** The model has paused, or is looking something up. */
@@ -79,5 +83,5 @@ export function useFinishedText(text: string, isComplete: boolean): string {
     return () => window.clearTimeout(timeout);
   }, [isComplete, length, text]);
 
-  return isComplete ? text : text.slice(0, length);
+  return isComplete ? removeLooseMark(text) : text.slice(0, length);
 }

@@ -28,6 +28,7 @@ import { AccountMenu, PlanNotice, Settings } from "./account";
 import { AgentChat } from "./agent-chat";
 import { loadSettings, saveSettings } from "./new-chat";
 import { ThreadPanel, threadHref } from "./thread-panel";
+import { forgetDraft } from "./use-draft";
 
 const PANEL_KEY = "agent-xiv:chats";
 
@@ -39,7 +40,7 @@ export function Workspace({ search }: Readonly<{ search: URLSearchParams }>) {
   const [draftId, setDraftId] = useState(() => crypto.randomUUID());
   const requestedId = search.get("thread");
   const chatId = requestedId ?? draftId;
-  const { account, chats, connected, loaded, messages, models, modelsProblem, queue, ...live } =
+  const { account, chats, connected, loaded, messages, models, modelsProblem, queue } =
     useAgentXiv(chatId);
 
   const [newSettings, setNewSettings] = useState(loadSettings);
@@ -86,6 +87,7 @@ export function Workspace({ search }: Readonly<{ search: URLSearchParams }>) {
     setThreadToDelete(undefined);
     api("DELETE", `/api/chats/${deleted.id}`)
       .then(() => {
+        forgetDraft(deleted.id);
         if (deleted.id === chatId) createConversation();
         return undefined;
       })
@@ -172,8 +174,9 @@ export function Workspace({ search }: Readonly<{ search: URLSearchParams }>) {
             account={account}
             chatId={chatId}
             choice={choice}
+            draftKey={requestedId ?? "new"}
             key={chatId}
-            loaded={loaded && live.chatId === chatId}
+            loaded={loaded}
             messages={messages}
             models={models}
             modelsProblem={modelsProblem}

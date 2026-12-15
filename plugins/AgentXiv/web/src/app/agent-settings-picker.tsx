@@ -1,7 +1,6 @@
 import { ChevronDownIcon } from "lucide-react";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 
-import { PromptInputButton } from "@/components/ai-elements/prompt-input";
 import { OpenAiProviderIcon } from "@/components/provider-icons";
 import {
   Command,
@@ -12,6 +11,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
@@ -102,11 +102,18 @@ export const AgentSettingsPicker = memo(function AgentSettingsPicker({
       >
         <PopoverTrigger
           render={
-            <PromptInputButton aria-label="Choose model" disabled={disabled} size="sm">
+            <Button
+              aria-label="Choose model"
+              className="px-2 text-muted-foreground"
+              disabled={disabled}
+              size="sm"
+              type="button"
+              variant="ghost"
+            >
               <OpenAiProviderIcon data-icon="inline-start" />
               <span className="max-w-32 truncate">{selected?.name ?? "Model"}</span>
               <ChevronDownIcon aria-hidden="true" data-icon="inline-end" />
-            </PromptInputButton>
+            </Button>
           }
         />
         <PopoverContent
@@ -174,7 +181,7 @@ export const AgentSettingsPicker = memo(function AgentSettingsPicker({
       >
         <SelectTrigger
           aria-label="Reasoning effort"
-          className="border-none! bg-transparent px-2 shadow-none! ring-0! hover:bg-muted dark:bg-transparent dark:hover:bg-muted/50"
+          className="border-none! bg-transparent px-2 text-muted-foreground shadow-none! ring-0! hover:bg-muted hover:text-foreground dark:bg-transparent dark:hover:bg-muted/50"
           size="sm"
         >
           <SelectValue>
