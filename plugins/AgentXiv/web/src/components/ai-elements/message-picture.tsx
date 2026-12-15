@@ -29,9 +29,11 @@ export function MessagePicture({
       alt={alt ?? ""}
       className={cn(
         isIcon
-          ? "my-1 mr-2 inline-block size-10 rounded-md align-middle"
+          ? "my-1 mr-2 inline-block size-10 rounded-md bg-muted align-middle"
           : "my-3 block max-h-96 max-w-full rounded-lg",
-        loaded !== address && "hidden",
+        // An icon's place is known before it is there, so the text beside it doesn't jump.
+        loaded !== address && !isIcon && "hidden",
+        loaded === address && "bg-transparent",
       )}
       onError={() => setFailed(address)}
       onLoad={() => setLoaded(address)}

@@ -1,5 +1,4 @@
 import {
-  BrainIcon,
   CopyIcon,
   ExternalLinkIcon,
   PencilIcon,
@@ -10,11 +9,10 @@ import {
   Trash2Icon,
   XIcon,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { type ReactNode, type Ref, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
-import { OpenAiProviderIcon } from "@/components/provider-icons";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   ContextMenu,
   ContextMenuContent,
@@ -24,48 +22,47 @@ import {
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from "@/components/ui/input-group";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
 import { api, type Chat, REASONING_LABELS } from "@/lib/api";
 import { navigate, useSearch } from "@/lib/router";
-import { APP_NAME } from "@/lib/app-name";
-import { cn } from "@/lib/utils";
 import { getThreadIcon } from "@/lib/thread-icons";
-import { CharacterCard } from "./character-card";
+import { cn } from "@/lib/utils";
+import { GamePicture } from "@/raid/game-picture";
+import { RAID_ICON } from "@/raid/raid-mode";
+import { CharacterPortrait } from "./character-card";
 
 const NOBODY: readonly string[] = [];
 
 export const threadHref = (threadId: string) => `/?thread=${threadId}`;
 
-export function ThreadPanel({
-  activeThreadId,
-  onCreateThread,
-  onDeleteThread,
-  onNavigate,
-  onRenameThread,
-  onToggleThreadPin,
-  threads,
-}: Readonly<{
-  activeThreadId: string;
-  onCreateThread: () => void;
+type ThreadActions = Readonly<{
   onDeleteThread: (thread: Chat) => void;
   onNavigate: () => void;
-  onRenameThread: (thread: Chat) => void;
+  onRenameThread: (thread: Chat, title: string) => void;
   onToggleThreadPin: (thread: Chat) => void;
-  threads: readonly Chat[];
-}>) {
+}>;
+
+/** The player's character on top of their chats, like a friend at their side. */
+export function ThreadPanel({
+  account,
+  activeThreadId,
+  onCreateThread,
+  searchRef,
+  threads,
+  ...actions
+}: ThreadActions &
+  Readonly<{
+    account: ReactNode;
+    activeThreadId: string;
+    onCreateThread: () => void;
+    searchRef?: Ref<HTMLInputElement>;
+    threads: readonly Chat[];
+  }>) {
   const [now, setNow] = useState(() => Date.now());
   const search = useSearch();
   const query = search.get("search") ?? "";
   const mentions = useMentions(query);
-  const filteredThreads = useMemo(() => {
+  const found = useMemo(() => {
     const normalized = normalizeSearch(query);
     return normalized
       ? threads.filter(
@@ -74,13 +71,8 @@ export function ThreadPanel({
         )
       : threads;
   }, [mentions, query, threads]);
-  const { pinnedThreads, recentThreads } = useMemo(
-    () => ({
-      pinnedThreads: filteredThreads.filter((thread) => thread.pinned),
-      recentThreads: filteredThreads.filter((thread) => !thread.pinned),
-    }),
-    [filteredThreads],
-  );
+  const pinned = found.filter((thread) => thread.pinned);
+  const recent = found.filter((thread) => !thread.pinned);
 
   const updateQuery = (nextQuery: string) => {
     const params = new URLSearchParams(search);
@@ -94,111 +86,94 @@ export function ThreadPanel({
     return () => window.clearInterval(interval);
   }, []);
 
-  return (
-    <div className="flex min-h-0 w-full flex-1 flex-col">
-      <Button
-        aria-label="Start a new conversation"
-        className="relative isolate h-12 w-full overflow-hidden rounded-none border-x-0 border-t-0 border-b-border px-4 hover:bg-sidebar-accent hover:text-brand-highlight"
-        onClick={onCreateThread}
-        type="button"
-        variant="ghost"
-      >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full -skew-x-12 bg-linear-to-r from-transparent via-brand/20 to-transparent opacity-0 transition-[translate,opacity] duration-500 ease-out group-hover/button:translate-x-[400%] group-hover/button:opacity-100 motion-reduce:hidden"
+  const list = (shown: readonly Chat[]) => (
+    <ul className="flex flex-col gap-px">
+      {shown.map((thread) => (
+        <ThreadListItem
+          active={thread.id === activeThreadId}
+          key={thread.id}
+          now={now}
+          thread={thread}
+          {...actions}
         />
-        <span className="relative flex min-w-0 items-center gap-2">
-          <img alt="" height={20} src="/favicon.png" width={20} />
-          <span className="truncate text-sm font-medium tracking-tight" translate="no">
-            {APP_NAME}
-          </span>
-        </span>
-        <PlusIcon aria-hidden="true" className="relative" data-icon="inline-end" />
+      ))}
+    </ul>
+  );
+
+  return (
+    <div className="flex min-h-0 w-full flex-1 flex-col gap-2.5 p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
+      <CharacterPortrait />
+
+      <Button
+        className="h-10 w-full shrink-0 justify-start px-3 text-base font-semibold"
+        onClick={onCreateThread}
+        title="New chat (Ctrl+Shift+O)"
+        type="button"
+      >
+        <PlusIcon aria-hidden="true" data-icon="inline-start" />
+        New chat
       </Button>
 
-      <div className="flex h-9 shrink-0 items-center px-3">
-        <h2 className="text-sm font-medium">Chats</h2>
-      </div>
+      <label className="group/search flex h-9 shrink-0 cursor-text items-center gap-2 rounded-lg px-2.5 text-muted-foreground focus-within:bg-sidebar-accent focus-within:text-foreground hover:bg-sidebar-accent">
+        <SearchIcon aria-hidden="true" className="size-4 shrink-0" />
+        <input
+          aria-label="Search your chats"
+          autoComplete="off"
+          className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+          name="conversation-search"
+          onChange={(event) => updateQuery(event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape") return;
+            updateQuery("");
+            event.currentTarget.blur();
+          }}
+          placeholder="Search your chats"
+          ref={searchRef}
+          type="search"
+          value={query}
+        />
+        {query ? (
+          <Button
+            aria-label="Clear the search"
+            className="-me-1.5"
+            onClick={() => updateQuery("")}
+            size="icon-xs"
+            type="button"
+            variant="ghost"
+          >
+            <XIcon aria-hidden="true" />
+          </Button>
+        ) : null}
+      </label>
 
-      <div className="shrink-0 px-2 pb-2">
-        <InputGroup>
-          <InputGroupAddon>
-            <SearchIcon aria-hidden="true" />
-          </InputGroupAddon>
-          <InputGroupInput
-            aria-label="Search conversations"
-            autoComplete="off"
-            name="conversation-search"
-            onChange={(event) => updateQuery(event.currentTarget.value)}
-            placeholder="Search conversations…"
-            type="search"
-            value={query}
-          />
-          {query ? (
-            <InputGroupAddon align="inline-end">
-              <InputGroupButton
-                aria-label="Clear conversation search"
-                onClick={() => updateQuery("")}
-                size="icon-xs"
-              >
-                <XIcon aria-hidden="true" />
-              </InputGroupButton>
-            </InputGroupAddon>
+      <ScrollArea className="-mx-1 min-h-0 flex-1 px-1">
+        <nav aria-label="Your chats" className="flex flex-col gap-2">
+          {found.length === 0 && query ? (
+            <p className="px-2.5 py-2 text-sm text-muted-foreground">No chat mentions that.</p>
           ) : null}
-        </InputGroup>
-      </div>
-
-      <ScrollArea className="min-h-0 flex-1 px-2 pb-2">
-        <nav aria-label="Conversations" className="flex flex-col gap-2">
-          {filteredThreads.length === 0 && query ? (
-            <Empty className="min-h-40 p-4">
-              <EmptyHeader>
-                <EmptyTitle>No conversations found</EmptyTitle>
-                <EmptyDescription>Try other words.</EmptyDescription>
-              </EmptyHeader>
-            </Empty>
-          ) : pinnedThreads.length > 0 ? (
-            <>
-              <ThreadGroup
-                activeThreadId={activeThreadId}
-                label="Pinned"
-                now={now}
-                onDeleteThread={onDeleteThread}
-                onNavigate={onNavigate}
-                onRenameThread={onRenameThread}
-                onToggleThreadPin={onToggleThreadPin}
-                threads={pinnedThreads}
-              />
-              {recentThreads.length > 0 ? (
-                <>
-                  <Separator className="mx-2 w-auto" />
-                  <ThreadGroup
-                    activeThreadId={activeThreadId}
-                    label="Recent"
-                    now={now}
-                    onDeleteThread={onDeleteThread}
-                    onNavigate={onNavigate}
-                    onRenameThread={onRenameThread}
-                    onToggleThreadPin={onToggleThreadPin}
-                    threads={recentThreads}
-                  />
-                </>
-              ) : null}
-            </>
-          ) : (
-            <ThreadList
-              activeThreadId={activeThreadId}
-              now={now}
-              onDeleteThread={onDeleteThread}
-              onNavigate={onNavigate}
-              onRenameThread={onRenameThread}
-              onToggleThreadPin={onToggleThreadPin}
-              threads={recentThreads}
-            />
-          )}
+          {pinned.length > 0 ? (
+            <section aria-label="Pinned chats">
+              <h3 className="px-2.5 pb-1 text-sm text-muted-foreground">Pinned</h3>
+              {list(pinned)}
+            </section>
+          ) : null}
+          {recent.length > 0 ? list(recent) : null}
         </nav>
       </ScrollArea>
-      <CharacterCard />
+
+      <div className="flex shrink-0 items-center gap-1.5">
+        <a
+          className={cn(
+            buttonVariants({ variant: "secondary" }),
+            "h-10 flex-1 justify-start gap-2.5 px-2.5 text-base font-semibold",
+          )}
+          href="/?mode=raid"
+        >
+          <GamePicture className="size-6" src={RAID_ICON} />
+          Raid Mode
+        </a>
+        {account}
+      </div>
     </div>
   );
 }
@@ -218,129 +193,79 @@ function useMentions(query: string) {
   return found.query === query ? found.ids : NOBODY;
 }
 
-type ThreadListProps = Readonly<{
-  activeThreadId: string;
-  now: number;
-  onDeleteThread: (thread: Chat) => void;
-  onNavigate: () => void;
-  onRenameThread: (thread: Chat) => void;
-  onToggleThreadPin: (thread: Chat) => void;
-  threads: readonly Chat[];
-}>;
-
-function ThreadGroup({ label, ...props }: ThreadListProps & Readonly<{ label: string }>) {
-  return (
-    <section aria-label={`${label} conversations`} className="flex flex-col gap-1">
-      <h3 className="flex h-7 items-center px-2 text-xs font-medium text-muted-foreground">
-        {label}
-      </h3>
-      <ThreadList {...props} />
-    </section>
-  );
-}
-
-function ThreadList({
-  activeThreadId,
+function ThreadListItem({
+  active,
   now,
   onDeleteThread,
   onNavigate,
   onRenameThread,
   onToggleThreadPin,
-  threads,
-}: ThreadListProps) {
-  return (
-    <ul className="flex flex-col gap-0.5">
-      {threads.map((thread) => (
-        <ThreadListItem
-          active={thread.id === activeThreadId}
-          href={threadHref(thread.id)}
-          key={thread.id}
-          onDelete={() => onDeleteThread(thread)}
-          onNavigate={() => {
-            navigate(threadHref(thread.id));
-            onNavigate();
-          }}
-          onRename={() => onRenameThread(thread)}
-          onTogglePin={() => onToggleThreadPin(thread)}
-          now={now}
-          thread={thread}
-        />
-      ))}
-    </ul>
-  );
-}
-
-function ThreadListItem({
-  active,
-  href,
-  onDelete,
-  onNavigate,
-  onRename,
-  onTogglePin,
-  now,
   thread,
-}: Readonly<{
-  active: boolean;
-  href: string;
-  onDelete: () => void;
-  onNavigate: () => void;
-  onRename: () => void;
-  onTogglePin: () => void;
-  now: number;
-  thread: Chat;
-}>) {
+}: ThreadActions & Readonly<{ active: boolean; now: number; thread: Chat }>) {
+  const [renaming, setRenaming] = useState(false);
+  const href = threadHref(thread.id);
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(new URL(href, window.location.href).href);
-      toast.success("Conversation link copied.");
+      toast.success("Link copied.");
     } catch {
-      toast.error("Couldn’t copy the conversation link.");
+      toast.error("Couldn’t copy the link.");
     }
   };
 
+  if (renaming) {
+    return (
+      <li>
+        <RenameField
+          onDone={(title) => {
+            setRenaming(false);
+            if (title && title !== thread.title) onRenameThread(thread, title);
+          }}
+          title={thread.title}
+        />
+      </li>
+    );
+  }
+
   return (
     <li
-      className="relative [contain-intrinsic-size:auto_36px] [content-visibility:auto]"
+      className="relative [contain-intrinsic-size:auto_38px] [content-visibility:auto]"
       data-slot="thread-item"
     >
       <ContextMenu>
         <ContextMenuTrigger className="group/thread relative block">
           <HoverCard>
             <HoverCardTrigger
-              delay={450}
+              delay={600}
               render={
                 <a
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex h-9 min-w-0 items-center gap-2 rounded-lg pr-9 pl-2 text-sm transition-colors hover:bg-sidebar-accent hover:transition-none focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:outline-none",
-                    active &&
-                      "bg-sidebar-accent text-sidebar-accent-foreground hover:transition-colors",
+                    "flex h-9 min-w-0 items-center gap-2.5 rounded-lg pr-10 pl-2.5 text-[0.95rem] outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:ring-inset",
+                    active && "bg-sidebar-accent font-semibold",
                   )}
                   href={href}
                   onClick={(event) => {
                     // Let the browser open it in a new tab or window when asked to.
                     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
                     event.preventDefault();
+                    navigate(href);
                     onNavigate();
                   }}
+                  onDoubleClick={() => setRenaming(true)}
+                  onKeyDown={(event) => {
+                    if (event.key === "F2") setRenaming(true);
+                  }}
                 >
-                  <img
-                    alt=""
-                    className="size-5 shrink-0 rounded-sm"
-                    height={20}
+                  <GamePicture
+                    className="size-6 shrink-0 rounded-sm object-contain"
+                    fallback={<span className="size-6 shrink-0 rounded-sm bg-muted" />}
                     src={getThreadIcon(thread.icon)}
-                    width={20}
                   />
-                  <span className="thread-title-marquee min-w-0 flex-1">
-                    <span className="thread-title-marquee-content">{thread.title}</span>
-                  </span>
-                  {thread.pinned ? (
-                    <PinIcon aria-hidden="true" className="size-3 shrink-0 text-muted-foreground" />
-                  ) : null}
+                  <span className="min-w-0 flex-1 truncate">{thread.title}</span>
                   <time
-                    className="absolute top-1/2 right-2 hidden -translate-y-1/2 text-xs text-muted-foreground tabular-nums transition-opacity md:block md:group-hover/thread:opacity-0 md:group-hover/thread:transition-none md:group-focus-within/thread:opacity-0 md:group-focus-within/thread:transition-none"
+                    className="absolute top-1/2 right-2.5 hidden -translate-y-1/2 text-xs font-normal text-muted-foreground tabular-nums md:block md:group-focus-within/thread:opacity-0 md:group-hover/thread:opacity-0"
                     dateTime={thread.updatedAt}
-                    title={formatFullDate(thread.updatedAt)}
                   >
                     {formatRelativeTime(thread.updatedAt, now)}
                   </time>
@@ -351,8 +276,8 @@ function ThreadListItem({
           </HoverCard>
           <Button
             aria-label={`Delete ${thread.title}`}
-            className="absolute inset-y-0 right-1 my-auto opacity-70 transition-opacity md:opacity-0 md:group-hover/thread:opacity-100 md:group-hover/thread:transition-none md:focus-visible:opacity-100 md:group-focus-within/thread:opacity-100 md:group-focus-within/thread:transition-none"
-            onClick={onDelete}
+            className="absolute inset-y-0 right-1 my-auto opacity-70 hover:bg-background md:opacity-0 md:group-focus-within/thread:opacity-100 md:group-hover/thread:opacity-100 md:focus-visible:opacity-100"
+            onClick={() => onDeleteThread(thread)}
             size="icon-sm"
             variant="ghost"
           >
@@ -361,33 +286,60 @@ function ThreadListItem({
         </ContextMenuTrigger>
         <ContextMenuContent className="w-52">
           <ContextMenuGroup>
-            <ContextMenuItem onClick={onRename}>
+            <ContextMenuItem onClick={() => setRenaming(true)}>
               <PencilIcon aria-hidden="true" />
-              Rename…
+              Rename
             </ContextMenuItem>
-            <ContextMenuItem onClick={onTogglePin}>
+            <ContextMenuItem onClick={() => onToggleThreadPin(thread)}>
               {thread.pinned ? <PinOffIcon aria-hidden="true" /> : <PinIcon aria-hidden="true" />}
-              {thread.pinned ? "Unpin conversation" : "Pin conversation"}
+              {thread.pinned ? "Unpin" : "Pin to the top"}
             </ContextMenuItem>
             <ContextMenuItem render={<a href={href} target="_blank" />}>
               <ExternalLinkIcon aria-hidden="true" />
-              Open in new tab
+              Open in a new tab
             </ContextMenuItem>
             <ContextMenuItem onClick={() => void copyLink()}>
               <CopyIcon aria-hidden="true" />
-              Copy conversation link
+              Copy link
             </ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
-            <ContextMenuItem onClick={onDelete} variant="destructive">
+            <ContextMenuItem onClick={() => onDeleteThread(thread)} variant="destructive">
               <Trash2Icon aria-hidden="true" />
-              Delete conversation
+              Delete…
             </ContextMenuItem>
           </ContextMenuGroup>
         </ContextMenuContent>
       </ContextMenu>
     </li>
+  );
+}
+
+const selectText = (input: HTMLInputElement | null) => input?.select();
+
+/** Takes the title's place. Enter and clicking elsewhere save it, Escape doesn't. */
+function RenameField({
+  onDone,
+  title,
+}: Readonly<{ onDone: (title?: string) => void; title: string }>) {
+  const [value, setValue] = useState(title);
+  return (
+    <input
+      aria-label="Name of the chat"
+      autoComplete="off"
+      ref={selectText}
+      className="h-9 w-full rounded-lg bg-background px-2.5 text-[0.95rem] ring-2 ring-sidebar-ring outline-none ring-inset"
+      maxLength={120}
+      onBlur={() => onDone(value.trim())}
+      onChange={(event) => setValue(event.currentTarget.value)}
+      onKeyDown={(event) => {
+        if (event.nativeEvent.isComposing) return;
+        if (event.key === "Enter") onDone(value.trim());
+        if (event.key === "Escape") onDone();
+      }}
+      value={value}
+    />
   );
 }
 
@@ -422,34 +374,18 @@ function formatRelativeTime(updatedAt: string, now: number) {
   return `${compactNumberFormatter.format(Math.floor(elapsed / year))}y`;
 }
 
-function formatFullDate(updatedAt: string) {
-  const timestamp = Date.parse(updatedAt);
-  return Number.isFinite(timestamp) ? fullDateFormatter.format(timestamp) : undefined;
-}
-
 function ThreadHoverPanel({ thread }: Readonly<{ thread: Chat }>) {
   return (
-    <HoverCardContent align="start" alignOffset={-2} className="w-60" side="right" sideOffset={6}>
-      <p className="break-words font-medium">{thread.title}</p>
-      <div className="mt-2 flex flex-col gap-1.5 text-xs text-muted-foreground">
-        <span className="flex items-center gap-2">
-          <img alt="" height={14} src="/favicon.png" width={14} />
-          <span translate="no">{APP_NAME}</span>
-        </span>
-        {thread.model ? (
-          <>
-            {" "}
-            <span className="flex items-center gap-2">
-              <OpenAiProviderIcon className="size-3.5" />
-              <span>{thread.model}</span>
-            </span>
-            <span className="flex items-center gap-2">
-              <BrainIcon aria-hidden="true" className="size-3.5" />
-              <span>{REASONING_LABELS[thread.reasoning]} reasoning</span>
-            </span>
-          </>
-        ) : null}
-      </div>
+    <HoverCardContent align="start" alignOffset={-2} className="w-64" side="right" sideOffset={8}>
+      <p className="font-semibold break-words">{thread.title}</p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        {fullDateFormatter.format(Date.parse(thread.updatedAt))}
+      </p>
+      {thread.model ? (
+        <p className="mt-1 text-sm text-muted-foreground">
+          {thread.model}, {REASONING_LABELS[thread.reasoning].toLowerCase()} reasoning
+        </p>
+      ) : null}
     </HoverCardContent>
   );
 }

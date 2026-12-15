@@ -8,7 +8,8 @@
 ## 0.2.0
 
 - Raid Mode: a guide for 298 duties that follows you from boss to boss.
-- Your character and their portrait are below your chats.
+- A new look. Your character stands on top of your chats, and the app takes the color of your role.
+- Chats have the game's own icons. Rename one with a double click, and find one with Ctrl+K.
 - Searching your chats also finds what was said in them.
 - Answers are short, and quick when no search is needed.
 - Answers arrive in finished pieces instead of letter by letter, below one line that says what it is doing.

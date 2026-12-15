@@ -1,5 +1,11 @@
-import { ExternalLinkIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from "react";
 
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -10,7 +16,12 @@ import { jobIcon } from "@/raid/helpers";
 type Character = {
   name: string;
   job: string | null;
+  jobName?: string | null;
+  jobIcon?: string | null;
+  /** Gives the interface its color. */
+  role?: string | null;
   level: number | null;
+  itemLevel?: number | null;
   world: string | null;
   companyTag: string | null;
   location: string | null;
@@ -38,9 +49,24 @@ function loadLast(): Character | undefined {
   }
 }
 
+type State = { character?: Character; inGame?: boolean };
+
+const CharacterContext = createContext<State>({});
 /** `inGame` is undefined until the game has answered. */
-function useCharacter() {
-  const [state, setState] = useState<{ character?: Character; inGame?: boolean }>(() => ({
+export const useCharacter = () => useContext(CharacterContext);
+
+/** Asks the game who the player is, and gives the interface the color of their role. */
+export function CharacterProvider({ children }: Readonly<{ children: ReactNode }>) {
+  const state = usePolledCharacter();
+  const role = state.character?.role;
+  useLayoutEffect(() => {
+    if (role) document.documentElement.dataset.role = role;
+  }, [role]);
+  return <CharacterContext value={state}>{children}</CharacterContext>;
+}
+
+function usePolledCharacter() {
+  const [state, setState] = useState<State>(() => ({
     character: loadLast(),
   }));
   useEffect(() => {
@@ -75,135 +101,116 @@ function useCharacter() {
   return state;
 }
 
-/**
- * The player's character, below the chats and below the duties. The Lodestone's portrait is the whole figure, which
- * is tiny here, so the card shows the face and shoulders of it.
- */
-export function CharacterCard({ compact = false }: Readonly<{ compact?: boolean }>) {
+/** The player's character, on top of the chats. The Lodestone's portrait is the whole figure, so this shows the top of it. */
+export function CharacterPortrait() {
   const { character, inGame } = useCharacter();
   if (!character) {
     return inGame === false ? (
-      <div className="shrink-0 border-t border-sidebar-border p-4 text-xs text-muted-foreground">
-        Your character shows here once you’re in the game.
-      </div>
+      <p className="rounded-xl bg-muted p-4 text-sm text-muted-foreground">
+        Your character stands here once you’re in the game.
+      </p>
     ) : null;
   }
 
-  const details = [[character.job, character.level].filter(Boolean).join(" "), character.world]
-    .filter(Boolean)
-    .join(" · ");
-  const card = (
-    <div
+  const isAway = inGame === false;
+  const job = [character.jobName ?? character.job, character.level].filter(Boolean).join(" ");
+  const place = [character.location, character.world].filter(Boolean).join(", ");
+  const hasPicture = Boolean(character.picture);
+  return (
+    <Profile
+      character={character}
       className={cn(
-        "rounded-lg px-2 py-2 text-left transition-colors",
-        compact
-          ? "grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-2"
-          : "flex flex-col gap-2.5",
-        character.page && "group-hover/profile:bg-sidebar-accent",
+        "group/me relative isolate block shrink-0 overflow-hidden rounded-xl bg-primary text-white",
+        hasPicture
+          ? "h-[clamp(11rem,38dvh,17rem)] [@media(max-height:30rem)]:h-28"
+          : "min-h-28 [@media(max-height:30rem)]:min-h-20",
       )}
     >
-      <div className="relative">
-        <div
-          className={cn(
-            "relative overflow-hidden rounded-md bg-muted ring-1",
-            inGame === false ? "ring-border" : "ring-emerald-500/40 dark:ring-emerald-400/35",
-            compact ? "size-14" : "h-44 w-full",
-          )}
-        >
-          <GamePicture
-            className={cn(
-              "absolute inset-0 size-full origin-[center_12%] scale-[2.15] object-cover object-[center_12%]",
-              inGame === false && "saturate-50",
-            )}
-            fallback={
-              <span className="flex size-full items-center justify-center">
-                <GamePicture
-                  className={compact ? "size-10" : "size-20"}
-                  fallback={
-                    <span className="text-sm font-medium text-muted-foreground">
-                      {character.name[0]}
-                    </span>
-                  }
-                  src={jobIcon(character)}
-                />
-              </span>
-            }
-            src={character.picture ?? undefined}
-          />
-        </div>
-        {inGame === false ? null : <Presence />}
-      </div>
-
-      <div className="flex min-w-0 items-start gap-2">
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm leading-tight font-medium" translate="no">
-            {character.name}
-            {character.companyTag ? (
-              <span className="ms-1 font-normal text-muted-foreground">
-                «{character.companyTag}»
-              </span>
-            ) : null}
-          </p>
-          <p className="mt-1 flex min-w-0 items-center gap-1.5 text-xs leading-tight">
-            <span
-              aria-hidden="true"
-              className={cn(
-                "mt-px size-1.5 shrink-0 rounded-full",
-                inGame === false ? "bg-muted-foreground/50" : "bg-emerald-500 dark:bg-emerald-400",
-              )}
-            />
-            <span className="truncate">
-              <span className="font-medium text-foreground">
-                {inGame === false ? "Not in game" : "In game"}
-              </span>
-              {inGame !== false && character.location ? (
-                <span className="text-muted-foreground"> · {character.location}</span>
-              ) : null}
-            </span>
-          </p>
-          {details ? (
-            <p className="mt-0.5 truncate text-xs text-muted-foreground tabular-nums">{details}</p>
+      <GamePicture
+        className={cn(
+          "absolute inset-0 -z-10 size-full origin-[center_10%] scale-[1.85] object-cover object-[center_10%] transition-[filter] duration-500",
+          isAway && "grayscale",
+        )}
+        src={character.picture ?? undefined}
+      />
+      <div
+        className={cn(
+          "absolute inset-x-0 bottom-0 p-3.5",
+          hasPicture && "bg-linear-to-t from-black/85 via-black/55 to-transparent pt-14",
+        )}
+      >
+        <p className="truncate text-xl leading-tight font-bold" translate="no">
+          {character.name}
+        </p>
+        <p className="mt-1 flex items-center gap-1.5 text-sm leading-tight">
+          <GamePicture className="size-6 shrink-0" src={character.jobIcon ?? jobIcon(character)} />
+          <span className="truncate">{job}</span>
+          {character.itemLevel ? (
+            <span className="ms-auto shrink-0 text-white/75">Item level {character.itemLevel}</span>
           ) : null}
-        </div>
-        {character.page ? (
-          <ExternalLinkIcon
-            aria-hidden="true"
-            className="mt-0.5 size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover/profile:opacity-100"
-          />
-        ) : null}
+        </p>
+        <p className="mt-1 flex gap-2 text-sm leading-tight text-white/75">
+          <span className="truncate">{isAway ? "Not in the game" : place}</span>
+          {character.companyTag ? (
+            <span className="ms-auto shrink-0" translate="no">
+              «{character.companyTag}»
+            </span>
+          ) : null}
+        </p>
       </div>
-    </div>
-  );
-
-  return (
-    <div className="shrink-0 border-t border-sidebar-border px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-      {character.page ? (
-        <a
-          aria-label={`${character.name} on the Lodestone`}
-          className="group/profile block rounded-lg focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:outline-none"
-          href={character.page}
-          rel="noreferrer"
-          target="_blank"
-        >
-          {card}
-        </a>
-      ) : (
-        card
-      )}
-    </div>
+    </Profile>
   );
 }
 
-/** A dot cut out of the portrait's corner. */
-function Presence() {
+/** One line of the same, below the duties in Raid Mode. */
+export function CharacterLine() {
+  const { character, inGame } = useCharacter();
+  if (!character) return null;
   return (
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute right-1.5 bottom-1.5 flex size-3.5 items-center justify-center"
+    <Profile
+      character={character}
+      className="flex shrink-0 items-center gap-3 border-t border-sidebar-border p-3"
     >
-      <span className="absolute size-3.5 rounded-full bg-sidebar transition-colors group-hover/profile:bg-sidebar-accent" />
-      <span className="absolute size-2.5 animate-[presence-breathe_2.8s_ease-in-out_infinite] rounded-full bg-emerald-400/50 motion-reduce:hidden" />
-      <span className="relative size-2 rounded-full bg-emerald-500 dark:bg-emerald-400" />
-    </span>
+      <span className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-primary">
+        <GamePicture
+          className="size-full origin-[center_12%] scale-[2.15] object-cover object-[center_12%]"
+          fallback={
+            <GamePicture className="m-2 size-8" src={character.jobIcon ?? jobIcon(character)} />
+          }
+          src={character.picture ?? undefined}
+        />
+      </span>
+      <span className="min-w-0 text-sm leading-tight">
+        <span className="block truncate font-semibold" translate="no">
+          {character.name}
+        </span>
+        <span className="mt-1 block truncate text-muted-foreground">
+          {inGame === false
+            ? "Not in the game"
+            : [character.jobName ?? character.job, character.level].filter(Boolean).join(" ")}
+        </span>
+      </span>
+    </Profile>
+  );
+}
+
+/** Opens the character on the Lodestone, when the plugin has found it there. */
+function Profile({
+  character,
+  children,
+  className,
+}: Readonly<{ character: Character; children: ReactNode; className: string }>) {
+  if (!character.page) return <div className={className}>{children}</div>;
+  return (
+    <a
+      aria-label={`${character.name} on the Lodestone`}
+      className={cn(className, "outline-none focus-visible:ring-3 focus-visible:ring-ring")}
+      href={character.page}
+      rel="noreferrer"
+      target="_blank"
+      title="Open on the Lodestone"
+    >
+      {children}
+    </a>
   );
 }

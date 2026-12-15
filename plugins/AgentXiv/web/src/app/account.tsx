@@ -62,13 +62,13 @@ export function SignInCard({ account }: Readonly<{ account: Account }>) {
   const search = useSearch();
   const problem = search.get("sign-in-problem");
   return (
-    <div className="mx-auto w-full max-w-2xl shrink-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
-      <div className="flex flex-col items-start gap-4 rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-sm">
+    <div className="mx-auto w-full max-w-[46rem] shrink-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
+      <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-5">
         <div className="space-y-1">
-          <h2 className="font-medium">
+          <h2 className="text-lg font-semibold">
             {account.signedIn ? "This account can’t chat here" : "Use your ChatGPT plan"}
           </h2>
-          <p className="max-w-prose text-sm text-pretty text-muted-foreground">
+          <p className="max-w-prose text-pretty text-muted-foreground">
             {account.signedIn
               ? `ChatGPT didn’t let Agent XIV use the plan of ${account.email ?? "this account"}. Chatting needs Plus or Pro.`
               : "Agent XIV answers with the usage included in your ChatGPT Plus or Pro plan. There is nothing else to pay."}
@@ -99,21 +99,44 @@ async function signOut() {
   }
 }
 
-export function AccountMenu({ account }: Readonly<{ account: Account }>) {
+/** Settings, and whose plan the answers use. */
+export function AccountMenu({ account }: Readonly<{ account?: Account }>) {
+  if (!account?.signedIn) {
+    return (
+      <Button
+        aria-label="Settings"
+        className="size-10"
+        onClick={() => navigate("/?settings")}
+        size="icon"
+        type="button"
+        variant="ghost"
+      >
+        <SettingsIcon aria-hidden="true" />
+      </Button>
+    );
+  }
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button aria-label="ChatGPT account" size="icon-sm" variant="ghost" />}
+        render={
+          <Button
+            aria-label="Settings and account"
+            className="size-10"
+            size="icon"
+            variant="ghost"
+          />
+        }
       >
-        <OpenAiProviderIcon />
+        <SettingsIcon aria-hidden="true" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64">
+      <DropdownMenuContent align="end" className="w-64" side="top">
         <DropdownMenuGroup>
           <DropdownMenuLabel>
-            <span className="block text-foreground">
+            <span className="flex items-center gap-2 text-foreground">
+              <OpenAiProviderIcon className="size-4" />
               {account.canUsePlan ? "Using ChatGPT plan" : "Signed in with ChatGPT"}
             </span>
-            <span className="block truncate font-normal">{account.email}</span>
+            <span className="mt-0.5 block truncate font-normal">{account.email}</span>
           </DropdownMenuLabel>
           <DropdownMenuItem onClick={() => navigate("/?settings")}>
             <SettingsIcon aria-hidden="true" />

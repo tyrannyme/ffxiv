@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants, Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { CharacterCard } from "@/app/character-card";
+import { CharacterLine } from "@/app/character-card";
 import { APP_NAME } from "@/lib/app-name";
 import { cn } from "@/lib/utils";
 import { GamePicture } from "./game-picture";
@@ -135,7 +135,7 @@ export function DutyPanel({
           ) : null}
         </nav>
       </ScrollArea>
-      <CharacterCard compact />
+      <CharacterLine />
     </div>
   );
 }

@@ -17,7 +17,7 @@ The plugins' downloads also contain these, unchanged:
 - **Microsoft.Data.Sqlite** and **System.Security.Cryptography.ProtectedData**: MIT, Copyright (c) .NET Foundation and Contributors. [Source](https://github.com/dotnet/dotnet). The terms are the same as in [LICENSE](LICENSE), with that copyright line.
 - **SQLitePCLRaw**: Apache License 2.0, Copyright 2014-2024 SourceGear, LLC. [Source](https://github.com/ericsink/SQLitePCL.raw), [license](https://www.apache.org/licenses/LICENSE-2.0).
 - **SQLite**: public domain. [Source](https://sqlite.org/).
-- **Geist** and **Geist Mono** (Agent XIV): SIL Open Font License 1.1, Copyright 2024 The Geist Project Authors. [Source](https://github.com/vercel/geist-font), [license](https://openfontlicense.org/open-font-license-official-text/).
+- **Sofia Sans** (Agent XIV): SIL Open Font License 1.1, Copyright 2019 The Sofia Sans Project Authors. [Source](https://github.com/lettersoup/Sofia-Sans), [license](https://openfontlicense.org/open-font-license-official-text/).
 - Agent XIV's interface contains JavaScript packages, listed with their licenses in `web/licenses.md` in the download.
 
 ## Downloaded by scripts, not in this repository

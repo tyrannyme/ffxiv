@@ -1,9 +1,78 @@
 import threadIcons from "./thread-icons.json";
 
 /**
- * Golden pictures on dark squares, one next to each conversation, from `public/icons/threads`. The plugin
- * embeds the same JSON file, and its descriptions tell the model which one to pick.
+ * The game's own icon for each topic that `thread-icons.json` describes to the model. The plugin reads them from the
+ * player's game.
  */
+const ICONS: Readonly<Record<keyof typeof threadIcons, number>> = {
+  aetheryte: 112,
+  aethernet: 60_430,
+  anvil: 62_109,
+  axe: 62_103,
+  bag: 2,
+  bell: 84,
+  bolt: 4,
+  book: 21,
+  bow: 62_105,
+  bug: 97,
+  bulb: 33,
+  calendar: 61_848,
+  chat: 45,
+  clock: 73,
+  coin: 65_002,
+  compass: 10,
+  crown: 61_832,
+  crystal: 109,
+  dice: 61_812,
+  doh: 61_816,
+  dol: 61_815,
+  dragon: 61_804,
+  dungeon: 61_801,
+  "duty-finder": 61_807,
+  eye: 61_845,
+  fish: 62_118,
+  flag: 61_806,
+  flame: 101,
+  gear: 29,
+  gift: 61_843,
+  hammer: 62_108,
+  healer: 62_582,
+  heart: 61_817,
+  helmet: 62_110,
+  house: 52,
+  key: 76,
+  link: 80,
+  lock: 135,
+  "magic-ranged": 62_587,
+  map: 55,
+  melee: 62_584,
+  mentor: 61_824,
+  moon: 61_851,
+  mountain: 61_847,
+  music: 62_123,
+  party: 82,
+  "physical-ranged": 62_586,
+  pickaxe: 62_116,
+  portal: 111,
+  potion: 60_418,
+  raid: 61_802,
+  ring: 62_111,
+  scroll: 61_803,
+  search: 46,
+  shield: 62_581,
+  spark: 57,
+  sprout: 61_823,
+  staff: 62_106,
+  sword: 16,
+  tank: 62_581,
+  target: 17,
+  terminal: 48,
+  tower: 61_844,
+  trophy: 6,
+  wing: 72,
+};
+
 export function getThreadIcon(id: string | null): string {
-  return `/icons/threads/${id && Object.hasOwn(threadIcons, id) ? id : "spark"}.png`;
+  const topic = id && Object.hasOwn(ICONS, id) ? (id as keyof typeof ICONS) : "spark";
+  return `/game/icon/${ICONS[topic]}.png`;
 }

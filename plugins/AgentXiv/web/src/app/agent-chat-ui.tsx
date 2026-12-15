@@ -1,5 +1,5 @@
 import { AlertCircleIcon, PanelLeftIcon, PaperclipIcon, SquareIcon, XIcon } from "lucide-react";
-import { memo, type ReactNode, useMemo, useRef, useState } from "react";
+import { memo, type Ref, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import {
@@ -31,7 +31,6 @@ import {
   QueueSectionLabel,
   QueueSectionTrigger,
 } from "@/components/ai-elements/queue";
-import { Suggestion, Suggestions } from "@/components/ai-elements/suggestion";
 import { OpenAiProviderIcon } from "@/components/provider-icons";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
@@ -45,17 +44,10 @@ import {
   AttachmentTitle,
 } from "@/components/ui/attachment";
 import { Button } from "@/components/ui/button";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from "@/components/ui/empty";
 import { Separator } from "@/components/ui/separator";
-import { APP_NAME } from "@/lib/app-name";
 import { cn } from "@/lib/utils";
-import { RaidModeButton } from "@/raid/raid-mode";
+import { GamePicture } from "@/raid/game-picture";
+import { useCharacter } from "./character-card";
 import {
   type AgentSettings,
   describeProblem,
@@ -74,49 +66,33 @@ import {
   getComposerSuggestion,
 } from "./composer-command-menu";
 import { ContextUsage } from "./context-usage";
-
-const SUGGESTIONS = [
-  "What should I do first at level 100?",
-  "Tell me about Azem",
-  "What caused the Final Days?",
-] as const;
+import { useTypeAnywhere } from "./use-type-anywhere";
 
 const NO_SKILLS: readonly AgentSkillOption[] = [];
 
+/** Only where the list of chats isn't beside the chat: that has the title and everything else. */
 export const AgentChatHeader = memo(function AgentChatHeader({
-  account,
   onOpenThreads,
-  title,
+  panelShown,
+  title = "New chat",
 }: Readonly<{
-  account: ReactNode;
   onOpenThreads: () => void;
-  title: string;
+  panelShown: boolean;
+  title?: string;
 }>) {
   return (
-    <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-border px-4 sm:px-6">
-      <div className="flex min-w-0 items-center gap-2">
-        <Button
-          aria-label="Open conversations"
-          className="-ms-2 md:hidden"
-          onClick={onOpenThreads}
-          size="icon-sm"
-          type="button"
-          variant="ghost"
-        >
-          <PanelLeftIcon aria-hidden="true" />
-        </Button>
-        <img alt="" height={24} src="/favicon.png" width={24} />
-        <div className="min-w-0">
-          <p className="text-xs text-muted-foreground" translate="no">
-            {APP_NAME}
-          </p>
-          <h1 className="truncate text-sm font-medium tracking-tight">{title}</h1>
-        </div>
-      </div>
-      <div className="flex shrink-0 items-center gap-2">
-        <RaidModeButton />
-        {account}
-      </div>
+    <header className={cn("flex h-12 shrink-0 items-center gap-1 px-2", panelShown && "md:hidden")}>
+      <Button
+        aria-label="Open your chats"
+        className="size-10"
+        onClick={onOpenThreads}
+        size="icon"
+        type="button"
+        variant="ghost"
+      >
+        <PanelLeftIcon aria-hidden="true" />
+      </Button>
+      <h1 className="truncate font-semibold">{title}</h1>
     </header>
   );
 });
@@ -163,35 +139,56 @@ export function AgentChatProblem({
   );
 }
 
-export const AgentChatEmpty = memo(function AgentChatEmpty({
-  onSuggestion,
-}: Readonly<{ onSuggestion?: (suggestion: string) => void }>) {
+export const AgentChatGreeting = memo(function AgentChatGreeting() {
+  const { character } = useCharacter();
+  const firstName = character?.name.split(" ")[0];
   return (
-    <section className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 px-4 pb-5 sm:px-6">
-      <Empty className="items-start justify-end gap-6 p-0 text-left">
-        <EmptyHeader className="max-w-none items-start">
-          <EmptyTitle className="text-balance text-2xl">Ask about Final Fantasy XIV</EmptyTitle>
-          <EmptyDescription className="max-w-prose text-pretty">
-            Items, quests, lore, characters and more.
-          </EmptyDescription>
-        </EmptyHeader>
-        {onSuggestion ? (
-          <EmptyContent className="max-w-none items-start">
-            <Suggestions>
-              {SUGGESTIONS.map((suggestion) => (
-                <Suggestion key={suggestion} onClick={onSuggestion} suggestion={suggestion} />
-              ))}
-            </Suggestions>
-          </EmptyContent>
-        ) : null}
-      </Empty>
-    </section>
+    <div className="mx-auto flex w-full max-w-[46rem] flex-1 flex-col justify-end px-4 pb-3 sm:px-6">
+      <h2 className="text-4xl font-bold tracking-tight text-balance">
+        {firstName ? `What do you need, ${firstName}?` : "What do you need?"}
+      </h2>
+    </div>
+  );
+});
+
+/** Things worth asking that the AI can look up in the game, for whoever doesn't know where to start. */
+export const AgentChatIdeas = memo(function AgentChatIdeas({
+  onIdea,
+}: Readonly<{ onIdea?: (idea: string) => void }>) {
+  const { character } = useCharacter();
+  const weapon = character?.jobIcon ?? "/game/icon/16.png";
+  return (
+    <div className="mx-auto w-full max-w-[46rem] flex-[1.35] px-4 sm:px-6">
+      {onIdea ? (
+        <ul className="flex flex-col">
+          {[
+            { icon: weapon, text: "Find a better weapon for me" },
+            { icon: "/game/icon/65137.png", text: "How do I spend my tomestones?" },
+            { icon: "/game/icon/61848.png", text: "What can I still do today?" },
+          ].map(({ icon, text }) => (
+            <li key={text}>
+              <button
+                className="flex h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-lg text-muted-foreground outline-none hover:bg-card hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring active:translate-y-px"
+                onClick={() => onIdea(text)}
+                type="button"
+              >
+                <GamePicture
+                  className="size-7 object-contain"
+                  fallback={<span className="size-7" />}
+                  src={icon}
+                />
+                {text}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
   );
 });
 
 export const AgentChatComposer = memo(function AgentChatComposer({
   isBusy,
-  isEmpty,
   models,
   onCommand,
   onRemoveQueued,
@@ -199,11 +196,11 @@ export const AgentChatComposer = memo(function AgentChatComposer({
   onStop,
   onSubmit,
   queue,
+  ref,
   settings,
   usage,
 }: Readonly<{
   isBusy: boolean;
-  isEmpty: boolean;
   models: readonly Model[];
   onCommand: (command: ComposerCommandId) => void;
   onRemoveQueued: (id: string) => void;
@@ -211,6 +208,7 @@ export const AgentChatComposer = memo(function AgentChatComposer({
   onStop: () => void;
   onSubmit: (message: PromptInputMessage, steer: boolean) => Promise<void>;
   queue: readonly QueuedMessage[];
+  ref: Ref<HTMLDivElement>;
   settings: AgentSettings;
   usage?: Usage;
 }>) {
@@ -220,6 +218,7 @@ export const AgentChatComposer = memo(function AgentChatComposer({
   const [value, setValue] = useState("");
   const queueRef = useRef(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  useTypeAnywhere(textareaRef);
   const activeSuggestion = useMemo(
     () => (focused ? getComposerSuggestion(value, caret) : undefined),
     [caret, focused, value],
@@ -245,10 +244,8 @@ export const AgentChatComposer = memo(function AgentChatComposer({
 
   return (
     <div
-      className={cn(
-        "mx-auto w-full max-w-3xl shrink-0 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:px-6",
-        isEmpty && "max-w-2xl pt-0",
-      )}
+      className="relative z-10 mx-auto w-full max-w-[46rem] shrink-0 px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6"
+      ref={ref}
     >
       {queue.length > 0 ? <ComposerQueue onRemove={onRemoveQueued} queue={queue} /> : null}
       <div className="relative">
@@ -264,7 +261,7 @@ export const AgentChatComposer = memo(function AgentChatComposer({
         />
         <PromptInput
           accept="image/*,application/pdf,text/plain,text/markdown"
-          className="[&_[data-slot=input-group]]:rounded-[1.5rem] [&_[data-slot=input-group]]:border-border/70 [&_[data-slot=input-group]]:bg-card [&_[data-slot=input-group]]:shadow-sm [&_[data-slot=input-group]]:focus-within:border-border/70! [&_[data-slot=input-group]]:focus-within:ring-0!"
+          className="[&_[data-slot=input-group]]:rounded-2xl [&_[data-slot=input-group]]:border-border [&_[data-slot=input-group]]:bg-card [&_[data-slot=input-group]]:focus-within:border-ring/70! [&_[data-slot=input-group]]:focus-within:ring-0!"
           globalDrop
           maxFileSize={10 * 1024 * 1024}
           maxFiles={5}
@@ -277,7 +274,7 @@ export const AgentChatComposer = memo(function AgentChatComposer({
             <PromptInputTextarea
               aria-label="Message Agent XIV"
               autoComplete="off"
-              className="min-h-23 px-4 pt-4 pb-2 text-base leading-6 md:text-base"
+              className="min-h-14 px-4 pt-3.5 pb-1 text-lg leading-7 md:text-lg"
               name="message"
               onBlur={() => setFocused(false)}
               onChange={(event) => {
@@ -297,14 +294,14 @@ export const AgentChatComposer = memo(function AgentChatComposer({
               onKeyUp={(event) => setCaret(event.currentTarget.selectionStart)}
               placeholder={
                 isBusy
-                  ? "Change course, or Ctrl+Enter to ask it next…"
-                  : "Ask about items, quests or lore…"
+                  ? "Change its course, or Ctrl+Enter to ask next"
+                  : "Ask about anything in the game"
               }
               ref={textareaRef}
               value={value}
             />
           </PromptInputBody>
-          <PromptInputFooter className="px-3 pb-3">
+          <PromptInputFooter className="px-2.5 pb-2.5">
             <PromptInputTools>
               <PromptInputActionMenu>
                 <PromptInputActionMenuTrigger aria-label="Add an attachment">
@@ -324,13 +321,15 @@ export const AgentChatComposer = memo(function AgentChatComposer({
               />
             </PromptInputTools>
             <div className="flex items-center gap-1">
-              <ContextUsage
-                contextTokens={
-                  models.find((candidate) => candidate.id === settings.model)?.contextTokens ??
-                  200_000
-                }
-                usage={usage}
-              />
+              {usage ? (
+                <ContextUsage
+                  contextTokens={
+                    models.find((candidate) => candidate.id === settings.model)?.contextTokens ??
+                    200_000
+                  }
+                  usage={usage}
+                />
+              ) : null}
               <SendButton
                 canSend={models.length > 0}
                 isBusy={isBusy}
@@ -359,9 +358,8 @@ function SendButton({
     <PromptInputSubmit
       aria-label={stops ? "Stop" : "Send message"}
       className={cn(
-        "size-9 rounded-full shadow-sm",
-        !stops &&
-          "bg-linear-to-b from-brand-highlight via-brand to-brand-shadow text-brand-foreground hover:brightness-105",
+        "size-9 rounded-full [&_svg]:size-5",
+        stops && "bg-foreground text-background hover:bg-foreground/85",
       )}
       disabled={!stops && !(canSend && hasMessage)}
       onStop={onStop}

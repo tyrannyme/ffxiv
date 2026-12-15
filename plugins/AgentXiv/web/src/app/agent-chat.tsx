@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { toast } from "sonner";
 
 import type { PromptInputMessage } from "@/components/ai-elements/prompt-input";
@@ -10,6 +10,7 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
+  useMessageScroller,
 } from "@/components/ui/message-scroller";
 import {
   type Account,
@@ -24,8 +25,9 @@ import { readClock } from "@/lib/clock";
 import { SignInCard } from "./account";
 import {
   AgentChatComposer,
-  AgentChatEmpty,
+  AgentChatGreeting,
   AgentChatHeader,
+  AgentChatIdeas,
   AgentChatProblem,
 } from "./agent-chat-ui";
 import { AgentMessage } from "./agent-message";
@@ -36,7 +38,6 @@ const showError = (error: unknown) =>
 
 export function AgentChat({
   account,
-  accountMenu,
   chatId,
   choice,
   loaded,
@@ -47,12 +48,12 @@ export function AgentChat({
   onOpenThreads,
   onSent,
   onSettingsChange,
+  panelShown,
   queue,
   settings,
   title,
 }: Readonly<{
   account?: Account;
-  accountMenu: ReactNode;
   chatId: string;
   /** What the player chose. Empty when they left it to us. */
   choice: AgentSettings;
@@ -68,7 +69,10 @@ export function AgentChat({
   queue: readonly QueuedMessage[];
   /** What answers: the choice, or the default. */
   settings: AgentSettings;
-  title: string;
+  /** The list of chats is beside this one, with the title in it. */
+  panelShown: boolean;
+  /** Nothing until it has a first message. */
+  title?: string;
 }>) {
   const path = `/api/chats/${chatId}`;
   const last = messages.at(-1);
@@ -76,8 +80,25 @@ export function AgentChat({
   const isEmpty = messages.length === 0;
   const canChat = account === undefined || (account.signedIn && account.canUsePlan);
 
+  const composerRef = useRef<HTMLDivElement>(null);
+  const sentFrom = useRef<number>(undefined);
+
+  // The first message brings the composer from the middle of the page to its end.
+  useLayoutEffect(() => {
+    const from = sentFrom.current;
+    const composer = composerRef.current;
+    if (isEmpty || from === undefined || !composer) return;
+    sentFrom.current = undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    composer.animate(
+      { translate: [`0 ${from - composer.getBoundingClientRect().top}px`, "0 0"] },
+      { duration: 340, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+  }, [isEmpty]);
+
   const send = useCallback(
     async (message: PromptInputMessage, steer: boolean) => {
+      sentFrom.current = composerRef.current?.getBoundingClientRect().top;
       if (!settings.model) throw new Error("ChatGPT isn’t ready yet. Try again in a moment.");
       await api("POST", `${path}/messages`, {
         ...message,
@@ -134,29 +155,31 @@ export function AgentChat({
       className="flex h-full min-h-0 flex-col overflow-hidden bg-background text-foreground"
       id="main-content"
     >
-      <AgentChatHeader account={accountMenu} onOpenThreads={onOpenThreads} title={title} />
+      <AgentChatHeader onOpenThreads={onOpenThreads} panelShown={panelShown} title={title} />
 
       {!loaded ? (
         <div className="min-h-0 flex-1" />
       ) : isEmpty ? (
-        <AgentChatEmpty onSuggestion={models.length > 0 ? sendSuggestion : undefined} />
+        <AgentChatGreeting />
       ) : (
         <MessageScrollerProvider
           autoScroll
           defaultScrollPosition="last-anchor"
           scrollPreviousItemPeek={64}
         >
+          <ScrollToSent messages={messages} />
           <MessageScroller className="min-h-0 flex-1">
             <MessageScrollerViewport>
               <MessageScrollerContent
                 aria-busy={isBusy}
-                className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6"
+                className="mx-auto w-full max-w-[46rem] px-4 pt-8 pb-6 sm:px-6"
               >
                 {messages.map((message) => (
                   <MessageScrollerItem
                     key={message.id}
                     messageId={message.id}
-                    scrollAnchor={message.role === "user"}
+                    // Only a chat's first answer fills the page downwards. Later ones are followed to the end.
+                    scrollAnchor={message === messages[0]}
                   >
                     {message.state !== "failed" || message.parts.length > 0 ? (
                       <AgentMessage
@@ -188,7 +211,7 @@ export function AgentChat({
       )}
 
       {modelsProblem && account?.signedIn && !last?.problem ? (
-        <div className="mx-auto w-full max-w-3xl shrink-0 px-4 sm:px-6">
+        <div className="mx-auto w-full max-w-[46rem] shrink-0 px-4 sm:px-6">
           <AgentChatProblem problem={modelsProblem} />
         </div>
       ) : null}
@@ -197,7 +220,6 @@ export function AgentChat({
       ) : (
         <AgentChatComposer
           isBusy={isBusy}
-          isEmpty={isEmpty}
           models={models}
           onCommand={runCommand}
           onRemoveQueued={removeQueued}
@@ -205,10 +227,29 @@ export function AgentChat({
           onStop={stop}
           onSubmit={submit}
           queue={queue}
+          ref={composerRef}
           settings={settings}
           usage={last?.summary ? undefined : messages.findLast((message) => message.usage)?.usage}
         />
       )}
+      {loaded && isEmpty ? (
+        <AgentChatIdeas onIdea={canChat && models.length > 0 ? sendSuggestion : undefined} />
+      ) : null}
     </main>
   );
+}
+
+/** A message that the player sends brings them back to the end, wherever they were reading. */
+function ScrollToSent({ messages }: Readonly<{ messages: readonly Message[] }>) {
+  const { scrollToEnd } = useMessageScroller();
+  const sentId = messages.findLast((message) => message.role === "user")?.id;
+  const seen = useRef(sentId);
+
+  useEffect(() => {
+    if (seen.current === sentId) return;
+    seen.current = sentId;
+    const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollToEnd({ behavior: isCalm ? "auto" : "smooth" });
+  }, [scrollToEnd, sentId]);
+  return null;
 }

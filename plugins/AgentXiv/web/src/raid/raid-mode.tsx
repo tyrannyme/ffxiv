@@ -1,10 +1,4 @@
-import {
-  ArrowLeftIcon,
-  ChevronRightIcon,
-  PanelLeftIcon,
-  ShieldQuestionIcon,
-  SwordsIcon,
-} from "lucide-react";
+import { ArrowLeftIcon, PanelLeftIcon, ShieldQuestionIcon, SwordsIcon } from "lucide-react";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 
 import { buttonVariants, Button } from "@/components/ui/button";
@@ -42,25 +36,8 @@ import { useRun } from "./tracking";
 const raidHref = (duty: number, boss?: string) =>
   `/?mode=raid&duty=${duty}${boss ? `&boss=${boss}` : ""}`;
 
+export const RAID_ICON = "/game/icon/61802.png";
 const OPENED_RUN_KEY = "agent-xiv:raid-opened-run";
-
-export function RaidModeButton() {
-  return (
-    <a
-      className={cn(buttonVariants({ size: "sm" }), "raid-mode-trigger min-h-11 md:min-h-7")}
-      href="/?mode=raid"
-    >
-      <span
-        aria-hidden="true"
-        className="raid-mode-trigger-corner raid-mode-trigger-corner-start"
-      />
-      <img alt="" className="size-5" height={20} src="/icons/threads/raid.png" width={20} />
-      <span className="raid-mode-trigger-label">Raid Mode</span>
-      <ChevronRightIcon aria-hidden="true" className="max-sm:hidden" data-icon="inline-end" />
-      <span aria-hidden="true" className="raid-mode-trigger-corner raid-mode-trigger-corner-end" />
-    </a>
-  );
-}
 
 export function RaidMode({ chatHref }: Readonly<{ chatHref: string }>) {
   const search = useSearch();
@@ -168,7 +145,7 @@ export function RaidMode({ chatHref }: Readonly<{ chatHref: string }>) {
             </Button>
             <GamePicture
               className="size-8 shrink-0 object-contain"
-              fallback={<img alt="" className="size-7 shrink-0" src="/icons/threads/raid.png" />}
+              fallback={<img alt="" className="size-7 shrink-0" src={RAID_ICON} />}
               src={jobIcon(now)}
             />
             <div className="min-w-0">

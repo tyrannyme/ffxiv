@@ -262,12 +262,15 @@ public sealed class App : IDisposable
 
         if (state?["player"] is not { } player || (string?)player["name"] is not { } name)
             return [];
+        var job = options.Files.FindJob((string?)player["job"] ?? "");
         var portrait = portraits.Find(name, (string?)player["homeWorld"] ?? (string?)player["world"] ?? "");
         return new JsonObject
         {
             ["name"] = name,
             ["job"] = (string?)player["job"],
-            ["role"] = options.Files.FindJob((string?)player["job"] ?? "")?.Role,
+            ["jobName"] = job?.Name,
+            ["jobIcon"] = job is null ? null : $"/game/icon/{62_100 + job.Id}.png",
+            ["role"] = job?.Role,
             ["level"] = (int?)player["level"],
             ["itemLevel"] = (int?)state["itemLevel"],
             ["world"] = (string?)player["world"],
