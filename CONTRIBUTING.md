@@ -22,8 +22,8 @@ For Agent XIV, install [Node.js 24](https://nodejs.org) and [pnpm](https://pnpm.
 | --- | --- |
 | [`plugins/`](plugins) | One folder per Dalamud plugin, in C#. `plugins.slnx` builds them all. |
 | [`apps/`](apps) | One folder per app, in TypeScript. They share one pnpm workspace. |
-| [`docs/research/`](docs/research) | Notes on Dalamud, game events and where to get game data. |
-| [`scripts/`](scripts) | Download other plugins' source and the Dalamud API docs to read next to your own code. |
+| [`art/`](art) | The icons and banners, as drawings you can edit. |
+| [`scripts/`](scripts) | Make releases and pictures, and download other plugins' source to read next to your own code. |
 
 [Agent Bridge](plugins/AgentBridge) is only for people who write programs: it lets them read the game and act in it over HTTP. The Agent XIV app still needs it, and the Agent XIV plugin doesn't.
 
@@ -90,7 +90,7 @@ Nothing here can test a plugin inside the game, so do that yourself and say in t
 6. Add a `CHANGELOG.md`, and the name of the plugin to [`scripts/plugins.mjs`](scripts/plugins.mjs).
 7. Add a short section to the [main README](README.md) that says what it does for a player.
 
-[SamplePlugin](https://github.com/goatcorp/SamplePlugin) shows what the code of a plugin looks like. Our [Dalamud notes](docs/research/dalamud.md) list the services you'll want.
+[SamplePlugin](https://github.com/goatcorp/SamplePlugin) shows what the code of a plugin looks like. [dalamud.dev](https://dalamud.dev/) has the services you'll want.
 
 An app goes in `apps/<name>/` with its own `package.json`. The workspace picks it up.
 
@@ -107,7 +107,9 @@ Players get only what CI built.
 
 ## Raid guides
 
-[Raid guide authoring](apps/agent-xiv/docs/raid-guide-authoring.md) explains the format. Put the evidence in the duty's note in [`docs/raid-guides`](apps/agent-xiv/docs/raid-guides), write in your own words, and link your sources.
+Each duty has a file in [`plugins/AgentXiv/guides`](plugins/AgentXiv/guides). Copy the shape of one that is there, write in your own words, and list your sources in it. The tests check that the plugin can read it.
+
+Names and IDs have to be the game's own. To check them all, build `plugins/AgentXiv/DevHost` and run it with `guides <sqpack folder> plugins/AgentXiv/guides`, on Windows or in Wine.
 
 ## Pull requests
 

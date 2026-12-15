@@ -10,8 +10,8 @@ Run them from the root.
 | --- | --- |
 | `pnpm check` | Format, lint, types and tests for the apps |
 | `pnpm format` | Fixes formatting |
-| `pnpm app` | Starts Agent XIV on `127.0.0.1:7414` |
-| `pnpm sync` | Downloads game data and pictures for Agent XIV |
+| `pnpm app` | Starts the old Agent XIV app on `127.0.0.1:7414` |
+| `pnpm sync` | Downloads game data and pictures for the old app |
 | `dotnet build plugins/plugins.slnx` | Builds every plugin |
 | `pnpm build:dev` | Builds Agent XIV Dev, which runs next to the installed plugin |
 | `pnpm build:site` | Makes ffxiv.tyranny.me in `site/dist` from `site/` and the published releases |
@@ -29,19 +29,12 @@ Run them from the root.
 
 ## Agent XIV
 
-- It serves one person on one computer. It listens on loopback only, and has no accounts, sync or hosted storage.
-- `.eve/agent-xiv.sqlite` holds the list of chats and `.eve/.workflow-data` the conversations. Both are needed to restore a chat, and deleting a chat must remove it from both.
-- [DESIGN.md](apps/agent-xiv/DESIGN.md) covers the interface. Use the components in `components/ui` and `components/ai-elements` before writing a new one.
-- Next.js and Eve change often. Read the docs of the installed version in `node_modules/next/dist/docs` and `node_modules/eve/docs` before you use an API.
+- It is a plugin, in `plugins/AgentXiv`: C# that runs in the game, and the page in `web/`. It serves one person on one computer, on loopback only, and has no accounts, sync or hosted storage.
+- `plugins/AgentXiv/instructions.md` is what the AI is told. A line stays only if answers get worse without it. What the game's files or a tool can answer isn't written there.
+- `apps/agent-xiv` is the app it replaces. It stays until everything it could do is in the plugin or the owner let it go. Use it as a list of features. Don't trust its docs, comments, skills or tests.
 
 ## Where to look things up
 
-| Need | Read |
-| --- | --- |
-| Dalamud services, plugin setup, plugins worth reading | [docs/research/dalamud.md](docs/research/dalamud.md) |
-| Game events, log message IDs, ntfy delivery | [docs/research/game-event-notifications.md](docs/research/game-event-notifications.md) |
-| Wikis, databases and APIs | [docs/research/information-sources.md](docs/research/information-sources.md) |
-| How Agent XIV works | [apps/agent-xiv/docs/architecture.md](apps/agent-xiv/docs/architecture.md) |
-| Writing a raid guide | [apps/agent-xiv/docs/raid-guide-authoring.md](apps/agent-xiv/docs/raid-guide-authoring.md) |
+Check facts in the source, not in notes: the game's files, the code of Dalamud and FFXIVClientStructs, and [dalamud.dev](https://dalamud.dev/). `scripts/prepare-reference-repos.sh` clones those and other plugins into `.repos/` to read. Don't edit, build or run anything in there.
 
-`scripts/prepare-reference-repos.sh` clones other plugins into `.repos/` to read. Don't edit, build or run anything in there.
+After a game patch, compare the raid guides with the game's files: build `plugins/AgentXiv/DevHost` and run it with `guides <sqpack folder> plugins/AgentXiv/guides`. It runs on Windows or in Wine.
