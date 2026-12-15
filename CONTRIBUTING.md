@@ -10,6 +10,8 @@ These are small mods for Final Fantasy XIV on PC. Each one does one job.
 - Windows and macOS problems. Most testing happens on Linux.
 - Docs that are wrong or out of date.
 
+Agent XIV never plays the game for the player. Read [what it may do](AGENTS.md#the-player-plays-the-game) before you build something that acts in the game.
+
 Open an issue before you write a new feature or a new mod. Out of scope: parsing other players' performance, anything that gives an advantage in PvP, and anything that needs an account or a server we run.
 
 ## Setup

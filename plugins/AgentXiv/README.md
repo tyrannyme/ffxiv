@@ -22,9 +22,9 @@ It looks at your game when that helps, and looks things up instead of guessing.
 
 ## What it can do
 
-It can look at your game when you ask: your character, what's around you, the game's chat and pictures of the screen. It can also target, emote, change gear, walk and travel for you. Walking needs the mod vnavmesh, and travel needs Lifestream.
+It can look at your game when you ask: your character, what's around you, the game's chat and pictures of the screen. It can also put a flag on your map, target, emote and change gear for you.
 
-It can't accept a duty, send chat, or buy, sell and trade for you.
+It won't play the game for you. It tells you where to go and what to do, and the walking, fighting, crafting, buying and chatting are yours.
 
 **It can't open, change or run anything on your computer.** Everything it can do is on [one fixed list](Tests/approved-tools.txt).
 

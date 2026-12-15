@@ -17,9 +17,9 @@ Queue for a duty and go make tea. Your phone tells you when the duty pops, when 
 
 ### [Agent XIV](plugins/AgentXiv)
 
-An AI companion in your browser. Ask where an item comes from, what to wear next or how a fight works. It can also look at your own character, gear and surroundings, and walk, travel or emote for you when you ask.
+An AI companion in your browser. Ask where an item comes from, what to wear next or how a fight works. It can also look at your own character, gear and surroundings, and put a flag on your map or emote for you when you ask.
 
-It uses your own ChatGPT Plus or Pro plan. It can't open, change or run anything on your computer.
+It uses your own ChatGPT Plus or Pro plan. It won't play the game for you, and it can't open, change or run anything on your computer.
 
 ## Install
 

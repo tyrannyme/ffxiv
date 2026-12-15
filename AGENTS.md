@@ -27,6 +27,24 @@ Run them from the root.
 - The main README and each mod's README are for players: plain words, no build steps, no API or version talk. That goes in CONTRIBUTING.md or a file next to the README. Agent Bridge is for programmers, so its page stays technical.
 - The AI never decides what happens on the player's computer. Its tools are compiled in and listed in `plugins/AgentXiv/Tests/approved-tools.txt`. None runs a program, and none takes a path, file name, address or command. Our code may read and write files, and picks them itself. Names and IDs from the model are matched with known ones, and what is passed on is the known one. Tools that go online use fixed sites.
 
+## The player plays the game
+
+Agent XIV knows things and shows things. It doesn't play for you, because a game that plays itself isn't worth playing.
+
+**Never:**
+- move the player: no walking, teleporting or travel
+- get items for the player: no gathering, crafting, buying or looting
+- fight for the player
+- solve fight mechanics for the player
+- chat for the player
+
+**Fine:**
+- finding out anything, from the game or the web
+- putting a flag on the map
+- organizing the inventory
+
+Anything else that acts inside the game is decided case by case by the project's owner, before it's built. `Tests/approved-tools.txt` is the list of what has been approved.
+
 ## Agent XIV
 
 - It is a plugin, in `plugins/AgentXiv`: C# that runs in the game, and the page in `web/`. It serves one person on one computer, on loopback only, and has no accounts, sync or hosted storage.

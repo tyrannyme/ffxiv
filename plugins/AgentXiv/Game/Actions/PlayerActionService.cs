@@ -4,7 +4,6 @@ using System.Linq;
 using System.Numerics;
 using AgentXiv.Game.Events;
 using AgentXiv.Game.State;
-using AgentXiv.Game.Navigation;
 using Dalamud.Game.ClientState.Objects.Types;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
@@ -26,7 +25,7 @@ namespace AgentXiv.Game.Actions;
 public sealed class PlayerActionService
 {
     private readonly GameStateService gameState;
-    private readonly VnavmeshClient vnav;
+    private readonly Zones zones;
     private readonly IObjectTable objectTable;
     private readonly ITargetManager targetManager;
     private readonly IDataManager dataManager;
@@ -37,7 +36,7 @@ public sealed class PlayerActionService
 
     public PlayerActionService(
         GameStateService gameState,
-        VnavmeshClient vnav,
+        Zones zones,
         IObjectTable objectTable,
         ITargetManager targetManager,
         IDataManager dataManager,
@@ -47,7 +46,7 @@ public sealed class PlayerActionService
         GameEventWatcher? events = null)
     {
         this.gameState = gameState;
-        this.vnav = vnav;
+        this.zones = zones;
         this.objectTable = objectTable;
         this.targetManager = targetManager;
         this.dataManager = dataManager;
@@ -59,83 +58,71 @@ public sealed class PlayerActionService
 
     // ── Map flag / pin ────────────────────────────────────────────────────
 
-    public MapFlagSnapshot GetMapFlag()
+    /// <summary>Where the flag is, or null when there is none.</summary>
+    public unsafe MapFlagSnapshot? GetMapFlag()
     {
-        unsafe
-        {
-            var map = AgentMap.Instance();
-            if (map is null || map->FlagMarkerCount == 0)
-            {
-                return new MapFlagSnapshot(false, null, null, null, null, null);
-            }
-
-            var marker = map->FlagMapMarkers[0];
-            Vector3? world = null;
-            if (marker.TerritoryId == clientState.TerritoryType && vnav.IsPluginLoaded)
-                world = vnav.FlagToPoint();
-
-            // XFloat and YFloat are the world X and Z. The flag itself has no height.
-            world ??= new Vector3(marker.XFloat, 0, marker.YFloat);
-
-            return new MapFlagSnapshot(
-                true,
-                marker.TerritoryId,
-                marker.MapId,
-                marker.XFloat,
-                marker.YFloat,
-                world is { } w ? new Vec3Dto(w.X, w.Y, w.Z) : null);
-        }
+        var map = AgentMap.Instance();
+        if (map is null || map->FlagMarkerCount == 0)
+            return null;
+        var marker = map->FlagMapMarkers[0];
+        // XFloat and YFloat are the X and Z of the world.
+        if (zones.Find(marker.TerritoryId, marker.MapId) is not { } zone)
+            return new MapFlagSnapshot("a zone without a name", marker.XFloat, marker.YFloat, null);
+        var (x, y) = zone.ToMap(marker.XFloat, marker.YFloat);
+        return new MapFlagSnapshot(zone.Name, x, y, zone.FindAetheryte(x, y));
     }
 
-    /// <summary>Place the red map pin at world coordinates (current territory/map).</summary>
-    public NavActionResult SetMapFlag(float x, float y, float z, bool openMap = false)
+    /// <summary>Puts the flag in any zone, at the coordinates the map shows.</summary>
+    public ActionResult SetMapFlagAt(string zoneName, float x, float y, bool openMap = false)
     {
-        if (!clientState.IsLoggedIn)
-            return NavActionResult.Fail("Not logged in.");
-
-        var territoryId = clientState.TerritoryType;
-        var mapId = clientState.MapId;
-        if (territoryId == 0 || mapId == 0)
-            return NavActionResult.Fail("No current territory/map.");
-
-        unsafe
-        {
-            var agent = AgentMap.Instance();
-            if (agent is null)
-                return NavActionResult.Fail("AgentMap unavailable.");
-
-            agent->SetFlagMapMarker(territoryId, mapId, new Vector3(x, y, z));
-            if (openMap)
-                agent->OpenMap(mapId, territoryId);
-
-            return NavActionResult.Success(
-                $"Map pin set at ({x:F1}, {y:F1}, {z:F1}) on map {mapId} / territory {territoryId}.");
-        }
+        if (zones.Find(zoneName) is not { } zone)
+            return ActionResult.Fail("The game has no zone with that name. Use the exact name.");
+        if (!(x >= 1 && y >= 1 && x <= zone.Size && y <= zone.Size))
+            return ActionResult.Fail($"The map of {zone.Name} goes from 1 to {zone.Size:0.0}.");
+        var (worldX, worldZ) = zone.ToWorld(x, y);
+        return PlaceFlag(zone.Id, zone.MapId, worldX, worldZ, openMap);
     }
 
-    public NavActionResult SetMapFlagHere(bool openMap = false)
+    /// <summary>Puts the flag at a position in the world, in the zone the player is in.</summary>
+    public ActionResult SetMapFlag(float x, float y, float z, bool openMap = false) =>
+        PlaceFlag(clientState.TerritoryType, clientState.MapId, x, z, openMap);
+
+    private unsafe ActionResult PlaceFlag(uint territoryId, uint mapId, float worldX, float worldZ, bool openMap)
+    {
+        if (!clientState.IsLoggedIn || territoryId == 0 || mapId == 0)
+            return ActionResult.Fail("No character is in the world.");
+        var agent = AgentMap.Instance();
+        if (agent is null)
+            return ActionResult.Fail("The map isn't ready.");
+        agent->SetFlagMapMarker(territoryId, mapId, new Vector3(worldX, 0, worldZ));
+        if (openMap)
+            agent->OpenMap(mapId, territoryId);
+        return ActionResult.Success(AgentFormat.MapFlag(GetMapFlag()).Text);
+    }
+
+    public ActionResult SetMapFlagHere(bool openMap = false)
     {
         var player = gameState.GetPlayer();
         if (player.Position is not { } p)
-            return NavActionResult.Fail("No local player position.");
+            return ActionResult.Fail("No local player position.");
         return SetMapFlag(p.X, p.Y, p.Z, openMap);
     }
 
-    public NavActionResult ClearMapFlag()
+    public ActionResult ClearMapFlag()
     {
         unsafe
         {
             var agent = AgentMap.Instance();
             if (agent is null)
-                return NavActionResult.Fail("AgentMap unavailable.");
+                return ActionResult.Fail("AgentMap unavailable.");
             agent->FlagMarkerCount = 0;
-            return NavActionResult.Success("Map pin cleared.");
+            return ActionResult.Success("Map pin cleared.");
         }
     }
 
     // ── Targeting ─────────────────────────────────────────────────────────
 
-    public NavActionResult SetTarget(uint? entityId, string? name, string slot = "hard")
+    public ActionResult SetTarget(uint? entityId, string? name, string slot = "hard")
     {
         IGameObject? obj = null;
         if (entityId is > 0)
@@ -143,10 +130,10 @@ public sealed class PlayerActionService
         else if (!string.IsNullOrWhiteSpace(name))
             obj = FindNearestByName(name.Trim());
         else
-            return NavActionResult.Fail("Need entityId or name.");
+            return ActionResult.Fail("Need entityId or name.");
 
         if (obj is null || !obj.IsValid())
-            return NavActionResult.Fail(
+            return ActionResult.Fail(
                 entityId is > 0
                     ? $"No object with entity id {entityId}. Client-only objects have no id of their own; use the name."
                     : $"No targetable “{name}” nearby.");
@@ -165,20 +152,20 @@ public sealed class PlayerActionService
                     targetManager.Target = obj;
                     break;
                 default:
-                    return NavActionResult.Fail($"Unknown slot “{slot}”. Use hard, soft or focus.");
+                    return ActionResult.Fail($"Unknown slot “{slot}”. Use hard, soft or focus.");
             }
 
-            return NavActionResult.Success(
+            return ActionResult.Success(
                 $"Set {slot} target to {obj.Name.TextValue} [id {obj.EntityId}].");
         }
         catch (Exception ex)
         {
             log.Warning(ex, "SetTarget failed");
-            return NavActionResult.Fail($"Set target failed: {ex.Message}");
+            return ActionResult.Fail($"Set target failed: {ex.Message}");
         }
     }
 
-    public NavActionResult ClearTarget(string slot = "hard")
+    public ActionResult ClearTarget(string slot = "hard")
     {
         try
         {
@@ -199,14 +186,14 @@ public sealed class PlayerActionService
                     targetManager.Target = null;
                     break;
                 default:
-                    return NavActionResult.Fail($"Unknown slot “{slot}”. Use hard, soft, focus or all.");
+                    return ActionResult.Fail($"Unknown slot “{slot}”. Use hard, soft, focus or all.");
             }
 
-            return NavActionResult.Success($"Cleared {slot} target.");
+            return ActionResult.Success($"Cleared {slot} target.");
         }
         catch (Exception ex)
         {
-            return NavActionResult.Fail($"Clear target failed: {ex.Message}");
+            return ActionResult.Fail($"Clear target failed: {ex.Message}");
         }
     }
 
@@ -262,7 +249,7 @@ public sealed class PlayerActionService
         return new EmoteSearchSnapshot(needle, hits, unlockedOnly);
     }
 
-    public NavActionResult ExecuteEmote(ushort? emoteId, string? name)
+    public ActionResult ExecuteEmote(ushort? emoteId, string? name)
     {
         ushort id = emoteId ?? 0;
         string? resolvedName = null;
@@ -290,18 +277,18 @@ public sealed class PlayerActionService
 
             var pick = exact ?? partial;
             if (pick is null)
-                return NavActionResult.Fail($"No emote matching “{needle}”.");
+                return ActionResult.Fail($"No emote matching “{needle}”.");
             id = (ushort)pick.Value.RowId;
             resolvedName = pick.Value.Name.ToString();
         }
 
         if (id == 0)
-            return NavActionResult.Fail("Need emoteId or name.");
+            return ActionResult.Fail("Need emoteId or name.");
 
         if (resolvedName is null)
         {
             if (!dataManager.GetExcelSheet<Emote>().TryGetRow(id, out var row))
-                return NavActionResult.Fail($"There is no emote #{id}.");
+                return ActionResult.Fail($"There is no emote #{id}.");
             resolvedName = row.Name.ToString();
         }
 
@@ -309,10 +296,10 @@ public sealed class PlayerActionService
         {
             var em = EmoteManager.Instance();
             if (em is null)
-                return NavActionResult.Fail("EmoteManager unavailable.");
+                return ActionResult.Fail("EmoteManager unavailable.");
 
             if (!em->CanExecuteEmote(id))
-                return NavActionResult.Fail($"Cannot execute emote “{resolvedName}” (#{id}) right now.");
+                return ActionResult.Fail($"Cannot execute emote “{resolvedName}” (#{id}) right now.");
 
             // The game only plays an emote toward the current target when it is passed along here.
             EmoteController.PlayEmoteOption* optPtr = null;
@@ -342,9 +329,9 @@ public sealed class PlayerActionService
             }
 
             if (!em->ExecuteEmote(id, optPtr))
-                return NavActionResult.Fail($"Emote “{resolvedName}” (#{id}) failed.");
+                return ActionResult.Fail($"Emote “{resolvedName}” (#{id}) failed.");
 
-            return NavActionResult.Success(
+            return ActionResult.Success(
                 toward is null
                     ? $"Emote “{resolvedName}” (#{id}) started."
                     : $"Emote “{resolvedName}” (#{id}) toward {toward}.");
@@ -395,13 +382,13 @@ public sealed class PlayerActionService
         }
     }
 
-    public NavActionResult EquipGearset(int? index, string? name)
+    public ActionResult EquipGearset(int? index, string? name)
     {
         unsafe
         {
             var gsm = RaptureGearsetModule.Instance();
             if (gsm is null)
-                return NavActionResult.Fail("RaptureGearsetModule unavailable.");
+                return ActionResult.Fail("RaptureGearsetModule unavailable.");
 
             var idx = index ?? -1;
             string? resolved = null;
@@ -440,11 +427,11 @@ public sealed class PlayerActionService
                 idx = exact ?? partial ?? -1;
                 resolved = exactName ?? partialName;
                 if (idx < 0)
-                    return NavActionResult.Fail($"No gearset matching “{needle}”.");
+                    return ActionResult.Fail($"No gearset matching “{needle}”.");
             }
 
             if (idx < 0 || !gsm->IsValidGearset(idx))
-                return NavActionResult.Fail("Need a valid gearset index or name.");
+                return ActionResult.Fail("Need a valid gearset index or name.");
 
             if (resolved is null)
             {
@@ -455,10 +442,10 @@ public sealed class PlayerActionService
             var result = gsm->EquipGearset(idx);
             // 0 is success, -1 is failure.
             if (result != 0)
-                return NavActionResult.Fail($"Equip gearset “{resolved}” (index {idx}) returned {result}.");
+                return ActionResult.Fail($"Equip gearset “{resolved}” (index {idx}) returned {result}.");
 
             events?.SuppressEquipmentChanges(TimeSpan.FromSeconds(4));
-            return NavActionResult.Success($"Equipping gearset “{resolved}” (index {idx}).");
+            return ActionResult.Success($"Equipping gearset “{resolved}” (index {idx}).");
         }
     }
 
@@ -639,13 +626,8 @@ public sealed class PlayerActionService
 
 // ── DTOs ──────────────────────────────────────────────────────────────────
 
-public sealed record MapFlagSnapshot(
-    bool Set,
-    uint? TerritoryId,
-    uint? MapId,
-    float? MapX,
-    float? MapY,
-    Vec3Dto? World);
+/// <summary>X and Y are what the map shows.</summary>
+public sealed record MapFlagSnapshot(string Zone, double X, double Y, string? Aetheryte);
 
 public sealed record EmoteRowDto(ushort Id, string Name);
 

@@ -192,8 +192,8 @@ export function Settings({ account }: Readonly<{ account?: Account }>) {
             <h3 className="text-sm font-medium">What the AI can do</h3>
             <p className="text-sm text-pretty text-muted-foreground">
               When you ask, it can look at your game: your character, what’s around you, the game’s
-              chat and pictures of the screen. It can also walk, travel, target, emote and change
-              gear for you. It can’t open, change or run anything on your computer.
+              chat and pictures of the screen. It can also put a flag on your map, target, emote and
+              change gear for you. It can’t open, change or run anything on your computer.
             </p>
           </div>
           <div className="space-y-1">

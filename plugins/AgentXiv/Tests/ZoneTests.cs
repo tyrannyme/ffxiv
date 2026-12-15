@@ -1,0 +1,39 @@
+using AgentXiv.Game;
+using Xunit;
+
+namespace AgentXiv.Tests;
+
+public sealed class ZoneTests
+{
+    private static readonly Zone Harbor = new(1, 2, "Moon Harbor", 0, 0, 100, [new ZoneAetheryte("Old Pier", 30, 30), new ZoneAetheryte("Harbor Gate", 12, 12)]);
+
+    [Fact]
+    public void The_middle_of_the_world_is_the_middle_of_the_map()
+    {
+        var (x, y) = Harbor.ToMap(0, 0);
+        Assert.Equal(21.5, x, 0.05);
+        Assert.Equal(21.5, y, 0.05);
+    }
+
+    [Theory]
+    [InlineData(100, 0)]
+    [InlineData(200, -448)]
+    [InlineData(95, 60)]
+    public void Map_coordinates_go_to_the_world_and_back(uint scale, int offset)
+    {
+        var zone = Harbor with { Scale = scale, OffsetX = offset, OffsetY = -offset };
+        var (worldX, worldZ) = zone.ToWorld(10.2, 11.3);
+        var (x, y) = zone.ToMap(worldX, worldZ);
+        Assert.Equal(10.2, x, 0.001);
+        Assert.Equal(11.3, y, 0.001);
+    }
+
+    [Fact]
+    public void Names_the_nearest_aetheryte()
+    {
+        Assert.Equal("Harbor Gate", Harbor.FindAetheryte(13, 14));
+        Assert.Equal("Old Pier", Harbor.FindAetheryte(28, 31));
+        Assert.Equal("Next Door", (Harbor with { Aetherytes = [new ZoneAetheryte("Next Door")] }).FindAetheryte(13, 14));
+        Assert.Null((Harbor with { Aetherytes = [] }).FindAetheryte(13, 14));
+    }
+}

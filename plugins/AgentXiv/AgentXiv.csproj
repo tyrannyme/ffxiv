@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.1.1.0</Version>
+    <Version>0.1.2.0</Version>
     <Description>An AI companion for Final Fantasy XIV, in your browser, using your own ChatGPT plan.</Description>
     <IsPackable>false</IsPackable>
     <!-- These are projects of their own. -->

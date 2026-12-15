@@ -933,80 +933,13 @@ internal static class AgentFormat
             });
     }
 
-    public static (string Text, object? Facts) NavStatus(AgentXiv.Game.Navigation.NavStatusSnapshot s)
+    public static (string Text, object? Facts) MapFlag(AgentXiv.Game.Actions.MapFlagSnapshot? flag)
     {
-        var sb = new StringBuilder();
-        sb.Append("Navigation: ");
-        if (!s.VnavmeshLoaded)
-            sb.Append("vnavmesh not loaded. ");
-        else if (!s.VnavmeshReady)
-            sb.Append($"vnavmesh building ({s.BuildProgress:P0}). ");
-        else
-            sb.Append("vnavmesh ready. ");
-
-        if (s.PathRunning)
-            sb.Append($"Path running ({s.WaypointCount} waypoints). ");
-        else if (s.PathfindInProgress)
-            sb.Append("Pathfind in progress. ");
-        else if (s.VnavmeshReady)
-            sb.Append("Not pathing. ");
-
-        if (!s.LifestreamLoaded)
-            sb.Append("Lifestream not loaded.");
-        else if (s.LifestreamBusy)
-            sb.Append("Lifestream busy.");
-        else
-            sb.Append("Lifestream idle.");
-
-        if (s.PlayerPosition is { } p)
-            sb.Append($" You are at {p}.");
-
-
-        if (s.PathRunning && s.StuckMs > 500)
-            sb.Append($" Stuck ~{s.StuckMs}ms.");
-        if (!string.IsNullOrEmpty(s.ActiveMoveLabel))
-            sb.Append($" Intent: {s.ActiveMoveLabel}.");
-
-        return (sb.ToString().Trim(), new
-        {
-            vnavmesh = s.VnavmeshReady,
-            pathing = s.PathRunning,
-            waypoints = s.WaypointCount,
-            lifestream = s.LifestreamLoaded,
-            busy = s.LifestreamBusy,
-            position = s.PlayerPosition,
-            stuckMs = s.StuckMs,
-            stuckRecovery = true,
-            intent = s.ActiveMoveLabel,
-            activeRange = s.ActiveRange,
-            repaths = s.RepathCount,
-        });
-    }
-
-    public static (string Text, object? Facts) NavAction(AgentXiv.Game.Navigation.NavActionResult r) =>
-        (r.Text, new { ok = r.Ok });
-
-    public static (string Text, object? Facts) MapFlag(AgentXiv.Game.Actions.MapFlagSnapshot f)
-    {
-        if (!f.Set)
-            return ("No map pin is set.", new { set = false });
-
-        var world = f.World is { } w
-            ? $" world ({w.X:F1}, {w.Y:F1}, {w.Z:F1})"
-            : "";
-        return (
-            $"Map pin set on map {f.MapId} / territory {f.TerritoryId} at map-plane ({f.MapX:F1}, {f.MapY:F1}).{world}",
-            new
-            {
-                set = true,
-                territoryId = f.TerritoryId,
-                mapId = f.MapId,
-                mapX = f.MapX,
-                mapY = f.MapY,
-                x = f.World?.X,
-                y = f.World?.Y,
-                z = f.World?.Z,
-            });
+        if (flag is null)
+            return ("No flag is set on the map.", new { set = false });
+        var near = flag.Aetheryte is null ? "" : $" The nearest aetheryte is {flag.Aetheryte}.";
+        return ($"The flag is in {flag.Zone} at X {flag.X:0.0}, Y {flag.Y:0.0}.{near}",
+            new { set = true, zone = flag.Zone, x = Math.Round(flag.X, 1), y = Math.Round(flag.Y, 1), aetheryte = flag.Aetheryte });
     }
 
     public static (string Text, object? Facts) EmoteSearch(AgentXiv.Game.Actions.EmoteSearchSnapshot s)

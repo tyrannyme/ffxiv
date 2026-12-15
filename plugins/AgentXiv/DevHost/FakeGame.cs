@@ -22,8 +22,8 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
 
     public IReadOnlyList<Tool> Tools { get; } =
     [
-        Canned("ingame_get_situation", "Live snapshot: zone, player status, navigation and current target. Call it first when the player may be talking about something they see in the game.",
-            Schema.Object(), $"In Tuliyollal, map 856. Client is idle.\nMossy Quill (WAR 100) on {world}. HP 250000/250000, MP 10000/10000.\nNot navigating.\nNo target."),
+        Canned("ingame_get_situation", "Live snapshot: zone, player status and current target. Call it first when the player may be talking about something they see in the game.",
+            Schema.Object(), $"In Tuliyollal, map 856. Client is idle.\nMossy Quill (WAR 100) on {world}. HP 250000/250000, MP 10000/10000.\nNo target."),
         Canned("ingame_get_player", "The player's character: name, job, HP and MP, position, Free Company, minion and statuses.",
             Schema.Object(), $"Mossy Quill (WAR 100) on {world}. HP 250000/250000, MP 10000/10000. Statuses: Well Fed."),
         Canned("ingame_get_equipment", "The gear the player wears now: each slot's item, item level, materia and condition, and the average item level.",

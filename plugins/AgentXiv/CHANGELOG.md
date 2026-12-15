@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Agent XIV no longer walks, teleports or travels for you. It tells you where to go and which aetheryte is nearest, and can put a flag on your map in any zone. It no longer uses vnavmesh or Lifestream.
+- A new icon.
+
 ## 0.2.0
 
 - Raid Mode: a guide for 298 duties that follows you from boss to boss.
@@ -11,7 +16,6 @@
 - It sees what you have left today and this week, such as roulettes, custom deliveries and Wondrous Tails. So ask it what to do in the next half hour.
 - Ask for the best gear for your job, with materia and food, for the current patch.
 - Ask about maintenance, events and patch news. It reads the Lodestone as it is now.
-- A new icon.
 - The pages an answer is based on are listed below it.
 
 ## 0.1.1

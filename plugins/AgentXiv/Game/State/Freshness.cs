@@ -110,10 +110,7 @@ public sealed class FreshnessRegistry
         Register(FreshnessKeys.Mail, FreshnessKind.Fetched,
             "Mailbox. Only whether its window was opened is known, not the letters.");
 
-        Register(FreshnessKeys.Nav, FreshnessKind.Live,
-            "vnavmesh + Lifestream status and actions. Status is live IPC; movement/teleport are write actions.");
-        Register(FreshnessKeys.Travel, FreshnessKind.Live,
-            "Lifestream travel actions (aetheryte, aethernet, world, housing).");
+        Register(FreshnessKeys.Actions, FreshnessKind.Live, "What was just done in the game.");
 
         // Seed known container classifications
         foreach (var type in InventoryClassifier.AlwaysResident)
@@ -372,8 +369,7 @@ public static class FreshnessKeys
     public const string Armoire = "armoire";
     public const string GlamourDresser = "glamour-dresser";
     public const string Mail = "mail";
-    public const string Nav = "nav";
-    public const string Travel = "travel";
+    public const string Actions = "actions";
 }
 
 /// <summary>Which inventory containers are always resident vs server-fetched.</summary>
