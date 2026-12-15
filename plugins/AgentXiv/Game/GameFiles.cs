@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text.Json.Nodes;
 using AgentXiv.ChatGpt;
@@ -11,10 +12,16 @@ namespace AgentXiv.Game;
 
 public sealed record ItemMatch(uint Id, string Name, uint Icon, string Category, uint ItemLevel, byte EquipLevel, bool CanTrade);
 
+/// <summary>What the game calls things. Markets are the worlds, data centers and regions with a market board to compare.</summary>
+public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets);
+
 /// <summary>Reads the player's own copy of the game: its tables and its pictures.</summary>
-public sealed class GameFiles(GameData data)
+public sealed class GameFiles(GameData data, GameNames? madeUp = null)
 {
-    private readonly Lazy<ItemMatch[]> items = new(() => [.. data.GetExcelSheet<Item>()!
+    /// <summary>As Universalis calls them.</summary>
+    private static readonly string[] Regions = ["Japan", "North-America", "Europe", "Oceania"];
+
+    private readonly Lazy<ItemMatch[]> items = new(() => madeUp is not null ? [.. madeUp.Items] : [.. data.GetExcelSheet<Item>()!
         .Select(item => new ItemMatch(
             item.RowId,
             item.Name.ExtractText(),
@@ -24,6 +31,13 @@ public sealed class GameFiles(GameData data)
             item.LevelEquip,
             !item.IsUntradable))
         .Where(item => item.Name.Length > 0)]);
+
+    private readonly Lazy<string[]> markets = new(() => madeUp is not null ? [.. madeUp.Markets] : [.. data.GetExcelSheet<World>()!
+        .Where(world => world.IsPublic && world.DataCenter.RowId > 0)
+        .SelectMany(world => new[] { world.Name.ExtractText(), world.DataCenter.Value.Name.ExtractText() })
+        .Concat(Regions)
+        .Where(name => name.Length > 0)
+        .Distinct()]);
 
     /// <summary>Items whose name has every word of the query. The closest names come first.</summary>
     public IReadOnlyList<ItemMatch> FindItems(string query, int limit)
@@ -39,9 +53,30 @@ public sealed class GameFiles(GameData data)
             .Take(limit)];
     }
 
+    /// <summary>The item with exactly this name or number.</summary>
+    public ItemMatch? FindItem(string nameOrId) =>
+        uint.TryParse(nameOrId, NumberStyles.None, CultureInfo.InvariantCulture, out var id)
+            ? FindItem(id)
+            : items.Value.FirstOrDefault(item => item.Name.Equals(nameOrId.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    public ItemMatch? FindItem(uint id) => items.Value.FirstOrDefault(item => item.Id == id);
+
+    /// <summary>The name of a zone, a city or a spot in one.</summary>
+    public string? FindPlace(uint id) =>
+        (madeUp is not null ? madeUp.Places.GetValueOrDefault(id) : data.GetExcelSheet<PlaceName>()!.GetRowOrDefault(id)?.Name.ExtractText()) is { Length: > 0 } name
+            ? name
+            : null;
+
+    /// <summary>The world, data center or region with this name, as the game writes it.</summary>
+    public string? FindMarket(string name)
+    {
+        var asked = name.Trim().Replace(' ', '-');
+        return markets.Value.FirstOrDefault(market => market.Equals(asked, StringComparison.OrdinalIgnoreCase));
+    }
+
     /// <summary>The icon of the item with exactly this name, or null when there is none.</summary>
     public uint? FindItemIcon(string name) =>
-        items.Value.FirstOrDefault(item => item.Name.Equals(name.Trim(), StringComparison.OrdinalIgnoreCase))?.Icon;
+        FindItem(name)?.Icon;
 
     /// <summary>A game icon as PNG, or null when the game has no icon with that number.</summary>
     public byte[]? GetIcon(uint id) =>

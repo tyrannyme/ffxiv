@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
+using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
@@ -75,6 +76,12 @@ async Task CheckAsync()
         using var response = await http.GetAsync(url);
         Console.WriteLine($"{url}: {(int)response.StatusCode}");
     }
+
+    var online = new ItemTools(files, http).Create();
+    foreach (var item in new[] { "Everkeep Striking Dummy", "Rarefied Titanium Gold Ore", "Aithon Whistle", "Iron Ingot" })
+        Console.WriteLine((await online[0].Run(new JsonObject { ["item"] = item }, CancellationToken.None)).Text);
+    foreach (var where in new[] { "Gilgamesh", "Aether", "North America" })
+        Console.WriteLine((await online[1].Run(new JsonObject { ["item"] = "Iron Ingot", ["where"] = where }, CancellationToken.None)).Text);
 
     var secret = "secret"u8.ToArray();
     var sealedSecret = new WindowsProtector().Protect(secret);

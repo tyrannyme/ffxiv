@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Net.Http;
 using AgentXiv.ChatGpt;
 
 namespace AgentXiv.Game;
@@ -9,5 +10,6 @@ namespace AgentXiv.Game;
 /// </summary>
 public static class AgentTools
 {
-    public static IReadOnlyList<Tool> Create(GameFiles files, ILiveGame? game) => [.. files.CreateTools(), .. game?.Tools ?? []];
+    public static IReadOnlyList<Tool> Create(GameFiles files, HttpClient http, ILiveGame? game) =>
+        [.. files.CreateTools(), .. new ItemTools(files, http).Create(), .. game?.Tools ?? []];
 }

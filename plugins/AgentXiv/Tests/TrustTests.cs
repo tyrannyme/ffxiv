@@ -4,6 +4,8 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
 using System.Reflection;
 using System.Runtime.Loader;
 using System.Text.Json.Nodes;
@@ -31,6 +33,7 @@ public sealed class TrustTests : IDisposable
     private readonly ConcurrentQueue<(string Call, object?[] Arguments)> calls = new();
     private readonly LiveGame game;
     private readonly IReadOnlyList<Tool> tools;
+    private readonly RecordingSites sites = new();
 
     static TrustTests()
     {
@@ -44,7 +47,7 @@ public sealed class TrustTests : IDisposable
         // The real tools and the real code behind them, with a recorder in place of every Dalamud service.
         var constructor = typeof(LiveGame).GetConstructors().Single();
         game = (LiveGame)constructor.Invoke([.. constructor.GetParameters().Select(service => Recorder.Create(service.ParameterType, this))]);
-        tools = AgentTools.Create(new GameFiles(null!), game);
+        tools = AgentTools.Create(MadeUpGame.Files, new HttpClient(sites), game);
     }
 
     public void Dispose()
@@ -77,10 +80,31 @@ public sealed class TrustTests : IDisposable
         }
 
         Assert.NotEmpty(calls);
+        Assert.Empty(sites.Asked);
         var leaked = calls.Where(call => !call.Call.StartsWith(nameof(IPluginLog), StringComparison.Ordinal)
             && call.Arguments.OfType<string>().Any(text => Hostile.Any(hostile => text.Contains(hostile, StringComparison.OrdinalIgnoreCase))));
         Assert.Empty(leaked.Select(call => call.Call).Distinct());
         Assert.Equal(before, Files());
+    }
+
+    [Fact]
+    public async Task Online_tools_only_reach_fixed_sites_with_known_names()
+    {
+        var online = tools.Where(tool => tool.Name is "get_item_sources" or "get_market_prices").ToArray();
+        Assert.Equal(2, online.Length);
+        foreach (var hostile in Hostile)
+        {
+            await RunAsync(online[0], new JsonObject { ["item"] = hostile });
+            await RunAsync(online[1], new JsonObject { ["item"] = "Moon Nut", ["where"] = hostile });
+        }
+
+        Assert.Empty(sites.Asked);
+
+        await RunAsync(online[0], new JsonObject { ["item"] = "moon nut" });
+        await RunAsync(online[1], new JsonObject { ["item"] = "101", ["where"] = "north america" });
+        Assert.Equal(
+            ["https://www.garlandtools.org/db/doc/item/en/3/101.json", "https://universalis.app/api/v2/North-America/101?listings=8&entries=5"],
+            sites.Asked);
     }
 
     [Theory]
@@ -120,6 +144,17 @@ public sealed class TrustTests : IDisposable
         catch (Exception)
         {
             // Without the game most of them fail. What counts is what they did before that.
+        }
+    }
+
+    private sealed class RecordingSites : HttpMessageHandler
+    {
+        public ConcurrentQueue<string> Asked { get; } = new();
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Asked.Enqueue(request.RequestUri!.AbsoluteUri);
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
         }
     }
 
