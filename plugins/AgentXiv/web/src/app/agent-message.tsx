@@ -23,21 +23,23 @@ import { AgentTurnActivity, AgentWorkingIndicator } from "./agent-turn-activity"
 export const AgentMessage = memo(function AgentMessage({
   canRegenerate,
   message,
+  onAnswer,
   onRegenerate,
 }: Readonly<{
   canRegenerate: boolean;
   message: ChatMessage;
+  /** Sends what the player chose. Only the last message can still be answered. */
+  onAnswer?: (choice: string) => void;
   onRegenerate: () => void;
 }>) {
   const isUser = message.role === "user";
   const isStreaming = message.state === "running";
   const answerIndex = findAnswer(message.parts, isStreaming);
+  const beforeQuestion = findTextBeforeQuestion(message.parts);
+  const isWork = (part: MessagePart, index: number) =>
+    index !== beforeQuestion && isActivityPart(part, index, answerIndex);
   const isCancelled = message.state === "stopped";
-  const activityParts = isUser
-    ? []
-    : compactActivityParts(
-        message.parts.filter((part, index) => isActivityPart(part, index, answerIndex)),
-      );
+  const activityParts = isUser ? [] : compactActivityParts(message.parts.filter(isWork));
   const answer = message.parts[answerIndex];
   const copyText = answer?.type === "text" ? answer.text : undefined;
   const lastPart = message.parts.at(-1);
@@ -76,7 +78,10 @@ export const AgentMessage = memo(function AgentMessage({
             ) : null,
           )}
           {message.parts.map((part, index) =>
-            !isUser && part.type !== "file" && index !== answerIndex ? null : (
+            !isUser &&
+            part.type !== "file" &&
+            index !== answerIndex &&
+            index !== beforeQuestion ? null : (
               <AgentMessagePart
                 inActivity={false}
                 isUser={isUser}
@@ -91,6 +96,13 @@ export const AgentMessage = memo(function AgentMessage({
               />
             ),
           )}
+          {onAnswer && !isStreaming
+            ? message.parts.map((part) =>
+                part.type === "dynamic-tool" && part.state === "output-available" ? (
+                  <Choices choices={readChoices(part)} key={part.toolCallId} onAnswer={onAnswer} />
+                ) : null,
+              )
+            : null}
           {message.sources && !isStreaming && copyText ? (
             <Sources sources={message.sources} />
           ) : null}
@@ -284,15 +296,61 @@ function findAnswer(parts: readonly MessagePart[], isStreaming: boolean) {
   return previous < 0 ? last : previous;
 }
 
+/** What it said before it asked the player something is part of the answer. */
+function findTextBeforeQuestion(parts: readonly MessagePart[]) {
+  const question = parts.findLastIndex(isQuestion);
+  return parts.findLastIndex((part, index) => part.type === "text" && index < question);
+}
+
 /** Everything before the answer is on the way to it. */
 function isActivityPart(part: MessagePart, index: number, answerIndex: number) {
-  return part.type !== "file" && (part.type !== "text" || index < answerIndex);
+  if (part.type === "text") return index < answerIndex;
+  return part.type !== "file" && !isQuestion(part);
 }
 
 /** The step in a few plain words, for the line above the answer. */
 function describeStep(part: MessagePart) {
   if (part.type === "dynamic-tool") return toolTitle(part);
   return part.type === "reasoning" ? reasoningStage(part.text) : undefined;
+}
+
+const QUESTION_TOOL = "ask_question";
+const isQuestion = (part: MessagePart) =>
+  part.type === "dynamic-tool" && part.toolName === QUESTION_TOOL;
+type Choice = { label: string; about?: string };
+
+/** `Game/QuestionTool.cs` checks them, but the model wrote them. */
+function readChoices({ input, toolName }: ToolPart): readonly Choice[] {
+  const choices = (input as { choices?: unknown } | undefined)?.choices;
+  if (toolName !== QUESTION_TOOL || !Array.isArray(choices)) return [];
+  return (choices as Partial<Choice>[]).flatMap(({ about, label }) =>
+    typeof label === "string" && label.trim()
+      ? [{ about: typeof about === "string" ? about.trim() : undefined, label: label.trim() }]
+      : [],
+  );
+}
+
+/** The answers that the player can press. They can still write another. */
+function Choices({
+  choices,
+  onAnswer,
+}: Readonly<{ choices: readonly Choice[]; onAnswer: (choice: string) => void }>) {
+  if (choices.length === 0) return null;
+  return (
+    <div className="flex w-full max-w-xl flex-col gap-1.5">
+      {choices.map(({ about, label }) => (
+        <button
+          className="flex flex-col rounded-lg border border-border bg-card px-3 py-2 text-left outline-none hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px"
+          key={label}
+          onClick={() => onAnswer(label)}
+          type="button"
+        >
+          <span className="text-sm font-medium">{label}</span>
+          {about ? <span className="text-sm text-muted-foreground">{about}</span> : null}
+        </button>
+      ))}
+    </div>
+  );
 }
 
 /** What a tool is doing, and what it has done. */

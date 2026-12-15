@@ -162,6 +162,11 @@ export function AgentChat({
                       <AgentMessage
                         canRegenerate={canChat && message === last && message.state === "done"}
                         message={message}
+                        onAnswer={
+                          canChat && message === last && message.state === "done"
+                            ? sendSuggestion
+                            : undefined
+                        }
                         onRegenerate={retry}
                       />
                     ) : null}
