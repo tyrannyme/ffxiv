@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -57,6 +58,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Hornets appear and drift slowly to the boss.",
+              "do": "Kill the hornets first.",
+              "say": "Every hornet he eats makes him hit harder.",
+              "cases": [
+                {
+                  "casts": [5013],
+                  "see": "Hornets appear, and a marker is on one of you.",
+                  "do": "Kill the hornets before they reach him.",
+                  "say": "Every hornet he eats makes him hit harder. Marked? Stand where no hornet is in line: he pulls in all that’s between you two."
+                },
+                {
+                  "casts": [5010],
+                  "see": "A circle around the boss, with someone pulled in.",
+                  "do": "Get out of the circle.",
+                  "say": "If he pulled you in, run as soon as you can move. Hornets in the circle make him stronger."
+                }
+              ]
             }
           }
         ]
@@ -96,6 +116,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "A large green blob appears and casts The Last Song.",
+              "do": "Kill the green blob at once.",
+              "say": "You have 12 seconds. If it finishes, it hits everyone very hard."
             }
           },
           {
@@ -113,6 +138,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "He jumps on a red or blue blob, then marks one of you.",
+              "do": "Red: stand together. Blue: spread out.",
+              "say": "The red one is shared by everyone in the circle. The blue one hits everyone who is near the marked player.",
+              "cases": [
+                {
+                  "casts": [3808],
+                  "see": "A blue blob, and a circle on one of you.",
+                  "do": "Get away from the marked player.",
+                  "say": "The hit is for that one alone. Marked yourself? Move away from the others."
+                },
+                {
+                  "casts": [3809],
+                  "see": "A red blob, and a stack marker on one of you.",
+                  "do": "Stand together with the marked player.",
+                  "say": "Everyone in the circle shares the hit."
+                }
+              ]
             }
           }
         ]
@@ -142,12 +186,37 @@
             "see": "A green comet marker appears over one or more non-tanks",
             "detail": "Place the marker at the edge away from the tank. When it disappears, immediately leave that location to reduce the following proximity damage.",
             "cues": ["proximity"],
-            "castActionIds": [3816, 3814],
+            "castActionIds": [3816, 3814, 4999],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "yoshushu"]
+            },
+            "glance": {
+              "see": "Green markers appear over some of you.",
+              "do": "Marked? Go to the edge.",
+              "say": "A rock lands where you stand when the marker goes away. Then run as far from it as you can.",
+              "roles": {
+                "tank": {
+                  "do": "Pull her away from the marked ones.",
+                  "say": "The rocks land where they stand, and hurt more the closer you are."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [3814, 3816],
+                  "see": "She casts Comet, and green markers appear.",
+                  "do": "Marked? Take it to the edge.",
+                  "say": "Stay there until the marker goes away, then run: a rock lands on that spot."
+                },
+                {
+                  "casts": [4999],
+                  "see": "The marker is gone, and rocks come down there.",
+                  "do": "Run far away from the rocks.",
+                  "say": "They hurt more the closer you are. Go to the other side of the room."
+                }
+              ]
             }
           },
           {
@@ -159,12 +228,31 @@
             "see": "Tioman becomes invulnerable and both wings appear as targets",
             "detail": "Heavensfall repeatedly puts circles on a player during this phase. Take your circle from the group, dodge the follow-up circles, and stay on the wings.",
             "cues": ["adds", "spread"],
-            "castActionIds": [3818],
+            "castActionIds": [3818, 3812],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "She can’t be hurt, and both wings can be targeted.",
+              "do": "Kill both wings.",
+              "say": "She hits everyone again and again, and each time it’s stronger, until both wings are gone.",
+              "cases": [
+                {
+                  "casts": [3818],
+                  "see": "Circles appear where the marked player stood.",
+                  "do": "Get out of the circles.",
+                  "say": "Marked again? Take it to the edge, away from the others, then step out."
+                },
+                {
+                  "casts": [3812],
+                  "see": "She casts Dark Star, a big hit on everyone.",
+                  "do": "Keep hitting the wings.",
+                  "say": "Nobody can avoid this one. It gets stronger each time, so the wings have to go fast."
+                }
+              ]
             }
           }
         ]
@@ -181,19 +269,20 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Sohm Al modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Heavensward/Dungeon/D02SohmAl",
+        "title": "BossMod: Sohm Al",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Dungeon/D02SohmAl",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Sohm Al",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Sohm_Al_",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Sohm_Al?oldid=1599328",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599328"
       },
       {
         "id": "eorzean-tavern",
@@ -207,7 +296,23 @@
         "title": "Sohm Al beginner guide",
         "url": "https://ru-eka.com/archives/2626",
         "kind": "community",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Sohm Al",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/dungeon/sohm_al.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: Sohm Al",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/sohm-al",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

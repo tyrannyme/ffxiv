@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -50,7 +51,7 @@
             "mechanicName": "Shining Blade",
             "command": "Move into the empty space · Avoid every glowing orb",
             "see": "Adelphel charges around the room and leaves bright spheres behind",
-            "detail": "The spheres explode after the charge sequence and apply Bleeding. Once Adelphel stops, keep clear of the orb cluster while watching for the marked landing AoE.",
+            "detail": "Each sphere explodes about five seconds after it appears, so the first ones go off while he is still charging. They apply Bleeding. Keep clear of the orb cluster while watching for the marked landing AoE.",
             "cues": ["sequence", "spread"],
             "castActionIds": [4130, 4132],
             "trust": {
@@ -58,6 +59,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "He charges around the room and leaves white orbs.",
+              "do": "Get away from the orbs.",
+              "say": "Each one blows up about five seconds after it appears and leaves you bleeding. Stay out of his path too."
             }
           },
           {
@@ -74,6 +80,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "He flies off, and a marker is on one of you.",
+              "do": "Marked? Get away from the others.",
+              "say": "He crashes down on the marked player and hits everyone close by."
             }
           }
         ]
@@ -90,7 +101,7 @@
             {
               "type": "target",
               "names": ["Ser Grinnaux", "Ser Grinnaux the Bull"],
-              "nameIds": [3850]
+              "nameIds": [3639, 3850]
             }
           ]
         },
@@ -100,7 +111,7 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Hyperdimensional Slash → Faith Unmoving",
-            "command": "Stack tears on one wall · Face a clean wall",
+            "command": "Stack tears on one wall · Clean wall behind you",
             "see": "Two long red lines leave Aetherial Tears where they hit the wall",
             "detail": "Aim both slashes toward the same part of the arena edge. When Faith Unmoving casts, stand so Grinnaux knocks you toward a wall without a tear; Arm's Length or Surecast can cancel it.",
             "cues": ["knockback", "sequence"],
@@ -115,6 +126,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Long red lines leave dark tears at the wall.",
+              "do": "Keep the tears in one place.",
+              "say": "Near a tear you get hit again and again. After two slashes he pushes everyone back, so you need a clean wall behind you.",
+              "cases": [
+                {
+                  "casts": [4134],
+                  "see": "He aims a long red line at one of you.",
+                  "do": "Out of the line, tears in one place.",
+                  "say": "It leaves a tear where it hits the wall. If it follows you, stand so that it ends near the last tear."
+                },
+                {
+                  "casts": [4135],
+                  "see": "He casts Faith Unmoving.",
+                  "do": "Have a clean wall behind you.",
+                  "say": "It pushes you 20 yalms straight away from him. With a tear behind you, you land in it and get hit again and again."
+                }
+              ]
             }
           },
           {
@@ -122,7 +152,7 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Dimensional Collapse",
-            "command": "Step into a gap between the expanding red-black arcs",
+            "command": "Step into a gap between the red-black arcs",
             "see": "Layered arc telegraphs spread across the floor",
             "cues": ["sequence"],
             "castActionIds": [4136, 4137, 4138, 4139],
@@ -135,6 +165,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Red and black half rings appear on the floor.",
+              "do": "Stand where the floor is clear.",
+              "say": "There is always a gap between them. Don’t flee to the wall if a tear is there: he often pushes everyone right after this."
             }
           }
         ]
@@ -144,14 +179,14 @@
         "order": 30,
         "kind": "boss",
         "name": "Ser Charibert",
-        "bossNameId": 4142,
+        "bossNameId": 3642,
         "watch": {
           "objectiveIndex": 2,
           "enterWhen": [
             {
               "type": "target",
-              "names": ["Ser Charibert"],
-              "nameIds": [4142]
+              "names": ["Ser Charibert", "Ser Charibert the Stern"],
+              "nameIds": [3642, 4142]
             }
           ]
         },
@@ -165,11 +200,26 @@
             "see": "Charibert vanishes and Holy Flames appear around the arena edge",
             "detail": "The untargetable Dawn and Dusk Knights only telegraph line attacks. Each surviving flame increases the incoming room-wide hit, so burn the flames while dodging the lines.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [4152, 4153],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Charibert is gone, and flames burn around the room.",
+              "do": "Kill all the flames.",
+              "say": "Each one that’s left makes his next hit on everyone worse, and too many kill you all. You can’t hurt the big knights.",
+              "cases": [
+                {
+                  "casts": [4152, 4153],
+                  "see": "A big knight points a line across the room.",
+                  "do": "Step out, then back to the flames.",
+                  "say": "The knights can’t be hurt. Every flame that’s left makes the next hit on everyone worse."
+                }
+              ]
             }
           },
           {
@@ -190,6 +240,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A burning line ties two of you together.",
+              "do": "Tied? Run away from each other.",
+              "say": "It burns you both until it snaps. Later in the fight, watch for the marching knights while you run."
             }
           },
           {
@@ -201,17 +256,17 @@
             "see": "A broken row of knights forms at the north edge",
             "detail": "The row marches straight across the room. After the add phase, two rows can overlap, so re-check both lanes before committing.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [4152, 4153, 4154, 4155],
-            "castBar": {
-              "abilityName": "White Knight's Tour",
-              "alternateAbilityNames": ["Black Knight's Tour"],
-              "sourceIds": ["bossmod"]
-            },
+            "castActionIds": [4154, 4155],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A row of knights lines up at the north wall.",
+              "do": "Go where a knight is missing.",
+              "say": "They march straight across the room. Touching one hurts and leaves you bleeding or slow. Later there are two rows at once."
             }
           }
         ]
@@ -230,10 +285,10 @@
       {
         "id": "cgwiki",
         "title": "The Vault",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Vault",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Vault?oldid=1599333",
         "kind": "wiki",
-        "revision": "oldid 1490686",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599333",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -242,16 +297,32 @@
         "kind": "article",
         "author": "Thonky",
         "revision": "2022-10-12",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Vault modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Heavensward/Dungeon/D04Vault",
+        "title": "BossMod: The Vault",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Dungeon/D04Vault",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Vault",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/dungeon/the_vault.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ru-eka",
+        "title": "ru-eka.com: The Vault",
+        "url": "https://ru-eka.com/archives/2788",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,12 +52,31 @@
             "see": "A stunned player is lined up by the short rectangular charge AoE",
             "detail": "Rock of Ages and Wooly Inspiration can leave a player unable to act. Rout is a shareable line attack: one party member can intercept it to reduce the trapped player's damage.",
             "cues": ["line-stack", "sequence"],
-            "castActionIds": [3674],
+            "castActionIds": [3674, 3672],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "reddit-rout", "action-data"]
+            },
+            "glance": {
+              "see": "The boss lines up a charge at someone lying on the floor.",
+              "do": "Stand between the boss and the victim.",
+              "say": "The charge hits hard, and the one on the floor can’t move. If you stand in its way, you two share the damage.",
+              "roles": {
+                "tank": {
+                  "do": "Step between the boss and the victim.",
+                  "say": "You take this best. The one on the floor can’t move, and you two share the damage."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [3672],
+                  "see": "A cone points at someone lying on the floor.",
+                  "do": "Get out of the cone.",
+                  "say": "It pulls you in, stuns you and throws you away. The charge comes after that: then you step in front of the victim."
+                }
+              ]
             }
           }
         ]
@@ -86,7 +106,7 @@
             "see": "Frozen knights or chirurgeons rise during the party-wide hit",
             "detail": "The red knights leave a damage-up field and the blue chirurgeons leave a haste field. Yuhelmeric gains the corresponding stacking buff if he touches one, so move him clear while the party removes the adds.",
             "cues": ["adds", "raidwide"],
-            "castActionIds": [3691],
+            "castActionIds": [3691, 3684, 3689],
             "roleNotes": {
               "tank": "Pull Yuhelmeric away from the add fields; do not drag him through them."
             },
@@ -95,6 +115,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gameskinny", "action-data"]
+            },
+            "glance": {
+              "see": "A hit on everyone, and frozen soldiers rise.",
+              "do": "Kill the frozen soldiers quickly.",
+              "say": "Some of them make a field that makes the boss stronger or faster when he touches it.",
+              "roles": {
+                "tank": {
+                  "do": "Pull the boss away from the soldiers.",
+                  "say": "Their fields make him hit harder or faster when he stands in one. Keep him at least 10 yalms from them."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [3684],
+                  "see": "A red soldier casts Rictus.",
+                  "do": "Keep the boss off that soldier.",
+                  "say": "If he touches the field around it, he hits harder. Kill the soldier."
+                },
+                {
+                  "casts": [3689],
+                  "see": "A blue soldier casts Lifeless Wind.",
+                  "do": "Keep the boss off that soldier.",
+                  "say": "If he touches the field around it, he hits faster. Kill the soldier."
+                }
+              ]
             }
           }
         ]
@@ -124,12 +169,17 @@
             "see": "Wind pushes in from the arena edge toward the center",
             "detail": "Rubble blocks the pull. Reposition early: reaching the center leaves you fettered, launched, damaged, and with Wind Resistance Down.",
             "cues": ["push"],
-            "castActionIds": [3695],
+            "castActionIds": [3695, 3697],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gameskinny", "action-data"]
+            },
+            "glance": {
+              "see": "The wind starts to pull everyone to the middle.",
+              "do": "Go behind rubble, on its outer side.",
+              "say": "The rubble stops you. In the middle you get locked up, thrown into the air, and take more from the next wind."
             }
           },
           {
@@ -147,6 +197,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gameskinny", "action-data"]
+            },
+            "glance": {
+              "see": "Opinicus casts Winds of Winter.",
+              "do": "Put rubble between you and him.",
+              "say": "In the open you take the hit, and every next wind hurts more. It breaks the rubble, so look for the new piles after it."
             }
           }
         ]
@@ -164,10 +219,10 @@
       {
         "id": "cgwiki",
         "title": "The Dusk Vigil",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Dusk_Vigil",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Dusk_Vigil?oldid=1490396",
         "kind": "wiki",
         "revision": "oldid 1490396",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gameskinny",
@@ -176,7 +231,7 @@
         "kind": "article",
         "author": "GabrielKross",
         "revision": "2015-06-24",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "reddit-rout",
@@ -186,6 +241,22 @@
         "author": "imveryfontofyou",
         "revision": "2021-09-25",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Dusk Vigil",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Dungeon/D01DuskVigil",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "reddit",
+        "title": "reddit.com: The Dusk Vigil",
+        "url": "https://www.reddit.com/r/ffxiv/comments/pv5olz/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -61,6 +62,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A line ties one of you to the boss.",
+              "do": "Tied? Run to a statue and touch it.",
+              "say": "The statue takes the line from you. If you keep it, you get hurt and paralyzed. Everyone else steps out of the small circles."
             }
           },
           {
@@ -81,6 +87,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss casts Electric Cachexia for a long time.",
+              "do": "Stand right next to the boss.",
+              "say": "The whole room is hit except close around it. Pushed away by the attack before? Run back in."
             }
           }
         ]
@@ -121,6 +132,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "The edge burns, and circles of gas turn around the boss.",
+              "do": "Find a spot without gas.",
+              "say": "The gas explodes together with his next attack. Never step into the burning edge.",
+              "cases": [
+                {
+                  "casts": [30181],
+                  "see": "The edge burns, and circles of gas turn around the boss.",
+                  "do": "See where the gas stops.",
+                  "say": "It blows up in about ten seconds, together with a hit near him or far from him. Stay out of the burning edge."
+                },
+                {
+                  "casts": [30191],
+                  "see": "He gathers fire around himself.",
+                  "do": "Away from the boss, out of the gas.",
+                  "say": "The middle is hit, but don’t run into the burning edge."
+                },
+                {
+                  "casts": [30190],
+                  "see": "He casts Ashen Ouroboros.",
+                  "do": "Close to the boss, out of the gas.",
+                  "say": "Everything further out is hit. Pick the side of him where there is no gas."
+                }
+              ]
             }
           },
           {
@@ -142,6 +178,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Gyascutus casts Body Slam.",
+              "do": "Stand near the middle.",
+              "say": "It pushes you 10 yalms away from him. From further out you land in the burning edge."
             }
           }
         ]
@@ -171,11 +212,18 @@
             "see": "A player is lifted into a glowing captive orb",
             "detail": "The orb's Sable Weave cast kills its captive if it completes. Switch to it before returning to Nidhogg.",
             "cues": ["adds"],
+            "castActionIds": [30203, 30204],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "One of you is lifted up and locked in an orb.",
+              "do": "Kill the orb at once.",
+              "say": "You have 15 seconds. If Sable Weave finishes, the one inside dies."
             }
           },
           {
@@ -187,7 +235,7 @@
             "see": "Nidhogg casts Hot Tail or Hot Wing",
             "detail": "Tail covers the length of his facing; Wing covers the lines beneath both wings. Also leave any eye-shaped circle marker under you.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [30196, 30194],
+            "castActionIds": [30196, 30197, 30194, 30195],
             "castBar": {
               "abilityName": "Hot Tail",
               "alternateAbilityNames": ["Hot Wing"],
@@ -198,6 +246,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Nidhogg casts Hot Tail or Hot Wing.",
+              "do": "Tail: to his side. Wing: under him.",
+              "say": "Tail burns a line from his head to his tail. Wing burns both sides of him.",
+              "cases": [
+                {
+                  "casts": [30196, 30197],
+                  "see": "Nidhogg casts Hot Tail.",
+                  "do": "Go to his side.",
+                  "say": "A wide line burns along his whole body, in front and behind. An eye under your feet? Get out of that too."
+                },
+                {
+                  "casts": [30194, 30195],
+                  "see": "Nidhogg casts Hot Wing.",
+                  "do": "Go under him, in line with his body.",
+                  "say": "Both sides of him burn. An eye under your feet? Get out of that too, but stay in the middle."
+                }
+              ]
             }
           },
           {
@@ -219,6 +286,92 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Nidhogg flies off, and each of you gets a circle.",
+              "do": "Out of his line, then spread out.",
+              "say": "He burns a wide line across the room. Stay beside it, and keep your circle off the others.",
+              "cases": [
+                {
+                  "casts": [30198],
+                  "see": "Nidhogg casts Cauterize from outside the room.",
+                  "do": "Get out of his line.",
+                  "say": "It’s 22 yalms wide. Stand beside it, and keep your circle off the others."
+                },
+                {
+                  "casts": [30202],
+                  "see": "A circle on each of you.",
+                  "do": "Spread out, beside his line.",
+                  "say": "Each circle hits everyone in it, so don’t stand together. His burning line comes at the same time."
+                },
+                {
+                  "casts": [30200],
+                  "see": "A circle with an eye under your feet.",
+                  "do": "Step out of the circle.",
+                  "say": "His burning lines often come at the same time, so look where you step."
+                }
+              ]
+            }
+          },
+          {
+            "id": "nidhogg-massacre",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Massacre",
+            "command": "Kill all the dragons before the gauge is full.",
+            "see": "Nidhogg flies off, dragons appear and a gauge fills up",
+            "detail": "The fuller Nidhogg’s Rancor is, the harder Massacre hits. At 100 it kills everyone.",
+            "cues": ["adds", "raidwide"],
+            "castActionIds": [30207],
+            "castBar": {
+              "abilityName": "Massacre",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Nidhogg is gone, dragons attack and a gauge fills up.",
+              "do": "Kill all the dragons fast.",
+              "say": "The fuller the gauge, the harder his next attack hits. At 100 it kills everyone.",
+              "cases": [
+                {
+                  "casts": [30207],
+                  "see": "Nidhogg casts Massacre.",
+                  "do": "Heal up, nobody can avoid it.",
+                  "say": "It hits everyone, and he hits everyone once more when he lands."
+                }
+              ]
+            }
+          },
+          {
+            "id": "nidhogg-horrid-blaze",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Horrid Blaze",
+            "command": "Stack with the marked player.",
+            "see": "A stack marker on one player",
+            "detail": "It comes once the dragons are dead. Everyone in the circle shares the hit.",
+            "cues": ["stack"],
+            "castActionIds": [30224],
+            "castBar": {
+              "abilityName": "Horrid Blaze",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "A stack marker is on one of you.",
+              "do": "Stand together with the marked player.",
+              "say": "Everyone in the circle shares the hit. Alone it hurts a lot."
             }
           }
         ]
@@ -228,10 +381,10 @@
       {
         "id": "cgwiki",
         "title": "The Aery",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Aery",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Aery?oldid=1599330",
         "kind": "wiki",
-        "revision": "Updated for 6.2",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599330",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -239,15 +392,16 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-aery",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Aery encounter modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Heavensward/Dungeon/D03Aery",
+        "title": "BossMod: The Aery",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Dungeon/D03Aery",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "game-data",

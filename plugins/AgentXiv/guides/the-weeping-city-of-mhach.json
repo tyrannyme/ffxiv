@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -61,6 +62,89 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-duty", "ravens", "gamer-escape"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The boss digs in and everyone is pulled to the middle.",
+              "do": "Stand on a web near the edge.",
+              "say": "Orange marker before it? Drop your web at the edge. Off the webs the pull drags you under the boss, and that kills."
+            }
+          },
+          {
+            "id": "arachne-keyknot-web",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Keyknot",
+            "command": "Some drop through the hole and destroy the Keyknots.",
+            "see": "Everyone is lifted onto the web and the boss keeps casting Implosion",
+            "detail": "The Spitting Spider leaves a hole in the web when it dies. One group jumps down and breaks every pillar; the others stay up and deal with the orbs. Implosion goes on until the pillars are gone.",
+            "cues": ["adds", "raidwide"],
+            "castActionIds": [6195],
+            "castBar": {
+              "abilityName": "Implosion",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "see": "Everyone is up on the web, and the boss casts Implosion.",
+              "do": "Break the pillars down below.",
+              "say": "Kill the Spitting Spider and some of you jump through its hole. The big hits on everyone go on until all the Keyknots are gone."
+            }
+          },
+          {
+            "id": "arachne-shadow-burst",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shadow Burst",
+            "command": "Stack with the marked player.",
+            "see": "A stack marker on one player",
+            "detail": "One player alone can’t take it. If it’s on you, stand still close to the group.",
+            "cues": ["stack"],
+            "castActionIds": [6200],
+            "castBar": {
+              "abilityName": "Shadow Burst",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-duty"]
+            },
+            "glance": {
+              "see": "A stack marker is on one player.",
+              "do": "Stand together with the marked player.",
+              "say": "The hit is shared by everyone in the circle. Marked yourself? Stay close to the group."
+            }
+          },
+          {
+            "id": "arachne-frond-affeared",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Frond Affeared",
+            "command": "Look away from the boss.",
+            "see": "Arachne Eve casts Frond Affeared",
+            "detail": "Whoever faces her gets Hysteria and runs around without control.",
+            "castActionIds": [6202],
+            "castBar": {
+              "abilityName": "Frond Affeared",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-duty"]
+            },
+            "glance": {
+              "see": "The boss casts Frond Affeared.",
+              "do": "Turn your back to the boss.",
+              "say": "If you face her when it ends, you get Hysteria and lose control of your character."
             }
           }
         ]
@@ -89,8 +173,9 @@
             "mechanicName": "Mega Death",
             "command": "Take exactly one green puddle before Mega Death.",
             "see": "Necropurge puddles appear as Forgall begins Mega Death",
-            "detail": "One Gradual Zombification stack is required to live. Do not take puddles earlier, and stand beside a Poison Mist early when it will become the required puddle.",
+            "detail": "One Gradual Zombification stack is required to live; a second one turns you into a zombie. Before the three adds no Mega Death follows, so stay out of the puddles there. When Poison Mists float around later, stand beside one early: it becomes the puddle.",
             "cues": ["poison", "sequence"],
+            "castActionIds": [6090, 6078, 6079, 6103, 6104],
             "castBar": {
               "abilityName": "Mega Death",
               "sourceIds": ["cgwiki-duty", "ravens"]
@@ -100,6 +185,105 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-duty", "ravens", "community-megadeath"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Green circles on the floor while Mega Death is cast.",
+              "do": "Stand in exactly one green circle.",
+              "say": "Be in it when it goes off: without that one stack Mega Death kills you. Two turn you into a zombie. After Evil Mist the green orbs become the circles.",
+              "cases": [
+                {
+                  "casts": [6078, 6079, 6104],
+                  "see": "Green circles appear on the floor.",
+                  "do": "After the three adds, stand in one.",
+                  "say": "From then on Mega Death follows each time, and one stack keeps you alive. Earlier in the fight, stay out of all of them."
+                },
+                {
+                  "casts": [6103],
+                  "see": "A harpy casts Necropurge on a green circle.",
+                  "do": "Get out of the green circle.",
+                  "say": "It turns you slowly into a zombie, and nothing needs that yet. Kill the harpies before they finish."
+                }
+              ]
+            }
+          },
+          {
+            "id": "forgall-brand-of-the-fallen",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Brand of the Fallen",
+            "command": "Marked players stand together.",
+            "see": "Arrows above a few players",
+            "detail": "The further the marked players are from each other, the more it hurts, and it turns them into toads.",
+            "cues": ["stack"],
+            "castActionIds": [6092],
+            "castBar": {
+              "abilityName": "Brand of the Fallen",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "see": "Arrows appear above some players.",
+              "do": "Marked? Stand with the others marked.",
+              "say": "The further apart you are, the harder it hits, and you turn into a toad. No arrow? Nothing to do."
+            }
+          },
+          {
+            "id": "forgall-punishing-ray",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Punishing Ray",
+            "command": "One player in each glowing puddle.",
+            "see": "Red puddles of light all over the floor",
+            "detail": "Every puddle without a player makes the hit on everyone worse. If a line of fire covers your puddle, let the line go off first.",
+            "cues": ["raidwide"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "see": "Red puddles of light appear all over the floor.",
+              "do": "Stand in an empty one, alone.",
+              "say": "One player for each puddle, or the hit on everyone gets worse. A line through your puddle? Wait until it went off."
+            }
+          },
+          {
+            "id": "forgall-hell-wind",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hell Wind",
+            "command": "Heal everyone up right after it.",
+            "see": "Forgall casts Hell Wind",
+            "detail": "It leaves the whole raid with almost no health, and nobody can avoid it.",
+            "cues": ["raidwide"],
+            "castActionIds": [6091],
+            "castBar": {
+              "abilityName": "Hell Wind",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-duty"]
+            },
+            "glance": {
+              "see": "The boss casts Hell Wind.",
+              "do": "Nothing to dodge. Get healed after it.",
+              "say": "It leaves everyone with almost no health. Don’t get hit by anything until you’re healed.",
+              "roles": {
+                "healer": {
+                  "do": "Heal everyone as soon as it hits.",
+                  "say": "It leaves the whole raid with almost no health, so any next hit kills."
+                }
+              }
             }
           },
           {
@@ -111,6 +295,7 @@
             "see": "Summoned Succubus appears and begins Beguiling Mist",
             "detail": "Beguiling Mist mind-controls players toward death. Kill Haagenti next and look away from its Mortal Ray.",
             "cues": ["adds"],
+            "castActionIds": [6086, 6094, 6100],
             "castBar": {
               "abilityName": "Beguiling Mist",
               "sourceIds": ["cgwiki-duty", "ravens"]
@@ -120,6 +305,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "see": "Three demons join the fight.",
+              "do": "Kill the Succubus first.",
+              "say": "Stun her or interrupt her when she casts Beguiling Mist, or she takes control of everyone near her. Then kill the Haagenti.",
+              "cases": [
+                {
+                  "casts": [6094],
+                  "see": "The Succubus casts Beguiling Mist.",
+                  "do": "Stun or interrupt the Succubus.",
+                  "say": "If it finishes, everyone near her loses control and walks off. Kill her before the other two."
+                },
+                {
+                  "casts": [6100],
+                  "see": "The Haagenti casts Mortal Ray.",
+                  "do": "Turn away from the Haagenti.",
+                  "say": "If you face it you get Doom, and that kills you unless a healer takes it off in time.",
+                  "roles": {
+                    "healer": {
+                      "do": "Turn away, then cleanse Doom.",
+                      "say": "Whoever faced it has Doom and dies when it runs out. Esuna takes it off."
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -149,6 +359,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The boss casts Flaring Epigraph and red circles light up.",
+              "do": "Stand on a red circle, then get inside.",
+              "say": "All three circles need a player. That makes the shield in the middle, and anyone outside it dies in the blast."
+            }
+          },
+          {
+            "id": "headstone-big-burst",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Void Fire",
+            "command": "Kill the Void Fire on the side platforms.",
+            "see": "Void Fires appear at both ends and cast Big Burst",
+            "detail": "A group goes to each side at once, because walls close behind them. The fire has to die before its cast ends. Then kill Parthenope to open the walls.",
+            "cues": ["adds", "raidwide"],
+            "castActionIds": [6233],
+            "castBar": {
+              "abilityName": "Big Burst",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "see": "Fires appear on both side platforms and cast Big Burst.",
+              "do": "Run to a side and kill the fire.",
+              "say": "A group goes to each end right away, before the walls close. If a fire finishes its cast, it hits everyone."
             }
           }
         ]
@@ -179,11 +421,43 @@
             "see": "Black Hole sends each alliance to a separate platform",
             "detail": "An unoccupied circle locks the other alliances. Kill the Singularity Echo and adds, then destroy Ozmashade before Doomsday wipes the raid.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [6144],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Ozma swallows everyone, and each alliance gets a platform.",
+              "do": "One on the circle, the rest kill.",
+              "say": "Without somebody on your circle, the other alliances can’t go on. Then jump down and destroy Ozmashade fast: if Doomsday goes off, everyone dies."
+            }
+          },
+          {
+            "id": "ozmashade-assimilation",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Assimilation",
+            "command": "Look away from Ozmashade.",
+            "see": "Ozmashade casts Assimilation",
+            "detail": "Whoever faces it fills up with Assimilation and gets locked in a gaol that the others have to break. Keep your back to it until the debuff is gone.",
+            "castActionIds": [6146],
+            "castBar": {
+              "abilityName": "Assimilation",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-duty"]
+            },
+            "glance": {
+              "see": "Ozmashade casts Assimilation.",
+              "do": "Turn your back to Ozmashade.",
+              "say": "If you face it you get locked up, and the others lose time breaking you out. Got the debuff? Stay turned away until it’s gone."
             }
           },
           {
@@ -200,6 +474,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "see": "Ozma turns into a pyramid.",
+              "do": "Get off the platforms, onto the ring.",
+              "say": "Lines shoot down all three platforms at once. Later a die counts down over some of you: then don’t move or attack until it’s gone."
             }
           },
           {
@@ -219,6 +498,99 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-duty", "ravens", "community-ozma"]
+            },
+            "glance": {
+              "see": "Ozma turns into a cube.",
+              "do": "Go to the inner end, right next to Ozma.",
+              "say": "The whole ring is hit first. Then lasers shoot at the ones Ozma hates most, so stay away from the tanks.",
+              "roles": {
+                "tank": {
+                  "do": "Next to Ozma, then away from the group.",
+                  "say": "After the hit on the ring, lasers shoot through you. Take them away from the others, and run into the floating orbs alone."
+                }
+              }
+            }
+          },
+          {
+            "id": "ozma-holy",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Holy",
+            "command": "Keep floor behind you: it pushes you a little.",
+            "see": "Ozma casts Holy",
+            "detail": "It hits everyone and pushes them 3 yalms away from the middle. There is no wall, so from the edge you fall.",
+            "cues": ["knockback", "raidwide"],
+            "castActionIds": [6190],
+            "castBar": {
+              "abilityName": "Holy",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Ozma casts Holy.",
+              "do": "Get away from the edge behind you.",
+              "say": "It hits everyone and pushes you a few steps back. There is no wall here, so from the edge you fall to your death."
+            }
+          },
+          {
+            "id": "ozma-meteor-impact",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Meteor Impact",
+            "command": "Drop the purple markers far apart.",
+            "see": "Purple markers on one or two players of each alliance",
+            "detail": "The meteor lands where the marked player stands and hurts more the closer you are. Two that land close together blow up and hit everyone hard. Then kill them.",
+            "cues": ["proximity", "adds"],
+            "castActionIds": [6453],
+            "castBar": {
+              "abilityName": "Meteor Impact",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "see": "A purple marker is on you.",
+              "do": "Drop it far from the other markers.",
+              "say": "The meteor lands where you stand. Two close together blow up and hit the whole raid, and that can kill. Drop it, then run.",
+              "cases": [
+                {
+                  "casts": [6453],
+                  "see": "A meteor lands.",
+                  "do": "Get away from where it lands.",
+                  "say": "It hurts more the closer you are. Kill it after that, before it can meet another one."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ozma-meteor-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Meteor",
+            "command": "Stack with your own alliance, in one group only.",
+            "see": "A stack marker on one player of each alliance",
+            "detail": "It leaves Magic Vulnerability Up, so a second one right after it is much worse.",
+            "cues": ["stack"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-duty"]
+            },
+            "glance": {
+              "see": "A stack marker on one player of each alliance.",
+              "do": "Stand together with your alliance.",
+              "say": "Only in one group: it makes the next magic hit much worse."
             }
           }
         ]
@@ -249,11 +621,114 @@
             "see": "An Extension traps players in tentacles",
             "detail": "Trapped players die if the tentacle's Garrote resolves. Avoid the Extension circles before they spawn.",
             "cues": ["adds"],
+            "castActionIds": [6162, 6163, 6174],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Purple circles appear, then tentacles grab someone.",
+              "do": "Out of the purple, then kill tentacles.",
+              "say": "Whoever they hold dies in a few seconds. Everyone hits the tentacles until the players are free.",
+              "cases": [
+                {
+                  "casts": [6162, 6163],
+                  "see": "Purple circles appear on the floor.",
+                  "do": "Get well out of the purple circles.",
+                  "say": "Tentacles grab whoever is in them or right beside them. Somebody caught? Kill the tentacles at once."
+                },
+                {
+                  "casts": [6174],
+                  "see": "Tentacles hold a player and cast Garrote.",
+                  "do": "Kill the tentacles now.",
+                  "say": "If they finish, whoever they hold dies. You have about seven seconds."
+                }
+              ]
+            }
+          },
+          {
+            "id": "calofisteri-haircut",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Haircut",
+            "command": "Go to the side without the blade.",
+            "see": "Half of her hair grows into a huge blade",
+            "detail": "It cuts the whole half of the arena on that side and nothing is drawn until just before. After Depth Charge it comes right away from where she stopped.",
+            "cues": ["cleave"],
+            "castActionIds": [6155, 6159, 6176],
+            "castBar": {
+              "abilityName": "Haircut",
+              "alternateAbilityNames": ["Depth Charge"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "see": "Her hair grows into a huge blade on one side.",
+              "do": "Go to the side without the blade.",
+              "say": "It cuts that whole half of the arena, and the mark on the floor comes only two seconds before.",
+              "cases": [
+                {
+                  "casts": [6176],
+                  "see": "She casts Depth Charge, and one side of her is a blade.",
+                  "do": "Out from in front of her.",
+                  "say": "She charges straight ahead, and nothing is drawn. Right after it she cuts the whole half on the side of her blade."
+                }
+              ]
+            }
+          },
+          {
+            "id": "calofisteri-penetration",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Penetration",
+            "command": "Turn away from her, with a clear spot ahead of you.",
+            "see": "Calofisteri casts Penetration",
+            "detail": "Whoever faces her gets pulled in to the bulbs at the middle. Whoever looks away gets pushed away from her instead.",
+            "cues": ["push", "knockback"],
+            "castActionIds": [6178],
+            "castBar": {
+              "abilityName": "Penetration",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "see": "She casts Penetration, and flowers are out.",
+              "do": "Turn away, towards a clear spot.",
+              "say": "If you face her, she pulls you into the bulbs in the middle. If you don’t, she pushes you away, so have no bulb ahead of you."
+            }
+          },
+          {
+            "id": "calofisteri-living-locks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Living Lock",
+            "command": "Close to the axes, far from the bulbs.",
+            "see": "Flowers of hair grow out of the floor, shaped like axes, bulbs or scythes",
+            "detail": "Axes hit a ring around themselves, so right beside one is safe. Bulbs hit a big circle around themselves. Scythes shoot a wide line across the arena. Nothing is drawn on the floor.",
+            "cues": ["donut", "lane"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-duty"]
+            },
+            "glance": {
+              "see": "Hair grows out of the floor: axes, bulbs or scythes.",
+              "do": "Stand close to an axe, far from bulbs.",
+              "say": "Axes hit all around but not right beside them. Bulbs hit what is near. Scythes shoot a wide line across, so get out of their way."
             }
           },
           {
@@ -263,17 +738,49 @@
             "mechanicName": "Bijous",
             "command": "Kill small Bijous before Grand Bijous.",
             "see": "Calofisteri draws power from her jewel and Bijous spawn",
-            "detail": "Small Bijous finish Energize first; every completed cast strengthens the following Dancing Mad raidwide.",
+            "detail": "Small Bijous finish Recharge first, in 30 seconds; the big ones need 60. Every completed cast strengthens the following Dancing Mad raidwide.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [6437, 6438],
             "castBar": {
-              "abilityName": "Energize",
-              "sourceIds": ["cgwiki-duty", "ravens"]
+              "abilityName": "Recharge",
+              "sourceIds": ["bossmod", "local-game-data"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-duty", "ravens"]
+            },
+            "glance": {
+              "see": "She draws power, and small and big jewels appear.",
+              "do": "Kill the small jewels first.",
+              "say": "They finish in 30 seconds, the big ones in 60. Each one that finishes makes her next big hit on everyone stronger."
+            }
+          },
+          {
+            "id": "calofisteri-feint-particle-beam",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Feint Particle Beam",
+            "command": "Marked: keep running along the edge.",
+            "see": "A marker on a player while the jewels are up",
+            "detail": "About sixteen small blasts follow the marked player one after another. Standing still means taking all of them.",
+            "cues": ["sequence"],
+            "castActionIds": [6439],
+            "castBar": {
+              "abilityName": "Feint Particle Beam",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-duty"]
+            },
+            "glance": {
+              "see": "A marker is on you while the jewels are up.",
+              "do": "Keep running along the edge.",
+              "say": "About sixteen blasts follow you one after another. Keep them away from the others, and don’t stop."
             }
           }
         ]
@@ -300,10 +807,10 @@
       {
         "id": "cgwiki-duty",
         "title": "The Weeping City of Mhach",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Weeping_City_of_Mhach",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Weeping_City_of_Mhach?oldid=1536672",
         "kind": "wiki",
-        "revision": "current page",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1536672",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ravens",
@@ -311,7 +818,7 @@
         "url": "https://ravensreminders.com/tldrguide/weeping-city-of-mhach-the/",
         "kind": "article",
         "author": "Raven's Reminders",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
@@ -333,6 +840,24 @@
         "url": "https://www.reddit.com/r/TalesFromDF/comments/jvkcwf/wiping_city_woes/",
         "kind": "community",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Weeping City of Mhach",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Alliance",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Weeping City of Mhach",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/alliance/weeping_city.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

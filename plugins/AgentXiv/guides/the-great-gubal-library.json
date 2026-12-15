@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -47,6 +48,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["thonky", "status-data"]
+            },
+            "glance": {
+              "see": "One of you has Misery after the Spandules.",
+              "do": "Use /comfort next to them.",
+              "say": "They take more damage until somebody does that within 10 yalms. Esuna doesn’t help."
             }
           }
         ]
@@ -73,11 +79,11 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Disclosure after Words of Winter",
-            "command": "Slide around the Tome to its back side.",
-            "see": "The frozen Tome glows and begins casting Disclosure",
-            "detail": "Disclosure kills anyone left in front. With the floor frozen, make small deliberate inputs: slide sideways into a fence, then forward past the Tome. Avoid the earlier purple lanes so Slow does not cost the crossing.",
+            "command": "Get around the Tome to its back side.",
+            "see": "The Tome closes, glows and begins casting Disclosure",
+            "detail": "Disclosure kills anyone left in front. The first time the floor is dry; after that it is frozen, so make small deliberate inputs: slide sideways into a fence, then forward past the Tome. Avoid the earlier purple lanes so Slow does not cost the crossing. Then keep away from the Tome: it spins back and knocks nearby players away.",
             "cues": ["sequence"],
-            "castActionIds": [3518, 4818, 3961],
+            "castActionIds": [3518, 4818, 3961, 3517],
             "castBar": {
               "abilityName": "Disclosure",
               "sourceIds": ["cgwiki", "thonky", "bossmod", "action-data"]
@@ -87,6 +93,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod", "action-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The book closes, glows and casts Disclosure.",
+              "do": "Run past the book to its other side.",
+              "say": "Everyone still in front of it dies. On ice, slide to the fence first, then forward. Once past, get away from the book: it spins.",
+              "cases": [
+                {
+                  "casts": [3961, 3517],
+                  "see": "It casts Words of Winter, and the floor turns to ice.",
+                  "do": "Move little: every step slides now.",
+                  "say": "Soon it closes again and you have to get past it. Then slide sideways to the fence first, and forward after that."
+                }
+              ]
             }
           }
         ]
@@ -115,13 +135,27 @@
             "mechanicName": "Page 64 orbs",
             "command": "Kill Page 64s; drag each orb through Byblos.",
             "see": "Byblos becomes invulnerable on its book and two Page 64s appear",
-            "detail": "Each dead Page 64 leaves an orb tethered to a player. Route it directly through Byblos to end its invulnerability. After the first phase, oil clouds destroy the orb—clear a safe path before moving it.",
+            "detail": "Each dead Page 64 leaves an orb tethered to a player. Route it directly through Byblos to end its invulnerability. After the first phase, the wind clouds on the floor destroy the orb—clear a safe path before moving it.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [5058],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Byblos is on its book and can’t be hurt.",
+              "do": "Kill both Page 64s.",
+              "say": "Each leaves an orb tied to one of you. Tied? Run past Byblos so the orb goes through it. The others stay out of the orb’s way.",
+              "cases": [
+                {
+                  "casts": [5058],
+                  "see": "A Page 64 casts Death Ray.",
+                  "do": "Out of the line, then kill the Page 64.",
+                  "say": "It leaves an orb tied to one of you. Tied? Run past Byblos so the orb goes through it. Keep the orb out of the clouds."
+                }
+              ]
             }
           },
           {
@@ -129,10 +163,10 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Head Down",
-            "command": "If targeted, move close to Byblos and share it.",
+            "command": "If targeted, move close to Byblos.",
             "see": "Byblos targets a player and begins casting Head Down",
-            "detail": "The charge hits everyone in its path. Staying close shortens its path, letting the party share the damage instead of leaving one player to take it alone.",
-            "cues": ["line-stack"],
+            "detail": "The charge hits everyone in its path, and running away does not avoid it. Staying close shortens its path, so fewer others are hit.",
+            "cues": ["lane"],
             "castActionIds": [4163],
             "castBar": {
               "abilityName": "Head Down",
@@ -143,6 +177,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod", "action-data"]
+            },
+            "glance": {
+              "see": "Byblos aims a charge at one of you.",
+              "do": "Targeted? Run up close to Byblos.",
+              "say": "You can’t outrun it, but up close the charge is short and hits nobody else. Not you? Get out of the line."
             }
           }
         ]
@@ -183,6 +222,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod", "action-data"]
+            },
+            "glance": {
+              "see": "Columns of light rise from the big circles.",
+              "do": "One player for each column.",
+              "say": "Two columns need two of you at once, three need three. Once it’s chained, go to the next. Any circle left over calls an enemy."
             }
           },
           {
@@ -194,11 +238,25 @@
             "see": "A target marker appears over a player",
             "detail": "The marker leaves a pulsing Void Spark that repeatedly applies Vulnerability Up. Keep it off the platform circles and away from the party, then treat its area as unsafe.",
             "cues": ["spread", "poison"],
+            "castActionIds": [3780],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A red marker is above your head.",
+              "do": "Go to the edge, between the circles.",
+              "say": "An orb drops where you stand and keeps blowing up. Each hit makes you take more damage, so it has to be out of the way.",
+              "cases": [
+                {
+                  "casts": [3780],
+                  "see": "A purple orb is about to blow up.",
+                  "do": "Stay away from the orb.",
+                  "say": "It goes off again and again, and each hit makes you take more damage."
+                }
+              ]
             }
           }
         ]
@@ -208,9 +266,10 @@
       {
         "id": "cgwiki",
         "title": "The Great Gubal Library",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Great_Gubal_Library",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Great_Gubal_Library?oldid=1599334",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599334"
       },
       {
         "id": "thonky",
@@ -218,7 +277,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-great-gubal-library",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "status-data",
@@ -238,12 +297,26 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Great Gubal Library modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Heavensward/Dungeon/D05GreatGubalLibrary",
+        "title": "BossMod: The Great Gubal Library",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Dungeon/D05GreatGubalLibrary",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ru-eka",
+        "title": "ru-eka.com: The Great Gubal Library",
+        "url": "https://ru-eka.com/archives/2836",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameskinny",
+        "title": "gameskinny.com: The Great Gubal Library",
+        "url": "https://www.gameskinny.com/tips/ffxiv-heavensward-the-great-gubal-library-dungeon-guide/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
