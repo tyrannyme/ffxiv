@@ -21,6 +21,7 @@
     "variant": "synced-extreme",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,11 +50,64 @@
             "see": "Eight water towers count down; then both healers receive stack markers",
             "detail": "Assign one player to every tower. Occupied towers become puddles that grant Fire Resistance; split into two light parties and resolve each healer stack inside a separate puddle.",
             "cues": ["stack", "sequence"],
+            "castActionIds": [15685, 15687],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Eight pools with timers, then marks on both healers.",
+              "do": "One player per pool, then two stacks.",
+              "say": "An empty pool turns into an enemy. Then stack with your healer, each group in its own pool. A stack outside the water burns everybody.",
+              "cases": [
+                {
+                  "casts": [15685],
+                  "see": "Eight pools with timers appear.",
+                  "do": "One player in each pool.",
+                  "say": "An empty pool turns into an enemy. If Titania casts Phantom Rune first, dodge that and then take your pool."
+                },
+                {
+                  "casts": [15687],
+                  "see": "Both healers are marked to stack.",
+                  "do": "Two stacks, each in its own pool.",
+                  "say": "A stack outside the water burns everybody. Late in the fight roots cross two of the middle pools, so use the two without roots."
+                }
+              ]
+            }
+          },
+          {
+            "id": "titania-ex-divination-rune",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Divination Rune",
+            "command": "Face her away; everyone else stays out of her front",
+            "see": "Titania casts Divination Rune at her main target, with nothing on the floor",
+            "detail": "A wide cone that reaches across the whole arena and is meant for one tank. It kills anybody else who stands in front of her.",
+            "cues": ["tankbuster", "cleave"],
+            "castActionIds": [15690],
+            "castBar": {
+              "abilityName": "Divination Rune",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "She casts Divination Rune, the floor shows nothing.",
+              "do": "Stay away from her front.",
+              "say": "It is a wide hit for the tank that reaches to the wall. It kills anyone else in front of her.",
+              "roles": {
+                "tank": {
+                  "do": "Turn her away from the group.",
+                  "say": "The hit is wide and reaches to the wall. Use something that protects you."
+                }
+              }
             }
           },
           {
@@ -61,9 +115,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Phantom Rune",
-            "command": "Open wings: move out; spinning staff: move in",
-            "see": "During Phantom Rune's cast, Titania opens butterfly wings or spins her staff",
-            "detail": "This is a circle or donut based on the animation, including the random late-fight pair. React to each tell rather than assuming the order.",
+            "command": "Circle on the floor: move out; ring: move in",
+            "see": "During Phantom Rune's cast, the floor lights up in a circle around Titania or everywhere but under her",
+            "detail": "It is a circle or a donut. The first one of the fight is always the circle, and the last one before the forest always the donut. Near the end two come in a row in either order, so read the floor each time.",
             "cues": ["donut"],
             "castBar": {
               "abilityName": "Phantom Rune",
@@ -74,6 +128,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern", "game-data"]
+            },
+            "glance": {
+              "see": "The floor lights up around Titania.",
+              "do": "Circle: get out. Ring: get under her.",
+              "say": "With the ring only the spot right under her is safe. Later you can’t know which one comes, so read the floor each time."
             }
           },
           {
@@ -90,6 +149,48 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Lightning ties Titania to one player.",
+              "do": "Take one hit, then the next takes it.",
+              "say": "It strikes about every five seconds and hits everyone near the tethered player, so stand away from the group. A second hit on the same player kills."
+            }
+          },
+          {
+            "id": "titania-ex-fae-light",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Fae Light",
+            "command": "Tanks share three hits; everyone else stays out of her front",
+            "see": "Titania casts Fae Light at her main target",
+            "detail": "Three tank hits in a row, in a cone in front of her. Both tanks stand together and share all three, or one takes them with an invulnerability.",
+            "cues": ["tankbuster", "stack"],
+            "castActionIds": [15660],
+            "castBar": {
+              "abilityName": "Fae Light",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "She casts Fae Light at the tank.",
+              "do": "Stay away from her front.",
+              "say": "Three hard hits come in a row, about two seconds apart. They are for the tanks, and they hit everyone in front of her.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Both tanks stand together.",
+                  "say": "Three hard hits come in a row and you share them. Stay together until the third one."
+                },
+                "healer": {
+                  "do": "Heal the tanks through three hits.",
+                  "say": "They come about two seconds apart. Stay away from her front yourself."
+                }
+              }
             }
           },
           {
@@ -101,11 +202,31 @@
             "see": "Opposite corners fill with thorn lines as support-to-DPS tethers attach",
             "detail": "Start in assigned support and DPS groups on opposite sides, then run to the two corners untouched by thorns. Break the tethers promptly without crossing the hazards.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [15662, 17111],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Roots grow from two corners, and vines tie you in pairs.",
+              "do": "Run apart, to the corners without roots.",
+              "say": "Tanks and healers go to one free corner, damage dealers to the other. The vines hurt until you are far enough apart, and the roots hold you in place.",
+              "cases": [
+                {
+                  "casts": [15662],
+                  "see": "Roots grow from two corners or two sides.",
+                  "do": "Go where no roots grow.",
+                  "say": "Pools on the floor: stack with your healer in the two middle pools without roots. No pools: vines tie you in pairs next, so run apart to the two free corners."
+                },
+                {
+                  "casts": [17111],
+                  "see": "She casts Chain of Brambles.",
+                  "do": "Wait for the vines, then run apart.",
+                  "say": "Tanks and healers run one way, damage dealers the other. If roots are on the floor, run to the two corners without them. The vines hurt until you are far apart."
+                }
+              ]
             }
           },
           {
@@ -115,13 +236,129 @@
             "mechanicName": "Mustardseed, Puck, and Peaseblossom",
             "command": "Kill Mustardseed first; tanks separate the others",
             "see": "Titania becomes untargetable and the three named adds spawn with a filling power gauge",
-            "detail": "Mustardseed's Whispering Wind is the urgent wipe threat. Tanks keep Puck and Peaseblossom apart while the party defeats every add before Titania's Power finishes filling.",
+            "detail": "Mustardseed's Whispering Wind is the urgent wipe threat. Tanks keep Puck and Peaseblossom apart while the party defeats them. They come back as giants, and those have to be defeated too before Titania's Power finishes filling. The giant Mustardseed's Whispering Wind is only a hit on everyone.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [16240, 16610],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern", "pcgamesn"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Titania is gone and three enemies appear.",
+              "do": "Kill Mustardseed first.",
+              "say": "Its Whispering Wind kills everyone if it lives too long. Then Puck, then Peaseblossom. They come back as giants, who have to die before Titania’s Power is full.",
+              "roles": {
+                "tank": {
+                  "do": "Keep Puck and Peaseblossom apart.",
+                  "say": "Close together they protect each other. Puck hits harder and harder. Mustardseed can’t be moved."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [16240],
+                  "see": "Mustardseed casts Whispering Wind.",
+                  "do": "Kill Mustardseed before it ends.",
+                  "say": "The cast takes 15 seconds, and then it kills everyone."
+                },
+                {
+                  "casts": [16610],
+                  "see": "The giant Mustardseed casts Whispering Wind.",
+                  "do": "Heal up, it hits everyone.",
+                  "say": "You can’t avoid this one, but it doesn’t wipe you. Keep hitting the giants, they have to die before Titania’s Power is full."
+                }
+              ]
+            }
+          },
+          {
+            "id": "titania-ex-pucks-breath-bombs",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Puck's Breath + War and Pease",
+            "command": "Unmarked players stack; marked players go far away",
+            "see": "Giant Puck puts a stack marker on one player while giant Peaseblossom marks others with big circles",
+            "detail": "The stack hit has to be shared by the group. The circles reach 10 yalms, so one marked player who stays close hits the whole stack.",
+            "cues": ["stack", "spread"],
+            "castActionIds": [15681, 15680],
+            "castBar": {
+              "abilityName": "Puck's Breath",
+              "alternateAbilityNames": ["War and Pease"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "One player has a stack marker, others have big circles.",
+              "do": "Big circle: get far away. Others: stack.",
+              "say": "The group has to share the stack hit. The big circles reach 10 yalms, so a marked player who stays near hits everyone.",
+              "cases": [
+                {
+                  "casts": [15681],
+                  "see": "One player has a stack marker.",
+                  "do": "Stack, unless you have a big circle.",
+                  "say": "The group shares this hit. Whoever has a big circle stays far away from it."
+                },
+                {
+                  "casts": [15680],
+                  "see": "Some players have big circles on them.",
+                  "do": "Marked: get far away from everyone.",
+                  "say": "The circle reaches 10 yalms around you, and the others often have to stack at the same time."
+                }
+              ]
+            }
+          },
+          {
+            "id": "titania-ex-pucks-rebuke",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Puck's Rebuke + Chain of Brambles",
+            "command": "Edge of the middle circle, facing a free corner",
+            "see": "A circle appears in the middle, branches rise at the sides, and the vines tie you in pairs",
+            "detail": "The circle in the middle kills, and everyone else is thrown 10 yalms away from it. Tanks and healers start on one side, damage dealers on the other, each toward the corner the branches don't aim at. The push also helps to break the vines.",
+            "cues": ["push", "knockback", "sequence"],
+            "castActionIds": [15683, 15684],
+            "castBar": {
+              "abilityName": "Puck's Rebuke",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A circle in the middle, branches rise at the sides.",
+              "do": "Stand beside it, toward a free corner.",
+              "say": "Inside the circle you die. Everyone else is thrown 10 yalms outward, so start on the side of the corner the branches don’t aim at, opposite your partner."
+            }
+          },
+          {
+            "id": "titania-ex-roots-and-flame",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Growth Rune during Flame Rune",
+            "command": "Stack in the two middle pools without roots",
+            "see": "In the last phase, roots grow from two opposite sides while the eight pools are still there",
+            "detail": "The roots cross two of the four pools in the middle. Both groups use the other two. The fire still has to land inside a pool, and the roots bind whoever stands in them.",
+            "cues": ["stack", "lane", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Roots grow from two sides while the pools are there.",
+              "do": "Stack in the two pools without roots.",
+              "say": "This comes in the last phase. The roots cross two of the four middle pools, and the fire still has to land in water. Both groups may have to move one pool on."
             }
           }
         ]
@@ -131,10 +368,10 @@
       {
         "id": "console-games-wiki",
         "title": "The Dancing Plague (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Dancing_Plague_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Dancing_Plague_%28Extreme%29?oldid=1590544",
         "kind": "wiki",
-        "revision": "accessed 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1590544",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -152,7 +389,7 @@
         "kind": "article",
         "author": "Harry Shepherd",
         "revision": "published 2019-07-09; accessed 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -161,6 +398,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Dancing Plague (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Shadowbringers/Extreme/Ex1Titania/Ex1Titania.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Dancing Plague (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/titania-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ostrichking-pages",
+        "title": "ostrichking.pages.dev: The Dancing Plague (Extreme)",
+        "url": "https://ostrichking.pages.dev/posts/ffxiv-titania-ex-guide-how-to-beat-the-dancing-plague-extreme-224254",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

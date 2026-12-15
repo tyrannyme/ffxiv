@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss",
@@ -40,12 +41,17 @@
             "when": "Queueing or entering with level sync",
             "severity": "wipe-risk",
             "command": "Use this guide for synced Extreme, not normal mode.",
-            "detail": "The synced Extreme has three coordination-heavy phases. An unrestricted party commonly skips them; do not rely on an unsynced clear to teach these assignments.",
+            "detail": "The Extreme has three phases that need the whole group. Agree before the pull who takes the east and west tower, and who goes where for the two stacks and the purple circle.",
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["lodestone", "cgwiki"]
+            },
+            "glance": {
+              "see": "Before anyone pulls.",
+              "do": "Agree who goes where.",
+              "say": "Settle the two stack groups, the spot for the purple circle, and which tank takes the east and which the west tower."
             }
           }
         ]
@@ -73,13 +79,34 @@
             "mechanicName": "Force Field + Gevurah & Chesed",
             "command": "Match Magic to green, Might to orange.",
             "see": "Force Against Magic/Might debuffs, then green and orange halves",
-            "detail": "This begins the giant phase, after the walls vanish. Green damage is magic and orange damage is physical; the wrong half is lethal or destabilizing.",
+            "detail": "This begins the giant phase, after the walls vanish. Green damage is magic and orange damage is physical. Each debuff protects you from one and makes the other far worse, so the wrong half kills you. Once the debuffs are gone, the cast simply hits everyone.",
             "cues": ["sequence"],
+            "castActionIds": [5496, 5497],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "mtqcapture-video"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You get Force Against Magic or Might.",
+              "do": "Magic goes to green, Might to orange.",
+              "say": "Green is magic, orange is physical. Your debuff makes the other color kill you. Without a debuff it just hits everyone.",
+              "cases": [
+                {
+                  "casts": [5496],
+                  "see": "Orange is on the left side, green on the right.",
+                  "do": "Might goes left, Magic goes right.",
+                  "say": "That is seen facing him. The wrong half kills you. If nobody has a debuff any more, it just hits everyone."
+                },
+                {
+                  "casts": [5497],
+                  "see": "Green is on the left side, orange on the right.",
+                  "do": "Magic goes left, Might goes right.",
+                  "say": "That is seen facing him. The wrong half kills you. If nobody has a debuff any more, it just hits everyone."
+                }
+              ]
             }
           },
           {
@@ -91,6 +118,7 @@
             "see": "East and west towers appear after the color split",
             "detail": "Empty towers hit the whole party. Once the Force Field debuffs expire, tanks take the assigned towers instead.",
             "cues": ["stack"],
+            "castActionIds": [5494],
             "roleNotes": {
               "tank": "Assign east or west; take that tower once buffs expire."
             },
@@ -99,6 +127,72 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "mtqcapture-video"]
+            },
+            "glance": {
+              "see": "Towers appear in the east and the west.",
+              "do": "Orange debuff: stand in a tower.",
+              "say": "Each one needs somebody, or everyone gets hit hard. With the green debuff stay out. When nobody has a debuff, only the tanks go in.",
+              "roles": {
+                "tank": {
+                  "do": "No debuffs left? Take your tower.",
+                  "say": "One tank each, with a cooldown. While debuffs are up, the orange players take them, and with the green one you stay out."
+                }
+              }
+            }
+          },
+          {
+            "id": "daat-tethers-then-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Da'at",
+            "command": "Magic players take the tethers, Might players get away",
+            "see": "Four tethers hang on the players with Force Against Might",
+            "detail": "The shots do magic damage, so only players with Force Against Magic can take them: they grab the tethers right in front of Sephirot. Later, without debuffs, Da'at hits the main tank and then three others, and everyone has to spread.",
+            "cues": ["spread", "sequence"],
+            "castActionIds": [5490],
+            "castBar": {
+              "abilityName": "Da'at",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Four tethers hang on the orange players.",
+              "do": "Green takes tethers. Orange gets away.",
+              "say": "The shots are magic, and orange players can’t take that. Green ones grab a tether right in front of him. Stay out of the growing orbs.",
+              "cases": [
+                {
+                  "casts": [5490],
+                  "see": "Sephirot casts Da’at.",
+                  "do": "Spread out.",
+                  "say": "It hits the main tank first, then three others, and each shot splashes. The floor can flash yellow at the same time, so be ready to step away."
+                }
+              ]
+            }
+          },
+          {
+            "id": "earth-shaker-split",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Earth Shaker",
+            "command": "Marked players run back, one left and one right",
+            "see": "A healer and a DPS are marked and tied to Sephirot",
+            "detail": "A cone goes from Sephirot through each of the two. They go to opposite sides and as far from him as they can, as it hurts more up close. Everyone else stays out of both cones. The floor often flashes for Yesod at the same time.",
+            "cues": ["cleave", "spread"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two players are marked and tied to him.",
+              "do": "Marked? Run back, left and right.",
+              "say": "Each gets a long cone from Sephirot, and it hurts more up close. Everyone else stays in the middle between them and watches for the yellow flash."
             }
           },
           {
@@ -110,11 +204,70 @@
             "see": "The floor flashes yellow beneath the group",
             "detail": "Stalagmites strike the locations occupied at the flash. In the giant phase, a bad move can also send you over the open edge.",
             "cues": ["sequence"],
+            "castActionIds": [5502],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "mtqcapture-video"]
+            },
+            "glance": {
+              "see": "The floor flashes yellow under everyone.",
+              "do": "Move off the spot.",
+              "say": "Stone spikes hit where each of you stood at the flash, not only under you. Two of them kill. Don’t run off the edge, as there are no walls."
+            }
+          },
+          {
+            "id": "pillar-of-mercy-three-pushes",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Pillar of Mercy",
+            "command": "Stand just outside the blue circle, with floor behind you",
+            "see": "A blue circle appears on the platform, first in the north",
+            "detail": "Sephirot punches the circle and pushes everyone 17 yalms away from it, three times: north, west, then east. Before the first one, wait inside the circle until the floor flashes yellow, then step out. After each push, go to the next circle.",
+            "cues": ["knockback", "sequence"],
+            "castActionIds": [5505],
+            "castBar": {
+              "abilityName": "Pillar of Mercy",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A blue circle appears where he will punch.",
+              "do": "Stand just outside the blue circle.",
+              "say": "It pushes you far away, and without floor behind you, you fall. It comes three times: north, west, east. Avoid the growing orbs."
+            }
+          },
+          {
+            "id": "malkuth-knockback",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Malkuth",
+            "command": "Stand as close to Sephirot as you can",
+            "see": "Sephirot lowers his head to the platform",
+            "detail": "He pushes everyone 25 yalms to the south, and the platform is 40 across without walls. From the north edge you land safely; from the middle you fly off. Right after it Storm of Words appears in the south.",
+            "cues": ["knockback"],
+            "castActionIds": [5506],
+            "castBar": {
+              "abilityName": "Malkuth",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He lowers his head to blow at everyone.",
+              "do": "Go north, right in front of him.",
+              "say": "It pushes you more than half the platform, and there are no walls. From the middle you fly off. Kill Storm of Words in the south right after."
             }
           },
           {
@@ -124,8 +277,9 @@
             "mechanicName": "Storm of Words",
             "command": "Kill Storm of Words before Revelation resolves.",
             "see": "Storm of Words begins casting Revelation",
-            "detail": "Revelation knocks everyone off. When its corpse receives the stack marker, stack on it to be launched over Pillar of Severity's sweep.",
+            "detail": "Revelation knocks everyone off. Four Binah appear with it, two in the west and two in the east: each tank takes the pair at their tower, and they die after Storm of Words. When the corpse of Storm of Words receives the stack marker, stack on it to be launched over Pillar of Severity's sweep.",
             "cues": ["adds", "knockback"],
+            "castActionIds": [5507, 5508],
             "castBar": {
               "abilityName": "Revelation",
               "sourceIds": ["cgwiki"]
@@ -135,6 +289,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "mtqcapture-video"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Storm of Words casts Revelation in the south.",
+              "do": "Kill Storm of Words.",
+              "say": "You have 20 seconds. If the cast ends, everyone is thrown off. Its dead body saves you later, when Sephirot sweeps the floor with his arm.",
+              "roles": {
+                "tank": {
+                  "do": "Take the two Binah on your side.",
+                  "say": "Two come in the west and two in the east, by your towers, one pair for each tank. The others kill Storm of Words first. They have 20 seconds."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [5508],
+                  "see": "Arrows appear on the dead Storm of Words.",
+                  "do": "Stand on it, everyone.",
+                  "say": "It throws you up into the air, right over Sephirot’s arm. Whoever stays on the floor is swept off."
+                }
+              ]
             }
           },
           {
@@ -144,7 +318,7 @@
             "mechanicName": "Cochma and Binah",
             "command": "Kill every add before Sephirot's limit break.",
             "see": "Sephirot becomes untargetable and adds spawn",
-            "detail": "Separate Cochma from Binah: Cochma gives its tank Magic Vulnerability Up while Binah's Solid Stone is magic. Their deaths also deal unavoidable party damage.",
+            "detail": "Separate Cochma from Binah: Cochma gives its tank Magic Vulnerability Up while Binah's Solid Stone is magic. Their deaths also deal unavoidable party damage. Two Cochma and four groups of three Binah have to die before Sephirot has charged up.",
             "cues": ["adds"],
             "roleNotes": {
               "tank": "One tank holds Cochma; the other holds Binah."
@@ -154,22 +328,103 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "mtqcapture-video"]
+            },
+            "glance": {
+              "see": "Sephirot leaves, and smaller enemies appear.",
+              "do": "Kill every one of them.",
+              "say": "They all have to be dead before Sephirot has charged his big attack. Each death hurts everyone, so don’t kill a whole group at once when people are low.",
+              "roles": {
+                "tank": {
+                  "do": "One takes Cochma, one takes the Binah.",
+                  "say": "Keep them apart. Cochma’s hits make magic hurt you far more, and the small Binah hit with magic. Both on one tank can kill."
+                }
+              }
             }
           },
           {
             "id": "ain-ratzon-separate",
             "type": "mechanic",
             "placement": "reference",
-            "mechanicName": "Ain + Ratzon",
-            "command": "Keep the purple and green circles apart.",
-            "see": "One purple circle and six green circles appear as Sephirot faces a player",
-            "detail": "Use the agreed split: purple stays behind Sephirot while green goes out, or purple goes out while green stays central. Keep Ain aimed away from the safe half.",
+            "mechanicName": "Ein + Ratzon",
+            "command": "Spread: no circle may touch another player.",
+            "see": "One purple circle and several smaller green circles appear as Sephirot faces a player",
+            "detail": "Every circle hurts whoever else stands in it, green on green too. Either the purple one stays behind Sephirot and everyone else goes to the edge, or purple runs to the edge; agree it before the pull. Beforehand stand between Sephirot and the growing orb, so that Ein hits the half with the orb, then get behind him.",
             "cues": ["cleave", "spread"],
+            "castActionIds": [5481],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "mtqcapture-video"]
+            },
+            "glance": {
+              "see": "He faces a player, and circles appear on you.",
+              "do": "Get behind him and spread out.",
+              "say": "He hits the whole half he faces. No circle may touch anyone else, and the purple one is twice as big. Stay out of the growing green orb."
+            }
+          },
+          {
+            "id": "fiendish-rage-two-stacks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Fiendish Rage",
+            "command": "Two stacks on opposite sides; take only one",
+            "see": "Two players get a stack marker, a healer and a DPS",
+            "detail": "Four growing orbs come first and fill most of the floor: the main tank brings Sephirot to the free part, and both groups stack there. Sephirot jumps on both, three seconds apart. Each hit leaves Physical Vulnerability Up, so a player in both dies. The main tank stays out of both stacks. Pick the groups before the pull.",
+            "cues": ["stack", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two players get a stack marker.",
+              "do": "Stack with your group, only one of them.",
+              "say": "Growing orbs come first, so go where the floor is free. Whoever is in both stacks dies, so keep the two groups on opposite sides of him.",
+              "roles": {
+                "tank": {
+                  "do": "Main tank: stay out of both.",
+                  "say": "Bring him to where no orbs grow. The stacks would make his normal hits on you far worse. The other tank joins one group, never both."
+                }
+              }
+            }
+          },
+          {
+            "id": "chesed-then-cleave",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Chesed → Triple Trial",
+            "command": "Tank: cooldown; everyone else out of his front",
+            "see": "Sephirot slowly raises his arm",
+            "detail": "A hard hit on the main tank, and two seconds later a cone in front of him without a warning. Keep him turned away from the party.",
+            "cues": ["tankbuster", "cleave"],
+            "castActionIds": [5479],
+            "castBar": {
+              "abilityName": "Chesed",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Sephirot slowly raises his arm.",
+              "do": "Stay out from in front of him.",
+              "say": "The tank takes a hard hit, and two seconds later he swings at everyone in front of him, with no warning.",
+              "roles": {
+                "tank": {
+                  "do": "Turn him away and use a cooldown.",
+                  "say": "First a hard hit on you, then a swing in front of him two seconds later. Keep your cooldown up for both."
+                },
+                "healer": {
+                  "do": "Get ready to heal the tank.",
+                  "say": "Two hard hits come within a few seconds. Stay out from in front of him, as the second one is a cone."
+                }
+              }
             }
           }
         ]
@@ -188,10 +443,10 @@
       {
         "id": "cgwiki",
         "title": "Containment Bay S1T7 (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Containment_Bay_S1T7_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Containment_Bay_S1T7_%28Extreme%29?oldid=1486343",
         "kind": "wiki",
         "revision": "oldid 1486343",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "mtqcapture-video",
@@ -208,6 +463,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Containment Bay S1T7 (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Extreme/Ex4Sephirot/Ex4Sephirot.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Containment Bay S1T7 (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/trial/sephirot-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "hungrychad",
+        "title": "hungrychad.com: Containment Bay S1T7 (Extreme)",
+        "url": "https://www.hungrychad.com/2020/01/final-fantasy-xiv-sephirot-extreme-guide.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -86,6 +87,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "bossmod", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He casts Cursekeeper at the tank.",
+              "do": "Stay away from the tanks.",
+              "say": "A hard hit follows and splashes around the tank. If it lands on the cursed tank, everyone takes that damage, and that usually kills the party.",
+              "roles": {
+                "tank": {
+                  "do": "Swap during the cast.",
+                  "say": "The cursed tank must not take the next hit, or the whole party gets that damage. Whoever takes over uses a strong cooldown."
+                },
+                "healer": {
+                  "do": "Get ready to heal the new tank.",
+                  "say": "The other tank takes a very hard hit three seconds later. Stay away from both tanks."
+                }
+              }
             }
           },
           {
@@ -97,7 +114,7 @@
             "see": "Shiki adds appear and Seiryu's Focus begins filling",
             "detail": "Aim Red Shiki tethers to their nearest edge; the Blue-marked healer goes far while the party line-stacks. Tanks take the two Rock Shiki tethers and face them away. Interrupt each large Mud Shiki's Stoneskin and stagger add deaths—their explosions are raidwide and the 90-second Focus meter is a wipe.",
             "cues": ["adds", "sequence"],
-            "castActionIds": [14286, 14288],
+            "castActionIds": [14286, 14285, 14324],
             "castBar": {
               "abilityName": "Summon Shiki",
               "sourceIds": ["cgwiki", "bossmod"]
@@ -111,6 +128,36 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He leaves, and his helpers appear.",
+              "do": "Red tether goes out, the rest stack.",
+              "say": "Dodge the big circles and lines next. Then kill the mud ones, but not all at once, as each death hurts everyone. You have 90 seconds or you all die.",
+              "roles": {
+                "tank": {
+                  "do": "Take one rock tether each.",
+                  "say": "First share the line hit. Then each tank takes a tether from a rock giant and faces it away. Later, interrupt the big mud one’s Stoneskin."
+                },
+                "healer": {
+                  "do": "Blue tether? Run far from it.",
+                  "say": "Everyone without a red tether lines up with you to share it. Later each mud one that dies hurts everyone, so keep healing."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [14285],
+                  "see": "Two rock giants come back during the fight.",
+                  "do": "Dodge the circles, then tethers.",
+                  "say": "Tanks take the rock tethers. Then red and blue come again. The red one throws you far back, so keep floor behind you. The water is out there."
+                },
+                {
+                  "casts": [14324],
+                  "see": "A big mud one casts Stoneskin.",
+                  "do": "Interrupt it.",
+                  "say": "A tank should stop it before the cast ends. Otherwise the group loses time it doesn’t have."
+                }
+              ]
             }
           },
           {
@@ -135,6 +182,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "bossmod"]
+            },
+            "glance": {
+              "see": "He starts the long Dragon’s Wake cast.",
+              "do": "Swim back to the island.",
+              "say": "It throws everyone into the water. You can’t cast there and take more damage. Dodge the water spouts on the way in.",
+              "roles": {
+                "healer": {
+                  "do": "Heal up, then swim back.",
+                  "say": "Shield everyone before the hit. You can’t cast in the water, so get back to the island first."
+                }
+              }
             }
           },
           {
@@ -146,12 +204,49 @@
             "see": "A snake wall charges as the mountain Shiki raises a fist",
             "detail": "First avoid the half-arena Handprints indicated by the raised fist. Then use Force of Nature's center knockback and the snakes' opposite push to stay on dry land; the water is not a safe knockback destination.",
             "cues": ["knockback", "sequence"],
-            "castActionIds": [14312, 14315, 14327],
+            "castActionIds": [14312, 14314, 14315, 14326, 14327, 14287, 14288],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "bossmod"]
+            },
+            "glance": {
+              "see": "A wall of snakes or a giant appears.",
+              "do": "Go to the snakes’ side.",
+              "say": "The snakes push you far across the island, away from them. Leave room behind you, as the water makes everything hurt more.",
+              "cases": [
+                {
+                  "casts": [14312],
+                  "see": "The giant raises one fist.",
+                  "do": "Go to the other half.",
+                  "say": "He slams the half under the raised fist. More slams follow and the side can change, so look up every time."
+                },
+                {
+                  "casts": [14314, 14315],
+                  "see": "The middle lights up and snakes wait at one side.",
+                  "do": "Just outside the middle, snake side.",
+                  "say": "The middle pushes you a little toward the snakes, then the snakes push you far back. Stand too close to them and you land in the water."
+                },
+                {
+                  "casts": [14326, 14327],
+                  "see": "The wall of snakes charges.",
+                  "do": "Be on the snakes’ side.",
+                  "say": "They push you far across the island. If the middle is lit up too, don’t go all the way to the edge, as it pushes you first."
+                },
+                {
+                  "casts": [14287],
+                  "see": "A giant is called to the north edge.",
+                  "do": "Watch which fist he raises.",
+                  "say": "The half under the raised fist gets slammed. Go to the other one, and look again before each slam."
+                },
+                {
+                  "casts": [14288],
+                  "see": "He calls a wall of snakes, east or west.",
+                  "do": "Find the snakes and go that way.",
+                  "say": "They push you far away from them. If the giant hits the middle at the same time, stay just outside the middle, not at the edge."
+                }
+              ]
             }
           },
           {
@@ -159,16 +254,47 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Onmyo Circle + Kuji-kiri",
-            "command": "Read both sigils, then move into the first lines' old safe lane.",
+            "command": "Read both sigils; for the lines, step where the first set just hit.",
             "see": "A Yin-Yang or Serpent Eye sigil appears, then crisscrossing lines",
             "detail": "Yin-Yang is a point-blank circle: move out. Serpent Eye is a donut: move in. In the later Kuji-kiri, a second line set covers the first set's safe spaces—wait for the first lines to vanish, then move there.",
             "cues": ["donut", "sequence"],
-            "castActionIds": [14305, 14849],
+            "castActionIds": [14305, 14849, 14851, 14853],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "bossmod"]
+            },
+            "glance": {
+              "see": "A sign appears around him, or lines cross the floor.",
+              "do": "Yin-yang: away. Eye: close to him.",
+              "say": "Later he does both, one right after the other. The sign that shows first also hits first.",
+              "cases": [
+                {
+                  "casts": [14305],
+                  "see": "Thin lines cross the whole floor.",
+                  "do": "Stand in a gap between the lines.",
+                  "say": "Later a second set hits exactly those gaps. As soon as the first lines are gone, step to where they were."
+                },
+                {
+                  "casts": [14849],
+                  "see": "A yin-yang sign appears around him.",
+                  "do": "Get away from him.",
+                  "say": "A big circle around him blows up."
+                },
+                {
+                  "casts": [14851],
+                  "see": "The yin-yang sign came first, then the eye.",
+                  "do": "Get away first, then close to him.",
+                  "say": "The big circle around him hits first. Three seconds later everything hits except right next to him."
+                },
+                {
+                  "casts": [14853],
+                  "see": "The eye sign came first, then the yin-yang.",
+                  "do": "Stay close to him first, then run out.",
+                  "say": "First only the spot next to him is safe. Three seconds later a big circle hits exactly there."
+                }
+              ]
             }
           },
           {
@@ -176,16 +302,35 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Serpent Ascending",
-            "command": "Spread marked players; fill every tower with the other four.",
+            "command": "Marked players spread; the other four take one tower each.",
             "see": "Red-arrow spread markers appear, followed by four towers",
-            "detail": "During the later version, tanks and healers take one tower each while the marked group spreads to assigned positions. Agree the positions before the pull; overlap or an empty tower is costly when synced.",
+            "detail": "After Blazing Aramitama a circle also appears under every player a second after the arrows: step out of it. In the version with towers the group stacks in the middle for those circles first. Then either all DPS or all tanks and healers are marked, and the four without a mark take one tower each. The marked hit leaves Water Resistance Down II, so a marked player can't take a tower. Agree the positions before the pull; an empty tower hits everyone.",
             "cues": ["spread", "sequence"],
-            "castActionIds": [14300, 14301],
+            "castActionIds": [14300, 14301, 14302, 15397],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "bossmod"]
+            },
+            "glance": {
+              "see": "Red arrows appear over four players.",
+              "do": "Arrow: spread. No arrow: tower.",
+              "say": "If towers appear, the four without an arrow take one each. With an arrow stay out of them, as you take far more water damage after your hit.",
+              "cases": [
+                {
+                  "casts": [15397],
+                  "see": "He casts Serpent Ascending.",
+                  "do": "Stack in the middle, then step out.",
+                  "say": "A circle drops under each of you right after the arrows. Once it shows, go: with an arrow to your own spot, without one into a tower."
+                },
+                {
+                  "casts": [14302],
+                  "see": "A circle appears under everyone.",
+                  "do": "Step out of the circles.",
+                  "say": "Then go to your spot. With an arrow, spread out. Without one, take a tower if there are any, one player each."
+                }
+              ]
             }
           },
           {
@@ -194,14 +339,29 @@
             "placement": "reference",
             "mechanicName": "Forbidden Arts",
             "command": "Later, split into two four-player line stacks.",
-            "see": "Line-stack markers appear on both healers",
-            "detail": "The first Forbidden Arts can be shared as one party. After Blazing Aramitama, split into preassigned light parties on opposite sides of Seiryu so the two marked healer lines do not clip each other.",
+            "see": "A line-stack marker appears on one healer",
+            "detail": "Two line hits: the first on the marked healer, the second about two seconds later on the other healer, without a marker. The first Forbidden Arts can be shared as one party. After Blazing Aramitama each hit leaves Magic Vulnerability Up, so split into preassigned light parties on opposite sides of Seiryu and take only one.",
             "cues": ["line-stack", "sequence"],
+            "castActionIds": [14308],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A line marker appears on one healer.",
+              "do": "Line up with your own healer.",
+              "say": "The other healer gets hit two seconds later without a marker. Once he has powered up, taking both hits kills you, so make two groups on opposite sides.",
+              "cases": [
+                {
+                  "casts": [14308],
+                  "see": "He powers up with Blazing Aramitama.",
+                  "do": "Remember your healer group.",
+                  "say": "From now on Forbidden Arts needs two groups on opposite sides of him. His signs and lines also come twice in a row."
+                }
+              ]
             }
           }
         ]
@@ -211,10 +371,10 @@
       {
         "id": "cgwiki",
         "title": "The Wreath of Snakes (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Wreath_of_Snakes_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Wreath_of_Snakes_%28Extreme%29?oldid=1588335",
         "kind": "wiki",
-        "revision": "oldid 1490707",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1588335",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hungrychad",
@@ -222,16 +382,16 @@
         "url": "https://www.hungrychad.com/2020/01/final-fantasy-xiv-seiryu-extreme-guide.html",
         "kind": "article",
         "author": "Chad",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Wreath of Snakes (Extreme)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Stormblood/Extreme/Ex9Seiryu.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Extreme/Ex8Seiryu.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -240,6 +400,15 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Wreath of Snakes (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/seiryu-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

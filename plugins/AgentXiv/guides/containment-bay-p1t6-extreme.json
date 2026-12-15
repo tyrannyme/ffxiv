@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss",
@@ -39,13 +40,18 @@
             "placement": "reference",
             "when": "Run mode",
             "severity": "important",
-            "command": "Use this for synced Extreme; unsynced kills skip mechanics",
-            "detail": "This is the level 60 Extreme, not story-mode P1T6. Make opposite-color pairs and tank swap assignments before a synced pull.",
+            "command": "Use this for the level 60 Extreme, not the story trial",
+            "detail": "Before the pull, pair each tank and healer with a DPS: their rings have opposite colors. Agree the tank swaps too.",
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["duty-data", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Before anyone pulls.",
+              "do": "Pick a partner.",
+              "say": "One tank or healer with one damage dealer. Later you get rings in opposite colors and have to stand together. Settle the tank swaps too."
             }
           }
         ]
@@ -71,8 +77,9 @@
             "mechanicName": "Quasar: scales",
             "command": "Stand opposite the heavier scale before the tilt",
             "see": "Quasar casts and colored meteors tether to the east and west scales",
-            "detail": "Orange weighs 1 and blue weighs 3. The platform throws you toward the heavier side; a large difference needs the far edge. If Quasar has no scale tethers, stack first, then spread from the proximity meteors instead.",
+            "detail": "Orange weighs 1 and blue weighs 3. The platform throws you toward the heavier side; a difference of 2 or more throws you almost all the way across, so you need the far edge. A difference of 1 throws you about three quarters across, and then you can land in front of the giant head: walk out at once. If both sides weigh the same, the floor stays level and meteors drop on the players instead: stack first, then run far away from that spot together.",
             "cues": ["knockback", "sequence"],
+            "castActionIds": [6510, 6567, 6568, 6569, 6790, 6791],
             "castBar": {
               "abilityName": "Quasar",
               "sourceIds": ["console-games-wiki", "square-enix-forum"]
@@ -82,6 +89,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "square-enix-forum", "bossmod-unreal"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Orange and blue meteors fall on the scales.",
+              "do": "Go to the lighter side, at the edge.",
+              "say": "Blue counts 3, orange 1. The floor throws you far to the heavier side, and the giant head can fire there. If both sides are equal, meteors drop on you.",
+              "cases": [
+                {
+                  "casts": [6790, 6791],
+                  "see": "Meteors are marked where you stood.",
+                  "do": "Run far away together.",
+                  "say": "The closer you are when they land, the more it hurts. The floor doesn’t tip this time."
+                }
+              ]
             }
           },
           {
@@ -91,13 +112,45 @@
             "mechanicName": "Dischordant Cleansing",
             "command": "Pair with the opposite color; keep pairs apart",
             "see": "Light and dark rings appear over living players",
-            "detail": "A lone player or a same-color pair damages and debuffs the group. Resolve your assigned opposite-color pair first when this overlaps a tilt or knockback.",
+            "detail": "A same-color pair damages and debuffs the whole group; a player without a partner takes the damage and the debuff alone. Resolve your assigned opposite-color pair first when this overlaps a tilt or knockback.",
             "cues": ["stack"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "square-enix-forum", "hungrychad"]
+            },
+            "glance": {
+              "see": "A light or a dark ring appears over everyone.",
+              "do": "Stand with one of the other color.",
+              "say": "Two of the same color hurt the whole group, so keep the pairs apart. Pair up first, even when the floor is about to tip or a push is coming."
+            }
+          },
+          {
+            "id": "gnosis-head-knockback",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Gnosis",
+            "command": "Run to the giant head and stand close to it",
+            "see": "The giant head leaves Sophia and turns up somewhere on the platform",
+            "detail": "It pushes you 25 yalms away from itself, and the platform is only 40 by 30 without walls. Start close to the head, with as much floor as you can behind you. Arm's Length and Surecast stop it.",
+            "cues": ["knockback"],
+            "castActionIds": [6594],
+            "castBar": {
+              "abilityName": "Gnosis",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The giant head turns up alone on the platform.",
+              "do": "Stand close to it, floor behind you.",
+              "say": "It throws you far away from itself, and there are no walls. Only the floor behind you counts, not where the head looks. Or use Arm’s Length or Surecast."
             }
           },
           {
@@ -106,9 +159,10 @@
             "placement": "reference",
             "mechanicName": "Thunder III / Aero III",
             "command": "Thunder III: move in; Aero III: move out",
-            "see": "Sophia casts Thunder III or Aero III without a ground marker",
-            "detail": "Thunder III is a donut around Sophia; Aero III is a circle at her. The same shapes later return from Aion Teleos clones during Execute, so remember which clones copied each spell.",
+            "see": "Sophia casts Thunder III or Aero III",
+            "detail": "Thunder III is a donut around Sophia and isn't drawn on the floor; Aero III is a circle at her. The same shapes later return from Aion Teleos clones during Execute, so remember which clones copied each spell.",
             "cues": ["donut", "sequence"],
+            "castActionIds": [6572, 6574, 6576],
             "castBar": {
               "abilityName": "Thunder III",
               "alternateAbilityNames": ["Aero III"],
@@ -119,6 +173,109 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "square-enix-forum", "bossmod-unreal"]
+            },
+            "glance": {
+              "see": "Sophia casts Thunder III, Aero III or Thunder II.",
+              "do": "Thunder III: go in. Aero III: get out.",
+              "say": "Remember which of her copies light up with which spell. They all repeat it later.",
+              "cases": [
+                {
+                  "casts": [6572],
+                  "see": "Sophia casts Thunder III.",
+                  "do": "Stand right inside her.",
+                  "say": "Only the spot under her is safe, and the floor doesn’t show it. If her copies are out, remember which ones light up now. Inside those is safe later."
+                },
+                {
+                  "casts": [6574],
+                  "see": "Sophia casts Aero III.",
+                  "do": "Get away from her.",
+                  "say": "A circle around her hits. If her copies are out, the ones that light up now are the bad corners later."
+                },
+                {
+                  "casts": [6576],
+                  "see": "Sophia casts Thunder II.",
+                  "do": "Get out from in front of her.",
+                  "say": "A wide cone hits toward the tank, and the floor doesn’t show it. If her copies are out, remember the one that lights up now. Behind it is safe later.",
+                  "roles": {
+                    "tank": {
+                      "do": "Step to her side.",
+                      "say": "A wide cone hits where you stood, and the floor doesn’t show it. Walk back after it. If a copy lights up now, behind it is safe later."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "execute-clones-repeat",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Execute",
+            "command": "Go where no copy repeats Aero III",
+            "see": "Four copies of Sophia stand on the platform and all glow at once",
+            "detail": "All four copies repeat their spell. A copy with Thunder III is safe only right inside it, one with Thunder II only behind it. The corners of the Aero III copies get hit all around. Later the giant head also fires through one of the Thunder III spots.",
+            "cues": ["sequence", "donut"],
+            "castActionIds": [6570, 6573, 6575, 6577],
+            "castBar": {
+              "abilityName": "Execute",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Sophia orders her four copies to attack.",
+              "do": "Go to a copy that lit up first.",
+              "say": "Copied Thunder III: stand inside it. Thunder II: stand behind it. The other copies blow up around themselves. Look where the giant head aims too."
+            }
+          },
+          {
+            "id": "onrush-and-light-dew",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Onrush / Light Dew",
+            "command": "Leave the lane in front of Sophia and of her giant head",
+            "see": "Sophia waits at the east or west edge, or the giant head at the north or south edge",
+            "detail": "Onrush covers half of the platform, from one end to the other. Light Dew is a wide beam from the head. Both come together with a tilting floor, so pick the lane as well as the side before it tips.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [6593, 6591, 6592],
+            "castBar": {
+              "abilityName": "Onrush",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Sophia or the giant head waits at an edge.",
+              "do": "Get out of the lane in front of it.",
+              "say": "Check both before the floor tips. You have to land on floor that neither of them hits.",
+              "cases": [
+                {
+                  "casts": [6593],
+                  "see": "Sophia waits at the east or west edge.",
+                  "do": "Go to the half she doesn’t face.",
+                  "say": "She charges across and covers half of the platform, north or south. Stay on the lighter side when the floor is about to tip."
+                },
+                {
+                  "casts": [6591],
+                  "see": "The giant head waits at the edge and aims.",
+                  "do": "Get out from in front of the head.",
+                  "say": "It fires a very wide beam across the platform in two seconds, right after the floor tips or together with the attack of the four copies."
+                },
+                {
+                  "casts": [6592],
+                  "see": "The giant head aims, and the floor is about to tip.",
+                  "do": "Don’t land in front of the head.",
+                  "say": "The floor throws you first, then the head fires. If you land in front of it, walk out at once, but stay in the half that Sophia doesn’t charge through."
+                }
+              ]
             }
           },
           {
@@ -130,11 +287,77 @@
             "see": "Sophia becomes untargetable and the three Demiurges appear",
             "detail": "Kill the healer before it confuses or heals; keep the lancer's puddles at an edge. Tank the paladin and lancer. Any surviving add when Scales of Wisdom resolves wipes the party.",
             "cues": ["adds"],
+            "castActionIds": [6582, 6584, 6536, 6587, 6588],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "hungrychad", "bossmod-unreal"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Sophia leaves, and three enemies appear.",
+              "do": "Kill healer, then lancer, then paladin.",
+              "say": "You have 80 seconds. If one is left when Sophia comes back, everyone dies. If you go down here you turn into a zombie and attack your friends.",
+              "roles": {
+                "tank": {
+                  "do": "Take the paladin and the lancer.",
+                  "say": "Keep the lancer at the edge, so his ice puddles are out of the way. The healer dies first and needs no tank."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [6582],
+                  "see": "The healer casts Divine Spark.",
+                  "do": "Look away from the healer.",
+                  "say": "If you look at it, you are confused and lose control for a while."
+                },
+                {
+                  "casts": [6584],
+                  "see": "The lancer casts Gnostic Rant.",
+                  "do": "Get behind him.",
+                  "say": "It hits everything in front of him and at his sides. Only his back is safe."
+                },
+                {
+                  "casts": [6536],
+                  "see": "The paladin aims a wide line at one player.",
+                  "do": "Stand in the middle of the line.",
+                  "say": "You share the damage there, and at its sides you are thrown back. Some groups let the target take it alone, so do what yours does."
+                },
+                {
+                  "casts": [6587],
+                  "see": "The paladin casts Vertical Kenoma.",
+                  "do": "Hit him only from the sides.",
+                  "say": "He guards front and back. Attack him there and you are thrown back and take more damage."
+                },
+                {
+                  "casts": [6588],
+                  "see": "The paladin casts Horizontal Kenoma.",
+                  "do": "Hit him only from front or back.",
+                  "say": "He guards both sides. Attack him there and you are thrown back and take more damage."
+                }
+              ]
+            }
+          },
+          {
+            "id": "scales-of-wisdom-two-tilts",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "The Scales of Wisdom",
+            "command": "Start at the east edge, then stay on the west side",
+            "see": "The three Demiurges are dead and the giant scales appear",
+            "detail": "The floor first throws everyone far to the west, then five seconds later just as far back to the east. Whoever starts in the middle falls. A big hit on everyone follows.",
+            "cues": ["push", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "The three are dead and big scales appear.",
+              "do": "Run to the east edge.",
+              "say": "The floor throws you far west, then back east. Stay on the west side after the first throw. If you start in the middle you fall. A big hit follows."
             }
           },
           {
@@ -142,18 +365,35 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Arms of Wisdom",
-            "command": "Swap tanks after the green-aura buster",
+            "command": "Swap tanks while the green aura gathers",
             "see": "Green wind aether gathers around Sophia",
             "detail": "There is no cast bar. Mitigate the hit; its resistance-down debuff makes Sophia's following autos dangerous for the current tank.",
             "cues": ["tankbuster"],
+            "castActionIds": [6596],
             "roleNotes": {
-              "tank": "Use a planned provoke after the hit; do not wait for a cast bar."
+              "tank": "Provoke while the green aura gathers, not after the hit. If you are the target, use a cooldown and keep floor behind you."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "square-enix-forum"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Green wind gathers around Sophia.",
+              "do": "Leave this one to the tanks.",
+              "say": "One tank takes a huge hit, and the other one has to take Sophia over at once.",
+              "roles": {
+                "tank": {
+                  "do": "Swap now, before it hits.",
+                  "say": "The other tank provokes while the wind gathers. The target uses a cooldown. After it, her next normal hit can kill that tank. It also pushes you a little."
+                },
+                "healer": {
+                  "do": "Get ready to heal the tank.",
+                  "say": "One of her hardest hits lands in four seconds, and the tanks swap at the same time."
+                }
+              }
             }
           }
         ]
@@ -171,9 +411,10 @@
       {
         "id": "console-games-wiki",
         "title": "Containment Bay P1T6 (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Sophia_ex",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Containment_Bay_P1T6_%28Extreme%29?oldid=1536720",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1536720"
       },
       {
         "id": "square-enix-forum",
@@ -181,7 +422,7 @@
         "url": "https://forum.square-enix.com/ffxiv/threads/306724-Sophia-Extreme-Ein-deutscher-Lese-Guide%21?mode=threaded&p=3879448",
         "kind": "community",
         "author": "Caitlyn",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hungrychad",
@@ -189,7 +430,7 @@
         "url": "https://www.hungrychad.com/2020/01/final-fantasy-xiv-sophia-extreme-guide.html",
         "kind": "article",
         "author": "Chad",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod-unreal",
@@ -198,6 +439,24 @@
         "kind": "code",
         "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Containment Bay P1T6 (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Extreme/Ex6Sophia/Ex6Sophia.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Containment Bay P1T6 (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/trial/sophia-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss",
@@ -47,6 +48,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamer"]
+            },
+            "glance": {
+              "see": "Before anyone pulls.",
+              "do": "Agree on spots, pairs and groups.",
+              "say": "Everyone needs a spot around him, a partner of the other kind (tank or healer with a damage dealer) and a group of four. And never step into the glowing border."
             }
           }
         ]
@@ -84,6 +90,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamer"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Everyone drops to 1 HP.",
+              "do": "Get everyone to full health.",
+              "say": "Whoever isn’t completely full when True Walking Dead runs out dies. You have about twelve seconds.",
+              "roles": {
+                "healer": {
+                  "do": "Heal everyone to completely full.",
+                  "say": "Almost full isn’t enough. Anyone below full dies when the effect runs out, after about twelve seconds."
+                }
+              }
             }
           },
           {
@@ -93,13 +111,75 @@
             "mechanicName": "Imbued Saber → Imbued Coruscance",
             "command": "Remember elements; read sword in/out, then resolve them.",
             "see": "Elemental charges appear on the sword, then its Coruscance glow",
-            "detail": "Stone spreads, Holy stacks, Fire means stop moving, and Blizzard means keep moving. Rings around the sword mean move out for a donut; no rings means move in for the point-blank circle. Stored elements resolve together with the sword AoE.",
+            "detail": "Stone spreads, Holy stacks, Fire means stop moving, and Blizzard means keep moving. Rings around the sword mean a donut: move in, close to him. No rings mean a circle around him: move out. Stored elements resolve together with the sword AoE. After Summon Wyrm stay off the half of the arena that the wyrm faces, too.",
             "cues": ["sequence", "donut"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamer"]
+            },
+            "castActionIds": [20211, 20212, 20213, 20214, 20297, 20298, 20209, 20210],
+            "castBar": {
+              "abilityName": "Imbued Saber",
+              "alternateAbilityNames": ["Coruscant Saber"],
+              "followupAbilityNames": ["Imbued Coruscance"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "His sword takes in elements, then lights up.",
+              "do": "Sword has rings: go in. None: get out.",
+              "say": "The stored elements hit together with it. Stone: spread. Holy: stack. Fire: stand still. Ice: keep moving. The floor shows nothing.",
+              "cases": [
+                {
+                  "casts": [20211],
+                  "see": "His sword takes in fire.",
+                  "do": "Remember: stand still later.",
+                  "say": "When his next sword swing hits, don’t move and don’t do anything until the fire is off you. Doing things under it can kill you."
+                },
+                {
+                  "casts": [20212],
+                  "see": "His sword takes in ice.",
+                  "do": "Remember: keep moving later.",
+                  "say": "When his next sword swing hits, keep moving. Whoever stands still gets frozen."
+                },
+                {
+                  "casts": [20213],
+                  "see": "His sword takes in light.",
+                  "do": "Remember: stack later.",
+                  "say": "The next sword swing also hits one player with a hit that everybody has to share."
+                },
+                {
+                  "casts": [20214],
+                  "see": "His sword takes in stone.",
+                  "do": "Remember: spread later.",
+                  "say": "The next sword swing also sends a cone at every player, so stand in your own direction around him."
+                },
+                {
+                  "casts": [20298],
+                  "see": "Big rings turn around his sword.",
+                  "do": "Go in, right up to him.",
+                  "say": "Only the floor close to him is safe. Stone: spread. Holy: stack. Fire: stop. Ice: move. If a wyrm is there, keep off the half it faces."
+                },
+                {
+                  "casts": [20297],
+                  "see": "His sword shines without rings.",
+                  "do": "Get away from him.",
+                  "say": "It hits 10 yalms around him. Stone: spread. Holy: stack. Fire: stop. Ice: move. If a wyrm is there, keep off the half it faces."
+                },
+                {
+                  "casts": [20210],
+                  "see": "Big rings turn around his sword.",
+                  "do": "Go in, right up to him.",
+                  "say": "Only the floor close to him is safe. The wyrm charges at the same time, so stand on the half it doesn’t face."
+                },
+                {
+                  "casts": [20209],
+                  "see": "His sword shines without rings.",
+                  "do": "Get away from him.",
+                  "say": "It hits 10 yalms around him. The wyrm charges at the same time, so stay on the half it doesn’t face."
+                }
+              ]
             }
           },
           {
@@ -116,6 +196,81 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamer"]
+            },
+            "castActionIds": [20276, 20277, 20278, 20828, 21451, 20219],
+            "castBar": {
+              "abilityName": "To the Limit",
+              "followupAbilityNames": ["Limit Break"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "One, two or three bars fill up above him.",
+              "do": "Count the bars, they tell what comes.",
+              "say": "Three: pairs in the corners. Two: two groups, one with each healer. One: tanks, healers and damage dealers apart. You see no marks when it hits.",
+              "cases": [
+                {
+                  "casts": [20278],
+                  "see": "He fills three bars above him.",
+                  "do": "Remember: pairs in the corners later.",
+                  "say": "Other attacks come first. When he casts Limit Break, four huge meteors fall. Then each corner takes one pair: a tank or healer with a damage dealer."
+                },
+                {
+                  "casts": [20277],
+                  "see": "He fills two bars above him.",
+                  "do": "Remember: two groups later.",
+                  "say": "Other attacks come first. When he casts Limit Break, he shoots a line at each healer. Then each healer needs a group of four."
+                },
+                {
+                  "casts": [20276],
+                  "see": "He fills one bar above him.",
+                  "do": "Remember: stack by role later.",
+                  "say": "Other attacks come first. When he casts Limit Break, tanks, healers and damage dealers each stand on a different side of him."
+                },
+                {
+                  "casts": [20219],
+                  "see": "He casts Limit Break with three bars.",
+                  "do": "Go to your corner with your partner.",
+                  "say": "Four huge meteors fall, on all damage dealers or on all tanks and healers. Whoever is hit by two dies, so only one pair in each corner."
+                },
+                {
+                  "casts": [21451],
+                  "see": "He casts Limit Break with two bars.",
+                  "do": "Two groups, one with each healer.",
+                  "say": "He shoots a line at one healer, then at the other. Four players share each line, and nobody should be in both."
+                },
+                {
+                  "casts": [20828],
+                  "see": "He casts Limit Break with one bar.",
+                  "do": "Stack with your own role.",
+                  "say": "He hits one tank, one healer and one damage dealer at once. Tanks, healers and damage dealers each stand on a different side of him."
+                }
+              ]
+            }
+          },
+          {
+            "id": "sword-of-light-safe-wall",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sword of Light",
+            "command": "Go together to the wall without a line along it.",
+            "see": "Three swords at the edge of the arena draw three large triangles on the floor",
+            "detail": "Each triangle has its wide side along one wall, so three of the four walls are covered. The safe places are at the fourth wall, left or right of the tip that touches it. The first time a stack marker goes off just before it, so everyone goes to the same side. The second time it is faster and has no stack.",
+            "cues": ["lane", "stack"],
+            "castActionIds": [20290],
+            "castBar": {
+              "abilityName": "Sword of Light",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Three swords draw triangles on the floor.",
+              "do": "Go to the wall without a line along it.",
+              "say": "Only a tip touches that wall. Stand beside the tip, all together on one side, because the first time a hit has to be shared there too."
             }
           },
           {
@@ -124,7 +279,7 @@
             "placement": "support",
             "mechanicName": "The Bitter End",
             "command": "Mitigate, then swap tanks after the buster.",
-            "see": "The Bitter End follows the one-bar Limit Break sequence",
+            "see": "He casts The Bitter End at his main target",
             "detail": "The hit applies Physical Vulnerability Up. The other tank should take enmity promptly so the debuffed tank is not hit again.",
             "cues": ["tankbuster"],
             "roleNotes": {
@@ -135,6 +290,49 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamer"]
+            },
+            "glance": {
+              "see": "He casts The Bitter End at the tank.",
+              "do": "Leave this one to the tanks.",
+              "say": "It is a very hard hit on one tank, who then takes much more damage for 15 seconds.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Protect yourself, then swap.",
+                  "say": "The hit makes you take much more damage for 15 seconds. The other tank takes him over right after it."
+                },
+                "healer": {
+                  "do": "Heal the tank through a hard hit.",
+                  "say": "Afterwards the other tank takes over, so watch that one next."
+                }
+              }
+            }
+          },
+          {
+            "id": "summon-wyrm-half-arena",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Summon Wyrm",
+            "command": "Leave the half of the arena that the wyrm faces.",
+            "see": "He casts Summon Wyrm, and a large wyrm appears at the edge on one side",
+            "detail": "About ten seconds after the cast the wyrm charges over half of the arena, and the floor never shows it. The first time he also puts circles under everyone and marks one player whom nobody may look at. Later his sword swings about the same time, so stay on the safe half and go in or out there. After the eight towers, fill the last one before you move.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [20289, 20231],
+            "castBar": {
+              "abilityName": "Summon Wyrm",
+              "alternateAbilityNames": ["Cauterize"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A large wyrm appears at the edge on one side.",
+              "do": "Leave the half it faces.",
+              "say": "Ten seconds after the cast it charges over that half and can kill you. The floor shows nothing. His sword or a gaze mark comes with it, so watch for that too."
             }
           },
           {
@@ -154,6 +352,99 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamer"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He says “For victory, I render up my all!”.",
+              "do": "A tank uses the full limit break.",
+              "say": "Nothing else saves the group from this hit. Nobody uses the limit break before it.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Use the full limit break now.",
+                  "say": "All three bars, when he says this line. No shield or heal replaces it, and too late means everyone dies."
+                }
+              }
+            }
+          },
+          {
+            "id": "specter-flares-and-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Specters: flares and towers",
+            "command": "DPS carry flares to corners, then fill two towers.",
+            "see": "He vanishes, and a Bard, a Ninja and two mages appear next to the two tank Specters",
+            "detail": "All four DPS get a flare that hurts less the farther others are away. Then both healers are marked for a shared fire hit while two towers land in the middle, with two players each. Whoever shares the fire hit can't take a tower, so the tanks go to the healers and the DPS fill the towers. An empty tower hits everybody and weakens your attacks.",
+            "cues": ["proximity", "stack", "sequence"],
+            "castActionIds": [20279, 20827],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He vanishes and his Specters appear.",
+              "do": "Flares out, then fill the two rings.",
+              "say": "A fire hit makes the next one deadly. So whoever stacks with a healer stays out of the rings in the middle, and the others fill them in twos.",
+              "roles": {
+                "melee": {
+                  "do": "Flare to your corner, then a ring.",
+                  "say": "Come back at once and stand in a ring in the middle, two players in each. Don’t stack with a healer before, or the ring kills you."
+                },
+                "ranged": {
+                  "do": "Flare to your corner, then a ring.",
+                  "say": "Come back at once and stand in a ring in the middle, two players in each. Don’t stack with a healer before, or the ring kills you."
+                },
+                "caster": {
+                  "do": "Flare to your corner, then a ring.",
+                  "say": "Come back at once and stand in a ring in the middle, two players in each. Don’t stack with a healer before, or the ring kills you."
+                },
+                "healer": {
+                  "do": "Share the fire hit with a tank.",
+                  "say": "You are marked just before the rings in the middle land. One healer goes to each tank, and you both stay out of the rings."
+                },
+                "tank": {
+                  "do": "Pull one Specter away, join a healer.",
+                  "say": "Take one Specter each to opposite sides. Then one healer comes to you for a shared fire hit. Stay out of the rings."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [20279],
+                  "see": "He calls his helpers.",
+                  "do": "Look: does he vanish or stay?",
+                  "say": "Vanishes: flares to the corners, then two rings in the middle, but not for those who share a healer’s fire. Stays: see which helper comes.",
+                  "roles": {
+                    "melee": {
+                      "do": "If he vanishes: flare out, then a ring.",
+                      "say": "Two players per ring in the middle. Share a healer’s fire hit before, and the ring kills you. If he stays, see which helper comes."
+                    },
+                    "ranged": {
+                      "do": "If he vanishes: flare out, then a ring.",
+                      "say": "Two players per ring in the middle. Share a healer’s fire hit before, and the ring kills you. If he stays, see which helper comes."
+                    },
+                    "caster": {
+                      "do": "If he vanishes: flare out, then a ring.",
+                      "say": "Two players per ring in the middle. Share a healer’s fire hit before, and the ring kills you. If he stays, see which helper comes."
+                    },
+                    "healer": {
+                      "do": "If he vanishes: share fire with a tank.",
+                      "say": "You get a fire mark. One healer goes to each tank, and you both stay out of the rings in the middle. If he stays, see which helper comes."
+                    },
+                    "tank": {
+                      "do": "If he vanishes: pull one Specter away.",
+                      "say": "One each, to opposite sides. Then share a healer’s fire hit there and stay out of the rings. If he stays, see which helper comes."
+                    }
+                  }
+                },
+                {
+                  "casts": [20827],
+                  "see": "He calls all his helpers at the end.",
+                  "do": "Everything on him, now.",
+                  "say": "This is the end of the fight. Ultimate Crossover follows and kills everyone if he is still alive."
+                }
+              ]
             }
           },
           {
@@ -161,18 +452,46 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Specter interlude",
-            "command": "Split tanks; interrupt Berserks and aim tethers outward.",
-            "see": "The two tank Specters begin Berserk as Egi tethers appear",
+            "command": "Split tanks; interrupt both tank Specters; aim tethers out.",
+            "see": "The two tank Specters begin Berserk and Deep Darkside as Egi tethers appear",
             "detail": "Keep the Warrior and Dark Knight apart. Supports take the Egi tethers and point them to their closest assigned corner; DPS have Fire Resistance Down after towers and cannot safely take them.",
             "cues": ["adds", "sequence"],
             "roleNotes": {
-              "tank": "Separate the two tank Specters and use Interject on Berserk."
+              "tank": "Separate the two tank Specters and use Interject on Berserk and Deep Darkside."
             },
+            "castActionIds": [20822, 20824],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamer"]
+            },
+            "glance": {
+              "see": "Both tank Specters charge up, wyrms tie to players.",
+              "do": "Point your tether at the corner.",
+              "say": "The wyrms breathe a wide cone at whoever is tied to them. Aim it away from everyone.",
+              "roles": {
+                "tank": {
+                  "do": "Interrupt your Specter.",
+                  "say": "Berserk and Deep Darkside make it hit harder for good. Keep the two apart, together they take less damage. Then take a tether to your corner."
+                },
+                "healer": {
+                  "do": "Take a tether and aim it at a corner.",
+                  "say": "The damage dealers were just hit by fire and can’t take a second one. Aim the wyrm’s breath away from everyone."
+                },
+                "melee": {
+                  "do": "After a tower, leave the tethers alone.",
+                  "say": "The fire of the tower makes the next fire deadly. Tanks and healers take the tethers. Hit the two Specters."
+                },
+                "ranged": {
+                  "do": "After a tower, leave the tethers alone.",
+                  "say": "The fire of the tower makes the next fire deadly. Tanks and healers take the tethers. Hit the two Specters."
+                },
+                "caster": {
+                  "do": "After a tower, leave the tethers alone.",
+                  "say": "The fire of the tower makes the next fire deadly. Tanks and healers take the tethers. Hit the two Specters."
+                }
+              }
             }
           },
           {
@@ -189,6 +508,220 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamer"]
+            },
+            "glance": {
+              "see": "Five signs appear over your heads in a row.",
+              "do": "Remember the order, then do it.",
+              "say": "Stone: spread. Holy: stack. Fire: stand still. Ice: keep moving. Eye: look away from that player. They come about three seconds apart."
+            }
+          },
+          {
+            "id": "black-white-mage-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Twincast: eight towers",
+            "command": "Pairs take every fourth tower: 1 and 5, 2 and 6, and so on.",
+            "see": "A Black Mage and a White Mage appear, and eight towers show up one after the other",
+            "detail": "They land two seconds apart and need two players each. Every one leaves you weak to fire for about six seconds, so nobody can take two in a row. In the interlude the same cast brings only two towers, and whoever just shared the Ninja's fire hit must stay out of them. After the eight, a wyrm and his sword follow right away: rings on the sword mean go in, none mean get out.",
+            "cues": ["sequence"],
+            "castActionIds": [20284, 20285],
+            "castBar": {
+              "abilityName": "Twincast",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two mages appear, rings light up one by one.",
+              "do": "Two per ring, and never two in a row.",
+              "say": "Remember the order. Eight rings means each pair takes two: first and fifth, second and sixth and so on. A second fire hit too soon kills you.",
+              "cases": [
+                {
+                  "casts": [20284, 20285],
+                  "see": "Two mages appear, rings light up.",
+                  "do": "Two per ring, never right after fire.",
+                  "say": "Only two rings: not for those who share a healer’s fire. Eight: each pair takes two, first and fifth and so on. Two fire hits in a row kill.",
+                  "roles": {
+                    "tank": {
+                      "do": "Two rings: stay out. Eight: your pair.",
+                      "say": "Only two rings: you share a healer’s fire hit just before, so a ring kills you. Eight rings: your pair takes two, first and fifth, second and sixth and so on."
+                    },
+                    "healer": {
+                      "do": "Two rings: stay out. Eight: your pair.",
+                      "say": "Only two rings: you share a healer’s fire hit just before, so a ring kills you. Eight rings: your pair takes two, first and fifth, second and sixth and so on."
+                    },
+                    "melee": {
+                      "do": "Two players per ring.",
+                      "say": "Only two rings: all four damage dealers fill them. Eight rings: your pair takes two, first and fifth, second and sixth and so on, never two in a row."
+                    },
+                    "ranged": {
+                      "do": "Two players per ring.",
+                      "say": "Only two rings: all four damage dealers fill them. Eight rings: your pair takes two, first and fifth, second and sixth and so on, never two in a row."
+                    },
+                    "caster": {
+                      "do": "Two players per ring.",
+                      "say": "Only two rings: all four damage dealers fill them. Eight rings: your pair takes two, first and fifth, second and sixth and so on, never two in a row."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "bard-dark-knight-puddles-flares",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Brimstone Earth + Deluge of Death",
+            "command": "Marked: puddle into your corner, flare to a free wall.",
+            "see": "A Dark Knight and a Bard appear, and four players get marks",
+            "detail": "Each mark leaves a puddle that grows until it covers a large part of the floor, so they belong into the corners, one in each. If two of them touch, they explode and wipe the party. Then three players get flares that go to three different walls between the puddles, and the rest share a stack marker in the middle. He ends it with the Limit Break whose bars he filled before.",
+            "cues": ["proximity", "stack", "sequence"],
+            "castActionIds": [20282, 20283],
+            "castBar": {
+              "abilityName": "Brimstone Earth",
+              "alternateAbilityNames": ["Deluge of Death"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Four players are marked by a Dark Knight.",
+              "do": "Marked: a corner of your own.",
+              "say": "A puddle grows there. If two touch, they explode and kill everyone. Next three flares go to three walls, and everyone else stacks in the middle.",
+              "cases": [
+                {
+                  "casts": [20282],
+                  "see": "Four players are marked by a Dark Knight.",
+                  "do": "Marked: a corner of your own.",
+                  "say": "The puddle keeps growing. If two touch, they explode and kill everyone. So one per corner, far out, but not into the glowing border. Then walk out."
+                },
+                {
+                  "casts": [20283],
+                  "see": "The Bard marks players with flares.",
+                  "do": "Flare: get far away from everyone.",
+                  "say": "It hits less the farther away the others are. Go to a corner, or to a wall if puddles already fill the corners."
+                }
+              ],
+              "deadly": true
+            }
+          },
+          {
+            "id": "ninja-wave-and-pairs",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Suiton: San + Katon: San",
+            "command": "Go close to the water spout and land in pairs.",
+            "see": "A Ninja appears and a water spout rises along one wall",
+            "detail": "The wave throws everyone 30 yalms away from that wall, across an arena that is 40 wide. Stand close to the spout, and land next to your partner, because four players are marked for a fire hit that two have to share. Surecast and Arm's Length work against the wave. Then comes his sword with stone or holy. In the interlude only the two healers are marked, and whoever takes a ring in the middle must not share that hit.",
+            "cues": ["knockback", "stack"],
+            "castActionIds": [20280, 20281],
+            "castBar": {
+              "abilityName": "Suiton: San",
+              "alternateAbilityNames": ["Katon: San"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Water rises along one wall.",
+              "do": "Stand close to the water, in pairs.",
+              "say": "It throws you 30 yalms, nearly across the arena, and the border is deadly. Four players get a fire hit that two have to share.",
+              "cases": [
+                {
+                  "casts": [20280],
+                  "see": "A Ninja makes water rise along one wall.",
+                  "do": "Stand close to the water, in pairs.",
+                  "say": "It throws you 30 yalms, nearly across the arena, and the border is deadly. Line up next to your partner so you land together."
+                },
+                {
+                  "casts": [20281],
+                  "see": "The Ninja marks players with fire.",
+                  "do": "Two players share each mark.",
+                  "say": "Four marks: go in pairs. Only the healers marked: whoever takes a ring in the middle stays away. After it, any other fire is deadly for a few seconds.",
+                  "roles": {
+                    "melee": {
+                      "do": "Four marks: pair up. Two: stay away.",
+                      "say": "Only the healers marked: the tanks share with them, and you fill the rings in the middle. This fire makes the next one deadly."
+                    },
+                    "ranged": {
+                      "do": "Four marks: pair up. Two: stay away.",
+                      "say": "Only the healers marked: the tanks share with them, and you fill the rings in the middle. This fire makes the next one deadly."
+                    },
+                    "caster": {
+                      "do": "Four marks: pair up. Two: stay away.",
+                      "say": "Only the healers marked: the tanks share with them, and you fill the rings in the middle. This fire makes the next one deadly."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "summoner-warrior-two-rounds",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Perfect Decimation + Flare Breath",
+            "command": "Arrow: to a wall; no arrow: tether into a corner. Then swap.",
+            "see": "A Summoner and a Warrior appear, wyrms stand in the corners, and four players get red arrows",
+            "detail": "Marked players get a wide cone each and take it to the middle of a wall. The other four take the tethers and point them into their corners. Both hit at the same time and nobody can take both. Then the two sets of players change jobs. After that a wyrm charges over half the arena while he swings his sword with fire or ice.",
+            "cues": ["spread", "sequence"],
+            "castActionIds": [20286, 20287, 20288],
+            "castBar": {
+              "abilityName": "Perfect Decimation",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Four players get red arrows, wyrms in the corners.",
+              "do": "Arrow: to a wall. Else: take a tether.",
+              "say": "Pull the tether into your corner so the breath hits nobody else. Then it comes again and you swap: tethers get arrows, arrows take tethers.",
+              "cases": [
+                {
+                  "casts": [20287, 20288],
+                  "see": "Wyrms in the corners tie themselves to players.",
+                  "do": "Tether: pull it into your corner.",
+                  "say": "The breath is a wide cone, so point it away from everyone. If you just stood in a ring, leave it to others, or it can kill you.",
+                  "roles": {
+                    "tank": {
+                      "do": "Take a tether, unless you have an arrow.",
+                      "say": "Pull it into your corner, the breath is a wide cone. If the damage dealers just took two rings, tanks and healers take all four tethers."
+                    },
+                    "healer": {
+                      "do": "Take a tether, unless you have an arrow.",
+                      "say": "Pull it into your corner, the breath is a wide cone. If the damage dealers just took two rings, tanks and healers take all four tethers."
+                    },
+                    "melee": {
+                      "do": "Arrow or just took a ring? No tether.",
+                      "say": "Leave them to the others then, because a second fire hit can kill you. Otherwise take one and pull it into your corner."
+                    },
+                    "ranged": {
+                      "do": "Arrow or just took a ring? No tether.",
+                      "say": "Leave them to the others then, because a second fire hit can kill you. Otherwise take one and pull it into your corner."
+                    },
+                    "caster": {
+                      "do": "Arrow or just took a ring? No tether.",
+                      "say": "Leave them to the others then, because a second fire hit can kill you. Otherwise take one and pull it into your corner."
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -198,10 +731,10 @@
       {
         "id": "cgwiki",
         "title": "The Seat of Sacrifice (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Seat_of_Sacrifice_%28Extreme%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Seat_of_Sacrifice_%28Extreme%29?oldid=1590548",
         "kind": "wiki",
-        "revision": "oldid 1518954",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1590548",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "pcgamer",
@@ -209,7 +742,7 @@
         "url": "https://www.pcgamer.com/ffxiv-seat-of-sacrifice-extreme/",
         "kind": "article",
         "author": "Santi Leguiza",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -218,6 +751,38 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Seat of Sacrifice (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Shadowbringers/Extreme/Ex6WarriorOfLight/Ex6WarriorOfLight.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Seat of Sacrifice (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/wol-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "akhmorning",
+        "title": "akhmorning.com: The Seat of Sacrifice (Extreme)",
+        "url": "https://akhmorning.com/raids/wol",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "docs-google",
+        "title": "docs.google.com: The Seat of Sacrifice (Extreme)",
+        "url": "https://docs.google.com/document/d/1UeDHZGa1_p2gytoZwQWt6rdr6eeDQdvwS6sdRlOt07Y",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

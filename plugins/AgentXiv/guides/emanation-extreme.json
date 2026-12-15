@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss",
@@ -40,7 +41,7 @@
             "when": "Before a synced Extreme pull",
             "severity": "wipe-risk",
             "command": "Budget all 3 Vril charges for assigned mechanics.",
-            "see": "The Vril Bubble duty action has three charges",
+            "see": "The Vril duty action has three charges",
             "detail": "This is not normal Emanation: Extreme starts with three charges and restores them only at limited scripted opportunities. An unsynced burn may skip this rotation; if a Vril mechanic resolves, use the action normally.",
             "cues": ["sequence"],
             "trust": {
@@ -48,6 +49,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "cgwiki"]
+            },
+            "glance": {
+              "see": "Before anyone pulls.",
+              "do": "Save your three Vril for the big hits.",
+              "say": "You get Vril back only a few times in the fight. Without it some hits kill you or throw you off the platform."
             }
           }
         ]
@@ -80,6 +86,128 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "cgwiki"]
+            },
+            "castActionIds": [8520, 9373],
+            "glance": {
+              "see": "Blue and black flames surround Lakshmi.",
+              "do": "Use Vril when a hit is meant for you.",
+              "say": "While the flames burn, her hits are far stronger. Everyone needs Vril for the hits on the whole group, the others only for hits on themselves.",
+              "cases": [
+                {
+                  "casts": [8520],
+                  "see": "She casts Chanchala, dark flames surround her.",
+                  "do": "Have Vril ready.",
+                  "say": "Her next hits are far stronger. Don’t use it up yet. Use it when a big hit for everyone comes, or one for you."
+                },
+                {
+                  "casts": [9373],
+                  "see": "She casts Stotram in the dark flames.",
+                  "do": "Use Vril now.",
+                  "say": "It hits everyone far harder than before. Every player needs Vril for it."
+                }
+              ]
+            }
+          },
+          {
+            "id": "pull-and-path-of-light",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "The Pull of Light / the Path of Light",
+            "command": "Off-tank alone to the side; Vril while the flames burn.",
+            "see": "Lakshmi casts the Pull of Light at her main target, or the second player on her list gets a blue circle",
+            "detail": "The Pull of Light hits one tank. The Path of Light has no cast bar: it is a wide cone at whoever is second on her enmity list, and it hits everyone who stands in it. While Chanchala is up, either one can kill a tank who doesn't use Vril.",
+            "cues": ["tankbuster", "cleave"],
+            "roleNotes": {
+              "tank": "Save a Vril for the hit on you during Chanchala."
+            },
+            "castActionIds": [8542, 8543],
+            "castBar": {
+              "abilityName": "the Pull of Light",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "pocket-guide"]
+            },
+            "glance": {
+              "see": "She casts the Pull of Light, or a tank has a blue circle.",
+              "do": "Keep away from the tanks.",
+              "say": "The blue circle means a wide hit at that tank, without a cast bar. Everyone else in it gets hit too.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Blue circle: alone to the side.",
+                  "say": "The wide hit goes at you, so point it at nobody. In dark flames use Vril for any hit on you, or it can kill you."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [8542],
+                  "see": "She casts the Pull of Light at the tank.",
+                  "do": "Leave this one to the tank.",
+                  "say": "It is a hard hit on one tank. Often the second tank gets a blue circle soon after, for a wide hit to the side.",
+                  "roles": {
+                    "tank": {
+                      "do": "Protect yourself.",
+                      "say": "It hits hard and comes often. No Vril for this one, the dark flames aren’t burning."
+                    }
+                  }
+                },
+                {
+                  "casts": [8543],
+                  "see": "She casts the Pull of Light in dark flames.",
+                  "do": "Leave this one to the tank.",
+                  "say": "In the dark flames it can kill a tank who has no Vril. The second tank gets a blue circle for a wide hit, before or after this.",
+                  "roles": {
+                    "tank": {
+                      "do": "Use Vril now if it is on you.",
+                      "say": "In the dark flames this hit can kill you. The other tank needs Vril for the blue circle, before or after this."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "pall-of-light-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "The Pall of Light",
+            "command": "Stack with the marked player; add Vril during Chanchala.",
+            "see": "One player gets a stack marker while Lakshmi casts the Pall of Light",
+            "detail": "The whole group shares this hit. While Chanchala is up it hits harder and leaves everyone without Vril bleeding.",
+            "cues": ["stack"],
+            "castActionIds": [8540, 8541],
+            "castBar": {
+              "abilityName": "the Pall of Light",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "pocket-guide"]
+            },
+            "glance": {
+              "see": "One player has a stack marker.",
+              "do": "Everyone stack on that player.",
+              "say": "The whole group shares this hit. If dark flames surround her, use Vril first, or you bleed afterwards.",
+              "cases": [
+                {
+                  "casts": [8540],
+                  "see": "One player has a stack marker.",
+                  "do": "Everyone stack on that player.",
+                  "say": "The whole group shares this hit. It needs no Vril."
+                },
+                {
+                  "casts": [8541],
+                  "see": "A stack marker while dark flames surround her.",
+                  "do": "Use Vril, then stack.",
+                  "say": "The whole group shares it, and whoever has no Vril bleeds afterwards. If a Z is lit on the floor, take a bubble first and stack next to the Z."
+                }
+              ]
             }
           },
           {
@@ -91,12 +219,18 @@
             "see": "Lakshmi moves to center during Chanchala",
             "detail": "Everyone uses Vril. The protected knockback is still enough to ring out a player standing near the platform edge.",
             "cues": ["knockback", "raidwide"],
-            "castActionIds": [9349],
+            "castActionIds": [8521],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "cgwiki", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She goes to the middle and casts Divine Denial.",
+              "do": "Use Vril and stand close to her.",
+              "say": "Without Vril you fly off the platform. Even with it you get pushed, so don’t stand near the edge."
             }
           },
           {
@@ -106,7 +240,7 @@
             "mechanicName": "Divine Desire",
             "command": "Use Vril · Stay away from Lakshmi.",
             "see": "A bleeding puddle appears under Lakshmi",
-            "detail": "This pulls the raid inward. Vril limits the pull and avoids the severe penalty; leave room from the center so the residual draw-in does not drag you through the puddle.",
+            "detail": "This pulls the raid inward. Vril limits the pull and avoids the severe penalty; leave room from the center so the residual draw-in does not drag you through the puddle. Later it comes together with the ring of Blissful Spear at the edge (13 to 20 yalms from the center): take a bubble, then stand just inside that ring.",
             "cues": ["push", "raidwide"],
             "castActionIds": [8523],
             "trust": {
@@ -114,6 +248,33 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "cgwiki", "game-data"]
+            },
+            "glance": {
+              "see": "She goes to the middle, a puddle grows under her.",
+              "do": "Use Vril, far from her, off any ring.",
+              "say": "It pulls everyone in. Without Vril you get stuck in the puddle for five seconds and bleed. If a ring is lit at the edge, stand just inside it."
+            }
+          },
+          {
+            "id": "alluring-embrace-win-back-vril",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Alluring Embrace",
+            "command": "Kill the Dreamers with the bubble, then use Vril.",
+            "see": "Lakshmi is gone, four Dreamers appear, and one of them has a bubble around it",
+            "detail": "The bubble jumps to another Dreamer about every ten seconds. Hit all four down to about 15 to 20 percent first, then kill whichever has the bubble: each such kill gives some players their Vril back. A Dreamer killed without it comes back and helps nobody. Then Alluring Embrace hits everyone, and whoever has no Vril up dies.",
+            "cues": ["adds", "raidwide", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cactbot", "cgwiki", "pocket-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She is gone, four Dreamers appear, one has a bubble.",
+              "do": "Kill only the one with the bubble.",
+              "say": "Get all four low first. Each kill with the bubble gives players Vril back. At the end use Vril, or Alluring Embrace kills you."
             }
           },
           {
@@ -131,6 +292,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "cgwiki", "game-data"]
+            },
+            "glance": {
+              "see": "She goes to the middle and casts Divine Doubt.",
+              "do": "Use Vril and stand with one partner.",
+              "say": "You lose control and hit whoever is nearest. In pairs only one person hits you, in a group several do and you die. Vril cuts the time in half."
             }
           },
           {
@@ -142,12 +308,37 @@
             "see": "Blue Vril bubbles appear inside large ground AoEs",
             "detail": "These scripted bubbles refill Vril. Collect one while avoiding the resolving AoE; refill here before the later Chanchala sequence instead of saving an empty action bar.",
             "cues": ["sequence"],
-            "castActionIds": [8532, 8534],
+            "castActionIds": [8532, 8534, 8550],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "cgwiki", "game-data"]
+            },
+            "glance": {
+              "see": "The floor lights up with blue bubbles on it.",
+              "do": "Touch one bubble, then get out.",
+              "say": "One bubble fills up all your Vril. Get out of the lit floor before it goes off. If you missed one, the next pattern has more.",
+              "cases": [
+                {
+                  "casts": [8550],
+                  "see": "A Z on the floor with blue bubbles on it.",
+                  "do": "Touch one bubble, then get off the Z.",
+                  "say": "One bubble fills up all your Vril. In dark flames a stack comes with it: use Vril and stack next to the Z, and keep one more Vril for Stotram."
+                },
+                {
+                  "casts": [8534],
+                  "see": "A wide line on the floor with blue bubbles.",
+                  "do": "No Vril? Touch a bubble, then get out.",
+                  "say": "Get off the line before it goes off. Leave the bubbles to those who still need one."
+                },
+                {
+                  "casts": [8532],
+                  "see": "A ring at the edge with blue bubbles on it.",
+                  "do": "Touch one bubble, then get off the ring.",
+                  "say": "She pulls everyone to the middle at the same time, so have Vril on. The floor inside the ring is safe, but don’t go all the way to her."
+                }
+              ]
             }
           },
           {
@@ -157,9 +348,9 @@
             "mechanicName": "Alluring Arm",
             "command": "Place your marker at an empty edge.",
             "see": "Cross columns or circular puddle markers appear",
-            "detail": "Keep column markers separated and stop moving once placed. Put the growing circular puddles beside each other at the edge; Chanchala-enhanced Hand of Beauty also requires Vril from healers.",
+            "detail": "Keep the crosses apart from each other and take them to the edge, so that the others have room around Lakshmi. Drop the circular puddles at the edge too: they bleed whoever stands in them. With Chanchala the puddles of Hand of Beauty grow, and healers without Vril are slowed inside them.",
             "cues": ["lane", "spread"],
-            "castActionIds": [9352],
+            "castActionIds": [8526, 8524, 8525],
             "roleNotes": {
               "healer": "Use Vril for Chanchala-enhanced Hand of Beauty before placing the puddle."
             },
@@ -168,6 +359,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "cgwiki", "game-data"]
+            },
+            "glance": {
+              "see": "Players get crosses or circles under them.",
+              "do": "Take your mark to an empty edge.",
+              "say": "Crosses reach over the whole arena, so keep them apart. Circles leave a puddle that bleeds you.",
+              "cases": [
+                {
+                  "casts": [8526],
+                  "see": "Three players get a cross or a circle.",
+                  "do": "Take your mark to an empty edge.",
+                  "say": "Keep crosses apart from each other. Circles leave a puddle that bleeds you, so drop them away from the group."
+                },
+                {
+                  "casts": [8524],
+                  "see": "Three players get a cross under them.",
+                  "do": "Take your cross to the edge.",
+                  "say": "It hits in four directions across the arena. Keep the three apart and leave room next to Lakshmi."
+                },
+                {
+                  "casts": [8525],
+                  "see": "Both healers get a circle under them.",
+                  "do": "Keep away from the healers.",
+                  "say": "They leave puddles that bleed you and then grow a lot.",
+                  "roles": {
+                    "healer": {
+                      "do": "Use Vril, drop your circle at the edge.",
+                      "say": "The puddle grows a lot right after. Without Vril you are slowed and stuck in it."
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -179,14 +401,15 @@
         "title": "Emanation (Extreme)",
         "url": "https://ffxiv.guide/sb/sri-lakshmi-extreme",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Emanation (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Emanation_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Emanation_%28Extreme%29?oldid=1597342",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1597342"
       },
       {
         "id": "game-data",
@@ -195,6 +418,38 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Emanation (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Extreme/Ex2Lakshmi/Ex2LakshmiStates.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Emanation (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/lakshmi-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: Emanation (Extreme)",
+        "url": "https://web.archive.org/web/2023/https://guidestrats.com/ffxiv-emanation-extreme/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "next-stage",
+        "title": "next-stage.fr: Emanation (Extreme)",
+        "url": "https://www.next-stage.fr/?p=81189",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

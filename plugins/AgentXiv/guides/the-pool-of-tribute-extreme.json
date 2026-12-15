@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss",
@@ -48,6 +49,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "pocket-guide", "accomp"]
+            },
+            "glance": {
+              "see": "Before anyone pulls.",
+              "do": "Pick both sword tanks and the orb tank.",
+              "say": "The sword comes twice, and the tanks trade jobs in between. While one tank holds the sword, the other one pops the lightning orbs."
             }
           }
         ]
@@ -98,7 +104,7 @@
               "enterWhen": [
                 {
                   "type": "cast",
-                  "actionIds": [8226]
+                  "actionIds": [8243]
                 }
               ]
             }
@@ -114,6 +120,7 @@
             "see": "Susano takes the giant sword and a white-purple interaction marker appears",
             "detail": "The assigned tank claims Blade's Shadow and keeps the active-time input going. The other tank intercepts Dark Levin starting northeast and clockwise while the party kills Ame-no-Murakumo. Repeat with tanks swapped: the clash tank receives Slashing Resistance Down II. A failed clash or either living sword wipes the raid.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [9506, 8588],
             "roleNotes": {
               "tank": "Assign clash one/clash two; the free tank takes Dark Levin in NE → SE → SW → NW order.",
               "healer": "Sustain the clash tank and constant raid damage; help the sword check only when safe."
@@ -123,6 +130,30 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "pocket-guide", "accomp"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Susano is huge and swings a giant sword down.",
+              "do": "Attack the sword.",
+              "say": "If it isn’t beaten back in time, or the tank holding it fails, everyone dies. It comes a second time right after.",
+              "roles": {
+                "tank": {
+                  "do": "One holds the sword, one pops orbs.",
+                  "say": "Click the marker on the floor and keep pressing. The other tank pops the orbs, northeast first, then clockwise. Trade jobs for the second sword."
+                },
+                "healer": {
+                  "do": "Heal the tank who holds the sword.",
+                  "say": "That tank bleeds the whole time, and everyone keeps taking damage until the sword is beaten back."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [8588],
+                  "see": "A line runs down the middle of the floor.",
+                  "do": "Get off the middle.",
+                  "say": "The sword comes down there and kills whoever stands in it. Everyone else gets hit hard too. The split stays, so don’t stand in it later."
+                }
+              ]
             }
           },
           {
@@ -134,11 +165,25 @@
             "see": "A die countdown appears over Churning targets",
             "detail": "Movement, attacks, and auto-attacks as the countdown expires cause heavy damage and Lightning Resistance Down. When Rasen Kaikyo overlaps it, leave the first puddles, stop to resolve Churning, then move for the next set.",
             "cues": ["sequence"],
+            "castActionIds": [8237, 8238],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "pocket-guide"]
+            },
+            "glance": {
+              "see": "Dice with a countdown hang over your head.",
+              "do": "Stop everything at 3.",
+              "say": "Don’t move and don’t attack until it’s gone, and put your weapon away. If you do anything, you get hurt badly and take more lightning damage.",
+              "cases": [
+                {
+                  "casts": [8237, 8238],
+                  "see": "Circles appear under players.",
+                  "do": "Walk out of your circle.",
+                  "say": "If you also have dice over your head, get out first and then stand completely still. More circles can follow right after."
+                }
+              ]
             }
           },
           {
@@ -146,15 +191,21 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Yata-no-Kagami → Brightstorm",
-            "command": "Take the thin knockback lane, then stack.",
+            "command": "Take the thin safe lane, then stack if a marker follows.",
             "see": "A red arrow marks a player and Susano says, “The seas part for we alone!”",
-            "detail": "The marked player is knocked back; the narrow line between Susano and that player is safe from the following Seasplitter. Stay in that lane, then stack on the marked player for Brightstorm. If a Thunderhead is present, keep it from lining up through the safe lane.",
+            "detail": "The marked player is knocked back; the narrow line between Susano and that player is safe from the following Seasplitter. Stay in that lane. Mostly a stack marker for Brightstorm follows, but not the second time in the opening. If a Thunderhead is present, keep it from lining up through the safe lane. Late in the fight Seasplitter also comes once without arrow and knockback, aimed at the third player marked by Levinbolt: the same lane is safe.",
             "cues": ["knockback", "stack"],
+            "castActionIds": [8248, 9661],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "pocket-guide"]
+            },
+            "glance": {
+              "see": "Susano aims at one player, mostly with a red arrow.",
+              "do": "Stand between Susano and that player.",
+              "say": "Only a thin line between the two is safe. The red arrow throws that player back. If a stack marker follows, share it. Keep the thundercloud out of the line."
             }
           },
           {
@@ -166,7 +217,7 @@
             "see": "Susano casts Stormsplitter in the split-arena phase",
             "detail": "It is a high-damage tankbuster that applies Slashing Resistance Down II. Keep Susano faced away from the party, use a cooldown, and swap immediately after each hit; healers should pre-plan single-target recovery.",
             "cues": ["tankbuster", "cleave"],
-            "castActionIds": [8227],
+            "castActionIds": [8243],
             "castBar": {
               "abilityName": "Stormsplitter",
               "sourceIds": ["pocket-guide", "game-data"]
@@ -180,6 +231,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "pocket-guide", "game-data"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Susano casts Stormsplitter at the tank.",
+              "do": "Stay out of the line to the tank.",
+              "say": "It hits hard in a narrow line through the tank.",
+              "roles": {
+                "tank": {
+                  "do": "Use a cooldown, then swap.",
+                  "say": "Take it alone, facing away from the party. It makes the next one hurt far more, so the other tank provokes right after the hit."
+                },
+                "healer": {
+                  "do": "Get ready to heal the tank.",
+                  "say": "It’s a very hard hit in a narrow line. Stay out of that line yourself."
+                }
+              }
             }
           },
           {
@@ -189,13 +256,19 @@
             "mechanicName": "Levinbolt",
             "command": "Cross the cleft: marked move; stunned means party moves.",
             "see": "Purple Levinbolt markers appear during the split-arena phase",
-            "detail": "For ordinary Levinbolt, marked players cross to the opposite half and drop their AoEs away from the party. For the stunned version, marked players cannot move, so every unmarked player crosses instead. Cross the central cleft quickly; standing in it too long kills you.",
+            "detail": "For ordinary Levinbolt, marked players cross to the opposite half and drop their AoEs away from the party. For the stunned version, marked players cannot move, so every unmarked player crosses instead. Cross the central cleft quickly; standing in it too long kills you. When a thundercloud is out, it fires a wide line at the second marked player, who points it away from the group. It paralyzes whoever it hits.",
             "cues": ["spread", "sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "pocket-guide", "accomp"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A purple arrow marks one player.",
+              "do": "Marked? Cross to the empty side.",
+              "say": "It hits that whole half, four times. Stunned? Then the others cross. If a thundercloud is out, it fires at the second marked. Standing in the split kills you."
             }
           },
           {
@@ -212,6 +285,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "pocket-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A damage dealer is shut in stone, with three copies.",
+              "do": "Break the right stone.",
+              "say": "It’s the last one in your enemy list. If it still stands when the Sealed Gate cast ends, your friend dies."
             }
           }
         ]
@@ -229,10 +308,10 @@
       {
         "id": "consolegameswiki",
         "title": "The Pool of Tribute (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Pool_of_Tribute_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Pool_of_Tribute_%28Extreme%29?oldid=1597845",
         "kind": "wiki",
-        "revision": "oldid 1511366",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1597845",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "pocket-guide",
@@ -240,7 +319,7 @@
         "url": "https://ffxiv.guide/sb/susano-extreme",
         "kind": "article",
         "author": "FFXIV Pocket Guide",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "accomp",
@@ -249,6 +328,24 @@
         "kind": "article",
         "author": "Accomp",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Pool of Tribute (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Extreme/Ex1Susano/Ex1Susano.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Pool of Tribute (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/susano-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

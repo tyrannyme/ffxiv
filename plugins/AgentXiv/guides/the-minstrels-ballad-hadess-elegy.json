@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss",
@@ -47,6 +48,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki"]
+            },
+            "glance": {
+              "see": "Before anyone pulls.",
+              "do": "Check that you are synced to level 80.",
+              "say": "This guide is for the Extreme fight at level 80. Each part has its own time limit that ends in a wipe, so the whole group needs to do damage all the way."
             }
           }
         ]
@@ -86,6 +92,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "game-data"]
+            },
+            "glance": {
+              "see": "He casts Shadow Spread.",
+              "do": "Spread around him, then step sideways.",
+              "say": "A cone hits each player. Then the same cones come again in the same places, so move into a gap between them right after the first hit."
             }
           },
           {
@@ -97,7 +108,7 @@
             "see": "Hades's side spikes point toward their first line attacks",
             "detail": "Ancient Double fires the opposite set next. Read which quadrants the spikes face, take either safe quadrant, then cross into the just-resolved adjacent quadrant.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [18347],
+            "castActionIds": [18347, 18348],
             "castBar": {
               "abilityName": "Bad Faith",
               "sourceIds": ["cgwiki", "clees", "game-data"]
@@ -107,6 +118,75 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "game-data"]
+            },
+            "glance": {
+              "see": "Walls of spikes stand on both sides of him.",
+              "do": "Stand where no spikes point, then move.",
+              "say": "The spikes point at the two quarters that get hit first. The other two follow three seconds later, so step over into a quarter that was just hit."
+            }
+          },
+          {
+            "id": "ravenous-assault-swap",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ravenous Assault",
+            "command": "Tanks swap between the two hits.",
+            "see": "Hades casts Ravenous Assault at his main target while Ancient Double is active",
+            "detail": "The first hit makes the tank take far more magic damage, and the second comes about three seconds later. The other tank takes him over before it. Both hits have a circle around the tank.",
+            "cues": ["tankbuster", "sequence"],
+            "castActionIds": [18342],
+            "castBar": {
+              "abilityName": "Ravenous Assault",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees"]
+            },
+            "glance": {
+              "see": "He casts Ravenous Assault at the tank.",
+              "do": "Stay away from the tanks.",
+              "say": "Two hits, three seconds apart, each with a circle around the tank who takes it.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Swap between the two hits.",
+                  "say": "After the first one you take much more magic damage. The other tank takes him over during the cast, so the second hit goes to them."
+                },
+                "healer": {
+                  "do": "Heal both tanks.",
+                  "say": "One tank takes the first hit, the other the second, three seconds later."
+                }
+              }
+            }
+          },
+          {
+            "id": "arcane-utterance-orbs-or-mirrors",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Arcane Utterance",
+            "command": "Red orbs: go to the gap; blue mirrors: opposite the gap.",
+            "see": "Eight red orbs or eight blue mirrors appear, with one place left empty",
+            "detail": "They go off when Arcane Control ends, and the floor never shows where. Each orb explodes in a wide circle, so stand at the empty place. The mirrors shoot straight ahead, and the safe spot is at the wall opposite the empty place. He uses the other kind the next time.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [18355, 18356],
+            "castBar": {
+              "abilityName": "Arcane Utterance",
+              "alternateAbilityNames": ["Arcane Control"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees"]
+            },
+            "glance": {
+              "see": "Red orbs or blue mirrors appear, one place is empty.",
+              "do": "Orbs: to the gap. Mirrors: opposite it.",
+              "say": "Nothing lights up on the floor. Orbs explode where they are. Mirrors shoot straight ahead, and the one in the middle aims at the gap."
             }
           },
           {
@@ -116,13 +196,89 @@
             "mechanicName": "Nabriales's Shade",
             "command": "Tanks soak rotating Comets; aim DPS tethers away from them.",
             "see": "Paired Comet towers rotate around the arena as DPS gain Dark II tethers",
-            "detail": "An empty Comet is lethal to the raid. Tanks split to cover the paired towers; DPS keep Dark II away from the center, one another, and the second tower pair so the tanks do not take its vulnerability.",
+            "detail": "An empty Comet is lethal to the raid. Tanks split to cover the paired towers; DPS keep Dark II away from the center, one another, and the second tower pair so the tanks do not take its vulnerability. Nabriales has to be below half health when his 28-second Quake III ends, or it wipes the party.",
             "cues": ["tankbuster", "spread"],
+            "castActionIds": [18360, 18362],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Pairs of rings light up, damage dealers get tethers.",
+              "do": "Tanks take rings, tethers point away.",
+              "say": "An empty ring kills everyone. The rings move on clockwise, four pairs in a row. And he has to be below half health when Quake III ends.",
+              "roles": {
+                "tank": {
+                  "do": "One tank per ring, then go clockwise.",
+                  "say": "One north, one south, four rings each. An empty ring kills everyone."
+                },
+                "melee": {
+                  "do": "Point your tether away from the tanks.",
+                  "say": "It fires as the second pair of rings goes off, and a tank hit by it dies. Keep it off the middle too. Then get him below half before Quake III ends."
+                },
+                "ranged": {
+                  "do": "Point your tether away from the tanks.",
+                  "say": "It fires as the second pair of rings goes off, and a tank hit by it dies. Keep it off the middle too. Then get him below half before Quake III ends."
+                },
+                "caster": {
+                  "do": "Point your tether away from the tanks.",
+                  "say": "It fires as the second pair of rings goes off, and a tank hit by it dies. Keep it off the middle too. Then get him below half before Quake III ends."
+                },
+                "healer": {
+                  "do": "Stay in the middle and heal the tanks.",
+                  "say": "They take four hard hits in a row. Later both healers are marked, and the group splits between them."
+                }
+              }
+            }
+          },
+          {
+            "id": "healer-stacks-two-groups",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ancient Water III / Megiddo Flame",
+            "command": "Split into two groups, one with each healer.",
+            "see": "Both healers get a stack marker",
+            "detail": "Both hits have to be shared, and each one makes you take more magic damage for a moment, so nobody should be in both. With Nabriales the tanks are marked with circles at the same time and stay out of the groups.",
+            "cues": ["stack", "line-stack"],
+            "castActionIds": [18364, 18381],
+            "castBar": {
+              "abilityName": "Ancient Water III",
+              "alternateAbilityNames": ["Megiddo Flame"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees"]
+            },
+            "glance": {
+              "see": "Both healers are marked to stack.",
+              "do": "Two groups, one with each healer.",
+              "say": "Share the hit with your own healer only. Being in both hurts a lot more.",
+              "cases": [
+                {
+                  "casts": [18364],
+                  "see": "Both healers are marked, the tanks have circles.",
+                  "do": "Two groups, tanks stay out.",
+                  "say": "Three players share each hit. The tanks carry circles that hit everyone near them.",
+                  "roles": {
+                    "tank": {
+                      "do": "Take your circle away from the groups.",
+                      "say": "It hits everyone near you. The others share their hits with the healers."
+                    }
+                  }
+                },
+                {
+                  "casts": [18381],
+                  "see": "Ascian Prime aims a line at both healers.",
+                  "do": "Two groups, one with each healer.",
+                  "say": "Stand in the line with your own healer and stay out of the other one."
+                }
+              ]
             }
           },
           {
@@ -139,6 +295,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees"]
+            },
+            "castActionIds": [18365, 18366, 18372, 18374],
+            "glance": {
+              "see": "You are branded with fire or ice.",
+              "do": "Fire hits Igeyorhm, ice hits Lahabrea.",
+              "say": "You can’t hurt the one of your own element. With tethers it is the same: fire takes a blue one, ice a red one. Then the brands flip and you change targets.",
+              "roles": {
+                "tank": {
+                  "do": "Keep them apart, swap when brands flip.",
+                  "say": "Close together they protect each other. After the second Sphere each of you takes the other one, because a hard hit of its element follows."
+                }
+              }
             }
           },
           {
@@ -146,9 +314,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Universal Manipulation",
-            "command": "Full-heal supports; DPS take one donut, spread, then look away.",
+            "command": "Supports to full HP; DPS take one donut; all look away.",
             "see": "Ascian Prime begins casting Universal Manipulation",
-            "detail": "Supports must clear Doom at full HP and keep their Ancient Circle donuts apart. DPS deliberately consume exactly one donut to clear Beyond Death, then spread their Forked Lightning and turn from Cursed Shriek before it expires. Use the party's assigned positions rather than improvising a formation.",
+            "detail": "Supports must clear Doom at full HP and stay out of each other's Ancient Circle: each one is a donut that is safe up to 10 yalms from its carrier and kills from 10 to 20 yalms. DPS deliberately stand in exactly one donut to clear Beyond Death, and it throws them back 10 yalms. About two seconds later Cursed Shriek goes off and everyone looks away from the supports; about two seconds after that Forked Lightning hits anyone near a DPS. Use the party's assigned positions rather than improvising a formation.",
             "cues": ["donut", "spread"],
             "castActionIds": [18376],
             "castBar": {
@@ -160,6 +328,75 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Ascian Prime casts Universal Manipulation.",
+              "do": "Take your spot, then look away.",
+              "say": "Tanks and healers carry rings that kill, and two seconds later their gaze turns people to stone. Each damage dealer has to be hit by exactly one ring.",
+              "roles": {
+                "healer": {
+                  "do": "Heal tanks and healers to full.",
+                  "say": "Doom only goes away at full health. Stay out of the rings: each one kills 10 to 20 yalms around a tank or healer. Then look away from them."
+                },
+                "tank": {
+                  "do": "Stay out of the other rings.",
+                  "say": "A ring kills 10 to 20 yalms around each tank and healer, so keep to your spot. The damage dealers need yours. Get to full health, then look away."
+                },
+                "melee": {
+                  "do": "Get hit by one ring, then look away.",
+                  "say": "It lies 10 to 20 yalms around a tank or healer. None or two kill you. It throws you back 10 yalms, so mind the edge. Then stay alone, lightning follows."
+                },
+                "ranged": {
+                  "do": "Get hit by one ring, then look away.",
+                  "say": "It lies 10 to 20 yalms around a tank or healer. None or two kill you. It throws you back 10 yalms, so mind the edge. Then stay alone, lightning follows."
+                },
+                "caster": {
+                  "do": "Get hit by one ring, then look away.",
+                  "say": "It lies 10 to 20 yalms around a tank or healer. None or two kill you. It throws you back 10 yalms, so mind the edge. Then stay alone, lightning follows."
+                }
+              }
+            }
+          },
+          {
+            "id": "captivity-gaol",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Again the Majestic + Captivity",
+            "command": "Marked healer goes far away; then break the gaol.",
+            "see": "One healer gets a marker while the Comet rings light up again",
+            "detail": "The marker locks the healer and everyone within 8 yalms into an Aetherial Gaol. It has to be broken within about 25 seconds, or they die. The tanks stand in the Comet rings in the meantime, just like with Nabriales.",
+            "cues": ["adds", "spread"],
+            "roleNotes": {
+              "healer": "If you are marked, go to the edge between the rings. The other healer keeps the tanks alive alone.",
+              "tank": "Take the Comet rings, one north and one south, then clockwise."
+            },
+            "castActionIds": [18389, 18390],
+            "castBar": {
+              "abilityName": "Again the Majestic",
+              "alternateAbilityNames": ["Captivity"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees"]
+            },
+            "glance": {
+              "see": "A healer is marked and the rings light up again.",
+              "do": "Leave the healer, then break the gaol.",
+              "say": "It locks in everyone near the marked healer. Break the gaol within 25 seconds, or they die.",
+              "roles": {
+                "healer": {
+                  "do": "Marked: go to the edge, away from all.",
+                  "say": "You get locked up alone and the others free you. If you are not marked, keep the tanks alive."
+                },
+                "tank": {
+                  "do": "Take the rings, then go clockwise.",
+                  "say": "One north, one south, as with Nabriales. An empty ring kills everyone."
+                }
+              }
             }
           },
           {
@@ -169,7 +406,7 @@
             "mechanicName": "Again the Martyr",
             "command": "Pre-position for the knockback: DPS spread, each healer stacks with a tank.",
             "see": "Hades casts Again the Martyr; DPS receive circles and healers receive stacks",
-            "detail": "Wail of the Lost cannot be negated. Use the knockback to reach assigned safe positions: each DPS resolves alone while each healer's Dark Flame is shared with a tank.",
+            "detail": "Wail of the Lost throws everyone 15 yalms from the middle. Use it to reach assigned safe positions: each DPS resolves alone while each healer's Dark Flame is shared with a tank.",
             "cues": ["knockback", "stack"],
             "castActionIds": [18398],
             "castBar": {
@@ -182,6 +419,115 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "game-data"]
+            },
+            "glance": {
+              "see": "Circles on damage dealers, stack marks on healers.",
+              "do": "Start near the middle for the throw.",
+              "say": "The throw comes first, the marks two seconds later. It throws you 15 yalms, so start close to the middle and pick your direction.",
+              "roles": {
+                "healer": {
+                  "do": "Get thrown the same way as a tank.",
+                  "say": "You have to share your hit with that tank. The damage dealers need to land away from you."
+                },
+                "tank": {
+                  "do": "Get thrown the same way as a healer.",
+                  "say": "Each healer needs one tank for the shared hit two seconds after the throw."
+                },
+                "melee": {
+                  "do": "Get thrown to a spot of your own.",
+                  "say": "Your circle hits everyone near you two seconds after the throw. Start close to the middle, or you fly off the edge."
+                },
+                "ranged": {
+                  "do": "Get thrown to a spot of your own.",
+                  "say": "Your circle hits everyone near you two seconds after the throw. Start close to the middle, or you fly off the edge."
+                },
+                "caster": {
+                  "do": "Get thrown to a spot of your own.",
+                  "say": "Your circle hits everyone near you two seconds after the throw. Start close to the middle, or you fly off the edge."
+                }
+              }
+            }
+          },
+          {
+            "id": "triple-bident-lanes",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Bident (three times)",
+            "command": "Healer groups in the outer lanes, marked DPS in the middle.",
+            "see": "Hades casts Again the Abyssal Celebrant, then Bident, and five cones appear",
+            "detail": "Everything hits three times: the five cones, a line on each healer, and circles on two DPS that leave puddles. The two groups share the lines in the safe lanes to his far left and right. The marked DPS stay in the two middle lanes and start far from him, so that they can step forward after each hit.",
+            "cues": ["line-stack", "cleave", "sequence"],
+            "castActionIds": [18402, 18403, 18404],
+            "castBar": {
+              "abilityName": "Again the Abyssal Celebrant",
+              "alternateAbilityNames": ["Bident"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees"]
+            },
+            "glance": {
+              "see": "Five cones light up in front of him.",
+              "do": "Healer groups outside, marked inside.",
+              "say": "Stand between the cones. Everything hits three times, and each group of three shares a healer’s line in the far left or far right gap.",
+              "roles": {
+                "melee": {
+                  "do": "Marked: inner gap. Else healer group.",
+                  "say": "Marked ones start far from him and step forward after each of three hits, because each leaves a puddle. The others share a healer’s line."
+                },
+                "ranged": {
+                  "do": "Marked: inner gap. Else healer group.",
+                  "say": "Marked ones start far from him and step forward after each of three hits, because each leaves a puddle. The others share a healer’s line."
+                },
+                "caster": {
+                  "do": "Marked: inner gap. Else healer group.",
+                  "say": "Marked ones start far from him and step forward after each of three hits, because each leaves a puddle. The others share a healer’s line."
+                }
+              }
+            }
+          },
+          {
+            "id": "shadow-stream-purgation",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shadow Stream / Polydegmon's Purgation",
+            "command": "Shadow Stream: to the sides; Purgation: to the middle.",
+            "see": "Hades casts Shadow Stream or Polydegmon's Purgation after Dark Seal",
+            "detail": "The floor shows neither of them. Shadow Stream hits the lane straight in front of him. Purgation hits both sides and leaves that lane. The other one always follows, so move over right after the first. Keep clear of the growing orbs.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [18410, 18411],
+            "castBar": {
+              "abilityName": "Shadow Stream",
+              "alternateAbilityNames": ["Polydegmon's Purgation"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees"]
+            },
+            "glance": {
+              "see": "He casts Shadow Stream or Polydegmon’s Purgation.",
+              "do": "Stream: sides. Purgation: middle.",
+              "say": "The floor doesn’t light up, so read the name. The other one follows right after.",
+              "cases": [
+                {
+                  "casts": [18410],
+                  "see": "He casts Shadow Stream.",
+                  "do": "Go to the side.",
+                  "say": "It hits the whole lane in front of him. If Purgation hasn’t come yet, go back to the middle right after."
+                },
+                {
+                  "casts": [18411],
+                  "see": "He casts Polydegmon’s Purgation.",
+                  "do": "Go to the middle, in front of him.",
+                  "say": "It hits both sides and leaves the lane in front of him. If Shadow Stream hasn’t come yet, go to the side right after."
+                }
+              ]
             }
           },
           {
@@ -193,11 +539,24 @@
             "see": "Two towers appear during Quadrastrike after its opening raid damage",
             "detail": "Both towers require a tank or the raid wipes. The final hit applies a heavy bleed, so plan tank mitigation and party recovery before the next mechanics.",
             "cues": ["tankbuster", "raidwide"],
+            "castActionIds": [18420, 18422],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["clees", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two rings light up, east and west.",
+              "do": "Tanks: one in each ring.",
+              "say": "An empty ring kills everyone. Then comes another hard hit on everyone, and everybody bleeds for half a minute.",
+              "roles": {
+                "healer": {
+                  "do": "Heal for the hit after the rings.",
+                  "say": "Two hits on everyone come before the rings. The one after them is hard too and leaves everybody bleeding."
+                }
+              }
             }
           }
         ]
@@ -215,9 +574,10 @@
       {
         "id": "cgwiki",
         "title": "The Minstrel's Ballad: Hades's Elegy",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad%3A_Hades%27s_Elegy",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad:_Hades%27s_Elegy?oldid=1590573",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1590573"
       },
       {
         "id": "clees",
@@ -225,7 +585,7 @@
         "url": "https://clees.me/guides/hades-ex/",
         "kind": "article",
         "author": "CleeS",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -233,6 +593,24 @@
         "url": "https://eorzeantavern.com/minstrels-ballad-hadess-elegy-extreme/",
         "kind": "article",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Minstrel's Ballad: Hades's Elegy",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Shadowbringers/Extreme/Ex3Hades/Ex3Hades.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Minstrel's Ballad: Hades's Elegy",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/hades-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
