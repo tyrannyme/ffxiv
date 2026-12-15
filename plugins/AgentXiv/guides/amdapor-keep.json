@@ -62,11 +62,11 @@
               "say": "If Void Call finishes, one more enemy joins the fight. A stun stops it. Silence doesn’t.",
               "roles": {
                 "tank": {
-                  "do": "Kill the one with the staff, or use Low Blow.",
+                  "do": "Kill the one with the staff, or stun it.",
                   "say": "If Void Call finishes, one more enemy joins the fight. Low Blow stops it when the caster will live long enough to finish."
                 },
                 "melee": {
-                  "do": "Kill the one with the staff, or use Leg Sweep.",
+                  "do": "Kill the one with the staff, or stun it.",
                   "say": "If Void Call finishes, one more enemy joins the fight. Leg Sweep stops it when the group won’t kill the caster in time."
                 }
               }

@@ -155,7 +155,8 @@
 }
 .poster h1 {
   margin-bottom: -0.1em;
-  font-size: calc(var(--u) * 10.5);
+  /* A long name gets smaller, so that it stays on one line. */
+  font-size: min(var(--u) * 10.5, 220vw / var(--letters));
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 0.86;
@@ -275,7 +276,7 @@
     font-size: 24px;
   }
   .poster h1 {
-    font-size: 92px;
+    font-size: clamp(44px, 360vw / var(--letters), 92px);
   }
   .poster-words {
     padding-top: 20px;

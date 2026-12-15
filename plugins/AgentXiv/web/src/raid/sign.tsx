@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { cn } from "@/lib/utils";
 import { GamePicture } from "./game-picture";
 import { Arena } from "./arena";
@@ -51,7 +53,9 @@ function Poster({ fight }: Readonly<{ fight: Fight }>) {
           <span translate="no">{fight.duty.name}</span>
           <TimeLeft now={fight.now} />
         </p>
-        <h1 translate="no">{fight.bossName}</h1>
+        <h1 style={{ "--letters": fight.bossName.length } as CSSProperties} translate="no">
+          {fight.bossName}
+        </h1>
       </header>
       <Bosses fight={fight} />
       <div className="poster-words">

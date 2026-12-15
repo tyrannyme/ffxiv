@@ -108,7 +108,7 @@ export type GuideScene = {
 
 type GlanceWords = { do: string; say: string };
 
-/** The card in the words of a friend, short enough to read in the middle of a fight. The facts are the card's. */
+/** The card in the words of a friend, short enough to read in the middle of a fight. The facts are the card's. `glance.test.ts` has the most that fits. */
 export type GuideGlance = GlanceWords & {
   see: string;
   /** It kills you or the whole party. */

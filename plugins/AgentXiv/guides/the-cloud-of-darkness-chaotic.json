@@ -153,7 +153,7 @@
               "say": "The orange parts disappear with the hit, and whoever stands on them falls. Everyone takes damage, and it keeps ticking afterwards.",
               "roles": {
                 "healer": {
-                  "do": "Get off the orange floor, then heal everyone.",
+                  "do": "Leave the orange floor, then heal.",
                   "say": "The orange parts disappear with the hit. Everyone takes damage, and it keeps ticking afterwards."
                 }
               }
@@ -315,7 +315,7 @@
               "say": "The name says which one it is. Diffusive-force means spread out. Chaos-condensed means share it in a line with your group.",
               "roles": {
                 "tank": {
-                  "do": "Diffusive: spread. Condensed: stand in front.",
+                  "do": "Diffusive: spread. Condensed: in front.",
                   "say": "In the line, whoever is closest takes the hardest hit. That is your place, with a cooldown up."
                 }
               },

@@ -166,8 +166,8 @@
             },
             "glance": {
               "see": "Bombs drop one after another.",
-              "do": "Wait by the last bomb, then step into the first gap.",
-              "say": "They go off in the order they landed. A Landslide can still come while you wait, and that line comes first."
+              "do": "Wait by the last bomb to land.",
+              "say": "They go off in the order they landed, so step into the first gap. A Landslide can still come while you wait, and that line comes first."
             }
           },
           {
