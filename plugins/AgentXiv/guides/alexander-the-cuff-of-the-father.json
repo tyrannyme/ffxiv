@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence",
@@ -47,6 +48,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "console-wiki"]
+            },
+            "glance": {
+              "see": "You drop into Hangar 12.",
+              "do": "Fight the waves on one side of the room.",
+              "say": "There is no last boss, only waves of enemies. One or two of you can climb into the blue Gobwalkers and pull the bombs to the empty side."
             }
           }
         ]
@@ -82,6 +88,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "console-wiki", "ffwiki"]
+            },
+            "glance": {
+              "see": "A bomb drops near a player.",
+              "do": "Get far away from the bomb.",
+              "say": "The blast is very wide, and each one makes the next hurt more. In a Gobwalker, drag it to the empty side of the room with Stickyloom."
             }
           },
           {
@@ -91,16 +102,32 @@
             "mechanicName": "Jagd Doll",
             "command": "Tanks, face dolls away; everyone, leave their circles.",
             "see": "A Jagd Doll joins a wave or places a circle under a player",
-            "detail": "Jagd Dolls deal heavy damage and use a frontal cleave. Their Blitzstrahl ground circle is lethal if left standing in; keep doll cleaves away from the group while dodging it.",
+            "detail": "Jagd Dolls deal heavy damage and use a frontal cleave. Their Blitzstrahl ground circle also hurts; keep doll cleaves away from the group while dodging it.",
             "cues": ["cleave", "spread"],
             "roleNotes": {
               "tank": "Split dolls between tanks when several are active; do not point their cleaves through the party."
+            },
+            "castActionIds": [4911],
+            "castBar": {
+              "abilityName": "Blitzstrahl",
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "console-wiki", "square-forum"]
+            },
+            "glance": {
+              "see": "A Jagd Doll joins, or a circle appears on the floor.",
+              "do": "Leave the circle and the doll’s front.",
+              "say": "The dolls hit hard, and they also hit everyone close in front of them.",
+              "roles": {
+                "tank": {
+                  "do": "Turn the dolls away from the group.",
+                  "say": "They hit everyone close in front of them, and hard. With two of them, each tank takes one. Step out of the circles."
+                }
+              }
             }
           },
           {
@@ -117,6 +144,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["gamerescape", "square-forum"]
+            },
+            "glance": {
+              "see": "A big goblin with a helmet joins the wave.",
+              "do": "Kill Hardhelms and Hardminds early.",
+              "say": "It makes the enemies around it take much less damage, and heals work less on the tank. In a Gobwalker, Cracklyplume knocks it out for a while."
             }
           }
         ]
@@ -128,21 +160,22 @@
         "title": "Alexander - The Cuff of the Father",
         "url": "https://ffxiv.gamerescape.com/wiki/Alexander_-_The_Cuff_of_the_Father",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "console-wiki",
         "title": "Alexander - The Cuff of the Father",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Cuff_of_the_Father",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Cuff_of_the_Father?oldid=1335439",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1335439"
       },
       {
         "id": "ffwiki",
         "title": "Alexander - The Cuff of the Father",
         "url": "https://finalfantasy.fandom.com/wiki/Alexander_-_The_Cuff_of_the_Father",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "square-forum",
@@ -150,7 +183,7 @@
         "url": "https://forum.square-enix.com/ffxiv/threads/264957-Gordias-Cuff-of-the-Father-what-s-a-kill-order",
         "kind": "community",
         "author": "FINAL FANTASY XIV Forums contributors",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -160,6 +193,22 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Alexander - The Cuff of the Father",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid/A2NGobwalkers/A2NGobwalkers.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-consolegameswiki",
+        "title": "ffxiv.consolegameswiki.com: Alexander - The Cuff of the Father",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Cuff_of_the_Father_(Savage)",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

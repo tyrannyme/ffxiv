@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss",
@@ -41,13 +42,24 @@
             "severity": "important",
             "command": "Burn Faust; off-tank hold the Sturm Dolls.",
             "see": "Sturm Dolls keep spawning around Faust",
-            "detail": "The dolls strengthen Faust as they accumulate. Keep them off the party and finish Faust rather than spreading damage into the adds.",
+            "detail": "Faust grows stronger the longer the fight lasts. Keep the dolls off the party and finish Faust rather than spreading damage into the adds.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["ffxiv-pocket", "vgamerz"]
+            },
+            "glance": {
+              "see": "Small Sturm Dolls keep joining Faust.",
+              "do": "Hit only Faust, leave the dolls.",
+              "say": "Faust hits harder the longer he lives, and new dolls never stop coming.",
+              "roles": {
+                "tank": {
+                  "do": "One tank on Faust, one on the dolls.",
+                  "say": "Faust and the dolls hit everyone in front of them, so turn them away from the group. Nobody needs to kill the dolls."
+                }
+              }
             }
           }
         ]
@@ -72,16 +84,54 @@
             "id": "alarum-missile",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "3000-Onze Missile + Alarum",
+            "mechanicName": "3000-tonze Missile + Alarum",
             "command": "Kill Alarums under the blue missile beams.",
             "see": "Blue beams appear, then tethered Alarums spawn",
             "detail": "Each dead Alarum leaves a pink Minimum puddle. Put a puddle under every beam to shrink the incoming missiles; an uncovered missile deals catastrophic raid damage.",
             "cues": ["adds", "proximity"],
+            "castActionIds": [4384, 4379],
+            "castBar": {
+              "abilityName": "3000-tonze Missile",
+              "alternateAbilityNames": ["Emergency Deployment"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "gamerescape", "vgamerz", "ffxiv-guild"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Thin blue beams mark the floor, and Alarums appear.",
+              "do": "Kill an Alarum under every blue beam.",
+              "say": "A dead one leaves a pink puddle that shrinks the missile. Without it, the missile hits everyone very hard. Don’t stand in the puddle yourself.",
+              "roles": {
+                "tank": {
+                  "do": "Leave the Alarums to the others.",
+                  "say": "They follow whoever hits them first, and that should be a damage dealer. He leads them under the blue beams and they die there."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [4384],
+                  "see": "Blue beams come down on the floor.",
+                  "do": "Look where the blue beams are.",
+                  "say": "Missiles land there later. The Alarums that come next have to die right on those spots."
+                },
+                {
+                  "casts": [4379],
+                  "see": "Alarums appear next to the boss.",
+                  "do": "Kill them under the blue beams.",
+                  "say": "Each one leaves a pink puddle that shrinks the missile. No beams yet? Kill them away from the boss, and stay out of the puddles.",
+                  "roles": {
+                    "tank": {
+                      "do": "Leave the Alarums to the others.",
+                      "say": "They follow whoever hits them first. Keep the boss where he is, and out of the pink puddles."
+                    }
+                  }
+                }
+              ]
             }
           },
           {
@@ -91,16 +141,41 @@
             "mechanicName": "Oppressor 0.5",
             "command": "Split the bosses and finish them together.",
             "see": "The siren sounds and Oppressor 0.5 enters",
-            "detail": "Keep the two machines apart so they do not gain Damage Up. Match their HP: when either dies, the survivor begins Self-destruct and wipes the party if it finishes.",
+            "detail": "Keep the two machines apart so they do not gain Damage Up. Match their HP: when either dies, the survivor begins Self-detonate and wipes the party if it finishes.",
             "cues": ["sequence"],
             "roleNotes": {
               "tank": "Take Oppressor 0.5 away from the original as it enters."
+            },
+            "castActionIds": [4383],
+            "castBar": {
+              "abilityName": "Self-detonate",
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "gamerescape", "vgamerz", "ffxiv-guild"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The siren sounds, and a second Oppressor comes in.",
+              "do": "Keep them apart, and kill them together.",
+              "say": "Close together they get stronger and stronger. When one dies, the other blows up and kills everyone unless you finish it in time.",
+              "roles": {
+                "tank": {
+                  "do": "Pull them apart, one tank each.",
+                  "say": "Close together they get stronger and stronger. One stays south, the new one goes north, both turned away from the group."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [4383],
+                  "see": "The last Oppressor starts to blow itself up.",
+                  "do": "Kill it before the cast ends.",
+                  "say": "You have 16 seconds. If it finishes, everyone dies. Use the limit break if you still have it."
+                }
+              ]
             }
           },
           {
@@ -117,6 +192,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket", "vgamerz", "ffxiv-guild"]
+            },
+            "glance": {
+              "see": "Both bosses jump away, circles pulse at one wall.",
+              "do": "Run to the other side of the room.",
+              "say": "They land there, and the closer you are, the more it hurts.",
+              "roles": {
+                "tank": {
+                  "do": "Run away, then split them up again.",
+                  "say": "The closer you are to the landing, the more it hurts. They land side by side, so pull them apart at once."
+                }
+              }
             }
           }
         ]
@@ -136,7 +222,7 @@
         "title": "Alexander - The Fist of the Father",
         "url": "https://ffxiv.gamerescape.com/wiki/Alexander_-_The_Fist_of_the_Father",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "vgamerz",
@@ -164,6 +250,30 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Alexander - The Fist of the Father",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Fist_of_the_Father?oldid=1335445",
+        "kind": "wiki",
+        "revision": "oldid 1335445",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Alexander - The Fist of the Father",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "finalfantasy-fandom",
+        "title": "finalfantasy.fandom.com: Alexander - The Fist of the Father",
+        "url": "https://finalfantasy.fandom.com/wiki/Alexander_-_The_Fist_of_the_Father",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

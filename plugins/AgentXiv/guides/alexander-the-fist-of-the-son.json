@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,11 +52,27 @@
             "see": "A pulsing ground marker appears after the second Faust dies",
             "detail": "Hummelfaust lands on the marker and his landing hurts more at close range. Move out before he arrives, then tank and defeat him before taking the conveyor belt to Ratfinx.",
             "cues": ["proximity"],
+            "castActionIds": [5611],
+            "castBar": {
+              "abilityName": "Panzer Vor",
+              "sourceIds": ["game-data"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["im-not-doctor-who", "game-data"]
+            },
+            "glance": {
+              "see": "Both Fausts are dead, and the floor starts to pulse.",
+              "do": "Run away from the pulsing marker.",
+              "say": "Hummelfaust drops down right there, and the closer you are, the more it hurts.",
+              "roles": {
+                "tank": {
+                  "do": "Run away, then pick up Hummelfaust.",
+                  "say": "He hurts more the closer you are when he lands. After that, turn him away from the group."
+                }
+              }
             }
           }
         ]
@@ -85,11 +102,21 @@
             "see": "Bomb's Away brings large bombs into the arena",
             "detail": "A player activates the center device, then enters the red pool to become a gorilla. Use its punch to send the bombs into an unused corner, away from players and later puddles, then return to your normal form.",
             "cues": ["sequence"],
+            "castActionIds": [5520],
+            "castBar": {
+              "abilityName": "Bomb's Away",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["im-not-doctor-who", "cavendish-quests"]
+            },
+            "glance": {
+              "see": "He casts Bomb's Away, and big bombs land.",
+              "do": "Stay in the corner away from the bombs.",
+              "say": "They blow up after about 15 seconds, over nearly the whole room. One of you steps on the middle circle, turns gorilla in the red pool and punches them away."
             }
           },
           {
@@ -101,11 +128,22 @@
             "see": "Ratfinx begins casting Boost after a giant transformation",
             "detail": "Everyone, including the tank, must enter the purple pool and become a bird. Flying avoids the following ground-pound attack; change back only after it resolves.",
             "cues": ["sequence"],
+            "castActionIds": [5522],
+            "castBar": {
+              "abilityName": "Boost",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["im-not-doctor-who", "cavendish-quests"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Giant Ratfinx starts to cast Boost.",
+              "do": "Go into the purple pool and turn bird.",
+              "say": "Everyone, tanks too. He pounds the floor four times, and only birds are safe. One of you has to step on the middle circle so the pool appears."
             }
           },
           {
@@ -117,11 +155,29 @@
             "see": "A player is marked for Glupgloop",
             "detail": "The marked hit leaves a persistent goop puddle. Put it away from the party, the device pools, and the bomb corner so later mechanics retain safe space.",
             "cues": ["poison"],
+            "castActionIds": [5534],
+            "castBar": {
+              "abilityName": "Glupgloop",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["im-not-doctor-who", "cavendish-quests"]
+            },
+            "glance": {
+              "see": "A red marker hangs over one player.",
+              "do": "Marker on you? Run to an empty corner.",
+              "say": "A big pool of goop drops there and stays. Keep it away from the group, the bombs and the two pools at the sides.",
+              "cases": [
+                {
+                  "casts": [5534],
+                  "see": "He casts Glupgloop, a circle is on the floor.",
+                  "do": "Get out of the circle.",
+                  "say": "It stays where it is now. The goop lands there in three seconds and hurts whoever stands in it."
+                }
+              ]
             }
           },
           {
@@ -141,6 +197,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["im-not-doctor-who", "game-data"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Giant Ratfinx punches the tank again and again.",
+              "do": "Stay out of the line to the tank.",
+              "say": "The fourth punch stuns the tank, and then a big one comes in a line. The other tank has to take that.",
+              "roles": {
+                "tank": {
+                  "do": "Swap at three Headaches, at most four.",
+                  "say": "The fourth one stuns you and you take double damage, right before his biggest punch. The other tank provokes and takes that one."
+                },
+                "healer": {
+                  "do": "Keep both tanks full of health.",
+                  "say": "The fourth punch stuns the tank, and then the biggest one comes. The other tank takes it, so heal them both."
+                }
+              }
             }
           }
         ]
@@ -154,7 +226,7 @@
         "kind": "article",
         "author": "Pete Davison",
         "revision": "2016-02-26; updated 2025-04-06",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cavendish-quests",
@@ -162,7 +234,7 @@
         "url": "https://cavendishquests.wordpress.com/instances/raids/alexander-normal/",
         "kind": "article",
         "author": "Cavendish Quests",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -172,6 +244,37 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Alexander - The Fist of the Son",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Fist_of_the_Son?oldid=1335447",
+        "kind": "wiki",
+        "revision": "oldid 1335447",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Alexander - The Fist of the Son",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid/A5NRatfinxTwinkledinks/A5NRatfinxTwinkledinks.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Alexander - The Fist of the Son",
+        "url": "https://web.archive.org/web/2024/https://ffxiv.gamerescape.com/wiki/Alexander_-_The_Fist_of_the_Son",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "finalfantasy-fandom",
+        "title": "finalfantasy.fandom.com: Alexander - The Fist of the Son",
+        "url": "https://finalfantasy.fandom.com/wiki/Alexander_-_The_Fist_of_the_Son",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -59,6 +60,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamer-escape", "cgwiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Faust Z turns to the main tank.",
+              "do": "Stay behind Faust Z.",
+              "say": "The hit goes to everyone in front of it, and both tanks share it. It has no cast bar.",
+              "roles": {
+                "tank": {
+                  "do": "Stand in front of it, both tanks.",
+                  "say": "The hit has no cast bar and comes again and again. Share it, and keep Faust Z turned away from the group."
+                }
+              }
             }
           }
         ]
@@ -86,7 +99,7 @@
             "mechanicName": "Revived adds and lava",
             "command": "Revive adds, then pull and kill them in marked lava.",
             "see": "A Power Generator can be carried beside a scrap pile; a quadrant is marked for lava",
-            "detail": "Use a generator to revive the scrap, then have the off-tank move the add into the next lava quadrant and kill it before lava arrives. A living add in lava wipes the raid; failing this cycle lets Refurbisher 0 rebuild toward Scrap Storm.",
+            "detail": "Scrap that already lies in the marked quadrant melts by itself. Use a generator to revive the rest, then have the off-tank move the add into the next lava quadrant and kill it before lava arrives. A living add in lava explodes and hits the raid hard; failing this cycle lets Refurbisher 0 rebuild toward Scrap Storm.",
             "cues": ["adds", "sequence"],
             "roleNotes": {
               "tank": "Off-tank the revived add into the marked quadrant. Main tank: do not carry a generator, because boss hits can make you drop it permanently."
@@ -96,6 +109,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape"]
+            },
+            "glance": {
+              "see": "Arrows run around one corner, and orbs lie on the floor.",
+              "do": "Wake the scrap and kill it in there.",
+              "say": "Drop an orb next to dead machines and kill them in the marked corner before the lava. Those that already lie in there melt on their own.",
+              "roles": {
+                "tank": {
+                  "do": "Pull the woken scrap into that corner.",
+                  "say": "That is for the tank without the boss. With the boss on you, don’t carry an orb: his hits make you drop it. Kill them before the lava."
+                }
+              }
             }
           },
           {
@@ -104,17 +128,34 @@
             "placement": "support",
             "mechanicName": "Full Metal Faust",
             "command": "Run from its northwest arrival; drag it southeast and burn it.",
-            "see": "Full Metal Faust spawns in the northwest and Refurbisher 0 becomes untargetable",
+            "see": "Full Metal Faust spawns in the northwest and tethers to Refurbisher 0, who takes no more damage",
             "detail": "Its arrival is proximity damage. The lava sequence reaches southeast last, so the off-tank should take Faust there while the party kills it; if it is alive when lava catches it, the raid wipes.",
             "cues": ["adds", "proximity"],
             "roleNotes": {
               "tank": "Pick up Full Metal Faust and take it to southeast—the final lava quadrant."
+            },
+            "castActionIds": [7173],
+            "castBar": {
+              "abilityName": "Panzer Vor",
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Full Metal Faust drops into the northwest.",
+              "do": "Run away from the northwest corner.",
+              "say": "The closer you are, the more the landing hurts. Then kill Faust in the southeast. If it is still alive when lava touches it, everyone dies.",
+              "roles": {
+                "tank": {
+                  "do": "Keep away, then pull Faust southeast.",
+                  "say": "The lava goes northwest, northeast, southwest, southeast. If it touches Faust alive, everyone dies. Turn Faust away from the group."
+                }
+              }
             }
           },
           {
@@ -124,13 +165,31 @@
             "mechanicName": "Scrap Burst",
             "command": "Hide behind a fallen meteor for the follow-up blast.",
             "see": "Orange markers land scrap meteors on selected players",
-            "detail": "The meteor impacts are harmless. Use one as line-of-sight cover for the following raidwide, or take damage and a Bleeding debuff.",
+            "detail": "The meteor impacts are harmless. Use one as line-of-sight cover for the following raidwide, or take damage and a Concussion debuff.",
             "cues": ["raidwide"],
+            "castActionIds": [6926],
+            "castBar": {
+              "abilityName": "Scrap Burst",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "tjpedia"]
+            },
+            "glance": {
+              "see": "Orange arrows over some players, then scrap lands there.",
+              "do": "Hide behind a pile of scrap.",
+              "say": "The landing doesn’t hurt. The blast after it hits everyone it can see, and it leaves damage that keeps running.",
+              "cases": [
+                {
+                  "casts": [6926],
+                  "see": "He starts Scrap Burst.",
+                  "do": "Put a pile of scrap between you and him.",
+                  "say": "It goes off in three seconds. Whoever he can see gets hit and keeps losing health afterwards."
+                }
+              ]
             }
           },
           {
@@ -142,11 +201,63 @@
             "see": "The boss begins a large frontal cone attack",
             "detail": "The cone covers most of the front of the arena, including tanks.",
             "cues": ["cleave"],
+            "castActionIds": [6928, 6929],
+            "castBar": {
+              "abilityName": "Scrapline",
+              "alternateAbilityNames": ["Double Scrapline"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "tjpedia"]
+            },
+            "glance": {
+              "see": "The boss starts a huge cone to the front and sides.",
+              "do": "Go right behind him.",
+              "say": "Only the quarter behind his back is safe, and that counts for tanks too.",
+              "cases": [
+                {
+                  "casts": [6928],
+                  "see": "He casts Scrapline.",
+                  "do": "Go right behind him.",
+                  "say": "Only the quarter behind his back is safe, and that counts for tanks too."
+                },
+                {
+                  "casts": [6929],
+                  "see": "He casts Double Scrapline.",
+                  "do": "Heal up and brace.",
+                  "say": "He has both arms now, so it hits the whole room and nowhere is safe.",
+                  "roles": {
+                    "healer": {
+                      "do": "Heal everyone up now.",
+                      "say": "He has both arms now, so it hits the whole room and nowhere is safe."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "refurbisher-scrap-bomb-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Scrap Bomb",
+            "command": "Stand together to share the hit.",
+            "see": "One player gets a stack marker",
+            "detail": "The damage is split between everyone in the circle, so the whole group should stand together. It has no cast bar.",
+            "cues": ["stack"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stand together with that player.",
+              "say": "Everyone in the circle shares the hit. It has no cast bar, so watch for the marker."
             }
           }
         ]
@@ -180,17 +291,17 @@
       {
         "id": "cgwiki",
         "title": "Alexander - The Eyes of the Creator",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Eyes_of_the_Creator",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Eyes_of_the_Creator?oldid=1335443",
         "kind": "wiki",
         "revision": "oldid 1335443",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
         "title": "Alexander - The Eyes of the Creator",
         "url": "https://ffxiv.gamerescape.com/wiki/Alexander_-_The_Eyes_of_the_Creator",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "tjpedia",
@@ -198,6 +309,29 @@
         "url": "https://www.tjpedia.com/guides/alexander-the-eyes-of-the-creator-raid-guide",
         "kind": "community",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Alexander - The Eyes of the Creator",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid/A9NRefurbisher0/A9NRefurbisher0.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "reddit",
+        "title": "reddit.com: Alexander - The Eyes of the Creator",
+        "url": "https://www.reddit.com/r/ffxiv/comments/blrnc0/how_to_avoid_wipes_in_alexander_raids_normal_modes/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "finalfantasy-fandom",
+        "title": "finalfantasy.fandom.com: Alexander - The Eyes of the Creator",
+        "url": "https://finalfantasy.fandom.com/wiki/Alexander_-_The_Eyes_of_the_Creator",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

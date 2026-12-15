@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,11 +52,29 @@
             "see": "Blue markers appear and Blaster clones face across the arena",
             "detail": "The clones charge in the direction they face. Give markers room so their lines are readable, then stand clear of every forward line.",
             "cues": ["lane", "spread"],
+            "castActionIds": [5907],
+            "castBar": {
+              "abilityName": "Supercharge",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamer-escape", "eorzean-tavern", "cavendish"]
+            },
+            "glance": {
+              "see": "Markers on players, then copies of Blaster land on them.",
+              "do": "Spread, then leave the copies’ front.",
+              "say": "A few seconds later each copy charges straight ahead, right across the room. No line shows on the floor, so look where they face.",
+              "cases": [
+                {
+                  "casts": [5907],
+                  "see": "Copies of Blaster stand on the floor.",
+                  "do": "Get out from in front of every copy.",
+                  "say": "Each one charges straight ahead across the room. No line shows on the floor, so look where they face."
+                }
+              ]
             }
           }
         ]
@@ -80,16 +99,27 @@
             "id": "double-buster-gun-share",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "Double Buster Gun",
-            "command": "Stack behind Brawler to share both cannons.",
+            "mechanicName": "Double Buster",
+            "command": "Two cannons: stack in one group, tanks too.",
             "see": "Brawler raises two glowing cannon arms",
-            "detail": "This is a line share, including the tanks. One raised cannon instead signals a single-target hit; do not stack for it.",
+            "detail": "This is a line share, including the tanks, so all must stand in one place. One raised cannon instead is a narrower line for the tank; do not stack for it.",
             "cues": ["line-stack"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamer-escape", "lodestone-player-guide", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Brawler raises both cannon arms.",
+              "do": "Stand together, the tank too.",
+              "say": "Two cannons fire a wide line that has to be shared. Whoever stands alone in it takes everything. With only one cannon, don’t stack.",
+              "roles": {
+                "tank": {
+                  "do": "Two cannons: stand with the group.",
+                  "say": "The wide line has to be shared, and alone in front of him you take all of it. One cannon is yours: take it alone, away from the others."
+                }
+              }
             }
           },
           {
@@ -97,15 +127,20 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Rocket Drill",
-            "command": "Run away from the group if targeted.",
+            "command": "Get far away from Brawler.",
             "see": "A drill arm targets a party member",
-            "detail": "Distance reduces the targeted hit's proximity damage. Keep the drill target from clipping the group.",
+            "detail": "Distance reduces the targeted hit's proximity damage. It hits only that one player.",
             "cues": ["proximity"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["gamer-escape", "eorzean-tavern", "cavendish"]
+            },
+            "glance": {
+              "see": "Brawler raises one drill arm.",
+              "do": "Run far away from Brawler.",
+              "say": "It hits one random player, and the closer that player is, the more it hurts. It has no cast bar, so watch his arms."
             }
           }
         ]
@@ -130,16 +165,26 @@
             "id": "arithmeticks-match-floor-height",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "Bio-Arithmeticks",
+            "mechanicName": "Height",
             "command": "Purple: low floor. Red: raised floor.",
             "see": "You receive a purple or red altitude debuff as tiles change height",
-            "detail": "A wrong elevation makes the next Arithmeticks hit much harder. Stand near a tile intersection beforehand so either height is reachable.",
+            "detail": "On the wrong elevation, Height Error hits you and leaves Vulnerability Up, so the next Bio-Arithmeticks hurts more too. Stand near a tile intersection beforehand so either height is reachable.",
             "cues": ["sequence"],
+            "castActionIds": [5916],
+            "castBar": {
+              "abilityName": "Height",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffwiki", "eorzean-tavern", "lodestone-player-guide"]
+            },
+            "glance": {
+              "see": "You get a purple or a red mark, and the floor moves.",
+              "do": "Purple: low floor. Red: high floor.",
+              "say": "The raised tiles glow red. Wait where high and low tiles meet. On the wrong height you get hit and take more damage afterwards."
             }
           },
           {
@@ -156,6 +201,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffwiki", "eorzean-tavern", "cavendish"]
+            },
+            "glance": {
+              "see": "A circle around a player, with glowing orbs above.",
+              "do": "As many players as orbs: step in.",
+              "say": "Count the orbs above that player, and count the marked player too. With too few or too many it goes wrong and hurts that player badly."
             }
           }
         ]
@@ -180,7 +230,7 @@
             "id": "compressed-water-freeze-spout",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "Compressed Water",
+            "mechanicName": "Ice Missile",
             "command": "Put the ice circle on a waterspout.",
             "see": "A waterspout is active and a player receives a circular ice marker",
             "detail": "Do not overlap the ice circles. Freeze at least one waterspout to make the ice boulder needed for Ultra Flash; without one, the raid wipes.",
@@ -190,6 +240,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffwiki", "eorzean-tavern", "cavendish", "lodestone-player-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You get an ice circle while a waterspout is out.",
+              "do": "Ice on you? Go next to the waterspout.",
+              "say": "The ice has to freeze it into a block, or everyone dies to Ultra Flash later. Keep the circles apart. No ice? Stay away from them."
             }
           },
           {
@@ -201,11 +257,22 @@
             "see": "Vortexer begins Ultra Flash after an ice boulder has formed",
             "detail": "The boulder blocks the otherwise lethal attack. Move fully behind it rather than treating it as a proximity soak.",
             "cues": ["raidwide"],
+            "castActionIds": [5922],
+            "castBar": {
+              "abilityName": "Ultra Flash",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffwiki", "eorzean-tavern", "cavendish", "lodestone-player-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Vortexer starts Ultra Flash.",
+              "do": "Hide behind the block of ice.",
+              "say": "It hits the whole room and kills everyone it can see. Keep the ice between you and Vortexer."
             }
           }
         ]
@@ -217,14 +284,14 @@
         "title": "Alexander - The Cuff of the Son",
         "url": "https://finalfantasy.fandom.com/wiki/Alexander_-_The_Cuff_of_the_Son",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
         "title": "Alexander - The Cuff of the Son",
         "url": "https://ffxiv.gamerescape.com/wiki/Alexander_-_The_Cuff_of_the_Son",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -240,7 +307,7 @@
         "url": "https://cavendishquests.wordpress.com/instances/raids/alexander-normal/",
         "kind": "article",
         "author": "Cavendish Quests",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "lodestone-player-guide",
@@ -248,7 +315,47 @@
         "url": "https://jp.finalfantasyxiv.com/lodestone/character/11322361/blog/2791884/",
         "kind": "community",
         "author": "Luxea Dawnlight",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Alexander - The Cuff of the Son",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Cuff_of_the_Son?oldid=1335441",
+        "kind": "wiki",
+        "revision": "oldid 1335441",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Alexander - The Cuff of the Son",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Alexander - The Cuff of the Son",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/raid/a6n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "imnotdoctorwho-moegamer",
+        "title": "imnotdoctorwho.moegamer.net: Alexander - The Cuff of the Son",
+        "url": "https://imnotdoctorwho.moegamer.net/2016/02/26/2229-the-fist-of-the-son-and-the-cuff-of-the-son/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-consolegameswiki",
+        "title": "ffxiv.consolegameswiki.com: Alexander - The Cuff of the Son",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Cuff_of_the_Son_(Savage)",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

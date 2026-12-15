@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -56,6 +57,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "cavendish"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He pushes everyone back and flies away.",
+              "do": "Click one of the four open ducts.",
+              "say": "You ride on his back, then press the button on your screen before the red bar runs out. Whoever stays on the floor dies."
             }
           },
           {
@@ -67,11 +74,21 @@
             "see": "Cruise Chaser begins the wind attack while the round bunkers are available",
             "detail": "Break line of sight with a bunker. Taking the hit deals heavy damage and inflicts Confusion; healers can Esuna anyone who is clipped.",
             "cues": ["sequence"],
+            "castActionIds": [6744],
+            "castBar": {
+              "abilityName": "Propeller Wind",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "cavendish", "reddit"]
+            },
+            "glance": {
+              "see": "He starts a long cast, with big round pillars around.",
+              "do": "Hide behind a round pillar.",
+              "say": "The pillar has to be between you and him. Out in the open it hits hard and confuses you. A healer can cleanse that."
             }
           },
           {
@@ -83,11 +100,74 @@
             "see": "Green player circles, a huge central light, or clockwise small lights appear",
             "detail": "Do not overlap the four green circles. For the central light, move to the outer ring. For the clockwise ring, wait in center, then take the outer space a light has already cleared.",
             "cues": ["spread", "sequence"],
+            "castActionIds": [6736, 6737, 6738, 6739, 6741],
+            "castBar": {
+              "abilityName": "Optical Sight",
+              "followupAbilityNames": ["Hawk Blaster"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki"]
+            },
+            "glance": {
+              "see": "Orbs of light appear around Cruise Chaser.",
+              "do": "Look at the orbs, then move.",
+              "say": "Circles on players: spread. Two huge orbs: run to the edge. A ring of small ones: start in the middle.",
+              "cases": [
+                {
+                  "casts": [6738],
+                  "see": "He casts Optical Sight, four of you get circles.",
+                  "do": "Circle on you? Away from everyone.",
+                  "say": "They are big. Nobody should stand in two of them."
+                },
+                {
+                  "casts": [6737, 6741],
+                  "see": "Two huge orbs, and light fills the middle.",
+                  "do": "Run to the very edge.",
+                  "say": "Nearly the whole floor gets hit. Only a narrow strip along the edge is safe."
+                },
+                {
+                  "casts": [6736, 6739],
+                  "see": "A ring of small orbs appears around him.",
+                  "do": "Wait in the middle, then step outside.",
+                  "say": "Circles go off around the edge, clockwise. When the first ones are gone, step into their place, because the middle goes off last."
+                }
+              ]
+            }
+          },
+          {
+            "id": "cruise-chaser-ga-100-distance",
+            "type": "mechanic",
+            "placement": "reference",
+            "mechanicName": "GA-100",
+            "command": "Off-tank far away; everyone else on the other side.",
+            "see": "A marker appears on the off-tank during a long cast",
+            "detail": "The blast covers the whole room, but it hurts less the farther you are from the marked player.",
+            "cues": ["proximity"],
+            "castActionIds": [6745],
+            "castBar": {
+              "abilityName": "GA-100",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A marker appears on the off-tank.",
+              "do": "Get far away from the marked tank.",
+              "say": "The blast reaches the whole room, but the farther you are from that tank, the less it hurts.",
+              "roles": {
+                "tank": {
+                  "do": "Marker on you? Run from the group.",
+                  "say": "The blast reaches the whole room and hurts less with distance. Go to the far side and use a cooldown."
+                }
+              }
             }
           },
           {
@@ -99,11 +179,36 @@
             "see": "Four Lapis Lazuli Orbs spawn while Cruise Chaser is immune",
             "detail": "This add check occurs if the party reaches Limit Cut late. Any orb alive for Eternal Darkness wipes the raid, so use focused damage and save recovery for the room-wide hit after.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [6681],
+            "castBar": {
+              "abilityName": "Eternal Darkness",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four purple orbs float in the room.",
+              "do": "Kill all the orbs.",
+              "say": "He can't be hurt meanwhile. Any orb still alive when Eternal Darkness ends kills everyone.",
+              "cases": [
+                {
+                  "casts": [6681],
+                  "see": "He casts Eternal Darkness.",
+                  "do": "Kill any orb that is left.",
+                  "say": "An orb still alive kills everyone. Without orbs it is a big hit on everyone, and the floor burns you afterwards.",
+                  "roles": {
+                    "healer": {
+                      "do": "Heal everyone up.",
+                      "say": "A big hit on everyone, and the floor burns you all afterwards. If an orb is still alive, it kills everyone: help with it."
+                    }
+                  }
+                }
+              ]
             }
           },
           {
@@ -115,11 +220,48 @@
             "see": "Cruise Chaser casts Limit Cut and creates a Plasma Shield",
             "detail": "Only attacks from the front damage the shield. Break it quickly; Cruise Chaser charges the main tank when it breaks or the timer runs out.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [6784, 6751],
+            "castBar": {
+              "abilityName": "Limit Cut",
+              "followupAbilityNames": ["Blassty Charge"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "cavendish"]
+            },
+            "glance": {
+              "see": "He can't be hurt, and a shield stands in front of him.",
+              "do": "Hit the shield from the front.",
+              "say": "Only hits from the front count. The moment it breaks, get behind him, because he charges at the main tank.",
+              "roles": {
+                "tank": {
+                  "do": "Hit the shield from the front.",
+                  "say": "When it breaks or takes too long, he charges the main tank. Stand so that nobody is between him and you."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [6784],
+                  "see": "He casts Limit Cut and can't be hurt.",
+                  "do": "Kill the orbs or the shield.",
+                  "say": "Four orbs: kill them all before Eternal Darkness. A shield: only hits from the front count."
+                },
+                {
+                  "casts": [6751],
+                  "see": "He gets ready to charge the main tank.",
+                  "do": "Get behind him, away from the tank.",
+                  "say": "He charges in a wide line at the main tank. It hits hard and leaves damage that keeps running.",
+                  "roles": {
+                    "tank": {
+                      "do": "Is it you? Stay away from the others.",
+                      "say": "He charges at the main tank in a wide line. It hits hard and keeps hurting afterwards, so use a cooldown."
+                    }
+                  }
+                }
+              ]
             }
           },
           {
@@ -139,6 +281,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "cavendish", "reddit"]
+            },
+            "glance": {
+              "see": "A red marker hangs over one player.",
+              "do": "Marker on you? Leave the group.",
+              "say": "Three big blasts hit that player and everyone around. Everyone else stays away.",
+              "roles": {
+                "healer": {
+                  "do": "Heal the marked player after each blast.",
+                  "say": "There are three, and the second one kills if you don't heal in between. Put a shield on before the first."
+                }
+              }
             }
           }
         ]
@@ -156,10 +309,10 @@
       {
         "id": "cgwiki",
         "title": "Alexander - The Heart of the Creator",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Heart_of_the_Creator",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Heart_of_the_Creator?oldid=1335449",
         "kind": "wiki",
         "revision": "oldid 1335449",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cavendish",
@@ -167,7 +320,7 @@
         "url": "https://cavendishquests.wordpress.com/instances/raids/alexander-normal/",
         "kind": "article",
         "author": "Cavendish Quests",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "reddit",
@@ -175,7 +328,23 @@
         "url": "https://www.reddit.com/r/ffxiv/comments/blrnc0/how_to_avoid_wipes_in_alexander_raids_normal_modes/",
         "kind": "community",
         "author": "TheWerehusky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Alexander - The Heart of the Creator",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid/A11NCruiseChaser/A11NCruiseChaser.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Alexander - The Heart of the Creator",
+        "url": "https://web.archive.org/web/2024/https://ffxiv.gamerescape.com/wiki/Alexander_-_The_Heart_of_the_Creator",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
