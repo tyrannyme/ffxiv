@@ -2,7 +2,7 @@
   "Author": "Tyranny",
   "Name": "Agent XIV",
   "Punchline": "An AI companion that knows your game, using your own ChatGPT plan.",
-  "Description": "An AI companion that opens in your browser. Ask it about the game or your gear, where an item comes from or what it sells for. It can also put a flag on your map, target and emote for you. It won't play the game for you. It needs a ChatGPT Plus or Pro plan, and can't open, change or run anything on your computer.\n\nIt has guides for 298 duties, which follow you from boss to boss.\n\nThis is an early version.\n\nCommands:\n/agentxiv - open Agent XIV in your browser",
+  "Description": "An AI companion that opens in your browser. Ask it about the game or your gear, where an item comes from or what it sells for. It can also put a flag on your map, target and emote for you. It won't play the game for you. It needs a ChatGPT Plus or Pro plan, and can't open, change or run anything on your computer.\n\nIt has guides for 297 duties, which follow you from boss to boss.\n\nThis is an early version.\n\nCommands:\n/agentxiv - open Agent XIV in your browser",
   "RepoUrl": "https://github.com/tyrannyme/ffxiv",
   "IconUrl": "https://ffxiv.tyranny.me/icons/AgentXiv.png",
   "ApplicableVersion": "any",
