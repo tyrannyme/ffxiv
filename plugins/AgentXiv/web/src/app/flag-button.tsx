@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
 import type { Spot } from "@/lib/places";
-import { MapPin } from "./map-pin";
-import { useMapPin } from "./use-map-pin";
+import { MapFlag } from "./map-flag";
+import { useMapFlag } from "./use-map-flag";
 
 /** Puts the flag on the map in the game, when the player presses it. */
 export function FlagButton({ place }: Readonly<{ place: Spot }>) {
-  const { isSet, problem, put } = useMapPin(place);
+  const { isSet, problem, put } = useMapFlag(place);
   return (
     <span className="inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1">
       <Button
@@ -15,8 +15,8 @@ export function FlagButton({ place }: Readonly<{ place: Spot }>) {
         onMouseDown={(event) => event.preventDefault()}
         type="button"
       >
-        <MapPin isSet={isSet} />
-        {isSet ? "It’s on your map" : "Put a pin on my map"}
+        <MapFlag isSet={isSet} />
+        {isSet ? "It’s on your map" : "Put a flag on my map"}
       </Button>
       <span className="text-sm text-muted-foreground empty:absolute" role="status">
         {problem}

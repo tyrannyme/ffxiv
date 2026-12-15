@@ -99,6 +99,7 @@ export function SendButton({
   return (
     <Tooltip>
       <TooltipTrigger
+        delay={0}
         render={
           <Button
             aria-label={label}

@@ -18,7 +18,7 @@ The AI writes words and links. The page makes the rest of them, from the game's 
 | --- | --- |
 | The full name of an item | Its icon in front. Three or more that follow each other stand in a row |
 | `/item/<number>` on a line of its own | A card with what it costs, where it is and what you wear now |
-| A place with coordinates, or `/flag/…` | A pin. Pointing shows the map, pressing puts the pin on it |
+| A place with coordinates, or `/flag/…` | The game's flag. Pointing shows the map, pressing puts the flag on it |
 | `/teleport/<number>` | A button with the price |
 | `/time/<seconds>` | The time on the player's clock, and how long until then |
 | A tool's `facts.plan` | What would move, as icons. Lit moves, dim stays |

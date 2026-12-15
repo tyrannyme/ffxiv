@@ -12,7 +12,7 @@ const subscribe = (listener: () => void) => {
 };
 
 /** Puts the game's flag on a place. Only the player's press may call `put`. */
-export function useMapPin({ x, y, zone }: Spot) {
+export function useMapFlag({ x, y, zone }: Spot) {
   const isSet = useSyncExternalStore(
     subscribe,
     () => last !== undefined && isSameSpot(last, { x, y, zone }),

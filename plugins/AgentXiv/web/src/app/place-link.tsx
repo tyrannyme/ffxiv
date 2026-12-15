@@ -20,9 +20,9 @@ import {
 } from "@/lib/places";
 import { readText } from "@/lib/read-text";
 import { cn } from "@/lib/utils";
-import { MapPin } from "./map-pin";
+import { MapFlag } from "./map-flag";
 import { PlaceMap } from "./place-map";
-import { useMapPin } from "./use-map-pin";
+import { useMapFlag } from "./use-map-flag";
 
 type ZoneMap = { picture?: string; size?: number };
 const maps = new Map<string, Promise<ZoneMap>>();
@@ -64,9 +64,9 @@ export function usePlaceOnCard(spot: Spot | undefined) {
   useEffect(() => (key && latest.current ? add?.(latest.current) : undefined), [add, key]);
 }
 
-/** A place in a sentence. A press puts the pin there, and pointing at it shows where that is. */
+/** A place in a sentence. A press puts the flag there, and pointing at it shows where that is. */
 export function PlaceLink({ children, spot }: Readonly<{ children: ReactNode; spot: Spot }>) {
-  const { isSet, problem, put } = useMapPin(spot);
+  const { isSet, problem, put } = useMapFlag(spot);
   const isOnCard = useContext(ShownOnCards)?.spots.some((one) => isSameSpot(one, spot)) ?? false;
   const [isOpen, setIsOpen] = useState(false);
   const [map, setMap] = useState<ZoneMap>();
@@ -111,7 +111,7 @@ export function PlaceLink({ children, spot }: Readonly<{ children: ReactNode; sp
         delay={300}
         render={
           <span
-            aria-label={`${readText(words)}, ${coordinates}. ${isSet ? "It’s on your map" : "Put a pin on the map"}`}
+            aria-label={`${readText(words)}, ${coordinates}. ${isSet ? "It’s on your map" : "Put a flag on the map"}`}
             className={"place-link"}
             onClick={press}
             onKeyDown={(event) => {
@@ -131,7 +131,7 @@ export function PlaceLink({ children, spot }: Readonly<{ children: ReactNode; sp
           />
         }
       >
-        <MapPin isSet={isSet} />
+        <MapFlag isSet={isSet} />
         {words}
       </TooltipTrigger>
       <TooltipContent className="place-tip" sideOffset={6}>
@@ -144,7 +144,7 @@ export function PlaceLink({ children, spot }: Readonly<{ children: ReactNode; sp
         ) : null}
         <span className="block max-w-60 px-1 pt-1.5 pb-0.5" role="status">
           <span className={cn("block text-sm font-semibold", problem && "text-warn")}>
-            {problem ?? (isSet ? "It’s on your map" : "Put a pin on the map")}
+            {problem ?? (isSet ? "It’s on your map" : "Put a flag on the map")}
           </span>
           <span className="block text-xs text-muted-foreground tabular-nums">
             {spot.zone}, {coordinates}

@@ -1,6 +1,6 @@
 import type { Spot } from "@/lib/places";
 import { cn } from "@/lib/utils";
-import { MapPin } from "./map-pin";
+import { MapFlag } from "./map-flag";
 
 /** Somewhere in the game. `picture` is the zone's map, which is `size` coordinates wide. */
 export type Place = Spot & {
@@ -37,7 +37,7 @@ export function PlaceMap({
         style={{ height: WIDTH, marginLeft: -at(place.x), marginTop: -at(place.y), width: WIDTH }}
       />
       <span className={cn("place-spot", isSet && "place-spot-set")} />
-      {isSet ? <MapPin className="place-pin" isSet /> : null}
+      {isSet ? <MapFlag className="place-flag" isSet /> : null}
     </span>
   );
 }

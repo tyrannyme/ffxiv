@@ -262,7 +262,7 @@ export function Settings({ account }: Readonly<{ account?: Account }>) {
             <h3 className="text-sm font-medium">What the AI can do</h3>
             <p className="text-sm text-pretty text-muted-foreground">
               When you ask, it looks at your game: your character, what’s around you, the game’s
-              chat and pictures of the screen. It can also put a pin on your map, tidy your bags,
+              chat and pictures of the screen. It can also put a flag on your map, tidy your bags,
               target, emote and change gear for you. Nothing else on your computer is open to it.
             </p>
           </div>

@@ -15,7 +15,7 @@
 - Answers are short, and quick when no search is needed.
 - It talks like a friend who plays the game too, and starts with what helps.
 - Call it Agent, A14 or Chat, or give it a name of your own: "I'll call you Moogle".
-- Ask about a quest in your journal: it knows where that goes on and puts a pin on it.
+- Ask about a quest in your journal: it knows where that goes on and puts a flag on it.
 - Answers arrive in finished pieces instead of letter by letter, below one line that says what it is doing.
 - Pictures you send show in the chat as pictures. Press one to see it in full size.
 - Your message shows the moment you send it. If it can't be sent, you get it back.
@@ -28,8 +28,8 @@
 - It sees what you have left today and this week, such as roulettes, custom deliveries and Wondrous Tails, and when your retainers, your squadron and your company's submersibles are back. So ask it what to do in the next half hour.
 - Ask for the best gear for your job, with materia and food, for the current patch or for an ultimate. It says what of it you already have and where, also in your saddlebag once you have opened it.
 - Times in an answer count down, and stay right when you read them later.
-- Places in an answer have a small pin. Point at one to see it on a map, and press it to put your map's flag there.
-- An item you should get comes as a card: its picture, what you wear now, what it costs, how much of that you have, who has it and where on the map. One button puts a pin there. If you're already there, it says so.
+- Places in an answer have the game's red flag. Point at one to see it on a map, and press it to put your flag there.
+- An item you should get comes as a card: its picture, what you wear now, what it costs, how much of that you have, who has it and where on the map. One button puts a flag there. If you're already there, it says so.
 - An answer about a place can have a button that teleports you to the nearest aetheryte, for the game's normal price. Only you can press it.
 - Ask for a better weapon or any other piece of gear: it finds the next one for your job and level that you can pay for now, in a few seconds.
 - It sees the stats you put on your relic weapon, so it knows when your gear is already the best.

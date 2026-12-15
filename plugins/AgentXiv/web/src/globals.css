@@ -225,7 +225,7 @@
     opacity: 0.85;
   }
 }
-/* The spot itself, until the pin stands on it. */
+/* The spot itself, until the flag stands on it. */
 .place-spot {
   position: absolute;
   top: 50%;
@@ -243,40 +243,24 @@
   transform: scale(0.45);
 }
 
-.map-pin {
-  width: 1em;
-  height: 1em;
+.map-flag {
   flex-shrink: 0;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
+  width: 1.4em;
+  height: 1.4em;
 }
-.map-pin-set {
-  animation: pin-drop 280ms cubic-bezier(0.3, 1.5, 0.6, 1);
+.map-flag-set {
+  animation: flag-drop 280ms cubic-bezier(0.3, 1.5, 0.6, 1);
 }
-.map-pin-set path {
-  fill: currentColor;
-}
-.map-pin-set circle {
-  fill: var(--pin-hole, var(--background));
-  stroke: none;
-}
-.place-pin.map-pin-set {
+/* The foot of the pole is at 14% and 73% of the picture, and that stands on the spot. */
+.place-flag {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 2rem;
-  height: 2rem;
-  margin: -1.9rem 0 0 -1rem;
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5));
-  color: var(--role);
-  --pin-hole: #fff;
-  stroke: #fff;
-  stroke-width: 1;
+  top: calc(50% - 0.73 * 2.75rem);
+  left: calc(50% - 0.14 * 2.75rem);
+  width: 2.75rem;
+  height: 2.75rem;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
 }
-@keyframes pin-drop {
+@keyframes flag-drop {
   from {
     transform: translateY(-0.6em);
     opacity: 0;
@@ -293,31 +277,34 @@
   pointer-events: none;
 }
 
-/* A place in a sentence. The pin hangs in the space before the words, so it never stands alone at the end of a line. */
+/* A place in a sentence. The flag hangs in the space before the words, so it never stands alone at the end of a line. */
 .place-link {
   position: relative;
-  padding-left: 1.2em;
-  color: var(--brand-highlight);
+  padding-left: 1.35em;
   font-weight: 500;
   cursor: pointer;
   outline: none;
-  text-decoration: underline transparent;
+  text-decoration: underline dotted var(--muted-foreground);
   text-underline-offset: 3px;
   transition: text-decoration-color 120ms;
 }
-.place-link > .map-pin {
+.place-link > .map-flag {
   position: absolute;
-  top: 0.12em;
-  left: 0.05em;
+  top: 0;
+  left: -0.1em;
 }
 .place-link:is(:hover, :focus-visible, [data-popup-open]) {
   text-decoration-color: currentColor;
+}
+/* It's on the player's map now. */
+.place-link:has(> .map-flag-set) {
+  text-decoration-style: solid;
 }
 .place-link:focus-visible {
   border-radius: 0.25rem;
   box-shadow: 0 0 0 2px var(--ring);
 }
-.place-link:active > .map-pin {
+.place-link:active > .map-flag {
   transform: translateY(-0.15em);
 }
 .place-tip {
@@ -380,7 +367,7 @@
   border-radius: inherit;
 }
 @media (prefers-reduced-motion: reduce) {
-  .map-pin-set {
+  .map-flag-set {
     animation: none;
   }
   .place-spot {
