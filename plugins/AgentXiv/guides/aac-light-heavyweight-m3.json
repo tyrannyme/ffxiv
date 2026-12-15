@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -56,6 +57,70 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "gamer-escape", "stingknight-video"]
+            },
+            "glance": {
+              "see": "Eight bombs: four short fuses, four long ones.",
+              "do": "Wait by a long fuse, then move over.",
+              "say": "The short ones blow up first. Step into their gap right after. Later, Lariat Combo starts at the moment the long ones blow up."
+            }
+          },
+          {
+            "id": "knuckle-sandwich-share",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Knuckle Sandwich",
+            "command": "Tanks stack; everyone else stays away",
+            "see": "A shared tankbuster marker appears on a tank",
+            "detail": "One heavy hit in a small circle that both tanks take together. Nobody else should be near them.",
+            "cues": ["tankbuster"],
+            "castActionIds": [37845],
+            "castBar": {
+              "abilityName": "Knuckle Sandwich",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "A tank gets a marker with a circle.",
+              "do": "Stay away from the tanks.",
+              "say": "It is a heavy hit in a small circle that the two tanks share.",
+              "roles": {
+                "tank": {
+                  "do": "Both tanks stand together.",
+                  "say": "It is one heavy hit for two tanks. Share it, away from the others."
+                }
+              }
+            }
+          },
+          {
+            "id": "murderous-mist-behind",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Murderous Mist",
+            "command": "Get behind him",
+            "see": "Green mist gathers around Brute Bomber",
+            "detail": "The hit covers three quarters of the area around him, and only his back is safe. The floor shows it late. Later it comes a few seconds after the last bombs.",
+            "cues": ["cleave"],
+            "castActionIds": [37813],
+            "castBar": {
+              "abilityName": "Murderous Mist",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Green mist gathers around him.",
+              "do": "Get behind him.",
+              "say": "It hits in front of him and on both sides, only his back is safe. Later it follows a few seconds after the bombs, so run at once."
             }
           },
           {
@@ -65,13 +130,18 @@
             "mechanicName": "Barbarous Barrage",
             "command": "Soak one tower · Aim its knockback away from fire",
             "see": "Four evenly spaced soak towers appear",
-            "detail": "One player takes each tower. Its explosion knocks you away from that tower's center, so stand to land safely inside the ring; knockback immunity also works. After landing, get behind Brute Bomber for Murderous Mist.",
+            "detail": "One player takes each tower. Its explosion knocks you away from that tower’s center, so stand to land safely inside the ring; knockback immunity also works. The second time, Fuses of Fury bombs go off right after the towers, and Murderous Mist follows.",
             "cues": ["knockback"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "gamer-escape"]
+            },
+            "glance": {
+              "see": "Four towers appear around him.",
+              "do": "Fill each tower with one person.",
+              "say": "It throws you far. Stand on his side of the tower to fly across the middle, not into the fire. Arm’s Length and Surecast stop it."
             }
           },
           {
@@ -88,6 +158,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "gamer-escape", "stingknight-video"]
+            },
+            "glance": {
+              "see": "One of his arms glows at the edge of the arena.",
+              "do": "Go far to the side of his dark arm.",
+              "say": "His charge hits more than half the arena. In Lariat Combo he comes right back, so look at his arms again. It can be either side."
             }
           },
           {
@@ -97,13 +172,18 @@
             "mechanicName": "Infernal Spin",
             "command": "Follow the rotating cone · Step through the ring gaps",
             "see": "A spinning frontal cone begins as center-out rings expand",
-            "detail": "Keep ahead of or behind the cone according to its arrow. Alternate between the center circle and its donut gap as the rings expand, then keep moving for the following ground circles.",
+            "detail": "Stay right behind the cone: it goes around once in the direction of its arrow. The circle in the middle goes off first, so wait just outside it, step in, and step out again after the ring around it. Keep moving for the ground circles that follow.",
             "cues": ["sequence", "donut"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "gamer-escape", "stingknight-video"]
+            },
+            "glance": {
+              "see": "An arrow shows which way his fire cone turns.",
+              "do": "Follow right behind the cone.",
+              "say": "Wait just outside the middle circle. Step in after it blows up, and out again after the ring. Dark circles under you follow."
             }
           }
         ]
@@ -121,9 +201,10 @@
       {
         "id": "console-games-wiki",
         "title": "AAC Light-heavyweight M3",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M3",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M3?oldid=1583408",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1583408"
       },
       {
         "id": "gamer-escape",
@@ -142,6 +223,38 @@
         "author": "StingKnight",
         "revision": "2024-07-16",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: AAC Light-heavyweight M3",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Raid/RM03NBruteBomber.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: AAC Light-heavyweight M3",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/raid/r3n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "icy-veins",
+        "title": "icy-veins.com: AAC Light-heavyweight M3",
+        "url": "https://www.icy-veins.com/ffxiv/aac-light-heavyweight-m3-normal-raid-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: AAC Light-heavyweight M3",
+        "url": "https://game8.jp/ff14/625674",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

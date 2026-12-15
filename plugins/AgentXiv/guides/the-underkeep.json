@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -57,6 +58,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "digital-phablet", "bossmod"]
+            },
+            "glance": {
+              "see": "Gargant leaves and crawls around the outer wall.",
+              "do": "Get away from where it stops.",
+              "say": "It stops behind a curtain of falling sand, then charges straight across the room from there. Keep your eyes on it."
             }
           },
           {
@@ -74,6 +80,51 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "digital-phablet", "bossmod"]
+            },
+            "glance": {
+              "see": "Sand balls appear around the room.",
+              "do": "Stand in a gap between the balls.",
+              "say": "They blow up in two waves. Later everyone gets a circle, so spread out then. Watch where the boss goes, too.",
+              "cases": [
+                {
+                  "casts": [42544, 43135],
+                  "see": "Sand balls appear around the room.",
+                  "do": "Stand in a gap between the balls.",
+                  "say": "They blow up in two waves. Keep an eye on the boss, because it can crawl off and charge across the room."
+                },
+                {
+                  "casts": [43160],
+                  "see": "A circle appears on every player.",
+                  "do": "Spread out.",
+                  "say": "Keep your circle off the others, and stay out of the big circles on the floor."
+                }
+              ]
+            }
+          },
+          {
+            "id": "gargant-almighty-racket",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Almighty Racket",
+            "command": "Get behind Gargant.",
+            "see": "Gargant turns to a random player and casts Almighty Racket",
+            "detail": "It hits the whole half of the room in front of him, and the mark on the floor only shows up late. It comes back in almost every combination.",
+            "cues": ["cleave"],
+            "castActionIds": [42546],
+            "castBar": {
+              "abilityName": "Almighty Racket",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Gargant turns to somebody and casts.",
+              "do": "Get behind him.",
+              "say": "He hits the whole half of the room in front of him, and the floor only shows it late."
             }
           }
         ]
@@ -100,7 +151,7 @@
             "placement": "lead",
             "mechanicName": "Sector Bisector",
             "command": "Watch the last clone · Go to its safe half",
-            "see": "A ring of clones vanishes one by one; its sword side glows blue",
+            "see": "A ring of clones vanishes one by one; its sword side glows",
             "detail": "Only the final remaining clone resolves the half-room cleave. Use the glowing sword side to identify the dangerous half, then take the other side.",
             "cues": ["cleave", "sequence"],
             "castActionIds": [42562, 42563, 42566, 42567],
@@ -109,6 +160,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "digital-phablet", "bossmod"]
+            },
+            "glance": {
+              "see": "Copies of the boss vanish one after the other.",
+              "do": "Find the copy that vanishes last.",
+              "say": "Only that one attacks. It cuts half the room, on the side where its sword glows. Go to its other side."
             }
           },
           {
@@ -126,6 +182,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "digital-phablet", "bossmod"]
+            },
+            "glance": {
+              "see": "Lines from the edge, and a cone on every player.",
+              "do": "Spread out in the one safe corner.",
+              "say": "The lines leave only one corner free. Everyone stands there, but point your cone away from the others."
+            }
+          },
+          {
+            "id": "soldier-s0-electric-excess",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Electric Excess",
+            "command": "Reach the safe half, then spread there.",
+            "see": "A circle appears on every player while clones are still vanishing",
+            "detail": "The half-room cut lands first and the circles about a second later. Pick the safe half first, then keep your circle off the others inside it.",
+            "cues": ["spread", "cleave"],
+            "castActionIds": [42570],
+            "castBar": {
+              "abilityName": "Electric Excess",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Circles on everyone while copies still vanish.",
+              "do": "Go to the safe half, then spread out.",
+              "say": "The half-room cut comes first, the circles right after. Spread out without stepping into the half that gets cut."
             }
           }
         ]
@@ -152,8 +239,8 @@
             "placement": "lead",
             "mechanicName": "Coordinate March",
             "command": "Follow the orb path · Leave each cross before it fires",
-            "see": "Purple moving spheres approach pink orbs on the floor grid",
-            "detail": "Each collision creates a cross-shaped blast on that tile. Read the purple sphere's route, move for its next collision, then re-check before the following one resolves.",
+            "see": "Electrope cubes move along floor lines toward pink orbs",
+            "detail": "Each collision creates a cross-shaped blast through that tile's whole row and column. Read the cube's route, move for its next collision, then re-check before the following one resolves.",
             "cues": ["sequence", "lane"],
             "castActionIds": [42513, 42514, 42737],
             "trust": {
@@ -161,6 +248,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "digital-phablet", "bossmod"]
+            },
+            "glance": {
+              "see": "Cubes glide along floor lines toward pink orbs.",
+              "do": "Leave the row and column of that orb.",
+              "say": "When a cube reaches an orb, its whole row and column blow up. Then look where the next cube gets to."
             }
           },
           {
@@ -178,6 +270,63 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "digital-phablet", "bossmod"]
+            },
+            "glance": {
+              "see": "Cones on the floor, and a cone on every player.",
+              "do": "Spread out in the wide gaps.",
+              "say": "All cones get wider before they go off, yours too. Leave more room than it seems to need."
+            }
+          },
+          {
+            "id": "valia-pira-neutralize-front-lines",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Neutralize Front Lines",
+            "command": "Get behind the boss and spread out.",
+            "see": "Valia Pira turns to one side and every player gets a circle",
+            "detail": "Everything in front of it gets hit, and the circles on the players go off two seconds later. Spread out, but stay in the half behind it.",
+            "cues": ["cleave", "spread"],
+            "castActionIds": [42738],
+            "castBar": {
+              "abilityName": "Neutralize Front Lines",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The boss turns, and everyone gets a circle.",
+              "do": "Get behind it and spread out.",
+              "say": "Everything in front of the boss gets hit. Your circle goes off right after, so keep it off the others."
+            }
+          },
+          {
+            "id": "valia-pira-deterrent-pulse",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Deterrent Pulse",
+            "command": "Stand in one line with the marked player.",
+            "see": "A line marker points from Valia Pira at one player",
+            "detail": "Everyone in the line shares the damage, so all four stand in it.",
+            "cues": ["line-stack"],
+            "castActionIds": [42540],
+            "castBar": {
+              "abilityName": "Deterrent Pulse",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A line points from the boss at one player.",
+              "do": "Stand in the line together.",
+              "say": "Everyone in it shares the damage. Alone, that player takes all of it."
             }
           }
         ]
@@ -204,12 +353,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Underkeep modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Dawntrail/Dungeon/D10Underkeep",
+        "title": "BossMod: The Underkeep",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D10Underkeep",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -218,6 +367,30 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "The Underkeep",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Underkeep?oldid=1599557",
+        "kind": "wiki",
+        "revision": "oldid 1599557",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Underkeep",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/dungeon/the_underkeep.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: The Underkeep",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-underkeep",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

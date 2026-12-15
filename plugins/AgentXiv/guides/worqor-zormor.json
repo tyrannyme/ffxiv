@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -62,6 +63,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Small beasts aim their hits, and the boss freezes some.",
+              "do": "Stand where a frozen one aims.",
+              "say": "The ones that aren't frozen hit first. Then move to where they hit, because the frozen ones go off about five seconds later."
             }
           },
           {
@@ -84,6 +90,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Snowballs line up around the edge and show lines.",
+              "do": "Go where the first lines have fired.",
+              "say": "Two sets go off, about two seconds apart. Right after that everyone's circle goes off, so don't stand next to anybody."
             }
           }
         ]
@@ -105,6 +116,32 @@
         },
         "cards": [
           {
+            "id": "kahderyor-crystalline-crush",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Crystalline Crush",
+            "command": "Everyone into the tower together",
+            "see": "A tower with a stack marker appears on the floor",
+            "detail": "The whole party shares this hit inside the tower. It leaves crystals on the floor there, and the next two attacks use them.",
+            "cues": ["stack"],
+            "castActionIds": [36285],
+            "castBar": {
+              "abilityName": "Crystalline Crush",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A tower appears on the floor.",
+              "do": "Everyone stand in the tower.",
+              "say": "All four of you share the hit. Remember the crystals it leaves behind, because the next attacks use them."
+            }
+          },
+          {
             "id": "kahderyor-crystal-shots",
             "type": "lead",
             "placement": "lead",
@@ -124,6 +161,52 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "Crystals lie on the floor and each of you gets a marker.",
+              "do": "Look at the marker before you move.",
+              "say": "A ring means you stand together on the crystals. A circle means you stay off them and apart from each other.",
+              "cases": [
+                {
+                  "casts": [36284, 36296],
+                  "see": "Each of you gets a ring, and the crystals light up.",
+                  "do": "Stand together on the crystals.",
+                  "say": "Only the crystals are safe. The rings don't hit anyone who stands right next to you."
+                },
+                {
+                  "casts": [36283, 36295],
+                  "see": "Each of you gets a circle, and the crystals light up.",
+                  "do": "Keep off the crystals and spread out.",
+                  "say": "The crystals hit a wide area around themselves, and your circle hits whoever is near you."
+                }
+              ]
+            }
+          },
+          {
+            "id": "kahderyor-seed-crystals",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Seed Crystals",
+            "command": "Spread out, then break the crystals on everyone",
+            "see": "Each player gets a circle, and crystals start to cover them",
+            "detail": "The circles must not overlap. After they go off every player is stuck in crystals that have to be destroyed. If the timer on them runs out, that player dies.",
+            "cues": ["spread", "adds"],
+            "castActionIds": [36291],
+            "castBar": {
+              "abilityName": "Seed Crystals",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Each of you gets a circle, then crystals cover you.",
+              "do": "Spread out, then break your crystals.",
+              "say": "Attack the crystals on you at once, then help the others. Whoever is still stuck when the timer runs out dies."
             }
           },
           {
@@ -131,9 +214,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Sharpened Sights",
-            "command": "Resolve the circle or donut, then look away",
+            "command": "Circle: out. Ring: in. Both times, face away",
             "see": "A gaze ring starts closing toward Kahderyor",
-            "detail": "Stalagmite Circle is a point-blank AoE; Cyclonic Ring is a donut. Once in the matching safe space, turn away before the gaze reaches the boss.",
+            "detail": "Stalagmite Circle is a point-blank AoE; Cyclonic Ring is a donut. The gaze goes off at the same moment, so be in the matching safe space and turned away before the cast ends.",
             "cues": ["donut", "sequence"],
             "castActionIds": [36287, 36288, 36289, 36297],
             "castBar": {
@@ -146,6 +229,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "A ring of eyes closes in on the boss.",
+              "do": "Dodge and turn your back to the boss.",
+              "say": "The eyes go off together with a hit around the boss or a ring. It comes twice in a row.",
+              "cases": [
+                {
+                  "casts": [36288],
+                  "see": "The boss casts Stalagmite Circle.",
+                  "do": "Get out and turn your back.",
+                  "say": "The circle around the boss and the eyes go off together."
+                },
+                {
+                  "casts": [36289],
+                  "see": "The boss casts Cyclonic Ring.",
+                  "do": "Get close and turn your back.",
+                  "say": "Everything except the space around the boss is hit, and the eyes go off together with it."
+                }
+              ]
             }
           }
         ]
@@ -172,8 +274,8 @@
             "placement": "lead",
             "mechanicName": "Stonework",
             "command": "Read the tablet before choosing your safe square",
-            "see": "An elemental tablet appears at the edge of the arena",
-            "detail": "Water knocks from its side, earth expands in square waves and then spreads players, and wind knocks from the center into tornadoes. In the water-and-earth combination, let water push you into the first earth square after it clears.",
+            "see": "An elemental tablet appears on the floor, at the edge or in the middle",
+            "detail": "Water knocks from its side, fire expands in square waves and then spreads players, and wind knocks from the center into tornadoes. In the water-and-fire combination, let water push you into the first fire square after it clears.",
             "cues": ["knockback", "sequence"],
             "castActionIds": [36301, 36302, 36303, 36304, 36305, 36306, 36307, 36310, 39074],
             "castBar": {
@@ -185,6 +287,57 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "see": "A stone tablet with a picture drops on the floor.",
+              "do": "Look at the color of the tablet.",
+              "say": "Blue is water and pushes you from its side. Red is fire and burns squares. Green is wind and pushes you from the middle.",
+              "cases": [
+                {
+                  "casts": [36307],
+                  "see": "Water is about to sweep in from one side.",
+                  "do": "Stand on the side the water comes from.",
+                  "say": "It pushes you across half of the arena. If there's fire too, let it push you onto the squares that burn first."
+                },
+                {
+                  "casts": [36303],
+                  "see": "Squares around a red tablet are about to burn.",
+                  "do": "Wait beside them, then step in.",
+                  "say": "The fire spreads outward in three waves. Afterwards everyone gets a circle, so spread out."
+                },
+                {
+                  "casts": [36310, 39074],
+                  "see": "A green tablet in the middle is about to push.",
+                  "do": "Stand close to the middle.",
+                  "say": "It pushes you away, and then a second time. Tornadoes cross the arena by then, so don't get pushed into one."
+                }
+              ]
+            }
+          },
+          {
+            "id": "gurfurlur-sledgehammer",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sledgehammer",
+            "command": "Stand in the line and stay for all three hits",
+            "see": "Gurfurlur aims a line with a stack marker at one player",
+            "detail": "The party shares the damage in the line. It hits three times, so don't leave after the first one.",
+            "cues": ["line-stack"],
+            "castActionIds": [36313],
+            "castBar": {
+              "abilityName": "Sledgehammer",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The boss aims a line at one of you.",
+              "do": "Everyone stand in the line.",
+              "say": "You share the damage. It hits three times, so stay there until the last one."
             }
           },
           {
@@ -207,6 +360,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Orbs appear at the edge and float towards the boss.",
+              "do": "Touch every orb before it gets there.",
+              "say": "Each orb that reaches him makes his next big hit stronger, and too many kill the whole party. For you they only raise your damage."
             }
           }
         ]
@@ -228,14 +387,15 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2024-06-30",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Worqor Zormor",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Worqor_Zormor",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Worqor_Zormor?oldid=1599538",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599538"
       },
       {
         "id": "game8",
@@ -252,16 +412,32 @@
         "url": "https://nowff14.blogspot.com/2024/07/FF14-Worqor-Zormor.html",
         "kind": "article",
         "revision": "2024-08-29",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Worqor Zormor modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Dawntrail/Dungeon/D02WorqorZormor",
+        "title": "BossMod: Worqor Zormor",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D02WorqorZormor",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Worqor Zormor",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/dungeon/worqor-zormor.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: Worqor Zormor",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/worqor-zormor",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

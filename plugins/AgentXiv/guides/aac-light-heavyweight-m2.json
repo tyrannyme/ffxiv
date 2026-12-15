@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -47,7 +48,7 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Honey B. Live",
-            "command": "Avoid every hit while the heart gauge is up.",
+            "command": "Avoid every hit you can while the heart gauge is up.",
             "see": "Honey B. Live gives everyone three empty hearts overhead",
             "detail": "Each avoidable hit adds a heart and strengthens the damage-over-time effect. At three hearts, Fatal Attraction stops you and makes follow-up damage dangerous. Honey B. Finale removes the gauge.",
             "cues": ["raidwide"],
@@ -61,6 +62,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["normal-wiki", "game8-jp", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three empty hearts appear over your head.",
+              "do": "Dodge everything you can.",
+              "say": "Each hit adds a heart. With three you can’t move for a few seconds, and the next hits can kill you. With two, leave the towers to others."
             }
           },
           {
@@ -72,7 +79,7 @@
             "see": "Spears circle her for Twist or hover over her facing for Beeline",
             "detail": "Tempting Twist is a donut, so stand beneath the boss. Honey Beeline is a wide line through her facing; move well to either flank. Venom versions add poison globs after the first hit.",
             "cues": ["donut", "lane"],
-            "castActionIds": [37221, 37222],
+            "castActionIds": [37221, 37227, 37222, 37228],
             "castBar": {
               "abilityName": "Honey Beeline",
               "alternateAbilityNames": ["Tempting Twist"],
@@ -83,6 +90,58 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["normal-wiki", "game8-jp", "clutchpoints", "game-data"]
+            },
+            "glance": {
+              "see": "Spears turn around her, or in front of her.",
+              "do": "Go under her, or to her side.",
+              "say": "Spears all around her mean a ring, so get under her. Spears in front of her mean a wide line, so get to her side.",
+              "cases": [
+                {
+                  "casts": [37221, 37227],
+                  "see": "Spears hover in front of her.",
+                  "do": "Go to her side.",
+                  "say": "A wide line hits where she faces. If she poisoned her stinger before, yellow globs blow up right after, so be ready to move."
+                },
+                {
+                  "casts": [37222, 37228],
+                  "see": "Spears circle all around her.",
+                  "do": "Get right under her.",
+                  "say": "Everything around her gets hit. If she poisoned her stinger before, yellow globs blow up right after, so be ready to move."
+                }
+              ]
+            }
+          },
+          {
+            "id": "honeyed-breeze-tank-cones",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Honeyed Breeze",
+            "command": "Tanks apart, cones away from everyone",
+            "see": "Both tanks get a tankbuster marker",
+            "detail": "A narrow cone hits each tank at the same moment and reaches across the arena. Anyone else inside takes a tank’s hit.",
+            "cues": ["tankbuster", "cleave"],
+            "castActionIds": [37223],
+            "castBar": {
+              "abilityName": "Honeyed Breeze",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "normal-wiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Both tanks get a marker.",
+              "do": "Don’t stand in line with a tank.",
+              "say": "A narrow cone goes out at each tank, right across the arena. Anyone else in it takes a hit that is meant for a tank.",
+              "roles": {
+                "tank": {
+                  "do": "Move apart, away from the group.",
+                  "say": "Each of you takes a narrow cone that reaches far. Don’t let it hit the other tank or the group."
+                }
+              }
             }
           },
           {
@@ -91,8 +150,8 @@
             "placement": "support",
             "mechanicName": "Love Me Tender",
             "command": "Spread, then make sure every tower is covered.",
-            "see": "Personal circles resolve before Fracture towers appear",
-            "detail": "The personal circles and soaking a tower each add one heart. An unsoaked tower damages the party and adds a heart to everyone, so cover it even if that means sharing a tower. Later, split the two stack markers evenly, ideally four and four.",
+            "see": "The first time, everyone gets a circle and then towers appear; later, two stack markers",
+            "detail": "The personal circles and soaking a tower each add one heart. An unsoaked tower damages the party and adds a heart to everyone, so cover it even if that means sharing a tower. If you already have two hearts, leave the tower to somebody else, because a third one stops you. Later, split the two stack markers evenly, ideally four and four, and keep the two groups apart: their circles must not overlap. Other casts with this name only send hearts and circles over the floor to dodge.",
             "cues": ["spread", "stack"],
             "castActionIds": [37236],
             "castBar": {
@@ -104,6 +163,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["normal-wiki", "game8-jp", "clutchpoints", "game-data"]
+            },
+            "glance": {
+              "see": "Circles on everyone, or two stack markers.",
+              "do": "Spread and cover towers, or split 4-4.",
+              "say": "An empty tower gives everyone a heart. With two hearts, leave the towers to others. Keep the two stacks apart: in both circles at once, you die."
+            }
+          },
+          {
+            "id": "blow-kiss-behind",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Blow Kiss",
+            "command": "Get behind her",
+            "see": "Honey B. Lovely turns to a player and starts Blow Kiss during the heart gauge",
+            "detail": "A wide cone covers everything in front of her, and the floor shows it only late. A hit adds a heart, which can be the third one after the circle and the tower.",
+            "cues": ["cleave"],
+            "castActionIds": [37235],
+            "castBar": {
+              "abilityName": "Blow Kiss",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "normal-wiki"]
+            },
+            "glance": {
+              "see": "She turns to one of you and casts Blow Kiss.",
+              "do": "Get behind her.",
+              "say": "A wide cone hits everything in front of her, and the floor shows it late. It adds a heart, and with the third one you can’t move."
             }
           },
           {
@@ -126,6 +216,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["normal-wiki", "game8-jp", "clutchpoints", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She coats her stinger with poison.",
+              "do": "Dodge the globs, then spread or stack.",
+              "say": "After her line or ring, yellow globs blow up. Only then comes the marker: Splash of Venom means spread, Drop of Venom means stack.",
+              "cases": [
+                {
+                  "casts": [37225],
+                  "see": "She casts Splash of Venom.",
+                  "do": "Dodge the globs, then spread out.",
+                  "say": "After her line or ring, yellow globs blow up. Then everyone has a circle, and standing in two of them can kill you."
+                },
+                {
+                  "casts": [37226],
+                  "see": "She casts Drop of Venom.",
+                  "do": "Dodge the globs, then stack.",
+                  "say": "After her line or ring, yellow globs blow up. Once they are gone, run together and share the marked hit."
+                }
+              ]
             }
           },
           {
@@ -135,7 +245,7 @@
             "mechanicName": "Alarm Pheromones",
             "command": "Follow the bees' line AoEs into cleared space.",
             "see": "Groupbees at the edge show green arrow indicators",
-            "detail": "The first bees fire in sequence, so move behind the line that just resolved. Later tethers make two opposite quadrants unsafe; use either adjacent quadrant. A line hit damages and knocks you back.",
+            "detail": "The first bees fire in sequence, so move behind the line that just resolved. Later tethers make two opposite quadrants unsafe; use either adjacent quadrant. Near the end the bees come from random places and their lines miss the middle, so watch the arrows. A line hit damages you and knocks you back.",
             "cues": ["lane", "sequence"],
             "castActionIds": [37245],
             "castBar": {
@@ -147,6 +257,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["normal-wiki", "game8-jp", "clutchpoints", "game-data"]
+            },
+            "glance": {
+              "see": "Bees at the edge show green arrows.",
+              "do": "Step in behind the line that just hit.",
+              "say": "The first time they go one after another around the arena, so follow them. Near the end they come from random places, so watch the arrows."
             }
           }
         ]
@@ -156,9 +271,10 @@
       {
         "id": "normal-wiki",
         "title": "AAC Light-heavyweight M2",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M2",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M2?oldid=1583400",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1583400"
       },
       {
         "id": "game8-jp",
@@ -167,7 +283,7 @@
         "kind": "article",
         "author": "Game8 FF14 strategy team",
         "revision": "2026-03-12",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "clutchpoints",
@@ -186,6 +302,31 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: AAC Light-heavyweight M2",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Raid/RM02NHoneyBLovely.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: AAC Light-heavyweight M2",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/raid/r2n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "icy-veins",
+        "title": "icy-veins.com: AAC Light-heavyweight M2",
+        "url": "https://www.icy-veins.com/ffxiv/aac-light-heavyweight-m2-normal-raid-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

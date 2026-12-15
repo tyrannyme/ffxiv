@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -45,15 +46,80 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Wolves' Reign",
-            "command": "Dodge circles · Hold his landing edge",
+            "command": "Dodge circles · Run to where his dash ends",
             "see": "Clones charge, then Howling Blade jumps to one",
-            "detail": "Avoid the clone circles first. The boss jumps to an edge, then sends a line and center-facing cone across the arena. Stay near his landing edge and outside the cone; the opposite arena edge is unsafe.",
+            "detail": "Avoid the clone circles first. The boss jumps to an edge, dashes along a line to the other side, then sends a wide cone back over the arena. Go to the edge opposite his first jump, clear of the line, and stand beside him; the edge he jumped to first is hit by the cone. After the adds it is faster, and two wolf lines follow the cone.",
             "cues": ["sequence", "knockback"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "His clones charge, then he jumps to an edge.",
+              "do": "Go to the opposite edge, off his line.",
+              "say": "He dashes across, then hits a wide cone in front of him. Stand beside him where he stops. Later, two wolf lines follow right after the cone."
+            }
+          },
+          {
+            "id": "great-divide-share",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Great Divide",
+            "command": "Tanks share the line; everyone else leaves it",
+            "see": "A tankbuster marker and a line point at one tank",
+            "detail": "One heavy hit in a line that both tanks take together. Nobody else should stand in it.",
+            "cues": ["tankbuster"],
+            "castActionIds": [41869],
+            "castBar": {
+              "abilityName": "Great Divide",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "A tank gets a marker with a line.",
+              "do": "Stay out of the tanks’ line.",
+              "say": "It is a heavy hit that the two tanks share. Anyone else in the line takes it too.",
+              "roles": {
+                "tank": {
+                  "do": "Both tanks stand in the line.",
+                  "say": "It is one heavy hit for two tanks. Share it, and keep the line away from the group."
+                }
+              }
+            }
+          },
+          {
+            "id": "beckon-moonlight-quarters",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Beckon Moonlight",
+            "command": "Start in the quarter the first two cuts miss, then move",
+            "see": "Four shadows of the boss appear, one on each side, with a sword out to their left or right",
+            "detail": "Each shadow cuts the half of the arena on the side of its sword, in the order they appeared. Start in the quarter that the first two miss, and move to the quarter that the last two miss after the second cut. It is faster after the adds.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [43387, 41845],
+            "castBar": {
+              "abilityName": "Beckon Moonlight",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Four shadows appear, one on each side.",
+              "do": "Go to the quarter the first two miss.",
+              "say": "Each cuts half the arena on its sword’s side, in the order they came. After the second cut, go to the quarter the last two miss. Later it’s faster."
             }
           },
           {
@@ -70,6 +136,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Flying blades line up in two waves.",
+              "do": "Wait at the second wave, then move over.",
+              "say": "Each blade cuts a long line, and the first wave goes first. Step into its gap right after, then be ready to move again."
             }
           },
           {
@@ -90,6 +161,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two wolves join and the Saber Intensity gauge starts.",
+              "do": "Kill both wolves together.",
+              "say": "If the gauge reaches 100 before both are dead, everyone dies. Get out of their lines, and look for spread or stack markers.",
+              "roles": {
+                "tank": {
+                  "do": "Take one wolf each, then stack them.",
+                  "say": "Once each of you has a wolf, put them next to each other so the group can hit both. At 100 on the gauge, everyone dies."
+                }
+              }
             }
           },
           {
@@ -106,6 +189,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Three stone pillars rise, and he cuts them.",
+              "do": "Stand where no pillar will fall.",
+              "say": "Each one falls toward the lower side of its cut, and the floor doesn’t show it. It comes three times in a row, so look again each time."
+            }
+          },
+          {
+            "id": "tracking-tremors-five-hits",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tracking Tremors",
+            "command": "Stack and stay until the fifth hit",
+            "see": "A large pulsing stack marker appears on one player",
+            "detail": "The marker hits five times, about a second apart. Everyone shares all five.",
+            "cues": ["stack"],
+            "castActionIds": [42210],
+            "castBar": {
+              "abilityName": "Tracking Tremors",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A big pulsing stack marker appears on someone.",
+              "do": "Stack and stay for all five hits.",
+              "say": "It hits five times, about one second apart. Don’t leave after the first one, the others need you for all of them."
             }
           }
         ]
@@ -127,14 +241,33 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2025-03-27",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "console-games-wiki",
         "title": "AAC Cruiserweight M4",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Cruiserweight_M4",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Cruiserweight_M4?oldid=1583415",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1583415"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: AAC Cruiserweight M4",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Raid/RM08NHowlingBlade.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: AAC Cruiserweight M4",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/raid/r8n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

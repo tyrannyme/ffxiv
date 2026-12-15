@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -48,7 +49,7 @@
             "placement": "lead",
             "mechanicName": "Darkness of Eternity",
             "command": "Kill your three hands; take the pads up.",
-            "see": "You are alone on a platform with a 40-second Doom",
+            "see": "You are alone on a platform with a Doom timer",
             "detail": "This is an individual recovery check. Killing all three Icy Hands unlocks the teleport circle; use its pads to climb back and clear Doom before it expires.",
             "cues": ["adds"],
             "castActionIds": [44541],
@@ -61,6 +62,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You are alone on a platform with a Doom timer.",
+              "do": "Kill your three hands.",
+              "say": "Then step on the glowing circles to climb back up. Nobody can help you down there, and when the Doom timer runs out you die."
             }
           },
           {
@@ -83,6 +90,148 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Purple circles appear on the floor.",
+              "do": "Stand clear of the circles.",
+              "say": "Hands come up there and hurt whoever stands in them. Then each hand hits a line the way it points, so get out of those too."
+            }
+          },
+          {
+            "id": "cold-grip-middle-then-side",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Cold Grip",
+            "command": "Stand in the middle, then leave the glowing arm.",
+            "see": "Necron raises his arms and one of them glows",
+            "detail": "Both outer thirds are hit first, so wait in the middle on the side of the dark arm. Right after that, the middle and the side of the glowing arm are hit almost without warning.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [44524, 44525],
+            "castBar": {
+              "abilityName": "Cold Grip",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Necron raises his arms and one of them glows.",
+              "do": "Middle first, then off the glowing arm.",
+              "say": "Both sides are hit first. Right after that, only the dark arm’s side is safe. Wait at that edge of the middle, so it’s one step.",
+              "cases": [
+                {
+                  "casts": [44524],
+                  "see": "Necron raises his arms and one of them glows.",
+                  "do": "Middle first, then left.",
+                  "say": "Left as you face him. Both sides get hit first, and right after that the middle and the right side."
+                },
+                {
+                  "casts": [44525],
+                  "see": "Necron raises his arms and one of them glows.",
+                  "do": "Middle first, then right.",
+                  "say": "Right as you face him. Both sides get hit first, and right after that the middle and the left side."
+                }
+              ]
+            }
+          },
+          {
+            "id": "blue-shockwave-cone",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Blue Shockwave",
+            "command": "Marked tank away. Everyone else out of the cone.",
+            "see": "A wide cone marker follows one tank",
+            "detail": "The heavy tank hit covers a 100-degree cone from Necron towards the marked tank. Whoever else stands in it takes it too.",
+            "cues": ["tankbuster", "cleave"],
+            "castActionIds": [44546],
+            "castBar": {
+              "abilityName": "Blue Shockwave",
+              "sourceIds": ["bossmod"]
+            },
+            "roleNotes": {
+              "tank": "If you are marked, move away from the group and use mitigation."
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A wide cone points at one of the tanks.",
+              "do": "Stay out of that cone.",
+              "say": "It is a heavy hit meant for the tank, and everyone else in the cone takes it too.",
+              "roles": {
+                "tank": {
+                  "do": "Marked? Take the cone off the party.",
+                  "say": "It follows you and hits hard, so use a cooldown and stand where nobody is next to you."
+                }
+              }
+            }
+          },
+          {
+            "id": "soul-reaping-stored-shape",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Soul Reaping",
+            "command": "Remember the shape. Donut: close. Circle: away.",
+            "see": "A donut or a circle lights up on the ring in front of Necron",
+            "detail": "He saves the shape and only lets it go with Aetherblight, sometimes after other attacks. The floor shows it for just a second, so go by what you remembered.",
+            "cues": ["donut", "sequence"],
+            "castActionIds": [44527, 44528],
+            "castBar": {
+              "abilityName": "Soul Reaping",
+              "followupAbilityNames": ["Aetherblight"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A donut or a circle lights up in front of Necron.",
+              "do": "Donut: go close. Circle: get away.",
+              "say": "He saves the shape for his next Aetherblight, and the floor only shows it for a second. So remember what you saw.",
+              "cases": [
+                {
+                  "casts": [44527],
+                  "see": "A donut or a circle lights up in front of Necron.",
+                  "do": "Remember the shape.",
+                  "say": "He saves it for later and may do something else first. Donut will mean close to him, circle will mean far away."
+                },
+                {
+                  "casts": [44528],
+                  "see": "Necron casts Aetherblight.",
+                  "do": "Donut: go close. Circle: get away.",
+                  "say": "This is the shape he saved. The floor only shows it for a second, so move now."
+                }
+              ]
+            }
+          },
+          {
+            "id": "icy-hands-gauge",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Icy Hands",
+            "command": "Kill every hand before the gauge fills.",
+            "see": "Necron is gone, and Icy Hands you can target come up",
+            "detail": "The gauge rises while hands are alive. They still hit a line the way they point, so step out of it while you kill them.",
+            "cues": ["adds", "lane"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Necron is gone and a gauge starts to fill.",
+              "do": "Kill the hands.",
+              "say": "The gauge keeps rising while they live, so don’t let it fill up. They still hit a line the way they point."
             }
           },
           {
@@ -105,6 +254,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Four shapes light up, one after another.",
+              "do": "Remember circles and donuts in order.",
+              "say": "Then the ring turns: another one may go first, the rest follow in the same order. Donut means close to Necron, circle means away from him."
             }
           },
           {
@@ -126,6 +280,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Four big circles appear on the floor.",
+              "do": "Four people in each circle.",
+              "say": "With eight of you that’s two circles at a time, then the other two. Any circle that is left over brings a hand that hits everyone."
             }
           },
           {
@@ -148,6 +307,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Necron tethers two spots at the edges.",
+              "do": "Go to the third without a hand.",
+              "say": "Big hands come up there and each hits a wide line across the floor. If one gets you, it drags you down to the Doom platform."
             }
           }
         ]
@@ -166,9 +330,10 @@
       {
         "id": "cgwiki",
         "title": "The Ageless Necropolis",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Ageless_Necropolis",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Ageless_Necropolis?oldid=1599561",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599561"
       },
       {
         "id": "icy-veins",
@@ -185,6 +350,22 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Ageless Necropolis",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Trial/T05Necron.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: The Ageless Necropolis",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-ageless-necropolis",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

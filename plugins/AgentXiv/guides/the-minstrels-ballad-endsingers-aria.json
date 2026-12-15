@@ -47,6 +47,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Before anyone pulls.",
+              "do": "Agree on your groups, sides and towers.",
+              "say": "You need two groups with a healer each. For chains and towers, tanks and healers take one side of the room, the damage dealers the other."
             }
           }
         ]
@@ -86,6 +91,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two planets circle, and a head looks at one half.",
+              "do": "Red: run far away. Blue: go right to it.",
+              "say": "Go by the spot where they crash. Red kills, only the far edge is safe. Blue throws you across the room. Then leave the half the head looks at."
             }
           },
           {
@@ -108,6 +119,64 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Eight towers appear, and chains tie you in pairs.",
+              "do": "Break the chain, then take your tower.",
+              "say": "Run straight apart first, you have time. Then look at her face. A glowing mouth hits the middle, tears hit both sides.",
+              "cases": [
+                {
+                  "casts": [28713],
+                  "see": "Eight towers appear in two rows.",
+                  "do": "One player into each tower.",
+                  "say": "An empty tower hits everyone. If chains come with it, break yours first and only then go to your tower."
+                },
+                {
+                  "casts": [28701],
+                  "see": "She casts Grip of Despair.",
+                  "do": "Run straight away from your partner.",
+                  "say": "The chain keeps hurting you until it breaks. Tanks and healers go to one side, damage dealers to the other, then everyone to a tower."
+                },
+                {
+                  "casts": [28706],
+                  "see": "Her mouth is open and glows.",
+                  "do": "Get to the sides.",
+                  "say": "The whole middle of the room is hit. If you’re in a tower, stand in the half of it that is further out."
+                },
+                {
+                  "casts": [28704],
+                  "see": "Tears run down her face.",
+                  "do": "Get to the middle.",
+                  "say": "Both sides of the room are hit. If you’re in a tower, stand in the half of it that is closer to the middle."
+                }
+              ]
+            }
+          },
+          {
+            "id": "endsinger-eironeia-healer-stacks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Eironeia",
+            "command": "One light party on each healer, well apart",
+            "see": "Both healers get a stack marker",
+            "detail": "Each healer is hit by a circle of 6 yalms that the light party has to share. Taking both kills. After the rewinds it comes together with Elenchos, so both groups have to stand in the same safe lane.",
+            "cues": ["stack"],
+            "castActionIds": [28719],
+            "castBar": {
+              "abilityName": "Eironeia",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Both healers get a stack mark.",
+              "do": "Stack on your own healer.",
+              "say": "Two groups, each on its own healer. Keep apart, taking both hits kills you. Look at her mouth or tears too, they can come together."
             }
           },
           {
@@ -129,6 +198,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Planets turn back at two opposite corners.",
+              "do": "Start in the middle.",
+              "say": "They crash one after the other. Run away from red ones, go right to blue ones. Finish both crashes before you think of anything else."
             }
           },
           {
@@ -136,9 +210,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Twinsong's Aporrhoia + Theological Fatalism",
-            "command": "Find the donut in the safe half; rotate clockwise three times; then read rings.",
+            "command": "Find the donut in the safe half; move clockwise twice; then read rings.",
             "see": "Five heads appear: a facing center head and four donut/circle quadrant heads",
-            "detail": "The center cleave and quadrant attacks leave one safe quadrant; it moves clockwise each Aporrhoia Unforgotten. For the rewind, one/two/three rings select the latest/middle/first snapshot. Read the center head's safe half, then find the donut head in it.",
+            "detail": "The center cleave and quadrant attacks leave one safe quadrant. There are three hits, and the safe quadrant moves clockwise after the first and after the second, so you end opposite to where you started. For the rewind, one/two/three rings select the latest/middle/first snapshot. Read the center head's safe half, then find the donut head in it.",
             "cues": ["donut", "sequence"],
             "castActionIds": [28679, 28683],
             "castBar": {
@@ -151,6 +225,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Five heads appear, one of them in the middle.",
+              "do": "Stay by the donut head in the safe half.",
+              "say": "The middle head hits the half it looks at. After the first and after the second hit, go on one quarter clockwise.",
+              "cases": [
+                {
+                  "casts": [28679],
+                  "see": "Five heads appear, one of them in the middle.",
+                  "do": "Stay by the donut head in the safe half.",
+                  "say": "The middle head hits the half it looks at. After the first and after the second hit, go on one quarter clockwise."
+                },
+                {
+                  "casts": [28683],
+                  "see": "The heads get one, two or three rings.",
+                  "do": "Count the rings on the heads.",
+                  "say": "One ring repeats the last hit, two the one before, three the first. First find the safe half, then the head in it that does the donut."
+                }
+              ]
             }
           },
           {
@@ -173,6 +266,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Everyone gets a mark above the head.",
+              "do": "Flare: edge. Donut or stack: middle.",
+              "say": "If everyone has the same circle, spread out. Remember your three marks in order, because one of them comes back.",
+              "cases": [
+                {
+                  "casts": [28690],
+                  "see": "Everyone gets a mark above the head.",
+                  "do": "Flare: edge. Donut or stack: middle.",
+                  "say": "If everyone has the same circle, spread out. Remember your three marks in order, because one of them comes back."
+                },
+                {
+                  "casts": [28683],
+                  "see": "One, two or three rings appear around you.",
+                  "do": "Count your rings, then repeat that mark.",
+                  "say": "One ring is your last mark, two the one before, three the first. Flares and circles go out, donuts and the stack go to the middle."
+                }
+              ]
             }
           },
           {
@@ -182,7 +294,7 @@
             "mechanicName": "Endsong's Aporrhoia + Endsong",
             "command": "Stand behind a head without a ring; follow the next untargeted head twice.",
             "see": "Six heads spawn and four rings travel toward selected heads",
-            "detail": "A ringed head emits the large circle AoE when reached. The first wave leaves the opposite side safe; later waves leave narrow edge spaces. Keep watching the rings through all three waves and be ready for Elenchos on the final resolution.",
+            "detail": "A ringed head emits the large circle AoE when reached. Two of the six heads get no ring, and the space behind them stays safe. Keep watching the rings through all three waves and be ready for Elenchos on the final resolution.",
             "cues": ["sequence", "proximity"],
             "castActionIds": [29361, 28699],
             "castBar": {
@@ -195,6 +307,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Six heads appear, and four rings fly off.",
+              "do": "Stand behind a head without a ring.",
+              "say": "Every head that a ring reaches bursts in a huge circle. It comes three times, so look right away where the rings go next."
             }
           }
         ]
@@ -211,18 +328,20 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Minstrel's Ballad: Endsinger's Aria module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Endwalker/Extreme/Ex3Endsinger",
+        "title": "BossMod: The Minstrel's Ballad: Endsinger's Aria",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Extreme/Ex3Endsinger/Ex3Endsinger.cs",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "cgwiki",
         "title": "The Minstrel's Ballad: Endsinger's Aria",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad%3A_Endsinger%27s_Aria",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad:_Endsinger%27s_Aria?oldid=1490525",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1490525"
       },
       {
         "id": "icy-veins",
@@ -239,6 +358,22 @@
         "kind": "video",
         "author": "Hector Lectures",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Minstrel's Ballad: Endsinger's Aria",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/endsinger-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "meynananeytha-github",
+        "title": "meynananeytha.github.io: The Minstrel's Ballad: Endsinger's Aria",
+        "url": "https://meynananeytha.github.io/FFXIV-Elemental-Raid-Macros/6.0_endwalker/extreme_trials/endsinger",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

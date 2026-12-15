@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -47,9 +48,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Enhanced Mobility",
-            "command": "Read the blade, dodge the first slash, then move through.",
-            "see": "The commander marks a charge path and raises a wingblade",
-            "detail": "The blade's side determines whether the first sweep leaves the center or outside safe. Resolve that sweep, then move into the space the charge just vacated for the follow-up.",
+            "command": "Blade toward the middle: corners. Blade toward the wall: middle.",
+            "see": "The commander marks a charge path to the wall and holds its blade out to one side",
+            "detail": "It charges to the wall, then drives once around the room. A blade on the side it turns to sweeps the middle and leaves the corners safe; a blade on the other side sweeps the edges and leaves the middle safe. The charge also cuts one quarter of the room first, so stay behind the boss when the middle is your spot.",
             "cues": ["cleave", "sequence"],
             "castActionIds": [36559, 36560, 39140, 39141],
             "trust": {
@@ -57,6 +58,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss marks a path to the wall and holds out its blade.",
+              "do": "Stay where the blade won’t reach.",
+              "say": "It drives once around the room. If the blade points to the middle, the corners are safe. If it points to the wall, the middle is safe.",
+              "cases": [
+                {
+                  "casts": [36559, 39141],
+                  "see": "The blade is on the side that the boss turns to.",
+                  "do": "Go to a corner.",
+                  "say": "The boss drives once around the room with its blade toward the middle. Only the corners are safe."
+                },
+                {
+                  "casts": [36560, 39140],
+                  "see": "The blade is on the side away from the turn.",
+                  "do": "Go to the middle, behind the boss.",
+                  "say": "The blade sweeps everything along the walls. Its first swing also cuts through the middle, on the side where the boss charges."
+                }
+              ]
             }
           },
           {
@@ -74,6 +94,25 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["game8", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Machines line up along the walls.",
+              "do": "Don’t stand in front of a machine.",
+              "say": "They rush straight across, so stand in a gap. When they fly up, get far away from them instead.",
+              "cases": [
+                {
+                  "casts": [36569],
+                  "see": "Machines on the wall are about to rush across.",
+                  "do": "Stand in a gap between them.",
+                  "say": "They rush straight across the room. With machines on two walls, the lines cross and everybody also needs some space."
+                },
+                {
+                  "casts": [36570],
+                  "see": "Machines fly up and big circles grow under them.",
+                  "do": "Get far away from the circles.",
+                  "say": "With eight machines, four blow up first. Then go to the middle at once, because the other four hit the spot you are in."
+                }
+              ]
             }
           }
         ]
@@ -95,6 +134,38 @@
         },
         "cards": [
           {
+            "id": "protector-battery-circuit",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Battery Circuit",
+            "command": "Walk around with the beams; don't touch the fences.",
+            "see": "Electric fences stand in the room and two beams start to turn around the boss",
+            "detail": "Two cones on opposite sides of the boss turn clockwise for several seconds, while circles go off on the boss and on the floor. Touching a fence paralyzes you, and then the beam catches up.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [37159],
+            "castBar": {
+              "abilityName": "Battery Circuit",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Electric fences are up and two beams start turning.",
+              "do": "Walk around with the beams.",
+              "say": "They turn clockwise. Don’t touch a fence, because it paralyzes you and the next beam hits you. Stay out of the circle at the boss.",
+              "roles": {
+                "healer": {
+                  "do": "Walk around with the beams.",
+                  "say": "They turn clockwise. Touching a fence paralyzes. If somebody does, Esuna takes it off."
+                }
+              }
+            }
+          },
+          {
             "id": "protector-motion-sensor",
             "type": "lead",
             "placement": "lead",
@@ -109,6 +180,52 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "You get a bomb with a countdown, and lasers fire.",
+              "do": "Stand still when the bomb runs out.",
+              "say": "Dodge the lasers until then. If you move at the moment the countdown ends, the bomb goes off and hurts you badly."
+            }
+          },
+          {
+            "id": "protector-tracking-bolt-heavy-blast-cannon",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tracking Bolt / Heavy Blast Cannon",
+            "command": "Circles on everyone: spread. One line: share it.",
+            "see": "Either a large circle appears on every player, or a line points from the boss to one player",
+            "detail": "One of the two comes after the turrets. Tracking Bolt is a large circle on each player that must not overlap. Heavy Blast Cannon is one wide line that the whole group takes together.",
+            "cues": ["spread", "line-stack"],
+            "castActionIds": [37348, 37345],
+            "castBar": {
+              "abilityName": "Tracking Bolt",
+              "alternateAbilityNames": ["Heavy Blast Cannon"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A circle on everyone, or one line on one player.",
+              "do": "Circles: spread out. Line: share it.",
+              "say": "It’s one or the other. Circles that overlap hit you twice, and the line is too much for one player alone.",
+              "cases": [
+                {
+                  "casts": [37348],
+                  "see": "Everyone has a big circle around them.",
+                  "do": "Get far away from each other.",
+                  "say": "The circles are large. If two of them overlap, both players take both hits."
+                },
+                {
+                  "casts": [37345],
+                  "see": "A line points from the boss to one player.",
+                  "do": "Stand in the line together.",
+                  "say": "Everybody shares this hit. Don’t leave the marked player alone in it."
+                }
+              ]
             }
           }
         ]
@@ -134,9 +251,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Soulbane Saber",
-            "command": "Dodge the line, then cross to the unlit half.",
-            "see": "A wide line telegraph cuts the arena and its side begins glowing",
-            "detail": "The initial line is followed by a delayed explosion covering its glowing half. Do not settle after the first dodge; cross the line after it resolves.",
+            "command": "Dodge the line, then stand in the half it didn't point at.",
+            "see": "A wide line cuts into the arena, and the half it points into begins glowing",
+            "detail": "The line is followed by a delayed explosion that covers the whole half of the room it pointed into, so stepping to the other side of the line isn't enough. Later he does four in a row, each turned a quarter, and two glowing halves overlap: stand in the quarter that is left.",
             "cues": ["cleave", "sequence"],
             "castActionIds": [36574, 36575],
             "trust": {
@@ -144,6 +261,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A line hits the floor and half of the room glows.",
+              "do": "Go to the half that doesn’t glow.",
+              "say": "The glowing half blows up a few seconds later. When two halves glow, only one quarter of the room is safe."
             }
           },
           {
@@ -153,7 +275,7 @@
             "mechanicName": "Syntheslither",
             "command": "Take the opposite side of each sword's cone.",
             "see": "Zander traces an orange path with sword markers",
-            "detail": "Each sword marker becomes a cone as Zander travels the path. Read the first cone early and alternate sides with the successive cleaves.",
+            "detail": "Each sword marker becomes a cone to one side of the path, left and right in turn. All four go off in about two seconds, so find a spot that no sword will hit before the first one goes.",
             "cues": ["cleave", "sequence"],
             "castActionIds": [36579, 36584],
             "trust": {
@@ -161,6 +283,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A wavy orange path with four swords on it appears.",
+              "do": "Stand on the side the swords don’t hit.",
+              "say": "Each sword cuts to one side of the path, left and right in turn. All four come within about two seconds, so pick your spot early."
             }
           },
           {
@@ -168,9 +295,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Slitherbane Foreguard / Rearguard",
-            "command": "Avoid the named front or rear cleave, then cross the flames.",
+            "command": "Foreguard: stay behind him. Rearguard: front, then behind.",
             "see": "Zander casts Foreguard or Rearguard with the Soulbane line",
-            "detail": "The named cleave adds a front or rear half-room hit to Soulbane Saber's line-and-delayed-flame sequence. Clear the first combined hit, then move across before the delayed half detonates.",
+            "detail": "The named cleave adds a front or rear half-room hit to Soulbane Saber's line, and the half in front of him explodes a few seconds later. After Foreguard, behind him stays safe. For Rearguard, stand in front beside the line, then go behind him. Four come in a row, each turned a quarter, so the last glowing half is still there.",
             "cues": ["cleave", "sequence"],
             "castActionIds": [36589, 36590, 36592, 36593],
             "trust": {
@@ -178,6 +305,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Zander casts Foreguard or Rearguard.",
+              "do": "Go to the side he doesn’t name.",
+              "say": "The floor in front of him glows and blows up a few seconds later, every time. Four come in a row, each turned a quarter.",
+              "cases": [
+                {
+                  "casts": [36589, 36592],
+                  "see": "He casts Slitherbane Foreguard.",
+                  "do": "Get behind him and stay there.",
+                  "say": "He cuts everything in front, and the same half blows up a few seconds later. Keep off the part that still glows from the last one."
+                },
+                {
+                  "casts": [36590, 36593],
+                  "see": "He casts Slitherbane Rearguard.",
+                  "do": "Stand in front, beside the line.",
+                  "say": "He cuts everything behind him. Then go behind him at once, because the half in front blows up."
+                }
+              ]
             }
           }
         ]
@@ -191,7 +337,7 @@
         "kind": "article",
         "author": "Game8 Walkthrough Team",
         "revision": "2024-11-29",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -208,16 +354,33 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/vanguard",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Vanguard modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Dawntrail/Dungeon/D04Vanguard",
+        "title": "BossMod: Vanguard",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D04Vanguard",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Vanguard",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Vanguard?oldid=1599543",
+        "kind": "wiki",
+        "revision": "oldid 1599543",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Vanguard",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/dungeon/vanguard.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

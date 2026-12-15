@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -47,9 +48,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Ordeal of Purgation",
-            "command": "Trace the fireball, then pre-position in its safe slice",
+            "command": "Trace every fireball, then pre-position in the safe slice",
             "see": "Three fuse rings, edge runes, and rotation arrows appear",
-            "detail": "Apply each indicated one-slice rotation before tracing the fireball to its edge rune. Blue triangles cleave through the centre; orange squares cover their near half. Penance becomes an immobilizing shackle before the hit, so finish moving before the cast ends.",
+            "detail": "One or two fireballs run at once. Apply each indicated one-slice rotation before tracing each fireball to its edge rune. Blue triangles cleave through the centre; orange squares cover their near half. Penance becomes an immobilizing shackle before the hit, so finish moving before the cast ends.",
             "cues": ["sequence", "cleave"],
             "castActionIds": [33001],
             "castBar": {
@@ -61,6 +62,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Rings of fuses light up, with runes around the edge.",
+              "do": "Be in the safe slice before it ends.",
+              "say": "Turn the rings as the arrows say, then follow every fireball. A triangle hits through the middle, a square its own half. Then you can’t move."
             }
           },
           {
@@ -82,6 +88,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "aether-pf", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Circles start turning around the edge.",
+              "do": "Keep moving with your light party.",
+              "say": "Healer stacks, pairs or a spread come on the way, and two of those at once kill you. At the end everyone takes a cone at their own spot."
             }
           },
           {
@@ -99,6 +111,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "One big flame and five smaller ones appear.",
+              "do": "Kill the big one first.",
+              "say": "It burns everyone more and more. If Rubicante’s Power fills up, the party dies. If you’re tethered, turn that flame’s cone away from the others.",
+              "roles": {
+                "tank": {
+                  "do": "Take the two tethers in the north.",
+                  "say": "Those two flames hit hard, and everyone near you too. Stand away from the others."
+                }
+              }
             }
           },
           {
@@ -121,6 +145,78 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Four arrows spin around him, and marks appear.",
+              "do": "Flares go out, the others stack inside.",
+              "say": "Move right after the first cross: flares and the stack hit with the second. Then the flares step in, as the third hit takes the edge, and everyone spreads."
+            }
+          },
+          {
+            "id": "rubicante-inferno-winged-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Inferno (winged form)",
+            "command": "Spread out when he casts Inferno with his wings out",
+            "see": "Rubicante casts Inferno while he is in his winged form",
+            "detail": "Every player is hit by a circle of 5 yalms that leaves bleeding and Magic Vulnerability Up. Without his wings, Inferno is only damage on everyone and needs no spread.",
+            "cues": ["spread"],
+            "castActionIds": [32015],
+            "castBar": {
+              "abilityName": "Inferno",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "He casts Inferno while he has his wings.",
+              "do": "Spread out.",
+              "say": "Everyone gets a circle, and it leaves you bleeding. Two of them at once are too much. Without wings Inferno is only a hit on everyone."
+            }
+          },
+          {
+            "id": "rubicante-scalding-signal-ring",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Scalding Signal / Scalding Ring → Scalding Fleet",
+            "command": "Signal: out. Ring: in. Each at your own clock spot",
+            "see": "Rubicante casts Scalding Signal or Scalding Ring",
+            "detail": "Signal hits 10 yalms around him, Ring hits everything beyond that. One second later a line hits every player, so keep your clock spot. The same lines fire again during Sweeping Immolation.",
+            "cues": ["donut", "spread", "sequence"],
+            "castActionIds": [32036, 32037],
+            "castBar": {
+              "abilityName": "Scalding Signal",
+              "alternateAbilityNames": ["Scalding Ring"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "He casts Scalding Signal or Scalding Ring.",
+              "do": "Signal: get out. Ring: get in.",
+              "say": "Do it at your own spot, because right after it everyone gets a line through them. The lines go off a second time, so remember where they are.",
+              "cases": [
+                {
+                  "casts": [32036],
+                  "see": "He casts Scalding Signal.",
+                  "do": "Get away from him, to your own spot.",
+                  "say": "Right after it a line goes through everyone, so don’t stand behind each other. The lines go off a second time."
+                },
+                {
+                  "casts": [32037],
+                  "see": "He casts Scalding Ring.",
+                  "do": "Get close to him, on your own side.",
+                  "say": "Everything further out is hit. Right after it a line goes through everyone, and the lines go off a second time."
+                }
+              ]
             }
           },
           {
@@ -142,6 +238,57 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "aether-pf", "bossmod"]
+            },
+            "glance": {
+              "see": "He turns to one side, and his wing lights up.",
+              "do": "Get behind him.",
+              "say": "He hits the whole half in front of him. The wing shows whether you stack or spread. Stay off the lines from before, they go off again.",
+              "cases": [
+                {
+                  "casts": [32032],
+                  "see": "Many small lights are on his wing.",
+                  "do": "Get behind him and spread out.",
+                  "say": "The whole half in front of him is hit. Stay off the lines from before, they go off again."
+                },
+                {
+                  "casts": [32033],
+                  "see": "One big light is on his wing.",
+                  "do": "Get behind him and stack.",
+                  "say": "The whole half in front of him is hit. Stack between the lines from before, they go off again."
+                }
+              ]
+            }
+          },
+          {
+            "id": "rubicante-dualfire",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dualfire",
+            "command": "Tanks apart and away; everyone else out of both cones",
+            "see": "Both tanks get a marker as he casts Dualfire",
+            "detail": "Each tank is hit by a wide cone from the boss. The cones are not drawn on the floor, so tanks must stand apart from each other and away from the party.",
+            "cues": ["tankbuster", "cleave"],
+            "castActionIds": [32046],
+            "castBar": {
+              "abilityName": "Dualfire",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Both tanks get a mark.",
+              "do": "Stay away from both tanks.",
+              "say": "A wide cone goes from him through each tank, and you don’t see it on the floor. It’s meant for a tank.",
+              "roles": {
+                "tank": {
+                  "do": "Go away from the party and each other.",
+                  "say": "You each get a wide, heavy cone that nobody sees on the floor. Use something to protect yourself."
+                }
+              }
             }
           },
           {
@@ -151,7 +298,7 @@
             "mechanicName": "Flamespire Claw",
             "command": "Take numbered cleaves away; swap the 7/8 tethers forward",
             "see": "Every player receives a 1–8 marker and 7 and 8 are tethered",
-            "detail": "Resolve cleaves in number order from the agreed two sides. After taking a cleave, move to inherit a tether: tethered players cannot be hit, and five tether stacks wipe the party.",
+            "detail": "Resolve cleaves in number order from the agreed two sides. After taking a cleave, move to inherit a tether: nobody who is tethered may be hit by a cleave, and five tether stacks wipe the party.",
             "cues": ["sequence", "cleave"],
             "castActionIds": [32040],
             "castBar": {
@@ -163,6 +310,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "aether-pf", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Everyone gets a number from 1 to 8.",
+              "do": "Take your cone away from the others.",
+              "say": "Then take a tether from somebody. 7 and 8 start with one and pass it on before their turn. A cone on a tethered player kills, and five stacks wipe the party."
             }
           }
         ]
@@ -180,11 +333,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: Mount Ordeals (Extreme)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Endwalker/Extreme/Ex5Rubicante",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Extreme/Ex5Rubicante/Ex5Rubicante.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -197,16 +350,33 @@
       {
         "id": "console-games-wiki",
         "title": "Mount Ordeals (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Mount_Ordeals_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Mount_Ordeals_%28Extreme%29?oldid=1488858",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1488858"
       },
       {
         "id": "aether-pf",
         "title": "Aether PF Strats: Mount Ordeals",
         "url": "https://www.thepfstrat.com/ex/rubicante",
         "kind": "community",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Mount Ordeals (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/rubicante-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "meynananeytha-github",
+        "title": "meynananeytha.github.io: Mount Ordeals (Extreme)",
+        "url": "https://meynananeytha.github.io/FFXIV-Elemental-Raid-Macros/6.0_endwalker/extreme_trials/rubicante",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

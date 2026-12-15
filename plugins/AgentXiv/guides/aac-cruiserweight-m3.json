@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -63,6 +64,69 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "console-games-wiki", "game8"]
+            },
+            "glance": {
+              "see": "He makes a club or a sword, then swings.",
+              "do": "Club: go far away. Sword: go close.",
+              "say": "The club hits around him, the sword hits everything far from him. If he ties a vine to a wall, he jumps there first, so judge it from that wall.",
+              "roles": {
+                "tank": {
+                  "do": "Club: both out. Sword: both in.",
+                  "say": "In the open arena, a hit for both tanks comes right after the swing. Share it. Later he jumps to a wall first, so judge the swing from there."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [42266],
+                  "see": "He makes a club.",
+                  "do": "Get away from him.",
+                  "say": "The swing hits around him. The floor far from him is safe.",
+                  "roles": {
+                    "tank": {
+                      "do": "Get out, both tanks together.",
+                      "say": "The swing hits around him, and right after it comes a hit that both tanks have to share."
+                    }
+                  }
+                },
+                {
+                  "casts": [42267],
+                  "see": "He makes a sword.",
+                  "do": "Get close to him.",
+                  "say": "The swing hits everything far away. Only the floor right next to him is safe.",
+                  "roles": {
+                    "tank": {
+                      "do": "Get close, both tanks together.",
+                      "say": "Only the floor next to him is safe, and right after it comes a hit that both tanks have to share."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "pulp-smash-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Pulp Smash",
+            "command": "Stack outside the spore circles, then step off the marks.",
+            "see": "A stack marker appears on one player while spores burst on the floor",
+            "detail": "The group shares the hit. Right after it, a circle and eight cones mark the floor where you stacked, and they go off three seconds later.",
+            "cues": ["stack", "sequence"],
+            "castActionIds": [42276],
+            "castBar": {
+              "abilityName": "Pulp Smash",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A shared marker on one player, between spore circles.",
+              "do": "Stand together, then move at once.",
+              "say": "Everybody shares the hit. Right after it, the spot where you stood gets a circle and eight cones. Step into a gap between them."
             }
           },
           {
@@ -84,6 +148,34 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "console-games-wiki", "game8"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He casts Quarry Swamp.",
+              "do": "Hide behind a plant enemy or its corpse.",
+              "say": "Anyone he can see turns to stone, and the next hit kills a stone player. A dead plant works just as well as a living one."
+            }
+          },
+          {
+            "id": "explosion-three-drops",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Explosion",
+            "command": "Stay far from the first blast, then keep moving away.",
+            "see": "Three big markers appear on the floor, one after the other",
+            "detail": "Each blast hurts more the closer you are, and only a place far away is good enough. Begin near the spot of the last one, then move to where the first one hit.",
+            "cues": ["sequence", "proximity"],
+            "castActionIds": [42286],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Three big markers appear, one after the other.",
+              "do": "Get far from the first, then move on.",
+              "say": "The closer you are, the more it hurts. Begin near the last marker, then go to where the first one hit."
             }
           },
           {
@@ -105,6 +197,71 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "console-games-wiki", "game8"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He casts Neo Bombarian Special.",
+              "do": "Stand at the north edge.",
+              "say": "It hits everyone and throws you very far north to the next platform. From anywhere else you fall and die."
+            }
+          },
+          {
+            "id": "abominable-blink-flare",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Abominable Blink",
+            "command": "Marked tank: far away from everyone. Others: stay away.",
+            "see": "A big marker appears on one tank",
+            "detail": "The blast is centered on the marked tank and hurts everybody close to it. The platform is narrow, so use its length and don't fall off.",
+            "cues": ["tankbuster", "proximity"],
+            "castActionIds": [42306],
+            "castBar": {
+              "abilityName": "Abominable Blink",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A big marker appears on one tank.",
+              "do": "Get far away from the marked tank.",
+              "say": "The closer you are to that tank, the more it hurts. The platform is narrow, so don’t fall off.",
+              "roles": {
+                "tank": {
+                  "do": "Marked? Go far away from everyone.",
+                  "say": "The blast is centered on you and is a strong hit for you, too. Don’t fall off the narrow platform."
+                }
+              }
+            }
+          },
+          {
+            "id": "slaminator-tower",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Slaminator",
+            "command": "Everyone stands in the tower in the middle.",
+            "see": "A large tower with a stack marker appears in the middle of the arena",
+            "detail": "He slams down on the tower and all eight players share the damage. In the first round Quarry Swamp comes soon after, so look for a plant corpse next.",
+            "cues": ["stack"],
+            "castActionIds": [42327],
+            "castBar": {
+              "abilityName": "Slaminator",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A big tower appears in the middle of the arena.",
+              "do": "Everyone into the tower.",
+              "say": "It needs all eight of you to share the hit. The first time, go and hide behind a plant corpse right after it."
             }
           }
         ]
@@ -122,16 +279,26 @@
       {
         "id": "console-games-wiki",
         "title": "AAC Cruiserweight M3",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Cruiserweight_M3",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Cruiserweight_M3?oldid=1583413",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1583413"
       },
       {
         "id": "game8",
         "title": "AAC Cruiserweight M3 (Normal) guide",
         "url": "https://game8.jp/ff14/678718",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: AAC Cruiserweight M3",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Raid/RM07NBruteAbombinator.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

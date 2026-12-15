@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,7 +52,7 @@
             "see": "The arena splits into slices and some gain a rose pattern",
             "detail": "A hit on a rose tile spreads across that tile and connected rose tiles. First find an open tile, then resolve the paired in/out, sword cleave, or cone sequence from there.",
             "cues": ["sequence", "lane"],
-            "castActionIds": [43091, 43093],
+            "castActionIds": [43091],
             "castBar": {
               "abilityName": "Roseblood Bloom",
               "sourceIds": ["icy-veins", "game-data"]
@@ -61,6 +62,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-escape", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "The floor splits into slices, some with red roses.",
+              "do": "Stand on a slice without roses.",
+              "say": "Anything that hits a rose slice blows it up, and the rose slices touching it too. Stay off the puddle in the middle, it makes you bleed."
             }
           },
           {
@@ -70,9 +76,9 @@
             "mechanicName": "Thunder Slash",
             "command": "Resolve in or out first · Then step through the opening cones",
             "see": "Two rings and six cone telegraphs appear from the boss",
-            "detail": "The rings resolve in their appearance order while the cones fire one at a time. Prioritize the first in/out dodge, then move into a cone lane as it becomes safe.",
+            "detail": "The rings resolve in their appearance order while the cones fire in pairs. Prioritize the first in/out dodge, then move into a cone lane as it becomes safe.",
             "cues": ["donut", "sequence"],
-            "castActionIds": [43078, 43079, 43082, 43083, 43084, 43085],
+            "castActionIds": [43078, 43079, 43082, 43083, 43084, 43085, 43446, 43447, 43480],
             "castBar": {
               "abilityName": "Thunder Slash",
               "followupAbilityNames": ["Alexandrian Thunder IV"],
@@ -83,6 +89,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-escape", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "Two rings around her, and slices light up in pairs.",
+              "do": "Dodge the first ring, then the slices.",
+              "say": "The rings go off in the order they came. Stand on a slice that lit up last, and step into the first ones as soon as they’ve gone off.",
+              "cases": [
+                {
+                  "casts": [43084, 43446],
+                  "see": "A circle lights up close around her.",
+                  "do": "Get away from her.",
+                  "say": "If the wide ring is still to come, step back in right after. Don’t stand on a slice with roses, those blow up too."
+                },
+                {
+                  "casts": [43085, 43447],
+                  "see": "A wide ring lights up around her.",
+                  "do": "Get close to her.",
+                  "say": "Only the circle around her is safe. If that one is still to come, get out again after. Don’t stand on a slice with roses."
+                },
+                {
+                  "casts": [43480],
+                  "see": "A circle or a wide ring lights up around her.",
+                  "do": "Circle: get out. Ring: get in.",
+                  "say": "If slices of the floor have roses on them, stand on one without. Those blow up at the same time."
+                }
+              ]
             }
           },
           {
@@ -91,8 +122,8 @@
             "placement": "support",
             "mechanicName": "Shock → Stock Break",
             "command": "Spread the countdowns · Then stack until Stock Break finishes",
-            "see": "Everyone has a countdown circle, followed by a party stack marker",
-            "detail": "Move late to separate the repeated Shock puddles and leave room for others to escape. Stock Break hits four times, so remain with the marked player for every hit.",
+            "see": "Everyone has a countdown circle; later in the fight a party stack marker follows",
+            "detail": "When the countdown ends, your circle stays on the floor and keeps hitting, so step out of it right away and not into another one. Stock Break hits four times, so remain with the marked player for every hit.",
             "cues": ["spread", "stack"],
             "castActionIds": [43056, 43086],
             "castBar": {
@@ -105,6 +136,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-escape", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "Everyone has a circle with a countdown.",
+              "do": "Spread out, then leave your circle.",
+              "say": "At zero the circle stays on the floor and keeps hitting. Step out at once, and not into somebody else’s.",
+              "cases": [
+                {
+                  "casts": [43056],
+                  "see": "Everyone has a circle with a countdown.",
+                  "do": "Spread out, then leave your circle.",
+                  "say": "At zero the circle stays on the floor and keeps hitting. Step out at once, and not into somebody else’s."
+                },
+                {
+                  "casts": [43086],
+                  "see": "One of you gets a stack marker.",
+                  "do": "Stand together until it ends.",
+                  "say": "It hits four times, and everyone shares it. Don’t leave after the first."
+                }
+              ]
             }
           },
           {
@@ -116,7 +166,7 @@
             "see": "The sword leans to one side, or two sets of broad cone telegraphs appear",
             "detail": "Power Break cleaves the half indicated by the sword. Holy Hazard's first and second cone sets resolve in their displayed order; keep the second safe gap in mind before the first fires.",
             "cues": ["cleave", "sequence"],
-            "castActionIds": [43112, 43113, 43120, 43121],
+            "castActionIds": [43112, 43113, 43120, 43121, 43122, 43123, 43124, 43125],
             "castBar": {
               "abilityName": "Power Break",
               "alternateAbilityNames": ["Holy Hazard"],
@@ -127,6 +177,77 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "gamer-escape", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "She holds her sword to one side, or wide cones light up.",
+              "do": "Go where the next hit isn’t.",
+              "say": "Her sword hits the whole half it points at. The cones go off in the order they lit up, so remember the second pair.",
+              "cases": [
+                {
+                  "casts": [43112, 43113],
+                  "see": "She holds her glowing sword out to one side.",
+                  "do": "Go to the other side.",
+                  "say": "The whole half that the sword points at gets hit, and the floor shows it very late."
+                },
+                {
+                  "casts": [43120, 43121, 43122, 43123, 43124, 43125],
+                  "see": "Two wide cones light up, then two others.",
+                  "do": "Dodge the first pair, then the second.",
+                  "say": "They go off in the order they lit up. If roses are on the floor, those blow up as well."
+                }
+              ]
+            }
+          },
+          {
+            "id": "first-bloom-knockback",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Roseblood Bloom (knockback)",
+            "command": "Stand close to the middle.",
+            "see": "Zelenia casts Roseblood Bloom for the first time",
+            "detail": "At the end of the first part she throws everyone 10 yalms away from the middle, and knockback immunity does not help. Start close to her so you do not land in the dangerous edge.",
+            "cues": ["knockback"],
+            "castActionIds": [43093, 43479],
+            "castBar": {
+              "abilityName": "Roseblood Bloom",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "She casts Roseblood Bloom, and there are no roses yet.",
+              "do": "Stand close to her, in the middle.",
+              "say": "She throws everyone outwards, and the edge of the floor hurts. Arm’s Length and Surecast don’t stop this one."
+            }
+          },
+          {
+            "id": "roseblood-drop-turns-slice",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Roseblood Drop",
+            "command": "Stay off the slice the orb is heading for.",
+            "see": "A red orb drifts across the rose slices",
+            "detail": "The slice where the orb lands turns into a rose slice too. It then blows up together with the rose slices beside it, so pick a normal slice on the other side.",
+            "cues": ["sequence"],
+            "castActionIds": [43442],
+            "castBar": {
+              "abilityName": "Roseblood Drop",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A red orb drifts across the floor.",
+              "do": "Leave the slice it’s heading for.",
+              "say": "That slice turns into roses too, and then it blows up with the ones beside it."
             }
           }
         ]
@@ -140,7 +261,7 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2025-03-30",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
@@ -158,7 +279,7 @@
         "kind": "article",
         "author": "Thonky",
         "revision": "2025-03-26",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -167,6 +288,23 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Recollection",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Recollection?oldid=1599556",
+        "kind": "wiki",
+        "revision": "oldid 1599556",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Recollection",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Trial/T04Zelenia.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

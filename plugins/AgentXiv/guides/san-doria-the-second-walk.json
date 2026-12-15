@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -43,6 +44,210 @@
         },
         "cards": [
           {
+            "id": "faithbound-kirin-wrought-arms",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wrought Arms",
+            "command": "Dodge the boss, then the opposite hit from the arms",
+            "see": "Two giant arms stand east and west, and lines tie Kirin to them",
+            "detail": "The arms repeat Kirin's attack about five seconds later, much bigger and with little warning. After two lines, only the middle strip is safe. After the circle around Kirin, only the space under Kirin is safe. After the circle on one side, everything near the arm on that side is hit.",
+            "cues": ["sequence", "donut", "lane"],
+            "castActionIds": [44437, 44434, 44435, 44436],
+            "castBar": {
+              "abilityName": "Synchronized Strike",
+              "alternateAbilityNames": ["Wringer", "Striking Right", "Striking Left"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Two giant arms copy what Kirin does.",
+              "do": "Dodge Kirin, then dodge the arms.",
+              "say": "The arms hit about five seconds after Kirin, and much bigger.",
+              "cases": [
+                {
+                  "casts": [44437],
+                  "see": "Two lines appear beside Kirin.",
+                  "do": "Leave the lines, then go to the middle.",
+                  "say": "Both arms then cover the two sides of the room, and only the strip in the middle is safe."
+                },
+                {
+                  "casts": [44434],
+                  "see": "A big circle appears around Kirin.",
+                  "do": "Get out, then go under Kirin.",
+                  "say": "As soon as the circle goes off, run in. The arms hit everything outside of it."
+                },
+                {
+                  "casts": [44435, 44436],
+                  "see": "A circle beside Kirin, and a line ties it to one arm.",
+                  "do": "Go far away from the tied arm.",
+                  "say": "First dodge the small circle. Then that arm hits more than half the room around itself."
+                }
+              ]
+            }
+          },
+          {
+            "id": "faithbound-kirin-crimson-riddle",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Crimson Riddle",
+            "command": "Fire in the mouth: go behind. Tail: go in front",
+            "see": "Kirin turns and lights up its mouth or its tail",
+            "detail": "Each cast hits half of the room, and no marker on the floor shows which half. Kirin often turns and does it a second time right after. Go by where Kirin faces, not by the direction the tail seems to point.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [45044, 45045],
+            "castBar": {
+              "abilityName": "Crimson Riddle",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Kirin turns, and its mouth or its tail lights up.",
+              "do": "Go to the half that isn't burning.",
+              "say": "Nothing on the floor shows this hit. It covers half the room, and a second one can follow right away.",
+              "cases": [
+                {
+                  "casts": [45044],
+                  "see": "Fire gathers in Kirin's mouth.",
+                  "do": "Go behind Kirin.",
+                  "say": "It burns the whole half in front of it. Nothing on the floor shows it, and a second hit can follow right away."
+                },
+                {
+                  "casts": [45045],
+                  "see": "Kirin's tail lights up.",
+                  "do": "Go in front of Kirin.",
+                  "say": "The tail hits the whole half behind it. Nothing on the floor shows it, and a second hit can follow right away."
+                }
+              ]
+            }
+          },
+          {
+            "id": "faithbound-kirin-summon-shijin",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Summon Shijin",
+            "command": "See which beast came, then dodge its two-part attack",
+            "see": "One of four great beasts joins the fight and can't be attacked",
+            "detail": "Genbu: a circle, then everything outside it. Byakko: a line across the room, then a huge circle where he lands. Suzaku: growing fireballs and a wide line at the same time. Seiryu: a line that then sweeps a quarter of the room in the direction of the arrow.",
+            "cues": ["sequence", "lane", "donut"],
+            "castActionIds": [44423, 44431, 44426, 44416, 44417],
+            "castBar": {
+              "abilityName": "Summon Shijin",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "One of four great beasts joins in.",
+              "do": "Watch the beast and dodge twice.",
+              "say": "You can't attack it. Each one has a hit that you see and a second one that follows it.",
+              "cases": [
+                {
+                  "casts": [44423],
+                  "see": "The turtle Genbu jumps at a big circle.",
+                  "do": "Get out, then step into the circle.",
+                  "say": "Right after the circle goes off, everything outside of it is hit."
+                },
+                {
+                  "casts": [44431],
+                  "see": "The tiger Byakko is about to dash across the room.",
+                  "do": "Stand off to the side of the dash.",
+                  "say": "He hits the whole line, and then a huge circle where he lands."
+                },
+                {
+                  "casts": [44426],
+                  "see": "The bird Suzaku lines up, and fireballs grow.",
+                  "do": "Leave the line and the fireballs.",
+                  "say": "They go off together. If you also have a circle on you, find the safe corner first and spread out after."
+                },
+                {
+                  "casts": [44416, 44417],
+                  "see": "The dragon Seiryu aims a line with a turn arrow.",
+                  "do": "Go to the side away from the arrow.",
+                  "say": "After the line, it sweeps a quarter of the room in the direction of the arrow."
+                }
+              ]
+            }
+          },
+          {
+            "id": "faithbound-kirin-arm-sequences",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Synchronized Sequence / Double Wringer / Smiting Sequence",
+            "command": "Remember two shapes, then dodge three times",
+            "see": "Red shapes flash one after the other around Kirin",
+            "detail": "The two red flashes only show what comes. First Kirin does the first shape. Then Kirin does the second shape while the arms copy the first. At the end the arms copy the second. Lines turn into the two sides, the circle around Kirin into everything outside it, and a circle on one side into a huge one around that side's arm.",
+            "cues": ["sequence", "lane", "donut"],
+            "castActionIds": [44445, 44446, 44447, 44448],
+            "castBar": {
+              "abilityName": "Synchronized Sequence",
+              "alternateAbilityNames": [
+                "Double Wringer",
+                "Smiting Right Sequence",
+                "Smiting Left Sequence"
+              ],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Two red shapes flash around Kirin, one after the other.",
+              "do": "Remember both, then dodge three times.",
+              "say": "First Kirin's first hit. Then its second, together with the arms' copy of the first. Last the arms' copy of the second."
+            }
+          },
+          {
+            "id": "faithbound-kirin-deadly-hold",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Deadly Hold",
+            "command": "Tanks: one in each of the three free towers",
+            "see": "Four towers appear while the two arms can be attacked",
+            "detail": "The ally Alxaal takes one tower, so the three tanks take one each. Everyone else stays out and keeps hitting the arms. If the towers aren't held, the arms hit the whole alliance.",
+            "cues": ["tankbuster"],
+            "castActionIds": [44466, 44928, 44469, 44470],
+            "castBar": {
+              "abilityName": "Deadly Hold",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four towers appear next to the arms.",
+              "do": "Leave the towers to the tanks.",
+              "say": "Alxaal holds one and each tank takes another. Everybody else keeps hitting the arms.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Stand alone in a free tower.",
+                  "say": "Alxaal holds one, so each of the three tanks takes one. If a tower stays empty, the arms can wipe everyone."
+                }
+              }
+            }
+          },
+          {
             "id": "faithbound-kirin-captivator",
             "type": "lead",
             "placement": "lead",
@@ -61,6 +266,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["bossmod", "icy-veins"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Kirin is gone and two big arms can be attacked.",
+              "do": "Kill both arms.",
+              "say": "If one is still alive when Kirin Captivator ends, the whole alliance dies. Nothing else matters now."
             }
           }
         ]
@@ -82,6 +293,101 @@
         },
         "cards": [
           {
+            "id": "ultima-and-omega-fire-order",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Fore-to-aft Fire / Aft-to-fore Fire",
+            "command": "Wait on the second side, then cross over",
+            "see": "Omega shows two half-room hits, one after the other",
+            "detail": "The name is the order. Fore-to-aft hits in front of Omega first and behind it about two seconds later. Aft-to-fore is the other way round. Beams from Ultima's orbs can cross the room at the same time.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [44325, 44327],
+            "castBar": {
+              "abilityName": "Fore-to-aft Fire",
+              "alternateAbilityNames": ["Aft-to-fore Fire"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Omega shows two half-room hits.",
+              "do": "Dodge the first, then cross over.",
+              "say": "They are about two seconds apart. The half that was hit first is the safe one for the second.",
+              "cases": [
+                {
+                  "casts": [44325],
+                  "see": "Omega casts Fore-to-aft Fire.",
+                  "do": "Start behind it, then go in front.",
+                  "say": "The front is hit first, and the back about two seconds later."
+                },
+                {
+                  "casts": [44327],
+                  "see": "Omega casts Aft-to-fore Fire.",
+                  "do": "Start in front, then go behind it.",
+                  "say": "The back is hit first, and the front about two seconds later."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ultima-and-omega-tractor-beam",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tractor Beam",
+            "command": "Far from Ultima, on the half without the small ship",
+            "see": "Arrows on the floor point at Ultima, and a small airship comes in on one side",
+            "detail": "The pull moves you 25 yalms towards Ultima, more than half the deck. Too close to Ultima, it drags you off the edge. Arm's Length and Surecast stop it. The small ship crashes through its half of the deck at the same moment, and players with circles must spread out right after.",
+            "cues": ["knockback", "lane", "spread"],
+            "castActionIds": [44294],
+            "castBar": {
+              "abilityName": "Tractor Beam",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Arrows point at Ultima, and a small ship comes in.",
+              "do": "Go to the edge away from Ultima.",
+              "say": "It drags you far across the deck, and off it if you start too close. Use the half without the small ship, which gets hit too."
+            }
+          },
+          {
+            "id": "ultima-and-omega-mana-screen",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mana Screen",
+            "command": "Follow the beam: it turns where it hits a mirror",
+            "see": "Slanted mirrors appear on the deck and orbs light up at its edge",
+            "detail": "The beam from the orb goes straight on and also turns by 90 degrees where it hits a mirror. With three mirrors it turns twice, and one mirror isn't hit. On the second ship players with circles must spread out right after.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [44297],
+            "castBar": {
+              "abilityName": "Mana Screen",
+              "followupAbilityNames": ["Energy Orb"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Slanted mirrors stand on the deck, and an orb lights up.",
+              "do": "Follow the beam from orb to mirror.",
+              "say": "Where it hits a mirror, it turns to the side. With three mirrors it turns twice. Nothing on the floor shows the turned part."
+            }
+          },
+          {
             "id": "ultima-and-omega-airship-transfer",
             "type": "lead",
             "placement": "lead",
@@ -95,6 +401,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["bossmod", "icy-veins"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You get pulled in and stunned, and the ship burns.",
+              "do": "Run to the green edge and jump off.",
+              "say": "It's on the side away from Ultima. The ship burns up behind you, and whoever stays dies. Walk around the red circles on the way."
+            },
+            "castActionIds": [44306],
+            "castBar": {
+              "abilityName": "Tractor Field",
+              "sourceIds": ["bossmod"]
             }
           }
         ]
@@ -116,13 +433,92 @@
         },
         "cards": [
           {
+            "id": "kamlanaut-elemental-blade",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Elemental Blade → Sublime Elements",
+            "command": "Remember his elements and stay away from those",
+            "see": "Rings of two, later three, elements flash around Kam'lanaut",
+            "detail": "The next attack shows six thin cones or six thin lines, one per element. The ones he flashed grow to about four times their width. Stand at elements he didn't flash, and not next to one that he did.",
+            "cues": ["sequence", "lane", "cleave"],
+            "castActionIds": [44177, 44178, 45066],
+            "castBar": {
+              "abilityName": "Elemental Blade",
+              "followupAbilityNames": ["Sublime Elements"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Rings of two or three elements flash around him.",
+              "do": "Remember the elements he shows.",
+              "say": "Then six thin cones or lines appear, one for each element. The ones he showed grow very wide, so stand away from those."
+            }
+          },
+          {
+            "id": "kamlanaut-great-wheel",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Great Wheel",
+            "command": "Out of the circle, then behind him",
+            "see": "A circle appears around Kam'lanaut right after the swords fire",
+            "detail": "When the circle goes off he turns and cuts the whole half in front of him. Later a player gets a stack marker at the same time, so the group has to gather behind him.",
+            "cues": ["cleave", "sequence", "stack"],
+            "castActionIds": [44205, 44206, 44207, 44208],
+            "castBar": {
+              "abilityName": "Great Wheel",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A circle appears around Kam'lanaut.",
+              "do": "Get out, then go behind him.",
+              "say": "After the circle he turns and cuts the whole half in front of him. If there's a stack marker, take it behind him too."
+            }
+          },
+          {
+            "id": "kamlanaut-crystalline-resonance",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Crystalline Resonance",
+            "command": "Leave the crystal of the ring's element",
+            "see": "Colored rings grow out of Kam'lanaut towards the crystals",
+            "detail": "The rings don't hurt. When one reaches the crystal of its own element, that crystal bursts in a big circle. It happens three times in a row, and the second time in the fight two crystals burst together. Players with circles spread out at the last burst.",
+            "cues": ["sequence", "spread"],
+            "castActionIds": [44215],
+            "castBar": {
+              "abilityName": "Crystalline Resonance",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Colored rings grow from him towards the crystals.",
+              "do": "Stay away from the ring's crystal.",
+              "say": "The ring doesn't hurt you. The crystal of the same element bursts when it arrives, three times in a row. Later it's two at once."
+            }
+          },
+          {
             "id": "kamlanaut-illumed-facet-shield-bash",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Illumed Facet → Shield Bash",
-            "command": "Dodge clone lines; land on a side platform.",
-            "see": "Illumed Estoc lines resolve as Kam'lanaut begins Shield Bash",
-            "detail": "Shield Bash knocks players out from the center. Move to the safe side after the clone lines and aim the knockback onto a platform; Surecast or Arm's Length can prevent it instead.",
+            "command": "Dodge clone lines; stand close to him, in line with a walkway.",
+            "see": "Clones of Kam'lanaut fire long lines, then he casts Shield Bash",
+            "detail": "Shield Bash throws everyone 30 yalms straight away from the center, and the walkways end 40 yalms out. After the clone lines, stand close to Kam'lanaut, at most 10 yalms from the center, in line with a walkway. Surecast or Arm's Length can prevent the push instead.",
             "cues": ["knockback", "lane"],
             "castActionIds": [44222],
             "castBar": {
@@ -134,6 +530,46 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["bossmod", "icy-veins"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Clones aim long lines, then he casts Shield Bash.",
+              "do": "Stand close to him, facing a walkway.",
+              "say": "The push is so long that you fly off the walkway’s end if you start far out. Line up close to him. Arm's Length or Surecast stops it."
+            }
+          },
+          {
+            "id": "kamlanaut-princely-blow",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Princely Blow",
+            "command": "Tanks: apart from each other, on the floating floor each in line with a walkway",
+            "see": "Lines aim from Kam'lanaut at all three tanks",
+            "detail": "The hit throws each tank back 30 yalms and hits everyone in its line. On the round floor at the start the tanks only keep their lines apart. Once the floor floats, each tank stands close to him, at most 10 yalms from the center, in line with a walkway of their own, or uses Arm's Length, or falls. Everyone else stays out of the lines.",
+            "cues": ["tankbuster", "knockback"],
+            "castActionIds": [44219],
+            "castBar": {
+              "abilityName": "Princely Blow",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Lines aim at the three tanks.",
+              "do": "Get out of the tanks' lines.",
+              "say": "Each tank gets thrown back along a line, and it hits everyone in it.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Aim your line away from everyone.",
+                  "say": "It throws you far back. Once the floor floats, stand close to him in line with your own walkway, or use Arm's Length, or you fall."
+                }
+              }
             }
           }
         ]
@@ -155,13 +591,66 @@
         },
         "cards": [
           {
+            "id": "ealdnarche-cronos-sling",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Cronos Sling",
+            "command": "Read the cards: out or in, then the other side",
+            "see": "Cards fly around Eald'narche in the shape of a ball or a tube",
+            "detail": "A ball means a circle around him, so step out. Cards standing upright in a tube mean that everything but the space under him is hit. Then the cards gather on one side of him, and that half of the arena is hit.",
+            "cues": ["donut", "cleave", "sequence"],
+            "castActionIds": [44361, 44362, 44363, 44364],
+            "castBar": {
+              "abilityName": "Cronos Sling",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "Cards fly around him in a ball or a tube.",
+              "do": "Ball: get out. Tube: go under him.",
+              "say": "Then the cards gather on one side of him. Go to the other side, because that whole half is hit."
+            }
+          },
+          {
+            "id": "ealdnarche-warp-sleepga",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Warp → Sleepga",
+            "command": "Go to the corner he jumps to and get behind him",
+            "see": "One circle appears under Eald'narche and another in a corner",
+            "detail": "He jumps to the marked corner and at once hits everything in front of him, which puts you to sleep. Only the small space behind him in that corner is safe.",
+            "cues": ["cleave"],
+            "castActionIds": [44374, 44376],
+            "castBar": {
+              "abilityName": "Warp",
+              "followupAbilityNames": ["Sleepga"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "A circle lights up in one corner.",
+              "do": "Run to that corner, then behind him.",
+              "say": "He jumps there and hits the whole room in front of him. Whoever is hit falls asleep. Don't walk off the edge."
+            }
+          },
+          {
             "id": "ealdnarche-visions-of-paradise",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Duplicate → Visions of Paradise",
             "command": "Avoid the card cross and the swapped-out floor tile.",
             "see": "A giant card marks a tile as the arena tiles begin to swap",
-            "detail": "The marked tile and its four cardinal neighbors explode. In phase two, Visions of Paradise moves both that danger pattern and a missing floor tile; standing on the new gap drops you from the arena.",
+            "detail": "The marked tile and its four cardinal neighbors explode. In phase two, Visions of Paradise moves both that danger pattern and a missing floor tile; standing on the new gap drops you from the arena. Duplicate alone, as in phase one, moves nothing.",
             "cues": ["sequence", "lane"],
             "castActionIds": [44407, 44405],
             "castBar": {
@@ -173,6 +662,93 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["bossmod", "icy-veins"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A card marks one tile of the floor.",
+              "do": "Find the tile that nothing hits.",
+              "say": "The marked tile hits itself and the four next to it. If tiles then trade places, it hits from its new place, and you fall into the hole it leaves.",
+              "cases": [
+                {
+                  "casts": [44407],
+                  "see": "A card marks one tile of the floor.",
+                  "do": "Stand on a tile that isn't next to it.",
+                  "say": "The marked tile hits itself and the four next to it, not the ones at its corners."
+                },
+                {
+                  "casts": [44405],
+                  "see": "A tile trades places with the hole in the floor.",
+                  "do": "Find the tile that nothing hits.",
+                  "say": "The glowing tile hits itself and the four next to it, from its new place. Where it was, there's a hole now, and you fall into it."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ealdnarche-stellar-burst",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Stellar Burst",
+            "command": "Everyone stand with the trapped player",
+            "see": "Eald'narche pulls one player in and locks them in a crystal",
+            "detail": "The hit on that player has to be shared by the whole alliance.",
+            "cues": ["stack"],
+            "castActionIds": [44402],
+            "castBar": {
+              "abilityName": "Stellar Burst",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "One player gets pulled in and locked in a crystal.",
+              "do": "Everyone run to that player.",
+              "say": "It's a huge hit that the whole alliance has to share."
+            }
+          },
+          {
+            "id": "ealdnarche-ancient-triad",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ancient Triad",
+            "command": "Go to the edge, off the frozen or sinking tiles",
+            "see": "Three tiles in a row light up, with a marker or arrows in the middle",
+            "detail": "The three tiles turn to ice, where you slide, or to quicksand, which kills you if you stay in it. At the same time the middle either hits harder the closer you are, or pulls you in. After the hit, rings of water go outward from the middle. After the pull, small tornadoes wander around.",
+            "cues": ["sequence", "proximity", "knockback"],
+            "castActionIds": [44383, 44390, 44395],
+            "castBar": {
+              "abilityName": "Ancient Triad",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three tiles light up, and something starts in the middle.",
+              "do": "Go to the edge, off those tiles.",
+              "say": "They turn to ice or to quicksand, and quicksand kills you if you stay in it. Keep the hole in mind when you move.",
+              "cases": [
+                {
+                  "casts": [44390],
+                  "see": "Water gathers in the middle.",
+                  "do": "Get far away from the middle.",
+                  "say": "It hits harder the closer you are. Then rings of water go outward: step in where one has just gone off."
+                },
+                {
+                  "casts": [44395],
+                  "see": "Wind in the middle starts to pull.",
+                  "do": "Go to the edge, with no hole in the way.",
+                  "say": "It drags you far towards the middle. If the hole lies in between, you fall. Then dodge the small tornadoes."
+                }
+              ]
             }
           }
         ]
@@ -189,25 +765,34 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: San d'Oria: The Second Walk modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Dawntrail/Alliance",
+        "title": "BossMod: San d'Oria: The Second Walk",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Alliance",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "icy-veins",
         "title": "San d'Oria: The Second Walk Alliance Raid Guide",
         "url": "https://www.icy-veins.com/ffxiv/san-d-oria-the-second-walk-alliance-raid-guide",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "San d'Oria: The Second Walk",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/San_d%27Oria:_The_Second_Walk",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/San_d%27Oria:_The_Second_Walk?oldid=1526125",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1526125"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: San d'Oria: The Second Walk",
+        "url": "https://nowff14.blogspot.com/2025/08/FF14-EOV2.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

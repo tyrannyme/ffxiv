@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -46,6 +47,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins"]
+            },
+            "glance": {
+              "see": "You have a Mega Potion button.",
+              "do": "Drink one when you are low.",
+              "say": "It fills your HP, but drinking takes a moment, so don’t start in the middle of a dodge. You have ten, so use them early."
             }
           }
         ]
@@ -96,16 +102,21 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Chainblade Blow",
-            "command": "Cross to the other side, then cross back.",
+            "command": "Go opposite the raised arm and stay there.",
             "see": "Arkveld raises one chainblade arm before slamming",
-            "detail": "The raised side is cleaved, then erupts. Start opposite the raised arm and be ready to cross again after the first slam; after Forged Fury, the pattern gains a third strike.",
-            "cues": ["cleave", "sequence"],
+            "detail": "The slam and a wide blast right after it both hit the side of the raised arm and the middle, so don’t step back in between. Every raise is its own attack and either arm can come; after Forged Fury it is only faster.",
+            "cues": ["cleave"],
             "castActionIds": [43828, 43829, 45052, 45053],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Arkveld raises one arm.",
+              "do": "Go to the other side and stay there.",
+              "say": "The slam and a big blast right after it hit the side of that arm and the middle. Look again every time, because either arm can come next."
             }
           },
           {
@@ -115,14 +126,77 @@
             "mechanicName": "Wyvern's Siegeflight",
             "command": "Dodge the charge; red goes middle, white goes sides.",
             "see": "Arkveld jumps to the edge and red or white cracks appear",
-            "detail": "Both colors charge a line through the arena. Red cracks are followed by side cleaves, leaving the middle safe; white cracks are followed by a middle line, leaving the sides safe. White also sends a rolling line to dodge.",
+            "detail": "Both colors charge a line through the arena. Red cracks are followed by side cleaves, leaving the middle safe; white cracks are followed by a middle line, leaving the sides safe.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [43834, 43837, 45067, 45068],
+            "castActionIds": [43834, 43836, 43837, 45067, 45068, 45070],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Arkveld jumps to the edge and the floor cracks.",
+              "do": "Red: middle. White: sides.",
+              "say": "First get out of the way of the charge along the cracks. Then go by the colour: red hits both sides, white hits the middle.",
+              "cases": [
+                {
+                  "casts": [43834, 43836, 45067, 45070],
+                  "see": "The floor cracks white.",
+                  "do": "Go to the side and stay there.",
+                  "say": "He charges along the cracks, and then a wider blast hits the middle."
+                },
+                {
+                  "casts": [43837, 45068],
+                  "see": "The floor cracks red.",
+                  "do": "Dodge the charge, then go to the middle.",
+                  "say": "He charges along the cracks, and then both sides blow up. Only the strip he charged through is safe."
+                }
+              ]
+            }
+          },
+          {
+            "id": "chainblade-charge-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Chainblade Charge",
+            "command": "Stack on the marked player.",
+            "see": "One player has a stack marker",
+            "detail": "The whole group shares this hit. Too few people in it take too much.",
+            "cues": ["stack"],
+            "castActionIds": [43883],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Someone gets a stack marker.",
+              "do": "Stand together on that player.",
+              "say": "Everyone shares this hit. With only a few people in it, it hurts a lot more."
+            }
+          },
+          {
+            "id": "wyverns-ouroblade-half-room",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wyvern's Ouroblade",
+            "command": "Go to the half away from the raised wing.",
+            "see": "Arkveld lifts one wing and turns his head that way",
+            "detail": "That whole half of the arena is hit, and the floor shows it late. Later in the fight his tail strikes a narrow line behind him right after.",
+            "cues": ["cleave"],
+            "castActionIds": [43848, 43850, 45060, 45062],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Arkveld lifts one wing and his head to one side.",
+              "do": "Go to the other half.",
+              "say": "He hits half the arena on that side, and the floor shows it late. Later in the fight his tail also hits a line behind him."
             }
           },
           {
@@ -131,8 +205,8 @@
             "placement": "support",
             "mechanicName": "Guardian Resonance",
             "command": "Bait circles out, then soak your tower.",
-            "see": "Ground circles appear before six towers rise",
-            "detail": "Do not enter towers while baiting the three sets of circles. After placing them outside, soak a tower; the two larger towers are for tanks with mitigation. Avoid striking the remaining spikes with later mechanics.",
+            "see": "Six towers rise, then circles appear under players",
+            "detail": "Do not enter towers while baiting the two sets of circles. After placing them outside, soak a tower; the two larger towers are for tanks with mitigation. The towers leave crystals that blow up when the next attack reaches them, so keep away from those.",
             "cues": ["stack", "sequence"],
             "castActionIds": [43853, 43854],
             "roleNotes": {
@@ -143,6 +217,48 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Six towers rise, then circles appear under you.",
+              "do": "Drop the circles outside, then soak.",
+              "say": "Two sets of circles come first, so stay out of the towers until the second. Then everyone takes a small one. The two big ones are for the tanks.",
+              "roles": {
+                "tank": {
+                  "do": "Drop the circles, then a big tower.",
+                  "say": "Each tank takes one of the two big towers with a cooldown up. They hit like a tank hit."
+                }
+              }
+            }
+          },
+          {
+            "id": "wyverns-vengeance-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wyvern's Vengeance",
+            "command": "Away from crystals, then keep your circle apart.",
+            "see": "Rows of moving circles start from the middle",
+            "detail": "The first rows set off the crystals from the towers, and the big ones blow up wider. Later rows come with Wild Energy circles on players; two of those on one person can kill.",
+            "cues": ["spread", "sequence"],
+            "castActionIds": [43860, 43866],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Circles roll outwards from the middle.",
+              "do": "Stay off crystals, then spread.",
+              "say": "The first circles blow up the crystals. Then players get circles of their own. Never stand in two of those, because that can kill you.",
+              "cases": [
+                {
+                  "casts": [43866],
+                  "see": "Everyone gets a circle.",
+                  "do": "Spread out.",
+                  "say": "Never stand in two of those circles, because that can kill you."
+                }
+              ]
             }
           },
           {
@@ -152,7 +268,7 @@
             "mechanicName": "Wyvern's Weal",
             "command": "Stay behind the rotating laser, then spread.",
             "see": "Arkveld channels a rotating line while spread markers appear",
-            "detail": "Take the side the line is leaving, then separate for Wild Energy as it begins rotating. In the later phase, every player receives the spread marker.",
+            "detail": "Take the side the line is leaving, then separate for Wild Energy as it begins rotating. Every player receives the spread marker.",
             "cues": ["lane", "spread"],
             "castActionIds": [45046, 45047, 45048, 45049],
             "trust": {
@@ -160,6 +276,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A long beam with arrows starts to turn.",
+              "do": "Get behind the beam, then spread.",
+              "say": "Stand on the side it is turning away from. Everyone gets a circle at the same time, and standing in two of them can kill you."
             }
           }
         ]
@@ -178,11 +300,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: The Windward Wilds",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Dawntrail/Trial/T06GuardianArkveld.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Trial/T06GuardianArkveld.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -191,6 +313,30 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "The Windward Wilds",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Windward_Wilds?oldid=1490699",
+        "kind": "wiki",
+        "revision": "oldid 1490699",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Windward Wilds",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/trial/arkveld.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "wtfdig",
+        "title": "wtfdig.info: The Windward Wilds",
+        "url": "https://wtfdig.info/73/ex6",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

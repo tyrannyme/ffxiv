@@ -93,6 +93,63 @@
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "game8", "bossmod"],
               "sticky": true
+            },
+            "glance": {
+              "see": "The boss raises one arm over a poison puddle.",
+              "do": "Go to the side of the lowered arm.",
+              "say": "Poison circles fill the side of the raised arm. It comes four times. Look at the arm each time, because it can hit the same side twice."
+            }
+          },
+          {
+            "id": "herpekaris-writhing-riot",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Writhing Riot",
+            "command": "Remember the three sweeps and dodge them in that order.",
+            "see": "Three big shapes flash around the boss, one after the other",
+            "detail": "The marks are gone when the hits come, two seconds apart. Two sweeps take the left and the right side with a piece of the front and back; the third takes only the back.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [36463],
+            "castBar": {
+              "abilityName": "Writhing Riot",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Three big shapes flash around the boss, one by one.",
+              "do": "Remember the order, then dodge.",
+              "say": "Left, right and back, in the order they flashed. The hits have no marks and come two seconds apart. Move into each side right after it was hit."
+            }
+          },
+          {
+            "id": "herpekaris-collective-agony",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Collective Agony",
+            "command": "Stand in the line together.",
+            "see": "A line points from the boss to one player",
+            "detail": "One wide line that the whole group shares. It follows the second round of Venomspill, when everybody is still spread out.",
+            "cues": ["line-stack"],
+            "castActionIds": [36473],
+            "castBar": {
+              "abilityName": "Collective Agony",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A line points from the boss to one player.",
+              "do": "Stand in the line together.",
+              "say": "Everybody shares this hit. It can come when you are still spread out, so get back together fast."
             }
           }
         ]
@@ -134,6 +191,37 @@
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "bossmod"],
               "sticky": true
+            },
+            "glance": {
+              "see": "A row of machines appears, and some of them flicker.",
+              "do": "Stand in front of a flickering one.",
+              "say": "The flickering ones don’t shoot. Every solid one does. The turrets come a second time from the other wall, so look again."
+            }
+          },
+          {
+            "id": "deceiver-bionic-thrash",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Bionic Thrash",
+            "command": "Stand in a quarter with no arm over it.",
+            "see": "The boss holds its arms over two opposite quarters of the room",
+            "detail": "Both quarters under the arms get hit, and the other two are safe. Later it comes together with the androids: stand in front of a blurry one in a safe quarter.",
+            "cues": ["cleave"],
+            "castActionIds": [36368, 36369],
+            "castBar": {
+              "abilityName": "Bionic Thrash",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The boss holds its arms over two opposite quarters.",
+              "do": "Stand where no arm is.",
+              "say": "The two quarters under the arms get hit. When androids are there too, find a flickering one in a safe quarter."
             }
           },
           {
@@ -155,6 +243,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Turrets stand on both sides and Surge is being cast.",
+              "do": "Stand in front of a solid turret.",
+              "say": "Surge throws you to the side, and only a solid turret stops you before the dangerous edge. Take your own turret, because circles hit everyone right after."
             }
           }
         ]
@@ -189,6 +282,21 @@
               "confidence": "high",
               "sourceIds": ["cgwiki", "game8-jp"],
               "sticky": true
+            },
+            "glance": {
+              "see": "The giant turtle casts Hard Stomp.",
+              "do": "Get far away from the turtle.",
+              "say": "The circle is very large. A stun doesn’t stop it, but sleep does.",
+              "roles": {
+                "healer": {
+                  "do": "White Mage: use Repose on it.",
+                  "say": "Sleep stops this very large circle, and a stun doesn’t. Everyone else walks out."
+                },
+                "caster": {
+                  "do": "Use Sleep on it.",
+                  "say": "Sleep stops this very large circle, and a stun doesn’t. If you can’t, get far away."
+                }
+              }
             }
           }
         ]
@@ -229,6 +337,53 @@
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"],
               "sticky": true
+            },
+            "glance": {
+              "see": "A cage on each side starts to shake.",
+              "do": "Stand in the row with no shaking cage.",
+              "say": "Each shaking cage fires a wide line through the room. Only one of the three rows is safe. Kill what comes out afterward."
+            }
+          },
+          {
+            "id": "ambrose-psychokinetic-charge",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Overwhelming Charge / Psychokinetic Charge",
+            "command": "Alone: get behind him. With arrows: be pushed behind him.",
+            "see": "He winds up for a cut, the second time with arrow tiles on the floor",
+            "detail": "Overwhelming Charge hits the whole half of the room he faces. In Psychokinetic Charge the arrows push you first and the cut follows about two seconds later, so take the tile that throws you to the half behind him and not into the edge.",
+            "cues": ["cleave", "knockback", "sequence"],
+            "castActionIds": [39233, 39055],
+            "castBar": {
+              "abilityName": "Overwhelming Charge",
+              "alternateAbilityNames": ["Psychokinetic Charge"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He gets ready to cut half of the room.",
+              "do": "End up behind him.",
+              "say": "He hits the whole half that he faces. When arrows are on the floor, they push you first.",
+              "cases": [
+                {
+                  "casts": [39233],
+                  "see": "He gets ready to cut everything in front of him.",
+                  "do": "Get behind him.",
+                  "say": "He hits the whole half of the room that he faces."
+                },
+                {
+                  "casts": [39055],
+                  "see": "Arrows cover the floor and he gets ready to cut.",
+                  "do": "Take an arrow that leads behind him.",
+                  "say": "The arrows push you far, and right after that he hits the whole half that he faces. Don’t let them push you into the edge."
+                }
+              ]
             }
           },
           {
@@ -251,6 +406,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A huge circle at the back, then red lines flash.",
+              "do": "Remember the lines and stay off them.",
+              "say": "First leave the circle. Then the lance flies along the lines in the order they flashed. At the end it flies back to the boss, so go to the sides."
             }
           },
           {
@@ -272,6 +432,11 @@
               "confidence": "high",
               "sourceIds": ["cgwiki", "bossmod"],
               "sticky": true
+            },
+            "glance": {
+              "see": "Four big tiles with arrows cover the floor.",
+              "do": "Take an arrow with room ahead.",
+              "say": "You fly half the length of the room in the direction of your arrow. Don’t end up in the dangerous edge."
             }
           }
         ]
@@ -289,9 +454,10 @@
       {
         "id": "cgwiki",
         "title": "Origenics",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Origenics",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Origenics?oldid=1599546",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599546"
       },
       {
         "id": "icy-veins",
@@ -307,7 +473,7 @@
         "url": "https://game8.co/games/Final-Fantasy-XIV/archives/463316",
         "kind": "article",
         "author": "Game8",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game8-jp",
@@ -315,15 +481,32 @@
         "url": "https://game8.jp/ff14/622005",
         "kind": "article",
         "author": "Game8",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod Origenics modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Dawntrail/Dungeon/D05Origenics",
+        "title": "BossMod: Origenics",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules",
         "kind": "code",
         "author": "BossMod contributors",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Origenics",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/dungeon/origenics.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: Origenics",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/origenics",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

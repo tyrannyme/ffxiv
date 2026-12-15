@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -49,7 +50,7 @@
             "mechanicName": "Foreign Entity Removal",
             "command": "Read spawn order; dodge each plus or donut in turn.",
             "see": "Interferons appear as green pluses or circles around the boss",
-            "detail": "Each node resolves in the order it appeared. A plus fires a cross; a circle is a donut. During later sets, also leave the half hit by Immune Response; Sprint if the next safe spot is far.",
+            "detail": "Each node resolves in the order it appeared. A plus fires a cross; a circle is a donut, and only the spot right at that node is safe. Immune Response comes in between: the name is the same, but it hits either a cone in front of the boss or everything except the front. Sprint if the next safe spot is far.",
             "cues": ["sequence", "donut"],
             "castActionIds": [36382, 36383],
             "trust": {
@@ -57,6 +58,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Green pluses and circles light up one after another.",
+              "do": "Dodge them in that same order.",
+              "say": "Plus: keep off its two lines. Circle: stand right at it, everything else gets hit. The boss adds its own cone in front, or everywhere but the front."
             }
           },
           {
@@ -74,6 +80,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "One mark on the tank, one on somebody else.",
+              "do": "Stack up, away from the tank.",
+              "say": "The two hits come together. Share the one on the other player and leave the tank alone with theirs.",
+              "roles": {
+                "tank": {
+                  "do": "Take your mark away from the others.",
+                  "say": "Yours is a big hit in a circle. Use a cooldown and keep it out of the stack."
+                }
+              }
             }
           }
         ]
@@ -101,7 +118,7 @@
             "mechanicName": "Disassembly",
             "command": "Read the lightning triangle; take the other half.",
             "see": "Amalgam splits and a diagonal lightning triangle draws across the floor",
-            "detail": "The traced triangle marks the half that will be cleaved. On later casts, first dodge it, then use the edge gap between portals and spread for your circle.",
+            "detail": "The traced triangle marks the half that will be cleaved. On later casts, three portals at the edge fire lines at the same moment: stand in the safe half and in the gap between the lines, then spread for your circle.",
             "cues": ["sequence", "spread"],
             "castActionIds": [36323, 39136, 39138, 36334],
             "castBar": {
@@ -113,6 +130,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Lightning slowly draws a triangle over the floor.",
+              "do": "Go to the half it leaves out.",
+              "say": "The whole triangle gets hit. Later three portals fire lines at the same moment, so stand in the gap between them. Then spread."
             }
           },
           {
@@ -120,9 +142,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Ternary Charge",
-            "command": "Watch the first ring, then rotate through each safe band.",
+            "command": "Wait just outside the first circle, then step in.",
             "see": "Three expanding circle and donut rings form around Amalgam",
-            "detail": "The first hit is at or away from the boss, then the remaining rings resolve outward. Move after each hit rather than running through the next band early.",
+            "detail": "The middle hits first, then the ring around it, then the outer ring, two seconds apart. Once the middle has gone off, it stays safe for the other two.",
             "cues": ["sequence", "donut"],
             "castActionIds": [39253, 39254, 39255, 39256],
             "castBar": {
@@ -134,6 +156,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["thonky", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "A circle around it, with two rings outside.",
+              "do": "Wait just outside, then step in.",
+              "say": "The middle goes first, then the rings around it. Once the middle has hit, it stays safe."
             }
           }
         ]
@@ -168,6 +195,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "It leaves, and six generators appear.",
+              "do": "Kill all six generators.",
+              "say": "They fill its Charge gauge. At 100 its next attack kills everyone. Keep dodging the hand and the robot meanwhile."
             }
           },
           {
@@ -185,6 +218,51 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "It holds a glowing sword over one half.",
+              "do": "Go to the other half.",
+              "say": "That whole half gets hit. If a hand floats there, stay out of its line. If a robot does, stand under it, in the safe half.",
+              "cases": [
+                {
+                  "casts": [36768, 36769],
+                  "see": "It holds a glowing sword over one half.",
+                  "do": "Go to the other half.",
+                  "say": "That whole half gets hit. If a hand floats there, stay out of its line. If a robot does, stand under it, in the safe half."
+                },
+                {
+                  "casts": [39247, 39248],
+                  "see": "It casts Reconfigured Partition.",
+                  "do": "Go where the sword was at first.",
+                  "say": "The sword changes sides, and the new side gets hit. If a hand floats there too, stay out of its line."
+                }
+              ]
+            }
+          },
+          {
+            "id": "impact-knockback-then-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Impact",
+            "command": "Stand close to the blue circle, then spread.",
+            "see": "The hand comes down on one side and a blue knockback circle appears",
+            "detail": "The push is 15 yalms, and the edge of the arena hurts. Starting close to the circle, but not in it, gives you the whole floor to land on. Right after that everyone gets a line from the robot, so don't stand behind each other. Knockback immunity works.",
+            "cues": ["knockback", "spread"],
+            "castActionIds": [36794],
+            "castBar": {
+              "abilityName": "Impact",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A blue knockback circle appears on one side.",
+              "do": "Stand just outside it, then spread.",
+              "say": "It throws you 15 yalms, and the edge of the floor hurts. After that, everyone gets a line of their own."
             }
           }
         ]
@@ -207,24 +285,33 @@
         "kind": "article",
         "author": "Thonky",
         "revision": "current page",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Alexandria",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexandria",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexandria?oldid=1599549",
         "kind": "wiki",
-        "revision": "current page",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599549",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Alexandria modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Dawntrail/Dungeon/D06Alexandria",
+        "title": "BossMod: Alexandria",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D06Alexandria",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Alexandria",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/dungeon/alexandria.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -61,6 +62,50 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Everyone drops to 1 HP, and rays cross the floor.",
+              "do": "Get back to full health.",
+              "say": "Doom kills you if you aren’t healed to full. Stand where no ray points. A second set of rays hits other places, so move again after the first.",
+              "roles": {
+                "healer": {
+                  "do": "Heal everyone to full.",
+                  "say": "Doom kills everyone who isn’t at full health. Stay off the spots where the rays point, and move again for the second set."
+                }
+              }
+            }
+          },
+          {
+            "id": "zeromus-extreme-sable-thread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sable Thread",
+            "command": "Stack in one line, both tanks in front",
+            "see": "Zeromus marks one player and casts Sable Thread",
+            "detail": "A wide line hits the marked player's direction six times, and seven times from the second cast on. The players in front take the most, so the tanks stand there.",
+            "cues": ["line-stack"],
+            "castActionIds": [35640],
+            "castBar": {
+              "abilityName": "Sable Thread",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "He aims a line at one player.",
+              "do": "Get in the line, behind the tanks.",
+              "say": "It hits six or seven times in a row and everyone has to share it. Whoever is in front takes the most.",
+              "roles": {
+                "tank": {
+                  "do": "Stand at the very front of the line.",
+                  "say": "It hits six or seven times, and the two in front take the most. Both tanks belong there, with protection up."
+                }
+              }
             }
           },
           {
@@ -70,7 +115,7 @@
             "mechanicName": "Visceral Whirl",
             "command": "Take a triangular safe spot, then read the X marks",
             "see": "Zeromus's claws telegraph perpendicular lines, then three X marks",
-            "detail": "The first claw lines leave two triangles. The X marks immediately fire diagonal crosses, creating a new pair of triangular safe spots.",
+            "detail": "The first claw lines leave two triangles. The X marks appear right after and fire their diagonal crosses about eight seconds later, creating a new pair of triangular safe spots.",
             "cues": ["lane", "sequence"],
             "castActionIds": [35651, 35654],
             "castBar": {
@@ -82,6 +127,125 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "His claws lie over the floor.",
+              "do": "Go to one of the two free corners.",
+              "say": "Right after the claws three X marks appear. Each one hits far along its four arms, so find the next gap before they go off.",
+              "cases": [
+                {
+                  "casts": [35651],
+                  "see": "His claws leave northeast and southwest free.",
+                  "do": "Go northeast or southwest.",
+                  "say": "Right after it three X marks appear. Each one hits far along its four arms, so find the next gap."
+                },
+                {
+                  "casts": [35654],
+                  "see": "His claws leave northwest and southeast free.",
+                  "do": "Go northwest or southeast.",
+                  "say": "Right after it three X marks appear. Each one hits far along its four arms, so find the next gap."
+                }
+              ]
+            }
+          },
+          {
+            "id": "zeromus-extreme-flare-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Flare / Sparking Flare / Branding Flare",
+            "command": "Four players in each tower, then away from the fire and its lines",
+            "see": "Two towers with a stack marker appear",
+            "detail": "Each tower needs a light party. A fire stays in it and shoots lines about seven seconds later. With Sparking Flare everyone spreads in that moment, with Branding Flare everyone stacks in pairs. With both of those, Nox then chases two players, who lead it away from the others.",
+            "cues": ["stack", "sequence"],
+            "castActionIds": [35677, 35678, 35679],
+            "castBar": {
+              "abilityName": "Flare",
+              "alternateAbilityNames": ["Sparking Flare", "Branding Flare"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Two towers appear.",
+              "do": "Four players into each tower.",
+              "say": "Then get out at once. A fire stays behind and shoots long lines. Stand where none of them points.",
+              "cases": [
+                {
+                  "casts": [35677],
+                  "see": "Two towers appear.",
+                  "do": "Four players into each tower.",
+                  "say": "Then get out at once. A fire stays behind and shoots long lines. Stand where none of them points."
+                },
+                {
+                  "casts": [35678],
+                  "see": "He casts Sparking Flare, and two towers appear.",
+                  "do": "Four in each tower, then spread out.",
+                  "say": "The fires shoot long lines at the moment everyone gets a circle. Two players are then chased by Nox and run away from the others."
+                },
+                {
+                  "casts": [35679],
+                  "see": "He casts Branding Flare, and two towers appear.",
+                  "do": "Four in each tower, then go in pairs.",
+                  "say": "The fires shoot long lines at the moment the pairs get hit. Two players are then chased by Nox and run away from the others."
+                }
+              ]
+            }
+          },
+          {
+            "id": "zeromus-extreme-void-bio",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Void Bio",
+            "command": "Slip through the gaps between the poison bubbles",
+            "see": "A row of poison bubbles appears in the north and drifts south",
+            "detail": "Touching a bubble gives a heavy poison that will likely kill you. They are still moving when the next Visceral Whirl comes, so look for a way to its safe corner that has no bubbles on it.",
+            "cues": ["poison"],
+            "castActionIds": [35686],
+            "castBar": {
+              "abilityName": "Void Bio",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A row of poison bubbles drifts south.",
+              "do": "Slip through the gaps between them.",
+              "say": "Touching one will likely kill you. They are still there when he places his claws, so find a safe corner without a bubble on the way."
+            }
+          },
+          {
+            "id": "zeromus-extreme-big-bang",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Big Bang / Big Crunch",
+            "command": "Spread out between the circles on the floor",
+            "see": "Circles on the floor, and everyone gets a circle of their own",
+            "detail": "Two player circles on one person kill, so keep five yalms and more apart and stay off the circles on the floor. The big hit on everyone comes right with it and leaves a damage-over-time effect.",
+            "cues": ["spread", "raidwide"],
+            "castActionIds": [35660, 35661],
+            "castBar": {
+              "abilityName": "Big Bang",
+              "alternateAbilityNames": ["Big Crunch"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Circles on the floor, and one on everyone.",
+              "do": "Spread out, off the floor circles.",
+              "say": "Two player circles on one person kill. A big hit on everyone comes with it, and you keep losing health after."
             }
           },
           {
@@ -91,7 +255,7 @@
             "mechanicName": "Meteor Impact",
             "command": "Take your assigned tether lane; stretch without crossing",
             "see": "Comets tether players in two successive sets",
-            "detail": "Resolve the first set fully stretched and clear of the second set's paths. A crossed or short tether causes the sequence to fail; use the party's agreed meteor order.",
+            "detail": "Resolve the first set fully stretched and clear of the second set's paths. A short tether kills its own player. A tether path or landing spot that touches another meteor wipes the party, so never overlap one just to stretch further; use the party's agreed meteor order.",
             "cues": ["sequence", "proximity"],
             "castActionIds": [35670],
             "castBar": {
@@ -103,6 +267,108 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["aether-pf-strats", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A line ties you to a meteor.",
+              "do": "Stretch it far, and touch no meteor.",
+              "say": "Too short kills only you. Touching another meteor kills everyone. Four players go first, the other four after them."
+            }
+          },
+          {
+            "id": "zeromus-extreme-bonds-and-bomb",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Bonds of Darkness + Acceleration Bomb",
+            "command": "Break your chain, then stand completely still",
+            "see": "During the Visceral Whirl after the meteors, a chain ties you to another player",
+            "detail": "You have about five seconds to break the chain by running apart, each into one of the two safe spots. The bomb goes off as the claws land: anyone who moves or acts then is hit. After the X marks everyone gets a spread circle.",
+            "cues": ["sequence", "spread"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A chain ties you to another player.",
+              "do": "Run apart, then stand still.",
+              "say": "Each of you takes one of the two free corners. A bomb on you goes off as the claws hit, so don’t move or attack then. After the X marks, spread."
+            }
+          },
+          {
+            "id": "zeromus-extreme-dark-beckons",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "The Dark Beckons + Forked Lightning",
+            "command": "Stack without the tanks and the two lightning players",
+            "see": "A stack marker appears as both tanks are marked for Dark Matter",
+            "detail": "Four players share the stack. The two players with Forked Lightning go off at the same moment and must stand alone. Each tank takes three hits of a large circle, so both stay away from everyone and from each other.",
+            "cues": ["stack", "spread", "tankbuster"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A stack mark appears while both tanks are marked.",
+              "do": "Four stack, the others stay away.",
+              "say": "Look at your debuffs. With Forked Lightning you go and stand alone. Everyone else who isn’t a tank shares the stack.",
+              "roles": {
+                "tank": {
+                  "do": "Get away from everyone.",
+                  "say": "You get three heavy hits with a big circle around you. Stay away from the stack and from the other tank."
+                }
+              }
+            }
+          },
+          {
+            "id": "zeromus-extreme-black-hole",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Black Hole + Fractured Eventide",
+            "command": "Start in the north corner on the side he faces; hole in the south corner of that same side",
+            "see": "One player gets a marker above the head, then Zeromus turns to one side",
+            "detail": "The beam starts on the side he faces and sweeps to the other, so the party begins in the north corner on that side. The marked player drops the hole in the south corner of the same side and comes back to the party at once. The hole keeps growing and kills whoever touches it, so follow behind the beam.",
+            "cues": ["sequence", "cleave"],
+            "castActionIds": [35689, 35644, 35645],
+            "castBar": {
+              "abilityName": "Black Hole",
+              "alternateAbilityNames": ["Fractured Eventide"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "One player is marked, and he turns to one side.",
+              "do": "Go north, on the side he faces.",
+              "say": "His beam starts there and sweeps to the other side. The marked player drops the hole in the south corner of that same side. It grows and kills, so move off.",
+              "cases": [
+                {
+                  "casts": [35689],
+                  "see": "One player gets a mark above the head.",
+                  "do": "Marked: south corner, the side he faces.",
+                  "say": "It becomes a black hole that grows and kills. Drop it there at the wall, then run north to the party at once. The other side is where everyone runs to."
+                },
+                {
+                  "casts": [35644],
+                  "see": "He turns and casts Fractured Eventide.",
+                  "do": "Start in the northeast corner.",
+                  "say": "His beam sweeps away from there over the whole room. The black hole goes in the southeast corner and grows, so follow behind the beam."
+                },
+                {
+                  "casts": [35645],
+                  "see": "He turns and casts Fractured Eventide.",
+                  "do": "Start in the northwest corner.",
+                  "say": "His beam sweeps away from there over the whole room. The black hole goes in the southwest corner and grows, so follow behind the beam."
+                }
+              ]
             }
           },
           {
@@ -112,7 +378,7 @@
             "mechanicName": "Flow of the Abyss",
             "command": "Dodge the fissure line, then resolve your marker",
             "see": "A side fissure tethers Zeromus while stack, spread, or pair markers appear",
-            "detail": "The fissure covers a broad line. In your assigned quadrant, take the eight-player stack, partner the enumeration, or drop your spread away from others as marked.",
+            "detail": "The fissure covers a broad line and hits about a second after the markers. Outside of it, take the eight-player stack together, partner the enumeration, or drop your spread away from others and then leave it, because it keeps burning.",
             "cues": ["lane", "sequence"],
             "castActionIds": [36090],
             "castBar": {
@@ -124,6 +390,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A rift is tied to him, and marks appear.",
+              "do": "Stay out of the rift’s path.",
+              "say": "One stack mark: everyone together. Marks for two: with your partner. A circle on everyone: spread, then walk off it, it keeps burning."
             }
           },
           {
@@ -145,6 +416,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Five cones light up around him in a row.",
+              "do": "Step into an early cone once it’s gone.",
+              "say": "They hit fast, one after another. A wide line and circles on the floor come at the same time, so watch those too."
             }
           }
         ]
@@ -161,24 +437,26 @@
       {
         "id": "console-games-wiki",
         "title": "The Abyssal Fracture (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Abyssal_Fracture_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Abyssal_Fracture_%28Extreme%29?oldid=1536655",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1536655"
       },
       {
         "id": "aether-pf-strats",
         "title": "Aether PF Strats: The Abyssal Fracture",
         "url": "https://www.thepfstrat.com/ex/zeromus",
         "kind": "community",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Ex7Zeromus",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Endwalker/Extreme/Ex7Zeromus",
+        "title": "BossMod: The Abyssal Fracture (Extreme)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Extreme/Ex7Zeromus/Ex7Zeromus.cs",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "game-data",
@@ -187,6 +465,23 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Abyssal Fracture (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/zeromus-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "icy-veins-2",
+        "title": "icy-veins.com: The Abyssal Fracture (Extreme)",
+        "url": "https://www.icy-veins.com/ffxiv/the-abyssal-fracture-full-trial-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "search excerpt only"
       }
     ]
   }

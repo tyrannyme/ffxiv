@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -50,11 +51,37 @@
             "see": "Valigarmanda spins in wind or raises its front claws",
             "detail": "Wind makes a donut, while raised claws are a point-blank hit. When its beak opens and gathers energy, use either front corner instead; avoidable hits add Trauma and repeated hits can stun you.",
             "cues": ["donut", "cleave"],
+            "castActionIds": [36159, 36157, 36155],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss circles you, lifts its claws or opens its beak.",
+              "do": "Wind: middle. Claws: away. Beak: corner.",
+              "say": "The floor shows nothing until it’s nearly too late, so watch the boss. Getting hit twice stuns you.",
+              "cases": [
+                {
+                  "casts": [36159],
+                  "see": "The boss circles the platform in a whirl of wind.",
+                  "do": "Go to the middle.",
+                  "say": "Only the middle of the platform is safe. Everything around it gets hit."
+                },
+                {
+                  "casts": [36157],
+                  "see": "The boss holds its front claws over the platform.",
+                  "do": "Get away from the boss.",
+                  "say": "It slams down in front of itself, a good way past its own circle. Go to the far side."
+                },
+                {
+                  "casts": [36155],
+                  "see": "The boss opens its beak and gathers light.",
+                  "do": "Go to a front corner.",
+                  "say": "The breath covers everything except the two corners to the left and right of the boss."
+                }
+              ]
             }
           },
           {
@@ -76,6 +103,60 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The floor is a grid, and some tiles glow.",
+              "do": "Stand on a glowing tile.",
+              "say": "The breath covers everything, and only floating over a glowing tile saves you. Later, pick a tile in the gap that the lightning lines leave."
+            }
+          },
+          {
+            "id": "blighted-bolt-leave-tiles",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Blighted Bolt",
+            "command": "Get off the glowing tiles, away from feathers.",
+            "see": "Feathers lie on the tile grid while Blighted Bolt is cast",
+            "detail": "The opposite of Thunderous Breath: lightning strikes everyone who is floating over a glowing tile. The feathers explode at the same time, so stand on a normal tile that has none near it.",
+            "cues": ["spread"],
+            "castActionIds": [36172, 36174],
+            "castBar": {
+              "abilityName": "Blighted Bolt",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Feathers lie on the floor, and the tiles still glow.",
+              "do": "Get off the glowing tiles.",
+              "say": "This time lightning strikes whoever floats. The feathers explode too, so stand on a plain tile well away from them."
+            }
+          },
+          {
+            "id": "northern-cross-avalanche",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Northern Cross",
+            "command": "Leave the half the arrows point across.",
+            "see": "Blue arrows appear outside the snowy arena",
+            "detail": "An avalanche sweeps the half of the platform that the arrows point across and throws back whoever it hits. The floor itself is marked only at the very end. Later it comes together with the ice lines.",
+            "cues": ["cleave", "knockback"],
+            "castActionIds": [36168, 36169],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Arrows beside the snowy platform point across it.",
+              "do": "Leave the half they point across.",
+              "say": "An avalanche rolls over that half and throws you back. The arrows are your warning, because the floor shows it very late."
             }
           },
           {
@@ -97,6 +178,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A countdown appears over your head.",
+              "do": "Keep moving until it’s gone.",
+              "say": "If you stand still when it ends, you’re frozen solid. Later ice lines come with it, so do your moving in a gap between them."
             }
           },
           {
@@ -105,8 +191,8 @@
             "placement": "support",
             "mechanicName": "Ruinfall",
             "command": "Tanks soak center; then move north.",
-            "see": "Two towers form in center; circles mark the south edge",
-            "detail": "Tanks mitigate and soak the shared center towers. Everyone else avoids them, then moves north before the north-to-south knockback so it cannot land them in the southern circles; knockback immunity also works.",
+            "see": "One tower forms in center; circles mark the south edge",
+            "detail": "Both tanks mitigate and share the one center tower. Everyone else avoids it, then moves north before the north-to-south knockback so it cannot throw them off the south edge or into the circles there; knockback immunity also works.",
             "cues": ["tankbuster", "knockback"],
             "castActionIds": [36187, 36189, 39129],
             "castBar": {
@@ -114,14 +200,30 @@
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "bossmod"]
             },
             "roleNotes": {
-              "tank": "Mitigate and share a center tower; do not leave it for the party.",
-              "healer": "Prepare mitigation and healing for the shared towers and knockback sequence."
+              "tank": "Mitigate and share the center tower with the other tank, then get north for the knockback.",
+              "healer": "Prepare mitigation and healing for the shared tower and knockback sequence."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A tower in the middle, circles along the back edge.",
+              "do": "Stay out of it, then go to the front.",
+              "say": "Right after the tower the boss throws everyone to the back. Start right at the front, or you go over the edge.",
+              "roles": {
+                "tank": {
+                  "do": "Share the tower, then run to the front.",
+                  "say": "It takes both of you. The push to the back comes about two seconds later: get to the front or use Arm’s Length."
+                },
+                "healer": {
+                  "do": "Go to the front, heal the tanks.",
+                  "say": "Both tanks take a big hit in the tower. Right after it everyone is thrown to the back, over the edge if you don’t start at the front."
+                }
+              }
             }
           },
           {
@@ -139,6 +241,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three beacons appear, and the boss’s gauge rises.",
+              "do": "Kill all three beacons.",
+              "say": "At 100 on the gauge everyone dies. Stay lined up with the marked player, and move together into the gaps between the cones."
             }
           },
           {
@@ -160,6 +268,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Red circles land where players stand.",
+              "do": "Keep moving out of the circles.",
+              "say": "Three rounds come quickly, one after another. You’re burning as well for the rest of the fight, so don’t take extra hits."
             }
           }
         ]
@@ -169,9 +282,10 @@
       {
         "id": "cgwiki",
         "title": "Worqor Lar Dor",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Worqor_Lar_Dor",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Worqor_Lar_Dor?oldid=1599640",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599640"
       },
       {
         "id": "icy-veins",
@@ -180,7 +294,7 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2024-07-01",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -188,7 +302,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/worqor-lar-dor",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -201,11 +315,20 @@
       {
         "id": "bossmod",
         "title": "BossMod: Worqor Lar Dor",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Dawntrail/Trial/T01Valigarmanda.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Trial/T01Valigarmanda.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Worqor Lar Dor",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/trial/valigarmanda.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -62,6 +63,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss goes into the water and sucks everything in.",
+              "do": "Dodge the debris, then go to the plant.",
+              "say": "First get out of the cone, then out of the circles and lines. The plant then hits everything except the spot right next to it."
+            }
+          },
+          {
+            "id": "song-of-the-punutiy-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Song of the Punutiy",
+            "command": "Spread out with your marker, then kill the adds",
+            "see": "Four Punutiys appear and each ties itself to one player",
+            "detail": "Two players get a very big circle, one a smaller circle and one a wide cone. Keep the shapes off each other. After they go off, the four can be attacked and should die before you go on with the boss.",
+            "cues": ["spread", "adds"],
+            "castActionIds": [36506],
+            "castBar": {
+              "abilityName": "Song of the Punutiy",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Four Punutiys appear, each tied to one of you.",
+              "do": "Get away from each other.",
+              "say": "Two of you have a very big circle and one has a wide cone. After that, kill all four before you go back to the boss."
             }
           }
         ]
@@ -102,6 +134,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Vines grow out of the ground, with a ring at their feet.",
+              "do": "Stand where no vine is facing.",
+              "say": "The orange ring shows where each vine will strike. Then they grow, can turn and strike much wider, so look again."
             }
           }
         ]
@@ -142,6 +179,58 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "Two lightning pools stay on the floor and shoot cones.",
+              "do": "Wait beside the cones, then step in.",
+              "say": "The second cones go off four seconds later, where the first ones didn't. Keep out of the pools themselves."
+            }
+          },
+          {
+            "id": "blade-wind-sickle-razor-storm",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Blade → Wind Sickle → Razor Storm",
+            "command": "Off the tank, into the ring, then behind the boss",
+            "see": "After Apollyon has eaten the sandworms, the tank gets a big circle",
+            "detail": "Blade now hits everyone within 6 yalms of the tank. A ring follows around that spot and hits everything but its small middle. Then Apollyon jumps to the edge and hits everything in front of it.",
+            "cues": ["tankbuster", "donut", "cleave", "sequence"],
+            "castActionIds": [36356, 36358, 36355],
+            "castBar": {
+              "abilityName": "Blade",
+              "followupAbilityNames": ["Wind Sickle", "Razor Storm"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The tank gets a big circle after the worms are eaten.",
+              "do": "Stay off the tank, then run in.",
+              "say": "Only the small spot where the tank was hit is safe next. Then the boss jumps to the edge: run behind it.",
+              "roles": {
+                "tank": {
+                  "do": "Move away from the others.",
+                  "say": "After the big hit, stay in the small safe spot where it hit you. Then the boss jumps to the edge: run behind it."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [36358],
+                  "see": "A ring closes around the spot where the tank was hit.",
+                  "do": "Run into the middle of the ring.",
+                  "say": "Everything outside that small spot is hit. The boss jumps to the edge right after."
+                },
+                {
+                  "casts": [36355],
+                  "see": "Apollyon jumps to the edge and draws back.",
+                  "do": "Run behind it.",
+                  "say": "It hits the whole arena in front of it."
+                }
+              ]
             }
           },
           {
@@ -163,6 +252,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A tornado wanders around and shoots lines like a star.",
+              "do": "Stand between its lines.",
+              "say": "It shoots three times, with a wide line from the boss and circles on everyone in between. Touching the tornado throws you back."
             }
           }
         ]
@@ -172,9 +266,10 @@
       {
         "id": "cgwiki",
         "title": "Ihuykatumu",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Ihuykatumu",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Ihuykatumu?oldid=1599536",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599536"
       },
       {
         "id": "icy-veins",
@@ -182,14 +277,14 @@
         "url": "https://www.icy-veins.com/ffxiv/ihuykatumu-dungeon-guide",
         "kind": "article",
         "author": "Lyra",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
         "title": "Ihuykatumu - Dungeon Guide",
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/ihuykatumu",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game8",
@@ -197,16 +292,25 @@
         "url": "https://game8.co/games/Final-Fantasy-XIV/archives/463181",
         "kind": "article",
         "author": "Game8",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod Ihuykatumu modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Dawntrail/Dungeon/D01Ihuykatumu",
+        "title": "BossMod: Ihuykatumu",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D01Ihuykatumu",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Ihuykatumu",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/dungeon/ihuykatumu.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

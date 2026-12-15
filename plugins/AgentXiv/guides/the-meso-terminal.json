@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -49,7 +50,7 @@
             "mechanicName": "Sensory Deprivation",
             "command": "Remember the real knockback and safe circles.",
             "see": "Circle AoEs blur and a second knockback marker appears",
-            "detail": "The first knockback marker is real. Blurred timers can conceal which resolves first, but the marker whose timer appears first still sets the order; use the safe spots you memorized.",
+            "detail": "The boss pushes you back and drops four circles, and the corners with the small circles are safe. With Sensory Deprivation a second, fake knockback marker appears and the circles blur: the first knockback marker is the real one, and the marker whose timer appears first still sets the order. Use the safe spots you memorized.",
             "cues": ["knockback", "sequence"],
             "castActionIds": [43797, 43807, 43805, 43806],
             "castBar": {
@@ -61,6 +62,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "It dulls your senses, and the markers blur.",
+              "do": "Trust what you saw before the blur.",
+              "say": "The first knockback marker is the real one, the second is fake. Remember the corners with small circles. The first timer shows what hits first.",
+              "cases": [
+                {
+                  "casts": [43797],
+                  "see": "It dulls your senses, and the markers blur.",
+                  "do": "Trust what you saw before the blur.",
+                  "say": "The first knockback marker is the real one, the second is fake. Remember the corners with small circles. The first timer shows what hits first."
+                },
+                {
+                  "casts": [43807, 43805, 43806],
+                  "see": "A knockback marker, and circles in the corners.",
+                  "do": "Remember the marker and small circles.",
+                  "say": "Get pushed without hitting the wall, then stand by a small circle. If it dulled your senses, the second knockback marker is fake."
+                }
+              ]
             }
           },
           {
@@ -86,6 +106,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "It casts Concentrated Dose on the tank.",
+              "do": "Leave this one to the tank.",
+              "say": "It's a big hit, and it leaves a strong poison that can be cleansed.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Use a cooldown.",
+                  "say": "It's a big hit, and it leaves a strong poison on you until the healer cleanses it."
+                },
+                "healer": {
+                  "do": "Heal the tank, then use Esuna.",
+                  "say": "The hit leaves a strong poison on the tank."
+                }
+              }
             }
           }
         ]
@@ -116,9 +152,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Serial Torture",
-            "command": "Dodge blades, then spikes, then the open half.",
+            "command": "Blades, spikes, blades again, then out or in.",
             "see": "Line blades appear around your cell as spiked balls form",
-            "detail": "The order is first blade wave, spiked-ball circles, second blade wave, then either the point-blank Chopping Block or donut Execution Wheel. Reposition for the next hit before the current one resolves.",
+            "detail": "The order is first blade wave, spiked-ball circles, second blade wave, then either the point-blank Chopping Block or donut Execution Wheel. Chopping Block: go to the edge of your cell. Execution Wheel: stand right at the Headsman. Reposition for the next hit before the current one resolves.",
             "cues": ["sequence", "donut"],
             "castActionIds": [43597, 43586, 43591, 43595, 43596],
             "castBar": {
@@ -130,6 +166,43 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "gamer-escape", "bossmod"]
+            },
+            "glance": {
+              "see": "It casts Serial Torture.",
+              "do": "Blades, spikes, blades, then him.",
+              "say": "Four hits, two seconds apart. Keep out of the blades' lines and from under the balls. Last: Chopping Block, go out. Execution Wheel, go in.",
+              "cases": [
+                {
+                  "casts": [43597],
+                  "see": "It casts Serial Torture.",
+                  "do": "Blades, spikes, blades, then him.",
+                  "say": "Four hits, two seconds apart. Keep out of the blades' lines and from under the balls. Last: Chopping Block, go out. Execution Wheel, go in."
+                },
+                {
+                  "casts": [43586],
+                  "see": "Blades appear at the edge of your cell.",
+                  "do": "Stand in a gap between the blades.",
+                  "say": "Each blade cuts a line through the cell. A second set follows from the other end, so be ready to move."
+                },
+                {
+                  "casts": [43591],
+                  "see": "Three spiked balls hang over your cell.",
+                  "do": "Get away from under the balls.",
+                  "say": "They drop and hit a circle below each of them. The second set of blades comes right after, so be ready to move."
+                },
+                {
+                  "casts": [43595],
+                  "see": "He casts Chopping Block.",
+                  "do": "Go to the edge of your cell.",
+                  "say": "He hits everything close to him. Stay inside the cell though."
+                },
+                {
+                  "casts": [43596],
+                  "see": "He casts Execution Wheel.",
+                  "do": "Stand right next to him.",
+                  "say": "He hits the outer part of the cell. Only the spot close to him is safe."
+                }
+              ]
             }
           },
           {
@@ -156,6 +229,79 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "gamer-escape", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Your Headsman casts something only you get.",
+              "do": "Interrupt or cleanse your own.",
+              "say": "Tank: interrupt Will Breaker. Healer: use Esuna after Death Penalty, because its Doom kills you. Damage dealers get neither.",
+              "roles": {
+                "tank": {
+                  "do": "Interrupt Will Breaker.",
+                  "say": "If it goes through, you take a hit and then more damage from the next one. Relentless Torment follows, so keep a cooldown."
+                },
+                "healer": {
+                  "do": "Use Esuna on yourself right away.",
+                  "say": "Death Penalty puts Doom on you. When the counter runs out, you die."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [44856],
+                  "see": "The tank's Headsman casts Will Breaker.",
+                  "do": "Tank: interrupt it.",
+                  "say": "If it goes through, the tank takes more damage from the next hit. Only the tank gets this one.",
+                  "roles": {
+                    "tank": {
+                      "do": "Interrupt Will Breaker.",
+                      "say": "If it goes through, you take a hit and then more damage from the next one. Relentless Torment follows, so keep a cooldown."
+                    }
+                  }
+                },
+                {
+                  "casts": [43588],
+                  "see": "The healer's Headsman casts Death Penalty.",
+                  "do": "Healer: use Esuna on yourself.",
+                  "say": "It puts Doom on the healer, and that kills when the counter runs out. Only the healer gets this one.",
+                  "roles": {
+                    "healer": {
+                      "do": "Use Esuna on yourself right away.",
+                      "say": "Death Penalty puts Doom on you. When the counter runs out, you die."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "hellmaker-burning-cell",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hellmaker",
+            "command": "DPS: kill the Hellmaker next to your cell.",
+            "see": "The floor of the DPS cells burns and a Hellmaker appears",
+            "detail": "The fire keeps burning you until the Hellmaker is dead. You can hit it from inside your cell. The Headsman goes on with his walls of swords and spiked balls meanwhile.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The floor of the DPS cells burns.",
+              "do": "Damage dealers: kill the Hellmaker.",
+              "say": "You keep burning until it's dead. You can hit it from your cell, and your Headsman keeps attacking meanwhile.",
+              "roles": {
+                "tank": {
+                  "do": "Finish your own fight.",
+                  "say": "This one is for the damage dealers. They burn until their Hellmaker is dead."
+                },
+                "healer": {
+                  "do": "Finish your own fight.",
+                  "say": "This one is for the damage dealers. They burn until their Hellmaker is dead."
+                }
+              }
             }
           }
         ]
@@ -190,6 +336,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "mmogah", "bossmod"]
+            },
+            "glance": {
+              "see": "The arena changes, and ghosts appear.",
+              "do": "Stay out of the ghosts' way.",
+              "say": "Tied to a machine: a line goes through them. Five together: a huge circle. One alone: a small circle. Running: a wide line where they ran."
             }
           },
           {
@@ -207,6 +358,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "mmogah", "bossmod"]
+            },
+            "glance": {
+              "see": "It pulls one arm back. There is no cast bar.",
+              "do": "Go to the side of the other arm.",
+              "say": "The raised arm comes down on its whole half a few seconds later, and nothing on the floor shows it."
+            }
+          },
+          {
+            "id": "impression-knockback-corner",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Impression",
+            "command": "Get pushed to a corner with a single memory.",
+            "see": "A blue knockback circle appears in the center, with memories in the corners",
+            "detail": "The push is 11 yalms from the center, and you can fall off the arena. Stand just outside the center circle, on the side of a corner with one memory instead of five, then step away from that memory before its small circle goes off. Knockback immunity works.",
+            "cues": ["knockback"],
+            "castActionIds": [43818],
+            "castBar": {
+              "abilityName": "Impression",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A blue knockback circle appears in the center.",
+              "do": "Get pushed to a corner with one ghost.",
+              "say": "Corners with five ghosts blow up in a huge circle. After the push, step away from the single ghost. You can fall off the edge."
             }
           }
         ]
@@ -216,9 +399,10 @@
       {
         "id": "cgwiki",
         "title": "The Meso Terminal",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Meso_Terminal",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Meso_Terminal?oldid=1599560",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599560"
       },
       {
         "id": "icy-veins",
@@ -227,7 +411,7 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2025-08-06",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
@@ -247,12 +431,28 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod The Meso Terminal modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Dawntrail/Dungeon/D11MesoTerminal",
+        "title": "BossMod: The Meso Terminal",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D11MesoTerminal",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Meso Terminal",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/dungeon/meso-terminal.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: The Meso Terminal",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-meso-terminal",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

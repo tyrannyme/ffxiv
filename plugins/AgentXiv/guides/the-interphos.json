@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -60,6 +61,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Part of the green grid bends towards the Queen.",
+              "do": "Get out of the bent part.",
+              "say": "It sucks in whoever stands there and kills them. It comes three times in three places, so stay near her and the next safe spot is close."
             }
           },
           {
@@ -81,6 +88,127 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins"]
+            },
+            "glance": {
+              "see": "One of her raised hands glows.",
+              "do": "Go to the other half.",
+              "say": "A second hand hits right after. It can be the same side again, so look at which one glows.",
+              "cases": [
+                {
+                  "casts": [36638],
+                  "see": "A raised hand glows on the left.",
+                  "do": "Go right and stay there.",
+                  "say": "Right as you face her. Both hits land on the left half this time."
+                },
+                {
+                  "casts": [36639],
+                  "see": "A raised hand glows on the left.",
+                  "do": "Right first, then left.",
+                  "say": "As you face her. Stay near the middle, and cross as soon as the first hit has landed."
+                },
+                {
+                  "casts": [36640],
+                  "see": "A raised hand glows on the right.",
+                  "do": "Go left and stay there.",
+                  "say": "Left as you face her. Both hits land on the right half this time."
+                },
+                {
+                  "casts": [36641],
+                  "see": "A raised hand glows on the right.",
+                  "do": "Left first, then right.",
+                  "say": "As you face her. Stay near the middle, and cross as soon as the first hit has landed."
+                }
+              ]
+            }
+          },
+          {
+            "id": "downburst-powerful-gust-knockback",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Downburst",
+            "command": "Get pushed along the floor, never off it.",
+            "see": "Wind builds up in a corner or at one side while the floor is narrow",
+            "detail": "Downburst pushes you 10 yalms away from a corner, so stand on the diagonal that leads away from it. Powerful Gust pushes 20 yalms sideways, so start at the windy end of the top or bottom strip. Knockback immunity works.",
+            "cues": ["knockback"],
+            "castActionIds": [36609, 36611],
+            "castBar": {
+              "abilityName": "Downburst",
+              "alternateAbilityNames": ["Powerful Gust"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Wind builds up at the edge, and the floor is narrow.",
+              "do": "Line up with the floor behind you.",
+              "say": "The push throws you off if there is no floor behind you. Knockback immunity works.",
+              "cases": [
+                {
+                  "casts": [36609],
+                  "see": "Wind builds up in a corner.",
+                  "do": "Stand on the diagonal strip.",
+                  "say": "It pushes you away from that corner. With the strip behind you, you stay on. Knockback immunity works."
+                },
+                {
+                  "casts": [36611],
+                  "see": "Wind builds up at the left or right side.",
+                  "do": "Top or bottom strip, at the windy end.",
+                  "say": "It pushes you sideways almost the whole length of the strip. Start anywhere else and you fly off. Knockback immunity works."
+                }
+              ]
+            }
+          },
+          {
+            "id": "brutal-crown-robots",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Brutal Crown",
+            "command": "Get inside the circle of floating robots.",
+            "see": "Five floating robots gather around one spot",
+            "detail": "Everything outside the small circle between them is hit, and the floor shows it late. From the second half on it overlaps with Aethertithe.",
+            "cues": ["donut"],
+            "castActionIds": [36633],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Floating robots gather around one spot.",
+              "do": "Get in between the robots.",
+              "say": "Everything is hit but the small circle they make, and the floor shows it late. Follow the robots, not the floor."
+            }
+          },
+          {
+            "id": "gravity-fall-on-platform",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Gravitational Anomaly",
+            "command": "Be above a platform before you fall.",
+            "see": "The floor splits into two small platforms and you float",
+            "detail": "After the first castle wall the floating ends. You float again later, and fall a second time after the third wall. Between the two platforms there is nothing to land on, and the outer edge kills you even while you float.",
+            "cues": ["sequence"],
+            "castActionIds": [36607],
+            "castBar": {
+              "abilityName": "Virtual Shift",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The floor splits in two and you start to float.",
+              "do": "Be over a platform when you fall.",
+              "say": "You fall after the first castle wall, and again after the third. There is no floor between the two platforms, and the outer edge kills you even in the air."
             }
           },
           {
@@ -89,8 +217,8 @@
             "placement": "support",
             "mechanicName": "Castellation",
             "command": "Align with a wall gap at your current height.",
-            "see": "Two castle walls with high and low openings approach",
-            "detail": "Use a high opening while floating and a low opening while grounded. Gravity changes before the second wall, so check your height again or be pushed off the platform.",
+            "see": "A castle wall with high and low openings approaches, three times",
+            "detail": "Use a high opening while floating and a low opening while grounded. You float for the first wall, stand for the second and float again for the third, so check your height each time or be pushed off the platform.",
             "cues": ["lane", "sequence"],
             "castActionIds": [36613],
             "castBar": {
@@ -102,6 +230,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A castle wall with holes comes at you.",
+              "do": "Line up with a hole at your height.",
+              "say": "Floating means a high hole, standing means a low one. It comes three times and your height changes in between. The wall pushes you off."
             }
           },
           {
@@ -113,7 +247,7 @@
             "see": "DPS receive Flare arrows, then all players receive red triangles",
             "detail": "Take the four Flares to separate edges, return to pair for Abandonment while dodging circles, then stop for Authority's Hold. During the final gaze, face away from the marked healers; sustained raid damage needs mitigation and healing throughout.",
             "cues": ["proximity", "sequence"],
-            "castActionIds": [36619, 36626],
+            "castActionIds": [36619, 39531],
             "castBar": {
               "abilityName": "Absolute Authority",
               "sourceIds": ["thonky", "icy-veins"]
@@ -123,6 +257,43 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins"]
+            },
+            "glance": {
+              "see": "The DPS get flare markers.",
+              "do": "Flares out, pair up, stop, look away.",
+              "say": "Flares go far from everyone. Red triangle: stand with someone. Then stop moving before your countdown ends, and look away from the healers.",
+              "roles": {
+                "healer": {
+                  "do": "Pair up, stop, look away.",
+                  "say": "The hits on everyone don’t stop, so keep healing. Stand still before your countdown ends, and look away from the other healer."
+                }
+              }
+            }
+          },
+          {
+            "id": "divide-and-conquer-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Divide and Conquer",
+            "command": "Spread out. No two players in one line.",
+            "see": "Lines shoot from the Queen at one player after another",
+            "detail": "Eight lines come one by one, then everyone gets one at the same moment. Where lines overlap, players take more than one.",
+            "cues": ["spread", "lane"],
+            "castActionIds": [36636],
+            "castBar": {
+              "abilityName": "Divide and Conquer",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Lines shoot from her at one player after another.",
+              "do": "Spread out around her.",
+              "say": "After eight of them, everyone gets a line at the same moment. Stand so that nobody is in front of you or behind you."
             }
           },
           {
@@ -145,6 +316,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "icy-veins"]
+            },
+            "glance": {
+              "see": "She casts Dynastic Diadem.",
+              "do": "Run right in front of her.",
+              "say": "Everything is hit but a small circle in front of her. Five hits on everyone come after it, with cones to step out of."
             }
           }
         ]
@@ -166,7 +342,7 @@
         "kind": "article",
         "author": "Thonky",
         "revision": "current page",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -176,6 +352,32 @@
         "author": "Lyra",
         "revision": "2024-07-01",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "The Interphos",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Interphos?oldid=1439339",
+        "kind": "wiki",
+        "revision": "oldid 1439339",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Interphos",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Trial/T03QueenEternal.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Interphos",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/trial/queen-eternal.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

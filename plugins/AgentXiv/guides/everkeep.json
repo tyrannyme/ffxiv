@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -84,7 +85,7 @@
             "mechanicName": "Vollok → Sync",
             "command": "Copy the outer sword pattern into your grid.",
             "see": "Sword tiles light up on an outer platform, then your platform glows",
-            "detail": "The outer platform's marked squares resolve on the matching squares of the central grid. Find the empty quadrant before the hits land; repeated Sync casts require a new safe quadrant.",
+            "detail": "The outer platform's marked squares resolve on the matching squares of the central grid. Find the empty squares before the hits land; repeated Sync casts require a new safe spot. The very first Vollok puts its swords on the central grid itself, so there is nothing to copy.",
             "cues": ["sequence"],
             "castActionIds": [37719, 37721],
             "trust": {
@@ -92,6 +93,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Glowing swords stand on squares of a platform outside.",
+              "do": "Find the same squares on your floor.",
+              "say": "With Sync they hit the same squares where you stand. The first time there’s nothing to copy, because the swords stand on your own floor.",
+              "cases": [
+                {
+                  "casts": [37719],
+                  "see": "Glowing swords land on squares.",
+                  "do": "Note which squares are free.",
+                  "say": "Swords on your own floor hit right there. Swords on a platform outside hit the same squares of your floor when Sync comes."
+                },
+                {
+                  "casts": [37721],
+                  "see": "Your floor and a platform outside light up.",
+                  "do": "Stand on a square with no sword there.",
+                  "say": "Every sword outside hits the same square on your floor. Sync comes twice, so look for the next platform right after."
+                }
+              ]
             }
           },
           {
@@ -113,6 +133,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Swords draw lines along the edges and close in.",
+              "do": "Get out of the middle, then back in.",
+              "say": "The lines shrink to the middle and spread out again. While they spread he hits one half and then the other, so cross over after the first hit.",
+              "cases": [
+                {
+                  "casts": [37710],
+                  "see": "Swords draw lines along the edges and close in.",
+                  "do": "Leave the middle before they meet.",
+                  "say": "When they spread out again, go back in. Don’t step over the edge of the floor, it makes you bleed."
+                },
+                {
+                  "casts": [37713],
+                  "see": "He marks one half of the floor.",
+                  "do": "Dodge the first half, then cross over.",
+                  "say": "The other half gets hit about two seconds later. The sword lines can be spreading out at the same time."
+                }
+              ]
             }
           },
           {
@@ -124,12 +163,31 @@
             "see": "Zoraal Ja's glowing blades float inside or outside his hitbox",
             "detail": "Blades inside his hitbox mean a point-blank circle: move out. Blades floating outside mean a donut: stand in his targeting ring. The blade position—not the cast bar—is the fast cue.",
             "cues": ["donut"],
-            "castActionIds": [37731],
+            "castActionIds": [37731, 37734, 37735],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Glowing blades float around him.",
+              "do": "Blades in: get out. Blades out: go in.",
+              "say": "Blades inside his circle hit close to him. Blades outside it hit everything else. The cast bar doesn’t tell you which, the blades do.",
+              "cases": [
+                {
+                  "casts": [37734],
+                  "see": "The glowing blades float outside his circle.",
+                  "do": "Get right under him.",
+                  "say": "Everything outside his circle gets hit."
+                },
+                {
+                  "casts": [37735],
+                  "see": "The glowing blades float inside his circle.",
+                  "do": "Get out of his circle.",
+                  "say": "The hit covers everything close to him."
+                }
+              ]
             }
           },
           {
@@ -151,6 +209,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The outer floor is marked while he casts.",
+              "do": "Get into the small square in the middle.",
+              "say": "The marked floor disappears and you fall with it. It’s also a big hit on everyone."
+            }
+          },
+          {
+            "id": "forged-track-follow-lines",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Gateway → Forged Track",
+            "command": "Follow the blue lines; leave those rows.",
+            "see": "Blue lines join the platforms, and swords outside show line attacks",
+            "detail": "Do not judge by where the swords point. Each one goes along the blue line at the end of its row and comes out on the row of your platform where that line ends. Later two platforms fire at once, and the other two follow.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [37727, 37729],
+            "castBar": {
+              "abilityName": "Forged Track",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Swords outside get ready, blue lines join the platforms.",
+              "do": "Follow the lines, leave those rows.",
+              "say": "Each sword comes out where the blue line from its row ends on your floor, wherever the sword points. Later it’s two platforms at once, then the other two."
             }
           },
           {
@@ -172,6 +262,51 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "One of you gets a line marker.",
+              "do": "Line up with them and stay.",
+              "say": "It hits four times, and everyone in the line shares it. Don’t leave after the first."
+            }
+          },
+          {
+            "id": "half-full-raised-blade",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Half Full",
+            "command": "Leave the half under the raised blade.",
+            "see": "Zoraal Ja raises one glowing blade",
+            "detail": "He hits the whole half of the arena under that blade, and the floor is marked only at the very end. It also comes with the last Sync on the small platform, so find squares that are free on the safe half.",
+            "cues": ["cleave"],
+            "castActionIds": [37736, 37737],
+            "castBar": {
+              "abilityName": "Half Full",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He raises one glowing blade.",
+              "do": "Go to the side without the blade.",
+              "say": "He hits the whole half under it, and the floor shows it very late.",
+              "cases": [
+                {
+                  "casts": [37736],
+                  "see": "He raises the glowing blade in his right hand.",
+                  "do": "Go to his left side.",
+                  "say": "Facing him, that’s on your right. The whole other half gets hit, and the floor shows it very late."
+                },
+                {
+                  "casts": [37737],
+                  "see": "He raises the glowing blade in his left hand.",
+                  "do": "Go to his right side.",
+                  "say": "Facing him, that’s on your left. The whole other half gets hit, and the floor shows it very late."
+                }
+              ]
             }
           },
           {
@@ -181,7 +316,7 @@
             "mechanicName": "Half Circuit",
             "command": "Solve in or out, then take the safe half and spread.",
             "see": "A floating blade and a raised blade telegraph an in/out plus half-arena hit",
-            "detail": "Use the floating blade as for Smiting Circuit, while avoiding the half under the raised blade. Circle markers follow immediately after: separate before they resolve.",
+            "detail": "Use the floating blade as for Smiting Circuit, while avoiding the half under the raised blade. Circle markers come after the first of the two: separate before they resolve.",
             "cues": ["donut", "spread"],
             "castActionIds": [37739, 37740],
             "castBar": {
@@ -193,6 +328,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Blades float around him, and he holds one up.",
+              "do": "In or out, and away from the blade up.",
+              "say": "Floating blades inside his circle: out. Outside: in. The raised blade hits the half it’s over. After the first one, spread out.",
+              "cases": [
+                {
+                  "casts": [37739],
+                  "see": "Blades float, and he raises the one in his right hand.",
+                  "do": "In or out, and on his left.",
+                  "say": "Blades inside his circle: get out. Outside: go in. Facing him, his left is on your right."
+                },
+                {
+                  "casts": [37740],
+                  "see": "Blades float, and he raises the one in his left hand.",
+                  "do": "In or out, and on his right.",
+                  "say": "Blades inside his circle: get out. Outside: go in. Facing him, his right is on your left."
+                }
+              ]
             }
           }
         ]
@@ -214,7 +368,7 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2024-07-01",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -222,16 +376,33 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/everkeep",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: Everkeep",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Dawntrail/Trial/T03Everkeep",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Trial/T02Everkeep.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Everkeep",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Everkeep?oldid=1599545",
+        "kind": "wiki",
+        "revision": "oldid 1599545",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Everkeep",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/trial/zoraal-ja.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

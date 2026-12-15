@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -62,6 +63,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A countdown appears over everyone's head.",
+              "do": "Turn away from everyone.",
+              "say": "At zero you shoot the same cone as the boss, straight ahead of you. Keep facing the edge until it's gone."
             }
           },
           {
@@ -69,11 +75,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Bubble Bomb → Rolling Current",
-            "command": "Take the gap after the bubbles shift west.",
-            "see": "A current arrives from the east and moves the bubble grid",
-            "detail": "Pick an empty spot based on the bubbles' destination, not their starting positions; the shifted bubbles explode in point-blank circles.",
+            "command": "See where the current comes from; take the new gap.",
+            "see": "A current arrives from the east or the west and moves the bubble grid",
+            "detail": "Every bubble moves one column away from the side the current comes from. Pick an empty spot based on the bubbles' destination, not their starting positions; the shifted bubbles explode in point-blank circles.",
             "cues": ["sequence", "spread"],
-            "castActionIds": [36735, 36737, 38185, 36738],
+            "castActionIds": [36735, 36736, 36737, 38185, 36738],
             "castBar": {
               "abilityName": "Bubble Bomb",
               "followupAbilityNames": ["Rolling Current"],
@@ -84,6 +90,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "Big bubbles hang in rows, and a current comes in.",
+              "do": "Go where a gap will be.",
+              "say": "The current moves every bubble over by one row, and then they all burst.",
+              "cases": [
+                {
+                  "casts": [36736],
+                  "see": "The current comes in from the west.",
+                  "do": "Take the gap that moves east.",
+                  "say": "Every bubble moves one row to the east and bursts there. The gaps you see now move along with them."
+                },
+                {
+                  "casts": [36737],
+                  "see": "The current comes in from the east.",
+                  "do": "Take the gap that moves west.",
+                  "say": "Every bubble moves one row to the west and bursts there. The gaps you see now move along with them."
+                }
+              ]
             }
           }
         ]
@@ -123,6 +148,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss aims a laser at a blue mirror on the wall.",
+              "do": "Find the orb it hits and get far away.",
+              "say": "The laser turns at every mirror and ends at one yellow orb. That orb blows up most of the arena, so stand on the opposite side."
             }
           },
           {
@@ -145,6 +175,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "Orange arrows light up some of the squares.",
+              "do": "Stand where no arrow points.",
+              "say": "Each one hits its own square and the whole row and column. Later everyone gets a circle right after it, so spread out then."
             }
           }
         ]
@@ -172,7 +207,7 @@
             "mechanicName": "Skullcrush / Ringing Blows",
             "command": "Set up close to be knocked into the next safe half.",
             "see": "A blue knockback circle appears before a spread or glowing fists",
-            "detail": "Do not stand in the circle. Aim the long knockback diagonally inward, then spread after Skullcrush or cross into the first cleave's safe half during Ringing Blows. Falling from the arena is lethal.",
+            "detail": "Do not stand in the circle. Stand right outside it so that the long knockback sends you diagonally toward a back corner. After Skullcrush, spread. During Ringing Blows, land on the side of the fist that glows second, then cross after the first cleave. Falling from the arena is lethal.",
             "cues": ["knockback", "sequence"],
             "castActionIds": [36675, 36676, 36677, 36694, 36695, 36666, 36667],
             "castBar": {
@@ -185,6 +220,52 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A blue circle appears on the floor in front of the boss.",
+              "do": "Stand just outside the blue circle.",
+              "say": "It throws you far back, so aim for a back corner, or you fall. Don't stand in the circle itself.",
+              "cases": [
+                {
+                  "casts": [36675, 36676, 36677],
+                  "see": "A blue circle, and everyone gets a marker.",
+                  "do": "Stand just outside, aim for a corner.",
+                  "say": "It throws you far back, and you can fall. Spread out as soon as you land."
+                },
+                {
+                  "casts": [36694, 36695, 36666, 36667],
+                  "see": "A blue circle, and the boss's fists light up in turn.",
+                  "do": "Aim for the second fist's corner.",
+                  "say": "It throws you far back. The first fist's side is hit right after, so land on the other side and then cross over."
+                }
+              ]
+            }
+          },
+          {
+            "id": "maulskull-deep-thunder",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Deep Thunder",
+            "command": "Everyone stay in the tower until the last hit",
+            "see": "A tower with a stack marker appears on the floor",
+            "detail": "The whole party shares the damage. It hits three times the first time and five times later, so nobody should leave early.",
+            "cues": ["stack"],
+            "castActionIds": [36687],
+            "castBar": {
+              "abilityName": "Deep Thunder",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A tower appears on the floor.",
+              "do": "Everyone stand in it until it ends.",
+              "say": "You share the hits. There are three the first time and five later."
             }
           },
           {
@@ -206,6 +287,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "One of the boss's fists lights up, then the other.",
+              "do": "Start at the fist that glows second.",
+              "say": "The first fist's half is hit first. About two seconds later it's the other half, so cross over right after the first hit."
             }
           },
           {
@@ -215,7 +301,7 @@
             "mechanicName": "Colossal Impact",
             "command": "Get knocked toward the opposite corner, then stack or spread.",
             "see": "A blue circle spawns by a corner with a stack or spread marker",
-            "detail": "Stand close enough to the circle to land safely in the opposite corner. Stay together for Building Heat; separate after the later Destructive Heat version.",
+            "detail": "Stand close to the edge of the circle, but not in it, to land safely in the opposite corner. Stay together for Building Heat; separate for Destructive Heat. Either one can come first.",
             "cues": ["knockback", "stack"],
             "castActionIds": [36704, 36705, 36706, 36707, 36709, 36710],
             "castBar": {
@@ -227,6 +313,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game8", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A blue circle appears near one corner.",
+              "do": "Let it push you to the far corner.",
+              "say": "Stand just outside the circle, between it and the opposite corner. After you land, stack for one marker and spread out if everyone has one."
             }
           }
         ]
@@ -244,9 +336,10 @@
       {
         "id": "cgwiki",
         "title": "The Skydeep Cenote",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Skydeep_Cenote",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Skydeep_Cenote?oldid=1599541",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599541"
       },
       {
         "id": "thonky",
@@ -254,7 +347,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-skydeep-cenote",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game8",
@@ -262,16 +355,32 @@
         "url": "https://game8.co/games/Final-Fantasy-XIV/archives/464232",
         "kind": "article",
         "author": "Game8",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod The Skydeep Cenote modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Dawntrail/Dungeon/D03SkydeepCenote",
+        "title": "BossMod: The Skydeep Cenote",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D03SkydeepCenote",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Skydeep Cenote",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/dungeon/skydeep-cenote.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: The Skydeep Cenote",
+        "url": "https://nowff14.blogspot.com/2024/08/FF14-The-Skydeep-Cenote.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

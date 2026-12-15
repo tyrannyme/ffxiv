@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -61,6 +62,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "icy-veins", "wiki"]
+            },
+            "glance": {
+              "see": "Wide cones cover the floor, with gaps between them.",
+              "do": "Stand in the middle of the biggest gap.",
+              "say": "The cones grow just before they hit and close the small gaps. Stay away from the spikes at the edge, they make you bleed."
             }
           },
           {
@@ -83,6 +89,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "icy-veins", "wiki"]
+            },
+            "glance": {
+              "see": "Cacti land, most with a flower and two without.",
+              "do": "Get pushed toward a plain cactus.",
+              "say": "The push comes from the center. Then every cactus explodes, the ones with a flower almost twice as wide. Stand clear of the small one's circle."
+            }
+          },
+          {
+            "id": "barreltender-prickly-left-right",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Prickly Left / Prickly Right",
+            "command": "Go right across from the marked half",
+            "see": "A marker covers half of the room, on the side in the cast's name",
+            "detail": "The marker grows before it hits and covers everything except a narrow cone on the other side. Prickly Left leaves the middle of the right side safe, Prickly Right the middle of the left side. Just outside the marker isn't enough.",
+            "cues": ["cleave"],
+            "castActionIds": [39154, 39155],
+            "castBar": {
+              "abilityName": "Prickly Left",
+              "sourceIds": ["game-data", "icy-veins", "wiki"],
+              "alternateAbilityNames": ["Prickly Right"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "icy-veins", "wiki"]
+            },
+            "glance": {
+              "see": "A marker covers one half of the room.",
+              "do": "Stand at the middle of the other side.",
+              "say": "The marker grows before it hits. Only a narrow wedge straight across from it stays safe, so standing just outside isn't enough."
             }
           }
         ]
@@ -108,9 +146,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Carniflagration",
-            "command": "Clear grey bombs, then dodge the matching pipe",
+            "command": "Find a spot clear of grey bombs and the pipes",
             "see": "Repeated sets show two grey bombs and one yellow arrow",
-            "detail": "Grey bombs explode where they land. A yellow bomb enters a circle or square well and fires from wall holes of that same shape; each set appears before the prior one resolves.",
+            "detail": "Grey bombs explode where they land, in a big circle. A yellow bomb enters a circle or square well and fires from wall holes of that same shape. Both go off at the same moment, and each set appears before the prior one resolves. The third set also puts a circle on everyone, so spread.",
             "cues": ["sequence", "lane"],
             "castActionIds": [36547],
             "castBar": {
@@ -122,6 +160,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "icy-veins", "wiki", "game8"]
+            },
+            "glance": {
+              "see": "Two grey arrows and a yellow one, three times over.",
+              "do": "Find the spot that both miss.",
+              "say": "Grey ones explode where they land. The yellow one shoots out of wall holes with the same shape as its well. Both at once. Spread for the third set."
             }
           }
         ]
@@ -149,7 +192,7 @@
             "mechanicName": "Greatest Labyrinth",
             "command": "Trace arrows backward from the blue O",
             "see": "A tiled maze appears with green arrows, purple Xs, and one blue O",
-            "detail": "Reach the blue O before Greatest Curse expires. The X corners inflict a heavy damage-over-time effect; once cleansed, you can return to the middle.",
+            "detail": "Reach the blue O before Greatest Curse expires, or it kills you. The X corners inflict a heavy damage-over-time effect. Once cleansed, stay put until the maze is gone.",
             "cues": ["sequence"],
             "castActionIds": [36745],
             "castBar": {
@@ -161,6 +204,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "icy-veins", "wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Arrows cover the floor, with one blue circle.",
+              "do": "Ride the arrows to the blue circle.",
+              "say": "You die if the curse runs out first. Trace the arrows back from the blue circle to find the one to step on. Once there, wait until the maze is gone."
             }
           },
           {
@@ -168,7 +217,7 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Bouncy Council",
-            "command": "Read every clone; take the empty safe corner",
+            "command": "Read every clone; find the spot nothing reaches",
             "see": "Clones show either directional arrows or spinning arrows",
             "detail": "Directional arrows signal line attacks through both directions; spinning arrows signal point-blank blasts. Later patterns combine both, so solve all clones before moving.",
             "cues": ["lane", "sequence"],
@@ -177,6 +226,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "wiki", "game8"]
+            },
+            "glance": {
+              "see": "Copies of the boss appear with arrows over them.",
+              "do": "Find the spot that none of them hit.",
+              "say": "Straight arrows: a line both ways. Spinning arrows: a big circle around that copy. Look at all of them before you move."
+            }
+          },
+          {
+            "id": "greatest-serpent-greatest-flood",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Greatest Flood",
+            "command": "Stand close to the wave's corner, clear of puddles",
+            "see": "A knockback marker appears in one corner, with puddles left on the floor",
+            "detail": "The push comes out of that corner, and the spikes at the edge make you bleed. Choose a line from the corner that doesn't end in a puddle. Knockback immunity works.",
+            "cues": ["knockback"],
+            "castActionIds": [36742],
+            "castBar": {
+              "abilityName": "Greatest Flood",
+              "sourceIds": ["game-data", "icy-veins", "wiki"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "icy-veins", "wiki"]
+            },
+            "glance": {
+              "see": "A knockback marker appears in one corner.",
+              "do": "Stand close to that corner.",
+              "say": "It throws you across the room, and the edge makes you bleed. Pick a line that doesn't end in a puddle. Arm's Length or Surecast stops it."
             }
           }
         ]
@@ -199,14 +279,15 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2024-11-13",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "wiki",
-        "title": "Tender Valley — Final Fantasy XIV Online Wiki",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Tender_Valley",
+        "title": "Tender Valley",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Tender_Valley?oldid=1490264",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1490264"
       },
       {
         "id": "game8",
@@ -215,7 +296,16 @@
         "kind": "article",
         "author": "Game8 Walkthrough Team",
         "revision": "2024-08-08",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Tender Valley",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D07TenderValley",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

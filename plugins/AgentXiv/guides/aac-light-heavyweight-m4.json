@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,7 +50,7 @@
             "mechanicName": "Sidewise Spark",
             "command": "Move to the side without lightning.",
             "see": "Lightning gathers in one of Wicked Thunder's arms",
-            "detail": "The charged side is cleaved. Shadows' Sabbath clones repeat the same tell, so watch each clone's arm and take its safe half before the next one appears.",
+            "detail": "The charged side is cleaved. Shadows' Sabbath clones repeat the same tell. Later four clones appear one after another and she strikes last herself: take the safe halves in the order they appeared, not the newest first.",
             "cues": ["cleave", "sequence"],
             "castActionIds": [37564, 37565, 37566, 37567],
             "castBar": {
@@ -61,6 +62,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "skycoach", "clutchpoints", "game-data"]
+            },
+            "glance": {
+              "see": "Lightning gathers on one of her sides.",
+              "do": "Go to the side without lightning.",
+              "say": "She hits that whole half. When four clones appear in a row, they strike in that order and she comes last, so don’t run for the newest one.",
+              "cases": [
+                {
+                  "casts": [37564, 37566],
+                  "see": "Lightning gathers on her right side.",
+                  "do": "Go to her left side.",
+                  "say": "Left and right are hers, not yours. Behind her they’re the same."
+                },
+                {
+                  "casts": [37565, 37567],
+                  "see": "Lightning gathers on her left side.",
+                  "do": "Go to her right side.",
+                  "say": "Left and right are hers, not yours. Behind her they’re the same."
+                }
+              ]
             }
           },
           {
@@ -70,8 +90,8 @@
             "mechanicName": "Stampeding Thunder",
             "command": "Move into the one intact outer column.",
             "see": "Wicked Thunder brings out her giant cannon at the arena edge",
-            "detail": "The cannon destroys three of the four arena columns after five raidwide hits. Use the untouched far-left or far-right column; do not step onto the destroyed floor.",
-            "cues": ["raidwide", "sequence"],
+            "detail": "The cannon hits three of the four arena columns several times and then destroys them. Use the untouched far-left or far-right column; whoever still stands on the other three falls.",
+            "cues": ["lane", "sequence"],
             "castActionIds": [36150],
             "castBar": {
               "abilityName": "Stampeding Thunder",
@@ -82,6 +102,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "skycoach", "clutchpoints", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She takes out a giant cannon at the edge.",
+              "do": "Stand on the outer strip she spares.",
+              "say": "The other three quarters of the floor get hit again and again and then break away. If you’re still on them, you fall."
             }
           },
           {
@@ -104,6 +130,52 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "skycoach", "clutchpoints", "game-data"]
+            },
+            "glance": {
+              "see": "Orange lights up in front of the cannon, or blue behind it.",
+              "do": "Remember the order, front or back.",
+              "say": "Orange hits in front of her, blue hits behind her. The shots come later in the order you saw, so only move when the side changes."
+            }
+          },
+          {
+            "id": "wicked-bolt-soulpress-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wicked Bolt / Soaring Soulpress",
+            "command": "Stack on the marked player.",
+            "see": "One player gets a stack marker",
+            "detail": "Everyone shares the damage. Wicked Bolt hits five times in a row, so stay together until the last one; Soaring Soulpress hits once, when she lands on the marked player.",
+            "cues": ["stack"],
+            "castActionIds": [37570, 37568],
+            "castBar": {
+              "abilityName": "Wicked Bolt",
+              "alternateAbilityNames": ["Soaring Soulpress"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One of you gets a stack marker.",
+              "do": "Stand together on the marker.",
+              "say": "Everyone shares the damage, so each missing person makes it hurt more.",
+              "cases": [
+                {
+                  "casts": [37570],
+                  "see": "A stack marker while she casts Wicked Bolt.",
+                  "do": "Stand together until it ends.",
+                  "say": "It hits five times. Don’t walk away after the first."
+                },
+                {
+                  "casts": [37568],
+                  "see": "A stack marker while she casts Soaring Soulpress.",
+                  "do": "Stand together on the marker.",
+                  "say": "She jumps on the marked player, and everyone shares the hit."
+                }
+              ]
             }
           },
           {
@@ -111,9 +183,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Bewitching Flight",
-            "command": "Use the gaps, then keep moving from the lines.",
+            "command": "Use the gaps, then go where a line has burst.",
             "see": "Wicked Thunder's wings fire lasers across the arena",
-            "detail": "First avoid the shown line AoEs. Their lightning trails then expand in sequence, often alongside player-targeted circles, so move through cleared gaps rather than returning to a line.",
+            "detail": "First avoid the shown line AoEs. Their lightning trails then burst one after another, wide enough to fill the gaps beside them, often alongside player-targeted circles. A trail that has burst is gone, so move to its place, unless the trail beside it is the one glowing.",
             "cues": ["lane", "sequence"],
             "castActionIds": [37560],
             "castBar": {
@@ -125,6 +197,75 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "skycoach", "clutchpoints", "game-data"]
+            },
+            "glance": {
+              "see": "Thin lines of lightning run from her wings.",
+              "do": "Stand in a gap, then where one burst.",
+              "say": "The lines left on the floor burst one by one and fill the gaps beside them. Where one has burst is the place to go, unless the line beside it glows."
+            }
+          },
+          {
+            "id": "thunderstorm-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Thunderstorm",
+            "command": "Spread out, no circles touching.",
+            "see": "Every player gets a circle",
+            "detail": "It comes after Fivefold Blast. Each player is hit by their own circle, and it makes the next lightning hit much stronger, so two circles on one player kill.",
+            "cues": ["spread"],
+            "castActionIds": [37573],
+            "castBar": {
+              "abilityName": "Thunderstorm",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Everyone gets a circle, right after the cannon shots.",
+              "do": "Spread out.",
+              "say": "Two circles on one player kill, because the first makes the second much stronger. Keep yours off everyone else."
+            }
+          },
+          {
+            "id": "wicked-hypercannon-final-burn",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wicked Hypercannon",
+            "command": "Finish her; heal through ten hits each time.",
+            "see": "Only one strip of floor is left and she fires along all of it",
+            "detail": "The last part of the fight. The beam covers the whole strip and its ten hits are shared by everyone alive. She repeats it until she or the party is dead, with circles under players in between.",
+            "cues": ["line-stack", "raidwide"],
+            "castActionIds": [37553, 37554],
+            "castBar": {
+              "abilityName": "Wicked Hypercannon",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She fires along the last strip of floor.",
+              "do": "Give it everything and finish her.",
+              "say": "Ten hits, shared by everyone alive. She does it again and again until she’s dead or you are. Step out of the circles in between.",
+              "roles": {
+                "healer": {
+                  "do": "Heal up through all ten hits.",
+                  "say": "The beam covers the whole strip, and she repeats it until she’s dead. Everyone alive shares it, so keep them up."
+                },
+                "tank": {
+                  "do": "Use your shields for the party.",
+                  "say": "The beam covers the whole strip and hits ten times, again and again, until she’s dead."
+                }
+              }
             }
           }
         ]
@@ -137,7 +278,7 @@
         "url": "https://www.icy-veins.com/ffxiv/aac-light-heavyweight-m4-normal-raid-guide",
         "kind": "article",
         "author": "Lyra",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "skycoach",
@@ -162,6 +303,32 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "AAC Light-heavyweight M4",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M4?oldid=1583410",
+        "kind": "wiki",
+        "revision": "oldid 1583410",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: AAC Light-heavyweight M4",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Raid/RM04NWickedThunder.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: AAC Light-heavyweight M4",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/raid/r4n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

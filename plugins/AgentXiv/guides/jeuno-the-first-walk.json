@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -49,7 +50,7 @@
             "mechanicName": "Asuran Fists",
             "command": "Fill the center tower before its repeated hits.",
             "see": "Prishe casts Asuran Fists and a center tower appears",
-            "detail": "This tower repeatedly hits the players inside, with a stronger final hit. Stack and mitigate together; leaving it short-handed creates avoidable alliance damage.",
+            "detail": "This tower hits the players inside eight times. Stack and mitigate together; leaving it short-handed creates avoidable alliance damage.",
             "cues": ["stack"],
             "castActionIds": [40956],
             "castBar": {
@@ -61,6 +62,131 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "A big tower appears in the middle of the arena.",
+              "do": "Everyone into the middle tower.",
+              "say": "It hits the people inside eight times. The more of you stand in it, the less it hurts. Heal through it."
+            }
+          },
+          {
+            "id": "prishe-knuckle-sandwich",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Knuckle Sandwich",
+            "command": "Stay outside the right ring, then step in.",
+            "see": "Prishe ties a line to a spot with three colored rings and winds up",
+            "detail": "She winds up once, twice or three times, with a \"Wait for it\" each time. That number says which ring blows up: the small, middle or big one. Right after, everything outside of that ring gets hit, so stand just outside and step in.",
+            "cues": ["donut", "sequence"],
+            "castActionIds": [40936, 40937, 40938],
+            "castBar": {
+              "abilityName": "Knuckle Sandwich",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Three rings on the floor, and Prishe winds up.",
+              "do": "Out of the ring, then straight in.",
+              "say": "Count her wind-ups: one is the small ring, two the middle, three the big one. The inside gets hit first, then everything outside.",
+              "cases": [
+                {
+                  "casts": [40936],
+                  "see": "She winds up once: the small ring.",
+                  "do": "Out of the small ring, then in.",
+                  "say": "The small ring blows up first, then everything outside of it. Stand right at its edge and step in."
+                },
+                {
+                  "casts": [40937],
+                  "see": "She winds up twice: the middle ring.",
+                  "do": "Out of the middle ring, then in.",
+                  "say": "Everything up to the middle ring blows up first, then everything outside of it. Stand right at its edge and step in."
+                },
+                {
+                  "casts": [40938],
+                  "see": "She winds up three times: the big ring.",
+                  "do": "Out of the big ring, then in.",
+                  "say": "Everything up to the big ring blows up first, then everything outside of it. Stand right at its edge and step in."
+                }
+              ]
+            }
+          },
+          {
+            "id": "prishe-holy",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Holy",
+            "command": "Keep your circle off everyone else.",
+            "see": "Some players get a circle",
+            "detail": "Each circle makes the next light hit much stronger, so two of them on one player kill.",
+            "cues": ["spread"],
+            "castActionIds": [40962, 40963],
+            "castBar": {
+              "abilityName": "Holy",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Some players get a circle.",
+              "do": "Keep your circle off everyone else.",
+              "say": "Two circles on one player kill, because the first makes the second much stronger."
+            }
+          },
+          {
+            "id": "prishe-auroral-uppercut",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Auroral Uppercut",
+            "command": "Get thrown onto a spot without spikes.",
+            "see": "Spikes cover the floor, and three lines show how far you will fly",
+            "detail": "She winds up once, twice or three times, and that number picks the short, middle or long line. Stand so that this line ends on floor without spikes: the middle area, or one of the two corner areas. A wrong spot means spikes or a fall off the arena.",
+            "cues": ["knockback"],
+            "castActionIds": [40950, 40951, 40952],
+            "castBar": {
+              "abilityName": "Auroral Uppercut",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three lines show where you can land.",
+              "do": "Aim for a spot without spikes.",
+              "say": "Count her wind-ups: one is the short line, two the middle, three the long one. A wrong spot means spikes, or a fall off the edge.",
+              "cases": [
+                {
+                  "casts": [40950],
+                  "see": "She winds up once: the short line counts.",
+                  "do": "Land in the middle, off the spikes.",
+                  "say": "It throws you only a short way. Stand so that the short line ends in the middle area without spikes."
+                },
+                {
+                  "casts": [40951],
+                  "see": "She winds up twice: the middle line counts.",
+                  "do": "Aim the middle line at a corner.",
+                  "say": "The two corner areas without spikes are where you want to land. Too far throws you off the edge."
+                },
+                {
+                  "casts": [40952],
+                  "see": "She winds up three times: the long line counts.",
+                  "do": "Aim the long line at a corner.",
+                  "say": "The two corner areas without spikes are where you want to land. Stay near Prishe, or you fly off the edge."
+                }
+              ]
             }
           }
         ]
@@ -88,7 +214,7 @@
             "mechanicName": "Hurricane Wing",
             "command": "Rotate with the large tornadoes; dodge rings second.",
             "see": "Hurricane Wing begins and large tornadoes cross the arena",
-            "detail": "The large tornadoes kill players they catch. Keep moving with their rotation, then use the available space to handle the advancing ring AoEs; healers should prepare for the repeated raid damage.",
+            "detail": "The large tornadoes hurt players they catch and leave Windburn. Keep moving with their rotation, then use the available space to handle the advancing ring AoEs; healers should prepare for the repeated raid damage.",
             "cues": ["sequence", "raidwide"],
             "castActionIds": [40817],
             "castBar": {
@@ -100,6 +226,84 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "destructoid", "bossmod"]
+            },
+            "glance": {
+              "see": "Many hits on everyone, then tornadoes appear.",
+              "do": "Keep away from the big tornadoes.",
+              "say": "They circle around the arena, so move along with them. Touching one hurts and keeps hurting. Then watch the rings."
+            }
+          },
+          {
+            "id": "fafnir-offensive-posture",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Offensive Posture",
+            "command": "Look what glows: tail, mouth or claws.",
+            "see": "Fafnir gets ready and its tail, mouth or claws glow",
+            "detail": "Tail: only the front is safe. Mouth: fire runs around the outside, so stay under it. Claws: it lands with a huge circle, so run to the edge. When claws follow the fire, leave through the spot where the fire started, because it goes out there first.",
+            "cues": ["sequence", "cleave", "donut"],
+            "castActionIds": [40811, 40814, 40816],
+            "castBar": {
+              "abilityName": "Offensive Posture",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Fafnir's tail, mouth or claws glow.",
+              "do": "Tail: front. Mouth: under. Claws: out.",
+              "say": "The glow tells you what gets hit. After the fire breath, leave where the fire started, since it goes out there first.",
+              "cases": [
+                {
+                  "casts": [40811],
+                  "see": "Fafnir raises a glowing tail.",
+                  "do": "Run in front of its head.",
+                  "say": "Everything but its front gets hit, the sides too."
+                },
+                {
+                  "casts": [40814],
+                  "see": "Fafnir takes off and its mouth glows.",
+                  "do": "Get under Fafnir.",
+                  "say": "It breathes fire all around the outside, and the fire stays. Remember where it starts, because it goes out there first."
+                },
+                {
+                  "casts": [40816],
+                  "see": "Fafnir takes off and its claws glow.",
+                  "do": "Run to the edge.",
+                  "say": "It lands with a huge blast around it. If there is still fire, leave where the fire started. It goes out there first."
+                }
+              ]
+            }
+          },
+          {
+            "id": "fafnir-baleful-breath",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Baleful Breath",
+            "command": "Stay in one line with the marked player for all hits.",
+            "see": "A line marker points from Fafnir at one player",
+            "detail": "The breath comes four times in a row and the whole alliance shares it. Stay in the line until the last hit is through.",
+            "cues": ["line-stack"],
+            "castActionIds": [39922],
+            "castBar": {
+              "abilityName": "Baleful Breath",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A line points from Fafnir at one player.",
+              "do": "Everyone into the line, and stay.",
+              "say": "It hits four times in a row, and you share the damage. Don't leave after the first hit."
             }
           }
         ]
@@ -139,6 +343,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "destructoid", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "HM starts a long cast, and a shield protects him.",
+              "do": "Break the Ark Shield.",
+              "say": "If Mijin Gakure goes off, everyone dies. As soon as the shield is gone, somebody has to interrupt the cast.",
+              "roles": {
+                "tank": {
+                  "do": "Kill the shield, then Interject HM.",
+                  "say": "If Mijin Gakure goes off, everyone dies. You can only interrupt it once the Ark Shield is gone."
+                },
+                "ranged": {
+                  "do": "Kill the shield, then Head Graze HM.",
+                  "say": "If Mijin Gakure goes off, everyone dies. You can only interrupt it once the Ark Shield is gone."
+                }
+              }
             }
           },
           {
@@ -160,6 +380,164 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "destructoid", "bossmod"]
+            },
+            "glance": {
+              "see": "Ark Angel TT casts Meteor.",
+              "do": "Tanks and ranged: interrupt it.",
+              "say": "If it goes off, it hits the whole alliance very hard. It comes back several times in this fight.",
+              "roles": {
+                "tank": {
+                  "do": "Interject Meteor.",
+                  "say": "Use Interject before the cast ends. Don't wait for somebody else to do it."
+                },
+                "ranged": {
+                  "do": "Head Graze Meteor.",
+                  "say": "Use Head Graze before the cast ends. Don't wait for somebody else to do it."
+                }
+              }
+            }
+          },
+          {
+            "id": "ark-angels-decisive-battle",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "The Decisive Battle",
+            "command": "Attack only the boss your line goes to.",
+            "see": "A line ties you to one of the three bosses",
+            "detail": "Each alliance gets its own boss and does no damage to the other two. This ends when Ark Angel HM and EV arrive.",
+            "castActionIds": [41057, 41058, 41059],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A line ties you to one of the bosses.",
+              "do": "Attack only that boss.",
+              "say": "You do no damage at all to the other two. The color of your buff shows it as well. It ends when HM and EV arrive."
+            }
+          },
+          {
+            "id": "ark-angels-dragonfall",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dragonfall",
+            "command": "Stack on your own alliance's healer.",
+            "see": "Ark Angel GK ties a line to one healer of each alliance",
+            "detail": "GK jumps on the three healers one after the other. A hit leaves you open to the next one, so each alliance shares only its own and the groups stay apart.",
+            "cues": ["stack"],
+            "castActionIds": [41086],
+            "castBar": {
+              "abilityName": "Dragonfall",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Three healers get a marker to share.",
+              "do": "Stack on your alliance's healer.",
+              "say": "The boss jumps on each of them in turn. Take only one hit. The second one can kill you, so keep the three groups apart.",
+              "roles": {
+                "healer": {
+                  "do": "Marked? Keep your group to yourself.",
+                  "say": "Your alliance stacks on you. Stay clear of the other two groups, because taking two hits can kill."
+                }
+              }
+            }
+          },
+          {
+            "id": "ark-angels-guillotine",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Guillotine",
+            "command": "Get behind Ark Angel TT and stay there.",
+            "see": "Ark Angel TT casts Guillotine and a wide area grows in front of him",
+            "detail": "It covers his front and both sides, and hits four times in a row. Stay behind him until the last hit.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [41063],
+            "castBar": {
+              "abilityName": "Guillotine",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Ark Angel TT casts Guillotine.",
+              "do": "Get behind him and stay there.",
+              "say": "It hits his front and both sides four times in a row. Wait for the last hit before you go back."
+            }
+          },
+          {
+            "id": "ark-angels-utsusemi",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Utsusemi",
+            "command": "Clone tied to you? Run from it.",
+            "see": "Ark Angel HM makes four clones and each ties a line to a player",
+            "detail": "A clone that reaches you hits hard enough to kill. Keep running until it disappears.",
+            "cues": ["adds"],
+            "castActionIds": [41088],
+            "castBar": {
+              "abilityName": "Utsusemi",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A clone of HM has a line to you and chases you.",
+              "do": "Run away from your clone.",
+              "say": "If it catches you, you are most likely dead. Keep running until it is gone."
+            }
+          },
+          {
+            "id": "ark-angels-critical-reaver",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Critical Reaver",
+            "command": "Interrupt Critical Reaver at once.",
+            "see": "Ark Angel HM jumps to the middle, hits everyone four times, then casts Critical Reaver",
+            "detail": "The four hits come without a cast. The cast of ten seconds after that ends the fight for everyone unless a tank or a physical ranged player interrupts it.",
+            "cues": ["raidwide"],
+            "castActionIds": [41275],
+            "castBar": {
+              "abilityName": "Critical Reaver",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "HM hits everyone four times, then starts to cast.",
+              "do": "Tanks and ranged: interrupt HM.",
+              "say": "You have ten seconds. If the cast goes through, everyone dies.",
+              "roles": {
+                "tank": {
+                  "do": "Interject HM.",
+                  "say": "You have ten seconds. If the cast goes through, everyone dies."
+                },
+                "ranged": {
+                  "do": "Head Graze HM.",
+                  "say": "You have ten seconds. If the cast goes through, everyone dies."
+                }
+              }
             }
           }
         ]
@@ -187,7 +565,7 @@
             "mechanicName": "Damning Strikes",
             "command": "Fill every Damning Strikes tower with eight players.",
             "see": "Three towers appear during Damning Strikes",
-            "detail": "Each tower needs eight players. Split the alliance instead of piling into one: an unsoaked tower causes a raidwide that applies a damaging bleed, which can collapse an already stressed alliance.",
+            "detail": "Each tower needs eight players. Split the alliance instead of piling into one: an unsoaked tower causes a raidwide that applies a damaging bleed, which can collapse an already stressed alliance. They go off one after the other, and whoever was in one can't take another.",
             "cues": ["stack", "raidwide"],
             "castActionIds": [40791, 41054],
             "castBar": {
@@ -199,6 +577,182 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three towers appear.",
+              "do": "Eight people into each tower.",
+              "say": "One alliance for each is easiest, and nobody goes into a second one. An empty tower makes everyone bleed."
+            }
+          },
+          {
+            "id": "shadow-lord-giga-slash",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Giga Slash",
+            "command": "Opposite the first sword, then cross over.",
+            "see": "Two sword marks appear beside the Shadow Lord, one after the other",
+            "detail": "Each cut takes far more than half of the room, and two seconds lie between them. Stay close to him so that you can cross quickly. His shadow copies use the same attack later.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [40766, 40767],
+            "castBar": {
+              "abilityName": "Giga Slash",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two sword marks appear beside him.",
+              "do": "Opposite the first one, then cross.",
+              "say": "He cuts in the order of the marks, two seconds apart. Stay close to him, so it's only a few steps to the other side.",
+              "cases": [
+                {
+                  "casts": [40766],
+                  "see": "The first sword mark is at his left.",
+                  "do": "Stand at his right, then go left.",
+                  "say": "That is his own right and left, not yours. Two seconds lie between the cuts, so stay close to him."
+                },
+                {
+                  "casts": [40767],
+                  "see": "The first sword mark is at his right.",
+                  "do": "Stand at his left, then go right.",
+                  "say": "That is his own left and right, not yours. Two seconds lie between the cuts, so stay close to him."
+                }
+              ]
+            }
+          },
+          {
+            "id": "shadow-lord-implosion",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Implosion",
+            "command": "Go to the side of the smaller orb, then back off.",
+            "see": "An orb in each hand of the Shadow Lord, and one of them grows",
+            "detail": "The side of the big orb gets hit all the way to the wall. The side of the small one is hit only close to him.",
+            "cues": ["cleave"],
+            "castActionIds": [40772, 40773],
+            "castBar": {
+              "abilityName": "Implosion",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "An orb in each hand, and one of them grows.",
+              "do": "Go to the small orb's side, not close.",
+              "say": "The big orb blows up that whole half of the room. The small one only hits close to him, so take a few steps back."
+            }
+          },
+          {
+            "id": "shadow-lord-dark-nebula",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dark Nebula",
+            "command": "Let the push carry you to the next platform.",
+            "see": "A purple line appears at the edge while the arena is four platforms",
+            "detail": "It pushes you to the side of the line that you stand on. Stand right at it on the inner side, so that you land on the next platform. The second time four of these follow each other around the arena.",
+            "cues": ["knockback"],
+            "castActionIds": [40784],
+            "castBar": {
+              "abilityName": "Dark Nebula",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A purple line appears at the edge of the arena.",
+              "do": "Stand on the inner side of the line.",
+              "say": "It pushes you to the side that you stand on. From the inner side you land on the next platform. Later there are four pushes, one after the other."
+            }
+          },
+          {
+            "id": "shadow-lord-tera-slash",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Nightfall / Tera Slash",
+            "command": "Use shields and heal up before the countdown ends.",
+            "see": "The Shadow Lord puts on armor, then a countdown for Tera Slash starts",
+            "detail": "A very big hit on the whole alliance, with no cast bar. Shields and everything that lowers damage belong into the last seconds.",
+            "cues": ["raidwide"],
+            "castActionIds": [41144],
+            "castBar": {
+              "abilityName": "Nightfall",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He puts on armor, and a countdown starts.",
+              "do": "Heal up and save your shields for it.",
+              "say": "Tera Slash hits everyone very hard when the countdown ends. It has no cast bar, so watch the message."
+            }
+          },
+          {
+            "id": "shadow-lord-giga-slash-nightfall",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Giga Slash: Nightfall",
+            "command": "Remember three sword marks, then dodge in order.",
+            "see": "Three sword marks appear around the Shadow Lord, one after the other",
+            "detail": "The first two cuts are like Giga Slash. The third hits his front or his back, so finish on the other end. Two seconds lie between the cuts; stay close to him.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [42020, 42021, 42022, 42023],
+            "castBar": {
+              "abilityName": "Giga Slash: Nightfall",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Three sword marks appear, one after the other.",
+              "do": "Dodge them in that order.",
+              "say": "Stay close to him and remember all three. The first two are his left and right, the last one is his front or back.",
+              "cases": [
+                {
+                  "casts": [42020],
+                  "see": "Marks: his left, his right, then his front.",
+                  "do": "His right, his left, then behind him.",
+                  "say": "Stay close to him. There are two seconds between the cuts. The sides are his own, not yours."
+                },
+                {
+                  "casts": [42021],
+                  "see": "Marks: his left, his right, then his back.",
+                  "do": "His right, his left, then in front.",
+                  "say": "Stay close to him. There are two seconds between the cuts. The sides are his own, not yours."
+                },
+                {
+                  "casts": [42022],
+                  "see": "Marks: his right, his left, then his front.",
+                  "do": "His left, his right, then behind him.",
+                  "say": "Stay close to him. There are two seconds between the cuts. The sides are his own, not yours."
+                },
+                {
+                  "casts": [42023],
+                  "see": "Marks: his right, his left, then his back.",
+                  "do": "His left, his right, then in front.",
+                  "say": "Stay close to him. There are two seconds between the cuts. The sides are his own, not yours."
+                }
+              ]
             }
           }
         ]
@@ -223,11 +777,50 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod Dawntrail alliance modules: Jeuno: The First Walk",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Dawntrail/Alliance",
+        "title": "BossMod: Jeuno: The First Walk",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Alliance",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Jeuno: The First Walk",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Jeuno:_The_First_Walk?oldid=1570411",
+        "kind": "wiki",
+        "revision": "oldid 1570411",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Jeuno: The First Walk",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/alliance/jeuno-first-walk.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: Jeuno: The First Walk",
+        "url": "https://game8.jp/ff14/653251",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thenerdstash",
+        "title": "thenerdstash.com: Jeuno: The First Walk",
+        "url": "https://thenerdstash.com/jeuno-the-first-walk-raid-guide-for-ffxiv-7-1/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thebackdash",
+        "title": "thebackdash.com: Jeuno: The First Walk",
+        "url": "https://thebackdash.com/gaming/final-fantasy-xiv-jeuno-the-first-walk-alliance-raid-guide/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

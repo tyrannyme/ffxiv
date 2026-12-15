@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -43,6 +44,32 @@
         },
         "cards": [
           {
+            "id": "do-the-hustle",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Do the Hustle",
+            "command": "Go to the half without the rainbow tiles.",
+            "see": "A wall of rainbow tiles appears on one side of the boss",
+            "detail": "One cut through the whole half of the room on the side of the rainbow tiles and his raised hand. The floor shows nothing.",
+            "cues": ["cleave"],
+            "castActionIds": [42697, 42698],
+            "castBar": {
+              "abilityName": "Do the Hustle",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Rainbow tiles on one side of the boss, hand raised.",
+              "do": "Go to the other side.",
+              "say": "He cuts the whole half of the room on the side of the raised hand. The floor shows nothing."
+            }
+          },
+          {
             "id": "disco-infernal-spotlights",
             "type": "lead",
             "placement": "lead",
@@ -56,6 +83,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Moving spotlights appear and you get a timer.",
+              "do": "Be in a spotlight when your timer ends.",
+              "say": "If you miss it, you take a lot of damage and can’t move for a moment. Everyone has two timers, so find a new spotlight for the second one."
             }
           },
           {
@@ -77,6 +109,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "icy-veins", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Rainbow tiles on one side, and a 2 or a 4 in the name.",
+              "do": "Stay away, count, then cross.",
+              "say": "He cuts the tile side two or four times, then the other side once. Stay near the middle, and cross right after the last of the two or four."
             }
           },
           {
@@ -93,6 +130,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Half of the floor tiles glow like a checkerboard.",
+              "do": "Stand on a dark tile and keep changing.",
+              "say": "The glowing tiles swap again and again. In the middle of it, one player gets a circle that all of you share, so meet on a dark tile."
+            }
+          },
+          {
+            "id": "ride-the-waves",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ride the Waves",
+            "command": "Stand in the column without an arrow.",
+            "see": "Arrows appear on the north row of tiles, with one tile left empty",
+            "detail": "A wave of dangerous tiles rolls from north to south, and only the empty column is safe. A second wave with another empty column follows, with a small gap between the two to change columns. A snap Twist comes on top of it.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [42743],
+            "castBar": {
+              "abilityName": "Ride the Waves",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Arrows on the north row, with one tile left empty.",
+              "do": "Stand in line with the empty tile.",
+              "say": "The waves roll south over all the other columns. The second wave has a different gap, so change columns right after the first one."
             }
           },
           {
@@ -109,6 +177,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Eight frogs raise a left or a right hand, one by one.",
+              "do": "Go away from each frog’s raised hand.",
+              "say": "Dancing Green cuts the half on that side, eight times, from the first frog to the last. If you dodge them all, Let’s Pose! doesn’t hurt you."
+            }
+          },
+          {
+            "id": "frogtourage-moonburn",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Frogtourage / Moonburn",
+            "command": "Watch where the frogs slide; stay out of that area.",
+            "see": "Two frogs appear and slide backward around a part of the floor",
+            "detail": "Each frog draws the edge of a wide strip that blows up later. Later it overlaps with the spotlights and Twists, so only use a spotlight outside the strips. With Eighth Beats everybody gets a circle: spread out in the safe part.",
+            "cues": ["lane", "spread"],
+            "castActionIds": [42756],
+            "castBar": {
+              "abilityName": "Frogtourage",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two frogs slide around a part of the floor.",
+              "do": "Stay out of what they circle.",
+              "say": "Those wide strips blow up later. Spread out in the safe part when you get a circle, and pick a spotlight that is in it."
             }
           }
         ]
@@ -130,7 +229,7 @@
         "url": "https://eorzeantavern.com/m5n-dancing-green/",
         "kind": "article",
         "revision": "Accessed 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -139,6 +238,39 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "AAC Cruiserweight M1",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Cruiserweight_M1?oldid=1583411",
+        "kind": "wiki",
+        "revision": "oldid 1583411",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: AAC Cruiserweight M1",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Raid/RM05NDancingGreen.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: AAC Cruiserweight M1",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/raid/r5n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: AAC Cruiserweight M1",
+        "url": "https://game8.jp/ff14/668344",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

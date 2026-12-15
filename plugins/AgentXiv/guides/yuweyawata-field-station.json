@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -49,7 +50,7 @@
             "mechanicName": "Raw Electrope",
             "command": "Kill the fullest Electrope first.",
             "see": "Raw Electropes rise with filling progress bars",
-            "detail": "Dodge the circle telegraphs while burning each add before its Electrify finishes. Two simultaneous completes can wipe the party.",
+            "detail": "Dodge the circle telegraphs while burning each add before its Electrify finishes. A finished Electrify hits the whole arena.",
             "cues": ["adds", "raidwide"],
             "castActionIds": [40634],
             "trust": {
@@ -57,6 +58,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "Crystals rise from the ground, one after another.",
+              "do": "Kill the crystal with the fullest bar.",
+              "say": "A full bar means a hit on the whole room that you can't dodge. Stay out of the circles on the floor meanwhile."
+            }
+          },
+          {
+            "id": "lindblum-caber-toss",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Caber Toss",
+            "command": "Get far from where the arrow points.",
+            "see": "Gore electrifies a pillar, then an arrow points to a spot in the room",
+            "detail": "The pillar lands on that spot and blows up far more than half of the room, and the floor only shows it in the last two seconds. Dodge the lines, but be on the far side when the cast ends.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [40624],
+            "castBar": {
+              "abilityName": "Caber Toss",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "An arrow points from a pillar to a spot.",
+              "do": "Get far away from that spot.",
+              "say": "The pillar lands there and blows up most of the room. The floor only shows it at the very end. Dodge the lines until then."
             }
           }
         ]
@@ -83,7 +115,7 @@
             "placement": "lead",
             "mechanicName": "Lost Hope → Necrohazard",
             "command": "Steer through a path and reach the wall.",
-            "see": "A spinning hand appears and three paths open to the edge",
+            "see": "A spinning hand appears and three or four paths open to the edge",
             "detail": "Your movement follows the hand's current direction. Use short taps to enter a clear path, avoid the dark floor, and get all the way to the wall before the central proximity hit.",
             "cues": ["proximity", "sequence"],
             "castActionIds": [40645, 40646],
@@ -97,6 +129,34 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "game8", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A hand spins above you and paths open to the wall.",
+              "do": "Follow a path all the way to the wall.",
+              "say": "You only walk where the hand points, so press in short taps. The blast from the middle is deadly up close."
+            }
+          },
+          {
+            "id": "kanilokka-dark-ii-soul-douse",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dark II + Soul Douse",
+            "command": "Dodge the first cones, then stack where they were.",
+            "see": "Cones cover every other slice of the room and one player gets a stack marker",
+            "detail": "The second set of cones fills the gaps about two seconds after the first. Wait in a gap, then move together into a slice that just went off, with the marked player.",
+            "cues": ["cleave", "stack", "sequence"],
+            "castActionIds": [40651],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Cones on the floor, and one player to share with.",
+              "do": "Stack up in a cone that just went off.",
+              "say": "The first cones go off, then new ones hit the gaps. Move over together, because the marked player needs everyone."
             }
           }
         ]
@@ -136,6 +196,65 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "game8", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A huge marker under the boss, with a hole in the floor.",
+              "do": "Go to the far side, then run the ring.",
+              "say": "The blast gets weaker far away. Then circles chase you around the ring. Run ahead of them, and don't fall into the hole."
+            }
+          },
+          {
+            "id": "lunipyati-raging-claw",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Raging Claw",
+            "command": "Get behind the boss and stay there.",
+            "see": "Lunipyati turns to a random player and casts Raging Claw",
+            "detail": "It hits the whole half in front of it six times in a row, and the floor only shows it late. Later in the fight, circles on players and then a shared circle follow, so spread out first and stack up after.",
+            "cues": ["cleave"],
+            "castActionIds": [40612],
+            "castBar": {
+              "abilityName": "Raging Claw",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The boss turns to somebody and casts.",
+              "do": "Get behind it and stay there.",
+              "say": "It hits everything in front of it six times. In the ring, spread out right after, then stack up for the shared circle."
+            }
+          },
+          {
+            "id": "lunipyati-crater-carve",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Crater Carve",
+            "command": "Go to the outer edge. The middle breaks away.",
+            "see": "Cracks glow in a circle in the middle of the room",
+            "detail": "The middle turns into a hole for the rest of the fight, and falling in kills you. Only a narrow ring at the edge stays.",
+            "cues": ["push"],
+            "castActionIds": [40604],
+            "castBar": {
+              "abilityName": "Crater Carve",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Cracks glow in the middle of the room.",
+              "do": "Run to the outer edge.",
+              "say": "The middle turns into a hole and stays one. Whoever falls in is dead. From now on only the ring at the edge is floor."
             }
           }
         ]
@@ -145,31 +264,49 @@
       {
         "id": "cgwiki",
         "title": "Yuweyawata Field Station",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Yuweyawata_Field_Station",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Yuweyawata_Field_Station?oldid=1599911",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599911"
       },
       {
         "id": "game8",
         "title": "Yuweyawata Field Station guide",
         "url": "https://game8.jp/ff14/641319",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "nowff14",
         "title": "Yuweyawata Field Station guide",
         "url": "https://nowff14.blogspot.com/2024/11/FF14-Yuweyawata-Field-Station.html",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Yuweyawata Field Station modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Dawntrail/Dungeon/D09Yuweyawata",
+        "title": "BossMod: Yuweyawata Field Station",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D09Yuweyawata",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Yuweyawata Field Station",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/dungeon/yuweyawata.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: Yuweyawata Field Station",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/yuweyawata-field-station",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
