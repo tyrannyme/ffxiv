@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -94,36 +95,88 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Program Alpha",
-            "command": "Spread first; then stack clear of the boss AoE.",
+            "command": "Leave the circles; then stack on the marker.",
             "see": "Ground circles appear under players, then a stack marker",
-            "detail": "Do not overlap the first circles. During the stack, keep clear of Omega-M's large point-blank Efficient Bladework; later shielded casts add Beyond Strength's donut, so stack near the center before running from the follow-up AoE.",
+            "detail": "Step out of the floor circles, but don't go far. During the stack, keep clear of Omega-M's large point-blank Efficient Bladework; with the shield he uses Beyond Strength's donut instead, so stack right next to him and then run from the follow-up AoE.",
             "cues": ["spread", "stack"],
-            "castActionIds": [13064],
+            "castActionIds": [13064, 13066, 13082],
             "castBar": {
               "abilityName": "Program Alpha",
-              "sourceIds": ["cgwiki", "game-data"]
+              "followupAbilityNames": ["Spotlight"],
+              "sourceIds": ["bossmod", "cactbot"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape", "game-data"]
+            },
+            "glance": {
+              "see": "Circles appear under players, then a stack marker.",
+              "do": "Leave the circles, then stack.",
+              "say": "Don’t run far from the circles, because right after them one player gets a stack marker and everyone should share that hit.",
+              "cases": [
+                {
+                  "casts": [13064],
+                  "see": "Omega-M casts Program Alpha.",
+                  "do": "Step out of the circles that appear.",
+                  "say": "Don’t run far, because right after them one player gets a stack marker and everyone should share that hit."
+                },
+                {
+                  "casts": [13066],
+                  "see": "One player gets a stack marker.",
+                  "do": "Stack on the marked player.",
+                  "say": "If Omega-M has his shield, do it right next to him, the rest of the floor is hit. If not, stay out of the circle around him."
+                },
+                {
+                  "casts": [13082],
+                  "see": "A stack marker, while she readies her blades.",
+                  "do": "Stack inside her safe lane.",
+                  "say": "Let the fire circles go off apart from each other first, then come together. Stay in the lane, because her blades hit both sides of it."
+                }
+              ]
             }
           },
           {
             "id": "reconfiguration-range",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Reconfiguration",
+            "mechanicName": "Subject Simulation",
             "command": "New F: get close. New M: run away.",
             "see": "Omega changes form or reforms from the divided fluid",
-            "detail": "Omega-F's Discharger knocks the raid away, so start close enough not to be thrown off the circular platform. Omega-M instead follows with a point-blank Efficient Bladework; leave his landing area. When both reform, stage near F but outside M's circle.",
+            "detail": "Omega-F's Discharger knocks everyone 15 yalms away from her, so start right next to her with plenty of platform behind you. Omega-M instead follows with a point-blank Efficient Bladework of 10 yalms that isn't marked on the floor. When both reform, stage near F but outside M's circle.",
             "cues": ["knockback", "sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape"]
+            },
+            "castActionIds": [13041, 13044],
+            "castBar": {
+              "abilityName": "Subject Simulation F",
+              "alternateAbilityNames": ["Subject Simulation M"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Omega melts and comes back in the other form.",
+              "do": "Woman: get close. Man: get far away.",
+              "say": "She throws you 15 yalms, and nothing stops you from falling off. He hits a big circle around himself that nobody sees coming.",
+              "cases": [
+                {
+                  "casts": [13041],
+                  "see": "Omega-M melts. Omega-F will come out.",
+                  "do": "Stand right next to her.",
+                  "say": "She throws everyone 15 yalms away from her. There is no wall, so have most of the platform behind you or you fall off."
+                },
+                {
+                  "casts": [13044],
+                  "see": "Omega-F melts. Omega-M will come out.",
+                  "do": "Get far away from him.",
+                  "say": "When he is back, he hits everything within 10 yalms, and nothing on the floor shows it."
+                }
+              ]
             }
           },
           {
@@ -133,9 +186,9 @@
             "mechanicName": "Optimized Fire III + Blizzard III",
             "command": "Spread your circles outside the cross lanes.",
             "see": "Four players gain circles as a cross-shaped line AoE forms",
-            "detail": "Fire III circles and Blizzard III's two crossing lines resolve together. Pick an open quadrant without another marked player. After Synthetic Blades, do the same spread inside the narrow center lane left by the side cleaves.",
+            "detail": "Fire III circles and Blizzard III's two crossing lines resolve together. Pick an open quadrant without another marked player. After Synthetic Blades, do the same spread inside the narrow center lane left by the side cleaves; the cross then follows on its own and covers that lane, so leave it at once.",
             "cues": ["spread", "lane"],
-            "castActionIds": [13069, 13059],
+            "castActionIds": [13069, 13070, 13059],
             "castBar": {
               "abilityName": "Optimized Fire III",
               "followupAbilityNames": ["Optimized Blizzard III"],
@@ -146,6 +199,100 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape", "game-data"]
+            },
+            "glance": {
+              "see": "Four players get circles, and a cross follows.",
+              "do": "Spread out between the arms.",
+              "say": "Keep your circle off the others and stay out of the two wide lines. When her legs are blades, spread inside her safe lane first.",
+              "cases": [
+                {
+                  "casts": [13069],
+                  "see": "Omega-F casts Optimized Fire III.",
+                  "do": "Get ready to spread out.",
+                  "say": "Four players get a circle that goes off five seconds later. If a ring or other circles are on the floor, dodge those first."
+                },
+                {
+                  "casts": [13070],
+                  "see": "Four players have a circle around them.",
+                  "do": "Keep your circle away from others.",
+                  "say": "If she makes a cross, stand between its arms. If her legs are blades, spread out along the safe lane instead."
+                },
+                {
+                  "casts": [13059],
+                  "see": "A cross goes through Omega-F.",
+                  "do": "Get out of the cross.",
+                  "say": "Two wide lines, front to back and side to side. If you just stood in the lane between her blades, leave it now."
+                }
+              ]
+            }
+          },
+          {
+            "id": "superliminal-steel-lane",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Superliminal Steel",
+            "command": "Stand in the lane straight through Omega-F.",
+            "see": "Omega-F's legs turn into blades, then both sides of the platform are marked",
+            "detail": "The blades hit the left and the right of her and leave only a lane through her, front to back. Four fire circles go off at almost the same time, so spread out along the lane. Right after it a cross covers the lane.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [13057, 13061, 13062, 13063],
+            "castBar": {
+              "abilityName": "Superliminal Steel",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "normal-video"]
+            },
+            "glance": {
+              "see": "Both sides of the platform light up.",
+              "do": "Stand in the lane straight through her.",
+              "say": "Only a narrow lane from her front to her back is safe. Spread your fire circles along it, then leave the lane, because a cross comes next.",
+              "cases": [
+                {
+                  "casts": [13057],
+                  "see": "Omega-F’s legs turn into blades.",
+                  "do": "Get ready to stand in line with her.",
+                  "say": "Soon she hits her whole left and right at once. Only a narrow lane from her front to her back stays safe."
+                }
+              ]
+            }
+          },
+          {
+            "id": "beyond-strength-in-then-out",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Beyond Strength",
+            "command": "Get right next to Omega-M, then run out again.",
+            "see": "Omega-M holds a shield and a ring covers the platform",
+            "detail": "Only the 5 yalms around him are safe. About six seconds later Efficient Bladework hits 10 yalms around him, so run out as soon as the ring has gone off.",
+            "cues": ["donut", "sequence"],
+            "castActionIds": [13056, 13055],
+            "castBar": {
+              "abilityName": "Beyond Strength",
+              "followupAbilityNames": ["Efficient Bladework"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "normal-video"]
+            },
+            "glance": {
+              "see": "Omega-M has a shield, and a ring covers the floor.",
+              "do": "Get right next to Omega-M.",
+              "say": "Everything more than 5 yalms away from him is hit. As soon as it has gone off, run out, because he hits around himself next.",
+              "cases": [
+                {
+                  "casts": [13055],
+                  "see": "A big circle appears around Omega-M.",
+                  "do": "Get away from Omega-M.",
+                  "say": "It reaches 10 yalms. If someone has a stack marker right now, go with the group and share the hit outside of the circle."
+                }
+              ]
             }
           },
           {
@@ -162,6 +309,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "One player gets a stack marker, one a purple circle.",
+              "do": "Stack. Purple: go far from the stack.",
+              "say": "Omega-F comes up at the stack and throws you 15 yalms, so stay close to her or you fall off. Omega-M comes up at the purple one: keep away."
             }
           },
           {
@@ -173,7 +326,7 @@
             "see": "M shields F from behind while F begins a long Laser Shower",
             "detail": "Omega-F cannot take damage behind Omega-M's defensive barrier. Defeat M to expose F, then finish F before the long Laser Shower resolves.",
             "cues": ["raidwide"],
-            "castActionIds": [13079],
+            "castActionIds": [13079, 13073, 13074],
             "castBar": {
               "abilityName": "Laser Shower",
               "sourceIds": ["cgwiki", "game-data"]
@@ -183,6 +336,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He shields her while she casts a long Laser Shower.",
+              "do": "Kill Omega-M, then Omega-F.",
+              "say": "You can’t hurt her while he lives. If her long cast ends, everyone dies. You have 55 seconds for both.",
+              "cases": [
+                {
+                  "casts": [13079],
+                  "see": "He shields her while she casts a long Laser Shower.",
+                  "do": "Kill Omega-M, then Omega-F.",
+                  "say": "You can’t hurt her while he lives. If her long cast ends, everyone dies. You have 55 seconds for both."
+                },
+                {
+                  "casts": [13073, 13074],
+                  "see": "Omega casts Laser Shower.",
+                  "do": "Heal up.",
+                  "say": "It hits everyone, wherever you stand. When one Omega is dead, the other does it again and again, so kill it fast."
+                }
+              ]
             }
           },
           {
@@ -193,8 +366,8 @@
             "command": "Attack only the form your debuff permits.",
             "see": "Firewall divides the party as both forms become targetable",
             "detail": "Each player can damage only one form, but still must avoid both bosses' attacks. Tanks pick up separate forms and keep them apart; their Resonance buff strengthens them if they remain close.",
-            "cues": ["tankbuster"],
-            "castActionIds": [13112, 13113],
+            "cues": ["raidwide"],
+            "castActionIds": [13202, 13203, 13204, 13205],
             "castBar": {
               "abilityName": "Firewall",
               "sourceIds": ["cgwiki", "game-data"]
@@ -207,6 +380,75 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape", "game-data"]
+            },
+            "glance": {
+              "see": "You get Packet Filter M or Packet Filter F.",
+              "do": "Filter M: hit F. Filter F: hit M.",
+              "say": "Your filter names the one you can’t hurt, so hit the other. You still have to dodge what both of them do.",
+              "roles": {
+                "tank": {
+                  "do": "Take the one that you can hurt.",
+                  "say": "With Packet Filter M that is Omega-F, with F it is Omega-M. Pull the two far apart, because they hit harder close together."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [13202, 13203],
+                  "see": "You get Packet Filter M or Packet Filter F.",
+                  "do": "Filter M: hit F. Filter F: hit M.",
+                  "say": "Your filter names the one you can’t hurt, so hit the other. You still have to dodge what both of them do.",
+                  "roles": {
+                    "tank": {
+                      "do": "Take the one that you can hurt.",
+                      "say": "With Packet Filter M that is Omega-F, with F it is Omega-M. Pull the two far apart, because they hit harder close together."
+                    }
+                  }
+                },
+                {
+                  "casts": [13204, 13205],
+                  "see": "Both cast Resonance, standing side by side.",
+                  "do": "Keep hitting the one you can hurt.",
+                  "say": "They hit harder the closer they are to each other. The tanks pull them apart now.",
+                  "roles": {
+                    "tank": {
+                      "do": "Pull the two far apart.",
+                      "say": "The closer they are, the harder they hit. Their strongest attacks come next."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "optimized-meteor-distance",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Optimized Meteor",
+            "command": "Tanks: carry it to the edge. Others: stay far away.",
+            "see": "A marker with arrows that point outward on both tanks",
+            "detail": "The meteors hit everyone, and they hurt less the farther you are from both tanks. Omega-M shoots a long line at the same moment, so stay out of that too.",
+            "cues": ["proximity"],
+            "castActionIds": [13092, 13093],
+            "castBar": {
+              "abilityName": "Optimized Meteor",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "normal-video"]
+            },
+            "glance": {
+              "see": "Both tanks get a marker with arrows pointing outward.",
+              "do": "Get far away from both tanks.",
+              "say": "The closer you are to a meteor, the more it hurts. Stay out of the long line that Omega-M shoots at the same time.",
+              "roles": {
+                "tank": {
+                  "do": "Go to the edge, far from everyone.",
+                  "say": "The meteor falls on you, and it hurts others less the farther you are. Soon after, each of you takes a very hard hit: use a cooldown."
+                }
+              }
             }
           }
         ]
@@ -216,10 +458,10 @@
       {
         "id": "cgwiki",
         "title": "Alphascape V4.0",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Alphascape_V4.0",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alphascape_V4.0?oldid=1338780",
         "kind": "wiki",
         "revision": "oldid 1338780",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamerescape",
@@ -235,7 +477,7 @@
         "kind": "video",
         "author": "The Scrub",
         "revision": "2024-10-28",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -245,6 +487,24 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Alphascape V4.0",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Raid/O12NOmegaMF/O12NOmegaMF.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Alphascape V4.0",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/raid/o12n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

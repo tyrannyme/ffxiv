@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -45,11 +46,11 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Longitudinal / Latitudinal Implosion",
-            "command": "Start in the unmarked half; cross after it explodes.",
-            "see": "Two opposite halves are marked, then the other two",
+            "command": "Start in an unmarked quarter; cross after it explodes.",
+            "see": "Two opposite quarters are marked, then the other two",
             "detail": "The first marked pair detonates before the initially safe pair. Move into the first pair after it resolves; standing still catches the delayed blast.",
             "cues": ["sequence"],
-            "castActionIds": [12625, 12626],
+            "castActionIds": [12625, 12626, 12627],
             "castBar": {
               "abilityName": "Longitudinal Implosion",
               "alternateAbilityNames": ["Latitudinal Implosion"],
@@ -60,6 +61,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games", "mtqcapture", "game-data"]
+            },
+            "glance": {
+              "see": "Two opposite wedges light up, then the other two.",
+              "do": "Start between them, then cross over.",
+              "say": "The second pair goes off right after the first. Step into the first pair as soon as it has exploded."
             }
           },
           {
@@ -71,7 +77,7 @@
             "see": "Fire leaves a small center circle, or a center tornado appears",
             "detail": "Inferno makes the center the only safe area; spread there for Entropy circles. During Cyclone, avoid the tornado but stand close to it and aim toward a corner so the central knockback does not throw you off.",
             "cues": ["knockback", "sequence"],
-            "castActionIds": [12645, 12647],
+            "castActionIds": [12645, 12647, 12653],
             "castBar": {
               "abilityName": "Inferno",
               "alternateAbilityNames": ["Cyclone"],
@@ -82,6 +88,170 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games", "mtqcapture", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Fire covers the outside, or a tornado the middle.",
+              "do": "Fire: middle. Tornado: just outside it.",
+              "say": "After the fire, spread out inside the small circle. The tornado throws you back, so have a corner behind you or you fall off.",
+              "cases": [
+                {
+                  "casts": [12645],
+                  "see": "Fire covers everything but a small circle.",
+                  "do": "Go to the middle, then spread out.",
+                  "say": "Everyone gets a circle when their debuff ends, tanks and healers first. Keep apart, but don’t step into the fire."
+                },
+                {
+                  "casts": [12647, 12653],
+                  "see": "A tornado fills the middle and pushes you away.",
+                  "do": "Stand just outside it, toward a corner.",
+                  "say": "The tornado throws you toward the edge, twice, and you can fall off. Start close to it, but not in it, with a corner of the platform behind you."
+                }
+              ]
+            }
+          },
+          {
+            "id": "tsunami-stack-in-the-lane",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tsunami",
+            "command": "Stay in the middle lane and stack for the donuts.",
+            "see": "The east and west sides fill with water",
+            "detail": "Only a lane through the middle stays dry. Everyone gets Dynamic Fluid, and a donut goes off around each player when it ends: tanks and healers first, DPS about six seconds later. Stacked tightly, everyone is in the hole of every donut.",
+            "cues": ["donut", "stack"],
+            "castActionIds": [12646],
+            "castBar": {
+              "abilityName": "Tsunami",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games", "mtqcapture"]
+            },
+            "glance": {
+              "see": "Water covers the left and the right of the room.",
+              "do": "Stand tight together in the dry lane.",
+              "say": "Everyone gets a ring when their debuff ends, tanks and healers first, then the rest. If you all stand on one spot, nobody is hit."
+            }
+          },
+          {
+            "id": "earthquake-north-edge",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Earthquake",
+            "command": "Go to the north edge before the knockback.",
+            "see": "The south half of the platform breaks up",
+            "detail": "The south half is dangerous ground until the phase ends. A knockback of 15 yalms then pushes everyone south, once right away and once later, so start it from the northern edge.",
+            "cues": ["knockback"],
+            "castActionIds": [12648, 12654, 13336],
+            "castBar": {
+              "abilityName": "Earthquake",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games", "mtqcapture"]
+            },
+            "glance": {
+              "see": "The south half of the platform becomes dangerous.",
+              "do": "Go all the way to the north edge.",
+              "say": "You are pushed 15 yalms south, and the safe half is only 20 deep. From the edge you land on good ground, from the middle you don’t."
+            }
+          },
+          {
+            "id": "knock-down-read-the-marker",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Knock Down",
+            "command": "Stack marker: two groups. Flare marker: run away.",
+            "see": "Two players get a marker",
+            "detail": "With stack markers, split into two groups and share one hit each; two more players are marked right after. With flare markers, both healers carry them far away from the group and from each other. Either way, circles then land where the hits were, so move out.",
+            "cues": ["stack", "proximity"],
+            "castActionIds": [12631, 12632, 12633, 12639, 12634, 12640],
+            "castBar": {
+              "abilityName": "Knock Down",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games", "mtqcapture"]
+            },
+            "glance": {
+              "see": "Two players get a marker.",
+              "do": "Check which marker it is.",
+              "say": "Stack markers: split into two groups and share. Arrows that point outward: marked players run far away. Then leave that spot, it blows up.",
+              "cases": [
+                {
+                  "casts": [12631],
+                  "see": "Two players get a stack marker.",
+                  "do": "Split into two groups, one on each.",
+                  "say": "Stay apart, because a hit makes you weaker to the other one for a moment. Two more markers follow, so share again."
+                },
+                {
+                  "casts": [12632],
+                  "see": "Arrows that point outward mark the two healers.",
+                  "do": "If marked, run far from everyone.",
+                  "say": "It hurts more the closer you are, so the two go to opposite ends. A big circle lands there right after, so leave at once."
+                },
+                {
+                  "casts": [12633, 12639, 12634, 12640],
+                  "see": "Circles appear where the last hits landed.",
+                  "do": "Get out of the circles.",
+                  "say": "They blow up where you just stood. Step out, but don’t run into the fire, the water or the tornado."
+                }
+              ]
+            }
+          },
+          {
+            "id": "fiendish-orbs-tethers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Fiendish Orbs",
+            "command": "Tethered orbs: tanks take them. Loose orbs: dodge.",
+            "see": "Dark orbs appear, with or without tethers",
+            "detail": "In the Tsunami and Cyclone phases two orbs tether to random players and hit them hard, so each tank runs into one tether. In the other two phases four orbs shoot straight lines that everyone dodges.",
+            "cues": ["tankbuster", "lane"],
+            "castActionIds": [12636, 12635],
+            "castBar": {
+              "abilityName": "Fiendish Orbs",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games", "mtqcapture"]
+            },
+            "glance": {
+              "see": "Dark orbs appear at the edge of the safe area.",
+              "do": "Look if an orb is tied to a player.",
+              "say": "Tied orbs hit that player hard, so tanks take them. Orbs without a tie shoot straight lines.",
+              "cases": [
+                {
+                  "casts": [12636],
+                  "see": "Two orbs are tied to random players.",
+                  "do": "Let a tank take the tie from you.",
+                  "say": "Each orb hits the player it is tied to very hard. Keep still enough for a tank to step in between.",
+                  "roles": {
+                    "tank": {
+                      "do": "Step between an orb and its player.",
+                      "say": "Take one tie each and use a defensive cooldown. It is a very hard hit for anyone else."
+                    }
+                  }
+                },
+                {
+                  "casts": [12635],
+                  "see": "Four orbs appear, tied to nobody.",
+                  "do": "Step out of the lines they shoot.",
+                  "say": "They shoot at random players a few times. Stay in the safe area while you dodge."
+                }
+              ]
             }
           },
           {
@@ -89,9 +259,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Bowels of Agony",
-            "command": "Heal from 1 HP; stack donuts and spread circles.",
+            "command": "Heal from 1 HP; spread circles first, then stack donuts.",
             "see": "Everyone drops to 1 HP and receives a role-based debuff",
-            "detail": "Tanks and healers receive Dynamic Fluid and stack tightly when their donut detonates. DPS receive Entropy and spread their circles. Restore HP before either debuff resolves.",
+            "detail": "DPS receive Entropy and spread their circles first. Tanks and healers receive Dynamic Fluid; their donuts detonate about six seconds later, so stack tightly then. Restore HP before either debuff resolves.",
             "cues": ["donut", "spread"],
             "castActionIds": [12649],
             "castBar": {
@@ -106,6 +276,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games", "mtqcapture", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Everyone drops to 1 HP and gets a debuff.",
+              "do": "Heal up and spread out, then stack.",
+              "say": "Damage dealers get circles first, so keep them apart. Six seconds later tanks and healers get rings: stand tight together in the middle of them.",
+              "roles": {
+                "healer": {
+                  "do": "Heal everyone at once.",
+                  "say": "Everyone has 1 HP and any hit kills. Circles on the damage dealers come first, then stack tight for the rings on you and the tanks."
+                }
+              }
             }
           },
           {
@@ -115,13 +297,19 @@
             "mechanicName": "Dark Crystal",
             "command": "Kill the Dark Crystal before Dark Aether fills.",
             "see": "Chaos leaves and a targetable crystal appears in the center",
-            "detail": "This is the encounter's DPS check. Chaos casts Soul of Chaos after the gauge rises; a full Dark Aether gauge wipes the raid.",
+            "detail": "This is the encounter's DPS check: a full Dark Aether gauge wipes the raid. The Bowels of Agony debuffs go off meanwhile. Once the crystal is destroyed, Soul of Chaos hits the whole raid before Chaos returns.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games", "mtqcapture"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Chaos leaves and a crystal appears in the middle.",
+              "do": "Kill the crystal.",
+              "say": "If the Dark Aether gauge reaches 100, everyone dies. When the crystal breaks, a big hit on everyone follows, so heal up."
             }
           },
           {
@@ -139,13 +327,19 @@
               "sourceIds": ["console-games", "game-data"]
             },
             "roleNotes": {
-              "tank": "Use personal mitigation and keep Chaos faced away from the party."
+              "tank": "Use personal mitigation. The hit is only for the main target."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["console-games", "mtqcapture", "game-data"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Chaos casts Chaotic Dispersion on the main tank.",
+              "do": "Use a defensive cooldown.",
+              "say": "It’s a hard hit on the main tank alone. Nobody else has to move for it."
             }
           }
         ]
@@ -155,9 +349,10 @@
       {
         "id": "console-games",
         "title": "Alphascape V1.0",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Alphascape_V1.0",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alphascape_V1.0?oldid=1335457",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1335457"
       },
       {
         "id": "mtqcapture",
@@ -166,7 +361,7 @@
         "kind": "video",
         "author": "MTQcapture",
         "revision": "2018-09-22",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -176,6 +371,31 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Alphascape V1.0",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Raid/O9NChaos/O9NChaos.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Alphascape V1.0",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/raid/o9n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxivguide-akurosia",
+        "title": "ffxivguide.akurosia.org: Alphascape V1.0",
+        "url": "https://ffxivguide.akurosia.org/sb/alphascape-v1-0.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
