@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence",
@@ -48,6 +49,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "late-party-finder"]
+            },
+            "glance": {
+              "see": "A purple line on the floor, and three ways behind it.",
+              "do": "Take your way, wait at the line.",
+              "say": "A goes left, B middle, C right, if no markers say otherwise. Crossing starts the fight, and late players land in the left lane."
             }
           }
         ]
@@ -83,6 +89,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "late-party-finder", "bossmod"]
+            },
+            "glance": {
+              "see": "Poison rises on the low floor.",
+              "do": "Get up on a platform.",
+              "say": "The poison hurts as long as you stand in it. The middle stays safe, but the other safe spots change during the fight, so look again."
             }
           },
           {
@@ -92,13 +103,25 @@
             "mechanicName": "Platinals",
             "command": "Kill skeletons when the dragon collapses.",
             "see": "The Bone Dragon falls and Platinals appear",
-            "detail": "Each Platinal that reaches the corpse deals alliance-wide damage. Spread them out and kill them before they converge.",
+            "detail": "Each Platinal that reaches the corpse deals alliance-wide damage that shields do not stop. Kill them before they get there.",
             "cues": ["adds", "raidwide"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "late-party-finder"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The dragon falls and skeletons walk to it.",
+              "do": "Kill the skeletons on their way.",
+              "say": "Each one that reaches the dragon hits all three groups, right through shields. A few at once can kill everybody.",
+              "roles": {
+                "healer": {
+                  "do": "Heal up while they walk.",
+                  "say": "Each one that reaches the dragon hits all three groups, and shields don’t help. Keep your big heal for that."
+                }
+              }
             }
           }
         ]
@@ -141,6 +164,33 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "late-party-finder", "bossmod"]
+            },
+            "glance": {
+              "see": "Your lane has a glowing pad behind you.",
+              "do": "Four stay on the pad, the rest attack.",
+              "say": "Your pad opens the shield of Atomos in another lane. With fewer than four on it, that group can’t hurt theirs.",
+              "roles": {
+                "healer": {
+                  "do": "Stay on the pad behind you.",
+                  "say": "Four players have to stand on it. It opens the shield of Atomos in another lane, and theirs opens yours."
+                },
+                "ranged": {
+                  "do": "Help to fill the pad behind you.",
+                  "say": "Four players have to stand on it, or another group can’t hurt its Atomos. Hit what comes into range from there."
+                },
+                "caster": {
+                  "do": "Help to fill the pad behind you.",
+                  "say": "Four players have to stand on it, or another group can’t hurt its Atomos. Hit what comes into range from there."
+                },
+                "melee": {
+                  "do": "Go forward and hit Atomos.",
+                  "say": "Look back first: four players have to stand on the pad. If one is missing, that’s you."
+                },
+                "tank": {
+                  "do": "Bring the monsters back to the pad.",
+                  "say": "The players on the pad can hit them there. Look that four stand on it. If one is missing, that’s you."
+                }
+              }
             }
           }
         ]
@@ -176,6 +226,21 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "late-party-finder", "bossmod"]
+            },
+            "glance": {
+              "see": "Green lines give a group Astral Realignment.",
+              "do": "With the buff hit him, else kill adds.",
+              "say": "Only players with Astral Realignment can hurt Thanatos. It runs out and goes to the next group, so look at your buffs.",
+              "roles": {
+                "tank": {
+                  "do": "Got the buff? Take Thanatos.",
+                  "say": "Only players with Astral Realignment can fight him. When it goes to the next group, their tank takes over. Turn him away from the pots."
+                },
+                "healer": {
+                  "do": "Keep the Magic Pots alive.",
+                  "say": "They give out the buff that lets you hurt Thanatos. You can heal them like players when they get low."
+                }
+              }
             }
           }
         ]
@@ -214,6 +279,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "late-party-finder", "bossmod"]
+            },
+            "glance": {
+              "see": "Small bombs head for the big one in the middle.",
+              "do": "Kill them before they get there.",
+              "say": "Each one that gets there explodes. Then go back to your own Vassago, because the big bomb can’t be hurt while one lives.",
+              "roles": {
+                "tank": {
+                  "do": "Keep your Vassago in its lane.",
+                  "say": "Turn it away from the others, because it hits in front without a warning. The damage dealers take the small bombs."
+                }
+              }
             }
           }
         ]
@@ -254,6 +330,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "late-party-finder", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "King Behemoth stands up and starts a long cast.",
+              "do": "Hide behind a comet.",
+              "say": "Anybody he can see at the end dies. Have the rock between you and him, and pick one well outside the ring around him."
             }
           },
           {
@@ -270,6 +352,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "late-party-finder", "bossmod"]
+            },
+            "glance": {
+              "see": "A green marker appears over your head.",
+              "do": "Drop it outside the ring around him.",
+              "say": "It turns into the rock that everybody hides behind later. A rock inside his ring protects nobody.",
+              "roles": {
+                "tank": {
+                  "do": "Turn the Iron Giants from the rocks.",
+                  "say": "Their swings break the comets, and without a comet everybody dies to Ecliptic Meteor. Marked yourself? Drop yours outside his ring."
+                }
+              }
             }
           }
         ]
@@ -310,6 +403,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "late-party-finder", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Phlegethon walks to the middle and casts.",
+              "do": "Run to your own group’s platform.",
+              "say": "You have about 7 seconds. Each platform needs most of its group on it, or no shield comes up and everybody dies."
             }
           },
           {
@@ -325,6 +424,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A claw comes up and grabs a player.",
+              "do": "Kill the claw.",
+              "say": "The player can’t move until you do, and may be the one who is missing on your platform later."
             }
           }
         ]
@@ -351,9 +455,10 @@
       {
         "id": "cgwiki",
         "title": "The Labyrinth of the Ancients",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Labyrinth_of_the_Ancients",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Labyrinth_of_the_Ancients?oldid=1598965",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1598965"
       },
       {
         "id": "late-party-finder",
@@ -362,16 +467,16 @@
         "kind": "article",
         "author": "Banesworth",
         "revision": "2021-08-16",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: A Realm Reborn alliance modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Alliance",
+        "title": "BossMod: The Labyrinth of the Ancients",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Alliance",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

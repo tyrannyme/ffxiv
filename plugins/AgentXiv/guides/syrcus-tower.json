@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -57,6 +58,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "thonky"]
+            },
+            "glance": {
+              "see": "A purple orb is tied to you.",
+              "do": "Pull it into a lightning pillar.",
+              "say": "Left alone, it bursts and hits all three groups. Each pillar takes three orbs, so go to one that still needs some."
+            }
+          },
+          {
+            "id": "scylla-ancient-flare",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ancient Flare",
+            "command": "Stand in a puddle of water.",
+            "see": "Scylla starts a ten-second cast of Ancient Flare",
+            "detail": "Water takes away most of the fire damage. A puddle is left wherever a red orb thaws a frozen player, so take your red orb to one.",
+            "cues": ["raidwide"],
+            "castActionIds": [2317],
+            "castBar": {
+              "abilityName": "Ancient Flare",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Scylla starts a long cast of Ancient Flare.",
+              "do": "Stand in a puddle of water.",
+              "say": "The water takes most of the fire damage. A red orb makes one when it thaws a frozen player, so pull yours to somebody in ice."
             }
           },
           {
@@ -66,7 +98,7 @@
             "mechanicName": "Daybreak",
             "command": "Stack on your alliance's charged pad.",
             "see": "Scylla begins casting Daybreak",
-            "detail": "At least four players on each alliance pad create the barriers. Without them, the raid is petrified and can wipe. This phase is often skipped at current Duty Finder damage.",
+            "detail": "Enough players of each alliance have to stand on its pad to raise the barriers. Without them, the raid is petrified and can wipe. This phase is often skipped at current Duty Finder damage.",
             "cues": ["raidwide"],
             "castActionIds": [2326],
             "castBar": {
@@ -78,6 +110,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "gamer-escape"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Scylla starts a very long cast of Daybreak.",
+              "do": "Stand on your group’s lit platform.",
+              "say": "Most of your group has to be on it, or no shield comes up. Without the shield you all turn to stone."
             }
           }
         ]
@@ -104,15 +142,20 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Clockwork Wrights",
-            "command": "Stand in a Wright's shaded circle; then kill it.",
+            "command": "Stay out of a Wright's circle; free anyone it holds.",
             "see": "Clockwork Wrights tether to Glasya Labolas",
-            "detail": "Intercepting the tether stuns you but makes the Wright vulnerable. Resolve them instead of letting the tethered adds continue feeding the boss; current groups commonly burn through this phase.",
+            "detail": "A Wright binds and shocks whoever steps into its circle, and only then can it be hurt. Most groups now leave them alone and finish the boss. If the fight drags on, one player per Wright steps in and the others kill it.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "gamefaqs"]
+            },
+            "glance": {
+              "see": "Small machines appear, tied to the boss.",
+              "do": "Stay out of their electric circles.",
+              "say": "Step in and you can’t move until that machine is dead. If one holds somebody, kill it. Otherwise keep hitting the boss."
             }
           }
         ]
@@ -153,6 +196,33 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "gamer-escape", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Amon starts the long cast of Curtain Call.",
+              "do": "Hide behind a block of ice.",
+              "say": "Anybody he can see at the end dies. Take a block away from him, because one under his feet protects nobody."
+            }
+          },
+          {
+            "id": "amon-ice-marker",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Midwinter Tragedy",
+            "command": "Marked: get out from under Amon.",
+            "see": "A target marker appears on you",
+            "detail": "Three seconds later you freeze where you stand, and the others hide behind your ice during Curtain Call. Ice inside Amon's ring gives no cover.",
+            "cues": ["sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "thonky", "cgwiki"]
+            },
+            "glance": {
+              "see": "A target marker appears on you.",
+              "do": "Get out from under Amon.",
+              "say": "You freeze there after about 3 seconds, and everybody hides behind your ice at Curtain Call. Under Amon it protects nobody."
             }
           },
           {
@@ -162,13 +232,18 @@
             "mechanicName": "Flame Toad",
             "command": "Toad: do not melt the ice blocks.",
             "see": "You become a Flame Toad while players are frozen",
-            "detail": "Use Flame Breath to free the earlier frozen players if needed, but preserve the large ice blocks for Curtain Call. Kill the snakes chasing toads before they reach them.",
+            "detail": "Flame Breath melts ice, and the frozen players are the cover for Curtain Call. Kill the snakes chasing toads before they reach them.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "thonky"]
+            },
+            "glance": {
+              "see": "You turn into a toad.",
+              "do": "Don’t breathe on the ice.",
+              "say": "Your fire melts the blocks that everybody hides behind later. Run from the snakes. If you’re no toad, kill the snakes fast."
             }
           }
         ]
@@ -191,6 +266,49 @@
         },
         "cards": [
           {
+            "id": "xande-aetherial-mines",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Aetherial Mines",
+            "command": "One player in each golden circle.",
+            "see": "Golden orbs appear all over the floor with circles around them",
+            "detail": "About ten seconds later they burst. With somebody in the circle only that player takes a small hit; an empty one hits the whole raid.",
+            "cues": ["raidwide"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Golden circles appear all over the floor.",
+              "do": "Stand in an empty golden circle.",
+              "say": "One player in each is enough and takes only a small hit. Every empty one hits all three groups, and many at once can kill."
+            }
+          },
+          {
+            "id": "xande-stonefall-starfall",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Stonefall and Starfall Circles",
+            "command": "Kill the outer circles, then the middle one.",
+            "see": "Xande disappears; circles appear at the edge and in the middle",
+            "detail": "Meteors land on the circles that are left. The big one in the middle wipes the raid.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Xande is gone, and circles appear as targets.",
+              "do": "Kill the edge ones, then the middle.",
+              "say": "Each group takes the one on its side, then all hit the middle one. If the big meteor lands there, everybody dies."
+            }
+          },
+          {
             "id": "xande-ancient-quaga",
             "type": "lead",
             "placement": "lead",
@@ -209,6 +327,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A stack marker appears on one of your group.",
+              "do": "Stack up, then stay right there.",
+              "say": "The marker leaves a field that lifts you off the floor. Ancient Quaga comes next and hits everybody who isn’t in one.",
+              "cases": [
+                {
+                  "casts": [2361],
+                  "see": "Xande casts Ancient Quaga.",
+                  "do": "Get into a floating field.",
+                  "say": "The stack left it on the floor. It lifts you up, and everybody on the ground gets hit very hard. Circles open under you right after."
+                }
+              ]
             }
           }
         ]
@@ -234,9 +366,10 @@
       {
         "id": "cgwiki",
         "title": "Syrcus Tower",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Syrcus_Tower",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Syrcus_Tower?oldid=1439163",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1439163"
       },
       {
         "id": "gamer-escape",
@@ -251,7 +384,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/syrcus-tower-duty",
         "kind": "article",
         "revision": "2025-01-01",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamefaqs",
@@ -259,6 +392,29 @@
         "url": "https://gamefaqs.gamespot.com/boards/678050-final-fantasy-xiv-online-a-realm-reborn/69746364",
         "kind": "community",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Syrcus Tower",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Alliance",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxivinfo",
+        "title": "ffxivinfo.com: Syrcus Tower",
+        "url": "https://www.ffxivinfo.com/?p=2611",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "latetothepartyfinder",
+        "title": "latetothepartyfinder.com: Syrcus Tower",
+        "url": "https://latetothepartyfinder.com/2021-first-timers-guide-syrcus-tower/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

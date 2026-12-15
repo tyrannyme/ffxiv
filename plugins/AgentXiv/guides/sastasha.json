@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T10:33:19.000Z",
     "tracking": {
       "mode": "sequence",
@@ -40,12 +41,17 @@
             "severity": "important",
             "command": "Use the memo's coral color, then press the switch.",
             "see": "A Bloody Memo before the clam room names red, green, or blue",
-            "detail": "The matching coral reveals the Inconspicuous Switch. A wrong coral only summons a weak Cave Aurelia, so try another color if the memo was skipped.",
+            "detail": "The matching coral reveals the Inconspicuous Switch. A wrong coral summons a weak Cave Aurelia, so try another color if the memo was skipped.",
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Three corals in red, green and blue.",
+              "do": "Touch the one the memo named.",
+              "say": "The Bloody Memo in the side room names the color. Didn’t read it? Just try. A wrong one only calls a weak enemy. Then press the switch."
             }
           }
         ]
@@ -74,6 +80,7 @@
             "command": "Leave the circle before the cast finishes.",
             "see": "Chopper casts Charged Whisker inside a large orange circle",
             "detail": "The hit deals little or no damage but inflicts Paralysis, which can repeatedly interrupt your actions.",
+            "castActionIds": [351],
             "castBar": {
               "abilityName": "Charged Whisker",
               "sourceIds": ["action-sheet", "cgwiki", "thonky", "cast-observation"]
@@ -83,6 +90,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["action-sheet", "cgwiki", "thonky", "cast-observation"]
+            },
+            "glance": {
+              "see": "A circle appears around Chopper.",
+              "do": "Get out of the circle.",
+              "say": "It hardly hurts, but it paralyzes you, and then your actions fail again and again."
             }
           }
         ]
@@ -120,6 +132,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "pocket-guide"]
+            },
+            "glance": {
+              "see": "Madison calls a pack of dogs at about half health.",
+              "do": "Kill the dogs before Madison.",
+              "say": "He runs away again anyway, so don’t chase him.",
+              "roles": {
+                "tank": {
+                  "do": "Grab the dogs as they come.",
+                  "say": "Hit all of them, so that none goes for the healer. Madison runs away again anyway."
+                }
+              }
             }
           },
           {
@@ -129,13 +152,18 @@
             "mechanicName": "First encounter",
             "command": "Defeat the two Reavers, then pressure Madison.",
             "see": "Madison begins the fight beside two Shallowtail Reavers",
-            "detail": "He flees at half health; there is no mechanic to stop the escape.",
+            "detail": "He flees once his health is low; there is no mechanic to stop the escape.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "pocket-guide"]
+            },
+            "glance": {
+              "see": "Captain Madison stands there with two pirates.",
+              "do": "Kill the two pirates first.",
+              "say": "Then hit Madison until he runs away. You can’t stop him, and you meet him again later."
             }
           }
         ]
@@ -176,6 +204,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "pocket-guide"]
+            },
+            "glance": {
+              "see": "Water bubbles at a grate in a corner.",
+              "do": "Click the bubbling grate.",
+              "say": "That stops an enemy from coming out. If one gets out, kill it or bring it to the tank.",
+              "roles": {
+                "tank": {
+                  "do": "Pick up what comes out.",
+                  "say": "Stay with Denn and hit the new ones, so that they leave the healer alone."
+                }
+              }
             }
           }
         ]
@@ -230,10 +269,10 @@
       {
         "id": "cgwiki",
         "title": "Sastasha",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Sastasha",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Sastasha?oldid=1599286",
         "kind": "wiki",
-        "revision": "oldid 1489668",
-        "retrievedAt": "2026-08-09T10:33:19.000Z"
+        "revision": "oldid 1599286",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
@@ -249,7 +288,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/sastasha",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T10:33:19.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "pocket-guide",
@@ -268,12 +307,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Sastasha zone module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D01Sastasha/D01Sastasha.cs",
+        "title": "BossMod: Sastasha",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D01Sastasha",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T10:33:19.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

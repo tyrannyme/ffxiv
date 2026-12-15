@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -61,6 +62,55 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "A Garm casts Ram's Voice or Dragon's Voice.",
+              "do": "Interrupt it, or read the name.",
+              "say": "Ram hits close to it, Dragon hits far from it. No mark on the floor shows you either.",
+              "roles": {
+                "tank": {
+                  "do": "Interrupt it.",
+                  "say": "Interject stops both. If nobody does: Ram hits close to it, Dragon hits everybody far from it."
+                },
+                "ranged": {
+                  "do": "Interrupt it.",
+                  "say": "Head Graze stops both. If nobody does: Ram hits close to it, Dragon hits everybody far from it."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [3343],
+                  "see": "A Garm casts the Ram's Voice.",
+                  "do": "Get away from that Garm.",
+                  "say": "It hits everybody close to it, and no mark on the floor shows it.",
+                  "roles": {
+                    "tank": {
+                      "do": "Interrupt it, or get away.",
+                      "say": "Interject stops it. It hits only close around the Garm."
+                    },
+                    "ranged": {
+                      "do": "Interrupt it.",
+                      "say": "Head Graze stops it. It hits only close around the Garm."
+                    }
+                  }
+                },
+                {
+                  "casts": [3344],
+                  "see": "A Garm casts the Dragon's Voice.",
+                  "do": "Get right under that Garm.",
+                  "say": "It hits everybody who is farther away, and no mark on the floor shows it.",
+                  "roles": {
+                    "tank": {
+                      "do": "Interrupt it, or stay close.",
+                      "say": "Interject stops it. Right next to the Garm you are safe."
+                    },
+                    "ranged": {
+                      "do": "Interrupt it, or get under it.",
+                      "say": "Head Graze stops it. It hits everybody who isn’t close to the Garm."
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -91,7 +141,7 @@
             "see": "Angra Mainyu begins casting Mortal Gaze",
             "detail": "Looking at the boss gives Doom. It kills after ten seconds unless a glowing outer pad removes it; turning away avoids the status entirely.",
             "cues": ["raidwide"],
-            "castActionIds": [3281],
+            "castActionIds": [3281, 3499],
             "castBar": {
               "abilityName": "Mortal Gaze",
               "sourceIds": ["game-data", "cgwiki", "thonky"]
@@ -101,6 +151,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Angra Mainyu casts Mortal Gaze.",
+              "do": "Turn your back to him.",
+              "say": "If you look at him, you get Doom and die after ten seconds. Got it? Run to the platform at the edge that is lit up."
+            }
+          },
+          {
+            "id": "angra-mainyu-double-vision",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Double Vision",
+            "command": "Stand on the color you don't have yet.",
+            "see": "Half of the floor turns white and the other half red",
+            "detail": "Each color leaves its own mark on you. Getting the same one again makes it stronger, so switch halves every time. White is in front of him, red is behind him.",
+            "cues": ["sequence"],
+            "castActionIds": [3272],
+            "castBar": {
+              "abilityName": "Double Vision",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Half of the floor turns white, the other half red.",
+              "do": "Stand on the other color this time.",
+              "say": "White is in front of him, red behind. Each one marks you, and the same color again hurts more every time. The first one is free."
             }
           },
           {
@@ -112,11 +194,54 @@
             "see": "An orange or purple circle tethers nearby players",
             "detail": "The marked player stays put. Leaving breaks your tether and prevents the circle's lethal or heavy group-count punishment.",
             "cues": ["spread"],
+            "castActionIds": [3275, 3277],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A circle around one player, with lines to others.",
+              "do": "Got a line? Get out of the circle.",
+              "say": "With the wrong number of people in it, everybody inside gets hit very hard or dies. The marked player stands still.",
+              "cases": [
+                {
+                  "casts": [3275],
+                  "see": "A red or orange circle with lines to players.",
+                  "do": "Got a line? Get out of the circle.",
+                  "say": "With the wrong number of people in it, everybody inside is hit very hard. The marked player stands still."
+                },
+                {
+                  "casts": [3277],
+                  "see": "A purple circle with lines to players.",
+                  "do": "Got a line? Get out of the circle.",
+                  "say": "With the wrong number of people in it, everybody inside dies. The marked player stands still."
+                }
+              ]
+            }
+          },
+          {
+            "id": "angra-mainyu-roulette",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Roulette",
+            "command": "Kill the hourglasses, then leave the lit quarter.",
+            "see": "Four Final Hourglasses appear and a light circles the room",
+            "detail": "The light stops on a quarter of the floor when the last hourglass is dead, or on its own if you are slow. Everybody in that quarter dies a moment later.",
+            "cues": ["adds", "cleave"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Hourglasses appear and a light circles the room.",
+              "do": "Kill them, then leave the lit part.",
+              "say": "The light stops on one quarter of the floor. Everybody who is still in it a moment later dies. Keep an eye on it while you fight."
             }
           }
         ]
@@ -145,11 +270,21 @@
             "see": "Six Forbidden Gates appear along both sides",
             "detail": "Prioritize the gates over the nearby enemies; completed casts create additional enemies and slow the alliance's route.",
             "cues": ["adds"],
+            "castActionIds": [3439],
+            "castBar": {
+              "abilityName": "Void Call",
+              "sourceIds": ["cgwiki", "game-data"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Gates appear on the left and right side.",
+              "do": "Kill the gates first.",
+              "say": "When a gate’s long cast ends, it turns into one more enemy. Split up, so that both sides fall."
             }
           }
         ]
@@ -178,7 +313,7 @@
             "mechanicName": "Discordance",
             "command": "AoE down all five heads before the cast resolves.",
             "see": "The dragon channels Discordance and extra heads appear",
-            "detail": "Every head must die. This is a raid wipe if the channel finishes, and it can repeat in slower groups.",
+            "detail": "Kill as many heads as you can. If heads are left when the cast finishes, it can wipe the raid, and it can repeat in slower groups.",
             "cues": ["adds", "raidwide"],
             "castActionIds": [3282],
             "castBar": {
@@ -190,6 +325,107 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "More heads appear and the dragon casts Discordance.",
+              "do": "Hit all the heads at once.",
+              "say": "You have 25 seconds. Use what hits many targets. Heads that still live at the end can kill the whole raid."
+            }
+          },
+          {
+            "id": "five-headed-dragon-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Breath of Thunder",
+            "command": "Stack on the player with the purple marker.",
+            "see": "A purple stack marker appears on a player",
+            "detail": "At least three players have to share the hit, or the marked one dies. An orange marker is the opposite: take that one to the edge, alone.",
+            "cues": ["stack"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A purple stack marker appears on a player.",
+              "do": "Stack up on that player.",
+              "say": "Alone, the marked player dies. An orange marker is the opposite: take that one to the edge, away from everybody."
+            }
+          },
+          {
+            "id": "five-headed-dragon-fire-tether",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dragonfire Fly",
+            "command": "Touch another player to pass the tether on.",
+            "see": "A small fire spirit ties a red line to you",
+            "detail": "The line hurts you over and over and lowers your health more each time. Run through somebody who did not have it yet.",
+            "cues": ["sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "A red line ties you to a small fire spirit.",
+              "do": "Run through another player.",
+              "say": "That gives the line to them. It hurts you over and over and lowers your health, so nobody should keep it long."
+            }
+          },
+          {
+            "id": "five-headed-dragon-prominence",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Radiance",
+            "command": "Kill the Prominence orbs.",
+            "see": "Orbs called Prominence appear and start a ten-second cast",
+            "detail": "Each orb that finishes its cast hits the whole raid.",
+            "cues": ["adds", "raidwide"],
+            "castActionIds": [3289],
+            "castBar": {
+              "abilityName": "Radiance",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Glowing orbs appear and start to cast.",
+              "do": "Kill the orbs first.",
+              "say": "You have ten seconds. Each orb that finishes its cast hits all three groups."
+            }
+          },
+          {
+            "id": "five-headed-dragon-heat-wave",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Heat Wave",
+            "command": "Stop moving and stop attacking.",
+            "see": "The dragon casts Heat Wave late in the fight",
+            "detail": "It gives everybody Pyretic for a few seconds. Every action you take in that time hurts you.",
+            "cues": ["raidwide"],
+            "castActionIds": [3294],
+            "castBar": {
+              "abilityName": "Heat Wave",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "The dragon casts Heat Wave.",
+              "do": "Stand still and do nothing.",
+              "say": "For about five seconds every action you take hurts you, and so does walking. Wait until Pyretic is gone from your debuffs."
             }
           }
         ]
@@ -223,6 +459,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "final-fantasy-insider"]
+            },
+            "glance": {
+              "see": "A circle lights up on the upper platform.",
+              "do": "Somebody has to stand on it.",
+              "say": "It switches on the jump pads for everybody who was thrown down to the ring. If nobody is left up here, the fight starts over."
+            }
+          },
+          {
+            "id": "the-jaws-shockwave",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shockwave",
+            "command": "Stand right under Atomos.",
+            "see": "Atomos casts Shockwave",
+            "detail": "It throws everybody off the platform who is not right under it. Surecast or Arm's Length stop the push. Below, use a jump pad to get back.",
+            "cues": ["knockback"],
+            "castActionIds": [3416],
+            "castBar": {
+              "abilityName": "Shockwave",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Atomos casts Shockwave.",
+              "do": "Stand right under Atomos.",
+              "say": "It throws everybody else off the platform. Surecast or Arm’s Length help too. Thrown off? Use a jump pad on the lower ring."
             }
           }
         ]
@@ -253,11 +520,44 @@
             "see": "Cerberus thrashes; Gastric Juice and purple slime appear",
             "detail": "Current groups commonly send DPS plus a healer. Take Mini from Gastric Juice first; entering slime without Mini kills you. Inside, prioritize Stomach Walls over the Unknowns so Cerberus collapses.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [3249, 3241],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "final-fantasy-insider"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Cerberus breaks loose. An orb and a slime puddle appear.",
+              "do": "Get small at the orb, then in the slime.",
+              "say": "Without Mini the puddle kills you. Inside him, kill the Stomach Walls first. Damage dealers go, with a healer.",
+              "roles": {
+                "tank": {
+                  "do": "Stay outside.",
+                  "say": "One of you holds Cerberus, the other takes the Wolfsbane that appears. Keep out of the purple puddle, because it kills you."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [3249],
+                  "see": "Gastric Juice casts Mini.",
+                  "do": "Going in? Stand next to it.",
+                  "say": "It makes you small, and only then can you go into the purple puddle. Everybody who stays outside keeps out of its circle.",
+                  "roles": {
+                    "tank": {
+                      "do": "Stay out of its circle.",
+                      "say": "You are needed outside. One holds Cerberus, the other takes the Wolfsbane that appears."
+                    }
+                  }
+                },
+                {
+                  "casts": [3241],
+                  "see": "Cerberus spits a circle at somebody.",
+                  "do": "Get out, unless you are small.",
+                  "say": "It leaves a purple puddle. With Mini, go in and he swallows you. Everybody else who stands in it dies."
+                }
+              ]
             }
           },
           {
@@ -269,11 +569,48 @@
             "see": "Cerberus slumps after the Stomach Walls die",
             "detail": "Pick up the two Magicked Fetters and attach them to the Open Fetters on Cerberus. Leaving either open lets his stacking Haste and Damage Up wipe the alliance.",
             "cues": ["sequence", "raidwide"],
+            "castActionIds": [3507],
+            "castBar": {
+              "abilityName": "Reawakening",
+              "sourceIds": ["game-data"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "final-fantasy-insider"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Cerberus collapses.",
+              "do": "Put both chains back on him.",
+              "say": "Two players fetch the chains from the corners and click the Open Fetters at his sides. Without both, he gets stronger until all die."
+            }
+          },
+          {
+            "id": "cerberus-ululation",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ululation",
+            "command": "Stand close to another player.",
+            "see": "Cerberus starts casting Ululation",
+            "detail": "Players who stand alone when it ends run around in fear for a long time.",
+            "cues": ["stack"],
+            "castActionIds": [3254],
+            "castBar": {
+              "abilityName": "Ululation",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Cerberus casts Ululation.",
+              "do": "Stand close to another player.",
+              "say": "If you are alone when it ends, fear takes over your character for a long time."
             }
           }
         ]
@@ -304,6 +641,7 @@
             "see": "Three outlined hexagons close around Hypercharged Clouds",
             "detail": "You cannot damage a cloud once its box closes from outside. Split into the three areas and finish every cloud before the cast; an uncleared cloud explodes for massive raid damage.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [3302],
             "castBar": {
               "abilityName": "Particle Beam",
               "sourceIds": ["cgwiki", "final-fantasy-insider"]
@@ -313,6 +651,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "final-fantasy-insider"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three hexagons appear, each with a cloud in it.",
+              "do": "Get into your hexagon, kill the cloud.",
+              "say": "They close after a few seconds, and from outside you can’t hurt the cloud. One that lives at the end blows up on everybody."
             }
           },
           {
@@ -329,6 +673,85 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "final-fantasy-insider"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The floor lights up and clouds float to the boss.",
+              "do": "Kill the clouds before she gets them.",
+              "say": "Each one she eats makes the next big hit on everyone harder, until it kills. Stand in front of a cloud to slow it down."
+            }
+          },
+          {
+            "id": "cloud-of-darkness-zero-form",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Zero-form Particle Beam",
+            "command": "Get out from in front of her.",
+            "see": "She disappears and comes back somewhere else at the edge",
+            "detail": "The beam goes straight through the middle and is 24 yalms wide. Nothing on the floor shows it, and the cast is short, so go to a side as soon as she is gone.",
+            "cues": ["lane"],
+            "castActionIds": [3297],
+            "castBar": {
+              "abilityName": "Zero-form Particle Beam",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "The boss is gone and comes back at another side.",
+              "do": "Get out of the middle, to her side.",
+              "say": "She fires a huge beam straight ahead, through the middle. Nothing on the floor shows it, and the cast takes under 3 seconds."
+            }
+          },
+          {
+            "id": "cloud-of-darkness-feint-beam",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Feint Particle Beam",
+            "command": "Marked: run along the edge and don't stop.",
+            "see": "A red circle marker appears on you",
+            "detail": "Blasts chase you. Every hit makes the next one hurt more, so keep running until they stop, away from everyone else.",
+            "cues": ["sequence"],
+            "castActionIds": [3298],
+            "castBar": {
+              "abilityName": "Feint Particle Beam",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "A red marker appears on you.",
+              "do": "Run along the edge and don’t stop.",
+              "say": "Blasts chase you. Each hit makes the next one hurt more, and you die fast if you stop. Keep away from the others."
+            }
+          },
+          {
+            "id": "cloud-of-darkness-comets",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Comets",
+            "command": "One player in each circle.",
+            "see": "Several yellow circles appear and comets fall towards them",
+            "detail": "The player in the circle takes a small hit. An empty circle hits the whole raid.",
+            "cues": ["raidwide"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Yellow circles appear and comets fall slowly.",
+              "do": "Stand in an empty circle.",
+              "say": "One player in each is enough and takes only a small hit. Every empty one hits all three groups."
             }
           }
         ]
@@ -346,23 +769,49 @@
       {
         "id": "cgwiki",
         "title": "The World of Darkness",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/World_of_Darkness",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_World_of_Darkness?oldid=1596440",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1596440"
       },
       {
         "id": "thonky",
         "title": "The World of Darkness — Alliance Raid Guide",
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-world-of-darkness-duty",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "final-fantasy-insider",
         "title": "The World of Darkness Guide",
         "url": "https://finalfaninsider.com/game-guides/world-of-darkness-guide/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The World of Darkness",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Alliance",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The World of Darkness",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/alliance/the_world_of_darkness.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "latetothepartyfinder",
+        "title": "latetothepartyfinder.com: The World of Darkness",
+        "url": "https://latetothepartyfinder.com/2021-first-timers-guide-world-of-darkness/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

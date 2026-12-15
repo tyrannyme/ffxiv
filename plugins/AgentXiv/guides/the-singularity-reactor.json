@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,13 +50,49 @@
             "mechanicName": "Lightning Storm",
             "command": "Spread from every lightning circle",
             "see": "Lightning markers appear on players as ground circles appear on the rest",
-            "detail": "Keep your marked circle away from allies. The unmarked players must also leave the circles that appear beneath them; both hits resolve together.",
+            "detail": "Keep your marked circle away from allies. The unmarked players must also leave the circles that appear beneath them.",
             "cues": ["spread"],
+            "castActionIds": [4194, 4195],
+            "castBar": {
+              "abilityName": "Lightning Storm",
+              "sourceIds": ["game-data"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "Some players get a lightning marker.",
+              "do": "Marked? Keep away from everyone.",
+              "say": "It hits a circle around you. Without a marker, a circle opens under you instead, so step out of that."
+            }
+          },
+          {
+            "id": "thordan-conviction-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Conviction",
+            "command": "One player in each of the three towers.",
+            "see": "Three small circles appear near Ser Hermenost",
+            "detail": "Every circle needs at least one player when the cast ends. An empty one hits and paralyzes the whole group. The towers come back later together with fire circles.",
+            "cues": ["sequence"],
+            "castActionIds": [4214, 4215],
+            "castBar": {
+              "abilityName": "Conviction",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Three small towers appear on the floor.",
+              "do": "Stand in an empty tower.",
+              "say": "One player in each is enough. An empty one hits everybody and paralyzes the whole group. Later fire circles come with them, so watch your feet."
             }
           },
           {
@@ -67,11 +104,47 @@
             "see": "Thordan begins the gaze after using The Dragon's Eye",
             "detail": "Do not face the boss for the gaze. Looking at him inflicts Terror, which removes control of your character.",
             "cues": ["sequence"],
+            "castActionIds": [4201],
+            "castBar": {
+              "abilityName": "the Dragon's Gaze",
+              "sourceIds": ["game-data"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Thordan casts the Dragon's Gaze.",
+              "do": "Turn your back to him.",
+              "say": "If you look at him when the cast ends, fear takes over your character and you can’t do anything."
+            }
+          },
+          {
+            "id": "thordan-sacred-cross",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sacred Cross",
+            "command": "Hit Ser Zephirin until his cast ends.",
+            "see": "Ser Zephirin appears in the middle and starts a 15-second cast",
+            "detail": "You cannot interrupt it. The less health he has left when it ends, the weaker it hits the whole group.",
+            "cues": ["raidwide"],
+            "castActionIds": [4205],
+            "castBar": {
+              "abilityName": "Sacred Cross",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Ser Zephirin starts a very long cast.",
+              "do": "Hit Zephirin as hard as you can.",
+              "say": "You can’t interrupt it, and it hits everybody. The less health he has left at the end, the less it hurts."
             }
           },
           {
@@ -81,13 +154,23 @@
             "mechanicName": "Comet and Meteor Circles",
             "command": "Destroy every circle before it lands",
             "see": "Comet circles form at the edge and a Meteor Circle appears in the arena",
-            "detail": "Switch to the circles promptly while continuing to dodge the knights' attacks. Letting them resolve makes the final knight sequence substantially harder.",
+            "detail": "Switch to the circles promptly while continuing to dodge the knights' attacks. Each circle that is still there when it lands hits the whole group.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [4235],
+            "castBar": {
+              "abilityName": "Holy Meteor",
+              "sourceIds": ["game-data"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Circles at the edge and one in the middle.",
+              "do": "Kill the circles fast.",
+              "say": "Each one that lands hits everybody. Meanwhile a knight sends rings out from the middle, and only the part behind his back is safe from them."
             }
           }
         ]
@@ -97,10 +180,10 @@
       {
         "id": "cgwiki",
         "title": "The Singularity Reactor",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Singularity_Reactor",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Singularity_Reactor?oldid=1599340",
         "kind": "wiki",
-        "revision": "oldid 1439430",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599340",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -108,7 +191,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-singularity-reactor",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -117,6 +200,15 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Singularity Reactor",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Trial/T03Thordan.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
