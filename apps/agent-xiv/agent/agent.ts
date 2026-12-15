@@ -34,4 +34,6 @@ export default defineAgent({
   }),
   modelContextWindowTokens: AGENT_CONTEXT_WINDOW_TOKENS,
   reasoning: DEFAULT_AGENT_SETTINGS.reasoning,
+  // Eve ends a session after 30 days by default, and that chat then refuses new messages.
+  limits: { sessionTimeoutMs: false },
 });
