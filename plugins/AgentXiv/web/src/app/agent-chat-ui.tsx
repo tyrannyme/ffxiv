@@ -66,6 +66,7 @@ import {
   getComposerSuggestion,
 } from "./composer-command-menu";
 import { ContextUsage } from "./context-usage";
+import { PictureButton } from "./picture-viewer";
 import { useTypeAnywhere } from "./use-type-anywhere";
 
 const NO_SKILLS: readonly AgentSkillOption[] = [];
@@ -411,6 +412,7 @@ function ComposerQueue({
 function ComposerAttachments() {
   const attachments = usePromptInputAttachments();
   if (attachments.files.length === 0) return null;
+  const pictures = attachments.files.filter((file) => file.mediaType.startsWith("image/"));
 
   return (
     <PromptInputHeader className="px-3 pt-3 pb-0">
@@ -421,26 +423,30 @@ function ComposerAttachments() {
 
           if (isImage) {
             return (
-              <Attachment
-                className="w-32 border-0 bg-transparent"
+              <div
+                className="relative size-16 shrink-0 overflow-hidden rounded-lg border border-border/80 transition-[opacity,scale] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none starting:scale-95 starting:opacity-0"
                 key={file.id}
-                orientation="vertical"
-                size="sm"
               >
-                <AttachmentMedia className="w-full! rounded-xl" variant="image">
-                  <img alt={label} height={128} src={file.url} width={128} />
-                </AttachmentMedia>
-                <AttachmentActions className="top-1 right-1">
-                  <AttachmentAction
-                    aria-label={`Remove ${label}`}
-                    className="relative rounded-full shadow-sm after:absolute after:-inset-2.5 after:content-['']"
-                    onClick={() => attachments.remove(file.id)}
-                    variant="secondary"
-                  >
-                    <XIcon aria-hidden="true" />
-                  </AttachmentAction>
-                </AttachmentActions>
-              </Attachment>
+                <PictureButton
+                  className="block size-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                  index={pictures.indexOf(file)}
+                  pictures={pictures.map(({ filename = "Picture", url }) => ({
+                    name: filename,
+                    url,
+                  }))}
+                >
+                  <img alt={label} className="size-full object-cover" src={file.url} />
+                </PictureButton>
+                <button
+                  aria-label={`Remove ${label}`}
+                  className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-md bg-black/65 text-white ring-1 ring-white/20 outline-none hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-white"
+                  onClick={() => attachments.remove(file.id)}
+                  onMouseDown={(event) => event.preventDefault()}
+                  type="button"
+                >
+                  <XIcon aria-hidden="true" className="size-3.5" />
+                </button>
+              </div>
             );
           }
 

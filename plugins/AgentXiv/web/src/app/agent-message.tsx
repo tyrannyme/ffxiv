@@ -1,47 +1,45 @@
-import { CheckIcon, CopyIcon, DownloadIcon, FileIcon, RefreshCwIcon } from "lucide-react";
+import { DownloadIcon, RefreshCwIcon } from "lucide-react";
 import { Fragment, memo, type ReactNode, useEffect, useState } from "react";
-import { toast } from "sonner";
 
-import { MessageAction, MessageActions, MessageResponse } from "@/components/ai-elements/message";
+import { MessageResponse } from "@/components/ai-elements/message";
 import { Tool, ToolContent, ToolData, ToolHeader } from "@/components/ai-elements/tool";
-import {
-  Attachment,
-  AttachmentContent,
-  AttachmentDescription,
-  AttachmentMedia,
-  AttachmentTitle,
-} from "@/components/ui/attachment";
 import { Button } from "@/components/ui/button";
 import { Bubble, BubbleContent, BubbleGroup } from "@/components/ui/bubble";
 import { Marker, MarkerContent } from "@/components/ui/marker";
 import { Message, MessageContent, MessageFooter } from "@/components/ui/message";
-import type { FilePart, Message as ChatMessage, MessagePart, Source, ToolPart } from "@/lib/api";
+import type { Message as ChatMessage, MessagePart, Source, ToolPart } from "@/lib/api";
 import { finishedLength, useFinishedText } from "@/lib/finished-text";
 import { removeAppLinks } from "@/lib/places";
 import { cn } from "@/lib/utils";
 import { AgentTurnActivity, AgentWorkingIndicator } from "./agent-turn-activity";
+import { PictureButton } from "./picture-viewer";
 import { PlacesInAnswer } from "./place-link";
+import { CopyButton, MessageTime, UserMessage } from "./user-message";
 
-export const AgentMessage = memo(function AgentMessage({
-  canRegenerate,
-  message,
-  onAnswer,
-  onRegenerate,
-}: Readonly<{
+type AgentMessageProps = Readonly<{
   canRegenerate: boolean;
   message: ChatMessage;
   /** Sends what the player chose. Only the last message can still be answered. */
   onAnswer?: (choice: string) => void;
   onRegenerate: () => void;
-}>) {
-  const isUser = message.role === "user";
+}>;
+
+export const AgentMessage = memo(function AgentMessage(props: AgentMessageProps) {
+  return props.message.role === "user" ? (
+    <UserMessage message={props.message} />
+  ) : (
+    <AnswerMessage {...props} />
+  );
+});
+
+function AnswerMessage({ canRegenerate, message, onAnswer, onRegenerate }: AgentMessageProps) {
   const isStreaming = message.state === "running";
   const answerIndex = findAnswer(message.parts, isStreaming);
   const beforeQuestion = findTextBeforeQuestion(message.parts);
   const isWork = (part: MessagePart, index: number) =>
     index !== beforeQuestion && isActivityPart(part, index, answerIndex);
   const isCancelled = message.state === "stopped";
-  const activityParts = isUser ? [] : compactActivityParts(message.parts.filter(isWork));
+  const activityParts = compactActivityParts(message.parts.filter(isWork));
   const answer = message.parts[answerIndex];
   const copyText = answer?.type === "text" ? answer.text : undefined;
   const lastPart = message.parts.at(-1);
@@ -49,9 +47,9 @@ export const AgentMessage = memo(function AgentMessage({
   const isLookingFurther = answerIndex < message.parts.length - 1;
 
   return (
-    <Message align={isUser ? "end" : "start"}>
+    <Message align="start">
       <MessageContent>
-        <h2 className="sr-only">{isUser ? "You" : "Agent XIV"}</h2>
+        <h2 className="sr-only">Agent XIV</h2>
         <BubbleGroup>
           {activityParts.length > 0 ? (
             <AgentTurnActivity
@@ -63,12 +61,7 @@ export const AgentMessage = memo(function AgentMessage({
               step={lastPart && lastPart.type !== "text" ? describeStep(lastPart) : undefined}
             >
               {activityParts.map((part, index) => (
-                <AgentMessagePart
-                  inActivity
-                  isUser={false}
-                  key={partKey(part, index)}
-                  part={part}
-                />
+                <AgentMessagePart inActivity key={partKey(part, index)} part={part} />
               ))}
             </AgentTurnActivity>
           ) : isStreaming && answerIndex < 0 ? (
@@ -80,13 +73,9 @@ export const AgentMessage = memo(function AgentMessage({
             ) : null,
           )}
           {message.parts.map((part, index) =>
-            !isUser &&
-            part.type !== "file" &&
-            index !== answerIndex &&
-            index !== beforeQuestion ? null : (
+            index !== answerIndex && index !== beforeQuestion ? null : (
               <AgentMessagePart
                 inActivity={false}
-                isUser={isUser}
                 key={partKey(part, index)}
                 isComplete={!isStreaming || index < message.parts.length - 1}
                 part={part}
@@ -108,23 +97,28 @@ export const AgentMessage = memo(function AgentMessage({
           {message.sources && !isStreaming && copyText ? (
             <Sources sources={message.sources} />
           ) : null}
-          {!isUser && isCancelled && !copyText && activityParts.length === 0 ? (
+          {isCancelled && !copyText && activityParts.length === 0 ? (
             <p className="text-sm text-muted-foreground">Stopped before a reply was written.</p>
           ) : null}
         </BubbleGroup>
-        {!isUser && !isStreaming && (copyText || canRegenerate) ? (
-          <MessageFooter className="opacity-60 transition-opacity motion-reduce:transition-none sm:opacity-0 sm:group-hover/message:opacity-100 sm:group-focus-within/message:opacity-100">
-            <MessageActions>
-              {copyText ? <CopyMessageAction text={copyText} /> : null}
-              {canRegenerate ? (
-                <MessageAction label="Regenerate response" onClick={onRegenerate}>
-                  <RefreshCwIcon aria-hidden="true" />
-                </MessageAction>
-              ) : null}
-            </MessageActions>
+        {!isStreaming && (copyText || canRegenerate) ? (
+          <MessageFooter className="gap-1 opacity-0 transition-opacity duration-200 group-hover/message:opacity-100 focus-within:opacity-100 motion-reduce:transition-none pointer-coarse:opacity-100">
+            {copyText ? <CopyButton text={removeAppLinks(copyText)} /> : null}
+            {canRegenerate ? (
+              <Button
+                aria-label="Answer again"
+                onClick={onRegenerate}
+                size="icon-xs"
+                type="button"
+                variant="ghost"
+              >
+                <RefreshCwIcon aria-hidden="true" />
+              </Button>
+            ) : null}
+            <MessageTime date={message.finishedAt ?? message.createdAt} />
           </MessageFooter>
         ) : null}
-        {!isUser && isCancelled && copyText && activityParts.length === 0 ? (
+        {isCancelled && copyText && activityParts.length === 0 ? (
           <MessageFooter>
             <Marker>
               <MarkerContent>Stopped</MarkerContent>
@@ -134,7 +128,7 @@ export const AgentMessage = memo(function AgentMessage({
       </MessageContent>
     </Message>
   );
-});
+}
 
 const SITES: Readonly<Record<string, string>> = {
   "ffxiv.consolegameswiki.com": "Console Games Wiki",
@@ -171,41 +165,14 @@ function Sources({ sources }: Readonly<{ sources: readonly Source[] }>) {
   );
 }
 
-function CopyMessageAction({ text }: Readonly<{ text: string }>) {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return undefined;
-    const timeout = window.setTimeout(() => setCopied(false), 1_500);
-    return () => window.clearTimeout(timeout);
-  }, [copied]);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(removeAppLinks(text));
-      setCopied(true);
-    } catch {
-      toast.error("Couldn’t copy this message.");
-    }
-  };
-
-  return (
-    <MessageAction label={copied ? "Copied" : "Copy message"} onClick={copy}>
-      {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
-    </MessageAction>
-  );
-}
-
 function AgentMessagePart({
   inActivity,
   isComplete = true,
-  isUser,
   part,
   placeholder,
 }: Readonly<{
   inActivity: boolean;
   isComplete?: boolean;
-  isUser: boolean;
   part: MessagePart;
   /** Stands here until the first piece of the answer is ready. */
   placeholder?: ReactNode;
@@ -223,24 +190,13 @@ function AgentMessagePart({
           </MessageResponse>
         );
       }
-      if (!isUser) {
-        return <Answer isComplete={isComplete} placeholder={placeholder} text={part.text} />;
-      }
-      const keepOnOneLine = part.text.length <= 24 && !part.text.includes("\n");
-      return (
-        <Bubble align="end" className={cn(keepOnOneLine && "w-auto max-w-none")} variant="default">
-          <BubbleContent className={cn(keepOnOneLine && "w-max max-w-none")}>
-            <p className={cn("whitespace-pre-wrap", keepOnOneLine && "whitespace-nowrap")}>
-              {part.text}
-            </p>
-          </BubbleContent>
-        </Bubble>
-      );
+      return <Answer isComplete={isComplete} placeholder={placeholder} text={part.text} />;
     }
     case "reasoning":
       return <ReasoningSummary text={part.text} />;
     case "file":
-      return <AttachmentPart part={part} />;
+      // Only the player sends files.
+      return null;
     case "dynamic-tool":
       return (
         <Tool>
@@ -487,9 +443,12 @@ function titleCaseWord(word: string) {
 function GamePicture({ url }: Readonly<{ url: string }>) {
   return (
     <figure className="group/picture relative w-full max-w-xl overflow-hidden rounded-xl border border-border/70">
-      <a href={url} rel="noreferrer" target="_blank">
+      <PictureButton
+        className="block w-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        pictures={[{ name: "Your game just now", url }]}
+      >
         <img alt="Your game just now" className="aspect-video w-full object-cover" src={url} />
-      </a>
+      </PictureButton>
       <Button
         aria-label="Save picture"
         className="absolute right-2 bottom-2 bg-background/80 backdrop-blur-sm"
@@ -503,38 +462,6 @@ function GamePicture({ url }: Readonly<{ url: string }>) {
       </Button>
     </figure>
   );
-}
-
-function AttachmentPart({ part }: Readonly<{ part: FilePart }>) {
-  const label = part.filename;
-  const isImage = part.mediaType.startsWith("image/");
-
-  return (
-    <a aria-label={`Open ${label}`} href={part.url} rel="noreferrer" target="_blank">
-      <Attachment>
-        <AttachmentMedia variant={isImage ? "image" : "icon"}>
-          {isImage ? (
-            <img alt={label} height={40} src={part.url} width={40} />
-          ) : (
-            <FileIcon aria-hidden="true" />
-          )}
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>{label}</AttachmentTitle>
-          <AttachmentDescription>
-            {part.mediaType} · {formatBytes(part.size)}
-          </AttachmentDescription>
-        </AttachmentContent>
-      </Attachment>
-    </a>
-  );
-}
-
-function formatBytes(size: number) {
-  const formatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
-  if (size < 1024) return `${formatter.format(size)} B`;
-  if (size < 1024 * 1024) return `${formatter.format(size / 1024)} KB`;
-  return `${formatter.format(size / (1024 * 1024))} MB`;
 }
 
 function partKey(part: MessagePart, index: number): string {

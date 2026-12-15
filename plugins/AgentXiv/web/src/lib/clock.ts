@@ -32,3 +32,13 @@ export function readClock(now = Date.now()) {
 function offsetAt(time: number) {
   return -new Date(time).getTimezoneOffset();
 }
+
+/** "14:32", "yesterday at 14:32", or with the date when it was longer ago. */
+export function formatMessageTime(date: Date, now: Date) {
+  const time = date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  if (date.toDateString() === now.toDateString()) return time;
+  if (date.toDateString() === yesterday.toDateString()) return `yesterday at ${time}`;
+  const year = date.getFullYear() === now.getFullYear() ? undefined : "numeric";
+  return `${date.toLocaleDateString(undefined, { day: "numeric", month: "short", year })}, ${time}`;
+}

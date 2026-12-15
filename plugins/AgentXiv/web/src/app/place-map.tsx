@@ -8,6 +8,8 @@ export type Place = Spot & {
   size?: number;
   /** The nearest one, by its number. */
   aetheryte?: number;
+  /** The player stands right there, or is in the same zone. */
+  near?: "here" | "zone";
 };
 
 /** The whole map at this width shows a few streets around the spot. */

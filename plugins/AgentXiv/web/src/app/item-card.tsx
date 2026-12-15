@@ -125,8 +125,12 @@ export function ItemCard({ children, id }: Readonly<{ children: ReactNode; id: s
               </span>
               {place ? (
                 <span className="flex flex-wrap items-center gap-2">
-                  <FlagButton place={place} />
-                  {place.aetheryte ? (
+                  {place.near === "here" ? (
+                    <b className="text-sm">You’re here.</b>
+                  ) : (
+                    <FlagButton place={place} />
+                  )}
+                  {place.aetheryte && !place.near ? (
                     <TeleportButton id={`${place.aetheryte}`}>Teleport</TeleportButton>
                   ) : null}
                 </span>
