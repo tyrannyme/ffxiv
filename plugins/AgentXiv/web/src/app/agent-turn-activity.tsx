@@ -1,65 +1,83 @@
-import { ChevronDownIcon } from "lucide-react";
+import { ChevronRightIcon } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
-import { Spinner } from "@/components/ui/spinner";
+import { cn } from "@/lib/utils";
 
-export function AgentWorkingIndicator() {
+/** Holds the answer's place until its first piece is ready. */
+export function AgentWorkingIndicator({ startedAt }: Readonly<{ startedAt: string }>) {
   return (
-    <Marker aria-live="polite" aria-label="Agent XIV is working" className="py-1">
-      <MarkerIcon>
-        <Spinner aria-hidden="true" aria-label={undefined} />
-      </MarkerIcon>
-      <MarkerContent>Working…</MarkerContent>
-    </Marker>
+    <p className="text-sm leading-6 text-muted-foreground tabular-nums">
+      <span className="shimmer motion-reduce:shimmer-none">
+        <WorkedFor startedAt={startedAt} />
+      </span>
+    </p>
   );
 }
 
+/** One line that says what is happening now. The steps behind it open on request. */
 export function AgentTurnActivity({
   children,
+  className,
   finishedAt,
   isCancelled,
   isStreaming,
   startedAt,
+  step,
 }: Readonly<{
   children: ReactNode;
+  className?: string;
   finishedAt?: string;
   isCancelled: boolean;
   isStreaming: boolean;
   startedAt: string;
+  /** What it is doing now. Nothing while it writes the answer. */
+  step?: string;
 }>) {
-  const [open, setOpen] = useState(isStreaming);
-  const [now, setNow] = useState(() => Date.now());
-
-  useEffect(() => {
-    setOpen(isStreaming);
-    if (!isStreaming) return undefined;
-    const interval = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(interval);
-  }, [isStreaming]);
-
-  const end = finishedAt ? Date.parse(finishedAt) : now;
-  const seconds = Math.max(0, Math.round((end - Date.parse(startedAt)) / 1000));
-  const label = isCancelled
-    ? `Work stopped · ${formatDuration(seconds)}`
-    : `${isStreaming ? "Working" : "Work details"} · ${formatDuration(seconds)}`;
-
   return (
-    <Collapsible className="w-full" onOpenChange={setOpen} open={open}>
-      <CollapsibleTrigger className="group/trigger flex items-center gap-1.5 py-1 text-left text-sm text-muted-foreground hover:text-foreground">
-        {isStreaming ? <Spinner aria-hidden="true" aria-label={undefined} /> : null}
-        <span className="tabular-nums">{label}</span>
-        <ChevronDownIcon
+    <Collapsible className={cn("w-full", className)}>
+      <CollapsibleTrigger className="group/trigger flex max-w-full min-w-0 items-center gap-1.5 text-left text-sm leading-6 text-muted-foreground hover:text-foreground">
+        <span className="shrink-0 tabular-nums">
+          <WorkedFor
+            finishedAt={isStreaming ? undefined : finishedAt}
+            isCancelled={isCancelled}
+            startedAt={startedAt}
+          />
+        </span>
+        {isStreaming && step ? (
+          <span aria-live="polite" className="shimmer min-w-0 truncate motion-reduce:shimmer-none">
+            {step}
+          </span>
+        ) : null}
+        <ChevronRightIcon
           aria-hidden="true"
-          className="size-4 transition-transform group-data-panel-open/trigger:rotate-180 motion-reduce:transition-none"
+          className="size-3.5 shrink-0 group-data-panel-open/trigger:rotate-90"
         />
       </CollapsibleTrigger>
-      <CollapsibleContent className="mt-1 flex flex-col gap-1 border-l border-border py-1 pl-3 data-closed:animate-out data-open:animate-in motion-reduce:animate-none">
+      <CollapsibleContent className="mt-1 flex flex-col gap-1 border-l border-border py-1 pl-3">
         {children}
       </CollapsibleContent>
     </Collapsible>
   );
+}
+
+function WorkedFor({
+  finishedAt,
+  isCancelled = false,
+  startedAt,
+}: Readonly<{ finishedAt?: string; isCancelled?: boolean; startedAt: string }>) {
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (finishedAt) return undefined;
+    const interval = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(interval);
+  }, [finishedAt]);
+
+  const end = finishedAt ? Date.parse(finishedAt) : now;
+  const seconds = Math.max(0, Math.round((end - Date.parse(startedAt)) / 1000));
+  if (!finishedAt) return seconds === 0 ? "Working" : `Working for ${formatDuration(seconds)}`;
+  return `${isCancelled ? "You stopped after" : "Worked for"} ${formatDuration(Math.max(1, seconds))}`;
 }
 
 function formatDuration(seconds: number) {

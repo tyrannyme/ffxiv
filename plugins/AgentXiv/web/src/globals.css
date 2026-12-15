@@ -201,3 +201,31 @@
     animation: thread-title-marquee 1.8s ease-in-out infinite alternate;
   }
 }
+
+/*
+ * A piece of an answer fades in when it arrives, and only then: a starting style applies once, to elements that were
+ * never on the page before.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .answer-pieces
+    :is(
+      li,
+      p,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      blockquote,
+      hr,
+      [data-streamdown="table-wrapper"],
+      [data-streamdown="code-block"]
+    ):not(li *, blockquote *) {
+    transition: opacity 600ms ease-out;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}

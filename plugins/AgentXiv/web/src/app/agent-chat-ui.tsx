@@ -218,7 +218,7 @@ export const AgentChatComposer = memo(function AgentChatComposer({
   const [dismissedSignature, setDismissedSignature] = useState<string>();
   const [focused, setFocused] = useState(false);
   const [value, setValue] = useState("");
-  const steerRef = useRef(false);
+  const queueRef = useRef(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const activeSuggestion = useMemo(
     () => (focused ? getComposerSuggestion(value, caret) : undefined),
@@ -232,8 +232,8 @@ export const AgentChatComposer = memo(function AgentChatComposer({
   };
 
   const submitMessage = async (message: PromptInputMessage) => {
-    const steer = steerRef.current;
-    steerRef.current = false;
+    const steer = isBusy && !queueRef.current;
+    queueRef.current = false;
     changeComposerValue("", 0);
     try {
       await onSubmit(message, steer);
@@ -291,13 +291,13 @@ export const AgentChatComposer = memo(function AgentChatComposer({
                 if (event.key !== "Enter" || !(event.metaKey || event.ctrlKey)) return;
                 if (event.nativeEvent.isComposing) return;
                 event.preventDefault();
-                steerRef.current = true;
+                queueRef.current = isBusy;
                 event.currentTarget.form?.requestSubmit();
               }}
               onKeyUp={(event) => setCaret(event.currentTarget.selectionStart)}
               placeholder={
                 isBusy
-                  ? "Queue a follow-up, or Ctrl+Enter to steer…"
+                  ? "Change course, or Ctrl+Enter to ask it next…"
                   : "Ask about items, quests or lore…"
               }
               ref={textareaRef}
@@ -331,35 +331,46 @@ export const AgentChatComposer = memo(function AgentChatComposer({
                 }
                 usage={usage}
               />
-              {isBusy ? (
-                <Button
-                  aria-label="Stop generating"
-                  className="rounded-full"
-                  onClick={onStop}
-                  size="icon-sm"
-                  type="button"
-                  variant="outline"
-                >
-                  <SquareIcon aria-hidden="true" className="size-3.5 fill-current" />
-                </Button>
-              ) : null}
-              <PromptInputSubmit
-                aria-label={isBusy ? "Queue message" : "Send message"}
-                className="rounded-full bg-linear-to-b from-brand-highlight via-brand to-brand-shadow text-brand-foreground shadow-sm hover:brightness-105"
-                disabled={models.length === 0}
+              <SendButton
+                canSend={models.length > 0}
+                isBusy={isBusy}
+                isTyping={value.trim() !== ""}
+                onStop={onStop}
               />
             </div>
           </PromptInputFooter>
         </PromptInput>
-        {isBusy ? (
-          <p className="mt-2 px-1 text-xs text-muted-foreground">
-            Enter queues · Ctrl+Enter steers (stops the answer)
-          </p>
-        ) : null}
       </div>
     </div>
   );
 });
+
+/** One button: it sends what was typed, and stops the answer when nothing was. */
+function SendButton({
+  canSend,
+  isBusy,
+  isTyping,
+  onStop,
+}: Readonly<{ canSend: boolean; isBusy: boolean; isTyping: boolean; onStop: () => void }>) {
+  const hasMessage = usePromptInputAttachments().files.length > 0 || isTyping;
+  const stops = isBusy && !hasMessage;
+
+  return (
+    <PromptInputSubmit
+      aria-label={stops ? "Stop" : "Send message"}
+      className={cn(
+        "size-9 rounded-full shadow-sm",
+        !stops &&
+          "bg-linear-to-b from-brand-highlight via-brand to-brand-shadow text-brand-foreground hover:brightness-105",
+      )}
+      disabled={!stops && !(canSend && hasMessage)}
+      onStop={onStop}
+      status={stops ? "streaming" : undefined}
+    >
+      {stops ? <SquareIcon aria-hidden="true" className="size-3.5 fill-current" /> : undefined}
+    </PromptInputSubmit>
+  );
+}
 
 function ComposerQueue({
   onRemove,

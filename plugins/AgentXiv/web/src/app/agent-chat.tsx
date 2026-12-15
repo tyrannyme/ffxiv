@@ -29,7 +29,6 @@ import {
   AgentChatProblem,
 } from "./agent-chat-ui";
 import { AgentMessage } from "./agent-message";
-import { AgentWorkingIndicator } from "./agent-turn-activity";
 import type { ComposerCommandId } from "./composer-command-menu";
 
 const showError = (error: unknown) =>
@@ -159,9 +158,7 @@ export function AgentChat({
                     messageId={message.id}
                     scrollAnchor={message.role === "user"}
                   >
-                    {message.state === "running" && message.parts.length === 0 ? (
-                      <AgentWorkingIndicator />
-                    ) : message.state !== "failed" || message.parts.length > 0 ? (
+                    {message.state !== "failed" || message.parts.length > 0 ? (
                       <AgentMessage
                         canRegenerate={canChat && message === last && message.state === "done"}
                         message={message}

@@ -11,6 +11,8 @@
 - Your character and their portrait are below your chats.
 - Searching your chats also finds what was said in them.
 - Answers are short, and quick when no search is needed.
+- Answers arrive in finished pieces instead of letter by letter, below one line that says what it is doing.
+- Enter while it answers changes its course. Ctrl+Enter asks your question after the answer.
 - It knows the time on your clock, and when the resets, Fashion Report, GATEs and the Jumbo Cactpot are.
 - Ask about the weather in any zone, gathering nodes that come and go, the next ocean fishing boats, and when a fish bites.
 - It sees what you have left today and this week, such as roulettes, custom deliveries and Wondrous Tails. So ask it what to do in the next half hour.

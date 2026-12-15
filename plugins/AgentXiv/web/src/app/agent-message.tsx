@@ -1,5 +1,5 @@
 import { CheckIcon, CopyIcon, DownloadIcon, FileIcon, RefreshCwIcon } from "lucide-react";
-import { Fragment, memo, useEffect, useState } from "react";
+import { Fragment, memo, type ReactNode, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { MessageAction, MessageActions, MessageResponse } from "@/components/ai-elements/message";
@@ -14,10 +14,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { Bubble, BubbleContent, BubbleGroup } from "@/components/ui/bubble";
 import { Marker, MarkerContent } from "@/components/ui/marker";
-import { Message, MessageContent, MessageFooter, MessageHeader } from "@/components/ui/message";
+import { Message, MessageContent, MessageFooter } from "@/components/ui/message";
 import type { FilePart, Message as ChatMessage, MessagePart, Source, ToolPart } from "@/lib/api";
+import { finishedLength, useFinishedText } from "@/lib/finished-text";
 import { cn } from "@/lib/utils";
-import { AgentTurnActivity } from "./agent-turn-activity";
+import { AgentTurnActivity, AgentWorkingIndicator } from "./agent-turn-activity";
 
 export const AgentMessage = memo(function AgentMessage({
   canRegenerate,
@@ -28,29 +29,34 @@ export const AgentMessage = memo(function AgentMessage({
   message: ChatMessage;
   onRegenerate: () => void;
 }>) {
-  const lastTextIndex = message.parts.findLastIndex((part) => part.type === "text");
   const isUser = message.role === "user";
   const isStreaming = message.state === "running";
+  const answerIndex = findAnswer(message.parts, isStreaming);
   const isCancelled = message.state === "stopped";
   const activityParts = isUser
     ? []
     : compactActivityParts(
-        message.parts.filter((part, index) => isActivityPart(part, index, lastTextIndex)),
+        message.parts.filter((part, index) => isActivityPart(part, index, answerIndex)),
       );
-  const finalTextPart = message.parts[lastTextIndex];
-  const copyText = finalTextPart?.type === "text" ? finalTextPart.text : undefined;
+  const answer = message.parts[answerIndex];
+  const copyText = answer?.type === "text" ? answer.text : undefined;
+  const lastPart = message.parts.at(-1);
+  // The player reads on from the last thing it said, so what it does next stands below that.
+  const isLookingFurther = answerIndex < message.parts.length - 1;
 
   return (
     <Message align={isUser ? "end" : "start"}>
       <MessageContent>
-        <MessageHeader>{isUser ? "You" : "Agent XIV"}</MessageHeader>
+        <h2 className="sr-only">{isUser ? "You" : "Agent XIV"}</h2>
         <BubbleGroup>
           {activityParts.length > 0 ? (
             <AgentTurnActivity
+              className={cn(isStreaming && answerIndex >= 0 && isLookingFurther && "order-last")}
               finishedAt={message.finishedAt}
               isCancelled={isCancelled}
               isStreaming={isStreaming}
               startedAt={message.createdAt}
+              step={lastPart && lastPart.type !== "text" ? describeStep(lastPart) : undefined}
             >
               {activityParts.map((part, index) => (
                 <AgentMessagePart
@@ -58,10 +64,11 @@ export const AgentMessage = memo(function AgentMessage({
                   isUser={false}
                   key={partKey(part, index)}
                   part={part}
-                  showCaret={false}
                 />
               ))}
             </AgentTurnActivity>
+          ) : isStreaming && answerIndex < 0 ? (
+            <AgentWorkingIndicator startedAt={message.createdAt} />
           ) : null}
           {message.parts.map((part) =>
             part.type === "dynamic-tool" && part.picture ? (
@@ -69,13 +76,18 @@ export const AgentMessage = memo(function AgentMessage({
             ) : null,
           )}
           {message.parts.map((part, index) =>
-            !isUser && isActivityPart(part, index, lastTextIndex) ? null : (
+            !isUser && part.type !== "file" && index !== answerIndex ? null : (
               <AgentMessagePart
                 inActivity={false}
                 isUser={isUser}
                 key={partKey(part, index)}
+                isComplete={!isStreaming || index < message.parts.length - 1}
                 part={part}
-                showCaret={isStreaming && !isUser && index === lastTextIndex}
+                placeholder={
+                  activityParts.length === 0 ? (
+                    <AgentWorkingIndicator startedAt={message.createdAt} />
+                  ) : null
+                }
               />
             ),
           )}
@@ -98,7 +110,7 @@ export const AgentMessage = memo(function AgentMessage({
             </MessageActions>
           </MessageFooter>
         ) : null}
-        {!isUser && isCancelled && !isStreaming ? (
+        {!isUser && isCancelled && copyText && activityParts.length === 0 ? (
           <MessageFooter>
             <Marker>
               <MarkerContent>Stopped</MarkerContent>
@@ -172,14 +184,17 @@ function CopyMessageAction({ text }: Readonly<{ text: string }>) {
 
 function AgentMessagePart({
   inActivity,
+  isComplete = true,
   isUser,
   part,
-  showCaret,
+  placeholder,
 }: Readonly<{
   inActivity: boolean;
+  isComplete?: boolean;
   isUser: boolean;
   part: MessagePart;
-  showCaret: boolean;
+  /** Stands here until the first piece of the answer is ready. */
+  placeholder?: ReactNode;
 }>) {
   switch (part.type) {
     case "text": {
@@ -194,28 +209,16 @@ function AgentMessagePart({
           </MessageResponse>
         );
       }
-      const keepOnOneLine = isUser && part.text.length <= 24 && !part.text.includes("\n");
+      if (!isUser) {
+        return <Answer isComplete={isComplete} placeholder={placeholder} text={part.text} />;
+      }
+      const keepOnOneLine = part.text.length <= 24 && !part.text.includes("\n");
       return (
-        <Bubble
-          align={isUser ? "end" : "start"}
-          className={cn(keepOnOneLine && "w-auto max-w-none")}
-          variant={isUser ? "default" : "ghost"}
-        >
+        <Bubble align="end" className={cn(keepOnOneLine && "w-auto max-w-none")} variant="default">
           <BubbleContent className={cn(keepOnOneLine && "w-max max-w-none")}>
-            {isUser ? (
-              <p className={cn("whitespace-pre-wrap", keepOnOneLine && "whitespace-nowrap")}>
-                {part.text}
-              </p>
-            ) : (
-              <MessageResponse
-                caret="block"
-                isAnimating={showCaret}
-                mode={showCaret ? "streaming" : "static"}
-                parseIncompleteMarkdown={showCaret}
-              >
-                {part.text}
-              </MessageResponse>
-            )}
+            <p className={cn("whitespace-pre-wrap", keepOnOneLine && "whitespace-nowrap")}>
+              {part.text}
+            </p>
           </BubbleContent>
         </Bubble>
       );
@@ -238,9 +241,58 @@ function AgentMessagePart({
   return part satisfies never;
 }
 
-/** Everything before the last text is on the way to the answer. */
-function isActivityPart(part: MessagePart, index: number, lastTextIndex: number) {
-  return part.type !== "file" && (part.type !== "text" || index !== lastTextIndex);
+/**
+ * The answer arrives in finished pieces that fade in once. Nothing fades that was already there when the page or the
+ * chat opened.
+ */
+function Answer({
+  isComplete,
+  placeholder,
+  text,
+}: Readonly<{ isComplete: boolean; placeholder: ReactNode; text: string }>) {
+  const shown = useFinishedText(text, isComplete);
+  // Changing the mode at the end would build every block again.
+  const [mode] = useState<"static" | "streaming">(isComplete ? "static" : "streaming");
+  const [fades, setFades] = useState(!isComplete && !shown);
+
+  useEffect(() => {
+    if (mode === "static") return undefined;
+    const timeout = window.setTimeout(() => setFades(true), 100);
+    return () => window.clearTimeout(timeout);
+  }, [mode]);
+
+  if (!shown.trim()) return placeholder;
+
+  return (
+    <Bubble align="start" variant="ghost">
+      <BubbleContent className={cn(fades && "answer-pieces")}>
+        <MessageResponse mode={mode} parseIncompleteMarkdown={false}>
+          {shown}
+        </MessageResponse>
+      </BubbleContent>
+    </Bubble>
+  );
+}
+
+/** The last text with something to show. Until then, the player keeps reading the one before it. */
+function findAnswer(parts: readonly MessagePart[], isStreaming: boolean) {
+  const last = parts.findLastIndex((part) => part.type === "text");
+  const part = parts[last];
+  if (!isStreaming || last < parts.length - 1 || part?.type !== "text") return last;
+  if (finishedLength(part.text) > 0) return last;
+  const previous = parts.findLastIndex((other, index) => other.type === "text" && index < last);
+  return previous < 0 ? last : previous;
+}
+
+/** Everything before the answer is on the way to it. */
+function isActivityPart(part: MessagePart, index: number, answerIndex: number) {
+  return part.type !== "file" && (part.type !== "text" || index < answerIndex);
+}
+
+/** The step in a few plain words, for the line above the answer. */
+function describeStep(part: MessagePart) {
+  if (part.type === "dynamic-tool") return toolTitle(part);
+  return part.type === "reasoning" ? reasoningStage(part.text) : undefined;
 }
 
 /** What a tool is doing, and what it has done. */
