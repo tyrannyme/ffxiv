@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,11 +52,21 @@
             "see": "Purple circles appear beneath defeated moogle adds",
             "detail": "A corpse left inside is revived at full health. Keeping corpses away from the edge leaves room to move them again on a later revive attempt.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [6015, 6016],
+            "castBar": {
+              "abilityName": "Pom Praise",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Purple circles appear under defeated moogles.",
+              "do": "Hit them out of the circles.",
+              "say": "Every hit pushes a body a bit. One that is still in a circle gets back up with full health. Push them toward the middle."
             }
           },
           {
@@ -72,6 +83,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Captain Mogsun joins the fight.",
+              "do": "Kill Captain Mogsun first.",
+              "say": "While he is tied to Moglin, nothing hurts the boss. When a purple circle appears under his body, hit him out of it too."
             }
           }
         ]
@@ -93,6 +109,32 @@
         },
         "cards": [
           {
+            "id": "poqhiraj-burning-bright",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Burning Bright",
+            "command": "Aim the line down the middle, away from the walls.",
+            "see": "Poqhiraj turns to one player and casts, with no mark on the floor",
+            "detail": "The line follows the player it is aimed at and breaks every wall it touches. Those walls are what stops the push of Gallop later. Everybody else stays out of the line.",
+            "cues": ["lane"],
+            "castActionIds": [6011],
+            "castBar": {
+              "abilityName": "Burning Bright",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "The horse turns to one of you and casts.",
+              "do": "Keep the line down the middle.",
+              "say": "It breaks every wall it touches, and you need those walls later. Is it aimed at somebody else? Then get out of the line."
+            }
+          },
+          {
             "id": "poqhiraj-cloud-call",
             "type": "lead",
             "placement": "lead",
@@ -101,27 +143,61 @@
             "see": "A purple marker appears over a player",
             "detail": "The cloud repeatedly damages nearby players and destroys adjacent walls. Using an already-open side preserves the remaining corridor; tanks should also leave its pulses.",
             "cues": ["poison", "sequence"],
+            "castActionIds": [6009, 6010],
+            "castBar": {
+              "abilityName": "Cloud Call",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "A purple mark appears over one of you.",
+              "do": "Marked? Go to a wall that is broken.",
+              "say": "A thundercloud appears there. It hurts everyone close to it, makes them take more damage and breaks walls. Keep it away from the party.",
+              "roles": {
+                "tank": {
+                  "do": "Marked? Broken wall. If not, stay clear.",
+                  "say": "Every hit from the cloud makes you take more damage, so pull the horse away from it."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [6010],
+                  "see": "The thundercloud starts to crackle.",
+                  "do": "Get far away from the cloud.",
+                  "say": "It hits a big circle around it, again and again, and each hit makes you take more damage."
+                }
+              ]
             }
           },
           {
             "id": "poqhiraj-charge",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Charge",
+            "mechanicName": "Gallop",
             "command": "Take the knockback into an intact wall.",
             "see": "Poqhiraj lands at one end of the corridor",
             "detail": "The charge pushes side players outward. A wall stops the push; an exposed side drops you into damaging electricity. If no wall is reachable, take the center knock-up instead.",
             "cues": ["knockback", "lane"],
+            "castActionIds": [5777, 5778, 5823],
+            "castBar": {
+              "abilityName": "Gallop",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "The horse has landed at one end and starts to run.",
+              "do": "Get a wall that still stands behind you.",
+              "say": "It pushes you sideways. Without a wall behind you, you land in the electric floor. No wall close? Stand in the middle and get thrown up instead."
             }
           }
         ]
@@ -143,19 +219,64 @@
         },
         "cards": [
           {
+            "id": "hraesvelgr-akh-morn",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Akh Morn",
+            "command": "Stack on the marked player and stay for every hit.",
+            "see": "A stack marker appears on one player",
+            "detail": "The first one hits five times, later ones six. Everybody shares each hit, so leaving early puts the rest of the damage on fewer players.",
+            "cues": ["stack"],
+            "castActionIds": [32132],
+            "castBar": {
+              "abilityName": "Akh Morn",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A stack marker appears on one of you.",
+              "do": "Stand together and stay there.",
+              "say": "It hits five or six times, and you share every hit. Don’t leave until it stops."
+            }
+          },
+          {
             "id": "hraesvelgr-diamond-storm",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Diamond Storm",
             "command": "On ice, stop moving unless your spot is marked.",
             "see": "The floor freezes and red circles appear",
-            "detail": "Movement slides you until you reach an edge or obstacle. Only move enough to slide out of a circle under you, then stop again immediately.",
+            "detail": "Every step slides you a fixed, short way, and you can't stop halfway. Only slide to get out of a circle or the line under you, then stop again immediately.",
             "cues": ["sequence"],
+            "castActionIds": [32128, 32134],
+            "castBar": {
+              "abilityName": "Diamond Storm",
+              "followupAbilityNames": ["Frigid Dive"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "The floor turns to ice.",
+              "do": "Stand still on the ice.",
+              "say": "Every step slides you a fixed way. Only move when a mark is under you, and look first where you will end up.",
+              "cases": [
+                {
+                  "casts": [32134],
+                  "see": "A wide line covers the middle of the ice.",
+                  "do": "In the line? Slide out to the side.",
+                  "say": "One step is enough, then stand still. Red circles appear on the ice too, so look where you will end up."
+                }
+              ]
             }
           },
           {
@@ -167,11 +288,21 @@
             "see": "One of Hraesvelgr's wings glows",
             "detail": "The glowing side is the cleave. Read the wing early instead of waiting for the hit.",
             "cues": ["cleave"],
+            "castActionIds": [32136, 32137],
+            "castBar": {
+              "abilityName": "Hallowed Wings",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "One of his wings glows.",
+              "do": "Go to the side without the glow.",
+              "say": "He hits the whole half of the floor under the glowing wing."
             }
           }
         ]
@@ -181,9 +312,10 @@
       {
         "id": "cgwiki",
         "title": "Sohr Khai",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Sohr_Khai",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Sohr_Khai?oldid=1599353",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599353"
       },
       {
         "id": "eorzean-tavern",
@@ -204,12 +336,26 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Sohr Khai modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Heavensward/Dungeon/D13SohrKhai",
+        "title": "BossMod: Sohr Khai",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Dungeon/D13SohrKhai",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: Sohr Khai",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/sohr-khai",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameranbu",
+        "title": "gameranbu.jp: Sohr Khai",
+        "url": "https://gameranbu.jp/ff14/9e97db93c5f0b4ccd54b",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,11 +52,30 @@
             "see": "Turrets appear around the arena and tether or target party members",
             "detail": "Turret Is fire tethered line attacks and Turret IIs place circle attacks. Unkilled turrets self-destruct for room-wide damage; clearing them also stops Regula's wall dashes.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [4321, 4323],
+            "castBar": {
+              "abilityName": "Self-detonate",
+              "alternateAbilityNames": ["Aetherochemical Laser"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Turrets appear, and one ties itself to a player.",
+              "do": "Kill the turrets first.",
+              "say": "One that lives too long blows up and hurts everyone. While they stand, Regula also keeps jumping to the walls and shooting lines.",
+              "cases": [
+                {
+                  "casts": [4323],
+                  "see": "A turret is about to blow up.",
+                  "do": "Kill that turret now.",
+                  "say": "If it finishes, the whole room gets hit, no matter where you stand."
+                }
+              ]
             }
           },
           {
@@ -76,6 +96,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Regula goes to the middle and starts a huge cone.",
+              "do": "Get behind Regula.",
+              "say": "It hits everything except a slice behind him, and it throws you far back."
             }
           }
         ]
@@ -115,6 +140,41 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Harmachis starts to change its shape.",
+              "do": "Look what it turns into.",
+              "say": "Snake with a stare: turn away. Machine: share the marked hit. Cobra: a hard hit on the tank.",
+              "cases": [
+                {
+                  "casts": [3790],
+                  "see": "It turns into the Naga.",
+                  "do": "Get ready to look away.",
+                  "say": "Its stare turns you to stone. Right after it come circles on players, so stand apart."
+                },
+                {
+                  "casts": [3792],
+                  "see": "It turns into the machine.",
+                  "do": "Stay close to the others.",
+                  "say": "First one player needs a partner in the circle. After that, everybody stands together for the second marker."
+                },
+                {
+                  "casts": [4328],
+                  "see": "It turns into the cobra.",
+                  "do": "Stay out of its front.",
+                  "say": "It hits harder in this shape, and it aims at the tank.",
+                  "roles": {
+                    "tank": {
+                      "do": "Use a defensive skill.",
+                      "say": "It hits harder in this shape, and Hood Swing comes without a warning."
+                    },
+                    "healer": {
+                      "do": "Keep the tank healthy.",
+                      "say": "It hits harder in this shape, and Hood Swing comes without a warning."
+                    }
+                  }
+                }
+              ]
             }
           },
           {
@@ -136,6 +196,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "The Naga casts Petrifaction.",
+              "do": "Turn your back to it.",
+              "say": "If you look at it, you turn to stone for a long time. Then stand apart, because circles hit the players right after."
             }
           },
           {
@@ -147,12 +212,21 @@
             "see": "A numbered rotating-sphere marker appears on a player in Anti-Machina form",
             "detail": "That many players must share the hit. For the later Gaseous Bomb stack marker, bring the whole party together.",
             "cues": ["stack"],
-            "castActionIds": [4334, 4335],
+            "castActionIds": [4334, 4335, 4771],
+            "castBar": {
+              "abilityName": "Ballistic Missile",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "One player is stuck, with balls above the marker.",
+              "do": "As many as it has balls go in.",
+              "say": "The stuck player can’t move and takes it all alone if nobody comes. When the next marker appears, everybody stands together."
             }
           }
         ]
@@ -179,13 +253,55 @@
             "mechanicName": "Fire Sphere / Circle of Ice",
             "command": "Stand on Frozen Stars; avoid Burning Stars",
             "see": "Ice stars make donuts while burning stars mark circle explosions",
-            "detail": "When Esoteric Fusion tethers a pair, the usual ice-star safe spots are covered: stand at the tethered ice pair's collision point instead. Keep both Ascians near the same health.",
+            "detail": "When Esoteric Fusion tethers two ice stars, the usual ice-star safe spots are covered: stand at their collision point instead. When it tethers burning stars, each pair blows up in a much bigger circle where it meets, so stay far from those points. Keep both Ascians near the same health.",
             "cues": ["donut", "sequence"],
+            "castActionIds": [31878, 31879, 31880, 33019, 31886, 31887, 31888, 33020],
+            "castBar": {
+              "abilityName": "Esoteric Fusion",
+              "alternateAbilityNames": [
+                "Circle of Ice",
+                "Circle of Ice Prime",
+                "Fire Sphere",
+                "Fire Sphere Prime"
+              ],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Stars of ice or fire appear on the floor.",
+              "do": "Go to the ice. Stay away from fire.",
+              "say": "Under an ice star you are safe. If two stars are tied together, what counts is the spot where they meet.",
+              "cases": [
+                {
+                  "casts": [31878, 31879],
+                  "see": "Ice stars appear.",
+                  "do": "Stand right under an ice star.",
+                  "say": "The ice hits all around each star, not under it. If two of them are tied together, stand where those two meet instead."
+                },
+                {
+                  "casts": [31880, 33019],
+                  "see": "Two ice stars are tied and move together.",
+                  "do": "Stand where the two ice stars meet.",
+                  "say": "Their ring covers the whole room except that spot. Under the other ice stars you get hit now."
+                },
+                {
+                  "casts": [31886, 31887],
+                  "see": "Fire stars appear.",
+                  "do": "Get away from the fire stars.",
+                  "say": "Each one blows up in a circle. If they are tied together, stay away from where they meet."
+                },
+                {
+                  "casts": [31888, 33020],
+                  "see": "Fire stars are tied and move together.",
+                  "do": "Get far from where they meet.",
+                  "say": "Two pairs meet, and each makes a very big blast. Keep away from any single fire star too."
+                }
+              ]
             }
           },
           {
@@ -206,6 +322,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Lahabrea marks one player with a line.",
+              "do": "Stand in the line with them.",
+              "say": "Everybody in the line shares the hit. Stand between Lahabrea and the marked player."
             }
           }
         ]
@@ -246,6 +367,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two ice stars and two pairs of fire, tied together.",
+              "do": "The shortest line goes off first.",
+              "say": "Short ice: stand in the middle, then run to the wall, away from fire. Short fire: wait near that wall, then run to the middle. Both hits can kill you."
             }
           },
           {
@@ -253,9 +380,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Universal Manipulation",
-            "command": "Resolve the symbol on your expiring debuff",
-            "see": "A raidwide gives each player one of five expiry debuffs",
-            "detail": "Ancient Circle: stack center. Dark Whispers: spread. Ancient Frost: stack on its target. Burning Chains: paired players run apart. Bleeding only needs healing. There are no portals in the reworked duty.",
+            "command": "Watch your timers; answer each debuff as it ends",
+            "see": "A raidwide gives everyone a set of debuffs with different timers",
+            "detail": "Ancient Circle: stack center. Dark Whispers: spread. Ancient Frost: stack on the marked player. Burning Chains: paired players run apart. Bleeding only needs healing. There are no portals in the reworked duty.",
             "cues": ["sequence", "spread"],
             "castActionIds": [31900],
             "castBar": {
@@ -267,6 +394,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "A big hit, and everyone gets a row of marks.",
+              "do": "Heal up and watch your timers.",
+              "say": "Ring: all stand together. Dark circles: spread out. Stack marker: go to it. Chains: run from your partner. Bleeding: just heal."
+            }
+          },
+          {
+            "id": "ascian-prime-entropic-flame",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Entropic Flame",
+            "command": "Line up with the marked player and share the hit",
+            "see": "A line stack marker points from Ascian Prime to one player",
+            "detail": "The line splits its damage between everyone inside. Stand between the boss and the marked player.",
+            "cues": ["line-stack"],
+            "castActionIds": [31906],
+            "castBar": {
+              "abilityName": "Entropic Flame",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "He marks one player with a line.",
+              "do": "Stand in the line with them.",
+              "say": "Everybody in the line shares the hit. Stand between him and the marked player."
             }
           },
           {
@@ -274,15 +432,51 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Arcane Revelation",
-            "command": "Dodge the shades and player circles cleanly",
+            "command": "Destroy the Arcane Sphere while you dodge the shades",
             "see": "Ascian Prime becomes untargetable and an Arcane Sphere fills the power gauge",
-            "detail": "Expect shade cross or cone attacks with player circles, then heavy raidwide damage. Every failure adds Vulnerability Up before Annihilation; the gauge reaching 100% is fatal.",
+            "detail": "The shades add cross or cone attacks together with circles on every player, then a double raidwide. Every failure adds Vulnerability Up before Annihilation, which hits harder the fuller the gauge is. The gauge reaching 100% is fatal.",
             "cues": ["raidwide", "sequence"],
+            "castActionIds": [
+              31913, 31914, 31915, 31916, 31917, 31918, 31919, 31920, 31921, 31922, 31923, 31924,
+              33024, 33025
+            ],
+            "castBar": {
+              "abilityName": "Arcane Revelation",
+              "followupAbilityNames": [
+                "Chilling Cross",
+                "Dark Blizzard III",
+                "Dark Fire II",
+                "Annihilation"
+              ],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A big sphere appears in the middle, with a gauge.",
+              "do": "Destroy the sphere.",
+              "say": "At 100% on the gauge, the whole party dies. The fuller it is when the sphere breaks, the harder the hit that follows.",
+              "cases": [
+                {
+                  "casts": [
+                    31914, 31915, 31916, 31917, 31918, 31919, 31920, 31921, 31922, 31923, 31924
+                  ],
+                  "see": "The shades mark the floor and every player.",
+                  "do": "Off the marks, away from the others.",
+                  "say": "Everybody has a circle, so stand apart. Every hit makes you take more damage. Keep hitting the sphere."
+                },
+                {
+                  "casts": [33024, 33025],
+                  "see": "He casts Annihilation.",
+                  "do": "Heal up and use defensive skills.",
+                  "say": "It hits everyone, and the fuller the gauge was, the harder."
+                }
+              ]
             }
           }
         ]
@@ -292,10 +486,10 @@
       {
         "id": "cgwiki",
         "title": "The Aetherochemical Research Facility",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Aetherochemical_Research_Facility",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Aetherochemical_Research_Facility?oldid=1599339",
         "kind": "wiki",
-        "revision": "Updated for Patch 6.3",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599339",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -307,10 +501,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: The Aetherochemical Research Facility",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Heavensward/Dungeon/D06TheAetherochemicalResearchFacility",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Dungeon/D06TheAetherochemicalResearchFacility",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "game-data",
@@ -319,6 +514,29 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Aetherochemical Research Facility",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/dungeon/aetherochemical_research_facility.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: The Aetherochemical Research Facility",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/aetherochemical-research-facility",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv",
+        "title": "ffxiv.guide: The Aetherochemical Research Facility",
+        "url": "https://ffxiv.guide/hw/the-aetherochemical-research-facility",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -46,16 +47,27 @@
             "id": "demon-of-the-tome-foil",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "Foil",
+            "mechanicName": "Folio",
             "command": "Move through the gaps between falling books",
             "see": "Books begin dropping in rapid floor-AoE patterns",
-            "detail": "Keep moving through the safe lanes. Tank the boss sideways so its body does not hide the edge telegraphs.",
+            "detail": "A narrow mark at the edge is only the first hit. A few seconds later the whole strip of floor across from it gets hit, as wide as that mark. The big book that drops in the middle also pushes you 5 yalms to the side.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [6460, 6461, 6463, 6464, 6465, 6466],
+            "castBar": {
+              "abilityName": "Folio",
+              "followupAbilityNames": ["Issue", "Discontinue"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide"]
+            },
+            "glance": {
+              "see": "Thin marks appear at the edge, and books fall.",
+              "do": "Don’t stand across from a thin mark.",
+              "say": "The thin mark is only the start: a few seconds later, the whole strip of floor across from it gets hit. The big book in the middle pushes you aside."
             }
           }
         ]
@@ -77,20 +89,55 @@
         },
         "cards": [
           {
+            "id": "liquid-flame-slosh",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Slosh",
+            "command": "Tethered player: run far away; others clear the line",
+            "see": "A tether ties Liquid Flame to one player",
+            "detail": "The boss charges at the tethered player. The hit is weaker the farther away they are, and everyone on its way is hit too.",
+            "cues": ["lane"],
+            "castActionIds": [6471],
+            "castBar": {
+              "abilityName": "Slosh",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "pocket-guide"]
+            },
+            "glance": {
+              "see": "A line ties the boss to one of you.",
+              "do": "Tied? Run far away from the boss.",
+              "say": "It charges at you, and far away it hurts less. Everybody else stays out of the line between you two."
+            }
+          },
+          {
             "id": "liquid-flame-ferrofluid",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Ferrofluid",
             "command": "Match the boss's sign: close; opposite: far",
             "see": "Each player and Liquid Flame receive + or − symbols",
-            "detail": "The wrong distance pulls or pushes you into the fire left around the arena. This follows the tornado form.",
+            "detail": "The same sign pushes you 10 yalms away from the boss, the opposite one pulls you 10 yalms to it. Fire burns in the middle and around the edge, and from the wrong distance you land in it. This follows the tornado form.",
             "cues": ["push", "sequence"],
             "castActionIds": [6475],
+            "castBar": {
+              "abilityName": "Ferrofluid",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "action-data"]
+            },
+            "glance": {
+              "see": "You and the boss get a plus or a minus.",
+              "do": "Same sign: close. Other sign: far.",
+              "say": "The same sign pushes you away, the other one pulls you in, 10 yalms. Fire burns in the middle and along the wall, so don’t stand in either."
             }
           },
           {
@@ -103,11 +150,20 @@
             "detail": "Missing your matching sigil deals damage and applies Vulnerability Up.",
             "cues": ["spread"],
             "castActionIds": [6473],
+            "castBar": {
+              "abilityName": "Seal of Night and Day",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "action-data"]
+            },
+            "glance": {
+              "see": "A sun or a moon appears over each of you.",
+              "do": "Stand on your own sign on the floor.",
+              "say": "Sun goes to the red sign, moon to the blue one. On the wrong one you get hurt and take more damage after it."
             }
           }
         ]
@@ -147,6 +203,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "action-data"]
+            },
+            "glance": {
+              "see": "Strix casts On the Properties of Quakes.",
+              "do": "Stand in a white circle.",
+              "say": "It makes you float, so the quake can’t hit you. On the ground you get stunned and take more damage after it. Stay in until it is over."
             }
           },
           {
@@ -168,6 +229,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "action-data"]
+            },
+            "glance": {
+              "see": "Strix casts On the Properties of Tornados.",
+              "do": "Stand in a black circle and stay.",
+              "say": "It makes you heavy, so the tornadoes can’t throw you into the air. Don’t leave when the cast ends, only when they have hit."
             }
           },
           {
@@ -177,7 +243,7 @@
             "mechanicName": "Imps → Thunder III",
             "command": "After becoming an imp, enter a green circle",
             "see": "On the Properties of Imps finishes before purple Thunder III markers",
-            "detail": "Wait for the imp transformation to apply, then use a green circle to clear it before Thunder III. An imp takes heavier thunder damage and cannot use actions.",
+            "detail": "Wait for the imp transformation to apply, then use a green circle to clear it before Thunder III, and leave the circle again: without Imp it turns you back into one. Then spread for the thunder, which hits a small circle around everyone. An imp takes heavier thunder damage and cannot use actions.",
             "cues": ["sequence", "spread"],
             "castActionIds": [6489, 6490],
             "castBar": {
@@ -190,6 +256,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "action-data"]
+            },
+            "glance": {
+              "see": "Strix turns all of you into imps.",
+              "do": "Imp? Step into a green circle.",
+              "say": "Wait until you are an imp, then go in and come out again. Thunder comes next, and it hits an imp much harder.",
+              "cases": [
+                {
+                  "casts": [6490],
+                  "see": "Purple marks appear over all of you.",
+                  "do": "Stand apart from each other.",
+                  "say": "Thunder hits a small circle around everyone. Still an imp? Go through a green circle first, or it hits you much harder."
+                }
+              ]
             }
           },
           {
@@ -201,9 +280,10 @@
             "see": "Behemoth Ward begins casting Ecliptic Meteor after rocks fall",
             "detail": "Avoid the two rock-drop proximity AoEs, then keep a rock between yourself and Behemoth Ward. With current damage, this sequence may not occur.",
             "cues": ["proximity", "sequence"],
-            "castActionIds": [6493],
+            "castActionIds": [6493, 6494],
             "castBar": {
               "abilityName": "Ecliptic Meteor",
+              "alternateAbilityNames": ["Meteor Impact"],
               "sourceIds": ["cgwiki", "pocket-guide", "action-data"]
             },
             "trust": {
@@ -211,6 +291,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pocket-guide", "action-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A behemoth in the middle starts a very long cast.",
+              "do": "Hide behind a fallen rock.",
+              "say": "Two rocks fall first: stay away from them while they drop. Then keep one between you and the behemoth, or the meteor can kill you.",
+              "cases": [
+                {
+                  "casts": [6494],
+                  "see": "A mark shows where a rock will fall.",
+                  "do": "Get away from where it falls.",
+                  "say": "The closer you are, the harder it hits. Don’t run too far: you need to hide behind that rock before the meteor."
+                }
+              ]
             }
           }
         ]
@@ -220,10 +314,10 @@
       {
         "id": "cgwiki",
         "title": "The Great Gubal Library (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Great_Gubal_Library_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Great_Gubal_Library_%28Hard%29?oldid=1490449",
         "kind": "wiki",
         "revision": "oldid 1490449",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "pocket-guide",
@@ -231,7 +325,7 @@
         "url": "https://ffxiv.guide/hw/the-great-gubal-library-hard",
         "kind": "article",
         "author": "FFXIV Pocket Guide",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "action-data",
@@ -248,6 +342,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Great Gubal Library (Hard)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Dungeon/D16GreatGubalLibraryHard",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Great Gubal Library (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/dungeon/gubal_library_hard.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

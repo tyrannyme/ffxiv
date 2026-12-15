@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -51,11 +52,21 @@
             "see": "Opposite cone attacks fan out, then rotate 90 degrees",
             "detail": "The first pair strikes front and back or left and right; the second pair covers the other axis. Later casts add circular ground markers, so keep moving through the open quadrants.",
             "cues": ["sequence", "lane"],
+            "castActionIds": [3963, 3964, 3965],
+            "castBar": {
+              "abilityName": "Double Sever",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv-pocket-guide"]
+            },
+            "glance": {
+              "see": "Two big cones appear on opposite sides of the boss.",
+              "do": "Stand between the cones, then swap.",
+              "say": "About four seconds later the other two quarters get hit. Stay close to the boss, so that it is one step. Later there are circles on the floor too."
             }
           }
         ]
@@ -77,23 +88,80 @@
         },
         "cards": [
           {
-            "id": "minotaur-1111-tonze-swipe",
-            "type": "lead",
-            "placement": "lead",
-            "mechanicName": "1111-tonze Swing",
-            "command": "Use an incubator; kill the spawned add",
-            "see": "Minotaur starts casting 1111-tonze Swing in the arena center",
-            "detail": "Interact with a Biomass Incubator during the cast to summon a Continuum Conservator and stop the wipe. Kill it immediately before Minotaur can consume it for a damage buff.",
-            "cues": ["adds", "raidwide"],
+            "id": "minotaur-111-tonze-swing",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "111-tonze Swing",
+            "command": "Get far away from Minotaur until he has swung",
+            "see": "Minotaur casts 111-tonze Swing, with no mark on the floor",
+            "detail": "It hits hard in a circle of about 12 yalms around him and throws back everyone inside. His 11-tonze Swipe only hits in front of him. Neither has a ground marker.",
+            "cues": ["knockback"],
+            "castActionIds": [3970, 3969],
             "castBar": {
-              "abilityName": "1111-tonze Swing",
-              "sourceIds": ["ffxiv-pocket-guide", "console-games-wiki"]
+              "abilityName": "111-tonze Swing",
+              "alternateAbilityNames": ["11-tonze Swipe"],
+              "sourceIds": ["bossmod", "cactbot"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki", "ffxiv-pocket-guide"]
+            },
+            "glance": {
+              "see": "He casts 111-tonze Swing.",
+              "do": "Run away from him.",
+              "say": "He hits very hard all around himself, with no mark on the floor, and throws you back.",
+              "cases": [
+                {
+                  "casts": [3969],
+                  "see": "He casts 11-tonze Swipe.",
+                  "do": "Stay out of his front.",
+                  "say": "It only hits in front of him, with no mark on the floor.",
+                  "roles": {
+                    "tank": {
+                      "do": "Keep him turned away from the others.",
+                      "say": "It only hits in front of him, with no mark on the floor."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "minotaur-1111-tonze-swipe",
+            "type": "lead",
+            "placement": "lead",
+            "mechanicName": "1111-tonze Swing",
+            "command": "Use an incubator; kill the spawned add",
+            "see": "Minotaur starts casting 1111-tonze Swing",
+            "detail": "Interact with a Biomass Incubator during the cast. It lets out an enemy and stops the wipe. Kill that enemy before Minotaur can consume it with Feast for a damage buff.",
+            "cues": ["adds", "raidwide"],
+            "castBar": {
+              "abilityName": "1111-tonze Swing",
+              "followupAbilityNames": ["Feast"],
+              "sourceIds": ["ffxiv-pocket-guide", "console-games-wiki"]
+            },
+            "castActionIds": [3975, 3976],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv-pocket-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Minotaur casts 1111-tonze Swing.",
+              "do": "One of you opens a glass tank.",
+              "say": "If nobody uses a Biomass Incubator at the wall, everybody dies. An enemy comes out of it and stops him: kill it quickly, before he eats it.",
+              "cases": [
+                {
+                  "casts": [3976],
+                  "see": "Minotaur starts to eat the enemy from the tank.",
+                  "do": "Kill that enemy quickly.",
+                  "say": "If he finishes his Feast, he hits harder."
+                }
+              ]
             }
           },
           {
@@ -103,13 +171,32 @@
             "mechanicName": "Disorienting Groan into 10-tonze Slash",
             "command": "After the rushes, get behind Minotaur",
             "see": "He finishes charging between party members and turns to face a direction",
-            "detail": "Disorienting Groan is followed by charges at players, then an untelegraphed long frontal line. Do not stand in front when he stops.",
+            "detail": "Disorienting Groan is followed by charges at players, then a long frontal cone without a mark on the floor. Do not stand in front when he stops.",
             "cues": ["sequence", "cleave"],
+            "castActionIds": [3972, 3971],
+            "castBar": {
+              "abilityName": "Disorienting Groan",
+              "followupAbilityNames": ["10-tonze Slash"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv-pocket-guide", "cavendish-quests"]
+            },
+            "glance": {
+              "see": "He howls, pushes everyone away and starts to charge.",
+              "do": "When he stops, get behind him.",
+              "say": "He charges at players three times. Then he hits a long cone in front of him, with no mark on the floor.",
+              "cases": [
+                {
+                  "casts": [3971],
+                  "see": "He stops and lifts his weapon.",
+                  "do": "Get out of his front now.",
+                  "say": "A long cone hits in front of him, with no mark on the floor. Behind him or far to his side you are safe."
+                }
+              ]
             }
           }
         ]
@@ -139,11 +226,17 @@
             "see": "Small adds spawn at the arena edge and enter a floor square",
             "detail": "Each add makes its square harmful and slowly spreads that hazard forward. Swap to the add before the safe floor disappears.",
             "cues": ["adds", "poison"],
+            "castActionIds": [3986],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv-pocket-guide", "cavendish-quests"]
+            },
+            "glance": {
+              "see": "Small machines appear at the edge of the floor.",
+              "do": "Kill the small machines first.",
+              "say": "Each one makes the square under it hurt you, and then walks on to the next. Leave them alone and you run out of floor."
             }
           },
           {
@@ -155,11 +248,56 @@
             "see": "A pattern of floor squares lights up before it detonates",
             "detail": "The lit pattern is the safe-spot puzzle: standing on a marked square when it explodes deals heavy damage.",
             "cues": ["lane"],
+            "castActionIds": [3981],
+            "castBar": {
+              "abilityName": "the Educator",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv-pocket-guide", "cavendish-quests"]
+            },
+            "glance": {
+              "see": "A pattern of floor squares lights up.",
+              "do": "Go to a dark square.",
+              "say": "The lit squares blow up after a few seconds and hit hard. Don’t step on them until they are dark again."
+            }
+          },
+          {
+            "id": "the-curator-aetherochemical-explosive",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Aetherochemical Explosive",
+            "command": "Healer: cleanse the bomb; bombed player stays apart",
+            "see": "One player gets the Aetherochemical Bomb debuff",
+            "detail": "The bomb goes off again and again and hits everyone within about 8 yalms, until it is cleansed or runs out.",
+            "cues": ["spread"],
+            "castActionIds": [3979],
+            "castBar": {
+              "abilityName": "Aetherochemical Explosive",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "roleNotes": {
+              "healer": "Use Esuna on the player with Aetherochemical Bomb."
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "One of you gets a bomb debuff.",
+              "do": "Bomb on you? Stay away from the others.",
+              "say": "It goes off every few seconds and hits everyone close to you, until the healer takes it off.",
+              "roles": {
+                "healer": {
+                  "do": "Use Esuna on the player with the bomb.",
+                  "say": "It goes off every few seconds and hits everyone close by, until you take it off."
+                }
+              }
             }
           }
         ]
@@ -169,10 +307,10 @@
       {
         "id": "console-games-wiki",
         "title": "The Fractal Continuum",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Fractal_Continuum",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Fractal_Continuum?oldid=1579404",
         "kind": "wiki",
-        "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1579404",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxiv-pocket-guide",
@@ -180,7 +318,7 @@
         "url": "https://ffxiv.guide/hw/the-fractal-continuum",
         "kind": "community",
         "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
@@ -205,6 +343,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Fractal Continuum",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Dungeon/D08FractalContinuum",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Fractal Continuum",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/dungeon/fractal_continuum.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

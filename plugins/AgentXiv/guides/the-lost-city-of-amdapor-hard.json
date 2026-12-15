@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T12:03:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -46,7 +47,7 @@
             "id": "achamoth-toxic-squamae",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "Toxic Squamae",
+            "mechanicName": "Toxic Squama",
             "command": "Run the tethered cloud around the arena edge.",
             "see": "A toxic cloud tethers to a player",
             "detail": "Keep moving until it fades. Letting the cloud catch its target deals damage, applies Vulnerability Up, and leaves a Pollen puddle that cuts off the arena.",
@@ -56,22 +57,46 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "player-guide"]
+            },
+            "glance": {
+              "see": "A toxic cloud is tied to one of you.",
+              "do": "Tied? Run along the wall.",
+              "say": "Keep running until it fades. If it catches you, it hurts, you take more damage after it, and a poison puddle stays on the floor."
             }
           },
           {
             "id": "achamoth-neura-squamae",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Neura Squamae / Enthrallment",
-            "command": "When the ghosts appear, face the wall.",
-            "see": "Stationary player ghosts appear where the party stood",
-            "detail": "The ghosts' cones use the facing captured when they appeared. Point them outward so their later Enthrallment cones do not cover the center.",
+            "mechanicName": "Neuro Squama / Enthrallment",
+            "command": "Face the wall before the cast ends.",
+            "see": "Achamoth casts Neuro Squama",
+            "detail": "When the cast ends, a ghost appears where each player stands and looks the way that player looked. Point it outward so its later Enthrallment cones do not cover the center.",
             "cues": ["cleave", "sequence"],
+            "castActionIds": [5573, 5571],
+            "castBar": {
+              "abilityName": "Neuro Squama",
+              "followupAbilityNames": ["Enthrallment"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "player-guide"]
+            },
+            "glance": {
+              "see": "Achamoth casts Neuro Squama.",
+              "do": "Look at the wall before the cast ends.",
+              "say": "Your ghost stays behind and looks where you looked. Later it hits a wide cone that way, and you don’t want that in the middle.",
+              "cases": [
+                {
+                  "casts": [5571],
+                  "see": "The ghosts start to cast.",
+                  "do": "Get out of the ghosts’ cones.",
+                  "say": "Each ghost hits a wide cone in front of it, and the hit makes you take more damage after it."
+                }
+              ]
             }
           }
         ]
@@ -111,6 +136,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "player-guide", "action-data"]
+            },
+            "glance": {
+              "see": "The lion flies up and leaves a sphere on the floor.",
+              "do": "Destroy the sphere.",
+              "say": "You have about 20 seconds. If it is still there at the end, everybody gets hit very hard. Leave the gargoyles for later."
             }
           },
           {
@@ -120,13 +150,38 @@
             "mechanicName": "Ancient Aero / Ancient Stone",
             "command": "Pop the growing orb before it detonates.",
             "see": "An air or earth orb remains inside a circular wall",
-            "detail": "A player can trigger it early for moderate damage. After Ancient Libra, use a player with the matching resistance-down debuff: Earth for Aero and Wind for Stone.",
+            "detail": "The cast first hits a circle on the floor, and then the orb stays there. A player can trigger it early for moderate damage. Ancient Holy also leaves one at its end. After Ancient Libra, a player with Earth Resistance Down takes Aero, and one with Wind Resistance Down takes Stone.",
             "cues": ["sequence"],
+            "castActionIds": [5582, 5583, 5586, 5587],
+            "castBar": {
+              "abilityName": "Ancient Aero",
+              "alternateAbilityNames": ["Ancient Stone"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "player-guide"]
+            },
+            "glance": {
+              "see": "An orb stays on the floor in a ring.",
+              "do": "One of you steps into the orb.",
+              "say": "Left alone, it grows and hits everyone hard. Wind debuff on you? Never touch the wind orb. Earth debuff? Never touch the stone orb.",
+              "cases": [
+                {
+                  "casts": [5582, 5583],
+                  "see": "A big circle of wind appears on the floor.",
+                  "do": "Dodge the circle, then touch the orb.",
+                  "say": "One of you steps in, but not with a wind debuff. If nobody does, the orb grows and hits everyone hard."
+                },
+                {
+                  "casts": [5586, 5587],
+                  "see": "Circles of stone appear on the floor.",
+                  "do": "Dodge the circles, then touch the orbs.",
+                  "say": "One of you steps into each, but not with an earth debuff. If nobody does, they grow and hit everyone hard."
+                }
+              ]
             }
           }
         ]
@@ -166,6 +221,60 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "player-guide", "action-data"]
+            },
+            "glance": {
+              "see": "Kuribu casts Cure IV.",
+              "do": "Light circle: go in. Dark: run away.",
+              "say": "Without Reverse she heals herself, and you standing in the circle stops it. With Reverse it hurts, less the farther away you are.",
+              "cases": [
+                {
+                  "casts": [5599],
+                  "see": "A light circle with spikes appears around her.",
+                  "do": "Everybody into the circle with her.",
+                  "say": "Every one of you inside makes her heal less."
+                },
+                {
+                  "casts": [5600],
+                  "see": "Her Cure IV is dark this time.",
+                  "do": "Run to the edge, far away from her.",
+                  "say": "The closer you are to her, the harder it hits."
+                }
+              ]
+            }
+          },
+          {
+            "id": "kuribu-cure-iii",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Cure III",
+            "command": "With Reverse: marked players keep away from everyone",
+            "see": "Two players get a mark and a big red ring while Kuribu has Reverse",
+            "detail": "Each ring hits everyone within 10 yalms. If the two marked players stand close together, the hits add up and can kill. Without Reverse, Cure III only heals Kuribu.",
+            "cues": ["spread"],
+            "castActionIds": [5594, 5593],
+            "castBar": {
+              "abilityName": "Cure III",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "player-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two of you get a mark and a big red ring.",
+              "do": "Marked? Get far away from everyone.",
+              "say": "Each ring hits 10 yalms around you. Both rings on the same player can kill, so the two of you go to opposite sides.",
+              "cases": [
+                {
+                  "casts": [5593],
+                  "see": "She casts Cure III without Reverse.",
+                  "do": "Keep hitting her.",
+                  "say": "This one only heals her. The rings on players come later, when she has Reverse."
+                }
+              ]
             }
           },
           {
@@ -177,11 +286,21 @@
             "see": "A Putto appears during Kuribu's final phase",
             "detail": "A normal-stance add tethers to Kuribu and heals her; a Reverse-stance add tethers to a player with damaging pressure. Either add takes priority.",
             "cues": ["adds"],
+            "castActionIds": [5601, 5602],
+            "castBar": {
+              "abilityName": "Decoy",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "player-guide"]
+            },
+            "glance": {
+              "see": "A Putto appears and ties itself to somebody.",
+              "do": "Kill the Putto first.",
+              "say": "Tied to Kuribu, it keeps healing her. Tied to one of you, it keeps hurting that player."
             }
           }
         ]
@@ -215,16 +334,17 @@
       {
         "id": "cgwiki",
         "title": "The Lost City of Amdapor (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Lost_City_of_Amdapor_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Lost_City_of_Amdapor_%28Hard%29?oldid=1490493",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T12:03:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1490493"
       },
       {
         "id": "player-guide",
         "title": "How To Unlock The Lost City Of Amdapor Hard In FFXIV",
         "url": "https://cobraking.pages.dev/posts/how-to-unlock-the-lost-city-of-amdapor-hard-in-ffxiv-fandomspot/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T12:03:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamerescape",
@@ -232,6 +352,31 @@
         "url": "https://ffxiv.gamerescape.com/wiki/The_Lost_City_of_Amdapor_%28Hard%29",
         "kind": "wiki",
         "retrievedAt": "2026-08-09T12:03:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Lost City of Amdapor (Hard)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Dungeon/D12LostCityOfAmdaporHard",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Lost City of Amdapor (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/dungeon/the_lost_city_of_amdapor_hard.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameranbu",
+        "title": "gameranbu.jp: The Lost City of Amdapor (Hard)",
+        "url": "https://gameranbu.jp/ff14/49371f3c342bf176caa7",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
