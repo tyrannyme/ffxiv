@@ -28,7 +28,7 @@ const JOBS: Readonly<Record<string, { id: number; role: PlayerRole }>> = {
 };
 
 export const roleOf = (now: Now | undefined) => (now?.job ? JOBS[now.job]?.role : undefined);
-export const jobIcon = (now: Now | undefined) =>
+export const jobIcon = (now: { job: string | null } | undefined) =>
   now?.job && JOBS[now.job] ? `/game/icon/${62_100 + JOBS[now.job].id}.png` : undefined;
 
 const ROLE_LABELS: Readonly<Record<PlayerRole, string>> = {

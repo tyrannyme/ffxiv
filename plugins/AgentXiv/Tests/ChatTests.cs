@@ -135,6 +135,16 @@ public sealed class ChatTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Chats_are_found_by_what_was_said()
+    {
+        Send("potion");
+        await FinishAsync();
+        Assert.Equal([id], store.Search("CLOSEST match"));
+        Assert.Empty(store.Search("assistant"));
+        Assert.Empty(store.Search(" "));
+    }
+
+    [Fact]
     public async Task The_moment_goes_with_the_last_message_and_is_not_kept()
     {
         Send("potion");

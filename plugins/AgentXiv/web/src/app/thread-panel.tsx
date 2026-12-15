@@ -33,11 +33,14 @@ import {
 } from "@/components/ui/input-group";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { type Chat, REASONING_LABELS } from "@/lib/api";
+import { api, type Chat, REASONING_LABELS } from "@/lib/api";
 import { navigate, useSearch } from "@/lib/router";
 import { APP_NAME } from "@/lib/app-name";
 import { cn } from "@/lib/utils";
 import { getThreadIcon } from "@/lib/thread-icons";
+import { CharacterCard } from "./character-card";
+
+const NOBODY: readonly string[] = [];
 
 export const threadHref = (threadId: string) => `/?thread=${threadId}`;
 
@@ -61,12 +64,16 @@ export function ThreadPanel({
   const [now, setNow] = useState(() => Date.now());
   const search = useSearch();
   const query = search.get("search") ?? "";
+  const mentions = useMentions(query);
   const filteredThreads = useMemo(() => {
     const normalized = normalizeSearch(query);
     return normalized
-      ? threads.filter((thread) => normalizeSearch(thread.title).includes(normalized))
+      ? threads.filter(
+          (thread) =>
+            normalizeSearch(thread.title).includes(normalized) || mentions.includes(thread.id),
+        )
       : threads;
-  }, [query, threads]);
+  }, [mentions, query, threads]);
   const { pinnedThreads, recentThreads } = useMemo(
     () => ({
       pinnedThreads: filteredThreads.filter((thread) => thread.pinned),
@@ -147,7 +154,7 @@ export function ThreadPanel({
             <Empty className="min-h-40 p-4">
               <EmptyHeader>
                 <EmptyTitle>No conversations found</EmptyTitle>
-                <EmptyDescription>Try another title.</EmptyDescription>
+                <EmptyDescription>Try other words.</EmptyDescription>
               </EmptyHeader>
             </Empty>
           ) : pinnedThreads.length > 0 ? (
@@ -191,8 +198,24 @@ export function ThreadPanel({
           )}
         </nav>
       </ScrollArea>
+      <CharacterCard />
     </div>
   );
+}
+
+/** The chats in which somebody said it. The titles are searched here, at once. */
+function useMentions(query: string) {
+  const [found, setFound] = useState<{ ids: string[]; query: string }>({ ids: [], query: "" });
+  useEffect(() => {
+    if (!query.trim()) return undefined;
+    const timer = window.setTimeout(() => {
+      api<string[]>("GET", `/api/search?q=${encodeURIComponent(query)}`)
+        .then((ids) => setFound({ ids, query }))
+        .catch(() => undefined);
+    }, 200);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+  return found.query === query ? found.ids : NOBODY;
 }
 
 type ThreadListProps = Readonly<{

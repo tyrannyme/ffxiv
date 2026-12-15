@@ -73,6 +73,7 @@ public sealed class App : IDisposable
     private readonly RaidGuides guides = new();
     private readonly PlayerClock clock = new();
     private readonly Moment moment;
+    private readonly Portraits portraits;
     private readonly ChatStore chatStore;
     private readonly ChatService chats;
     private readonly LocalServer server;
@@ -84,6 +85,7 @@ public sealed class App : IDisposable
         store = new CredentialStore(options.DataFolder, options.Protector);
         signIn = new SignIn(http, store, options.OpenAi);
         agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, options.Game));
+        portraits = new Portraits(http, Path.Combine(options.DataFolder, "portraits"));
         moment = new Moment(clock, options.Files, options.Game);
         chatStore = new ChatStore(options.DataFolder);
         chats = new ChatService(
@@ -165,6 +167,12 @@ public sealed class App : IDisposable
                     chats.ForgetFirstDefault(models);
                     await response.JsonAsync(200, models.Describe()).ConfigureAwait(false);
                     return;
+                case ("GET", "/api/character"):
+                    await response.JsonAsync(200, await DescribeCharacterAsync(ct).ConfigureAwait(false)).ConfigureAwait(false);
+                    return;
+                case ("GET", "/api/search"):
+                    await response.JsonAsync(200, new JsonArray([.. chatStore.Search(request.Query.GetValueOrDefault("q") ?? "").Select(id => JsonValue.Create(id))])).ConfigureAwait(false);
+                    return;
                 case ("GET", "/api/stream"):
                     await response.StartEventsAsync().ConfigureAwait(false);
                     await foreach (var change in chats.WatchAsync(request.Query.GetValueOrDefault("chat"), ct).ConfigureAwait(false))
@@ -194,10 +202,42 @@ public sealed class App : IDisposable
 
         if (request.Path.StartsWith("/game/", StringComparison.Ordinal))
             await ServeGamePictureAsync(request, response).ConfigureAwait(false);
-        else if (chatStore.FindFile(request.Path) is { } file)
+        else if ((chatStore.FindFile(request.Path) ?? portraits.FindFile(request.Path)) is { } file)
             await ServeChatFileAsync(file, response, ct).ConfigureAwait(false);
         else
             await ServeFileAsync(request.Path, response, ct).ConfigureAwait(false);
+    }
+
+    /// <summary>Who the player is, for the card under the chats. Empty while no character is in the world.</summary>
+    private async Task<JsonObject> DescribeCharacterAsync(CancellationToken ct)
+    {
+        JsonObject? state = null;
+        try
+        {
+            if (options.Game is { } game)
+                state = await game.GetRaidModeAsync(ct).ConfigureAwait(false);
+        }
+        catch (TimeoutException)
+        {
+            // The game is loading. The page asks again and keeps the card meanwhile.
+            return new JsonObject { ["loading"] = true };
+        }
+
+        if (state?["player"] is not { } player || (string?)player["name"] is not { } name)
+            return [];
+        var portrait = portraits.Find(name, (string?)player["homeWorld"] ?? (string?)player["world"] ?? "");
+        return new JsonObject
+        {
+            ["name"] = name,
+            ["job"] = (string?)player["job"],
+            ["level"] = (int?)player["level"],
+            ["world"] = (string?)player["world"],
+            ["companyTag"] = (string?)player["companyTag"],
+            ["location"] = (string?)state["session"]?["territory"],
+            ["picture"] = portrait.Picture,
+            ["page"] = portrait.Page,
+            ["looking"] = portrait.Looking,
+        };
     }
 
     /// <summary>

@@ -3,6 +3,8 @@
 ## 0.2.0
 
 - Raid Mode: a guide for 298 duties that follows you from boss to boss.
+- Your character and their portrait are below your chats.
+- Searching your chats also finds what was said in them.
 - Answers are short, and quick when no search is needed.
 - It knows the time on your clock, and when the resets, Fashion Report, ocean fishing and the Jumbo Cactpot are.
 - The pages an answer is based on are listed below it.

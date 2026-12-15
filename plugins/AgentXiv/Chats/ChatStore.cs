@@ -98,6 +98,15 @@ public sealed class ChatStore
 
     public Chat? Get(string id) => Query("SELECT data FROM chat WHERE id = $id", Read<Chat>, ("$id", id)) is [var chat, ..] ? chat : null;
 
+    /// <summary>The chats in which the player or the answer said this.</summary>
+    public List<string> Search(string words) => words.Trim().Length == 0 ? [] : Query(
+        """
+        SELECT DISTINCT json_quote(chat_id) FROM message, json_each(message.content, '$.parts') AS part
+        WHERE json_extract(part.value, '$.type') = 'text' AND instr(lower(json_extract(part.value, '$.text')), lower($words)) > 0
+        """,
+        Read<string>,
+        ("$words", words.Trim()));
+
     public void Save(Chat chat) => Run(
         "INSERT INTO chat (id, data) VALUES ($id, $data) ON CONFLICT (id) DO UPDATE SET data = excluded.data",
         ("$id", chat.Id),

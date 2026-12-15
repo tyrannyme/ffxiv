@@ -113,6 +113,7 @@ internal static class AgentFormat
             job = p.ClassJobAbbreviation ?? p.ClassJob.Name,
             level = p.EffectiveLevel,
             world = p.CurrentWorld.Name,
+            homeWorld = p.HomeWorld.Name,
             hp = p.CurrentHp,
             maxHp = p.MaxHp,
             companyTag = p.CompanyTag,
