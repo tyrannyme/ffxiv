@@ -589,6 +589,17 @@ internal static class AgentFormat
             });
     }
 
+    /// <summary>The stats that the player put on a relic, and the materia of any other item.</summary>
+    public static (string? Chosen, string? Melds) DescribeMateria(EquippedSlotSnapshot slot)
+    {
+        var chosen = slot.Materia.Where(one => one.Stat is not null).GroupBy(one => one.Stat!).Select(stat => $"{stat.Key} {stat.Sum(one => one.Amount)}");
+        var melds = slot.Materia.Where(one => one.Stat is null).GroupBy(one => one.ItemName ?? $"materia #{one.MateriaId}")
+            .Select(materia => materia.Count() > 1 ? $"{materia.Key} ×{materia.Count()}" : materia.Key);
+        return (Join(chosen), Join(melds));
+
+        static string? Join(IEnumerable<string> parts) => string.Join(", ", parts) is { Length: > 0 } text ? text : null;
+    }
+
     public static (string Text, object? Facts) Equipment(EquipmentSnapshot e)
     {
         if (!e.IsLoaded)
@@ -621,24 +632,11 @@ internal static class AgentFormat
             if (dyes.Count > 0)
                 sb.Append(" · dye: ").Append(string.Join(" / ", dyes));
 
-            var chosen = s.Materia.Where(m => m.Stat is not null).GroupBy(m => m.Stat!)
-                .Select(g => $"{g.Key} {g.Sum(m => m.Amount)}").ToArray();
-            if (chosen.Length > 0)
-                sb.Append(" · stats the player chose: ").Append(string.Join(", ", chosen));
-
-            var melded = s.Materia.Where(m => m.Stat is null).ToArray();
-            if (melded.Length > 0)
-            {
-                var melds = melded
-                    .GroupBy(m => m.ItemId != 0 ? m.ItemId : m.MateriaId)
-                    .Select(g =>
-                    {
-                        var first = g.First();
-                        var label = first.ItemName ?? $"materia #{g.Key}";
-                        return g.Count() > 1 ? $"{label} ×{g.Count()}" : label;
-                    });
-                sb.Append(" · melds: ").Append(string.Join(", ", melds));
-            }
+            var (chosen, melds) = DescribeMateria(s);
+            if (chosen is not null)
+                sb.Append(" · stats the player chose: ").Append(chosen);
+            if (melds is not null)
+                sb.Append(" · melds: ").Append(melds);
 
             if (s.ConditionPercent < 100)
                 sb.Append(" · cond ").Append(s.ConditionPercent).Append('%');
@@ -656,8 +654,8 @@ internal static class AgentFormat
                 glamId = s.GlamourId != 0 ? s.GlamourId : (uint?)null,
                 glam = s.GlamourName,
                 dyes,
-                chosenStats = chosen.Length > 0 ? string.Join(", ", chosen) : null,
-                materia = melded
+                chosenStats = chosen,
+                materia = s.Materia.Where(m => m.Stat is null)
                     .Select(m => new { id = m.ItemId, name = m.ItemName, grade = m.Grade + 1 })
                     .ToList(),
                 conditionPercent = s.ConditionPercent,

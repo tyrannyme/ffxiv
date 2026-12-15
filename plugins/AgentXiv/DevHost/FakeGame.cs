@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.Linq;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
@@ -16,8 +18,26 @@ namespace AgentXiv.DevHost;
 /// <param name="gear">What the equipment tool says, to ask about other gear.</param>
 /// <param name="job">The three letters of the character's job.</param>
 /// <param name="world">Where the character is. A real world makes prices and times work.</param>
-public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exampleworld", string? gear = null, string job = "WAR") : ILiveGame
+public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exampleworld", string? gear = null, string job = "WAR", int level = 100) : ILiveGame
 {
+    private static readonly string[] SlotNames = ["Main Hand", "Off Hand", "Head", "Body", "Hands", "", "Legs", "Feet", "Ears", "Neck", "Wrists", "Right Ring", "Left Ring"];
+
+    /// <summary>As the real tool writes it.</summary>
+    private const string Gear = """
+        Equipped gear — average item level 710:
+        • Main Hand: Skyruin Axe (i710) · cond 61%
+        • Head: Archeo Kingdom Helm of Fending (i710) · cond 61%
+        • Body: Archeo Kingdom Coat of Fending (i710) · cond 61%
+        • Hands: Quetzalli Gauntlets of Fending (i710) · cond 61%
+        • Legs: Quetzalli Cuisses of Fending (i710) · cond 61%
+        • Feet: Quetzalli Sollerets of Fending (i710) · cond 61%
+        • Ears: Quetzalli Earring of Fending (i710) · cond 61%
+        • Neck: Quetzalli Choker of Fending (i710) · cond 61%
+        • Wrists: Quetzalli Bracelet of Fending (i710) · cond 61%
+        • Right Ring: Quetzalli Ring of Fending (i710) · cond 61%
+        • Left Ring: Archeo Kingdom Ring of Fending (i710) · cond 61%
+        """;
+
     private static readonly TimeSpan StepTime = TimeSpan.FromSeconds(12);
     private readonly Stopwatch run = Stopwatch.StartNew();
     private readonly string runId = Guid.NewGuid().ToString();
@@ -25,17 +45,11 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
     public IReadOnlyList<Tool> Tools { get; } =
     [
         Canned("ingame_get_situation", "Live snapshot: zone, player status and current target. Call it first when the player may be talking about something they see in the game.",
-            Schema.Object(), $"In Tuliyollal, map 856. Client is idle.\nMossy Quill ({job} 100) on {world}. HP 250000/250000, MP 10000/10000.\nNo target."),
+            Schema.Object(), $"In Tuliyollal, map 856. Client is idle.\nMossy Quill ({job} {level}) on {world}. HP 250000/250000, MP 10000/10000.\nNo target."),
         Canned("ingame_get_player", "The player's character: name, job, HP and MP, position, Free Company, minion and statuses.",
-            Schema.Object(), $"Mossy Quill ({job} 100) on {world}. HP 250000/250000, MP 10000/10000. Statuses: Well Fed."),
+            Schema.Object(), $"Mossy Quill ({job} {level}) on {world}. HP 250000/250000, MP 10000/10000. Statuses: Well Fed."),
         Canned("ingame_get_equipment", "The gear the player wears now: each slot's item, item level, materia and condition, and the average item level.",
-            Schema.Object(), gear ?? """
-            Average item level 710. Condition 61%.
-            MainHand: Skyruin Axe i710, no materia. Head: Archeo Kingdom Helm of Fending i710, no materia. Body: Archeo Kingdom Coat of Fending i710.
-            Hands: Quetzalli Gauntlets of Fending i710. Legs: Quetzalli Cuisses of Fending i710. Feet: Quetzalli Sollerets of Fending i710.
-            Ears: Quetzalli Earring of Fending i710. Neck: Quetzalli Choker of Fending i710. Wrists: Quetzalli Bracelet of Fending i710.
-            Right ring: Quetzalli Ring of Fending i710. Left ring: Archeo Kingdom Ring of Fending i710.
-            """),
+            Schema.Object(), gear ?? Gear),
         Canned("ingame_get_aetherytes", "The aetherytes the player can teleport to, with what each costs.",
             Schema.Object(Schema.Text("nameContains", "Part of an aetheryte or zone name.")),
             "Unlocked aetherytes (teleport address · name @ territory):\n• /teleport/8 Limsa Lominsa Lower Decks (400 gil)\n• /teleport/216 Tuliyollal (400 gil)\n• /teleport/217 Solution Nine (400 gil)"),
@@ -61,7 +75,7 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
     {
         ["session"] = new JsonObject { ["territory"] = "Tuliyollal", ["territoryId"] = 1185 },
         ["itemLevel"] = 780,
-        ["player"] = new JsonObject { ["contentId"] = "1", ["name"] = "Mossy Quill", ["job"] = job, ["level"] = 100, ["world"] = world, ["homeWorld"] = world, ["companyTag"] = "MOSS" },
+        ["player"] = new JsonObject { ["contentId"] = "1", ["name"] = "Mossy Quill", ["job"] = job, ["level"] = level, ["world"] = world, ["homeWorld"] = world, ["companyTag"] = "MOSS" },
         ["duty"] = duty == 0 ? new JsonObject { ["inDuty"] = false } : DescribeRun(),
         ["environment"] = new JsonObject { ["weather"] = files.Almanac.FindZone(1185)?.FindWeather(DateTimeOffset.UtcNow)?.Name },
         ["targets"] = new JsonObject { ["hard"] = duty == 0 ? null : DescribeTarget() },
@@ -105,10 +119,17 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
         return Task.FromResult<JsonObject?>(answer);
     }
 
-    public Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct) => Task.FromResult<Belongings?>(new(
-        21, [.. Enumerable.Range(0, 13).Where(slot => slot is not 1 and not 5).Select(slot => new WornItem(slot, slot == 0 ? "Skyruin Axe" : "Quetzalli Gear of Fending", 710))],
-        // 21 is Warrior and 1 is gil. Of everything else they have a little.
-        items.ToDictionary(item => item, item => item == 1 ? 1_842_300L : item % 50)));
+    public Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct)
+    {
+        var worn = Regex.Matches(gear ?? Gear, @"• (?<slot>[\w ]+): (?<name>.+?) \(i(?<level>\d+)\)(?:.*? · stats the player chose: (?<stats>[^·\r\n]+))?(?:.*? · melds: (?<materia>[^·\r\n]+))?")
+            .Select(one => new WornItem(
+                Array.IndexOf(SlotNames, one.Groups["slot"].Value), one.Groups["name"].Value, int.Parse(one.Groups["level"].Value, CultureInfo.InvariantCulture),
+                one.Groups["stats"] is { Success: true } stats ? stats.Value.Trim() : null, one.Groups["materia"] is { Success: true } materia ? materia.Value.Trim() : null));
+        return Task.FromResult<Belongings?>(new(files.FindJob(job)!.Id, [.. worn], items.ToDictionary(item => item, Count), level, world));
+
+        // 1 is gil and 28 is Poetics. They have no other gear, and a little of everything else.
+        long Count(uint item) => item switch { 1 => 1_842_300, 28 => 1480, _ => files.FindGear(item) is null ? item % 50 : 0 };
+    }
 
     public Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct) => Task.FromResult(
         files.Zones.Find(zone) is not { } place ? "The game has no zone with that name." : x >= 1 && y >= 1 && x <= place.Size && y <= place.Size ? null : "That is not on the map.");

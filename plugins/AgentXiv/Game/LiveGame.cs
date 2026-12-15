@@ -192,10 +192,22 @@ public sealed class LiveGame : ILiveGame, IDisposable
         RunAsync(() => !playerState.IsLoaded ? null : go ? teleport.Teleport(aetheryte) : teleport.Describe(aetheryte), ct);
 
     public Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct) => RunAsync(
-        () => !playerState.IsLoaded ? null : new Belongings(
-            State.GetPlayer().ClassJob.Id,
-            [.. State.GetEquipment().Slots.Select(slot => new WornItem(slot.SlotIndex, slot.ItemName ?? "", slot.ItemLevel))],
-            items.ToDictionary(item => item, BelongingsReader.Count)),
+        () =>
+        {
+            if (!playerState.IsLoaded)
+                return null;
+            var player = State.GetPlayer();
+            return new Belongings(
+                player.ClassJob.Id,
+                [.. State.GetEquipment().Slots.Select(slot =>
+                {
+                    var (stats, materia) = AgentFormat.DescribeMateria(slot);
+                    return new WornItem(slot.SlotIndex, slot.ItemName ?? "", slot.ItemLevel, stats, materia);
+                })],
+                items.ToDictionary(item => item, BelongingsReader.Count),
+                player.Level,
+                player.CurrentWorld.Name);
+        },
         ct);
 
     public async Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct)

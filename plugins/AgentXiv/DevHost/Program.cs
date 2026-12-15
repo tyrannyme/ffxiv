@@ -15,7 +15,7 @@ using Lumina;
 using Lumina.Excel.Sheets;
 using Action = Lumina.Excel.Sheets.Action;
 
-// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16] [--world Name]   the whole app with a made-up game
+// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16] [--world Name] [--job WAR] [--level 100] [--gear file]   the whole app with a made-up game
 // DevHost check <sqpack folder> [picture folder]                        what the game files give, and how fast
 // DevHost guides <sqpack folder> <guides folder>                         what in the raid guides isn't what the game's files say
 // DevHost find <sqpack folder> <sheet> <pattern>                        the rows of a game sheet that match, or of "all"
@@ -45,7 +45,8 @@ if (mode == "find")
 if (mode == "ask")
 {
     using var sites = new HttpClient();
-    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new PlayerClock(), new FakeGame(files)).Single(one => one.Name == args[2]);
+    var character = new FakeGame(files);
+    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new PlayerClock(), character).Single(one => one.Name == args[2]);
     Console.WriteLine((await tool.Run(JsonNode.Parse(args[3])!.AsObject(), CancellationToken.None)).Text);
     return 0;
 }
@@ -59,7 +60,7 @@ using var app = new App(new AppOptions
     Protector = new WindowsProtector(),
     Files = files,
     Game = args.Contains("--no-game") ? null : new FakeGame(files, (uint)ReadNumber("--duty", 0), ReadText("--world") ?? "Exampleworld",
-        ReadText("--gear") is { } gear ? File.ReadAllText(gear) : null, ReadText("--job") ?? "WAR"),
+        ReadText("--gear") is { } gear ? File.ReadAllText(gear) : null, ReadText("--job") ?? "WAR", (int)ReadNumber("--level", 100)),
     OnError = (message, error) => Console.Error.WriteLine($"{message}: {error}"),
     Port = port,
     OpenAi = fake?.Endpoints ?? new OpenAiEndpoints(),

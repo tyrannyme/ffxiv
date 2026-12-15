@@ -87,7 +87,7 @@ public sealed class App : IDisposable
         guides = new RaidGuides(options.Files.FightNames, Path.Combine(options.DataFolder, "guides"));
         cards = new ItemCards(options.Files, http, options.Game);
         signIn = new SignIn(http, store, options.OpenAi);
-        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, clock, options.Game));
+        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, clock, options.Game));
         portraits = new Portraits(http, Path.Combine(options.DataFolder, "portraits"));
         moment = new Moment(clock, options.Files, options.Game);
         chatStore = new ChatStore(options.DataFolder);

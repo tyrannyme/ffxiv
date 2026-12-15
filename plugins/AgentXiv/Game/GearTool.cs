@@ -4,6 +4,8 @@ using System.Globalization;
 using System.Linq;
 using System.Net.Http;
 using System.Text.Json.Nodes;
+using System.Threading;
+using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 
 namespace AgentXiv.Game;
@@ -29,12 +31,15 @@ public sealed class GearTool(GameFiles files, HttpClient http)
             {
                 if (files.FindJob(arguments.Need("job")) is not { } job)
                     throw new InvalidOperationException("There is no job with that name.");
-                var page = await Sites.ReadAsync(http, $"https://staticbis.xivgear.app/{job.Short.ToLowerInvariant()}/current.json", ct).ConfigureAwait(false);
-                return (page is JsonObject sheet
-                    ? Describe(sheet, job, files)
-                    : new JsonObject { ["problem"] = $"xivgear.app has no current best-in-slot set for {job.Name}. Look on the web, and tell the player where the set is from and which patch it is for." }).ToJsonString();
+                return (await ReadAsync(job, ct).ConfigureAwait(false)
+                    ?? new JsonObject { ["problem"] = $"xivgear.app has no current best-in-slot set for {job.Name}. Look on the web, and tell the player where the set is from and which patch it is for." }).ToJsonString();
             }),
     ];
+
+    /// <summary>The sets of a job, or null when there are none.</summary>
+    public async Task<JsonObject?> ReadAsync(JobMatch job, CancellationToken ct) =>
+        await Sites.ReadAsync(http, $"https://staticbis.xivgear.app/{job.Short.ToLowerInvariant()}/current.json", ct).ConfigureAwait(false) is JsonObject sheet
+            ? Describe(sheet, job, files) : null;
 
     public static JsonObject Describe(JsonObject sheet, JobMatch job, GameFiles files)
     {

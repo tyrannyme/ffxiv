@@ -21,6 +21,7 @@
 - An item you should get comes as a card: what it costs, how much of that you have, who has it and where on the map. One button puts a flag there.
 - An answer about a place can have a button that teleports you to the nearest aetheryte, for the game's normal price. Only you can press it.
 - When it recommends an item, the answer has a card with its picture, what you wear now, what it costs and how much of that you have. One click puts a flag on your map where you get it.
+- Ask for a better weapon or any other piece of gear: it finds the next one for your job and level that you can pay for now, in a few seconds.
 - It sees the stats you put on your relic weapon, so it knows when your gear is already the best.
 - For a duty without a guide, the AI can write one from pages on the web. It says what it found on one page only.
 - Ask about maintenance, events and patch news. It reads the Lodestone as it is now.

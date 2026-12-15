@@ -9,13 +9,13 @@ using System.Threading.Tasks;
 
 namespace AgentXiv.Game;
 
-/// <summary>Something the player wears. Slot is its place in the game's list of worn gear.</summary>
-public sealed record WornItem(int Slot, string Name, int ItemLevel);
+/// <summary>Something the player wears. Slot is its place in the game's list of worn gear. Stats are the ones they put on a relic.</summary>
+public sealed record WornItem(int Slot, string Name, int ItemLevel, string? Stats = null, string? Materia = null);
 
 /// <summary>What a card needs from the running game.</summary>
 /// <param name="Job">Its number, because its letters differ between languages.</param>
 /// <param name="Have">How many the player has of each item that was asked for.</param>
-public sealed record Belongings(uint Job, IReadOnlyList<WornItem> Worn, IReadOnlyDictionary<uint, long> Have);
+public sealed record Belongings(uint Job, IReadOnlyList<WornItem> Worn, IReadOnlyDictionary<uint, long> Have, int Level = 0, string? World = null);
 
 /// <summary>
 /// The card of an item in an answer. The AI only names the item: every number here is from the game's files, the running
@@ -25,6 +25,7 @@ public sealed class ItemCards(GameFiles files, HttpClient http, ILiveGame? game)
 {
     private const uint Gil = 1;
     private const int MostWays = 8;
+    private const int PagesAtOnce = 8;
     private static readonly TimeSpan PageAge = TimeSpan.FromHours(6);
 
     /// <summary>The way that is shown first when the player can't pay for any right now.</summary>
@@ -32,37 +33,55 @@ public sealed class ItemCards(GameFiles files, HttpClient http, ILiveGame? game)
 
     private readonly ConcurrentDictionary<uint, (JsonObject Sources, DateTimeOffset At)> pages = new();
 
-    public async Task<JsonObject> DescribeAsync(uint id, CancellationToken ct)
+    public async Task<JsonObject> DescribeAsync(uint id, CancellationToken ct) =>
+        files.FindItem(id) is { } item
+            ? (await DescribeAsync([item], ct).ConfigureAwait(false)).Cards[0]
+            : new JsonObject { ["problem"] = "The game has no such item." };
+
+    /// <summary>The cards of some items, and what the player has of these items and of everything they cost.</summary>
+    public async Task<(JsonObject[] Cards, Belongings? Mine)> DescribeAsync(IReadOnlyList<ItemMatch> items, CancellationToken ct)
     {
-        if (files.FindItem(id) is not { } item)
-            return new JsonObject { ["problem"] = "The game has no such item." };
-        JsonObject? sources = null;
-        string? problem = null;
-        try
+        using var turns = new SemaphoreSlim(PagesAtOnce);
+        var pages = await Task.WhenAll(items.Select(async item =>
         {
-            sources = await ReadAsync(item, ct).ConfigureAwait(false);
-        }
-        catch (InvalidOperationException)
-        {
-            problem = "Garland Tools can't be reached right now, so how to get it is missing.";
-        }
+            await turns.WaitAsync(ct).ConfigureAwait(false);
+            try
+            {
+                return await ReadAsync(item, ct).ConfigureAwait(false);
+            }
+            catch (InvalidOperationException)
+            {
+                return null;
+            }
+            finally
+            {
+                turns.Release();
+            }
+        })).ConfigureAwait(false);
 
         Belongings? mine = null;
         try
         {
             if (game is not null)
-                mine = await game.GetBelongingsAsync(FindCosts(sources ?? []), ct).ConfigureAwait(false);
+                mine = await game.GetBelongingsAsync([.. pages.OfType<JsonObject>().SelectMany(FindCosts).Concat(items.Select(item => item.Id)).Append(Gil).Distinct()], ct).ConfigureAwait(false);
         }
         catch (TimeoutException)
         {
-            // The card is still right without what the player has.
+            // The cards are still right without what the player has.
         }
 
-        var card = Create(item, sources ?? [], mine, files);
-        if (problem is not null)
-            card["note"] = problem;
-        return card;
+        return ([.. items.Select((item, index) =>
+        {
+            var card = Create(item, pages[index] ?? [], mine, files);
+            if (pages[index] is null)
+                card["note"] = "Garland Tools can't be reached right now, so how to get it is missing.";
+            return card;
+        })], mine);
     }
+
+    /// <summary>Whether the player has everything that a way costs. A recipe also needs the job and its level, so it is never sure.</summary>
+    public static bool CanPay(JsonObject way) => (string?)way["how"] is "gil" or "exchange" && ItemTools.List(way["costs"]) is { Count: > 0 } costs
+        && costs.All(cost => ItemTools.Number(cost!["have"]) >= ItemTools.Number(cost["amount"]));
 
     private async Task<JsonObject> ReadAsync(ItemMatch item, CancellationToken ct)
     {
@@ -74,15 +93,15 @@ public sealed class ItemCards(GameFiles files, HttpClient http, ILiveGame? game)
     }
 
     /// <summary>Every item that some way to get it costs.</summary>
-    private uint[] FindCosts(JsonObject sources) => [.. ItemTools.List(sources["exchanges"]).SelectMany(offer => ItemTools.List(offer!["costs"]))
+    private IEnumerable<uint> FindCosts(JsonObject sources) => ItemTools.List(sources["exchanges"]).SelectMany(offer => ItemTools.List(offer!["costs"]))
         .Concat(ItemTools.List(sources["recipes"]).SelectMany(recipe => ItemTools.List(recipe!["ingredients"])))
-        .Select(cost => files.FindItem((string?)cost!["name"] ?? "")?.Id ?? 0).Append(Gil).Where(id => id > 0).Distinct()];
+        .Select(cost => files.FindItem((string?)cost!["name"] ?? "")?.Id ?? 0).Where(id => id > 0);
 
     /// <param name="sources">What <see cref="ItemTools.DescribeSources"/> says.</param>
     public static JsonObject Create(ItemMatch item, JsonObject sources, Belongings? mine, GameFiles files)
     {
         var gear = files.FindGear(item.Id);
-        var ways = new List<(JsonObject Way, bool CanPay)>();
+        var ways = new List<JsonObject>();
 
         if (sources["soldForGil"] is JsonObject sold && ItemTools.Number(sold["price"]) is { } price)
             Add("gil", Best(sold["by"]), [Cost(Gil, files.FindItem(Gil)?.Name ?? "Gil", price)]);
@@ -118,22 +137,19 @@ public sealed class ItemCards(GameFiles files, HttpClient http, ILiveGame? game)
             ["itemLevel"] = gear is null ? null : item.ItemLevel,
             ["level"] = gear is null ? null : item.EquipLevel,
             ["yours"] = FindWorn(),
-            ["ways"] = new JsonArray([.. ways.OrderBy(one => one.CanPay ? 0 : 1).ThenBy(one => Array.IndexOf(Order, (string)one.Way["how"]!)).Take(MostWays).Select(one => one.Way)]),
+            ["ways"] = new JsonArray([.. ways.OrderBy(way => CanPay(way) ? 0 : 1).ThenBy(way => Array.IndexOf(Order, (string)way["how"]!)).Take(MostWays)]),
         });
 
         void Add(string how, JsonObject? by, JsonObject[]? costs = null, double? makes = null)
         {
-            // A recipe also needs the job and its level, so having everything isn't enough to say that they can.
-            var canPay = mine is not null && how is "gil" or "exchange" && costs is { Length: > 0 }
-                && costs.All(cost => ItemTools.Number(cost["have"]) >= ItemTools.Number(cost["amount"]));
-            ways.Add((ItemTools.Tidy(new JsonObject
+            ways.Add(ItemTools.Tidy(new JsonObject
             {
                 ["how"] = how,
                 ["gives"] = makes > 1 ? makes : null,
                 ["costs"] = costs is { Length: > 0 } ? new JsonArray([.. costs]) : null,
                 ["by"] = by?["name"]?.DeepClone(),
                 ["place"] = FindPlace(by),
-            }), canPay));
+            }));
         }
 
         JsonObject? FindWorn()

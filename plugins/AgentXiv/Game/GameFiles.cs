@@ -130,6 +130,18 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
             || asked.Equals(job.Name.Replace(" ", "", StringComparison.Ordinal), StringComparison.OrdinalIgnoreCase));
     }
 
+    public JobMatch? FindJob(uint id) => jobs.Value.FirstOrDefault(job => job.Id == id);
+
+    /// <summary>The highest level that gear asks for, which is the highest a job can have.</summary>
+    public int HighestLevel => items.Value.Max(item => item.EquipLevel);
+
+    /// <summary>What a job at this level can wear in one of the places, best first.</summary>
+    /// <param name="above">Only what has a higher item level than this.</param>
+    public IReadOnlyList<ItemMatch> FindGear(uint job, int level, IReadOnlyCollection<int> slots, int above) =>
+        [.. items.Value.Where(item => item.ItemLevel > above && item.EquipLevel <= level)
+            .Where(item => FindGear(item.Id) is { } gear && gear.Jobs.Contains(job) && gear.Slots.Any(slots.Contains))
+            .OrderByDescending(item => item.ItemLevel)];
+
     /// <summary>The icon of the item with exactly this name, or null when there is none.</summary>
     public uint? FindItemIcon(string name) =>
         FindItem(name)?.Icon;
