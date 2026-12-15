@@ -47,7 +47,7 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Mogglesguard HP balance",
-            "command": "Hold every guard near 10%, then finish a pair.",
+            "command": "Bring every guard to about 10% before you kill one.",
             "see": "All seven Mogglesguard are active after the King reaches 90%",
             "detail": "A guard death makes the King spend his own HP to restore the guard. Use the first two revivals only after the whole group is low; an early kill wastes that damage window. This Extreme fight has no fixed kill order.",
             "cues": ["adds", "sequence"],
@@ -56,6 +56,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "ffxivinfo"]
+            },
+            "glance": {
+              "see": "All seven guards are out.",
+              "do": "Get every guard low before one dies.",
+              "say": "When a guard dies, the King pays with his own health to bring the guards back. That hurts him most when they are all at about 10%, and he does it twice."
             }
           },
           {
@@ -65,13 +70,19 @@
             "mechanicName": "Pom Flare",
             "command": "Hit Pukla Puki five times to disrupt Pom Flare.",
             "see": "Pukla Puki the Pomburner begins Pom Flare",
-            "detail": "The black mage add cannot be tanked normally. If Pom Flare resolves, the party wipes; do not kill her while the group still needs her available for a disruption.",
+            "detail": "The black mage add cannot be tanked normally. If Pom Flare resolves, the party wipes. When she is already low, stop once the cast breaks, so she doesn't die before the others are ready.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "ffxivinfo", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Pukla Puki the Pomburner casts Pom Flare.",
+              "do": "Hit her until the cast breaks.",
+              "say": "Five hits stop it. If it goes off, the party dies. Stop there when she is low, so she doesn't die before the others are ready."
             }
           },
           {
@@ -91,6 +102,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "ffxivinfo"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "A tank's guard has three Royal Rouse stacks.",
+              "do": "Stay away from the King.",
+              "say": "The tanks trade him now. He makes the guards near him stronger, and he hits whoever is close, so leave the tanks room.",
+              "roles": {
+                "tank": {
+                  "do": "Three stacks over there? Take the King.",
+                  "say": "Use Provoke before the other tank's guard gets a fourth. Then its stacks can run out while yours builds up. Keep the King away from the party."
+                }
+              }
             }
           },
           {
@@ -98,18 +121,30 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Charm → Moogle-Go-Round",
-            "command": "Esuna the marks immediately; stay clear of the Go-Round.",
-            "see": "The floor darkens as Pom Holy and Moogle-Go-Round begin",
-            "detail": "The Paladin's nearby players can be charmed, and the red debuffs during this pairing must be cleansed before Moogle-Go-Round resolves. Keep healers away from the Paladin when possible; cleanse healers first if several players are chained.",
+            "command": "Esuna the marks immediately; hit the white mage to stop Pom Holy.",
+            "see": "Pom Holy and Moogle-Go-Round begin",
+            "detail": "Moogle-Go-Round hits the whole arena, so nobody can run out of it. Two players get Bemoggled, which makes it deadly for them: cleanse it before the cast ends. Five hits on Furryfoot Kupli Kipp stop the Pom Holy. In a different combination the Paladin charms three players and drops poison; cleanse them too.",
             "cues": ["sequence"],
             "roleNotes": {
-              "healer": "Prioritize Esuna on chained healers, then other chained players and Go-Round debuffs."
+              "healer": "Esuna both Bemoggled players before Moogle-Go-Round, and charmed players before they reach the poison."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "ffxivinfo", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Pom Holy and Moogle-Go-Round start.",
+              "do": "Hit the white mage to stop Pom Holy.",
+              "say": "Five hits stop it. You can't run from Moogle-Go-Round. Got the red mark? Stay near the healers, or it kills you.",
+              "roles": {
+                "healer": {
+                  "do": "Use Esuna on both red marks.",
+                  "say": "Moogle-Go-Round hits everywhere and kills a marked player. When the Paladin charms people instead, free them before they walk into poison."
+                }
+              }
             }
           },
           {
@@ -118,7 +153,7 @@
             "placement": "support",
             "mechanicName": "Memento Moogle",
             "command": "Kill every guard and the King before Memento Moogle ends.",
-            "see": "A guard falls in the final burn and the King begins Memento Moogle",
+            "see": "The King begins the long Memento Moogle cast in the last phase",
             "detail": "Bring the guards low together before starting this burn. Memento Moogle is a hard enrage: any surviving guard or King when it finishes wipes the party.",
             "cues": ["adds", "raidwide"],
             "trust": {
@@ -126,6 +161,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "ffxivinfo", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The King starts casting Memento Moogle.",
+              "do": "Kill the guards and the King now.",
+              "say": "The cast takes 35 seconds, and everyone dies when it ends. Have every guard low before this starts."
             }
           }
         ]
@@ -135,9 +176,10 @@
       {
         "id": "cgwiki-extreme",
         "title": "Thornmarch (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Thornmarch_%28Extreme%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Thornmarch_%28Extreme%29?oldid=1439495",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1439495"
       },
       {
         "id": "ffxivinfo",
@@ -145,7 +187,7 @@
         "url": "https://www.ffxivinfo.com/trials/thornmarch-extreme",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -175,6 +217,14 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: Thornmarch (Extreme)",
+        "url": "https://guidestrats.com/ffxiv-thornmarch-extreme/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "Wayback copy of 2023"
       }
     ]
   }

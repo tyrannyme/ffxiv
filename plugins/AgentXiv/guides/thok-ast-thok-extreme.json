@@ -60,6 +60,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Red and blue butterflies fly in.",
+              "do": "Kill them before they finish casting.",
+              "say": "Each one that finishes Falling Laughter leaves a sword, and every sword is one more hit before his ultimate. One or two is usually all you survive."
             }
           },
           {
@@ -69,7 +75,7 @@
             "mechanicName": "The Seeing X",
             "command": "Move to the open side; do not hit a barrier.",
             "see": "Ravana casts a Seeing variant and barriers cover three sides",
-            "detail": "The Seeing Right leaves Ravana's left open, The Seeing Left leaves his right open, and the Seeing Wings leaves his front open. Barrier contact damages, knocks back, and slows.",
+            "detail": "The Seeing Right leaves Ravana's left open, The Seeing Left leaves his right open, and the Seeing Wings leaves his front open. Attacking a barrier makes him strike back: damage, a knockback and Slow.",
             "cues": ["sequence"],
             "castBar": {
               "abilityName": "the Seeing Right",
@@ -81,6 +87,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Barriers cover three of his sides.",
+              "do": "Attack only the open side.",
+              "say": "Right leaves his left side open, Left his right, Wings his front. Hit a barrier and he strikes back, throws you away and slows you.",
+              "roles": {
+                "tank": {
+                  "do": "Hold still and don’t turn him.",
+                  "say": "The others need to reach his open side. Stop attacking unless it is the Seeing Wings, because then his front is the open side."
+                }
+              }
             }
           },
           {
@@ -88,9 +105,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Liberation",
-            "command": "Stack behind him, then move around clone charges.",
+            "command": "Stack behind him, go to the center, then dodge charges.",
             "see": "Ravana begins Liberation, jumps away, then appears with clones",
-            "detail": "The opening blast leaves only directly behind Ravana safe. After his jump, identify the first clone and move around the edge away from its charge path; every hit gives a long stacking vulnerability.",
+            "detail": "The opening blast leaves only directly behind Ravana safe. After his jump, wait in the center while four clones land near the edge with big circles. Then step to the side of the first clone and keep moving around as they charge across the middle in landing order; every hit gives a long stacking vulnerability.",
             "cues": ["sequence", "lane"],
             "castBar": {
               "abilityName": "Liberation",
@@ -101,6 +118,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "aspects-of-love"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Ravana starts casting Liberation.",
+              "do": "Behind him, center, then dodge.",
+              "say": "Only behind him is safe. Then wait in the middle while four clones land at the edge. They charge across it in the order they landed, so step beside the first."
             }
           },
           {
@@ -121,6 +144,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "aspects-of-love"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He casts Pillars of Heaven.",
+              "do": "Stand against a piece of unbroken fence.",
+              "say": "It hits everyone and throws you outward. Where the fence is gone, you fall. Close to him it also hurts much more."
             }
           },
           {
@@ -140,6 +169,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "A player gets the Prey marker.",
+              "do": "Marked: run through the tank.",
+              "say": "Touching somebody passes it on. Ravana then hits the marked player again and again with a wide cone, so everyone else stays out from in front of him.",
+              "roles": {
+                "tank": {
+                  "do": "Take Prey and turn him away.",
+                  "say": "The marked player brings it to you by touch. Many big hits in a row follow, in a wide cone. Keep him facing away and spread out your cooldowns."
+                }
+              }
             }
           },
           {
@@ -148,7 +188,7 @@
             "placement": "support",
             "mechanicName": "Swift Liberation",
             "command": "Take your assigned number, then leave each charge path.",
-            "see": "Four players receive numbered blue sword markers during the cast",
+            "see": "Four players receive numbered sword markers during the cast",
             "detail": "This needs preassigned positions. Ravana charges through the numbered targets in order and leaves damaging cross-shaped ground effects; regroup in the center after your charge passes.",
             "cues": ["sequence", "spread"],
             "castBar": {
@@ -160,6 +200,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Four players get swords with the numbers 1 to 4.",
+              "do": "Numbered: go to your number’s edge.",
+              "say": "He charges at 1, 2, 3 and 4 in turn and hits everyone on the way. Once he has hit you, run back to the middle. A burning cross follows."
             }
           }
         ]
@@ -177,9 +222,10 @@
       {
         "id": "cgwiki",
         "title": "Thok ast Thok (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Thok_ast_Thok_%28Extreme%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Thok_ast_Thok_%28Extreme%29?oldid=1550504",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1550504"
       },
       {
         "id": "eorzean-tavern",
@@ -194,6 +240,45 @@
         "url": "https://aspectsof.love/docs/ffxiv/extremes/heavens/",
         "kind": "community",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Thok ast Thok (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Extreme/Ex2Ravana/Ex2Ravana.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Thok ast Thok (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/trial/ravana-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bluegartr",
+        "title": "bluegartr.com: Thok ast Thok (Extreme)",
+        "url": "https://web.archive.org/web/2018/http://www.bluegartr.com/threads/125924-Ravana-Extreme",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: Thok ast Thok (Extreme)",
+        "url": "https://web.archive.org/web/2024/https://guidestrats.com/ffxiv-thok-ast-thok-extreme/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv",
+        "title": "ffxiv.guide: Thok ast Thok (Extreme)",
+        "url": "https://ffxiv.guide/hw/ravana",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

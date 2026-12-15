@@ -49,7 +49,7 @@
             "mechanicName": "Possession",
             "command": "Paint the canvas before each tethered painting.",
             "see": "Chadarnook moves to center and tethers a corner painting",
-            "detail": "Use the Chocobo Brush duty action while standing on that painting's canvas during Possession. Fire gives everyone resistance; earth gives everyone a flying mount; water makes a boulder to hide behind; wind gives one player a mount to move Easterlies.",
+            "detail": "Use the Black Paint duty action while standing on that painting's canvas during Possession. Fire resistance and earth's flying mount only go to the player who paints, so everyone has to do it; water needs one player to make a boulder to hide behind; wind gives one player a mount to move Easterlies.",
             "cues": ["sequence"],
             "castActionIds": [10243, 10246],
             "castBar": {
@@ -61,6 +61,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "ffxiv-pocket", "seagm", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He goes to the middle, tethered to a painting.",
+              "do": "Use Black Paint on its canvas.",
+              "say": "For fire and earth everyone has to paint for themselves, or the next hit can kill you. For water and wind, one player is enough."
             }
           },
           {
@@ -81,6 +87,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "ffxiv-pocket", "seagm"]
+            },
+            "glance": {
+              "see": "The tether goes to the water painting.",
+              "do": "Get behind the boulder.",
+              "say": "One player paints the canvas, and the rock that appears covers all of you. The wave comes from the painting. Don’t paint too early, the rock disappears again."
             }
           },
           {
@@ -101,6 +112,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "ffxiv-pocket", "seagm"]
+            },
+            "glance": {
+              "see": "The tether goes to the wind painting.",
+              "do": "Stay together, away from the orbs.",
+              "say": "One player paints, gets a mount and blows the orbs to the edge with the mount’s action. After a while each orb explodes in a big circle."
             }
           },
           {
@@ -121,6 +137,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "ffxiv-pocket", "seagm"]
+            },
+            "glance": {
+              "see": "Two paintings are tethered at once.",
+              "do": "Paint fire or water first, then mount.",
+              "say": "You can’t paint while you sit on a mount. Get the fire protection or the boulder first, and only then use the earth or wind canvas."
             }
           },
           {
@@ -137,6 +158,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "ffxiv-pocket", "seagm"]
+            },
+            "glance": {
+              "see": "A bright pink tether links him to you.",
+              "do": "Run away from him.",
+              "say": "Keep going until the tether turns purple. Too close, and it hits hard and makes you take more damage afterwards."
             }
           }
         ]
@@ -146,10 +172,10 @@
       {
         "id": "consolegameswiki",
         "title": "Sigmascape V2.0",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Sigmascape_V2.0",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Sigmascape_V2.0?oldid=1335639",
         "kind": "wiki",
         "revision": "oldid 1335639",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxiv-pocket",
@@ -157,7 +183,7 @@
         "url": "https://ffxiv.guide/sb/o6",
         "kind": "article",
         "author": "FFXIV Pocket Guide",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "seagm",
@@ -166,7 +192,7 @@
         "kind": "article",
         "author": "Yong Chi Winn",
         "revision": "2018-02-06",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -176,6 +202,31 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Sigmascape V2.0",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/raid/o6n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Sigmascape V2.0",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Raid/O6NChadarnook/O6NChadarnook.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Sigmascape V2.0",
+        "url": "https://web.archive.org/web/2023/https://ffxiv.gamerescape.com/wiki/Sigmascape_V2.0",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

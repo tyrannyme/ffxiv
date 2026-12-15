@@ -61,6 +61,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "Arrows link Enuo to a dark hole outside the arena.",
+              "do": "Get far away from where they point.",
+              "say": "A huge blast goes off there. Later the arrows can point at Enuo himself, or at two places at once, so check every end."
             }
           },
           {
@@ -82,6 +87,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "Orbs appear one by one around Enuo.",
+              "do": "Stand just behind the first orb.",
+              "say": "They fire outwards in the order they appeared. Step into the first gap and keep following. The first two spots get hit a second time."
             }
           },
           {
@@ -91,7 +101,7 @@
             "mechanicName": "Deep Freeze",
             "command": "Tanks separate · Everyone else stay far away",
             "see": "Both tanks receive proximity markers",
-            "detail": "Use separate nearby edges or corners for the tank markers so their large blasts do not overlap the party or each other.",
+            "detail": "Use separate edges for the tank markers so their large blasts do not overlap the party or each other.",
             "cues": ["proximity"],
             "castActionIds": [49965],
             "castBar": {
@@ -103,6 +113,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "Both tanks get a big marker.",
+              "do": "Stay far away from both tanks.",
+              "say": "The blast hurts less the further away you are.",
+              "roles": {
+                "tank": {
+                  "do": "Take it to your own edge.",
+                  "say": "Each tank goes to a different edge, so the two blasts don’t overlap each other or the party."
+                }
+              }
             }
           },
           {
@@ -124,6 +145,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "A line from Enuo points at one of you.",
+              "do": "Stand in the line with them.",
+              "say": "Everyone shares it, and it hits three times. Don’t leave before the third hit."
             }
           }
         ]
@@ -137,7 +163,7 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2026-04-29",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -146,7 +172,7 @@
         "kind": "article",
         "author": "Thonky",
         "revision": "2026-05-20",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -155,6 +181,39 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "The Unmaking",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Unmaking?oldid=1579110",
+        "kind": "wiki",
+        "revision": "oldid 1579110",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Unmaking",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Trial/T08Enuo.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Unmaking",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/trial/enuo.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: The Unmaking",
+        "url": "https://nowff14.blogspot.com/2026/04/FF14-Enuo.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

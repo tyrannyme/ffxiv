@@ -60,6 +60,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "thaliak", "bossmod"]
+            },
+            "glance": {
+              "see": "Four or eight orbs gather around the train.",
+              "do": "Four orbs: pair up. Eight: spread.",
+              "say": "Nothing hits yet. It comes right after the next Express or Windpipe, so remember how many orbs there were."
             }
           },
           {
@@ -67,9 +72,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Dead Man's Express / Windpipe",
-            "command": "Use a safe lane; start back for Windpipe.",
-            "see": "Express knockback or Windpipe draw-in with Levin Signal lanes",
-            "detail": "Both resolve the stored orb mechanic immediately after their lane attack. Express knocks back through the car; Windpipe pulls inward, then Blastpipe kills the front. For Windpipe, begin far enough back to avoid the front rectangle after the pull.",
+            "command": "Express: safe lane. Windpipe: stand behind cover.",
+            "see": "Express knockback with Levin Signal lanes, or Windpipe draw-in",
+            "detail": "Both resolve the stored orb mechanic immediately after their lane attack. Express knocks back through the car; Windpipe pulls inward, then Blastpipe hits the front two rows. The pull is as long as the car, so standing at the back does not help: stand behind a box or a lightning field, or use Arm's Length or Surecast. Without any of those, run away from the front at once.",
             "cues": ["lane", "knockback"],
             "castBar": {
               "abilityName": "Dead Man's Express",
@@ -81,6 +86,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thaliak", "bossmod"]
+            },
+            "glance": {
+              "see": "The train casts Express or Windpipe.",
+              "do": "Express: safe lane. Windpipe: cover.",
+              "say": "Express pushes you back and shoots down the lanes. Windpipe drags you into the blast at the front. A box or a lightning field stops you."
             }
           },
           {
@@ -90,7 +100,7 @@
             "mechanicName": "Turret Crossing",
             "command": "Hide behind a solid box from the lit turrets.",
             "see": "Turrets on one side light up before firing across",
-            "detail": "Only solid boxes block the turret lasers; the lightning hazard barriers do not. Continue to resolve the stored pattern, then use a box against the side about to fire.",
+            "detail": "Only solid boxes block the turret lasers; the lightning hazard barriers do not. The turrets fire first: use a box against the side about to fire, then take Express or Windpipe, then resolve the stored pattern.",
             "cues": ["lane"],
             "castBar": {
               "abilityName": "Turret Crossing",
@@ -101,6 +111,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thaliak", "bossmod"]
+            },
+            "glance": {
+              "see": "The turrets on one side light up.",
+              "do": "Hide behind a solid box.",
+              "say": "Lightning fields don’t stop the shots. The turrets fire first, then comes Express or Windpipe, and then the hit from the orbs."
             }
           },
           {
@@ -108,7 +123,7 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Aether intermission",
-            "command": "Burn Aether; tanks aim cones out, then stack or spread.",
+            "command": "Burn Aether; tanks aim cones out, others stack or spread.",
             "see": "The circular Aether arena, horn sounds, and two or three smoke puffs",
             "detail": "Defeat Aether before the duty gauge reaches 100. A horn precedes the Ghost Train's tank cones: tanks take them left and right of the ground train and face them away. Two smoke puffs means light-party stacks; three means non-tank spreads.",
             "cues": ["adds", "cleave"],
@@ -120,6 +135,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thaliak", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A round arena, a horn, and puffs of smoke.",
+              "do": "Kill the Aether.",
+              "say": "A full gauge kills everyone. Two puffs: stack with your healer. Three puffs: spread out. Stay away from the two tank cones.",
+              "roles": {
+                "tank": {
+                  "do": "Take your cone to your own side.",
+                  "say": "The small train aims at both tanks. One goes to its left and one to its right, with the cones pointing away from the party."
+                }
+              }
             }
           },
           {
@@ -127,9 +154,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Arcane Revelation",
-            "command": "Move to the safe side when the hands crackle.",
+            "command": "Go to your group's safe spot when the hands crackle.",
             "see": "The circle moves around its diamond and Doomtrain's hands crackle",
-            "detail": "Each crackle is the final move before the circle explodes at its current position. Move the two Designated Conductor groups to that safe side, keeping the marked tank and healer with their assigned group for their simultaneous stack hit.",
+            "detail": "The hands crackle when the circle makes its last move, and it explodes where that move ends. There are two safe spots, one for each Designated Conductor group. Keep the groups apart, with the marked tank and the marked healer each in their own group for the stack hit that comes at the same moment.",
             "cues": ["sequence", "stack"],
             "castBar": {
               "abilityName": "Arcane Revelation",
@@ -140,6 +167,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "thaliak", "bossmod"]
+            },
+            "glance": {
+              "see": "A circle travels round a diamond on the floor.",
+              "do": "Go when the hands crackle.",
+              "say": "That is its last move, and it blows up where it stops. Each group has its own safe spot, where it shares the hit on its marked tank or healer."
             }
           },
           {
@@ -161,6 +193,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thaliak", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A tower appears at the front of the car.",
+              "do": "Share the tower, then run to the back.",
+              "say": "Each car adds hits. Derail then kills everyone still on the car, so take the pad. The last car has no pad: kill the boss first."
             }
           }
         ]
@@ -174,30 +212,31 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2025-12-19",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "console-games-wiki",
         "title": "Hell on Rails (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Hell_on_Rails_%28Extreme%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Hell_on_Rails_%28Extreme%29?oldid=1588578",
         "kind": "wiki",
-        "revision": "oldid 1488015",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1588578",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thaliak",
         "title": "Hell on Rails (Extreme)",
         "url": "https://thaliak.com/extremes/hell-on-rails/",
         "kind": "community",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod Ex7Doomtrain encounter module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Dawntrail/Extreme/Ex7Doomtrain",
+        "title": "BossMod: Hell on Rails (Extreme)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Extreme/Ex7Doomtrain/Ex7Doomtrain.cs",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "game-data",
@@ -207,6 +246,15 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Hell on Rails (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/trial/doomtrain-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

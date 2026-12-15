@@ -59,6 +59,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "gameskinny"]
+            },
+            "glance": {
+              "see": "A burning spear lands in the room.",
+              "do": "Kill the spear right away.",
+              "say": "As long as it stands, the whole party burns, and it gets worse and worse. Go back to the boss when all spears are gone."
             }
           }
         ]
@@ -96,6 +101,21 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Colored totems appear around the room.",
+              "do": "Find out which color does what.",
+              "say": "One raises your damage, the others make you weak to fire, slow you or turn you into a toad. Colors change every run. Don’t take the fire one twice.",
+              "roles": {
+                "tank": {
+                  "do": "Stay away from the totems.",
+                  "say": "Damage Up is for the damage dealers. The others make you weak to fire, slow you or turn you into a toad, and the colors change every run."
+                },
+                "healer": {
+                  "do": "Stay away from the totems.",
+                  "say": "Watch who takes the one that makes you weak to fire. His fire then hits that player much harder, and it adds up."
+                }
+              }
             }
           }
         ]
@@ -138,6 +158,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "eorzean-tavern", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He casts Soul Douse.",
+              "do": "Turn away from him.",
+              "say": "Looking at him can put Doom on you, and that kills you when it runs out. Being healed to full takes it away.",
+              "roles": {
+                "healer": {
+                  "do": "Turn away, then heal Doom to full.",
+                  "say": "Whoever has Doom dies when it runs out. Healing them all the way to full takes it off, so do that before anything else."
+                }
+              }
             }
           },
           {
@@ -157,6 +189,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "eorzean-tavern", "gameskinny"]
+            },
+            "glance": {
+              "see": "An idol appears, tethered to the boss.",
+              "do": "Kill the idol right away.",
+              "say": "While the tether holds, he hits harder and takes less damage, wherever he stands.",
+              "roles": {
+                "tank": {
+                  "do": "Pull him out of the purple circles.",
+                  "say": "The banners make him stronger only while he stands near them. The idol does it everywhere, so the party has to kill it."
+                }
+              }
             }
           }
         ]
@@ -166,10 +209,10 @@
       {
         "id": "cgwiki",
         "title": "The Wanderer's Palace (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Wanderer%27s_Palace_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Wanderer%27s_Palace_%28Hard%29?oldid=1536671",
         "kind": "wiki",
-        "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1536671",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
@@ -178,7 +221,7 @@
         "kind": "article",
         "author": "Xenor",
         "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -195,7 +238,7 @@
         "kind": "article",
         "author": "GabrielKross",
         "revision": "2015-01-22 legacy guide retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -205,6 +248,24 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Wanderer's Palace (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D30WanderersPalaceHard",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Wanderer's Palace (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/the_wanderers_palace_hard.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

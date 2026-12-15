@@ -62,6 +62,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "see": "Purple lines join circles on the floor, one by one.",
+              "do": "Stay right under her at every jump.",
+              "say": "Everything except a small circle around her gets hit, at every stop. Remember the order. After the last one, run away from her and spread out."
             }
           },
           {
@@ -83,6 +88,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "An arrow and a countdown appear on you.",
+              "do": "Get blown into a stone wall.",
+              "say": "Line up so that a wall stops you, or you can fly off the edge. Then the walls slam together, so go where the gap is widest."
             }
           }
         ]
@@ -110,7 +121,7 @@
             "mechanicName": "Perfect Defense",
             "command": "Kill all four systems; swap off reflective ones.",
             "see": "Alexander becomes invulnerable and four Gordius Systems spawn",
-            "detail": "This is the alliance damage check: defeat every Gordius System before its gauge fills. A system's Karmic Shielding temporarily makes it immune and reflects damage, so change targets until that effect ends.",
+            "detail": "This is the alliance damage check: defeat every Gordius System before the gauge fills. A system's Karmic Shielding temporarily makes it immune and reflects damage, so change targets until that effect ends.",
             "cues": ["adds", "raidwide"],
             "castActionIds": [50149, 50686],
             "castBar": {
@@ -123,6 +134,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Alexander is gone and four machines appear.",
+              "do": "Kill all four machines.",
+              "say": "If the gauge fills up, everyone dies. Leave a machine alone while it has a barrier: it takes no damage and hurts you back."
             }
           },
           {
@@ -130,9 +147,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Radiant Sacrament",
-            "command": "Wait by a late column, then step into it.",
-            "see": "Square floor telegraphs begin resolving down columns",
-            "detail": "The first columns fire before returning. Start beside a late, untelegraphed column and move into the first cleared squares rather than crossing the active grid.",
+            "command": "Wait on a late square, then step onto one that just went off.",
+            "see": "A grid appears and markers run across it, line by line",
+            "detail": "The squares go off in the order the markers appeared. Start on a late square right beside the first ones, and move onto those as soon as they have gone off rather than crossing the active grid.",
             "cues": ["sequence"],
             "castActionIds": [50140, 50141],
             "castBar": {
@@ -144,6 +161,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "see": "A grid appears and markers run across it.",
+              "do": "Wait where it goes off last.",
+              "say": "The markers show the order. Stand right beside the first squares that go off, and step onto them as soon as they have."
             }
           }
         ]
@@ -184,6 +206,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Only three small squares of floor stay safe.",
+              "do": "Get onto one of the three squares.",
+              "say": "Split up over all three. Kill the Memory Receptacle on yours, then help the others. If the gauge reaches 100, everyone dies.",
+              "cases": [
+                {
+                  "casts": [50343],
+                  "see": "Only three small squares of floor stay safe.",
+                  "do": "Get onto one of the three squares.",
+                  "say": "Split up over all three. Kill the Memory Receptacle on yours, then help the others. If the gauge reaches 100, everyone dies."
+                },
+                {
+                  "casts": [50349],
+                  "see": "The Memory Receptacle casts Empty Seed.",
+                  "do": "Stand in front of a corner rail.",
+                  "say": "It throws you away from the middle of your island. Only the corners have a rail. Anywhere else you fall off."
+                }
+              ]
             }
           },
           {
@@ -205,6 +247,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "see": "Three towers appear over the puddles.",
+              "do": "Share a tower, then run out.",
+              "say": "Split up over all three. They blow up right afterwards, and the puddle slows you down, so leave at once."
             }
           }
         ]
@@ -258,7 +305,7 @@
             "mechanicName": "Cataclysmic Vortex",
             "command": "Obey the symbol: stop, move, look away, or look.",
             "see": "A timed pause, play, gaze, or question-mark gaze marker appears",
-            "detail": "Pause means stop moving and acting; play means keep moving; gaze means look away; a question-mark gaze means face the boss. A failure reduces HP to 1 and is especially lethal for tanks.",
+            "detail": "Pause means stop moving and acting; play means keep moving; gaze means look away; a question-mark gaze means face the boss. A failure reduces HP to 1.",
             "cues": ["sequence"],
             "castActionIds": [49121, 49123],
             "castBar": {
@@ -270,6 +317,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A sign appears over your head.",
+              "do": "Do what your sign says.",
+              "say": "Pause: do nothing at all. Play: keep moving. Eye: look away from the boss. Eye with a question mark: look at it. A mistake leaves you with 1 HP."
             }
           },
           {
@@ -279,7 +332,7 @@
             "mechanicName": "Cosmic Breath / Cosmic Tail",
             "command": "Drop for Breath; take the lift for Tail.",
             "see": "Cosmic Breath or Cosmic Tail appears on Shinryu's cast bar",
-            "detail": "Breath strikes the upper platform, while Tail strikes the lower one. Use the holes to drop and the portal devices to return; retarget the boss after changing floors.",
+            "detail": "Breath strikes the upper platform, while Tail strikes the lower one. Use the hole to drop and the portal device to return; retarget the boss after changing floors.",
             "cues": ["sequence"],
             "castActionIds": [49105, 49106, 49107, 49108, 49109, 49110],
             "castBar": {
@@ -292,6 +345,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "nowff14", "bossmod"]
+            },
+            "glance": {
+              "see": "Cosmic Breath or Cosmic Tail is on the cast bar.",
+              "do": "Breath: go down. Tail: go up.",
+              "say": "Breath hits the whole upper floor, Tail the whole lower one. Target the boss again after you change floors.",
+              "cases": [
+                {
+                  "casts": [49105, 49106, 49107],
+                  "see": "The boss casts Cosmic Breath.",
+                  "do": "Drop through the hole.",
+                  "say": "It hits the whole upper floor. Target the boss again once you are down."
+                },
+                {
+                  "casts": [49108, 49109, 49110],
+                  "see": "The boss casts Cosmic Tail.",
+                  "do": "Take the portal up.",
+                  "say": "It hits the whole lower floor. Target the boss again once you are up."
+                }
+              ]
             }
           },
           {
@@ -309,6 +381,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "see": "Eight towers appear at the front.",
+              "do": "Stand in a tower that is empty.",
+              "say": "Every tower needs somebody. If you came out of one with a debuff, leave the next ones to people who don’t have it."
             }
           }
         ]
@@ -321,22 +398,23 @@
         "url": "https://www.icy-veins.com/ffxiv/windurst-the-third-walk-alliance-raid-guide",
         "kind": "article",
         "author": "Lyra",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "nowff14",
         "title": "FF14 Windurst: The Third Walk guide",
         "url": "https://nowff14.blogspot.com/2026/04/FF14-EOV3.html",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod Dawntrail alliance encounter modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod",
+        "title": "BossMod: Windurst: The Third Walk",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Alliance",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "game-data",
@@ -345,6 +423,23 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Windurst: The Third Walk",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Windurst:_The_Third_Walk?oldid=1598232",
+        "kind": "wiki",
+        "revision": "oldid 1598232",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Windurst: The Third Walk",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/alliance/windurst-third-walk.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

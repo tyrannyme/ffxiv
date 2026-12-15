@@ -49,7 +49,7 @@
             "mechanicName": "Aethertithe → Retribute",
             "command": "Leave the warped cone; light-party stack after.",
             "see": "One third of the floor warps during Aethertithe",
-            "detail": "The cone pulls anyone caught off the platform. After every cone, each healer receives a shared line: split into light parties, keep the two lines apart, and put a tank closest to Queen Eternal.",
+            "detail": "The cone pulls anyone caught off the platform. After every cone, each healer receives a shared line: split into light parties and keep the two lines apart.",
             "cues": ["line-stack", "sequence"],
             "castActionIds": [40972],
             "castBar": {
@@ -61,6 +61,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A third of the floor warps.",
+              "do": "Get off the warped part.",
+              "say": "It pulls you off the platform, and you die. Right after it each healer gets a line to share: stand with your own group of four. It happens three times."
             }
           },
           {
@@ -70,7 +76,7 @@
             "mechanicName": "Laws of Wind",
             "command": "Light-party stack; leave twisters off the paths.",
             "see": "Laws of Wind casts and healers receive stack markers",
-            "detail": "Aeroquell leaves lethal twisters. Place the two stacks apart without closing the routes needed for chains, the double cleave, and the east/west knockback.",
+            "detail": "Aeroquell leaves twisters that stay on the floor; don't touch them. Place the two stacks apart without closing the routes needed for chains, the double cleave, and the east/west knockback.",
             "cues": ["stack", "knockback"],
             "castActionIds": [40995, 40997],
             "castBar": {
@@ -83,6 +89,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "She casts Laws of Wind and both healers get marked.",
+              "do": "Stand with your healer's group.",
+              "say": "Each group leaves a twister behind, and you still need the paths. Put them where your group agreed, then never touch one."
             }
           },
           {
@@ -104,6 +115,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "One of her hands goes up.",
+              "do": "Go to the other side, then cross over.",
+              "say": "That half of the room gets hit first, and the other half three seconds later. In the wind part, the wind pushes you right after.",
+              "cases": [
+                {
+                  "casts": [40990],
+                  "see": "One of her hands goes up.",
+                  "do": "Right side first, then left.",
+                  "say": "That is right and left when you face her. The second hit comes three seconds after the first."
+                },
+                {
+                  "casts": [40992],
+                  "see": "One of her hands goes up.",
+                  "do": "Left side first, then right.",
+                  "say": "That is left and right when you face her. The second hit comes three seconds after the first."
+                }
+              ]
             }
           },
           {
@@ -113,7 +143,7 @@
             "mechanicName": "Laws of Earth",
             "command": "Float across the gap; land before soaking towers.",
             "see": "The arena becomes two platforms with glowing wells",
-            "detail": "Step on a well to float before crossing the central gap. Towers require you to be grounded: use the other well to land before taking your assigned tower.",
+            "detail": "Step on a well to float before crossing the central gap. Towers require you to be grounded: step on the well of your platform again to land before taking your assigned tower.",
             "cues": ["sequence"],
             "castActionIds": [41000],
             "castBar": {
@@ -125,6 +155,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "The floor splits in two, with a glowing well on each.",
+              "do": "Step on a well before you cross.",
+              "say": "You float over the gap, and without that you fall to your death. Step on a well again to land, because a tower only counts with your feet on the ground."
             }
           },
           {
@@ -146,6 +181,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She casts Weighty Blow while meteors stand around.",
+              "do": "Land, then hide behind a meteor.",
+              "say": "The hit kills you if nothing is in its way. It comes four times and each one breaks a meteor, so move to the next together."
             }
           },
           {
@@ -167,6 +208,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "She casts Absolute Authority.",
+              "do": "Move along the wall together.",
+              "say": "Circles keep landing under you. Then do your own mark, stand with someone for the red arrow, and get ready for a push from north to south."
             }
           },
           {
@@ -188,6 +234,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "She casts Laws of Ice and you get a timer.",
+              "do": "Keep moving until the timer is gone.",
+              "say": "If you stand still you freeze. Then cross the ice bridges one at a time: with two people on it, a bridge breaks."
             }
           },
           {
@@ -209,6 +260,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["mmogah", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The background turns behind her.",
+              "do": "Stand where the new floor will be.",
+              "say": "Clockwise brings the east platform, the other way the west one. Off it, you fall and die. Then spread out, everyone gets a circle.",
+              "roles": {
+                "healer": {
+                  "do": "Get on the new floor, shield everyone.",
+                  "say": "Clockwise brings the east platform, the other way the west one. A big hit on everyone comes first, then the circles."
+                }
+              }
             }
           }
         ]
@@ -228,29 +291,31 @@
         "url": "https://www.icy-veins.com/ffxiv/sphenes-burden-extreme-trial-guide",
         "kind": "article",
         "author": "Tor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "console-games-wiki",
         "title": "The Minstrel's Ballad: Sphene's Burden",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad%3A_Sphene%27s_Burden",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad:_Sphene%27s_Burden?oldid=1525692",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1525692"
       },
       {
         "id": "mmogah",
         "title": "FFXIV Patch 7.1: Minstrel's Ballad: Sphene's Burden Trial Guide",
         "url": "https://www.mmogah.com/news/ffxiv/ffxiv-patch-71-minstrels-ballad-sphenes-burden-trial-guide",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod Ex3Sphene encounter module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Dawntrail/Extreme/Ex3Sphene",
+        "title": "BossMod: The Minstrel's Ballad: Sphene's Burden",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Extreme/Ex3Sphene/Ex3Sphene.cs",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "game-data",
@@ -259,6 +324,23 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Minstrel's Ballad: Sphene's Burden",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/trial/queen-eternal-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "wtfdig",
+        "title": "WTFDIG: The Minstrel's Ballad: Sphene's Burden",
+        "url": "https://github.com/mczub/wtfdig/tree/b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "kind": "code",
+        "revision": "b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -47,9 +47,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Lightning Express",
-            "command": "Take a high-rune column; stay near the front.",
+            "command": "Cars 1 and 2: high-rune column. Car 3: go up.",
             "see": "Lightning Express on the cast bar and high or low portals ahead",
-            "detail": "Only the lower Levin Signal portals fire through the train car. Stand in a column with a high portal; the following ram knocks everyone backward, so start close enough not to be sent off the rear.",
+            "detail": "Low Levin Signal portals fire along the floor, high ones at the raised platforms. On the first two cars, stand in a column with a high portal. On the third car every column of the floor is hit: go up to the platform without a high portal in front of it. The ram also pushes everyone back, but a wall at the rear stops you.",
             "cues": ["lane", "knockback"],
             "castBar": {
               "abilityName": "Lightning Express",
@@ -60,6 +60,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "console-games-wiki", "icy-veins", "game-data"]
+            },
+            "glance": {
+              "see": "Bright circles, high and low, in front of the train.",
+              "do": "Get out of the lanes that fire.",
+              "say": "Low circles hit the floor, high ones hit the platforms. On the third car the whole floor is hit: go up, on the side without a high circle."
             }
           },
           {
@@ -80,6 +85,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "console-games-wiki", "icy-veins", "game-data"]
+            },
+            "glance": {
+              "see": "The train casts Windpipe.",
+              "do": "Go all the way to the back.",
+              "say": "It pulls you forward, and then the front two rows blow up. A box in front of you stops the pull. If you end up at the front, run back."
             }
           },
           {
@@ -89,13 +99,18 @@
             "mechanicName": "Turret Crossing",
             "command": "Hide behind a box from the glowing turrets.",
             "see": "One east or west turret group begins glowing",
-            "detail": "The glowing group fires across its row after a delay. Keep resolving the boss mechanic, but use a box as line-of-sight from that side; a different turret group can fire immediately after Lightning Express or Windpipe.",
+            "detail": "The glowing group fires across its row after a delay. Keep resolving the boss mechanic, but use a box as line-of-sight from that side; a different turret group can fire immediately after Lightning Express or Windpipe. The last car has no boxes: be on a different level from the glowing turrets.",
             "cues": ["lane"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "console-games-wiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "The turrets on one side start to glow.",
+              "do": "Hide behind a box from that side.",
+              "say": "They shoot straight across, often right after another attack. The last car has no boxes: be on the other level from the ones that glow."
             }
           },
           {
@@ -116,6 +131,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "console-games-wiki", "icy-veins", "game-data"]
+            },
+            "glance": {
+              "see": "Lightning in its jaws, or an orange headlamp.",
+              "do": "Jaws: go up. Headlamp: stay down.",
+              "say": "Jaws hit the whole floor, the lamp hits the raised platforms. The pads take you up. To come down, just drop."
             }
           },
           {
@@ -135,6 +155,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "console-games-wiki", "icy-veins"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You are in a round arena with an Aether in the middle.",
+              "do": "Kill the Aether.",
+              "say": "If the gauge reaches 100, everyone dies. Dodge the four cones from the middle, and stay away from the tank the train aims at.",
+              "roles": {
+                "tank": {
+                  "do": "Point the train’s cone outwards.",
+                  "say": "It takes turns between the two tanks. On your turn, go to the edge near where the train stops, so the cone misses the party."
+                }
+              }
             }
           },
           {
@@ -155,6 +187,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "console-games-wiki", "icy-veins", "game-data"]
+            },
+            "glance": {
+              "see": "A big circle, and the train’s hands slowly close.",
+              "do": "Get away from where it stops.",
+              "say": "It blows up when the hands touch. The first time, go to the back. After that it travels round the diamond, so watch where it ends up."
             }
           },
           {
@@ -176,6 +213,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "console-games-wiki", "icy-veins", "game-data"]
+            },
+            "glance": {
+              "see": "A tower appears at the front of the car.",
+              "do": "All stand in it for all three hits.",
+              "say": "The whole party shares it. After Derailment Siege the car gets destroyed, so run to the back as soon as the third hit is over."
             }
           },
           {
@@ -196,6 +238,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "console-games-wiki", "icy-veins", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The train casts Derail.",
+              "do": "Take the pad at the back.",
+              "say": "The car is destroyed when the cast ends, and everyone still on it dies."
             }
           }
         ]
@@ -205,10 +253,10 @@
       {
         "id": "console-games-wiki",
         "title": "Hell on Rails",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Hell_on_Rails",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Hell_on_Rails?oldid=1547659",
         "kind": "wiki",
-        "revision": "oldid 1436837",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1547659",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -217,14 +265,14 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2025-12-19",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
         "title": "Hell on Rails - Trial Guide",
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/hell-on-rails",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -234,6 +282,31 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Hell on Rails",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Trial/T07Doomtrain.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Hell on Rails",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/trial/doomtrain.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: Hell on Rails",
+        "url": "https://nowff14.blogspot.com/2025/12/FF14-Glasya-Labolas.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

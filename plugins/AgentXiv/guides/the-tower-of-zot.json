@@ -47,9 +47,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Transmute",
-            "command": "Watch the orb's spell, then take that spell's safe area.",
+            "command": "Dodge the boss's own spell first, then the orb's.",
             "see": "An orb travels to an arrow marker after a Transmute spell",
-            "detail": "The stored Manusya III spell resolves from the marked location while Minduruva follows with another spell. Re-read both origins before moving; the boss's Alchemy status shows stored spells.",
+            "detail": "Minduruva's own Manusya III spell goes off first, from her. The stored one follows from the marked spot about four seconds later. Later she stores two, and they go off in the order she cast them. The boss's Alchemy status shows stored spells.",
             "cues": ["sequence"],
             "castActionIds": [25242, 25371, 25372],
             "trust": {
@@ -57,6 +57,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "An orb flies to an arrow on the floor.",
+              "do": "Dodge her spell, then the orb's.",
+              "say": "Her own spell goes off first, from her. The orb's comes about four seconds later, from the arrow. When there are two orbs, they go in the order she cast them.",
+              "cases": [
+                {
+                  "casts": [25242],
+                  "see": "She casts Transmute Fire III.",
+                  "do": "Later, stand where the orb lands.",
+                  "say": "The fire hits everywhere except right around the orb's spot. Dodge her own spell first, then get there fast."
+                },
+                {
+                  "casts": [25371],
+                  "see": "She casts Transmute Blizzard III.",
+                  "do": "Stand between the thin cones.",
+                  "say": "They fan out from the orb's spot. Her own spell goes off first, so dodge that one before you look for a gap."
+                },
+                {
+                  "casts": [25372],
+                  "see": "She casts Transmute Thunder III.",
+                  "do": "Stay off the orb's spot.",
+                  "say": "Circles run out from it in a plus shape. Stand on a diagonal, and dodge her own spell first."
+                }
+              ]
             }
           }
         ]
@@ -92,6 +117,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A ring of orbs, or several copies of Sanduruva.",
+              "do": "Find the gap and go to the wall there.",
+              "say": "The orbs blow up in huge circles, and you lose control if one hits you. With the copies, the one that stands still is real: go behind it.",
+              "cases": [
+                {
+                  "casts": [25249],
+                  "see": "She casts Manusya Berserk and orbs appear.",
+                  "do": "Go to the gap, against the wall.",
+                  "say": "The orbs blow up in huge circles. If one hits you, you lose control and run at her. Only the wall behind the gap is far enough away."
+                },
+                {
+                  "casts": [25253],
+                  "see": "She casts Manusya Confuse and copies appear.",
+                  "do": "Go behind the copy that stands still.",
+                  "say": "That one is the real Sanduruva. The others turn into orbs and blow up, so stand all the way against the wall behind her."
+                }
+              ]
             }
           },
           {
@@ -109,6 +153,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "She goes to the middle and everyone gets a countdown.",
+              "do": "Spread out around her.",
+              "say": "You freeze one after another, and each of you gets hit by a line you can't dodge. Stay apart so nobody takes someone else's.",
+              "roles": {
+                "healer": {
+                  "do": "Spread out and keep healing.",
+                  "say": "Everyone gets hit by a line in turn, and nobody can dodge their own. Heal through each hit."
+                }
+              }
             }
           }
         ]
@@ -143,6 +198,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "gamer-guides"]
+            },
+            "glance": {
+              "see": "The other two sisters join Cinduruva.",
+              "do": "Kill Cinduruva first.",
+              "say": "She brings back any sister who dies before her. Hit the other two along with her when you can, and finish them once she is down."
             }
           },
           {
@@ -150,9 +210,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Delta Attack: fire",
-            "command": "Use the donut safe space, then spread your circles.",
+            "command": "Safe circle, out of the lines, second safe circle, then spread.",
             "see": "The sisters call, “Insatiable flame, consume our foe!”",
-            "detail": "Line attacks follow the first donut. Wait to leave its safe area until your personal circles need room.",
+            "detail": "The first safe circle is in the middle of the room. Wide lines follow, and one covers that same spot, so leave it right after the hit. A second safe circle follows, usually around Minduruva. Stand in it together, then spread at once for your personal circles.",
             "cues": ["donut", "spread"],
             "castActionIds": [25260, 25263, 25264, 25265],
             "trust": {
@@ -160,6 +220,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "gamer-guides", "bossmod"]
+            },
+            "glance": {
+              "see": "They call for “Insatiable flame”.",
+              "do": "Go to the middle, then keep moving.",
+              "say": "The middle is safe first, then a wide line covers it. A second safe circle comes, usually around Minduruva. Wait in it, then spread out."
             }
           },
           {
@@ -177,6 +242,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "gamer-guides", "bossmod"]
+            },
+            "glance": {
+              "see": "They call for “Thunderous tempest”.",
+              "do": "Dodge, then stand on the marked player.",
+              "say": "Lines and circles come first. Then one of you gets marked for a hit that everyone shares, so dodge close to each other."
             }
           },
           {
@@ -194,6 +264,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "gamer-guides", "bossmod"]
+            },
+            "glance": {
+              "see": "They call for “Glacial ice”.",
+              "do": "Run away from the middle.",
+              "say": "The big hit in the middle hurts less far away. The next one lands on the side you ran to, so cross back. Watch the cones and lines on the way."
             }
           }
         ]
@@ -202,10 +277,11 @@
     "sources": [
       {
         "id": "cgwiki",
-        "title": "Console Games Wiki: The Tower of Zot",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Tower_of_Zot",
+        "title": "The Tower of Zot",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Tower_of_Zot?oldid=1599507",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599507"
       },
       {
         "id": "icy-veins",
@@ -214,14 +290,14 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2021-12-07",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
         "title": "Thonky: The Tower of Zot — Dungeon Guide",
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-tower-of-zot",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-guides",
@@ -234,12 +310,28 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Tower of Zot modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Endwalker/Dungeon/D01TowerOfZot",
+        "title": "BossMod: The Tower of Zot",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Dungeon/D01TowerOfZot",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Tower of Zot",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/dungeon/the_tower_of_zot.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "primagames",
+        "title": "primagames.com: The Tower of Zot",
+        "url": "https://primagames.com/gaming/endwalker-tower-of-zot-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

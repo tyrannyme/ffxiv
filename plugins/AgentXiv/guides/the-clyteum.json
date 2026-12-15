@@ -56,6 +56,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "A scanning line sweeps across the floor.",
+              "do": "Stop everything until it has passed.",
+              "say": "Don’t move, attack or heal while it is on you, or it throws you into the air. If you also have a marker, spread out before it gets to you."
             }
           },
           {
@@ -77,6 +82,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "A red cone follows the boss’s turning head.",
+              "do": "Go to the side it turns away from.",
+              "say": "The head keeps turning until the cast ends. If the cone hits you, you turn to stone. Later you also dodge circles while you watch it."
             }
           }
         ]
@@ -102,15 +112,20 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Mortifying Flesh",
-            "command": "Read the spin early; clear the dash path and stay off center.",
+            "command": "Read the spin early; clear each dash, then go to the center.",
             "see": "Chort begins spinning, then rolls around the edge",
-            "detail": "Its first late line is in the facing direction. After the roll, clear the center dash; the later repetition dashes through center twice before the knockback.",
+            "detail": "Its first late line is in the facing direction. After the roll, clear the center dash; the later repetition dashes through center twice. Then go to the center at once: the knockback pushes outward, into the damaging ring around the arena.",
             "cues": ["lane", "sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Chort starts to spin.",
+              "do": "Get out from in front of him.",
+              "say": "He rolls round the edge and charges through the middle, later twice. After that go to the middle, or you get thrown into the ring."
             }
           },
           {
@@ -127,6 +142,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Four towers appear one after another.",
+              "do": "All go into the same tower.",
+              "say": "Each one needs all four of you. Stay together and take them in the order they appeared."
             }
           }
         ]
@@ -166,6 +186,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "The puppets lift up and circle the arena.",
+              "do": "Find your gap before they stop.",
+              "say": "Where they stop, big ones fire a long cone and small ones blow up around themselves. Then everyone gets a circle, so spread out."
             }
           },
           {
@@ -187,6 +212,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "The boss casts String Up.",
+              "do": "Keep moving until it is over.",
+              "say": "If you stand still when it goes off, you attack your own friends for a while. Small steps are enough."
             }
           }
         ]
@@ -196,9 +226,10 @@
       {
         "id": "cgwiki",
         "title": "The Clyteum",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Clyteum",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Clyteum?oldid=1599567",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599567"
       },
       {
         "id": "icy-veins",
@@ -206,7 +237,7 @@
         "url": "https://www.icy-veins.com/ffxiv/the-clyteum-full-dungeon-guide",
         "kind": "article",
         "author": "Lyra",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -218,12 +249,26 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod The Clyteum modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Dawntrail/Dungeon/D13Clyteum",
+        "title": "BossMod: The Clyteum",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D13Clyteum",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "nowff14-blogspot",
+        "title": "nowff14.blogspot.com: The Clyteum",
+        "url": "https://nowff14.blogspot.com/2026/04/FF14-The-Clyteum.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "thonky.com: The Clyteum",
+        "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-clyteum",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

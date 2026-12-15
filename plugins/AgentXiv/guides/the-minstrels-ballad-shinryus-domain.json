@@ -54,6 +54,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The Worm's Heart can be attacked.",
+              "do": "Kill the Heart now.",
+              "say": "If it is still alive when the next big elemental attack lands, everyone dies. It comes back on its own timer, about every 70 seconds, so keep looking for it."
             }
           },
           {
@@ -70,6 +76,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Someone has a green spiky tail over their head.",
+              "do": "Marked? Go to a safe outer tile.",
+              "say": "The tail hits the side nearest to you and breaks tiles that are already cracked. If the middle tile breaks, everyone dies. Kill the tail if it stays up."
             }
           },
           {
@@ -79,7 +91,7 @@
             "mechanicName": "Corrupted Aether responses",
             "command": "Read the spell: puddle for fire, avoid for lightning.",
             "see": "The Corrupted Aether gauge fills; a waterspout or puddles appear",
-            "detail": "For Tidal Wave, move toward the spout or use knockback immunity. For Hellfire, stack in a water puddle; for Judgement Bolt, stay out of puddles and remove Paralysis. Handle the simultaneous icicle lanes first—an icicle hit often makes the following raidwide fatal.",
+            "detail": "For Tidal Wave, move toward the spout or use knockback immunity. For Hellfire, stack in a water puddle; for Judgement Bolt, stay out of puddles and remove Paralysis. Handle the icicle lanes first: they come just before Hellfire or Judgement Bolt, and a hit throws you back.",
             "cues": ["knockback", "raidwide"],
             "roleNotes": {
               "healer": "Plan Esuna for Judgement Bolt Paralysis and mitigation for every Corrupted Aether hit.",
@@ -90,6 +102,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "see": "The Corrupted Aether gauge is full.",
+              "do": "Fire: in water. Lightning: out of it.",
+              "say": "For Tidal Wave, run to the side with the waterspout, because it throws you away from it. When icicles come too, dodge those first.",
+              "roles": {
+                "healer": {
+                  "do": "Fire: in water. Lightning: out of it.",
+                  "say": "Everyone gets hit hard, so have shields ready. Judgement Bolt can paralyse people: clear that with Esuna. For Tidal Wave, run to the waterspout."
+                }
+              }
             }
           },
           {
@@ -110,6 +133,21 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "see": "Five players get large circles in the last wave.",
+              "do": "Circle? Take it to your own edge.",
+              "say": "Two of those meteors close together blow up and wipe the party. Then run to the middle, and kill everything before the gauge is full.",
+              "roles": {
+                "tank": {
+                  "do": "Take one big dragon each.",
+                  "say": "Their Death Sentence hits hard, so don't hold both. In the last wave, take your circle to an edge of your own, far from the others."
+                },
+                "healer": {
+                  "do": "Circle to an edge, then shield everyone.",
+                  "say": "Every wave of meteors hurts the whole party, and so does Protostar once the dragons are dead."
+                }
+              }
             }
           },
           {
@@ -130,6 +168,21 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "see": "Chains on everyone and marks on the damage dealers.",
+              "do": "Break the chains, then stand in pairs.",
+              "say": "One tank or healer with each marked player, and keep the pairs apart. Then fire means stand still together and freeze, lightning means keep moving and spread.",
+              "roles": {
+                "tank": {
+                  "do": "Break your chain, join your partner.",
+                  "say": "Trade the boss at Tera Slash. Then fire means stand still and freeze, lightning means keep moving and spread."
+                },
+                "healer": {
+                  "do": "Break your chain, join your partner.",
+                  "say": "Share the hit with one marked player. Then fire means stand still and freeze, lightning means keep moving and spread."
+                }
+              }
             }
           },
           {
@@ -146,6 +199,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Jump pads appear and the wings start long casts.",
+              "do": "Jump up and kill the first wing.",
+              "say": "Start with the wing whose cast ends first, then the other, then drop down and finish Shinryu. If any of the three casts ends, everyone dies."
             }
           }
         ]
@@ -155,9 +214,10 @@
       {
         "id": "cgwiki",
         "title": "The Minstrel's Ballad: Shinryu's Domain",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad%3A_Shinryu%27s_Domain",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad:_Shinryu%27s_Domain?oldid=1588627",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1588627"
       },
       {
         "id": "clees",
@@ -165,7 +225,7 @@
         "url": "https://clees.me/guides/shinryu-ex/",
         "kind": "article",
         "author": "Clees",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hungrychad",
@@ -173,7 +233,7 @@
         "url": "https://www.hungrychad.com/2020/01/final-fantasy-xiv-shinryu-extreme-guide.html",
         "kind": "article",
         "author": "Chad",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -182,6 +242,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Minstrel's Ballad: Shinryu's Domain",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Extreme/Ex3Shinryu/Ex3Shinryu.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Minstrel's Ballad: Shinryu's Domain",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/shinryu-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

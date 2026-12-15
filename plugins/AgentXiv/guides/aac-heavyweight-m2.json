@@ -57,6 +57,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A red or blue line ties you to a boss.",
+              "do": "Go to your color and aim outward.",
+              "say": "Red goes with Red Hot, blue with Deep Blue. When you get the marker, a cone comes at you: take it to the outside. Fire stays on the floor."
             }
           },
           {
@@ -64,9 +69,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Sickest Take-off",
-            "command": "Take a side lane; avoid the wave and middle line.",
+            "command": "Stand on the wave's side, out of Deep Blue's line.",
             "see": "Deep Blue rides a giant wave from an arena edge",
-            "detail": "The wave knocks back from its origin while Deep Blue cuts through the middle. Later repetitions can add a side cleave, so also read where he is positioned before committing.",
+            "detail": "The wave hits the whole arena and knocks you away from the edge it comes from, and the wall around the arena kills. Deep Blue cuts through the middle at the same time. Later his line can be on a side instead, so also read where he is positioned before committing.",
             "cues": ["knockback", "lane"],
             "castActionIds": [46482, 46483],
             "trust": {
@@ -74,6 +79,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Deep Blue rides a huge wave at one edge.",
+              "do": "Get near the wave, beside Deep Blue.",
+              "say": "The wave pushes everyone away from it, and the wall around the arena kills. His own line cuts straight ahead from where he is: the middle or one of the sides."
             }
           },
           {
@@ -91,6 +102,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "An arrow under Deep Blue points to one edge.",
+              "do": "Go to the edge the arrow points at.",
+              "say": "He surfs there and blasts a wide cone back over the arena. Stand beside him at that edge, not in front, and don’t touch the wall: it kills."
             }
           },
           {
@@ -108,6 +124,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A glowing line pulses through the middle.",
+              "do": "Go to the north or south edge.",
+              "say": "The closer you are to the line, the more it hurts. Right after it, everyone takes a row of hits, so keep the party healed up."
             }
           }
         ]
@@ -121,23 +142,24 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "Updated 2025-12-19",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "console-games-wiki",
         "title": "AAC Heavyweight M2",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Heavyweight_M2",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Heavyweight_M2?oldid=1583402",
         "kind": "wiki",
-        "revision": "Edited 2026-07-17",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1583402",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod RM10TheXtremes normal CFC module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/master/BossMod/Modules/Dawntrail/Raid/RM10TheXtremes.cs",
+        "title": "BossMod: AAC Heavyweight M2",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Raid/RM10TheXtremes.cs",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "game-data",
@@ -146,6 +168,22 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: AAC Heavyweight M2",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/raid/r10n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: AAC Heavyweight M2",
+        "url": "https://game8.jp/ff14/750312",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

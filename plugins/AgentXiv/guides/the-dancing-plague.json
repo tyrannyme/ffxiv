@@ -45,14 +45,15 @@
             "id": "titania-water-flame-rune",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "Water Rune → Flame Rune",
+            "mechanicName": "Mist Rune → Flame Rune",
             "command": "Fill every water puddle, then stack in one",
             "see": "Four timed water puddles appear, followed by a flaming fist and stack marker",
             "detail": "Put at least one player in each puddle before it resolves. Stay in a puddle to gain Fire Resistance, then stack the Flame Rune marker there so the group can share and survive it.",
             "cues": ["stack", "sequence"],
-            "castActionIds": [15687],
+            "castActionIds": [15685, 15687],
             "castBar": {
-              "abilityName": "Flame Rune",
+              "abilityName": "Mist Rune",
+              "followupAbilityNames": ["Flame Rune"],
               "sourceIds": ["cgwiki", "thonky"]
             },
             "trust": {
@@ -60,6 +61,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four water puddles with timers appear.",
+              "do": "Fill every puddle, then stack in one.",
+              "say": "An empty puddle turns into an enemy. Flame Rune then marks somebody: share that hit together in one puddle, because the water protects you from fire.",
+              "cases": [
+                {
+                  "casts": [15685],
+                  "see": "Four water puddles with timers appear.",
+                  "do": "Stand in an empty puddle.",
+                  "say": "Each one needs at least one person before its timer fills up. An empty puddle turns into an enemy that you have to kill."
+                },
+                {
+                  "casts": [15687],
+                  "see": "A burning fist appears, then somebody is marked.",
+                  "do": "Stack in one puddle.",
+                  "say": "Go to the marked player and stand in the same puddle. The water protects you from the fire, and the hit is shared."
+                }
+              ]
             }
           },
           {
@@ -71,7 +92,7 @@
             "see": "The telegraph forms either a donut with a safe center or a circle around Titania",
             "detail": "Stay close enough to change sides quickly. The donut's only safe space is beneath Titania; the circle instead requires moving away from her.",
             "cues": ["donut"],
-            "castActionIds": [15692, 15693],
+            "castActionIds": [15709, 15710],
             "castBar": {
               "abilityName": "Phantom Rune",
               "sourceIds": ["cgwiki", "thonky"]
@@ -81,21 +102,40 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "The floor lights up around Titania.",
+              "do": "Ring: go in. Circle: get out.",
+              "say": "With the ring, only the spot right under her is safe. With the circle, that is the spot that gets hit. Stay fairly close so you can do either.",
+              "cases": [
+                {
+                  "casts": [15709],
+                  "see": "A circle lights up around Titania.",
+                  "do": "Get away from her.",
+                  "say": "Only the floor close to her gets hit."
+                },
+                {
+                  "casts": [15710],
+                  "see": "Everything but a small spot under her lights up.",
+                  "do": "Get right under her.",
+                  "say": "The small spot at her feet is the only safe place."
+                }
+              ]
             }
           },
           {
             "id": "titania-frost-mist-rune",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Frost Rune → Mist Rune",
+            "mechanicName": "Frost Rune → Uplift",
             "command": "Move into cleared ice gaps, then spread markers",
-            "see": "Delayed ice circles cover the arena before individual water markers appear",
-            "detail": "The ice circles resolve in their creation order, so move into a space that has just cleared. Immediately separate the Mist Rune markers so their hits do not overlap.",
+            "see": "Delayed ice circles cover the arena before players get markers of their own",
+            "detail": "The ice circles resolve in their creation order, so move into a space that has just cleared. Immediately separate the Uplift markers so their hits do not overlap.",
             "cues": ["sequence", "spread"],
-            "castActionIds": [15658, 15685],
+            "castActionIds": [15658, 16927],
             "castBar": {
               "abilityName": "Frost Rune",
-              "followupAbilityNames": ["Mist Rune"],
+              "followupAbilityNames": ["Uplift"],
               "sourceIds": ["cgwiki"]
             },
             "trust": {
@@ -103,6 +143,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "game-data"]
+            },
+            "glance": {
+              "see": "Circles fill the floor one by one, the middle first.",
+              "do": "Step into the first gap, then spread.",
+              "say": "They go off in the order they appeared. As they do, players get circles of their own, so don’t overlap those.",
+              "cases": [
+                {
+                  "casts": [15658],
+                  "see": "Circles fill the floor one by one, the middle first.",
+                  "do": "Wait outside, then go to the middle.",
+                  "say": "They go off in the order they appeared, so the middle is the first safe place. Keep away from the others, a spread comes right after."
+                },
+                {
+                  "casts": [16927],
+                  "see": "Players get circles of their own.",
+                  "do": "Spread out.",
+                  "say": "Keep your circle off the others. If the ice is still going off, go where it already has."
+                }
+              ]
             }
           },
           {
@@ -119,6 +178,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Titania is gone and three enemies appear.",
+              "do": "Kill all three, then their giant forms.",
+              "say": "Titania’s Power fills up the whole time. When it is full before the giants are dead, everyone dies."
             }
           },
           {
@@ -130,12 +195,18 @@
             "see": "A lethal blue circle appears in center with arrows pointing outward",
             "detail": "The arrows push outward. Start as close to the center as possible without entering the blue circle, reducing the push distance while avoiding its instant kill.",
             "cues": ["push"],
-            "castActionIds": [15683, 15684],
+            "castActionIds": [15704, 15705],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A blue circle in the middle, arrows pointing out.",
+              "do": "Stand close to it, not in it.",
+              "say": "Whoever is inside the circle dies. Everyone else gets pushed outward, so start as near to it as you can."
             }
           }
         ]
@@ -145,10 +216,10 @@
       {
         "id": "cgwiki",
         "title": "The Dancing Plague",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Dancing_Plague",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Dancing_Plague?oldid=1439267",
         "kind": "wiki",
         "revision": "oldid 1439267",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -157,7 +228,7 @@
         "kind": "article",
         "author": "Thonky",
         "revision": "accessed 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
@@ -165,7 +236,7 @@
         "url": "https://ffxiv.gamerescape.com/wiki/The_Dancing_Plague",
         "kind": "wiki",
         "revision": "accessed 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -174,6 +245,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Dancing Plague",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/titania.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Dancing Plague",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Trial/T01Titania.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "fanbyte",
+        "title": "fanbyte.com: The Dancing Plague",
+        "url": "https://web.archive.org/web/2020/https://www.fanbyte.com/guides/the-dancing-plague-normal-ff14-titania-trial-strategy-tips",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -49,7 +49,7 @@
             "mechanicName": "Bedeviling Light",
             "command": "Hide behind an intact rock",
             "see": "Bedeviling Light is casting after the lightning circles",
-            "detail": "Keep at least one rock alive: lightning that hits a rock destroys it. The gaze is followed immediately by Earthquake, so heal and mitigate after taking cover.",
+            "detail": "Keep at least one rock alive: lightning that hits a rock destroys it. The gaze is often followed immediately by Earthquake, so heal and mitigate after taking cover.",
             "cues": ["sequence", "raidwide"],
             "castActionIds": [43330],
             "castBar": {
@@ -61,6 +61,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The boss casts Bedeviling Light.",
+              "do": "Hide behind a rock.",
+              "say": "If the light reaches you, you turn to stone, and any hit after that kills you. An Earthquake often follows right away, so heal up."
             }
           },
           {
@@ -82,6 +88,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Lightning circles appear on you and the floor.",
+              "do": "Spread out, away from the rocks.",
+              "say": "Lightning breaks every rock it touches, and you need at least one left to hide behind."
             }
           }
         ]
@@ -121,6 +132,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Lines appear one after another through bubbles.",
+              "do": "Stay out of the first line.",
+              "say": "It charges along the lines in that order. Bubbles in its way turn red and blow up a moment later. Once they have, that spot is safe to stand in."
             }
           },
           {
@@ -142,6 +158,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Orbs surround the boss, with one gap.",
+              "do": "Stand in the gap.",
+              "say": "It hits everywhere else. If you get a circle too, spread out inside the gap. Thunder III is a stack marker that hits three times, so stay together.",
+              "cases": [
+                {
+                  "casts": [45336, 45337],
+                  "see": "The boss gathers orbs, with the gap behind it.",
+                  "do": "Get behind the boss.",
+                  "say": "It hits everywhere else. If you get a circle too, spread out inside the gap."
+                },
+                {
+                  "casts": [45341, 45342],
+                  "see": "The boss gathers orbs, with the gap in front.",
+                  "do": "Get in front of the boss.",
+                  "say": "It hits everywhere else. If you get a circle too, spread out inside the gap."
+                }
+              ]
             }
           }
         ]
@@ -167,9 +202,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Fulgurous Fall",
-            "command": "Stand near the line; let the knockback land inward",
+            "command": "Stand right beside the line; the knockback pushes you outward",
             "see": "A cross-arena line appears with arrows pointing away",
-            "detail": "The arena edge becomes dangerous after Thunderspark. Avoid the line from near its edge, then let the following knockback carry you toward safe interior floor; knockback immunity also works.",
+            "detail": "The arena edge becomes dangerous after Thunderspark. Avoid the line but stay close to it: the following knockback pushes you away from it, and only from close by do you stop before the edge; knockback immunity also works.",
             "cues": ["lane", "knockback"],
             "castActionIds": [45301, 45302, 47022],
             "castBar": {
@@ -182,6 +217,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A line crosses the floor with arrows beside it.",
+              "do": "Stand right beside the line.",
+              "say": "You get pushed away from it, and the edge shocks you badly. From close by, you stop before the edge. Then a second wide line crosses the first."
             }
           },
           {
@@ -190,7 +230,7 @@
             "placement": "support",
             "mechanicName": "High Volts → Thundering Roar",
             "command": "Spread, then find a gap between every lightning line",
-            "see": "Personal circles become orbs as the boss and orbs show line arrows",
+            "see": "Circles become orbs as the boss and orbs show line arrows",
             "detail": "First resolve your circle without overlapping the party or ground circles. Then check the boss's line and each orb's line before moving into a gap.",
             "cues": ["spread", "lane"],
             "castActionIds": [45292, 45295, 45296, 45297, 45298],
@@ -204,6 +244,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Circles appear on everyone and on the floor.",
+              "do": "Spread out, then find a gap.",
+              "say": "Orbs stay behind. The boss and every orb then shoot lines, so look at all of them before you stop anywhere.",
+              "cases": [
+                {
+                  "casts": [45292],
+                  "see": "Circles appear on everyone and on the floor.",
+                  "do": "Spread out, off the floor circles.",
+                  "say": "Orbs stay behind, and they shoot lines next."
+                },
+                {
+                  "casts": [45295, 45296, 45297, 45298],
+                  "see": "The boss and the orbs aim lines at the arena.",
+                  "do": "Stand where no line goes.",
+                  "say": "The boss shoots from where it stands, and every orb shoots too. Look at all of them before you stop anywhere."
+                }
+              ]
             }
           }
         ]
@@ -213,10 +272,10 @@
       {
         "id": "cgwiki",
         "title": "Mistwake",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Mistwake",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Mistwake?oldid=1599564",
         "kind": "wiki",
-        "revision": "oldid 1488780",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599564",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -224,15 +283,39 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/mistwake",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Mistwake encounter modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Dawntrail/Dungeon/D12Mistwake",
+        "title": "BossMod: Mistwake",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D12Mistwake",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Mistwake",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/dungeon/mistwake.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "icy-veins",
+        "title": "icy-veins.com: Mistwake",
+        "url": "https://www.icy-veins.com/ffxiv/mistwake-dungeon-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "overgear",
+        "title": "overgear.com: Mistwake",
+        "url": "https://overgear.com/guides/ffxiv/the-mistwake-dungeon/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

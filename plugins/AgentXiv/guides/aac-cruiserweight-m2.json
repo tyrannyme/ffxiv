@@ -56,6 +56,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "She draws a bomb, a winged bomb, an arrow or a target.",
+              "do": "Look at what she drew, then move.",
+              "say": "Bombs blow up where they land. Winged ones jump forward first, so stay where they started. Arrows fly straight, or all at the target if she drew one."
             }
           },
           {
@@ -72,6 +77,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The floor is sand and cacti start to grow.",
+              "do": "Dodge the cacti, then go to a corner.",
+              "say": "The quicksand in the middle kills you if you stay in it. The next one is off to a side with cacti on the other, and then you all need to spread out."
             }
           },
           {
@@ -88,6 +99,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "She draws two things at once.",
+              "do": "Look at both, then find the gap.",
+              "say": "Where a winged bomb started is safe. With arrows, take a lane without one, away from normal bombs. With a target, stay off the lines from the arrows to it."
             }
           },
           {
@@ -109,6 +125,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She casts Taste of Thunder or Taste of Fire.",
+              "do": "Thunder: dry, apart. Fire: wet, stack.",
+              "say": "Water protects you from fire and makes lightning far worse. For fire, stand with your healer in the water, and keep the two groups apart."
             }
           },
           {
@@ -118,13 +140,19 @@
             "mechanicName": "Storm Layer",
             "command": "Avoid flooded water; cross to the island away from the cloud.",
             "see": "Rain floods the river, then a storm cloud appears above one island",
-            "detail": "After the rain layer, river water inflicts Dropsy and repeated ground lightning appears. The storm cloud's large hit kills its island, then it moves: cross by bridge to the opposite island for each of its three strikes. It can return to its first island for the last hit.",
+            "detail": "After the rain layer, river water inflicts Dropsy and repeated ground lightning appears. The storm cloud's large hit kills its island, then it moves: cross by bridge to the opposite island for each of its three strikes. Watch where it goes before you cross.",
             "cues": ["lane", "sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "It rains, and a storm cloud hangs over one island.",
+              "do": "Go to an island without the cloud.",
+              "say": "The cloud kills everyone on its island, then moves. That happens three times. Use the bridges, because the water hurts you now."
             }
           }
         ]
@@ -138,15 +166,15 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2025-03-27",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "console-games-wiki",
         "title": "AAC Cruiserweight M2",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Cruiserweight_M2",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Cruiserweight_M2?oldid=1583412",
         "kind": "wiki",
-        "revision": "oldid 1434798",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1583412",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -156,6 +184,24 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: AAC Cruiserweight M2",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Raid/RM06NSugarRiot.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: AAC Cruiserweight M2",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/raid/r6n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -54,6 +54,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "One arm swells into a dragon head.",
+              "do": "Go to the side of the other arm.",
+              "say": "The half with the dragon arm gets hit. Then the arm stretches out, so get behind its head. Last, move away from the lumps of flesh: they blow up."
             }
           },
           {
@@ -70,6 +75,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You get pulled in and it coils around you.",
+              "do": "Wait for the next gap, then get out.",
+              "say": "The first gap closes before you can reach it. It moves a quarter turn each time, and in the end the coil crushes everyone still inside."
             }
           },
           {
@@ -86,6 +97,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Small circles appear on parts of the floor.",
+              "do": "Stand where there are no circles.",
+              "say": "Snakes wrap those parts, and they break off with everyone on them. Afterwards, dodge the lines from the dragon heads, then spread out."
             }
           },
           {
@@ -102,6 +119,12 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "An arrow appears under you.",
+              "do": "Turn so you land on safe floor.",
+              "say": "It throws you half the arena that way, and that can be off the edge. Later a cone shoots out of you: aim it away from the others. No arrow? Spread out."
             }
           },
           {
@@ -118,6 +141,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Lines cover the floor, one column after another.",
+              "do": "Dodge the lines and spread out.",
+              "say": "Then one arm is wrapped in green poison. It wipes out almost the whole floor from that side, so run to the edge on the other side."
             }
           }
         ]
@@ -130,14 +158,15 @@
         "url": "https://www.icy-veins.com/ffxiv/aac-heavyweight-m4-normal-raid-guide",
         "kind": "article",
         "author": "Lyra",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "console-games-wiki",
         "title": "AAC Heavyweight M4",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Heavyweight_M4",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Heavyweight_M4?oldid=1588591",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1588591"
       },
       {
         "id": "game-data",
@@ -147,6 +176,31 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: AAC Heavyweight M4",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Raid/RM12NTheLindwurm.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: AAC Heavyweight M4",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/raid/r12n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: AAC Heavyweight M4",
+        "url": "https://game8.jp/ff14/750330",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

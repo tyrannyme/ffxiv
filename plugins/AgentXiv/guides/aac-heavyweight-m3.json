@@ -72,7 +72,7 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Draw Steel / Smashdown",
-            "command": "Read the weapon: scythe out, axe out, sword off-cross",
+            "command": "Read the weapon: scythe in, axe out, sword off-cross",
             "see": "The Tyrant draws a scythe, axe, or sword",
             "detail": "The weapon determines the next shape: scythe is a donut, axe is point-blank, and sword is a plus-shaped cross. This same read applies when he jumps to placed weapons.",
             "cues": ["donut", "cleave"],
@@ -82,6 +82,31 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "The Tyrant draws a weapon.",
+              "do": "Look which weapon it is.",
+              "say": "Scythe: get right under him. Axe: get away from him. Sword: stand diagonal to him, because the cross follows the way he faces.",
+              "cases": [
+                {
+                  "casts": [46008, 46012],
+                  "see": "The Tyrant holds a scythe.",
+                  "do": "Get in, right under him.",
+                  "say": "Everything gets hit except a small circle around him."
+                },
+                {
+                  "casts": [46007, 46010],
+                  "see": "The Tyrant holds an axe.",
+                  "do": "Get away from him.",
+                  "say": "A big circle around him gets hit, a little further than melee weapons reach."
+                },
+                {
+                  "casts": [46009, 46014],
+                  "see": "The Tyrant holds a sword.",
+                  "do": "Stand diagonal to him.",
+                  "say": "A big cross goes off through him. It follows the way he faces, so look at him and not at the arena."
+                }
+              ]
             }
           },
           {
@@ -99,6 +124,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "A purple marker appears on everyone.",
+              "do": "Spread out and take small steps.",
+              "say": "You get hit three times, and every time the same spot gets hit once more. Small steps are enough, big ones carry it into your friends."
             }
           },
           {
@@ -106,9 +136,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Trophy Weapons",
-            "command": "Follow the tether order and solve each weapon shape",
+            "command": "Follow the weapon order and solve each weapon shape",
             "see": "Placed weapons tether to The Tyrant in a line",
-            "detail": "He dashes to each weapon in order and repeats its scythe, axe, or sword attack. In the faster Ultimate Trophy Weapons sequence, leave the final weapon location before the tornado cones resolve.",
+            "detail": "He dashes to each weapon in order and repeats its scythe, axe, or sword attack. The faster Ultimate Trophy Weapons sequence has no tethers: go by the order the weapons appear in, and leave the final weapon location before the tornado cones resolve.",
             "cues": ["sequence", "donut"],
             "castActionIds": [46028, 46029, 47083, 47084],
             "trust": {
@@ -116,6 +146,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "Weapons stand on the floor, tied in a line.",
+              "do": "Follow the line from weapon to weapon.",
+              "say": "He jumps to each one and does its attack there. Scythe: get close to it. Axe: get away from it. Sword: stand diagonal to it.",
+              "cases": [
+                {
+                  "casts": [47083, 47084],
+                  "see": "Weapons appear one after another, without lines.",
+                  "do": "Remember the order they appear in.",
+                  "say": "He jumps faster now. The last ones leave whirlwinds that shoot cones twice, so get away from them and dodge."
+                }
+              ]
             }
           },
           {
@@ -123,12 +166,12 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Meteorain / Foregone Fatality",
-            "command": "Tanks intercept lines; keep their blasts off rocks",
+            "command": "Tanks intercept lines; everyone else stacks off rocks",
             "see": "Portals tether to rocks after the soak towers",
-            "detail": "Soak one Meteorain tower each. Tanks stand between a portal and its rock to take the tether, then place their following circles where they will not strike another rock. The party stacks for the healer marker away from rocks.",
+            "detail": "Every Meteorain tower needs at least one player. Tanks stand between a portal and its rock to take the tether; that hit has no area, so it cannot strike another rock. The party stacks for the healer marker away from rocks.",
             "cues": ["tankbuster", "stack"],
             "roleNotes": {
-              "tank": "Intercept one portal-to-rock tether and place its circle away from every rock."
+              "tank": "Intercept one portal-to-rock tether. An untaken one blows up its rock."
             },
             "castActionIds": [46045, 46048],
             "trust": {
@@ -136,6 +179,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "Two portals tie lines to the rocks.",
+              "do": "Stack away from the rocks.",
+              "say": "The marked player’s hit gets shared, and it must not touch a rock. You need the rocks to hide behind soon.",
+              "roles": {
+                "tank": {
+                  "do": "Take one of the lines.",
+                  "say": "Stand between a portal and its rock. A line that nobody takes blows up the rock and hits everyone."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [46045],
+                  "see": "Four towers appear.",
+                  "do": "Stand in a tower.",
+                  "say": "Every tower needs at least one person. Each one leaves a rock, and those rocks are your cover later."
+                }
+              ]
             }
           },
           {
@@ -143,9 +205,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Double Tyrannhilation",
-            "command": "Hide behind a rock, then use a second rock",
+            "command": "Hide behind a rock that has another rock in front of it",
             "see": "The Tyrant begins a long arena-wide attack while rocks remain",
-            "detail": "Line of sight behind a rock to survive. The first blast destroys exposed rocks, so choose a path that leaves another rock to hide behind for the second blast.",
+            "detail": "Line of sight behind a rock to survive. The first blast destroys exposed rocks, so stand where a second rock still covers you for the second blast, about three seconds later.",
             "cues": ["sequence"],
             "castActionIds": [46053, 46215],
             "trust": {
@@ -153,6 +215,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He starts a long cast while rocks stand around.",
+              "do": "Hide behind two rocks in a row.",
+              "say": "He hits twice, and the first hit breaks the closest rocks. Behind a rock that has another rock in front of it, you are safe from both."
             }
           },
           {
@@ -162,7 +230,7 @@
             "mechanicName": "Flatliner / Arcadion Avalanche",
             "command": "Use the knockback to stay on the safe platform",
             "see": "The arena splits, then The Tyrant faces one platform",
-            "detail": "For Flatliner, stand close to the boss so its central knockback does not send you off. During Arcadion Avalanche, move to the half he is not facing; if needed, take a tower knockback across to the surviving half.",
+            "detail": "For Flatliner, stand close to the boss on his east or west side: the middle strip falls away, and the central knockback has to land you on one of the two halves. During Arcadion Avalanche, move to the half he is not facing; if needed, take a tower knockback across to the surviving half.",
             "cues": ["knockback", "push"],
             "castActionIds": [46056, 46069],
             "trust": {
@@ -170,6 +238,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He splits the floor, or turns to face one half.",
+              "do": "Get thrown onto the floor that stays.",
+              "say": "When he splits the floor, stand right beside him, east or west. When he faces one half, use the tower to get to the other one.",
+              "cases": [
+                {
+                  "casts": [46056],
+                  "see": "He is about to split the floor in two.",
+                  "do": "Stand right beside him, east or west.",
+                  "say": "You get thrown away from the middle, and the middle strip falls. Too far out, you fly off the edge. At least two people go to each side."
+                },
+                {
+                  "casts": [46069],
+                  "see": "He turns to face one half of the floor.",
+                  "do": "Get to the half he is not facing.",
+                  "say": "The half he faces gets torn off with everyone on it. The tower there throws you across. Then dodge the half he throws at you."
+                }
+              ]
             }
           }
         ]
@@ -186,11 +274,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: RM11 The Tyrant encounter module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/master/BossMod/Modules/Dawntrail/Raid/RM11TheTyrant.cs",
+        "title": "BossMod: AAC Heavyweight M3",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Raid/RM11TheTyrant.cs",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "icy-veins",
@@ -199,7 +288,7 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2025-12-19",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game8",
@@ -207,7 +296,24 @@
         "url": "https://game8.jp/ff14/750327",
         "kind": "community",
         "revision": "2026-03-12",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: AAC Heavyweight M3",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/raid/r11n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "AAC Heavyweight M3",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Heavyweight_M3?oldid=1583403",
+        "kind": "wiki",
+        "revision": "oldid 1583403",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
