@@ -46,6 +46,40 @@ public sealed class Change(BagsNow before)
         return (start, false);
     }
 
+    /// <summary>What was worn before is no longer, or lies somewhere else.</summary>
+    public bool HasWorn => Moved.Any(one => one.Start.Place == Place.Worn || one.End.Place == Place.Worn);
+
+    /// <summary>The same, to follow what putting it back does.</summary>
+    public Change Copy()
+    {
+        var copy = new Change(before) { After = After, Moves = Moves, Joined = Joined };
+        foreach (var (spot, place) in places)
+            copy.places[spot] = place;
+        foreach (var (from, onto) in joined)
+            copy.joined[from] = onto;
+        return copy;
+    }
+
+    /// <summary>Several items that went somewhere at once, as they do when the player puts something on.</summary>
+    public void Add(IReadOnlyList<(Spot From, Spot To, Stack Item)> shifts)
+    {
+        if (shifts.Count == 0)
+            return;
+        Moves++;
+        var found = shifts.Select(shift => (shift.To, Item: Find(shift.From, shift.Item))).ToArray();
+        foreach (var (from, _, _) in shifts)
+            places.Remove(from);
+        foreach (var (to, item) in found)
+            places[to] = item;
+
+        // Nobody can tell two equal ones apart, so one that lies where the other was counts as that one.
+        foreach (var (spot, here) in places.ToArray())
+        {
+            foreach (var (end, other) in places.Where(place => place.Value.Start == spot && place.Key != spot && here.Start != spot && place.Value.Item.IsStill(here.Item) && place.Value.Item.Details == here.Item.Details).ToArray())
+                (places[spot], places[end]) = ((spot, here.Item), (places[spot].Start, other.Item));
+        }
+    }
+
     public void Add(Move move)
     {
         Moves++;

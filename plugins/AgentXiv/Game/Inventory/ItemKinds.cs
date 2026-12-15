@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using Lumina;
 using Lumina.Data;
+using Lumina.Excel;
 using Lumina.Excel.Sheets;
 
 namespace AgentXiv.Game.Inventory;
@@ -132,8 +133,8 @@ public sealed class ItemKinds(Func<GameData> data)
     private static string DescribeStats(Item item, Dictionary<uint, int> stats) => string.Join(", ", item.BaseParam.Where(stat => stats.ContainsKey(stat.RowId)).DistinctBy(stat => stat.RowId)
         .Select(stat => $"{stat.ValueNullable?.Name.ExtractText()} {stats[stat.RowId]}").Append(item.MateriaSlotCount > 0 ? $"{item.MateriaSlotCount} materia slots" : "").Where(text => text.Length > 0));
 
-    /// <summary>The sheet has a column for each job, named after its three letters.</summary>
-    private IReadOnlySet<uint> FindWearers(uint category) => data().GetExcelSheet<ClassJobCategory>()!.GetRowOrDefault(category) is not { } row
-        ? new HashSet<uint>()
-        : jobs.Value.Where(job => typeof(ClassJobCategory).GetProperty(job.Job.Short)?.GetValue(row) is true).Select(job => job.Job.Id).ToHashSet();
+    /// <summary>The sheet starts with the category's name, and then has a column for each job. Its newest ones have no name in our library yet.</summary>
+    private IReadOnlySet<uint> FindWearers(uint category) => data().Excel.GetSheet<RawRow>(name: "ClassJobCategory") is var sheet && sheet.GetRowOrDefault(category) is { } row
+        ? jobs.Value.Where(job => job.Job.Id + 1 < sheet.Columns.Count && row.ReadBoolColumn((int)job.Job.Id + 1)).Select(job => job.Job.Id).ToHashSet()
+        : new HashSet<uint>();
 }

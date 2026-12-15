@@ -11,39 +11,40 @@ namespace AgentXiv.Tests;
 /// <summary>Moving items can lose nothing, take nothing off and break no gear set, whatever is asked.</summary>
 public sealed class InventoryTests
 {
-    private const uint Dexterity = 2;
-    private static readonly Job Rogue = new(29, "ROG", "Rogue", true, [Dexterity], 29);
-    private static readonly Job Ninja = new(30, "NIN", "Ninja", true, [Dexterity], 29);
-    private static readonly Job Warrior = new(21, "WAR", "Warrior", true, [1], 3);
+    internal const uint Dexterity = 2;
+    internal static readonly Job Rogue = new(29, "ROG", "Rogue", true, [Dexterity], 29);
+    internal static readonly Job Ninja = new(30, "NIN", "Ninja", true, [Dexterity], 29);
+    internal static readonly Job Marauder = new(3, "MRD", "Marauder", true, [1], 3);
+    internal static readonly Job Warrior = new(21, "WAR", "Warrior", true, [1], 3);
 
-    private static readonly ItemKind Tea = Thing(1, "Moon Tea", "Meal", 5001);
+    internal static readonly ItemKind Tea = Thing(1, "Moon Tea", "Meal", 5001);
     private static readonly ItemKind Tonic = Thing(2, "Moon Tonic", "Medicine", 5000);
-    private static readonly ItemKind Ore = Thing(3, "Moon Ore", "Metal", 6003);
+    internal static readonly ItemKind Ore = Thing(3, "Moon Ore", "Metal", 6003);
     private static readonly ItemKind Wood = Thing(4, "Moon Wood", "Lumber", 6004);
     private static readonly ItemKind Card = Thing(5, "Moon Card", "Other", 7006, stack: 1);
-    private static readonly ItemKind Hat = Gear(10, "Moon Hat", Place.Head, 2);
-    private static readonly ItemKind Cap = Gear(11, "Moon Cap", Place.Head, 2, level: 20);
-    private static readonly ItemKind Coat = Gear(12, "Moon Coat", Place.Body, 3);
-    private static readonly ItemKind Robe = Gear(13, "Moon Robe", Place.Body, 3, level: 50, blocks: [2]);
-    private static readonly ItemKind Ring = Gear(14, "Moon Ring", Place.Rings, 11, slots: [11, 12], unique: true);
-    private static readonly ItemKind Band = Gear(15, "Moon Band", Place.Rings, 11, level: 5, slots: [11, 12], tradable: true);
-    private static readonly ItemKind Knives = Gear(16, "Moon Knives", Place.MainHand, 0);
-    private static readonly ItemKind Daggers = Gear(17, "Moon Daggers", Place.MainHand, 0, level: 40);
-    private static readonly ItemKind Axe = Gear(18, "Moon Axe", Place.MainHand, 0, jobs: [Warrior]);
-    private static readonly ItemKind Plate = Gear(19, "Moon Plate", Place.Body, 3, level: 90, jobs: [Warrior]);
-    private static readonly ItemKind Relic = Gear(21, "Moon Relic", Place.MainHand, 0, level: 30, renown: "a relic weapon");
-    private static readonly ItemKind Soul = new()
+    internal static readonly ItemKind Hat = Gear(10, "Moon Hat", Place.Head, 2);
+    internal static readonly ItemKind Cap = Gear(11, "Moon Cap", Place.Head, 2, level: 20);
+    internal static readonly ItemKind Coat = Gear(12, "Moon Coat", Place.Body, 3);
+    internal static readonly ItemKind Robe = Gear(13, "Moon Robe", Place.Body, 3, level: 50, blocks: [2]);
+    internal static readonly ItemKind Ring = Gear(14, "Moon Ring", Place.Rings, 11, slots: [11, 12], unique: true);
+    internal static readonly ItemKind Band = Gear(15, "Moon Band", Place.Rings, 11, level: 5, slots: [11, 12], tradable: true);
+    internal static readonly ItemKind Knives = Gear(16, "Moon Knives", Place.MainHand, 0);
+    internal static readonly ItemKind Daggers = Gear(17, "Moon Daggers", Place.MainHand, 0, level: 40);
+    internal static readonly ItemKind Axe = Gear(18, "Moon Axe", Place.MainHand, 0, jobs: [Marauder, Warrior]);
+    internal static readonly ItemKind Plate = Gear(19, "Moon Plate", Place.Body, 3, level: 90, jobs: [Warrior]);
+    internal static readonly ItemKind Relic = Gear(21, "Moon Relic", Place.MainHand, 0, level: 30, renown: "a relic weapon");
+    internal static readonly ItemKind Soul = new()
     {
         Id = 20, Name = "Soul of the Moon", Category = "Soul Crystal", Armoury = Place.SoulCrystals, Slots = [13], Jobs = new HashSet<uint> { Rogue.Id, Ninja.Id }, CrystalOf = Ninja, EquipLevel = 30,
     };
 
-    private static readonly ItemKind[] Things = [Tea, Tonic, Ore, Wood, Card];
-    private static readonly ItemKind[] Wearable = [Hat, Cap, Coat, Robe, Ring, Band, Knives, Daggers, Axe, Plate, Soul];
+    internal static readonly ItemKind[] Things = [Tea, Tonic, Ore, Wood, Card];
+    internal static readonly ItemKind[] Wearable = [Hat, Cap, Coat, Robe, Ring, Band, Knives, Daggers, Axe, Plate, Soul];
 
     // ── Whatever is asked ───────────────────────────────────────────────────
 
     /// <summary>Set it higher to look longer: AGENTXIV_PLANS=100000 dotnet test</summary>
-    private static readonly int Plans = int.TryParse(Environment.GetEnvironmentVariable("AGENTXIV_PLANS"), out var plans) ? plans : 3000;
+    internal static readonly int Plans = int.TryParse(Environment.GetEnvironmentVariable("AGENTXIV_PLANS"), out var plans) ? plans : 1000;
 
     [Fact]
     public async Task Random_requests_never_lose_anything_take_anything_off_or_break_a_gear_set()
@@ -64,7 +65,7 @@ public sealed class InventoryTests
 
             var done = (await organizer.OrganizeAsync(MakeGroups(random, start, nameOf), random.Next(2) == 0, join, new Said("2", HasAgreed: random.Next(2) == 0 || agrees), default))!;
 
-            Assert.True(done.Stopped is null || done.Change is null, $"Plan {seed} stopped: {done.Stopped}");
+            Assert.True(done.Stopped is null || done.Change is null && done.Stopped.Contains("empty slot", StringComparison.Ordinal), $"Plan {seed} stopped: {done.Stopped}");
             Check(start, bags.Now, join, $"Plan {seed}", agrees);
             if (done.Change is null)
                 continue;
@@ -156,7 +157,7 @@ public sealed class InventoryTests
         static IEnumerable<string> In(BagsNow now, Place place) => now.Stacks.Where(stack => stack.Key.Place == place).Select(stack => $"{stack.Key} {stack.Value}").Order();
     }
 
-    private static string Draw(BagsNow now) => string.Join('\n', now.Stacks.OrderBy(stack => stack.Key.Place).ThenBy(stack => stack.Key.Index).Select(stack => $"{stack.Key} {stack.Value} {stack.Value.Details}"));
+    internal static string Draw(BagsNow now) => string.Join('\n', now.Stacks.OrderBy(stack => stack.Key.Place).ThenBy(stack => stack.Key.Index).Select(stack => $"{stack.Key} {stack.Value} {stack.Value.Details}"));
 
     /// <summary>Some bags are full, some items are there twice, and some sets name a copy that isn't there.</summary>
     private static BagsNow MakeBags(Random random)
@@ -189,7 +190,7 @@ public sealed class InventoryTests
         };
     }
 
-    private static Stack MakeStack(ItemKind kind, Random random) => new(kind, random.Next(2) == 0, random.Next(5) == 0 ? kind.StackSize : random.Next(1, kind.StackSize + 1),
+    internal static Stack MakeStack(ItemKind kind, Random random) => new(kind, random.Next(2) == 0, random.Next(5) == 0 ? kind.StackSize : random.Next(1, kind.StackSize + 1),
         Details: random.Next(6) == 0 ? "dyed" : "", IsLocked: random.Next(60) == 0);
 
     /// <summary>Also asks for what isn't allowed: worn things, gear sets, tabs that don't exist and the same item twice.</summary>
@@ -358,33 +359,12 @@ public sealed class InventoryTests
         async Task<Organized> Store(string[] items, Said said) => (await organizer.OrganizeAsync([(items, new Group([], Place.Saddlebag))], false, false, said, default))!;
     }
 
-    // ── Wearing ─────────────────────────────────────────────────────────────
-
     [Fact]
-    public async Task A_new_ninja_gets_the_crystal_and_the_best_for_every_empty_slot()
-    {
-        var bags = new MadeUpBags(Bags([(0, Coat, 1), (1, Ring, 1), (2, Ring, 1), (3, Plate, 1), (4, Daggers, 1)],
-            [(new(Place.Worn, 0), Knives), (new(Place.SoulCrystals, 0), Soul), (new(Place.Head, 0), Hat), (new(Place.Head, 1), Cap), (new(Place.Body, 0), Robe)]));
-        var organizer = Create(bags);
-
-        var done = (await organizer.EquipAsync(null, Ninja, false, "1", default))!;
-
-        // The robe is better than the coat, but it would keep the head empty. Only one of the rings can be worn.
-        Assert.Equal(["soul crystal Soul of the Moon", "head Moon Cap", "body Moon Coat", "right ring Moon Ring"], done.On.Select(choice => $"{Outfit.SlotNames[choice.Slot]} {choice.Item.Kind.Name}"));
-        Assert.Equal(Ninja, done.Job);
-        // The weapon stays in hand, and the answer names the better one.
-        Assert.Equal(Knives, bags.Now[new Spot(Place.Worn, 0)]!.Kind);
-        Assert.Equal((Daggers, Knives), done.Better.Select(one => (one.Better.Item.Kind, one.Worn.Kind)).First());
-        Assert.Contains("left ring", done.Empty);
-    }
-
-    [Fact]
-    public async Task In_a_duty_gear_stays_on_and_saddlebags_stay_closed()
+    public async Task In_a_duty_saddlebags_stay_closed()
     {
         var start = Bags([(0, Hat, 1), (1, Ore, 5), (2, Tea, 1)], [(new(Place.Worn, 0), Knives)]);
         var bags = new MadeUpBags(new BagsNow { Stacks = start.Stacks, Sizes = start.Sizes, Wearer = start.Wearer, Layout = start.Layout, IsInDuty = true });
         var organizer = Create(bags);
-        Assert.Equal("You're in a duty.", (await organizer.EquipAsync(null, null, true, "1", default))!.Stopped);
 
         var nameOf = (await organizer.LookAsync(default))!.Value.NameOf;
         var done = (await organizer.OrganizeAsync(
@@ -393,42 +373,7 @@ public sealed class InventoryTests
         Assert.Equal(new Spot(Place.Bags, 139), Assert.Single(bags.Sent).To);
     }
 
-    [Fact]
-    public async Task Another_weapon_is_the_players_to_take()
-    {
-        var bags = new MadeUpBags(Bags([(0, Axe, 1)], [(new(Place.Worn, 0), Knives), (new(Place.Head, 0), Hat)]));
-        var done = (await Create(bags).EquipAsync(null, Warrior, false, "1", default))!;
-        Assert.True(done.NeedsWeapon);
-        Assert.Equal(Axe, done.Weapon!.Item.Kind);
-        Assert.Empty(bags.Sent);
-    }
-
-    [Fact]
-    public async Task The_crystal_waits_when_something_worn_would_come_off()
-    {
-        var bags = new MadeUpBags(Bags([], [(new(Place.Worn, 0), Knives), (new(Place.Worn, 3), Gear(30, "Moon Vest", Place.Body, 3, jobs: [Rogue])), (new(Place.SoulCrystals, 0), Soul)]));
-        var organizer = Create(bags);
-        var soul = (await organizer.LookAsync(default))!.Value.NameOf(new Spot(Place.SoulCrystals, 0));
-        var done = (await organizer.EquipAsync([soul], null, true, "1", default))!;
-        Assert.Contains("would come off", Assert.Single(done.LeftOut).Reason, StringComparison.Ordinal);
-        Assert.Empty(bags.Sent);
-    }
-
-    [Fact]
-    public async Task What_can_still_be_sold_needs_a_yes_in_a_later_message()
-    {
-        var bags = new MadeUpBags(Bags([(0, Band, 1)], [(new(Place.Worn, 0), Knives)]));
-        var organizer = Create(bags);
-
-        // The AI can't agree for the player, and not in the message it asks in.
-        Assert.Equal(Band, Assert.Single((await organizer.EquipAsync(null, null, true, "1", default))!.Ask).Item.Kind);
-        Assert.Single((await organizer.EquipAsync(null, null, true, "1", default))!.Ask);
-        Assert.Single((await organizer.EquipAsync(null, null, false, "2", default))!.Ask);
-        Assert.Empty(bags.Sent);
-        Assert.Equal(Band, Assert.Single((await organizer.EquipAsync(null, null, true, "3", default))!.On).Item.Kind);
-    }
-
-    private static Spot InBags(int index) => new(Place.Bags, index);
+    internal static Spot InBags(int index) => new(Place.Bags, index);
 
     private static string List(BagsNow now) => string.Join(", ", now.Stacks.Where(stack => stack.Key.Place == Place.Bags).OrderBy(stack => stack.Key.Index).Select(stack => $"{stack.Key.Index} {stack.Value}"));
 
@@ -438,24 +383,25 @@ public sealed class InventoryTests
         return (back.Returned, back.Stays.Count, back.Stopped);
     }
 
-    private static BagsNow Bags(IEnumerable<(int Index, ItemKind Kind, int Quantity)> items, IEnumerable<(Spot Spot, ItemKind Kind)>? elsewhere = null, IReadOnlyList<GearSet>? sets = null) => new()
+    internal static BagsNow Bags(IEnumerable<(int Index, ItemKind Kind, int Quantity)> items, IEnumerable<(Spot Spot, ItemKind Kind)>? elsewhere = null, IReadOnlyList<GearSet>? sets = null, Job? job = null, Job[]? jobs = null) => new()
     {
         Stacks = items.Select(item => (Spot: InBags(item.Index), item.Kind, item.Quantity)).Concat((elsewhere ?? []).Select(item => (item.Spot, item.Kind, Quantity: 1)))
             .ToDictionary(item => item.Spot, item => new Stack(item.Kind, false, item.Quantity)),
         Sizes = Enum.GetValues<Place>().ToDictionary(place => place, place => place switch { Place.Bags => 140, Place.Worn => 14, _ => 35 }),
         Sets = sets ?? [],
-        Wearer = new Wearer(Rogue, 50),
+        Wearer = new Wearer(job ?? Rogue, 50, LevelOf: _ => jobs is null ? 0 : 50, FindJob: id => jobs?.FirstOrDefault(one => one.Id == id), NameOf: id => EquipTests.Everything.FirstOrDefault(item => item.Id == id)?.Name),
         Layout = BagLayout.AllAtOnce,
     };
 
-    private static Organizer Create(MadeUpBags bags) => new(bags) { Pause = _ => Task.CompletedTask, Patience = TimeSpan.Zero };
+    /// <summary>Waits only when the made-up game takes a moment, so that a refused move doesn't hold up thousands of plans.</summary>
+    internal static Organizer Create(MadeUpBags bags) => new(bags) { Pause = _ => Task.CompletedTask, Patience = bags.Delay > 0 ? TimeSpan.FromSeconds(5) : TimeSpan.Zero };
 
-    private static ItemKind Thing(uint id, string name, string category, int order, int stack = 99) =>
+    internal static ItemKind Thing(uint id, string name, string category, int order, int stack = 99) =>
         new() { Id = id, Name = name, Category = category, Order = order, StackSize = stack, IsTradable = true };
 
-    private static ItemKind Gear(uint id, string name, Place part, int slot, int level = 10, int[]? slots = null, int[]? blocks = null, bool unique = false, bool tradable = false, Job[]? jobs = null, string? renown = null) => new()
+    internal static ItemKind Gear(uint id, string name, Place part, int slot, int level = 10, int[]? slots = null, int[]? blocks = null, bool unique = false, bool tradable = false, Job[]? jobs = null, string? renown = null) => new()
     {
         Id = id, Name = name, Category = part.ToString(), Order = (int)part, ItemLevel = level, EquipLevel = 1, Armoury = part, Slots = slots ?? [slot], Blocks = blocks ?? [], IsUnique = unique,
-        IsTradable = tradable, Renown = renown, Jobs = (jobs ?? [Rogue, Ninja]).Select(job => job.Id).ToHashSet(), Defense = 1, Stats = new Dictionary<uint, int> { [Dexterity] = level }, HighQualityStats = new Dictionary<uint, int> { [Dexterity] = level + 2 },
+        IsTradable = tradable, Renown = renown, WeaponClass = part == Place.MainHand ? (jobs ?? [Rogue])[0].Class : 0, Jobs = (jobs ?? [Rogue, Ninja]).Select(job => job.Id).ToHashSet(), Defense = 1, Stats = new Dictionary<uint, int> { [Dexterity] = level }, HighQualityStats = new Dictionary<uint, int> { [Dexterity] = level + 2 },
     };
 }

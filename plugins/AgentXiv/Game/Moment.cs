@@ -36,6 +36,9 @@ public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game, 
         return Describe(state, tasks, DateTimeOffset.UtcNow);
     }
 
+    /// <summary>What they did with a card this long ago may still be what they talk about.</summary>
+    private static readonly TimeSpan NewsAge = TimeSpan.FromHours(1);
+
     private const string Voice =
         "Now answer as their friend on the couch: chatty but quick, with your own take on it, the way you'd say it out loud. " +
         "If a line could stand in a manual or a support ticket, say it differently. No long dashes. Skip what you can't do or see, unless they'd plan wrong without knowing.";
@@ -56,6 +59,8 @@ public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game, 
         lines.Add($"Eorzea time: {EorzeaClock.DescribeTime(now)}.{DescribeWeather(state, now)}");
         if (tasks?.Summarize(now) is { } left)
             lines.Add(left);
+        if (game?.Organizer?.LastPress is var (at, what) && now - at < NewsAge)
+            lines.Add($"{Math.Max(1, (int)(now - at).TotalMinutes)} min ago they {what}");
         lines.Add("What happens next at fixed times:");
         lines.AddRange(FixedTimes.Describe(clock, region?.Id, now));
         if (name?.Describe() is { } called)

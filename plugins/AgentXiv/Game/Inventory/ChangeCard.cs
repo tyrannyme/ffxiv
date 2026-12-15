@@ -56,7 +56,7 @@ public static class ChangeCard
             ["leftOut"] = List(change.LeftOut),
             ["putBack"] = ItemTools.Tidy(new JsonObject
             {
-                ["count"] = way.Problem is null ? way.Goals.Count : 0,
+                ["count"] = way.Count,
                 ["stays"] = List(way.Stays),
                 ["problem"] = way.Problem,
                 ["done"] = change.IsPutBack ? true : null,
@@ -79,7 +79,7 @@ public static class ChangeCard
     {
         if (organizer.FindChange(id) is not { } change)
             return Gone.DeepClone().AsObject();
-        return await organizer.PutBackAsync(change, ct).ConfigureAwait(false) is { } done
+        return await organizer.PressPutBackAsync(change, ct).ConfigureAwait(false) is { } done
             ? ItemTools.Tidy(new JsonObject { ["returned"] = done.Returned, ["stays"] = List(done.Stays), ["stopped"] = done.Stopped })
             : null;
     }

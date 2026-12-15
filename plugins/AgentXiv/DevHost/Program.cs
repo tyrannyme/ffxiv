@@ -17,7 +17,7 @@ using Lumina;
 using Lumina.Excel.Sheets;
 using Action = Lumina.Excel.Sheets.Action;
 
-// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16] [--world Name] [--job WAR] [--level 100] [--gear file] [--at Zone/x/y] [--has 33477,43116] [--bags FourTabs] [--fight]   the whole app with a made-up game
+// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16] [--world Name] [--job WAR] [--level 100] [--gear file] [--at Zone/x/y] [--has 33477,43116] [--bags FourTabs] [--full] [--fight]   the whole app with a made-up game
 // DevHost check <sqpack folder> [picture folder]                        what the game files give, and how fast
 // DevHost guides <sqpack folder> <guides folder>                         what in the raid guides isn't what the game's files say
 // DevHost find <sqpack folder> <sheet> <pattern>                        the rows of a game sheet that match, or of "all"
@@ -83,7 +83,7 @@ return 0;
 string? ReadText(string option) => Array.IndexOf(args, option) is >= 0 and var at ? args[at + 1] : null;
 
 // Only these jobs have made-up bags.
-MadeUpBags? MakeBags() => (ReadText("--job") ?? "WAR") is "WAR" or "ROG" or "NIN" ? MadeUpBags.Create(files, kinds, ReadText("--job") ?? "WAR", Enum.Parse<BagLayout>(ReadText("--bags") ?? nameof(BagLayout.AllAtOnce))) : null;
+MadeUpBags? MakeBags() => (ReadText("--job") ?? "WAR") is "WAR" or "ROG" or "NIN" ? MadeUpBags.Create(files, kinds, ReadText("--job") ?? "WAR", Enum.Parse<BagLayout>(ReadText("--bags") ?? nameof(BagLayout.AllAtOnce)), args.Contains("--full")) : null;
 
 int ReadNumber(string option, int otherwise) => ReadText(option) is { } number ? int.Parse(number) : otherwise;
 

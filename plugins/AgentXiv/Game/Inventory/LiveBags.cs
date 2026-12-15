@@ -38,6 +38,10 @@ internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerSta
 
     public Task<string?> EquipAsync(Choice choice, CancellationToken ct) => game.RunAsync(() => Act(now => ItemMover.Equip(now.Now, now.Slots, choice)), ct);
 
+    public Task<string?> EquipSetAsync(GearSet set, CancellationToken ct) => game.RunAsync(() => Act(now => ItemMover.Equip(now.Now, set)), ct);
+
+    public Task<string?> TakeOffAsync(int slot, Spot to, CancellationToken ct) => game.RunAsync(() => Act(now => ItemMover.TakeOff(now.Now, now.Slots, slot, to)), ct);
+
     private string? Act(Func<(BagsNow Now, Dictionary<Spot, (InventoryType, ushort)> Slots), string?> act) =>
         player.IsLoaded ? act(Read()) : "No character is in the world.";
 
@@ -213,7 +217,7 @@ internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerSta
                     items.Add((item.ItemId % HighQuality, item.ItemId >= HighQuality));
             }
 
-            sets.Add(new GearSet(set->NameString, items));
+            sets.Add(new GearSet(set->NameString, items, set->ClassJob, index));
         }
 
         return sets;
@@ -233,18 +237,22 @@ internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerSta
         // The game is asked here, on its own thread, and only about what this job could wear.
         foreach (var stack in stacks.Values.Where(stack => stack.Kind.Jobs.Contains(id) && stack.Kind.EquipLevel <= level && !refusals.ContainsKey((stack.Kind.Id, stack.IsHighQuality))))
             refusals[(stack.Kind.Id, stack.IsHighQuality)] = AskGame(stack);
+        // A weapon makes the character its own class, so for those the game is asked about that one.
+        foreach (var stack in stacks.Values.Where(stack => stack.Kind.Slots.Contains(Outfit.MainHand) && !stack.Kind.Jobs.Contains(id) && !refusals.ContainsKey((stack.Kind.Id, stack.IsHighQuality))))
+            refusals[(stack.Kind.Id, stack.IsHighQuality)] = data.GetExcelSheet<ClassJob>().GetRowOrDefault(stack.Kind.WeaponClass) is { } own
+                ? AskGame(stack, (byte)own.RowId, player.GetClassJobLevel(own)) : null;
         var answers = refusals.ToDictionary();
         var levels = data.GetExcelSheet<ClassJob>().ToDictionary(row => row.RowId, row => (int)player.GetClassJobLevel(row));
         return new Wearer(job, level,
             stack => answers.TryGetValue((stack.Kind.Id, stack.IsHighQuality), out var reason) ? reason : "The game wasn't asked whether you can wear it.",
-            other => levels.GetValueOrDefault(other), kinds.FindJob);
+            other => levels.GetValueOrDefault(other), kinds.FindJob, item => kinds.Find(item)?.Name);
     }
 
-    private string? AskGame(Stack stack)
+    private string? AskGame(Stack stack, byte? job = null, int level = 0)
     {
         var state = GamePlayer.Instance();
-        var reason = InventoryManager.CanEquip(stack.Kind.Id + (stack.IsHighQuality ? HighQuality : 0), state->Race, state->Sex, (ushort)state->CurrentLevel,
-            state->CurrentClassJobId, state->GrandCompany, 0, null);
+        var reason = InventoryManager.CanEquip(stack.Kind.Id + (stack.IsHighQuality ? HighQuality : 0), state->Race, state->Sex, (ushort)(job is null ? state->CurrentLevel : level),
+            job ?? state->CurrentClassJobId, state->GrandCompany, 0, null);
         return reason == 0 ? null
             : data.GetExcelSheet<LogMessage>().GetRowOrDefault((uint)reason)?.Text.ExtractText() is { Length: > 0 } text ? text
             : "You can't wear it.";

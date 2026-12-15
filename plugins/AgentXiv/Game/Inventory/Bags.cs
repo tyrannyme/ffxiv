@@ -77,6 +77,9 @@ public sealed record Stack(ItemKind Kind, bool IsHighQuality, int Quantity, int 
     public string ChosenStats { get; init; } = "";
 
     public bool IsSellable => Kind.IsTradable && !IsBound;
+
+    /// <summary>The same one as before, though wearing it may have changed its condition and its spiritbond.</summary>
+    public bool IsStill(Stack? other) => other is not null && IsSameItem(other) && Quantity == other.Quantity && ChosenStats == other.ChosenStats;
     public bool IsSameItem(Stack other) => Kind.Id == other.Kind.Id && IsHighQuality == other.IsHighQuality;
 
     /// <summary>Putting one on the other makes them one stack instead of changing places, and nothing but splitting undoes that.</summary>
@@ -86,7 +89,9 @@ public sealed record Stack(ItemKind Kind, bool IsHighQuality, int Quantity, int 
 }
 
 /// <param name="Items">The game remembers the kind of item, not which copy.</param>
-public sealed record GearSet(string Name, IReadOnlyList<(uint Item, bool IsHighQuality)> Items);
+/// <param name="Job">Who wears it.</param>
+/// <param name="Index">Its number in the game's list, from 0.</param>
+public sealed record GearSet(string Name, IReadOnlyList<(uint Item, bool IsHighQuality)> Items, uint Job = 0, int Index = -1);
 
 /// <param name="MainStats">What gear for this job should have, by BaseParam number.</param>
 /// <param name="Class">The class it grew out of, or itself.</param>
@@ -95,7 +100,9 @@ public sealed record Job(uint Id, string Short, string Name, bool Fights, IReadO
 /// <param name="Refuses">The game's own answer to whether this character can wear an item: null when it can.</param>
 /// <param name="LevelOf">The level of the character's other jobs, by number.</param>
 /// <param name="FindJob">Any job, by number.</param>
-public sealed record Wearer(Job Job, int Level, Func<Stack, string?>? Refuses = null, Func<uint, int>? LevelOf = null, Func<uint, Job?>? FindJob = null);
+/// <param name="NameOf">The name of any item, by number.</param>
+public sealed record Wearer(
+    Job Job, int Level, Func<Stack, string?>? Refuses = null, Func<uint, int>? LevelOf = null, Func<uint, Job?>? FindJob = null, Func<uint, string?>? NameOf = null);
 
 /// <summary>Everything the character carries, at one moment.</summary>
 public sealed class BagsNow
@@ -132,6 +139,9 @@ public sealed class BagsNow
 
     public Stack? this[Spot spot] => Stacks.GetValueOrDefault(spot);
 
+    /// <summary>The level of one of the character's jobs, or 0 for one they don't have.</summary>
+    public int LevelOf(uint job) => job == Wearer.Job.Id ? Wearer.Level : Wearer.LevelOf?.Invoke(job) ?? 0;
+
     public bool Has(Spot spot) => Sizes.TryGetValue(spot.Place, out var size) && spot.Index >= 0 && spot.Index < size;
 
     public IEnumerable<Spot> SpotsOf(Place place) => Enumerable.Range(0, Sizes.GetValueOrDefault(place)).Select(index => new Spot(place, index));
@@ -150,9 +160,9 @@ public sealed class BagsNow
     }
 
     /// <summary>The same with other contents, to work out what a plan leads to.</summary>
-    public BagsNow With(IReadOnlyDictionary<Spot, Stack> stacks) => new()
+    public BagsNow With(IReadOnlyDictionary<Spot, Stack> stacks, Wearer? wearer = null) => new()
     {
-        Stacks = stacks, Sizes = Sizes, Sets = Sets, Wearer = Wearer, Layout = Layout, NotNow = NotNow, IsInDuty = IsInDuty, IsSettled = IsSettled, KeyItems = KeyItems,
+        Stacks = stacks, Sizes = Sizes, Sets = Sets, Wearer = wearer ?? Wearer, IsInDuty = IsInDuty, Layout = Layout, NotNow = NotNow, IsSettled = IsSettled, KeyItems = KeyItems,
         HasSecondSaddlebag = HasSecondSaddlebag,
     };
 }

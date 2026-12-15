@@ -9,8 +9,16 @@ namespace AgentXiv.Game.Inventory;
 /// <param name="Short">What players call it, such as UWU.</param>
 public sealed record Fight(string Short, string Name, int Level);
 
+/// <param name="Item">Null when the author made it up: then any piece with this item level or more does.</param>
 /// <param name="ChosenStats">For a relic: the stats that the set puts on it, in the words of <see cref="Stack.ChosenStats"/>.</param>
-public sealed record PublishedPiece(uint Item, string ChosenStats = "");
+public sealed record PublishedPiece(uint? Item, string Name, int ItemLevel, string ChosenStats = "")
+{
+    /// <summary>The order of the stats means nothing.</summary>
+    public bool HasStatsOf(Stack item) => ChosenStats.Length == 0 || ChosenStats.Split(", ").Order().SequenceEqual(item.ChosenStats.Split(", ").Order());
+}
+
+/// <param name="Pieces">By worn slot.</param>
+public sealed record PublishedSet(string Name, IReadOnlyDictionary<int, PublishedPiece> Pieces);
 
 /// <summary>The gear sets that a job's mentors publish for an ultimate, and for the highest level.</summary>
 public interface IPublishedSets
@@ -19,8 +27,8 @@ public interface IPublishedSets
     int HighestLevel { get; }
 
     /// <param name="fight">Null for the best in slot of now.</param>
-    /// <returns>Every weapon and shield in the sets, or null when there are no sets or they can't be read.</returns>
-    Task<IReadOnlyList<PublishedPiece>?> ReadAsync(Job job, Fight? fight, CancellationToken ct);
+    /// <returns>The best one first, or null when there are no sets or they can't be read.</returns>
+    Task<IReadOnlyList<PublishedSet>?> ReadAsync(Job job, Fight? fight, CancellationToken ct);
 }
 
 /// <summary>What the player needs now by those sets.</summary>
@@ -47,37 +55,38 @@ public sealed class Wanted
     {
         var wanted = jobs.Where(one => one.Job.Fights)
             .SelectMany(one => (fights ?? []).Where(fight => fight.Level <= one.Level).Select(fight => (one.Job, Fight: (Fight?)fight)).Concat(one.Level >= sets.HighestLevel ? [(one.Job, null)] : []));
-        return new(sets.Fights, fights ?? [], await Task.WhenAll(wanted.Select(async one => (one.Job, one.Fight, await sets.ReadAsync(one.Job, one.Fight, ct).ConfigureAwait(false)))).ConfigureAwait(false), fights is not null);
+        return new(sets.Fights, fights ?? [], await Task.WhenAll(wanted.Select(async one => (one.Job, one.Fight, await ReadPiecesAsync(one.Job, one.Fight).ConfigureAwait(false)))).ConfigureAwait(false), fights is not null);
+
+        async Task<IReadOnlyList<PublishedPiece>?> ReadPiecesAsync(Job job, Fight? fight) =>
+            await sets.ReadAsync(job, fight, ct).ConfigureAwait(false) is { } found ? [.. found.SelectMany(set => set.Pieces.Values).Where(piece => piece.Item is not null).Distinct()] : null;
     }
 
     /// <summary>Which sets have this very piece: "UWU (Warrior)".</summary>
     public string? FindUse(Stack item)
     {
-        var uses = sheets.Where(sheet => item.Kind.Jobs.Contains(sheet.Job.Id) && sheet.Pieces?.Any(piece => piece.Item == item.Kind.Id && IsSame(piece.ChosenStats, item.ChosenStats)) == true)
+        var uses = sheets.Where(sheet => item.Kind.Jobs.Contains(sheet.Job.Id) && sheet.Pieces?.Any(piece => piece.Item == item.Kind.Id && piece.HasStatsOf(item)) == true)
             .GroupBy(sheet => sheet.Fight?.Short ?? "current best in slot").Select(use => $"{use.Key} ({string.Join(", ", use.Select(sheet => sheet.Job.Name))})").ToArray();
         return uses.Length == 0 ? null : string.Join(", ", uses);
     }
 
-    /// <summary>Why the sets don't settle whether it's needed, or null.</summary>
-    public string? FindDoubt(Stack item)
+    /// <summary>Why the sets don't settle whether it's needed, in a few words and in more, or null.</summary>
+    public (string Doubt, string? Detail)? FindDoubt(Stack item)
     {
-        foreach (var sheet in sheets.Where(sheet => item.Kind.Jobs.Contains(sheet.Job.Id)))
+        var mine = sheets.Where(sheet => item.Kind.Jobs.Contains(sheet.Job.Id)).ToArray();
+        foreach (var sheet in mine)
         {
             if (sheet.Pieces?.FirstOrDefault(piece => piece.Item == item.Kind.Id) is { } other)
-                return $"{Describe(sheet)} has it with {other.ChosenStats}, and theirs {(item.ChosenStats.Length == 0 ? "shows no chosen stats" : $"has {item.ChosenStats}")}";
+                return ($"other stats than the {Name(sheet.Fight)} set", $"The {sheet.Job.Name} set has {other.ChosenStats}. Yours {(item.ChosenStats.Length == 0 ? "shows none" : $"has {item.ChosenStats}")}.");
         }
 
-        foreach (var sheet in sheets.Where(sheet => item.Kind.Jobs.Contains(sheet.Job.Id)))
+        foreach (var sheet in mine)
         {
             if (sheet.Pieces is null && item.Kind.Renown is not null && (sheet.Fight is null || item.Kind.EquipLevel <= sheet.Fight.Level || item.Kind.Renown.Contains("relic", StringComparison.Ordinal)))
-                return $"no published set could be read for {Describe(sheet, false)}";
+                return ($"no {Name(sheet.Fight)} set published for {sheet.Job.Name}", null);
         }
 
         return null;
 
-        static string Describe((Job Job, Fight? Fight, IReadOnlyList<PublishedPiece>?) sheet, bool isSet = true) =>
-            $"{(isSet ? "the published set for " : "")}{sheet.Job.Name}{(sheet.Fight is null ? "'s best in slot" : $" in {sheet.Fight.Short}")}";
+        static string Name(Fight? fight) => fight?.Short ?? "best in slot";
     }
-
-    private static bool IsSame(string one, string other) => one.Length == 0 || one.Split(", ").Order().SequenceEqual(other.Split(", ").Order());
 }

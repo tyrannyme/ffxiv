@@ -275,16 +275,20 @@ public sealed class App : IDisposable
             return;
         }
 
-        if (request.Path.Split('/') is ["", "api", "inventory", "changes", var changeId, .. var rest]
-            && (request.Method, rest) is ("GET", []) or ("POST", ["back"]))
+        if (request.Path.Split('/') is ["", "api", "inventory", "changes" or "plans", var cardId, .. var rest]
+            && (request.Method, request.Path.Split('/')[3], rest) is ("GET", _, []) or ("POST", "changes", ["back"]) or ("POST", "plans", ["move"]))
         {
-            // As with teleporting, only the player's button on our own page can put something back here.
+            // As with teleporting, only the player's button on our own page can move something here.
             JsonObject? card;
             try
             {
-                card = options.Game?.Organizer is not { } organizer ? null
-                    : request.Method == "GET" ? await ChangeCard.DescribeAsync(organizer, changeId, ct).ConfigureAwait(false)
-                    : await ChangeCard.PutBackAsync(organizer, changeId, ct).ConfigureAwait(false);
+                card = options.Game?.Organizer is not { } organizer ? null : (request.Method, request.Path.Split('/')[3]) switch
+                {
+                    ("GET", "changes") => await ChangeCard.DescribeAsync(organizer, cardId, ct).ConfigureAwait(false),
+                    ("GET", _) => await StoringPlan.DescribeAsync(organizer, cardId, ct).ConfigureAwait(false),
+                    (_, "changes") => await ChangeCard.PutBackAsync(organizer, cardId, ct).ConfigureAwait(false),
+                    _ => await StoringPlan.MoveAsync(organizer, cardId, (request.Json()["items"] as JsonArray)?.Select(item => item?.ToString() ?? "").ToArray(), ct).ConfigureAwait(false),
+                };
             }
             catch (TimeoutException)
             {

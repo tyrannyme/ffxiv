@@ -33,55 +33,79 @@ public static class Rules
         if (now.NotNow is { } reason)
             return reason;
         if (!now.IsSettled)
-            return "The game is still busy with the bags.";
+            return "The game is still busy with your bags. Give it a moment.";
         if (!now.Has(move.From) || !now.Has(move.To) || move.From == move.To)
             return "That slot can't be used right now.";
         if (now[move.From] != move.Item || now[move.To] != move.Other)
-            return "The bags changed in the meantime.";
+            return "Something in your bags moved in the meantime, so it ended there.";
         if (move.Joins != (move.Other?.Joins(move.Item) ?? false))
             return "That would change how the items are stacked.";
         return FindProblem(now, move.Item, move.From.Place, move.To.Place)
             ?? (move.Other is { } other && !move.Joins ? FindProblem(now, other, move.To.Place, move.From.Place) : null);
     }
 
-    /// <summary>Null when the item can be put on in this slot without anything else coming off.</summary>
+    /// <summary>
+    /// Null when the item can be put on in this slot. What is worn there changes places with it. The game puts anything else that has
+    /// to come off into its own part of the armoury chest, so that needs room.
+    /// </summary>
     public static string? FindEquipProblem(BagsNow now, Spot from, Stack item, int slot)
     {
         if (FindDressProblem(now) is { } reason)
             return reason;
-        if (!now.IsSettled)
-            return "The game is still busy with the bags.";
         if (from.Place != Place.Bags && !from.Place.IsArmoury())
             return "It has to be in the bags or the armoury chest first.";
         if (now[from] != item)
-            return "The bags changed in the meantime.";
+            return "Something in your bags moved in the meantime, so it ended there.";
         if (item.IsLocked)
             return "The game uses it somewhere else right now.";
-        return FindWearProblem(now, item, slot);
-    }
-
-    public static string? FindWearProblem(BagsNow now, Stack item, int slot)
-    {
-        // Another weapon is another job. The slot is never empty, and that is the player's to change.
-        if (slot == Outfit.MainHand || !item.Kind.Slots.Contains(slot) || !now.Has(new Spot(Place.Worn, slot)))
+        if (!item.Kind.Slots.Contains(slot) || !now.Has(new Spot(Place.Worn, slot)))
             return "It doesn't go there.";
-        var worn = now.Stacks.Where(stack => stack.Key.Place == Place.Worn).ToDictionary(stack => stack.Key.Index, stack => stack.Value);
-        if (worn.ContainsKey(slot))
-            return "Something is worn there already.";
-        if (item.Kind.Blocks.Any(worn.ContainsKey) || worn.Values.Any(other => other.Kind.Blocks.Contains(slot)))
-            return "It can't be worn together with what is on.";
-        if (item.Kind.IsUnique && worn.Values.Any(other => other.Kind.Id == item.Kind.Id))
+        if (item.Kind.IsUnique && now.Stacks.Any(worn => worn.Key.Place == Place.Worn && worn.Key.Index != slot && worn.Value.Kind.Id == item.Kind.Id))
             return "Only one of these can be worn.";
-        if (!item.Kind.Jobs.Contains(now.Wearer.Job.Id))
-            return "This job can't wear it.";
-        if (item.Kind.EquipLevel > now.Wearer.Level)
+        if (FindWearer(now, item.Kind) is not { } wearer)
+            return $"{now.Wearer.Job.Name} can't wear it.";
+        if (item.Kind.EquipLevel > wearer.Level)
             return $"It needs level {item.Kind.EquipLevel}.";
-        // The game would take off what the new job can't wear.
-        if (item.Kind.CrystalOf is { } job && worn.Values.FirstOrDefault(other => !other.Kind.Jobs.Contains(job.Id)) is { } unfit)
-            return $"{unfit.Kind.Name} would come off, because {job.Name} can't wear it.";
-        return now.Wearer.Refuses?.Invoke(item);
+        return now.Wearer.Refuses?.Invoke(item) ?? (FindFullPart(now, Outfit.FindWhatComesOff(now, item.Kind, slot)) is { } full ? $"There is no free place in the {full.Describe()}, and something has to go there." : null);
     }
 
-    /// <summary>Why no gear can change at all right now, or null.</summary>
-    public static string? FindDressProblem(BagsNow now) => now.NotNow ?? (now.IsInDuty ? "You're in a duty." : null);
+    /// <summary>Who the character is when they take this: a weapon makes them its class, and a soul crystal makes a class its job.</summary>
+    private static (Job Job, int Level)? FindWearer(BagsNow now, ItemKind kind)
+    {
+        var job = now.Wearer.Job;
+        if (kind.CrystalOf is { } next)
+            return next.Class == job.Class ? (next, now.LevelOf(next.Id)) : null;
+        if (kind.Jobs.Contains(job.Id))
+            return (job, now.Wearer.Level);
+        return kind.Slots.Contains(Outfit.MainHand) && kind.Jobs.Contains(kind.WeaponClass) && now.LevelOf(kind.WeaponClass) > 0 && now.Wearer.FindJob?.Invoke(kind.WeaponClass) is { } own
+            ? (own, now.LevelOf(own.Id)) : null;
+    }
+
+    internal static Place? FindFullPart(BagsNow now, IEnumerable<Stack> comingOff) => comingOff.GroupBy(item => item.Kind.Armoury).Where(part => part.Key is { } place
+        && now.Sizes.GetValueOrDefault(place) - now.Stacks.Keys.Count(spot => spot.Place == place) < part.Count()).Select(part => part.Key).FirstOrDefault();
+
+    /// <summary>
+    /// Null when the player can change into a gear set. Every piece has to be worn or in its part of the armoury chest: the game doesn't
+    /// look anywhere else, and would ask the player to replace what it doesn't find. That question must never come up.
+    /// </summary>
+    public static string? FindSetProblem(BagsNow now, GearSet set)
+    {
+        if (FindDressProblem(now) is { } reason)
+            return reason;
+        if (set.Index < 0 || !now.Sets.Any(one => one.Index == set.Index && one.Job == set.Job && one.Items.SequenceEqual(set.Items)))
+            return "That gear set changed in the meantime.";
+        return Outfit.FindSetPieces(now, set, spot => spot.Place == Place.Worn || spot.Place.IsArmoury()).Missing.Count > 0 ? "Not everything of that gear set is in the armoury chest." : null;
+    }
+
+    /// <summary>Null when this piece can come off into an empty slot. A weapon never does.</summary>
+    public static string? FindTakeOffProblem(BagsNow now, int slot, Spot to)
+    {
+        if (FindDressProblem(now) is { } reason)
+            return reason;
+        if (now[new Spot(Place.Worn, slot)] is not { } item || slot == Outfit.MainHand)
+            return "Nothing there can come off.";
+        return !now.Has(to) || now[to] is not null || to.Place != Place.Bags && to.Place != item.Kind.Armoury ? "It can't go there." : null;
+    }
+
+    public static string? FindDressProblem(BagsNow now) => now.NotNow ?? (now.IsInDuty ? "You're in a duty. This has to wait until you're out." : now.IsSettled ? null : "The game is still busy with your bags. Give it a moment.");
 }

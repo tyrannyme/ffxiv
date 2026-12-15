@@ -58,12 +58,12 @@ public sealed class InventoryTools(Organizer organizer, IPublishedSets sets)
         },
 
         new Tool("game", "ingame_plan_armoury",
-            "Says which gear in the armoury chest the player still needs, what is unsure and what can go, each with the reason. It moves nothing. " +
-            "Use it to make room, to store weapons they don't need, and when the game says \"Insufficient Armoury Chest space\". " +
-            "It knows the published sets for their jobs and ultimates, their gear sets, what is best for each of their jobs at its level, and what they said about an item. " +
-            "Show them the plan before anything moves.",
+            "Works out which gear in the armoury chest can go and where, what is unsure and what they still need, each with the reason. It moves nothing: the player gets the plan as a card, with a button that does it. " +
+            "Use it to make room, also for changing jobs, to store gear they don't need, and when the game says \"Insufficient Armoury Chest space\" or won't let them change gear. " +
+            "It knows the published sets for their jobs and ultimates, their gear sets, what is best for each of their jobs at its level, and what they said about an item.",
             Schema.Object(
-                Schema.Choice("part", "weapons are main hand and off hand. full means the parts that have no free place, for when they only want room.", ["full", .. Parts.Keys]),
+                Schema.Choice("part", "full makes a little room in every part that is full or nearly full, so that they can change jobs again. A part, such as weapons (main hand and off hand), is for storing everything in it that they don't need.", ["full", .. Parts.Keys]),
+                Schema.Choice("to", "Where it goes. saddlebag unless they say something else.", "saddlebag", "second_saddlebag", "bags"),
                 Schema.List("playing", "The ultimates they do now, when they say so, such as UWU, or none when they say they do none. It's remembered until they say something else, so otherwise leave it empty.", Name.DeepClone().AsObject()),
                 Schema.Text("newItem", "The short name of what they want to equip, when the game has no room for that.")),
             (arguments, ct) => PlanAsync(arguments, new Said(""), ct))
@@ -80,7 +80,7 @@ public sealed class InventoryTools(Organizer organizer, IPublishedSets sets)
             NoteAsync),
 
         new Tool("game", "ingame_put_items_back",
-            "Puts back what the last ingame_organize_items moved, as far as it still lies where it was left. The player has a button for it too.",
+            "Puts back what the last ingame_organize_items or ingame_equip_items did, as far as it still lies where it was left. The player has a button for it too.",
             Schema.Object(),
             async (_, ct) => organizer.FindChange(null) is not { } change
                 ? Answer("There is nothing to put back.", new JsonObject())
@@ -89,12 +89,16 @@ public sealed class InventoryTools(Organizer organizer, IPublishedSets sets)
                     : LiveGame.NoCharacter),
 
         new Tool("game", "ingame_equip_items",
-            "Puts gear on from the bags and the armoury chest, only where the player wears nothing. Without items it takes the best piece for every empty slot, and the soul crystal for a class that has one. " +
-            "It never takes anything off and never changes the weapon: it names what is better, and the player changes that. " +
+            "Puts gear on when the player asks for it, from the bags, the armoury chest and the saddlebag, also instead of what they wear and for another job. " +
+            "It works out the whole outfit itself, brings what it needs, and says what is missing, so call it right away. What comes off goes back into the armoury chest. " +
+            "Not in combat or in a duty. It changes no gear set, materia or glamour. " +
             "Pieces that could still be sold are not put on at first, because wearing one ends that: ask the player about them with ask_question.",
             Schema.Object(
-                Schema.List("items", "The short names of the pieces to put on. Leave it out for the best ones.", Name.DeepClone().AsObject()),
-                Schema.Text("job", "The job the player wants to be, such as Ninja or NIN, when they name one."),
+                Schema.Choice("aim", "best: the best they have for the job at its level. best_in_slot: the published best in slot of now. " +
+                    "An ultimate: their own gear set that is named after it, or else the published set for it. items: only the ones in items.",
+                    ["best", "best_in_slot", .. sets.Fights.Select(fight => fight.Short.ToLowerInvariant()), "items"]).Required(),
+                Schema.List("items", "Only with items: the short names of the pieces to put on.", Name.DeepClone().AsObject()),
+                Schema.Text("job", "The job the player wants to be, such as Ninja or NIN, when they name one. Otherwise it's the job they are."),
                 Schema.Flag("playerAgreed", "true only when you asked about the pieces that could still be sold, and the player answered that they want to wear them.")),
             (arguments, ct) => EquipAsync(arguments, "", ct))
         {
@@ -244,56 +248,73 @@ public sealed class InventoryTools(Organizer organizer, IPublishedSets sets)
         var next = arguments.Text("newItem") is not { } newItem ? null
             : now.Stacks.Where(stack => nameOf(stack.Key).Equals(newItem, StringComparison.OrdinalIgnoreCase)).Select(stack => stack.Value).FirstOrDefault()
                 ?? throw new ArgumentException($"{newItem} isn't in the bags, or changed since you looked. Look at the inventory again.");
-        var off = next is null ? [] : ArmouryPlan.FindWhatComesOff(now, next.Kind).ToArray();
+        var off = next is null ? [] : Outfit.FindWhatComesOff(now, next.Kind).ToArray();
         var part = arguments.Text("part") is { } named and not "full" ? named : null;
+        var isTight = ArmouryPlan.Parts(now).ToLookup(place => ArmouryPlan.IsTight(now, place))[true].ToArray();
         var parts = part is not null ? Parts.TryGetValue(part, out var asked) ? asked : throw new ArgumentException($"\"{part}\" is not a part of the armoury chest.")
             : next is not null ? [.. off.Select(item => item.Kind.Armoury).OfType<Place>().Distinct().Where(place => ArmouryPlan.CountFree(now, place) < off.Count(item => item.Kind.Armoury == place))]
-            : ArmouryPlan.Parts(now).Where(place => ArmouryPlan.CountFree(now, place) == 0).ToArray();
+            : isTight;
 
         var text = new StringBuilder();
         text.AppendLine($"Armoury chest: {string.Join(", ", ArmouryPlan.Parts(now).Select(place => $"{DescribePart(place)} {now.Sizes[place] - ArmouryPlan.CountFree(now, place)}/{now.Sizes[place]}"))}.");
+        var full = isTight.Where(place => ArmouryPlan.CountFree(now, place) == 0).Select(DescribePart).ToArray();
+        text.AppendLine(full.Length == 0 ? "No part is full right now." : $"Full, so this is what stops them from changing gear: {string.Join(", ", full)}.");
         if (next is not null)
         {
-            text.AppendLine(off.Length == 0 ? $"As {now.Wearer.Job.Name}, nothing else comes off for {next.Kind.Name}: it changes places with what is in its slot now, so a full armoury chest isn't in the way. It can have been when they were another job."
+            text.AppendLine(off.Length == 0 ? $"As {now.Wearer.Job.Name}, nothing else comes off for {next.Kind.Name}: it changes places with what is in its slot now, so a full armoury chest isn't in the way. It can have been when they were another job. ingame_equip_items can put it on and makes the room itself, when they want that."
                 : $"For {next.Kind.Name} the game takes off {string.Join(", ", off.Select(item => $"{item.Kind.Name} ({DescribePart(item.Kind.Armoury!.Value)})"))}, and each needs a free place in its own part. The old piece in the same slot doesn't: the two change places.");
             if (parts.Length == 0)
                 text.AppendLine("There is room for all of that now, so the player can try again.");
         }
-        else if (parts.Contains(Place.SoulCrystals) || part is null && parts.Length > 0)
+        else if (part is null && parts.Length > 0)
         {
-            text.AppendLine("When a weapon makes the player another job, the game also takes off what that job can't wear, the soul crystal first, and each piece needs a free place in its own part. So a full main hand is never why it refuses a weapon.");
+            text.AppendLine("Why: for another job the game takes off what that job can't wear, and each piece needs a free place in its own part. A piece that changes places with a new one needs none, so a full main hand is never the reason.");
         }
 
         if (parts.Length == 0)
-            return Answer(text.Append(next is null ? "No part is full. Name a part to see what could leave it." : "").ToString().TrimEnd(), new JsonObject());
+            return Answer(text.Append(next is null ? "There is room in every part. Name a part to see what could leave it." : "").ToString().TrimEnd(), new JsonObject());
+
+        var to = arguments.Text("to") switch { null or "saddlebag" => Place.Saddlebag, "second_saddlebag" => Place.SecondSaddlebag, "bags" => Place.Bags, var other => throw new ArgumentException($"\"{other}\" is not one of the places.") };
+        if (!now.Sizes.ContainsKey(to))
+            return Answer(text.Append(to == Place.Saddlebag || now.HasSecondSaddlebag ? "The saddlebag is unknown until the player opens it once. Ask them to do that and to tell you, and then call this again." : "They don't have a second saddlebag.").ToString(), new JsonObject());
 
         var (playing, since) = organizer.Notes.Playing;
         var fights = sets.Fights.Where(fight => playing.Contains(fight.Short)).ToArray();
         var wanted = await Wanted.ReadAsync(sets, ArmouryPlan.FindJobs(now, parts), since is null ? null : fights, ct).ConfigureAwait(false);
         var judged = ArmouryPlan.Judge(now, parts, organizer.Notes, wanted);
-        organizer.Show(judged.Select(one => nameOf(one.From)), said);
+        var plan = StoringPlan.Create(now, nameOf, judged, to, part is null ? ArmouryPlan.RoomToBreathe : null);
+        var hasCard = plan.FromChest.Any();
+        if (hasCard)
+        {
+            organizer.Remember(plan);
+            organizer.Show(plan.FromChest.Select(one => one.Id), said);
+        }
 
         text.AppendLine(fights.Length > 0 ? $"What they do now: {string.Join(", ", fights.Select(fight => fight.Short))}, as they said on {since:d MMMM}. They can change that any time."
             : since is not null ? $"They said on {since:d MMMM} that they do no ultimate now."
             : "They haven't said which ultimates they do now, so old weapons count as unsure. If any are listed below, ask them that first, and then call this again with playing.");
-        foreach (var verdict in judged.GroupBy(one => one.Verdict).OrderByDescending(group => group.Key))
-        {
-            text.AppendLine($"\n{verdict.Key switch { Verdict.Spare => "Can go, the least useful first", Verdict.Unsure => "Unsure, so it stays unless they say otherwise", _ => "Stays" }} ({verdict.Count()}):");
-            foreach (var one in verdict.Take(MostLines))
-                text.AppendLine($"{nameOf(one.From)} {DescribeBriefly(one.Item)}: {one.Reason}");
-        }
+        text.AppendLine("The reasons speak to the player, so \"your\" is theirs.");
+        List("Can go and fits", plan.Goes);
+        List("Can go too, but there is no room for it", plan.NoRoom);
+        List($"Would go from the {to.Describe()} to the bags to make that room", plan.MakesRoom);
+        List("Unsure, so it stays unless they say otherwise", plan.Unsure);
+        var stays = judged.Where(one => one.Verdict == Verdict.Needed).ToArray();
+        if (stays.Length > 0)
+            text.AppendLine($"\nStays ({stays.Length}):\n{string.Join('\n', stays.Take(MostLines).Select(one => $"{nameOf(one.From)} {DescribeBriefly(one.Item)}: {one.Reason}"))}");
 
-        text.AppendLine($"\n{DescribeSaddlebags(now)} Free in the bags: {ArmouryPlan.CountFree(now, Place.Bags)}.");
-        if (judged.All(one => one.Verdict == Verdict.Needed))
-            text.Append("Everything here is needed, so nothing should move. Say so, and why. They can still name something themselves.");
-        else
-            text.Append($"""
-                Nothing has moved. When they only want room, {ArmouryPlan.RoomToBreathe} free places in a part are enough. When they want to store everything they don't need, take all that can go.
-                First show the plan: what goes and what stays, grouped by short reasons, so a wrong guess is easy to spot, and the names of what is unsure. Use only the place they named: when not all of it fits, take the first ones and say how many are left. Then ask once with ask_question, for all of it together.
-                After a yes, call ingame_organize_items with playerAgreed. If they correct something, save it with ingame_note_items.
-                What goes into a saddlebag can't be reached inside a duty, and a gear set doesn't find it there: say that they have to take it out before they go in.
+        text.AppendLine($"\nFree: {string.Join(", ", new[] { Place.Bags, Place.Saddlebag, Place.SecondSaddlebag }.Where(now.Sizes.ContainsKey).Select(place => $"{ArmouryPlan.CountFree(now, place)} in the {place.Describe()}"))}.");
+        text.Append(!hasCard ? "Everything here is needed, so nothing should move. Say so, and why. They can still name something themselves."
+            : $"""
+                Nothing has moved. The card below your answer shows every piece with its reason, what goes, what doesn't fit and what is unsure. They can leave pieces out or add unsure ones on it, and its button does it. So write only one or two sentences: the gist and what is full. Don't list the pieces, don't ask with ask_question, and don't say how to use the card.
+                If they say yes in the chat instead, call ingame_organize_items with playerAgreed for what goes{(plan.MakesRoom.Count > 0 ? ", with the things that make room as a group to the bags" : "")}. If they correct something, save it with ingame_note_items and call this again.{(to.IsSaddlebag() && plan.Goes.Any(one => now.IsOnSet(one.Item)) ? " Some of it is on gear sets, which can't find it in a saddlebag: say that in half a sentence." : "")}
                 """);
-        return Answer(text.ToString(), new JsonObject());
+        return Answer(text.ToString(), hasCard ? new JsonObject { ["plan"] = plan.Id } : new JsonObject());
+
+        void List(string title, IReadOnlyList<Planned> items)
+        {
+            if (items.Count > 0)
+                text.AppendLine($"\n{title} ({items.Count}):\n{string.Join('\n', items.Select(one => $"{one.Id} {DescribeBriefly(one.Item)}: {one.Reason}{(one.Detail is null ? "" : $". {one.Detail}")}"))}");
+        }
     }
 
     private Fight FindFight(string name) => sets.Fights.FirstOrDefault(fight => fight.Short.Equals(name, StringComparison.OrdinalIgnoreCase) || fight.Name.Contains(name, StringComparison.OrdinalIgnoreCase) || name.Contains(fight.Name, StringComparison.OrdinalIgnoreCase))
@@ -301,13 +322,7 @@ public sealed class InventoryTools(Organizer organizer, IPublishedSets sets)
 
     private static string DescribePart(Place place) => place.Describe().Replace("armoury chest, ", "", StringComparison.Ordinal);
 
-    private static string DescribeBriefly(Stack item) => $"{item} i{item.Kind.ItemLevel} lv{item.Kind.EquipLevel} {item.Kind.Wearers}{(item.Kind.Renown is { } renown ? $", {renown}" : "")}{(item.ChosenStats.Length > 0 ? $", {item.ChosenStats}" : "")}";
-
-    private static string DescribeSaddlebags(BagsNow now)
-    {
-        var known = new[] { Place.Saddlebag, Place.SecondSaddlebag }.Where(now.Sizes.ContainsKey).Select(place => $"{ArmouryPlan.CountFree(now, place)} in the {place.Describe()}").ToArray();
-        return known.Length > 0 ? $"Free: {string.Join(", ", known)}." : "The saddlebag is unknown until the player opens it once: ask them to, before anything goes there.";
-    }
+    private static string DescribeBriefly(Stack item) => item.Kind.Slots.Count == 0 ? item.ToString() : $"{item} i{item.Kind.ItemLevel} lv{item.Kind.EquipLevel} {item.Kind.Wearers}{(item.Kind.Renown is { } renown ? $", {renown}" : "")}{(item.ChosenStats.Length > 0 ? $", {item.ChosenStats}" : "")}";
 
     private async Task<ToolResult> NoteAsync(JsonObject arguments, CancellationToken ct)
     {
@@ -331,54 +346,103 @@ public sealed class InventoryTools(Organizer organizer, IPublishedSets sets)
 
     private async Task<ToolResult> EquipAsync(JsonObject arguments, string conversation, CancellationToken ct)
     {
-        Job? job = null;
-        if (arguments.Text("job") is { } name && (job = organizer.FindJob(name)) is null)
-            throw new ArgumentException("Nothing was put on. There is no such job.");
-        var names = ReadNames(arguments["items"]);
-        if (await organizer.EquipAsync(names.Length == 0 ? null : names, job, arguments.Flag("playerAgreed"), conversation, ct).ConfigureAwait(false) is not { } done)
+        if (await organizer.LookAsync(ct).ConfigureAwait(false) is not { } look)
             return LiveGame.NoCharacter;
-        return Answer(Describe(done, job), new JsonObject
-        {
-            ["job"] = done.Job.Short,
-            ["on"] = new JsonArray([.. done.On.Select(choice => new JsonObject
+        var now = look.Now;
+        var names = ReadNames(arguments["items"]);
+        var aim = arguments.Text("aim") ?? (names.Length > 0 ? "items" : "best");
+        if (aim != "items")
+            names = [];
+        else if (names.Length == 0)
+            throw new ArgumentException("Nothing was put on. Say in \"items\" which pieces.");
+
+        var job = FindJob(now, arguments.Text("job"), names, look.NameOf);
+        if (now.LevelOf(job.Id) == 0)
+            return Answer($"Nothing was put on. They don't have {job.Name} yet.", new JsonObject());
+
+        var fight = aim is "items" or "best" or "best_in_slot" ? null : FindFight(aim);
+        var own = fight is null ? null : now.Sets.FirstOrDefault(set => set.Job == job.Id && ArmouryPlan.IsFor(set.Name, fight));
+        var published = own is null && aim is not ("items" or "best") ? await sets.ReadAsync(job, fight, ct).ConfigureAwait(false) : null;
+        if (own is null && published is null && aim is not ("items" or "best"))
+            return Answer($"Nothing was put on. They have no gear set named after it, and no published set could be read for {job.Name}{(fight is null ? "" : $" in {fight.Short}")}. Look with get_best_in_slot or on the web, or offer the best they have.", new JsonObject());
+
+        // What nobody needs can change places with what comes out of the saddlebag, when there is no room for both.
+        var full = ArmouryPlan.Parts(now).Where(place => ArmouryPlan.CountFree(now, place) == 0).ToArray();
+        var (playing, since) = organizer.Notes.Playing;
+        var wanted = full.Length == 0 ? Wanted.Nothing
+            : await Wanted.ReadAsync(sets, ArmouryPlan.FindJobs(now, full), since is null ? null : [.. sets.Fights.Where(one => playing.Contains(one.Short) || one == fight)], ct).ConfigureAwait(false);
+
+        return await organizer.DressAsync(
+            (bags, find, except) => names.Length > 0 ? Outfit.FindWith(bags, names.Select(find), job, except)
+                : own is not null ? Outfit.FindFor(bags, own, job, except)
+                : published is not null ? Outfit.FindFor(bags, published, job, except) ?? Outfit.FindBest(bags, job, except)
+                : Outfit.FindBest(bags, job, except),
+            (bags, _) => ArmouryPlan.Judge(bags, full, organizer.Notes, wanted).Where(one => one.Verdict == Verdict.Spare && !bags.IsOnSet(one.Item) && (one.Item.Kind.Renown is null || organizer.Notes.Find(one.Item.Kind) is not null)).Select(one => one.From),
+            arguments.Flag("playerAgreed"), conversation, ct).ConfigureAwait(false) is { } done
+            ? Answer(Describe(done, now), new JsonObject
             {
-                ["name"] = choice.Item.Kind.Name,
-                ["picture"] = $"/game/icon/{choice.Item.Kind.Icon}.png",
-                ["slot"] = Outfit.SlotNames[choice.Slot],
-                ["itemLevel"] = choice.Item.Kind.ItemLevel,
-            })]),
-            ["empty"] = new JsonArray([.. done.Empty.Select(slot => JsonValue.Create(slot))]),
-        });
+                ["change"] = done.Change?.Id,
+                ["job"] = done.Job.Short,
+                ["on"] = new JsonArray([.. done.On.Select(piece => ItemTools.Tidy(new JsonObject
+                {
+                    ["name"] = piece.Item.Kind.Name,
+                    ["picture"] = $"/game/icon/{piece.Item.Kind.Icon}.png",
+                    ["slot"] = Outfit.SlotNames[piece.Slot],
+                    ["itemLevel"] = piece.Item.Kind.ItemLevel,
+                    ["before"] = piece.Before?.Kind.Name,
+                }))]),
+                ["empty"] = new JsonArray([.. done.Empty.Select(slot => JsonValue.Create(slot))]),
+            })
+            : LiveGame.NoCharacter;
     }
 
-    private static string Describe(Dressed done, Job? wanted)
+    /// <summary>The job that they name, the one that a weapon among the items makes them, or the one they are.</summary>
+    private Job FindJob(BagsNow now, string? name, string[] items, Func<Spot, string> nameOf)
+    {
+        if (name is not null)
+            return organizer.FindJob(name) ?? throw new ArgumentException("Nothing was put on. There is no such job.");
+        if (now.Stacks.Where(stack => stack.Value.Kind.Slots.Contains(Outfit.MainHand) && items.Contains(nameOf(stack.Key), StringComparer.OrdinalIgnoreCase)).Select(stack => stack.Value.Kind).FirstOrDefault() is { } weapon
+            && Outfit.FindJobFor(now, weapon) is { } itsJob)
+            return itsJob;
+
+        // A class becomes its job with the soul crystal. With two jobs to choose from, the player says which.
+        var jobs = now.Stacks.Values.Select(stack => stack.Kind.CrystalOf).OfType<Job>().Where(next => next.Id != now.Wearer.Job.Id && next.Class == now.Wearer.Job.Id && now.LevelOf(next.Id) > 0).DistinctBy(next => next.Id).Take(2).ToArray();
+        return jobs.Length == 1 && items.Length == 0 ? jobs[0] : now.Wearer.Job;
+    }
+
+    private static string Describe(Dressed done, BagsNow before)
     {
         var text = new StringBuilder();
-        text.AppendLine(done.On.Count == 0 ? "Nothing was put on." : $"Put on: {string.Join(", ", done.On.Select(Describe))}.");
         if (done.Stopped is not null)
-            text.AppendLine($"It ended early: {done.Stopped}");
-        if (done.NeedsWeapon && wanted is not null)
-        {
-            text.AppendLine($"The player is {done.Job.Name} now. The weapon in their hand makes the job, and only they can change that.");
-            text.AppendLine(done.Weapon is { } weapon
-                ? $"Their best weapon for {wanted.Name} is {Describe(weapon)}, in the {weapon.From.Place.Describe()}. Tell them to equip it, and ask with ask_question whether it's done. Then call this again with the same job for everything else."
-                : $"There is no weapon for {wanted.Name} in the bags or the armoury chest that they can use at their level. Tell them how to get one.");
-            return text.ToString().TrimEnd();
-        }
-
+            text.AppendLine(done.Change is null ? $"Nothing was put on. {done.Stopped}" : $"It ended early: {done.Stopped} What was put on until then stays on.");
+        if (done.Wish is { Name: { } name })
+            text.AppendLine($"The outfit is {name}, for {done.Wish.Job.Name}.");
+        if (done.On.Count > 0)
+            text.AppendLine($"Put on: {string.Join(", ", done.On.Select(piece => $"{DescribeWorn(piece.Item, piece.Slot)}{(piece.Before is { } old ? $" instead of {old.Kind.Name} i{old.Kind.ItemLevel}" : "")}"))}.");
+        else if (done.Stopped is null && done.Ask.Count == 0)
+            text.AppendLine("Nothing had to change: they wear it already.");
+        if (done.Wish?.Missing.Count > 0)
+            text.AppendLine($"Not here: {string.Join(", ", done.Wish.Missing)}. {(done.Change is null ? "" : "In those slots they wear the best they have. ")}{(before.Sizes.ContainsKey(Place.Saddlebag) ? "" : "The saddlebag is unknown until the player opens it once, so it can still be there. ")}Say what is missing.");
+        foreach (var remark in done.Wish?.Remarks ?? [])
+            text.AppendLine($"{remark}. Nothing here changes that.");
         if (done.Ask.Count > 0)
-            text.AppendLine($"Not put on yet, because these can still be sold and wearing them ends that: {string.Join(", ", done.Ask.Select(Describe))}. Ask the player whether they want to wear them.");
+            text.AppendLine($"Not put on yet, because these can still be sold and wearing them ends that: {string.Join(", ", done.Ask.Select(choice => DescribeWorn(choice.Item, choice.Slot)))}. Ask the player whether they want to wear them.");
         foreach (var (item, reason) in done.LeftOut)
             text.AppendLine($"Not put on: {item}. {reason}");
-        if (done.Better.Count > 0)
-            text.AppendLine($"Better than what is worn, and the player has to change these: {string.Join(", ", done.Better.Select(one => $"{Describe(one.Better)} instead of {one.Worn.Kind.Name} i{one.Worn.Kind.ItemLevel}"))}.");
+
+        var moved = done.Change?.Moved.ToArray() ?? [];
+        if (moved.Where(one => one.Start.Place.IsArmoury() && one.End.Place.IsSaddlebag()).Select(one => one.Item.Kind.Name).ToArray() is { Length: > 0 } stored)
+            text.AppendLine($"The armoury chest was full, so what nobody needs went to the saddlebag: {string.Join(", ", stored)}.");
+        if (moved.Where(one => one.Start.Place != Place.Bags && one.End.Place == Place.Bags).Select(one => one.Item.Kind.Name).ToArray() is { Length: > 0 } inBags)
+            text.AppendLine($"In the bags now, because their part of the armoury chest is full: {string.Join(", ", inBags)}.");
         if (done.Empty.Count > 0)
-            text.AppendLine($"Still empty, with nothing that fits: {string.Join(", ", done.Empty)}.");
-        text.Append("What was worn before stayed on.");
-        return text.ToString();
+            text.AppendLine($"{(done.Wish?.IsTheirs == true ? "Empty, as in that gear set" : "Still empty, with nothing that fits")}: {string.Join(", ", done.Empty)}.");
+        if (done.Change is not null)
+            text.AppendLine("The player has a button that puts back what they wore.");
+        return text.ToString().TrimEnd();
     }
 
-    private static string Describe(Choice choice) => $"{choice.Item} i{choice.Item.Kind.ItemLevel} ({Outfit.SlotNames[choice.Slot]})";
+    private static string DescribeWorn(Stack item, int slot) => $"{item} i{item.Kind.ItemLevel} ({Outfit.SlotNames[slot]})";
 
     private string Describe(BagsNow now, Func<Spot, string> nameOf, string? words, string? where)
     {

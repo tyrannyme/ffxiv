@@ -21,6 +21,16 @@ public sealed class Handles
 
     public Spot? Find(string name) => names.Where(known => known.Value.Name.Equals(name, StringComparison.OrdinalIgnoreCase)).Select(known => (Spot?)known.Key).FirstOrDefault();
 
+    /// <param name="now">Wearing something changes it a little, so the names go to what is there now.</param>
+    public void Follow(IReadOnlyList<(Spot From, Spot To, Stack Item)> shifts, BagsNow now)
+    {
+        var moved = shifts.Where(shift => names.ContainsKey(shift.From) && now[shift.To] is not null).Select(shift => (shift.To, names[shift.From].Name)).ToArray();
+        foreach (var (from, _, _) in shifts)
+            names.Remove(from);
+        foreach (var (to, name) in moved)
+            names[to] = (name, now[to]!);
+    }
+
     public void Follow(Move move)
     {
         var stacks = names.ToDictionary(known => known.Key, known => known.Value.Stack);

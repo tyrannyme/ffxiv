@@ -51,16 +51,33 @@ public sealed class MadeUpBags(BagsNow start) : IBags
         return Task.FromResult<string?>(null);
     }
 
-    public Task<string?> EquipAsync(Choice choice, CancellationToken ct)
+    public Task<string?> EquipAsync(Choice choice, CancellationToken ct) =>
+        ChangeGear(() => Rules.FindEquipProblem(now, choice.From, choice.Item, choice.Slot), () => Paper.Wear(now, choice), (choice.From, new Spot(Place.Worn, choice.Slot)));
+
+    public Task<string?> EquipSetAsync(GearSet set, CancellationToken ct)
     {
-        var to = new Spot(Place.Worn, choice.Slot);
-        if ((Meddle?.Invoke(this, Sent.Count) ?? Rules.FindEquipProblem(now, choice.From, choice.Item, choice.Slot)) is { } problem)
-            return Task.FromResult<string?>(problem);
-        Sent.Add((choice.From, to));
-        var stacks = now.Stacks.ToDictionary();
-        stacks.Remove(choice.From);
-        stacks[to] = choice.Item with { IsBound = true };
-        Replace(stacks, choice.Item.Kind.CrystalOf);
+        // The game would ask the player to replace what it doesn't find. The tests fail when that could happen.
+        if (Outfit.FindSetPieces(now, set, spot => spot.Place == Place.Worn || spot.Place.IsArmoury()).Missing.Count > 0)
+            throw new InvalidOperationException("The game asks whether to replace a missing piece.");
+        return ChangeGear(() => Rules.FindSetProblem(now, set), () => Paper.Wear(now, set), null);
+    }
+
+    public Task<string?> TakeOffAsync(int slot, Spot to, CancellationToken ct) =>
+        ChangeGear(() => Rules.FindTakeOffProblem(now, slot, to), () => Paper.TakeOff(now, slot, to), (new Spot(Place.Worn, slot), to));
+
+    /// <summary>The gear sets that were changed into.</summary>
+    public int SetsWorn { get; private set; }
+
+    private Task<string?> ChangeGear(Func<string?> findProblem, Func<BagsNow?> change, (Spot, Spot)? sent)
+    {
+        var problem = Meddle?.Invoke(this, Sent.Count) ?? findProblem();
+        if (problem is not null || change() is not { } next)
+            return Task.FromResult<string?>(problem ?? "Unable to change gear.");
+        if (sent is { } one)
+            Sent.Add(one);
+        else
+            SetsWorn++;
+        now = next;
         waiting = Delay;
         return Task.FromResult<string?>(null);
     }
@@ -99,7 +116,8 @@ public sealed class MadeUpBags(BagsNow start) : IBags
 
     /// <summary>A character with full and untidy bags, from the items of the game's files.</summary>
     /// <param name="job">WAR in raid gear, or a class or job that was just unlocked and wears nothing but its weapon.</param>
-    public static MadeUpBags Create(GameFiles files, ItemKinds kinds, string job, BagLayout layout)
+    /// <param name="isFull">A saddlebag without a free slot, and no room for earrings in the armoury chest.</param>
+    public static MadeUpBags Create(GameFiles files, ItemKinds kinds, string job, BagLayout layout, bool isFull = false)
     {
         var stacks = new Dictionary<Spot, Stack>();
         var random = new Random(7);
@@ -148,6 +166,21 @@ public sealed class MadeUpBags(BagsNow start) : IBags
             }
         }
 
+        // What they wear for an old fight, after tidying up: the weapon in the saddlebag, and one piece forgotten in the bags.
+        var old = "Ultimate Ukonvasara|Edenmorn Mask of Fending|Edenmorn Coat of Fending|Edenmorn Armguards of Fending".Split('|').Select(Find).ToArray();
+        if (isRaider)
+        {
+            stacks.Remove(stacks.Single(stack => stack.Value.Kind == old[0]).Key);
+            Put(Place.Saddlebag, old[0], 1);
+            Put(Place.Saddlebag, old[1], 1);
+            Put(Place.Body, old[2], 1);
+            Put(Place.SoulCrystals, Find("Soul of the Gunbreaker"), 1);
+            Put(Place.SoulCrystals, Find("Soul of the Dark Knight"), 1);
+        }
+
+        foreach (var kind in Enumerable.Range(4000, isFull ? 12000 : 0).Select(id => kinds.Find((uint)id)).OfType<ItemKind>().Where(kind => kind.Armoury == Place.Ears && kind.ItemLevel > 100).Take(34))
+            Put(Place.Ears, kind, 1);
+
         (string Name, int Quantity, bool IsHighQuality)[] carried =
         [
             ("Grade 2 Gemdraught of Strength", 23, true), ("Grade 2 Gemdraught of Dexterity", 4, true), ("Grade 1 Gemdraught of Strength", 61, true), ("Mate Cookie", 12, true), ("Alpaca Stew", 38, true),
@@ -172,8 +205,11 @@ public sealed class MadeUpBags(BagsNow start) : IBags
                 stacks[new Spot(Place.Bags, slots[taken++])] = new Stack(kind, isHighQuality, Math.Min(quantity, kind.StackSize));
         }
 
+        if (isRaider)
+            stacks[new Spot(Place.Bags, slots[taken++])] = new Stack(old[3], false, 1, IsBound: true);
+
         // Fills up to 128 of 140 with materials.
-        foreach (var kind in Enumerable.Range(5100, 400).Select(id => kinds.Find((uint)id)).OfType<ItemKind>().Where(kind => kind.StackSize > 1))
+        foreach (var kind in Enumerable.Range(5100, isFull ? 0 : 400).Select(id => kinds.Find((uint)id)).OfType<ItemKind>().Where(kind => kind.StackSize > 1))
         {
             if (taken >= 128)
                 break;
@@ -184,7 +220,7 @@ public sealed class MadeUpBags(BagsNow start) : IBags
             Put(Place.Saddlebag, Find(name), random.Next(10, 400));
 
         // A raider's saddlebag is nearly full.
-        foreach (var kind in Enumerable.Range(4500, isRaider ? 600 : 0).Select(id => kinds.Find((uint)id)).OfType<ItemKind>().Where(kind => kind.StackSize > 1).Take(52))
+        foreach (var kind in Enumerable.Range(4500, isRaider ? 600 : 0).Select(id => kinds.Find((uint)id)).OfType<ItemKind>().Where(kind => kind.StackSize > 1).Take(isFull ? 63 : 50))
             Put(Place.Saddlebag, kind, random.Next(1, 90));
 
         return new(new BagsNow
@@ -198,15 +234,17 @@ public sealed class MadeUpBags(BagsNow start) : IBags
                 .Concat([new(Place.Bags, BagsNow.PageSize * 4), new(Place.Saddlebag, BagsNow.PageSize * 2), new(Place.Worn, 14)]).ToDictionary(),
             Sets =
             [
-                .. isRaider ? new[] { new GearSet("Warrior", [.. stacks.Where(stack => stack.Key.Place == Place.Worn).Select(stack => (stack.Value.Kind.Id, false)), (Find("Neo Kingdom Hood of Fending").Id, false)]) } : [],
-                new GearSet("Paladin", [.. paladin.Select(item => (item.Id, false))]),
-                .. isRaider ? new[] { new GearSet("TEA GNB", [(Find("Ultimate Anarchy").Id, false)]), new GearSet("UWU PLD", [(Find("Mandervillous Falchion").Id, false)]), new GearSet("Dark", [(Find("Palazzo Diamond Greatsword").Id, false)]) } : [],
-                new GearSet("Old ninja", [.. ninja.Select(item => (item.Id, false))]),
+                .. new (string Name, string Job, IEnumerable<ItemKind> Items)[]
+                {
+                    ("Warrior", "WAR", [.. stacks.Where(stack => stack.Key.Place == Place.Worn).Select(stack => stack.Value.Kind)]),
+                    ("Paladin", "PLD", paladin), ("TEA WAR", "WAR", [.. old, .. stacks.Where(stack => stack.Key is { Place: Place.Worn, Index: > 4 }).Select(stack => stack.Value.Kind)]), ("TEA GNB", "GNB", [Find("Ultimate Anarchy"), .. stacks.Where(stack => stack.Key is { Place: Place.Worn, Index: > 0 and < 13 }).Select(stack => stack.Value.Kind), Find("Soul of the Gunbreaker")]), ("UWU PLD", "PLD", [Find("Mandervillous Falchion")]),
+                    ("Dark", "DRK", [Find("Palazzo Diamond Greatsword")]), ("Old ninja", "NIN", ninja),
+                }.Where(set => isRaider || set.Job is "PLD" or "NIN" && set.Name != "UWU PLD").Select((set, index) => new GearSet(set.Name, [.. set.Items.Select(item => (item.Id, false))], kinds.FindJob(set.Job)!.Id, index)),
             ],
             Wearer = new Wearer(kinds.FindJob(job)!, isRaider ? 100 : 30, LevelOf: id => kinds.FindJob(id) is not { } one ? 0 : !isRaider ? 30 : one.Short switch
             {
                 "GLA" or "PLD" or "MRD" or "WAR" or "DRK" or "GNB" or "CRP" => 100, "ROG" or "NIN" => 63, "VPR" => 82, "MIN" => 71, _ => 0,
-            }, FindJob: kinds.FindJob),
+            }, FindJob: kinds.FindJob, NameOf: id => kinds.Find(id)?.Name),
             Layout = layout,
             KeyItems = [new Stack(new ItemKind { Id = 2_000_001, Name = "Moon Harbor Pass", Category = "Key item" }, false, 1)],
         }) { Kinds = kinds };

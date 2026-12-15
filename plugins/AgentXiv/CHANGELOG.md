@@ -37,7 +37,8 @@
 - Ask it to organize your inventory in your own words, such as "put the raid stuff in the corner". It only moves things. A card shows your bags before and after, and one button puts everything back.
 - Ask it to make room in your armoury chest, or to store the weapons you don't need. Tell it which ultimates you do, and it keeps what those and your other jobs need. A card shows what would go, what has no room and what it isn't sure about. Point at an item to see why, press it to change your mind, and nothing moves until you press the button. It remembers what you say about your items.
 - Items in an answer have their icon from the game. Point at one to see its item level and who wears it.
-- Started a new job? Ask it to put on the best gear you have.
+- The game won't let you change jobs because your armoury chest is full? Ask it to make room. It finds the part that's full, and when your saddlebag is full too, it brings materials and the like from there to your bags.
+- Say "It's time for TEA, equip my best gear" or "I just unlocked Ninja, put on the best I have". It uses your own gear set for that fight, or else the published one, gets the pieces from your bags and saddlebag, and tells you what's missing. One button puts back what you wore. It asks before you wear anything that could still be sold.
 - It no longer talks to people in the game or presses Yes for you. It still targets, emotes and changes your gear set when you ask, but never targets in a fight, or changes gear in a fight or a duty. Emotes don't write a line in the chat, and a gear set with a missing piece stays off.
 - For a duty without a guide, the AI can write one from pages on the web. It says what it found on one page only.
 - Your email address is blurred everywhere in the app. Press it to see it.
