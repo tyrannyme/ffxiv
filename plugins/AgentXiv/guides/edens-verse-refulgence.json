@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,6 +52,7 @@
             "see": "Shiva begins casting Redress while in ice form",
             "detail": "Looking at the ice-to-holy change stuns you. Later Redresses can also leave Thin Ice, so set up your next movement before sliding begins.",
             "cues": ["sequence"],
+            "castActionIds": [20303, 20302],
             "castBar": {
               "abilityName": "Redress",
               "sourceIds": ["cgwiki", "prima", "game-data"]
@@ -60,22 +62,131 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "game-data"]
+            },
+            "glance": {
+              "see": "Shiva starts to change her clothes.",
+              "do": "Look away from her.",
+              "say": "If you look at her when the change is done, you are stunned. Her next hit comes soon after.",
+              "cases": [
+                {
+                  "casts": [20303],
+                  "see": "Shiva changes out of her ice clothes.",
+                  "do": "Look away from her.",
+                  "say": "Stay turned away for a few seconds after the cast. If you look at her when the change is done, you are stunned."
+                },
+                {
+                  "casts": [20302],
+                  "see": "Shiva changes back into her ice clothes.",
+                  "do": "Get ready to slide.",
+                  "say": "The floor turns to ice. Every step sends you far in one direction, and there is no fence at the edge."
+                }
+              ]
+            }
+          },
+          {
+            "id": "kicks-and-dances",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Axe Kick / Scythe Kick",
+            "command": "Axe: leave her. Scythe: get under her.",
+            "see": "Shiva winds up for a kick in her holy clothes",
+            "detail": "Axe Kick hits a huge circle around her, Scythe Kick everything except a small spot under her. Spiteful Dance is Axe and then Scythe, Embittered Dance is Scythe and then Axe.",
+            "cues": ["donut", "sequence"],
+            "castActionIds": [19938, 19939, 19940, 19941],
+            "castBar": {
+              "abilityName": "Axe Kick",
+              "alternateAbilityNames": ["Scythe Kick", "Spiteful Dance", "Embittered Dance"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Shiva winds up for a kick.",
+              "do": "Read the name, then go out or in.",
+              "say": "Axe Kick hits a huge circle around her, so run to the edge. Scythe Kick hits all but the spot under her.",
+              "cases": [
+                {
+                  "casts": [19938],
+                  "see": "Shiva casts Axe Kick.",
+                  "do": "Run out to the edge.",
+                  "say": "It hits a huge circle around her, so start right away. The floor has no fence, so stop in time."
+                },
+                {
+                  "casts": [19939],
+                  "see": "Shiva casts Scythe Kick.",
+                  "do": "Get under her.",
+                  "say": "It hits everything except the small spot right under her."
+                },
+                {
+                  "casts": [19940],
+                  "see": "Shiva casts Spiteful Dance.",
+                  "do": "Out to the edge, then under her.",
+                  "say": "First a huge circle around her, and about four seconds later everything except the spot under her."
+                },
+                {
+                  "casts": [19941],
+                  "see": "Shiva casts Embittered Dance.",
+                  "do": "Get under her, then out to the edge.",
+                  "say": "First everything except the spot under her, and about four seconds later a huge circle around her."
+                }
+              ]
             }
           },
           {
             "id": "frost-thin-ice",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Biting Frost / Driving Frost",
+            "mechanicName": "Biting Frost / Driving Frost / Twin Stillness / Twin Silence",
             "command": "Slide behind Biting; slide to the front or sides for Driving.",
             "see": "Thin Ice is active and Shiva uses Biting Frost or Driving Frost",
-            "detail": "Biting Frost covers Shiva's front and flanks; Driving Frost hits behind her. Do not slide over the unrailed edge.",
+            "detail": "Biting Frost covers Shiva's front and flanks; Driving Frost hits behind her. Do not slide over the unrailed edge. Twin Stillness cuts front and sides first and the back two seconds later; Twin Silence is the other way round.",
             "cues": ["cleave", "sequence"],
+            "castActionIds": [19931, 19932, 19933, 19934],
+            "castBar": {
+              "abilityName": "Biting Frost",
+              "alternateAbilityNames": ["Driving Frost", "Twin Stillness", "Twin Silence"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "twinfinite", "game-data"]
+            },
+            "glance": {
+              "see": "Shiva swings her ice swords.",
+              "do": "Read the name, then go to the safe side.",
+              "say": "Biting Frost leaves only her back safe. Driving Frost hits only her back. On ice one step sends you far, so aim away from the edge.",
+              "cases": [
+                {
+                  "casts": [19931],
+                  "see": "Shiva casts Biting Frost.",
+                  "do": "Get behind her.",
+                  "say": "She cuts her front and both sides. If the floor is ice, one step sends you far, so aim it before you move and stay off the edge."
+                },
+                {
+                  "casts": [19932],
+                  "see": "Shiva casts Driving Frost.",
+                  "do": "Go to her front or her sides.",
+                  "say": "She hits only what is behind her. If the floor is ice and you are safe already, stand still. One step sends you far."
+                },
+                {
+                  "casts": [19933],
+                  "see": "Shiva casts Twin Stillness.",
+                  "do": "Start behind her, then slide in front.",
+                  "say": "First she cuts her front and both sides, and two seconds later her back. On ice one step sends you far, so aim it past her."
+                },
+                {
+                  "casts": [19934],
+                  "see": "Shiva casts Twin Silence.",
+                  "do": "Start in front, then slide behind her.",
+                  "say": "First she cuts her back, and two seconds later her front and both sides. On ice one step sends you far, so aim it past her."
+                }
+              ]
             }
           },
           {
@@ -87,11 +198,56 @@
             "see": "Four ice circles appear with proximity and personal AoE markers",
             "detail": "The ice-circle pattern leaves central room for the personal AoEs. Keep the proximity blasts at the edge and avoid overlapping either marker type.",
             "cues": ["proximity", "spread"],
+            "castActionIds": [19978, 19977],
+            "castBar": {
+              "abilityName": "Icicle Impact",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima"]
+            },
+            "glance": {
+              "see": "Big ice circles fall, and people get marks.",
+              "do": "Take your mark away from the others.",
+              "say": "Four big marks go out to the edge. The four small circles spread in the middle. If small puddles follow you later, keep walking.",
+              "cases": [
+                {
+                  "casts": [19977],
+                  "see": "Small puddles follow some players.",
+                  "do": "Keep walking, away from the others.",
+                  "say": "Three of them come one after the other, always where you just stood. Watch the big ice circles on your way."
+                }
+              ]
+            }
+          },
+          {
+            "id": "heavenly-strike-push",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Heavenly Strike",
+            "command": "Stand right at Shiva before the push.",
+            "see": "Shiva casts Heavenly Strike",
+            "detail": "It pushes everyone away from her by more than half the way to the edge, and the floor has no fence. From right beside her you stay on it.",
+            "cues": ["knockback"],
+            "castActionIds": [19928],
+            "castBar": {
+              "abilityName": "Heavenly Strike",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Shiva casts Heavenly Strike.",
+              "do": "Stand right next to her.",
+              "say": "It pushes you far away from her, and there is no fence. Start close, or you fall off the edge and die."
             }
           },
           {
@@ -103,11 +259,47 @@
             "see": "Mirrors appear around the arena before Shiva repeats a form attack",
             "detail": "Mirrors replay the next Frost or Kick attack after Shiva. Keep their positions in view and use the same attack's safe space a second time.",
             "cues": ["sequence"],
+            "castActionIds": [19924, 19966, 19967, 19968, 19969],
+            "castBar": {
+              "abilityName": "Mirror, Mirror",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "twinfinite", "game-data"]
+            },
+            "glance": {
+              "see": "Mirrors appear at the edge.",
+              "do": "Dodge her hit, then that of the mirrors.",
+              "say": "The mirrors copy her next attack about five seconds after she does it. So you move twice.",
+              "cases": [
+                {
+                  "casts": [19966],
+                  "see": "The mirrors copy Biting Frost.",
+                  "do": "Run far away from the mirrors.",
+                  "say": "Each of them cuts almost all around itself. The edge on the other side is out of reach."
+                },
+                {
+                  "casts": [19967],
+                  "see": "The mirrors copy Driving Frost.",
+                  "do": "Go to the edge between the mirrors.",
+                  "say": "Two wide cones cover nearly the whole floor. Only the piece between the two mirrors stays safe."
+                },
+                {
+                  "casts": [19968],
+                  "see": "The mirrors copy Axe Kick.",
+                  "do": "Run to the middle.",
+                  "say": "A big circle goes off around every mirror at the edge, and only the middle is out of reach."
+                },
+                {
+                  "casts": [19969],
+                  "see": "The mirrors copy Scythe Kick.",
+                  "do": "Stand right at one mirror.",
+                  "say": "Each mirror hits a wide ring around itself. Only right at its foot is safe."
+                }
+              ]
             }
           },
           {
@@ -119,6 +311,11 @@
             "see": "The party splits onto small platforms with adds heading for the crystal",
             "detail": "Stop every add from reaching the center. When an add tethers to the crystal, a player must take the tether; a full Flood of Light gauge wipes the raid.",
             "cues": ["adds"],
+            "castActionIds": [20424],
+            "castBar": {
+              "abilityName": "Rush",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "roleNotes": {
               "healer": "Expect continuing unavoidable damage while handling the add waves."
             },
@@ -127,6 +324,86 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "twinfinite"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You are on a small platform with a crystal.",
+              "do": "Kill the adds before the crystal.",
+              "say": "Every add that gets through fills the Flood of Light bar, and a full bar kills everyone. If an add gets a thread to the crystal, stand in between.",
+              "cases": [
+                {
+                  "casts": [20424],
+                  "see": "An add has a thread to the crystal.",
+                  "do": "Step into the thread and take it.",
+                  "say": "It hits you instead of the crystal. If the crystal takes it, the Flood of Light bar fills, and a full bar kills everyone."
+                }
+              ]
+            }
+          },
+          {
+            "id": "holy-middle-or-edge",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Holy",
+            "command": "One ball: edge. A ring of balls: middle.",
+            "see": "Shiva raises a big ball or a ring of them above her head",
+            "detail": "With one ball the blast lands in the middle, with several they land all around the edge. The farther you are from it, the less it hurts.",
+            "cues": ["proximity"],
+            "castActionIds": [19948, 19949],
+            "castBar": {
+              "abilityName": "Holy",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Balls of light float above Shiva.",
+              "do": "One ball: edge. More balls: middle.",
+              "say": "The blast hurts less the farther away you are.",
+              "cases": [
+                {
+                  "casts": [19948],
+                  "see": "One ball of light floats above Shiva.",
+                  "do": "Go out to the edge.",
+                  "say": "It lands in the middle, and it hurts less the farther away you are. The floor has no fence, so stop in time."
+                },
+                {
+                  "casts": [19949],
+                  "see": "Several balls of light float above Shiva.",
+                  "do": "Go to the middle.",
+                  "say": "They land all around the edge, and they hurt less the farther away you are."
+                }
+              ]
+            }
+          },
+          {
+            "id": "path-of-light-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "The Path of Light",
+            "command": "No mark: stand in a tower. Mark: stay out.",
+            "see": "Towers appear around the middle, and two players get an orange mark",
+            "detail": "There are three rounds: four towers for one player each, two towers for two each, one tower for four. Each marked player is hit by a wide cone from Shiva, so the two of them stand apart and away from the towers.",
+            "cues": ["sequence", "spread"],
+            "castActionIds": [19944, 19929],
+            "castBar": {
+              "abilityName": "the Path of Light",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Towers appear, and two players get an orange mark.",
+              "do": "No mark? Stand in a tower.",
+              "say": "First one player each, then two, then all four in the last one. With a mark you get a wide cone from her, so stay away from towers and people."
             }
           },
           {
@@ -138,11 +415,22 @@
             "see": "Ryne is frozen and Endless Ice Age begins charging",
             "detail": "This final DPS check ends the raid if the ice containing Ryne survives the cast.",
             "cues": ["adds"],
+            "castActionIds": [19991],
+            "castBar": {
+              "abilityName": "Endless Ice Age",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "prima", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Ryne is frozen in a big block of ice.",
+              "do": "Break the ice with all you have.",
+              "say": "If it still stands at the end of the cast, everyone dies."
             }
           }
         ]
@@ -152,9 +440,10 @@
       {
         "id": "cgwiki",
         "title": "Eden's Verse: Refulgence",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Verse%3A_Refulgence",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Verse:_Refulgence?oldid=1436170",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1436170"
       },
       {
         "id": "prima",
@@ -180,6 +469,24 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Eden's Verse: Refulgence",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Raid/E08Shiva.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Eden's Verse: Refulgence",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/raid/e8n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -50,12 +51,70 @@
             "see": "Venery is shielded as four Forgiven Shames appear and the Authority meter rises",
             "detail": "Only the Shame tethered to Venery is the current priority. Kill each tethered add before it is consumed, then kill Venery; a full Immaculate Authority meter wipes the party.",
             "cues": ["adds", "raidwide"],
-            "castActionIds": [16065],
+            "castActionIds": [16065, 18065],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Innocence leaves, and one big add has a shield.",
+              "do": "Kill the add with the thread.",
+              "say": "The big one eats it otherwise, and everyone gets weaker. When all four are dead, kill the big one before the bar is full, or the party dies."
+            }
+          },
+          {
+            "id": "soul-and-body-wave",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Soul and Body",
+            "command": "Stand in a gap of the wave, or turn with it.",
+            "see": "A wavy line crosses the floor and starts to turn",
+            "detail": "The wave keeps turning around the middle and hits again and again, without a mark for the later hits. Stand in one of its two gaps, or walk ahead of it.",
+            "cues": ["sequence"],
+            "castActionIds": [16049, 16050],
+            "castBar": {
+              "abilityName": "Soul and Body",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A wavy line crosses the floor.",
+              "do": "Walk ahead of the wave as it turns.",
+              "say": "It turns around the middle and hits again and again. You can also stand still in one of the two gaps in it."
+            }
+          },
+          {
+            "id": "rightful-reprobation-swords",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Rightful Reprobation",
+            "command": "Stand between two lines and stay there.",
+            "see": "Innocence sends swords out in lines from the middle",
+            "detail": "The swords wait at the edge and fly back along the same lines about nine seconds later. The floor shows that only for a moment, so remember the lines. A hit by either part makes the next one hurt more.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [16053, 16056, 16075],
+            "castBar": {
+              "abilityName": "Rightful Reprobation",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Swords fly out from the middle in eight lines.",
+              "do": "Stand between two lines and stay there.",
+              "say": "They wait at the edge, then fly back the same way, with almost no warning. If you get a big circle, take it away from the others."
             }
           },
           {
@@ -77,6 +136,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "Light balls fall, and the boss opens his eyes.",
+              "do": "Stand in a circle, back to the boss.",
+              "say": "Every circle needs somebody in it, or the whole party gets hit. If you look at him, you lose control and attack your friends."
             }
           },
           {
@@ -98,6 +162,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "Cones grow out from Innocence in the middle.",
+              "do": "Stand in a gap between the cones.",
+              "say": "They hit close first, then farther out. The next cones cover your gap, so step over to where it just hit. That happens three times."
             }
           },
           {
@@ -108,7 +177,7 @@
             "command": "Line up through the marked player and stack",
             "see": "A line-stack marker appears on one party member",
             "cues": ["line-stack"],
-            "castActionIds": [16070],
+            "castActionIds": [16070, 16190],
             "castBar": {
               "abilityName": "Light Pillar",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
@@ -118,6 +187,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "A line points from Innocence to one player.",
+              "do": "Stand in the line with everyone.",
+              "say": "The hit is shared by all who stand in it. If swords still float at the edge, let them fly back first, and then get in the line."
             }
           },
           {
@@ -139,6 +213,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data"]
+            },
+            "glance": {
+              "see": "Innocence goes to the edge and aims across the floor.",
+              "do": "Go to the edge, far from his line.",
+              "say": "He charges through to the other side. The closer you are to his path, the more it hurts."
             }
           }
         ]
@@ -148,10 +227,10 @@
       {
         "id": "cgwiki",
         "title": "The Crown of the Immaculate",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Crown_of_the_Immaculate",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Crown_of_the_Immaculate?oldid=1439258",
         "kind": "wiki",
         "revision": "oldid 1439258",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -159,7 +238,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-crown-of-the-immaculate",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -168,6 +247,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Crown of the Immaculate",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Trial/T02Innocence.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Crown of the Immaculate",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/innocence.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

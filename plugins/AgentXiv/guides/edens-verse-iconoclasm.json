@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,11 +52,31 @@
             "see": "Your Astral or Umbral effect and white or purple birds",
             "detail": "These lanes must be taken, not dodged. The opposite-colour hit swaps your effect, so read the new colour before the next wave. The wrong colour is usually fatal.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [19515, 19500, 19517, 19521, 19490, 19491],
+            "castBar": {
+              "abilityName": "Words of Night",
+              "alternateAbilityNames": ["Unjoined Aspect", "Dark's Course"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "prima", "twinfinite"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You turn light or dark, and light and dark birds form.",
+              "do": "Get hit by the other colour.",
+              "say": "Are you light? Stand where the dark birds fly, and the other way round. Every hit turns you over, so look again each time. Your own colour can kill you.",
+              "cases": [
+                {
+                  "casts": [19521],
+                  "see": "Light and dark birds fly into the portals.",
+                  "do": "Take the other colour every time.",
+                  "say": "The birds come back out at the side, from the portal of the same colour as the one they went into. After each hit you need the opposite of before."
+                }
+              ]
             }
           },
           {
@@ -67,11 +88,21 @@
             "see": "Two bird clouds form, then two more in the remaining lanes",
             "detail": "Birds sweep their lanes in spawn order. Avoid the first pair, then use the lane they just cleared before the later pair crosses it.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [19499],
+            "castBar": {
+              "abilityName": "Words of Motion",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "prima", "digital-trends", "twinfinite"]
+            },
+            "glance": {
+              "see": "Two clouds of birds form, then two more.",
+              "do": "Start in front of the later birds.",
+              "say": "The first two clouds fly first. Step into one of their lanes as soon as they are through, because then the other two fly."
             }
           },
           {
@@ -83,11 +114,17 @@
             "see": "A bird lane crosses a red or blue portal",
             "detail": "A bird reappears from the matching-colour portal after its first pass. Keep the original lane order in mind: the portal exit is a later attack, not a new safe lane.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [20067],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "prima", "digital-trends"]
+            },
+            "glance": {
+              "see": "Birds are about to fly into a red or blue portal.",
+              "do": "Remember which colour goes in first.",
+              "say": "They come back out at the side, from the portal of the same colour and in the same order. Wait in front of the second colour, then step over."
             }
           },
           {
@@ -99,7 +136,7 @@
             "see": "A linked voidgate pair appears around you",
             "detail": "When the timer resolves, you teleport to the linked marker. Set its destination clear of the edge, bird lanes, and any imminent AoE; this later combines with meteor towers.",
             "cues": ["sequence"],
-            "castActionIds": [19513],
+            "castActionIds": [19513, 20094, 19532],
             "castBar": {
               "abilityName": "Away with Thee",
               "sourceIds": ["digital-trends", "game-data"]
@@ -109,6 +146,46 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "prima", "digital-trends", "twinfinite", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A second circle appears a bit away from you.",
+              "do": "Turn until that circle is on safe floor.",
+              "say": "You get moved there, and over the edge you fall to your death. If two round towers are on the floor, let it land in one of them.",
+              "cases": [
+                {
+                  "casts": [20094, 19532],
+                  "see": "You get a second circle while the two adds are up.",
+                  "do": "Let it land right on one of the adds.",
+                  "say": "Both adds hit a wide ring around themselves after the jump. Only close to them is safe. Over the edge you fall to your death."
+                }
+              ]
+            }
+          },
+          {
+            "id": "silver-sledge-two-stacks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Silver Sledge",
+            "command": "Two groups, one on each marked player.",
+            "see": "Two players get a stack marker",
+            "detail": "Each marked player needs others to share the hit. Keep the two circles apart, because somebody who stands in both takes both.",
+            "cues": ["stack"],
+            "castActionIds": [19540],
+            "castBar": {
+              "abilityName": "Silver Sledge",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Two players get a stack marker.",
+              "do": "Make two groups, four on each.",
+              "say": "The hit is shared. Keep the two groups apart, because both hits on one player can kill."
             }
           },
           {
@@ -120,14 +197,57 @@
             "see": "Two Idolatry adds appear after the Idol disperses",
             "detail": "Keep handling the forced teleport and add AoEs, but prioritize finishing both adds. Their Explosion is a raid wipe if the burn phase lasts too long.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [19531],
+            "castBar": {
+              "abilityName": "Explosion",
+              "sourceIds": ["bossmod"]
+            },
             "roleNotes": {
-              "tank": "Pick up one Idolatry each and keep it off the party."
+              "tank": "Pick up one Idolatry each."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "prima", "digital-trends"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The boss is gone and two bird adds appear.",
+              "do": "Kill both adds.",
+              "say": "If one is still alive when its Explosion goes off, everyone dies.",
+              "roles": {
+                "tank": {
+                  "do": "Take one add each.",
+                  "say": "Both have to die before Explosion goes off, or the whole party does."
+                }
+              }
+            }
+          },
+          {
+            "id": "silver-shot-and-circles",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Silver Shot",
+            "command": "Spread out, away from both adds.",
+            "see": "Everyone gets a circle while the two adds are up",
+            "detail": "The circles on the players go off first. The big circles around both adds go off about a second later, so spread where neither add reaches you.",
+            "cues": ["spread"],
+            "castActionIds": [20092, 19602, 20093, 19533],
+            "castBar": {
+              "abilityName": "Silver Shot",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "see": "Everyone gets a circle while the two adds are up.",
+              "do": "Spread out, away from the adds.",
+              "say": "Right after your circles, a big one goes off around each add. Under all the circles on the floor it is hard to see."
             }
           },
           {
@@ -144,6 +264,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-wiki", "prima", "digital-trends", "twinfinite"]
+            },
+            "glance": {
+              "see": "Two round towers appear, with meteors above them.",
+              "do": "Let your jump land in a tower.",
+              "say": "Each tower needs at least one person. If one stays empty, everyone gets hit, and that usually kills. Split up between the two."
             }
           }
         ]
@@ -153,9 +278,10 @@
       {
         "id": "console-wiki",
         "title": "Eden's Verse: Iconoclasm",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Verse%3A_Iconoclasm",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Verse:_Iconoclasm?oldid=1436168",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1436168"
       },
       {
         "id": "prima",
@@ -192,6 +318,24 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Eden's Verse: Iconoclasm",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Raid/E07TheIdolOfDarkness.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Eden's Verse: Iconoclasm",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/raid/e7n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

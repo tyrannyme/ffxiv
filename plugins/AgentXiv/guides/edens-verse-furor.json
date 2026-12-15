@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,11 +52,21 @@
             "see": "Two players receive blue circular stack markers",
             "detail": "Each marked player needs at least one unmarked partner. Do not combine the two markers; move out of the follow-up ground AoEs after the stacks resolve.",
             "cues": ["stack"],
+            "castActionIds": [19417],
+            "castBar": {
+              "abilityName": "Air Bump",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern", "prima-games"]
+            },
+            "glance": {
+              "see": "Two players get a blue circle.",
+              "do": "Pair up with one marked player.",
+              "say": "Alone, you get thrown up and can’t act. Keep the pairs apart. After the hit a new circle appears under you, and it can kill you, so walk out at once."
             }
           },
           {
@@ -67,11 +78,48 @@
             "see": "A large blue circle appears at the arena center",
             "detail": "The circle knocks everyone away. Starting close keeps the push from sending you into the lethal outer edge; knockback immunity also works.",
             "cues": ["knockback"],
+            "castActionIds": [19419, 19420],
+            "castBar": {
+              "abilityName": "Downburst",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern", "twinfinite"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A big blue circle appears in the middle.",
+              "do": "Stand close, just outside the circle.",
+              "say": "It pushes you outward, and the edge of the floor kills. From close to the circle you stop well before it."
+            }
+          },
+          {
+            "id": "storm-of-fury-tethers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Storm of Fury",
+            "command": "Leave the boss, and take the tethers apart.",
+            "see": "Two players are tethered to the boss while it gathers wind",
+            "detail": "A big circle goes off under the boss, and a cone goes through each tethered player. The two tethered players go to different sides, and nobody else stands with them.",
+            "cues": ["spread"],
+            "castActionIds": [19424, 19430],
+            "castBar": {
+              "abilityName": "Storm of Fury",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Two players get a windy thread to the boss.",
+              "do": "Get away from the boss.",
+              "say": "It bursts around the boss and blows a cone at both players with a thread. With a thread, go where nobody is. Without one, stay away from those two."
             }
           },
           {
@@ -83,11 +131,81 @@
             "see": "A red line crosses the arena and leaves a purple divide",
             "detail": "The persistent divide is lethal to cross. Solve the following orb and knockback mechanics on the half where you started.",
             "cues": ["lane"],
+            "castActionIds": [19413],
+            "castBar": {
+              "abilityName": "Vacuum Slice",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern", "prima-games"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Garuda cuts a line through the middle of the floor.",
+              "do": "Pick a side and stay there.",
+              "say": "The purple line stays for a while and kills anyone who touches it. Everything that comes next happens on your half."
+            }
+          },
+          {
+            "id": "occluded-front-pull",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Occluded Front",
+            "command": "Stand in the gap between the orbs, near the edge.",
+            "see": "Wind orbs appear on both halves while the purple line is up",
+            "detail": "You and the orbs are pulled a few steps toward the purple line, and the orbs explode right after. Start far from the line, then go back out to the edge.",
+            "cues": ["sequence"],
+            "castActionIds": [19410, 19414],
+            "castBar": {
+              "abilityName": "Occluded Front",
+              "followupAbilityNames": ["Irresistible Pull"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Wind orbs appear on both sides of the purple line.",
+              "do": "Stand in the gap, near the edge.",
+              "say": "You and the orbs get pulled a few steps toward the line that kills, and then the orbs burst. After the pull, go back out to the edge."
+            }
+          },
+          {
+            "id": "hands-of-flame-swap",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hands of Flame",
+            "command": "The other tank takes the boss after the punch.",
+            "see": "The tank is tethered to the boss, which winds up a punch",
+            "detail": "The boss charges along the tether and leaves Lightheaded on the tank. Further blows then do more harm to that tank, so the other one takes over. Everyone else stays out of the line.",
+            "cues": ["tankbuster"],
+            "castActionIds": [19710],
+            "castBar": {
+              "abilityName": "Hands of Flame",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "The tank gets a thread to the boss.",
+              "do": "Stay out of the line to the tank.",
+              "say": "The boss charges along the thread and punches the tank.",
+              "roles": {
+                "tank": {
+                  "do": "Swap tanks after the punch.",
+                  "say": "It leaves you dizzy, and another punch can stun you for long. The tank without the thread takes the boss."
+                }
+              }
             }
           },
           {
@@ -99,11 +217,21 @@
             "see": "One player receives three red tethers",
             "detail": "Holding more than one tether is likely fatal. Spread the holders after trading so the subsequent attacks do not overlap the group.",
             "cues": ["spread"],
+            "castActionIds": [19711],
+            "castBar": {
+              "abilityName": "Hands of Hell",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern", "twinfinite"]
+            },
+            "glance": {
+              "see": "One player gets three red threads.",
+              "do": "Take a thread, one for each player.",
+              "say": "Two threads on one player can kill. With a thread, go away from the others, because he charges right through to you. If blue circles are up, pair up first."
             }
           },
           {
@@ -113,13 +241,23 @@
             "mechanicName": "Hot Foot",
             "command": "Move to Ifrit's orb side before the kick.",
             "see": "Ifrit teleports to one of the flaming edge orbs",
-            "detail": "His position is the safe area when the other orbs explode. In the combined phase, re-check the safe spot after he moves an orb.",
+            "detail": "His position is the safe area when the other orbs explode. In the combined phase he moves one of the wind orbs instead, so re-check the safe spot on your own half and never cross the purple line to reach him.",
             "cues": ["sequence"],
+            "castActionIds": [19439],
+            "castBar": {
+              "abilityName": "Hot Foot",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern", "twinfinite"]
+            },
+            "glance": {
+              "see": "Ifrit jumps to one of the orbs at the edge.",
+              "do": "Go to Ifrit, but never over the line.",
+              "say": "He kicks that orb away, so its place is safe when the others burst. If the purple line is between you, stay on your half and find the gap there."
             }
           },
           {
@@ -141,6 +279,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "eorzean-tavern", "twinfinite", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The boss starts a very long cast in the middle.",
+              "do": "Dodge the fire, then get behind him.",
+              "say": "At the end he hits everything except a small piece behind his back. Keep dodging the fire circles until then."
             }
           }
         ]
@@ -150,9 +294,10 @@
       {
         "id": "console-games-wiki",
         "title": "Eden's Verse: Furor",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Verse%3A_Furor",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Verse:_Furor?oldid=1436166",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1436166"
       },
       {
         "id": "eorzean-tavern",
@@ -169,7 +314,7 @@
         "kind": "article",
         "author": "Tim McDonald",
         "revision": "2020-02-27",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "twinfinite",
@@ -188,6 +333,24 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Eden's Verse: Furor",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Raid/E06Garuda.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Eden's Verse: Furor",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/raid/e6n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

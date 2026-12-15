@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -87,6 +88,78 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "prima", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Cracks run across the floor, and the next cast starts.",
+              "do": "Read the name before you move.",
+              "say": "Liquefaction makes the floor sink, so stand on a crack. Undermine blows up the cracks, so stand between them.",
+              "cases": [
+                {
+                  "casts": [19094],
+                  "see": "The Weapon casts Liquefaction.",
+                  "do": "Stand on a crack.",
+                  "say": "The rest of the floor turns to quicksand. It pulls you down and kills you."
+                },
+                {
+                  "casts": [19095],
+                  "see": "The Weapon casts Undermine.",
+                  "do": "Get off the cracks.",
+                  "say": "All cracks blow up and hit very hard. Stand in the space between two of them."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ruby-ray-get-behind",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ruby Ray",
+            "command": "Get behind the Weapon.",
+            "see": "The Weapon turns to a random player, and red light gathers at its mouth",
+            "detail": "A beam as wide as the Weapon itself goes out of its front. There is no mark on the floor for it.",
+            "cues": ["lane"],
+            "castActionIds": [19142],
+            "castBar": {
+              "abilityName": "Ruby Ray",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Red light gathers at the mouth of the Weapon.",
+              "do": "Get behind it.",
+              "say": "It turns to a random player and fires a very wide beam. There is no mark on the floor, so watch where it looks."
+            }
+          },
+          {
+            "id": "high-powered-lasers-two-stacks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "High-powered Homing Lasers",
+            "command": "Two groups of four, one on each marked player.",
+            "see": "Two players get a stack marker",
+            "detail": "Each marker needs half of the party to share it. Keep the two groups apart.",
+            "cues": ["stack"],
+            "castActionIds": [19140, 19141],
+            "castBar": {
+              "abilityName": "High-powered Homing Lasers",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two players get a stack marker.",
+              "do": "Make two groups of four.",
+              "say": "Everyone in the circle shares the hit. Keep the two groups apart, so that nobody takes both."
             }
           },
           {
@@ -104,6 +177,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "twinfinite", "game-data"]
+            },
+            "glance": {
+              "see": "The Weapon flies to the edge, and arrows appear.",
+              "do": "Stand clear of the first arrows.",
+              "say": "It charges along the arrows in the order in which they appeared. After the first few charges, step over to where it has already been."
             }
           },
           {
@@ -115,11 +193,41 @@
             "see": "A huge donut forms around Ruby Weapon after the dashes",
             "detail": "Ruby Dynamics leaves only the hitbox safe. Once it resolves, Homing Laser marks everyone with large circles, so immediately fan out without overlapping another player.",
             "cues": ["donut", "spread"],
+            "castActionIds": [19138, 19104, 19139],
+            "castBar": {
+              "abilityName": "Ruby Dynamics",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "twinfinite"]
+            },
+            "glance": {
+              "see": "A huge ring forms around the Weapon.",
+              "do": "Get right under it, then spread out.",
+              "say": "Only the place right at the Weapon is safe. Right after that everyone gets a big circle, so run apart.",
+              "cases": [
+                {
+                  "casts": [19138],
+                  "see": "The Weapon casts Homing Lasers.",
+                  "do": "Stay close to the Weapon.",
+                  "say": "The circles on you come later. First it hits everything but the place right under it, and only then you run apart."
+                },
+                {
+                  "casts": [19104],
+                  "see": "A huge ring forms around the Weapon.",
+                  "do": "Get right under the Weapon.",
+                  "say": "Everything else gets hit. Be ready to run apart right after, because everyone gets a big circle."
+                },
+                {
+                  "casts": [19139],
+                  "see": "Everyone has a big circle.",
+                  "do": "Run apart.",
+                  "say": "All circles go off together, and whoever stands in two takes two hits."
+                }
+              ]
             }
           },
           {
@@ -129,9 +237,9 @@
             "mechanicName": "Negative Personae",
             "command": "Tanks take one Image each and separate them.",
             "see": "Two Raven's Images appear while Nael cannot be targeted",
-            "detail": "Kill the adds promptly to return to Nael. Damage dealers receive Meteor Stream circles during this phase: spread them while tanks mitigate the Images' repeated Raven's Claw hits.",
+            "detail": "Kill the adds promptly to return to Nael. Damage dealers receive Meteor Stream circles during this phase: spread them while tanks mitigate the Images' repeated Ruby Claw hits.",
             "cues": ["adds", "spread"],
-            "castActionIds": [19133],
+            "castActionIds": [19133, 20081],
             "roleNotes": {
               "tank": "Claim one Image each, keep them apart, and mitigate its five-hit tankbuster."
             },
@@ -140,6 +248,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "twinfinite", "game-data"]
+            },
+            "glance": {
+              "see": "Two Raven’s Images appear, and Nael can’t be hit.",
+              "do": "Kill both adds.",
+              "say": "Nael can be hit again when they are dead. Damage dealers get circles again and again, so keep them apart.",
+              "roles": {
+                "tank": {
+                  "do": "Take one add each and pull them apart.",
+                  "say": "Each of them hits its tank five times in a row. Use your protection for all five."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [20081],
+                  "see": "Damage dealers get blue circles.",
+                  "do": "Spread out.",
+                  "say": "The circles hurt a lot, and two on one player hurt twice. Come back together for the healing when they are gone."
+                }
+              ]
             }
           },
           {
@@ -147,16 +274,41 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Magitek Comet → Magitek Meteor",
-            "command": "Take comet impacts near center, then hide behind one.",
+            "command": "Stay far from all four marks, then hide behind a rock.",
             "see": "Four proximity markers surround Nael as a huge meteor descends",
-            "detail": "Move into Nael's hitbox to reduce the four comet impacts. Their fallen rocks block the following Magitek Meteor; get behind a rock before it lands or the party dies.",
+            "detail": "The four comets hurt less the farther away you are from all of them. Their fallen rocks block the following Magitek Meteor, which lands in the middle: get behind a rock before it lands or the party dies. The rocks burst about a second later, so run away from yours at once.",
             "cues": ["proximity", "sequence"],
-            "castActionIds": [19120, 19121],
+            "castActionIds": [19120, 19121, 20011, 19124],
+            "castBar": {
+              "abilityName": "Magitek Comet",
+              "alternateAbilityNames": ["Magitek Meteor"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "twinfinite", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four marks appear around Nael, and a meteor sinks.",
+              "do": "Away from the marks, then behind a rock.",
+              "say": "The big meteor lands in the middle and kills everyone without cover. About a second later your rock bursts, so run from it at once.",
+              "cases": [
+                {
+                  "casts": [19120, 20011],
+                  "see": "Four marks appear, and comets fall on them.",
+                  "do": "Get as far from all four as you can.",
+                  "say": "They leave rocks behind. Then hide behind one, seen from the middle, because the big meteor lands there and kills everyone without cover."
+                },
+                {
+                  "casts": [19124],
+                  "see": "The rocks are about to burst.",
+                  "do": "Run away from the rock.",
+                  "say": "Each rock goes off in a big circle about a second after the meteor lands."
+                }
+              ]
             }
           },
           {
@@ -174,6 +326,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "twinfinite", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four circles with arrows move across the floor.",
+              "do": "Stand in a circle when it stops.",
+              "say": "You catch the comet there. If one lands without a catcher, the party dies. Catchers can’t do anything, so all others break their comets fast.",
+              "roles": {
+                "tank": {
+                  "do": "Catch a comet when its circle stops.",
+                  "say": "You can take it best, because it keeps hurting whoever holds it. If nobody catches one of them, the party dies."
+                }
+              }
             }
           }
         ]
@@ -183,9 +347,10 @@
       {
         "id": "cgwiki",
         "title": "Cinder Drift",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Cinder_Drift",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Cinder_Drift?oldid=1516488",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1516488"
       },
       {
         "id": "gamepur",
@@ -194,7 +359,7 @@
         "kind": "article",
         "author": "Jen Diaz",
         "revision": "2020-02-28",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "twinfinite",
@@ -212,7 +377,7 @@
         "kind": "article",
         "author": "Tim McDonald",
         "revision": "2020-02-24",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -221,6 +386,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Cinder Drift",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Shadowbringers/Trial/T05RubyWeapon/T05RubyWeapon.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Cinder Drift",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/ruby_weapon.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "twinfinite-2",
+        "title": "twinfinite.net: Cinder Drift",
+        "url": "https://twinfinite.net/2020/02/ffxiv-ruby-weapon-cinder-drift-trial-guide/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

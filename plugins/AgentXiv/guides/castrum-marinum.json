@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -57,6 +58,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "hungrychad", "game-data"]
+            },
+            "glance": {
+              "see": "Wide cones in front and behind the boss start to turn.",
+              "do": "Step out, then go in and turn with them.",
+              "say": "A circle bursts in the middle, then rings run outward, and that twice. Stay close in after the circle. At the end the outer edge of the floor breaks off."
             }
           },
           {
@@ -68,12 +74,17 @@
             "see": "Three large mine circles appear; two mines gain + or − tethers",
             "detail": "Like signs push mines apart and unlike signs pull them together. Use their eventual positions, plus the untethered mine, to choose the unmarked safe area before the explosions.",
             "cues": ["sequence"],
-            "castActionIds": [21908, 21909],
+            "castActionIds": [23301, 23302],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "hungrychad", "game-data"]
+            },
+            "glance": {
+              "see": "Three mines appear, and two get a plus or a minus.",
+              "do": "Stay near the two mines with signs.",
+              "say": "Same signs push them apart, so the gap between them gets safe. Different signs pull them together, so stay out of the middle. The third mine stays put."
             }
           },
           {
@@ -85,12 +96,36 @@
             "see": "After Split and Sidescathe, a large blue circle marks the floor",
             "detail": "First take the unmarked half for Sidescathe. Then stand near the blue circle's edge so the push sends you across the arena, not over its lethal edge; knockback immunity also works.",
             "cues": ["knockback", "cleave"],
-            "castActionIds": [21818, 21819, 21823, 21824, 21825, 21826],
+            "castActionIds": [21818, 21819, 21823, 21824, 21825, 21826, 21820, 21821],
+            "castBar": {
+              "abilityName": "Emerald Crusher",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "hungrychad", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The Weapon splits, and its lower half is gone.",
+              "do": "Free half first, then the blue circle.",
+              "say": "One half of the floor gets hit. After that the lower half lands in a blue circle and throws everyone away from it.",
+              "cases": [
+                {
+                  "casts": [21823, 21824, 21825, 21826],
+                  "see": "One half of the floor is marked.",
+                  "do": "Go to the half without a mark.",
+                  "say": "When balls of light cross the floor at the same time, slip between them. A big push comes soon after."
+                },
+                {
+                  "casts": [21820, 21821],
+                  "see": "A blue circle appears on the floor.",
+                  "do": "Stand at its rim, floor behind you.",
+                  "say": "It throws you very far, and over the edge you die. Stand close to it, on the side from which you fly across the middle."
+                }
+              ]
             }
           },
           {
@@ -108,6 +143,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "hungrychad", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three players get a blue arrow.",
+              "do": "Stand so the arrow has free floor ahead.",
+              "say": "You get pushed where it points, and the glowing wall kills. Stay out of the circles too. Without an arrow, keep away from those three."
+            }
+          },
+          {
+            "id": "divide-et-impera-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Divide et Impera",
+            "command": "Spread out around the boss.",
+            "see": "The Emerald Weapon casts Divide et Impera",
+            "detail": "In the second phase it opens every round: a cone at every player and a heavy hit in a circle of 4 yalms on the tank. Overlapping cones hit twice.",
+            "cues": ["spread", "tankbuster"],
+            "castActionIds": [21817, 21871],
+            "castBar": {
+              "abilityName": "Divide et Impera",
+              "sourceIds": ["cactbot", "game-data"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cactbot", "cgwiki", "game-data"]
+            },
+            "glance": {
+              "see": "The Weapon aims a cone at each of you.",
+              "do": "Spread out around it.",
+              "say": "Every cone reaches all the way to the edge, so nobody should stand in front of or behind you. Tank: yours is a big hit, keep it away from the others."
             }
           },
           {
@@ -115,9 +182,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Secundus Terminus Est",
-            "command": "Place + and × lines at the edge; keep center open.",
+            "command": "×: middle of a side. +: in a corner.",
             "see": "Everyone receives a white + or × marker",
-            "detail": "Your marker's shape becomes line AoEs from your position. Spread their origins around the arena rather than randomizing them through the middle; this leaves a broad central safe area after they fire.",
+            "detail": "Your marker's shape becomes line AoEs from your position. An × at the middle of a side and a + in a corner both miss the center. A + at the middle of a side sends a line right through it.",
             "cues": ["spread", "lane"],
             "castActionIds": [21863],
             "trust": {
@@ -125,6 +192,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "game-data"]
+            },
+            "glance": {
+              "see": "Everyone gets a white plus or a white X.",
+              "do": "X: middle of a side. Plus: a corner.",
+              "say": "Wide lines in that shape go out from where you stood. Placed like this they all miss the middle, so go there when your swords are down."
             }
           },
           {
@@ -142,6 +214,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "hungrychad", "game-data"]
+            },
+            "glance": {
+              "see": "Swords land in three pairs, one after the other.",
+              "do": "Stand at the last pair.",
+              "say": "They go off in the order in which they landed, as big X shapes. When the first pair has fired, step over there before yours does."
             }
           },
           {
@@ -153,15 +230,40 @@
             "see": "Black Wolf's Image and three soldier firing lines form",
             "detail": "A tank picks up the image. Find the first line's front gap, then sidestep to the next line's missing-soldier lane as each volley fires; keep attacking the image because its damage transfers to Emerald Weapon.",
             "cues": ["adds", "lane"],
+            "castActionIds": [21849, 21854],
             "roleNotes": {
               "tank": "Pick up Black Wolf's Image immediately and keep it controlled while the party follows the firing lanes."
             },
-            "castActionIds": [21849, 21854],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "hungrychad", "game-data"]
+            },
+            "glance": {
+              "see": "Three rows of soldiers line up at one edge.",
+              "do": "Stand where the first row has a gap.",
+              "say": "The rows shoot one after the other, two seconds apart. After each volley, step over to the gap of the next row.",
+              "roles": {
+                "tank": {
+                  "do": "Take the Black Wolf, then find the gap.",
+                  "say": "The first row shoots first, so start in its gap. After each volley, step over to the gap of the next row."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [21849],
+                  "see": "The Weapon leaves, and the Black Wolf appears.",
+                  "do": "Keep hitting the Black Wolf.",
+                  "say": "What you do to him counts against the Weapon. Soon his soldiers line up in three rows, and each row has one gap.",
+                  "roles": {
+                    "tank": {
+                      "do": "Take the Black Wolf at once.",
+                      "say": "Soon his soldiers line up in three rows at one edge, and each row has one gap to stand in."
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -171,10 +273,10 @@
       {
         "id": "cgwiki",
         "title": "Castrum Marinum",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Castrum_Marinum",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Castrum_Marinum?oldid=1583071",
         "kind": "wiki",
-        "revision": "retrieved-2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1583071",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamepur",
@@ -182,7 +284,7 @@
         "url": "https://www.gamepur.com/guides/how-to-beat-emerald-weapon-normal-in-final-fantasy-xiv",
         "kind": "article",
         "author": "Chanel Ferguson",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hungrychad",
@@ -190,7 +292,7 @@
         "url": "https://www.hungrychad.com/2020/12/final-fantasy-xiv-emerald-weapon-normal-guide.html",
         "kind": "article",
         "author": "Chad",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -199,6 +301,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Castrum Marinum",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Shadowbringers/Trial/T06EmeraldWeapon/T06EmeraldWeapon.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Castrum Marinum",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/emerald_weapon.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-consolegameswiki",
+        "title": "ffxiv.consolegameswiki.com: Castrum Marinum",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Castrum_Marinum_(Extreme)",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
