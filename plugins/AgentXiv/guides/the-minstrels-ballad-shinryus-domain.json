@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,6 +50,11 @@
             "see": "The Worm's Heart becomes targetable",
             "detail": "Stop padding Shinryu and burn it immediately. If a Corrupted Aether attack completes while the Heart lives, the party wipes. It returns independently of the scripted sequence, so every player must notice it.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [9725, 9694, 9742],
+            "castBar": {
+              "abilityName": "Earthen Fury",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -59,7 +65,15 @@
               "deadly": true,
               "see": "The Worm's Heart can be attacked.",
               "do": "Kill the Heart now.",
-              "say": "If it is still alive when the next big elemental attack lands, everyone dies. It comes back on its own timer, about every 70 seconds, so keep looking for it."
+              "say": "If it is still alive when the next big elemental attack lands, everyone dies. It comes back on its own timer, about every 70 seconds, so keep looking for it.",
+              "cases": [
+                {
+                  "casts": [9725, 9694, 9742],
+                  "see": "The tiles left and right of the middle glow.",
+                  "do": "Off those two tiles, and kill the Heart.",
+                  "say": "Left and right as you look at Shinryu. Both break right after the cast, and you fall with them. If the Heart is still alive by then, everyone dies."
+                }
+              ]
             }
           },
           {
@@ -71,6 +85,11 @@
             "see": "A player receives the green spiky tail marker",
             "detail": "The tail strikes the side nearest the marker and destroys cracked tiles. Do not let it take the center tile: that is an immediate wipe. Keep the marker off tiles the party still needs for later knockbacks and spreads; kill a targetable tail when it remains.",
             "cues": ["knockback", "sequence"],
+            "castActionIds": [9698, 9741],
+            "castBar": {
+              "abilityName": "Tail Slap",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -81,7 +100,115 @@
               "deadly": true,
               "see": "Someone has a green spiky tail over their head.",
               "do": "Marked? Go to a safe outer tile.",
-              "say": "The tail hits the side nearest to you and breaks tiles that are already cracked. If the middle tile breaks, everyone dies. Kill the tail if it stays up."
+              "say": "The tail hits the side nearest to you and breaks tiles that are already cracked. If the middle tile breaks, everyone dies. Kill the tail if it stays up.",
+              "cases": [
+                {
+                  "casts": [9698, 9741],
+                  "see": "The tail rises beside the floor.",
+                  "do": "Get off its two tiles, then kill it.",
+                  "say": "It slams down on the outer tile and the one next to it, and throws you back. If a tile holds, the tail stays for a moment: kill it, that hurts Shinryu a lot."
+                }
+              ]
+            }
+          },
+          {
+            "id": "summon-icicle-lanes",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Summon Icicle",
+            "command": "Stand in the half of the tile without an icicle",
+            "see": "Three icicles appear at the edge opposite Shinryu, one for each column of tiles",
+            "detail": "They fly straight across the whole floor, each through one half of its column, and nothing marks their path. A hit throws you back 10 yalms and slows you.",
+            "cues": ["lane", "knockback"],
+            "castActionIds": [9710, 9712],
+            "castBar": {
+              "abilityName": "Summon Icicle",
+              "alternateAbilityNames": ["Spikesicle"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "see": "Three icicles appear at the edge behind you.",
+              "do": "Look back and stand between them.",
+              "say": "They fly straight across, with no mark on the floor. Each one hits half of a column of tiles. A hit throws you back, and that can be off the edge."
+            }
+          },
+          {
+            "id": "wing-hypernova-levinbolt",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hypernova / Levinbolt",
+            "command": "Hypernova: stack in water; Levinbolt: spread on dry floor",
+            "see": "In the first phase the Right Wing casts Hypernova or Levinbolt",
+            "detail": "Hypernova hits one random player and is shared, and a water puddle protects from the fire. Levinbolt hits everyone in a 5-yalm circle, and water makes it far worse. After the add phase the same casts go with Ice Storm and need other answers.",
+            "cues": ["stack", "spread"],
+            "castActionIds": [9704, 9706],
+            "castBar": {
+              "abilityName": "Hypernova",
+              "alternateAbilityNames": ["Levinbolt"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "see": "The Right Wing casts Hypernova or Levinbolt.",
+              "do": "Hypernova: stack. Levinbolt: spread.",
+              "say": "Fire: all in one water puddle. Lightning: apart from each other, and out of the water.",
+              "cases": [
+                {
+                  "casts": [9704],
+                  "see": "The Right Wing casts Hypernova.",
+                  "do": "Stack together in one water puddle.",
+                  "say": "It hits one random player and you all share it. The water protects you from the fire."
+                },
+                {
+                  "casts": [9706],
+                  "see": "The Right Wing casts Levinbolt.",
+                  "do": "Spread out, away from the water.",
+                  "say": "Lightning hits a circle around every player, so two close together both get hit twice. In the water it hurts far more."
+                }
+              ]
+            }
+          },
+          {
+            "id": "akh-morn-akh-rhai",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Akh Morn + Akh Rhai",
+            "command": "Tanks share the hits; everyone else spreads and moves",
+            "see": "Shinryu casts Akh Morn at the main tank",
+            "detail": "Akh Morn hits the main tank several times and is meant to be shared by both tanks. Meanwhile Akh Rhai burns the spot of one or two other players again and again: spread so it catches only one, then step out.",
+            "cues": ["tankbuster", "spread"],
+            "castActionIds": [9715],
+            "castBar": {
+              "abilityName": "Akh Morn",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "see": "Shinryu casts Akh Morn at the main tank.",
+              "do": "Spread out, then step off the flames.",
+              "say": "Akh Rhai lands under one or two of you and burns that spot again and again. Stay apart, away from the tanks, and leave it at the first hit.",
+              "roles": {
+                "tank": {
+                  "do": "Stand together and share it.",
+                  "say": "It hits the main tank several times in a row. Use defensives, and stay away from the others."
+                }
+              }
             }
           },
           {
@@ -96,6 +223,12 @@
             "roleNotes": {
               "healer": "Plan Esuna for Judgement Bolt Paralysis and mitigation for every Corrupted Aether hit.",
               "tank": "Use your knockback immunity for late Tidal Wave when the remaining tiles are scarce."
+            },
+            "castActionIds": [9721, 9690, 9722, 9691, 9723, 9692],
+            "castBar": {
+              "abilityName": "Tidal Wave",
+              "alternateAbilityNames": ["Hellfire", "Judgment Bolt"],
+              "sourceIds": ["bossmod", "cactbot"]
             },
             "trust": {
               "facts": "corroborated",
@@ -112,7 +245,223 @@
                   "do": "Fire: in water. Lightning: out of it.",
                   "say": "Everyone gets hit hard, so have shields ready. Judgement Bolt can paralyse people: clear that with Esuna. For Tidal Wave, run to the waterspout."
                 }
+              },
+              "cases": [
+                {
+                  "casts": [9721, 9690],
+                  "see": "A waterspout rises at one side.",
+                  "do": "Run to the side with the waterspout.",
+                  "say": "Chained? Break that first. Then start right at that edge, with whole tiles behind you, or the push throws you off. Arm’s Length or Surecast stops it."
+                },
+                {
+                  "casts": [9722, 9691],
+                  "see": "Shinryu casts Hellfire.",
+                  "do": "Stand in a water puddle.",
+                  "say": "The water protects you from the fire. Icicles fly just before it and push you out of the puddle, so pick one that they miss.",
+                  "roles": {
+                    "healer": {
+                      "do": "Stand in water, have shields ready.",
+                      "say": "Everyone gets hit hard, and far harder outside the water. Icicles fly just before it, so pick a puddle that they miss."
+                    }
+                  }
+                },
+                {
+                  "casts": [9723, 9692],
+                  "see": "Shinryu casts Judgment Bolt.",
+                  "do": "Stay out of the water.",
+                  "say": "In a puddle, lightning hurts you far more. Icicles fly just before it, so dodge those first.",
+                  "roles": {
+                    "healer": {
+                      "do": "Stay out of the water, shields ready.",
+                      "say": "Everyone gets hit hard, and some can get paralysed: clear that with Esuna. Icicles fly just before it, so dodge those first."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "earth-breath-cones",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Earth Breath",
+            "command": "Marked players go to opposite sides; the rest stays in the middle",
+            "see": "Brown arrows appear over one healer and one damage dealer",
+            "detail": "Shinryu breathes a wide cone at each of the two, and everyone in it gets hit and keeps taking damage.",
+            "cues": ["spread", "cleave"],
+            "castActionIds": [9708],
+            "castBar": {
+              "abilityName": "Earth Breath",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "see": "A healer and a damage dealer get brown arrows.",
+              "do": "Marked: go to a side. Others: middle.",
+              "say": "Chained? Break that first. Then a wide cone goes from him through each marked player, one to the left and one to the right, past the group between them."
+            }
+          },
+          {
+            "id": "diamond-dust-ice",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Diamond Dust",
+            "command": "Stop before the ice and stand still",
+            "see": "Shinryu casts Diamond Dust, then the floor freezes",
+            "detail": "On the ice any step slides you about 25 yalms, more than a whole tile. Both healers are chained: one of them slides to a corner tile on Shinryu’s side that still stands to break the chain, the other stays.",
+            "cues": ["raidwide"],
+            "castActionIds": [9724, 9693],
+            "castBar": {
+              "abilityName": "Diamond Dust",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "see": "Shinryu casts Diamond Dust.",
+              "do": "Stop, and don’t move on the ice.",
+              "say": "One step slides you more than a whole tile, and you can slide off the edge. Stop before the cast ends and wait until the ice is gone.",
+              "roles": {
+                "healer": {
+                  "do": "One healer slides, the other stays.",
+                  "say": "The two of you get chained. Start close together on the middle tile. Then one slides to a corner tile on Shinryu’s side, and that breaks the chain."
+                }
               }
+            }
+          },
+          {
+            "id": "reiryu-heal-the-heads",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Reiryu",
+            "command": "Healers heal the four heads to full; damage dealers keep attacking",
+            "see": "Four purple dragon heads tether to the damage dealers",
+            "detail": "The heads start at zero health and leave when healed to full, but only heals on a single target work. Their curse blocks healing on the damage dealers, who get health back by attacking. If the heads finish Dragonflight, they hit everyone and lower your damage.",
+            "cues": ["adds"],
+            "castActionIds": [7635],
+            "castBar": {
+              "abilityName": "Dragonflight",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "job": "healer",
+              "see": "Four dragon heads, tied to the damage dealers.",
+              "do": "Keep hitting, healers heal the heads.",
+              "say": "Heals don’t work on the damage dealers now, only their own attacks bring health back. The heads are gone when they are healed to full.",
+              "roles": {
+                "healer": {
+                  "do": "Heal all four dragon heads to full.",
+                  "say": "Only heals on a single target work. Don’t heal the damage dealers, it does nothing. If you are too slow, the heads hit everyone."
+                }
+              }
+            }
+          },
+          {
+            "id": "aerial-blast-push",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Aerial Blast",
+            "command": "Stay near the center and line up with a corner that still stands",
+            "see": "A tornado appears in the center as Shinryu casts Aerial Blast",
+            "detail": "Three small pushes from the center come before a stronger one at the end. The tiles left and right of the middle, as you look at Shinryu, are gone since the start, so let it throw you toward a corner with whole tiles. The damage dealers are chained around the last push and go to different corners.",
+            "cues": ["knockback"],
+            "castActionIds": [9726, 9695],
+            "castBar": {
+              "abilityName": "Aerial Blast",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "see": "A tornado appears in the middle.",
+              "do": "Stay near the middle, aim for a corner.",
+              "say": "Run back after each of three small pushes. The last is stronger. To your left and right, facing Shinryu, the floor is gone. Arm’s Length or Surecast stops it."
+            }
+          },
+          {
+            "id": "gyre-charge-dive",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Gyre Charge",
+            "command": "Go to the tip of a corner beside his path",
+            "see": "Shinryu leaves and shows up in the distance at one of the four corners",
+            "detail": "He dives diagonally across the floor in a lane 60 yalms wide. Only the tips of the two corners to the left and right of his path are out of it, and a hit throws you far.",
+            "cues": ["lane", "knockback"],
+            "castActionIds": [9731],
+            "castBar": {
+              "abilityName": "Gyre Charge",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees"]
+            },
+            "glance": {
+              "see": "Shinryu is gone and shows up far behind a corner.",
+              "do": "Go to a corner beside his path.",
+              "say": "He dives across the middle, from his corner to the opposite one. Only the very tips of the other two corners are safe. A hit throws you far away."
+            }
+          },
+          {
+            "id": "dark-matter-touchdown",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dark Matter → Touchdown",
+            "command": "Mash buttons, then run to the north edge",
+            "see": "Shinryu binds everyone and a button prompt appears",
+            "detail": "Whoever fails the button prompt dies. After the flight, Touchdown lands in the center: the further away, the less it hurts. It throws you into the air, and from the north edge you land on the next platform.",
+            "cues": ["sequence", "proximity"],
+            "castActionIds": [9703, 9748],
+            "castBar": {
+              "abilityName": "Dark Matter",
+              "alternateAbilityNames": ["Touchdown"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "see": "You can’t move and a button prompt appears.",
+              "do": "Mash your buttons until it is full.",
+              "say": "Whoever fails dies. After that you land on a new floor: run to its north edge at once.",
+              "cases": [
+                {
+                  "casts": [9703],
+                  "see": "Shinryu casts Dark Matter and you can’t move.",
+                  "do": "Get ready to mash your buttons.",
+                  "say": "A prompt comes about ten seconds later, and whoever fails it dies. After that, run to the north edge of the floor you land on."
+                },
+                {
+                  "casts": [9748],
+                  "see": "A big mark appears in the middle of the floor.",
+                  "do": "Go to the north edge.",
+                  "say": "Far from the middle it hurts least. It throws you into the air, and only from the north edge do you land on the next platform."
+                }
+              ]
             }
           },
           {
@@ -127,6 +476,12 @@
             "roleNotes": {
               "tank": "Keep the Hakkinryu separated and mitigate Death Sentence; do not stack both large adds on one tank.",
               "healer": "Shield each impact wave and the incomplete Protostar blast."
+            },
+            "castActionIds": [9743, 9701, 9738, 9700],
+            "castBar": {
+              "abilityName": "Meteor Impact",
+              "alternateAbilityNames": ["Death Sentence", "Protostar"],
+              "sourceIds": ["bossmod", "cactbot"]
             },
             "trust": {
               "facts": "corroborated",
@@ -147,6 +502,97 @@
                   "do": "Circle to an edge, then shield everyone.",
                   "say": "Every wave of meteors hurts the whole party, and so does Protostar once the dragons are dead."
                 }
+              },
+              "cases": [
+                {
+                  "casts": [9743, 9701],
+                  "see": "Big eggs are about to land on the floor.",
+                  "do": "Get far away from all of the eggs.",
+                  "say": "The closer you are, the harder they hit. First two waves: stand at the middle of an edge. Last wave: the eggs lie at the edges, so go to the middle.",
+                  "roles": {
+                    "healer": {
+                      "do": "Far from the eggs, shields ready.",
+                      "say": "First two waves: the middle of an edge. Last wave: your egg to an edge, then the middle. Every landing hurts the whole party."
+                    }
+                  }
+                },
+                {
+                  "casts": [9738],
+                  "see": "A big dragon casts Death Sentence at its tank.",
+                  "do": "Keep that tank healthy.",
+                  "say": "A very hard hit on one tank. Everyone else: keep killing the dragons, before the gauge is full.",
+                  "roles": {
+                    "tank": {
+                      "do": "Use a defensive now.",
+                      "say": "If it’s on you, it hits very hard. Each of you takes one big dragon, never both on one tank."
+                    }
+                  }
+                },
+                {
+                  "casts": [9700],
+                  "see": "Shinryu casts Protostar.",
+                  "do": "Shields and healing now.",
+                  "say": "A huge hit on everyone. With the dragons dead in time you live. With a full gauge, everyone dies."
+                }
+              ]
+            }
+          },
+          {
+            "id": "tail-spit-bridge",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tail Spit",
+            "command": "Stand right beside the center circle, then run up the tail",
+            "see": "A blue circle appears in the center after Protostar",
+            "detail": "The tail stabs into the center and pushes everyone 15 yalms away from it, on a floor that reaches 20 yalms to each side. Afterwards the tail is the bridge to the last platform, for about 20 seconds. Its lasers stun.",
+            "cues": ["knockback"],
+            "castActionIds": [9749, 9750, 7633],
+            "castBar": {
+              "abilityName": "Tail Spit",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "see": "A blue circle appears in the middle.",
+              "do": "Stand right beside it, toward a corner.",
+              "say": "It pushes you nearly to the edge, so start close, but not in it. Then run up the tail at once: in about 20 seconds it is gone. The lasers stun you."
+            }
+          },
+          {
+            "id": "tera-slash-swap",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tera Slash",
+            "command": "Tanks: swap on every Tera Slash",
+            "see": "Shinryu casts Tera Slash at the main tank",
+            "detail": "A very hard hit that raises the physical damage the tank takes for 25 seconds. The other tank takes the boss with it, twice in each round.",
+            "cues": ["tankbuster"],
+            "castActionIds": [9803],
+            "castBar": {
+              "abilityName": "Tera Slash",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Shinryu casts Tera Slash at the main tank.",
+              "do": "Keep the main tank healthy.",
+              "say": "A very hard hit on the tank, and the tanks trade the boss with it.",
+              "roles": {
+                "tank": {
+                  "do": "Trade the boss now.",
+                  "say": "On you: use your best defensive. It makes you take more damage for 25 seconds, so the other tank uses Provoke at each one."
+                }
               }
             }
           },
@@ -162,6 +608,12 @@
             "roleNotes": {
               "tank": "Swap after Tera Slash, then take an assigned DPS for Atomic Ray.",
               "healer": "Take an assigned DPS for Atomic Ray; do not pair with your Burning Chains partner."
+            },
+            "castActionIds": [9804, 10018, 10015, 10016, 10021, 9713],
+            "castBar": {
+              "abilityName": "Atomic Ray",
+              "alternateAbilityNames": ["Ice Storm"],
+              "sourceIds": ["bossmod", "cactbot"]
             },
             "trust": {
               "facts": "corroborated",
@@ -182,7 +634,80 @@
                   "do": "Break your chain, join your partner.",
                   "say": "Share the hit with one marked player. Then fire means stand still and freeze, lightning means keep moving and spread."
                 }
-              }
+              },
+              "cases": [
+                {
+                  "casts": [10018],
+                  "see": "A wing casts Ice Storm, the other fire or lightning.",
+                  "do": "Fire: stand still. Lightning: move.",
+                  "say": "The ice freezes whoever stands still. With Hypernova you want that, all in one spot. With Levinbolt, frozen players get hit by their own bolt."
+                },
+                {
+                  "casts": [10015],
+                  "see": "The wing casts Hypernova.",
+                  "do": "Stand together and don’t move.",
+                  "say": "Let Ice Storm freeze you. The fire then thaws you and hurts far less. Whoever isn’t frozen takes a huge hit."
+                },
+                {
+                  "casts": [10016],
+                  "see": "The wing casts Levinbolt.",
+                  "do": "Keep moving until the bolts drop.",
+                  "say": "Standing still, you freeze. At the end a bolt drops where each of you stands, so leave that spot at once and keep off the others’."
+                },
+                {
+                  "casts": [10021],
+                  "see": "Lightning circles lie where you all just stood.",
+                  "do": "Get out of the circles.",
+                  "say": "They go off after three seconds and hit hard. Step out, and not into somebody else’s."
+                },
+                {
+                  "casts": [9713],
+                  "see": "The wing casts Ice Storm.",
+                  "do": "Heal up.",
+                  "say": "In the first phase it is only a big hit on everyone, and nobody freezes."
+                }
+              ]
+            }
+          },
+          {
+            "id": "wormwail-benighting-breath",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wormwail / Benighting Breath",
+            "command": "Wormwail: deep under him; Breath: out of his front",
+            "see": "In the last platform phase, Shinryu casts Wormwail or Benighting Breath",
+            "detail": "Wormwail hits everything further than 10 yalms from him. The only safe spot lies in the puddle under him, which gives Doom for 10 seconds until you leave it. Benighting Breath is a wide cone to the front and comes fast.",
+            "cues": ["donut", "cleave"],
+            "castActionIds": [9800, 9801, 9802],
+            "castBar": {
+              "abilityName": "Wormwail",
+              "alternateAbilityNames": ["Benighting Breath"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "clees", "hungrychad"]
+            },
+            "glance": {
+              "see": "Shinryu casts Wormwail or Benighting Breath.",
+              "do": "Wormwail: under him. Breath: beside him.",
+              "say": "The puddle under him gives you Doom, so only go in for Wormwail and leave right after it.",
+              "cases": [
+                {
+                  "casts": [9800],
+                  "see": "Shinryu casts Wormwail.",
+                  "do": "Get deep under him, then out again.",
+                  "say": "Everything but the middle gets hit. The puddle there gives you Doom: stay in it for 10 seconds and you die, so leave right after the hit."
+                },
+                {
+                  "casts": [9801, 9802],
+                  "see": "Shinryu casts Benighting Breath.",
+                  "do": "Get out from in front of him.",
+                  "say": "A wide cone, and it comes fast. Don’t hide in the puddle under him, that one gives you Doom."
+                }
+              ]
             }
           },
           {
@@ -194,6 +719,12 @@
             "see": "Jump pads appear as both wings and Shinryu begin long casts",
             "detail": "A completed wing cast or Shinryu's Tidal Wave wipes the party. Use the pads, focus the wing whose cast finishes first, then the other, return to Shinryu, and commit all remaining damage. Destroying a wing also removes a substantial portion of Shinryu's health.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [9806, 10008, 10009],
+            "castBar": {
+              "abilityName": "Tidal Wave",
+              "alternateAbilityNames": ["Judgment Bolt", "Hellfire"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",

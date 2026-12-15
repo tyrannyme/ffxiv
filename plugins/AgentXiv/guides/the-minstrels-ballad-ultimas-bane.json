@@ -169,7 +169,7 @@
             "mechanicName": "Aetheric Boom",
             "command": "Regroup, then soak one orb from every tethered pair.",
             "see": "A knockback resolves and paired orbs begin moving together",
-            "detail": "Letting a pair collide wipes the party. Agree on the group-up point before the pull, intercept each pair in time, and heal between hits when the tether length allows it.",
+            "detail": "Letting a pair collide wipes the party. Agree on the group-up point before the pull, intercept each pair in time, and heal between hits when the tether length allows it. One orb is too much for one player alone. The first time there are two pairs, the second time three, the third time four very short ones.",
             "cues": ["knockback", "adds"],
             "castActionIds": [1511, 1512, 1513],
             "trust": {
@@ -182,7 +182,7 @@
               "deadly": true,
               "see": "Ultima casts Aetheric Boom.",
               "do": "Run into one orb of each pair, together.",
-              "say": "First it throws you back. Then linked orbs fly at each other, and if two meet, everyone dies. Take the shortest link first. One orb is too much for one player.",
+              "say": "It throws you back first. If two linked orbs meet, everyone dies, so take the shortest link first. The third time four short pairs come: go straight to yours.",
               "roles": {
                 "tank": {
                   "do": "Run into one orb of each pair, together.",
@@ -247,7 +247,6 @@
             "see": "The final set forms four very short tethered pairs",
             "detail": "This is the all-or-nothing orb check: every pair must be intercepted before its partners meet. Use a pre-agreed assignment rather than improvising paths.",
             "cues": ["sequence", "adds"],
-            "castActionIds": [1511, 1512, 1513],
             "roleNotes": {
               "tank": "Use Tank Limit Break 3 during the setup if the party has it available."
             },

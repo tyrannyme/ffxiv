@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss",
@@ -106,7 +107,7 @@
             "mechanicName": "Katasterismoi + Grip of Despair + Elenchos",
             "command": "Break tethers by role side, then soak your tower on Elenchos's safe lane.",
             "see": "Eight towers appear; role-paired tethers form as the boss shows glowing mouth or tears",
-            "detail": "First separate tanks/healers from DPS east–west, then take your assigned tower. A glowing mouth makes the middle lane unsafe; tears make the side lanes unsafe. Do not run straight to a tower before breaking the tether.",
+            "detail": "The tethers appear when Grip of Despair finishes casting, so wait together in the middle. Then separate tanks/healers from DPS east–west, then take your assigned tower. A glowing mouth makes the middle lane unsafe; tears make the side lanes unsafe. Do not run straight to a tower before breaking the tether.",
             "cues": ["lane", "sequence"],
             "castActionIds": [28713, 28701, 28704, 28706],
             "castBar": {
@@ -129,13 +130,13 @@
                   "casts": [28713],
                   "see": "Eight towers appear in two rows.",
                   "do": "One player into each tower.",
-                  "say": "An empty tower hits everyone. If chains come with it, break yours first and only then go to your tower."
+                  "say": "An empty tower hits everyone. If chains come with it, break yours first. If planets are still about to crash, dodge those first."
                 },
                 {
                   "casts": [28701],
                   "see": "She casts Grip of Despair.",
-                  "do": "Run straight away from your partner.",
-                  "say": "The chain keeps hurting you until it breaks. Tanks and healers go to one side, damage dealers to the other, then everyone to a tower."
+                  "do": "Stand together in the middle.",
+                  "say": "When the cast ends, a chain ties you to a partner. Then run straight apart, tanks and healers to one side, damage dealers to the other, before you take a tower."
                 },
                 {
                   "casts": [28706],
@@ -150,6 +151,38 @@
                   "say": "Both sides of the room are hit. If you’re in a tower, stand in the half of it that is closer to the middle."
                 }
               ]
+            }
+          },
+          {
+            "id": "endsinger-hubris-two-tanks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hubris",
+            "command": "Tanks apart from each other and from the group",
+            "see": "The Endsinger casts Hubris at the two players with the most enmity",
+            "detail": "Both tanks are hit at the same time, very hard, each with a circle of 6 yalms. If they stand together, each takes both hits.",
+            "cues": ["tankbuster", "spread"],
+            "castActionIds": [28716, 28717],
+            "castBar": {
+              "abilityName": "Hubris",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "She casts Hubris at both tanks.",
+              "do": "Stay away from both tanks.",
+              "say": "It hits both tanks very hard at the same time, each with a circle around them.",
+              "roles": {
+                "tank": {
+                  "do": "Stand apart and use a defensive.",
+                  "say": "Both of you get hit at once, each with a circle. Close together you each take both hits, and the group must not be near either of you."
+                }
+              }
             }
           },
           {
@@ -186,9 +219,9 @@
             "mechanicName": "Fatalism",
             "command": "Start center; resolve the faster rewind: red out, blue in.",
             "see": "Rewinding planet pairs appear on opposite intercardinals during Fatalism",
-            "detail": "The faster-spinning pair resolves first. Move away from red impacts and into blue impacts for their knockbacks. When two Fatalisms occur back-to-back, the second planet color is the other color; finish the strike before moving for towers.",
+            "detail": "The faster-spinning pair resolves first. Move away from red impacts and into blue impacts for their knockbacks. When two Fatalisms occur back-to-back, the second planet color is the other color, and the first planet of the first Fatalism hits as the second cast ends, so be in place by then; finish the strike before moving for towers. The last Fatalism has a longer cast and is the enrage.",
             "cues": ["sequence", "knockback"],
-            "castActionIds": [28669],
+            "castActionIds": [28669, 28721],
             "castBar": {
               "abilityName": "Fatalism",
               "sourceIds": ["game-data", "cgwiki", "icy-veins"]
@@ -201,8 +234,16 @@
             },
             "glance": {
               "see": "Planets turn back at two opposite corners.",
-              "do": "Start in the middle.",
-              "say": "They crash one after the other. Run away from red ones, go right to blue ones. Finish both crashes before you think of anything else."
+              "do": "Middle, then away from red or to blue.",
+              "say": "They crash in turn. Cast twice in a row, the first one hits just as the second cast ends, so be in place by then. Four crash, the last two in the other color.",
+              "cases": [
+                {
+                  "casts": [28721],
+                  "see": "She casts one last Fatalism, longer than before.",
+                  "do": "Beat her now, with all you have.",
+                  "say": "There is nothing more to dodge. In about twenty seconds you can’t hit her any more, and then the last planet kills everyone."
+                }
+              ]
             }
           },
           {
@@ -212,12 +253,12 @@
             "mechanicName": "Twinsong's Aporrhoia + Theological Fatalism",
             "command": "Find the donut in the safe half; move clockwise twice; then read rings.",
             "see": "Five heads appear: a facing center head and four donut/circle quadrant heads",
-            "detail": "The center cleave and quadrant attacks leave one safe quadrant. There are three hits, and the safe quadrant moves clockwise after the first and after the second, so you end opposite to where you started. For the rewind, one/two/three rings select the latest/middle/first snapshot. Read the center head's safe half, then find the donut head in it.",
+            "detail": "The center cleave and quadrant attacks leave one safe quadrant. There are three hits, and the safe quadrant moves clockwise after the first and after the second, so you end opposite to where you started. For the rewind, one/two/three rings select the latest/middle/first snapshot. Read the center head's safe half, then find the donut head in it. Theological Fatalism also comes after Despair Unforgotten, with the rings around the players: then each player repeats one of their own three marks.",
             "cues": ["donut", "sequence"],
-            "castActionIds": [28679, 28683],
+            "castActionIds": [28679, 28680, 28683],
             "castBar": {
               "abilityName": "Twinsong's Aporrhoia",
-              "followupAbilityNames": ["Theological Fatalism"],
+              "followupAbilityNames": ["Aporrhoia Unforgotten", "Theological Fatalism"],
               "sourceIds": ["game-data", "cgwiki", "icy-veins"]
             },
             "trust": {
@@ -238,10 +279,16 @@
                   "say": "The middle head hits the half it looks at. After the first and after the second hit, go on one quarter clockwise."
                 },
                 {
+                  "casts": [28680],
+                  "see": "The heads are about to hit, three times in all.",
+                  "do": "Stay by the donut head in the safe half.",
+                  "say": "Safe is the half the middle head looks away from. After the first and after the second hit, go on one quarter clockwise."
+                },
+                {
                   "casts": [28683],
-                  "see": "The heads get one, two or three rings.",
-                  "do": "Count the rings on the heads.",
-                  "say": "One ring repeats the last hit, two the one before, three the first. First find the safe half, then the head in it that does the donut."
+                  "see": "Rings appear around the heads, or around all of you.",
+                  "do": "Count rings: 1 last, 2 middle, 3 first.",
+                  "say": "Around you: repeat that mark. Flare or circle goes out, donut and stack to the middle. Around the heads: find the safe half, then its donut head."
                 }
               ]
             }
@@ -255,7 +302,7 @@
             "see": "Players receive Flare, donut, stack, or circle markers after Despair Unforgotten",
             "detail": "The three snapshots are role-coded flare versus center, or all-player circles. Resolve each marker set, including the Elenchos after the second, then use one/two/three rings to repeat the latest/middle/first personal snapshot.",
             "cues": ["spread", "stack"],
-            "castActionIds": [28690, 28683],
+            "castActionIds": [28690],
             "castBar": {
               "abilityName": "Despair Unforgotten",
               "followupAbilityNames": ["Theological Fatalism"],
@@ -270,21 +317,7 @@
             "glance": {
               "see": "Everyone gets a mark above the head.",
               "do": "Flare: edge. Donut or stack: middle.",
-              "say": "If everyone has the same circle, spread out. Remember your three marks in order, because one of them comes back.",
-              "cases": [
-                {
-                  "casts": [28690],
-                  "see": "Everyone gets a mark above the head.",
-                  "do": "Flare: edge. Donut or stack: middle.",
-                  "say": "If everyone has the same circle, spread out. Remember your three marks in order, because one of them comes back."
-                },
-                {
-                  "casts": [28683],
-                  "see": "One, two or three rings appear around you.",
-                  "do": "Count your rings, then repeat that mark.",
-                  "say": "One ring is your last mark, two the one before, three the first. Flares and circles go out, donuts and the stack go to the middle."
-                }
-              ]
+              "say": "If everyone has the same circle, spread out. Remember your three marks in order, because one of them comes back."
             }
           },
           {

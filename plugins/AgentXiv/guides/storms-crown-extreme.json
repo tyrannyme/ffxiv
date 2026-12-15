@@ -140,7 +140,7 @@
             "see": "A support and DPS tether to each cardinal tangle, then cones fire from center",
             "detail": "Do not leave the tether circle. Keep Hair Flay players away; pair each Upbraid player with an unmarked partner on a safe side of the cardinal cones. After the stacks, fan out slightly for the invisible player-targeted cones.",
             "cues": ["sequence", "spread"],
-            "castActionIds": [30121, 29715, 30120, 30080],
+            "castActionIds": [30121, 29715, 30080],
             "castBar": {
               "abilityName": "Teasing Tangles",
               "followupAbilityNames": ["Hair Flay", "Upbraid", "Secret Breeze"],
@@ -165,16 +165,10 @@
                   "say": "Stay inside your tangle circle, but clear of the cones at north, east, south and west. They hit right after the big circles."
                 },
                 {
-                  "casts": [30120],
-                  "see": "Some players get a marker for two.",
-                  "do": "One unmarked player to each marker.",
-                  "say": "If you’re tied to a circle, reach over without leaving it, because it drags you back. Keep out of other people’s big circles and of cones."
-                },
-                {
                   "casts": [30080],
                   "see": "The cast bar says Secret Breeze.",
                   "do": "Stay between the cones, then step apart.",
-                  "say": "Cones hit north, east, south and west first. Two seconds later everyone gets a cone of their own, and nothing shows on the floor."
+                  "say": "Cones hit north, east, south and west first. Two seconds later everyone gets a cone of their own. Step apart inside your circle, don’t leave it."
                 }
               ]
             }
@@ -288,9 +282,9 @@
             "mechanicName": "Entanglement → Secret Breeze",
             "command": "Hold your pair's intercardinal, then separate for cones.",
             "see": "A support-DPS pair is tethered with matching symbols before cardinal cones",
-            "detail": "Keep the pair inside its tether circle at an intercardinal to avoid the first Secret Breeze cones. When they finish, spread apart for the player-targeted cones; do not break the tether circle.",
+            "detail": "Keep the pair inside its tether circle at an intercardinal to avoid the first Secret Breeze cones. When they finish, spread apart for the player-targeted cones; do not break the tether circle. The second Entanglement brings two-player markers instead of the cones.",
             "cues": ["sequence", "spread"],
-            "castActionIds": [30125, 30080],
+            "castActionIds": [30125],
             "castBar": {
               "abilityName": "Entanglement",
               "followupAbilityNames": ["Secret Breeze"],
@@ -305,22 +299,22 @@
             "glance": {
               "see": "A mark shows who you’re tied to.",
               "do": "Stay in your circle, at the diagonal.",
-              "say": "Cones hit north, east, south and west first. Then step apart inside the circle, because everyone gets a cone of their own."
+              "say": "Cones hit north, east, south and west, then everyone gets one: step apart inside the circle. The second time, four of you get a mark for two players instead."
             }
           },
           {
             "id": "barbariccia-entanglement-upbraid",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Entanglement → Upbraid",
-            "command": "Second time: one unmarked player into each marker",
-            "see": "After the second Entanglement, four players get a two-player marker",
-            "detail": "The second Entanglement brings Upbraid in place of Secret Breeze. Stay inside your circle, and put exactly one unmarked player into every marker. The pair you are tied to is marked together or not at all, so your partner comes from another pair.",
+            "mechanicName": "Upbraid",
+            "command": "One unmarked player into each marker",
+            "see": "Some players get a two-player marker",
+            "detail": "Every marker needs exactly one player without a marker. It comes with Teasing Tangles, with Tornado Chain, and after the second Entanglement in place of Secret Breeze. If you are tied to a circle, stay inside it. After Entanglement the pair you are tied to is marked together or not at all, so your partner comes from another pair.",
             "cues": ["stack"],
-            "castActionIds": [30125],
+            "castActionIds": [30120],
             "castBar": {
-              "abilityName": "Entanglement",
-              "sourceIds": ["bossmod"]
+              "abilityName": "Upbraid",
+              "sourceIds": ["bossmod", "cactbot"]
             },
             "trust": {
               "facts": "corroborated",
@@ -329,9 +323,9 @@
               "sourceIds": ["bossmod", "cactbot", "cgwiki"]
             },
             "glance": {
-              "see": "The second time, four of you get a mark.",
-              "do": "One unmarked player to each mark.",
-              "say": "Reach over from your own circle, and don’t leave it. Two marked players can’t help each other, so partner up with another pair."
+              "see": "Some players get a marker for two.",
+              "do": "One unmarked player to each marker.",
+              "say": "If you’re tied to a circle, reach over without leaving it, because it drags you back. Keep out of other people’s big circles and of cones."
             }
           }
         ]

@@ -217,7 +217,7 @@
             "mechanicName": "Lightwave I and Infralateral Arc",
             "command": "Hide behind crystals; split by role for Arc.",
             "see": "Two waves approach four crystals",
-            "detail": "Start behind the crystal the waves will not hit. After two explosions, tanks, healers, and DPS each take a separate crystal: it blocks the next blast while avoiding Infralateral Arc's role-targeted cleaves.",
+            "detail": "Start behind the crystal the waves will not hit. After two explosions, tanks, healers, and DPS each take a separate crystal: it blocks the next blast while avoiding Infralateral Arc's role-targeted cleaves. The second Lightwave has five crystals: there the one in the middle covers you from the first four explosions.",
             "cues": ["sequence", "cleave"],
             "castBar": {
               "abilityName": "Lightwave",
@@ -235,7 +235,7 @@
               "deadly": true,
               "see": "She casts Lightwave. Waves of light appear.",
               "do": "Crystals: hide. None: the free corner.",
-              "say": "A crystal that a wave hits blasts the whole arena, so hide behind another one. Without crystals, go to the corner no wave crosses. Running into a wave kills.",
+              "say": "A crystal that a wave hits blasts everyone. Hide behind one the waves miss, or with five, the middle one. No crystals: the corner no wave crosses. Waves kill.",
               "cases": [
                 {
                   "casts": [26217],
@@ -260,7 +260,7 @@
               "followupAbilityNames": ["Heros's Glory"],
               "sourceIds": ["akhmorning", "icy-veins", "cgwiki", "game-data", "bossmod"]
             },
-            "castActionIds": [26259, 26024],
+            "castActionIds": [26024],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",

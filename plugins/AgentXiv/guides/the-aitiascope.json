@@ -162,7 +162,7 @@
             "mechanicName": "Vexillatio → Shield Skewer",
             "command": "Enter the first drained crystal's empty alcove",
             "see": "Wall crystals drain as Rhitahtyn casts a long center-line attack",
-            "detail": "Vexillatio leaves impassable side walls. Watch which crystal's gauge empties first and move into that alcove after it breaks; it is the safe space for Shield Skewer.",
+            "detail": "Vexillatio leaves impassable side walls. Watch which crystal's gauge empties first and move into that alcove after it breaks; it is the safe space for Shield Skewer. Two crystals diagonally across from each other break first. From the second time on, Shrapnel Shell comes before the charge: then use the gap on the side the crosshairs didn’t go to.",
             "cues": ["lane", "sequence"],
             "castActionIds": [25678, 25680],
             "castBar": {
@@ -178,7 +178,7 @@
             "glance": {
               "see": "Four crystals in the walls lose their energy.",
               "do": "Go where the first crystal breaks.",
-              "say": "He charges down the middle and hits very hard. Watch which crystal’s bar empties first, and step into its gap when it breaks.",
+              "say": "He charges down the middle and hits very hard. Two crystals empty first: step into the gap of one. If crosshairs came before, take the one they didn’t go to.",
               "cases": [
                 {
                   "casts": [25678],
@@ -190,7 +190,7 @@
                   "casts": [25680],
                   "see": "Four crystals in the walls lose their energy.",
                   "do": "Go where the first crystal breaks.",
-                  "say": "He charges down the middle and hits very hard. Watch which crystal’s bar empties first, and step into its gap when it breaks."
+                  "say": "He charges down the middle and hits very hard. Two crystals empty first: step into the gap of one. If crosshairs came before, take the one they didn’t go to."
                 }
               ]
             }
@@ -204,7 +204,7 @@
             "see": "Two Shrapnel Shell crosshairs slide out from under the boss",
             "detail": "The crosshairs fill the part of the room they go to with explosions. Without walls, use a corner neither of them goes to. With walls up, hide in the gap of a quickly draining crystal on the side they don't go to.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [25682, 25684, 25680],
+            "castActionIds": [25682, 25684],
             "castBar": {
               "abilityName": "Shrapnel Shell",
               "followupAbilityNames": ["Shield Skewer"],
