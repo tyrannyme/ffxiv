@@ -20,6 +20,8 @@ And this is what a second checker still found after the first one:
 - **How far a knockback goes.** The right direction doesn't help when you fly off the far end. Say whether to start close or far away.
 - **Circles that leave a vulnerability.** Two of those on one player kill. Plain ones don't.
 - **"It kills you" without proof.** A source says so, or it's a fall, Doom or a wipe. Otherwise it hurts.
+- **The same cast number on two cards of a boss.** The page shows the first one only.
+- **A boss without a section.** The Puppets' Bunker had none for The Compound. Compare the sections with every boss in BossMod and cactbot, the small ones of alliance raids too.
 - **Too late.** The order to move belongs before the hit it's about, not after.
 
 ## What to have open
