@@ -12,10 +12,13 @@ namespace AgentXiv.Game;
 /// <summary>Something the player wears. Slot is its place in the game's list of worn gear. Stats are the ones they put on a relic.</summary>
 public sealed record WornItem(int Slot, string Name, int ItemLevel, string? Stats = null, string? Materia = null);
 
+/// <summary>Where the player stands: the numbers of the zone and of the map they see, and the place in the world.</summary>
+public sealed record Standing(uint Zone, uint Map, double X, double Z);
+
 /// <summary>What a card needs from the running game.</summary>
 /// <param name="Job">Its number, because its letters differ between languages.</param>
 /// <param name="Have">How many the player has of each item that was asked for.</param>
-public sealed record Belongings(uint Job, IReadOnlyList<WornItem> Worn, IReadOnlyDictionary<uint, long> Have, int Level = 0, string? World = null);
+public sealed record Belongings(uint Job, IReadOnlyList<WornItem> Worn, IReadOnlyDictionary<uint, long> Have, int Level = 0, string? World = null, Standing? At = null);
 
 /// <summary>
 /// The card of an item in an answer. The AI only names the item: every number here is from the game's files, the running
@@ -165,6 +168,7 @@ public sealed class ItemCards(GameFiles files, HttpClient http, ILiveGame? game)
             if (by is null || (string?)by["zone"] is not { } zone || ItemTools.Number(by["x"]) is not { } x || ItemTools.Number(by["y"]) is not { } y)
                 return null;
             var map = files.FindMap(zone);
+            var known = files.Zones.Find(zone);
             return ItemTools.Tidy(new JsonObject
             {
                 ["zone"] = zone,
@@ -172,8 +176,18 @@ public sealed class ItemCards(GameFiles files, HttpClient http, ILiveGame? game)
                 ["y"] = Math.Round(y, 1),
                 ["picture"] = map is null ? null : $"/game/map/{map.Value.Id}.png",
                 ["size"] = map?.Size,
-                ["aetheryte"] = files.Zones.Find(zone)?.FindAetheryte(x, y)?.Id,
+                ["aetheryte"] = known?.FindAetheryte(x, y)?.Id,
+                ["near"] = known is null ? null : FindNear(known, x, y),
             });
+        }
+
+        // "here" is close enough to see the person. On another floor of the zone it is another map.
+        string? FindNear(Zone zone, double x, double y)
+        {
+            if (mine?.At is not { } at || at.Zone != zone.Id)
+                return null;
+            var (left, top) = zone.ToMap(at.X, at.Z);
+            return at.Map == zone.MapId && Math.Sqrt(Math.Pow(left - x, 2) + Math.Pow(top - y, 2)) <= 1 ? "here" : "zone";
         }
 
         JsonObject[] Costs(JsonNode? list) => [.. ItemTools.List(list).OfType<JsonObject>()

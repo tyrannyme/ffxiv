@@ -206,7 +206,8 @@ public sealed class LiveGame : ILiveGame, IDisposable
                 })],
                 items.ToDictionary(item => item, BelongingsReader.Count),
                 player.Level,
-                player.CurrentWorld.Name);
+                player.CurrentWorld.Name,
+                player.Position is { } at ? new Standing(clientState.TerritoryType, clientState.MapId, at.X, at.Z) : null);
         },
         ct);
 

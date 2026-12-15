@@ -63,4 +63,16 @@ public sealed class ItemCardTests
         Assert.Equal(["market"], Ways(card));
         Assert.DoesNotContain("have", card.ToJsonString(), StringComparison.Ordinal);
     }
+
+    [Theory]
+    [InlineData(1, 2, 13.9, 13.4, "here")]
+    [InlineData(1, 2, 13.9, 15, "zone")]
+    [InlineData(1, 3, 13.9, 13.4, "zone")]
+    [InlineData(9, 2, 13.9, 13.4, null)]
+    public void Says_when_the_player_is_already_there(uint zone, uint map, double x, double y, string? near)
+    {
+        var (worldX, worldZ) = MadeUpGame.Files.Zones.Find("Moon Harbor")!.ToWorld(x, y);
+        var card = ItemCards.Create(Chair, Sources, Mine(0, 0) with { At = new Standing(zone, map, worldX, worldZ) }, MadeUpGame.Files);
+        Assert.Equal(near, (string?)card["ways"]![0]!["place"]!["near"]);
+    }
 }

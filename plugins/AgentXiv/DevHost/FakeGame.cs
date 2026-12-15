@@ -17,8 +17,9 @@ namespace AgentXiv.DevHost;
 /// <param name="duty">The ContentFinderCondition number of a duty that the character runs alone, or 0 for none.</param>
 /// <param name="gear">What the equipment tool says, to ask about other gear.</param>
 /// <param name="job">The three letters of the character's job.</param>
+/// <param name="at">Where they stand, as zone/x/y.</param>
 /// <param name="world">Where the character is. A real world makes prices and times work.</param>
-public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exampleworld", string? gear = null, string job = "WAR", int level = 100) : ILiveGame
+public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exampleworld", string? gear = null, string job = "WAR", int level = 100, string at = "Tuliyollal/13.9/13.4") : ILiveGame
 {
     private static readonly string[] SlotNames = ["Main Hand", "Off Hand", "Head", "Body", "Hands", "", "Legs", "Feet", "Ears", "Neck", "Wrists", "Right Ring", "Left Ring"];
 
@@ -125,7 +126,15 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
             .Select(one => new WornItem(
                 Array.IndexOf(SlotNames, one.Groups["slot"].Value), one.Groups["name"].Value, int.Parse(one.Groups["level"].Value, CultureInfo.InvariantCulture),
                 one.Groups["stats"] is { Success: true } stats ? stats.Value.Trim() : null, one.Groups["materia"] is { Success: true } materia ? materia.Value.Trim() : null));
-        return Task.FromResult<Belongings?>(new(files.FindJob(job)!.Id, [.. worn], items.ToDictionary(item => item, Count), level, world));
+        return Task.FromResult<Belongings?>(new(files.FindJob(job)!.Id, [.. worn], items.ToDictionary(item => item, Count), level, world, Stand()));
+
+        Standing? Stand()
+        {
+            if (at.Split('/') is not [var name, var x, var y] || files.Zones.Find(name) is not { } zone)
+                return null;
+            var (left, top) = zone.ToWorld(double.Parse(x, CultureInfo.InvariantCulture), double.Parse(y, CultureInfo.InvariantCulture));
+            return new Standing(zone.Id, zone.MapId, left, top);
+        }
 
         // 1 is gil and 28 is Poetics. They have no other gear, and a little of everything else.
         long Count(uint item) => item switch { 1 => 1_842_300, 28 => 1480, _ => files.FindGear(item) is null ? item % 50 : 0 };
