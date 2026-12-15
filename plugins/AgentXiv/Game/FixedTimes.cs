@@ -5,21 +5,19 @@ using System.Linq;
 namespace AgentXiv.Game;
 
 /// <summary>
-/// What happens at fixed times that the game's files don't have. Each repeats from its first time on, in UTC, so
-/// daylight saving changes nothing. Checked on 2026-12-15 on the two pages next to each. Destructoid,
-/// Icy Veins and MMOGAH only open in a browser, so of those it was the search result.
+/// What happens at fixed times that the game doesn't give in numbers. Each repeats from its first time on, in UTC, so
+/// daylight saving changes nothing. The game says most of them in its texts, with the hour in Japan and the weekday in a
+/// macro: "DevHost find &lt;sqpack folder&gt; all 'setresettime'" prints them. All were compared on 2026-12-15, for patch 7.58.
 /// </summary>
 public static class FixedTimes
 {
-    private const string Lodestone = "https://na.finalfantasyxiv.com/lodestone/playguide/contentsguide/goldsaucer";
     private const string Wiki = "https://ffxiv.consolegameswiki.com/wiki";
-    private const string Timers = $"{Wiki}/Timers";
-    private const string Resets = "https://www.inverse.com/gaming/final-fantasy-14-ffxiv-weekly-daily-reset-time-endwalker";
 
+    /// <param name="Source">The sheet and row of the game's text, or two sources that don't copy each other.</param>
     /// <param name="Lasts">For something that is open for a while instead of happening at once.</param>
     /// <param name="OnRequest">Not in the note that comes with every message, because few questions need it.</param>
     public sealed record FixedTime(
-        string Name, string What, DateTimeOffset First, TimeSpan Every, string Source, string SecondSource, TimeSpan Lasts = default, bool OnRequest = false)
+        string Name, string What, DateTimeOffset First, TimeSpan Every, string Source, TimeSpan Lasts = default, bool OnRequest = false)
     {
         public DateTimeOffset NextAfter(DateTimeOffset now) => LastBefore(now) + Every;
 
@@ -32,45 +30,49 @@ public static class FixedTimes
     private static readonly TimeSpan Day = TimeSpan.FromDays(1);
     private static readonly TimeSpan Week = TimeSpan.FromDays(7);
 
-    public static readonly FixedTime DailyReset = new("Daily reset", "Duty Roulette bonuses, Allied Society quests, Mini Cactpot tickets", At(1, 15), Day, Timers, Resets);
+    public static readonly FixedTime DailyReset = new("Daily reset", "Duty Roulette bonuses, Allied Society quests, mark bills, Mini Cactpot tickets", At(1, 15), Day,
+        "ContentRoulette 1, HowToPage 1441 and 1792, ComDefMobOfficer_00180 11, CmnGscDailyLotDescription_00226 2");
 
-    public static readonly FixedTime WeeklyReset = new("Weekly reset", "weekly tomestone cap, raid loot, Custom Deliveries, Challenge Log, new Fashion Report theme", At(2, 8), Week, Timers, Resets);
+    public static readonly FixedTime WeeklyReset = new(
+        "Weekly reset", "weekly tomestone cap, loot of raids that still limit it, Custom Deliveries, Wondrous Tails, elite mark bills, Challenge Log, squadron missions, new Fashion Report theme",
+        At(2, 8), Week, "HowToPage 1382, DescriptionString 1643, CmnCntWeeklyBingo_00372 23, ComDefMobOfficer_00180 21, MainCommand 60, ComArmGcArmyOfficer_00342 57, CtsFckAttendant_00454 9");
 
-    public static readonly FixedTime Leves = new("Levequest allowances", "3 more", At(1, 0), TimeSpan.FromHours(12), Timers,
-        "https://www.destructoid.com/ffxiv-reset-timer-explained-when-does-the-daily-and-weekly-reset-happen/");
+    public static readonly FixedTime Leves = new("Levequest allowances", "3 more", At(1, 0), TimeSpan.FromHours(12), $"HowToPage 501 for the 12 hours, {Wiki}/Timers and github.com/MidoriKami/DailyDuty for when");
 
-    public static readonly FixedTime Boats = new("Ocean fishing boarding", "", At(1, 0), TimeSpan.FromHours(2), $"{Wiki}/Ocean_Fishing",
-        "https://www.gladiatorboost.com/tools/ffxiv-ocean-fishing-schedule", TimeSpan.FromMinutes(15), OnRequest: true);
+    public static readonly FixedTime Boats = new("Ocean fishing boarding", "", At(1, 0), TimeSpan.FromHours(2),
+        "DescriptionString 320 for the length, github.com/priestkos/ocean-fishing and github.com/Ottermandias/GatherBuddy for when", TimeSpan.FromMinutes(15), OnRequest: true);
 
     public static readonly IReadOnlyList<FixedTime> All =
     [
         DailyReset,
-        new("Grand Company reset", "supply and provisioning missions, squadron training", At(1, 20), Day, Timers, Resets),
+        new("Grand Company reset", "supply and provisioning missions, squadron training", At(1, 20), Day, "ComArmGcArmyOfficer_00342 72 for the training, DailyDuty and the wiki's Timers for the missions"),
         Leves,
         WeeklyReset,
-        new("Fashion Report judging", "the theme is out from the weekly reset on", At(5, 8), Week,
-            $"{Lodestone}/fashionreport/", $"{Wiki}/Fashion_Report", TimeSpan.FromDays(4)),
+        new("Fashion Report judging", "the theme is out from the weekly reset on", At(5, 8), Week, "CtsFckAttendant_00454 10", TimeSpan.FromDays(4)),
         Boats,
-        // Which GATE it is differs between sources, so it isn't said.
-        new("Next GATE at the Gold Saucer", "", At(1, 0), TimeSpan.FromMinutes(20), $"{Wiki}/GATE",
-            "https://www.icy-veins.com/ffxiv/gold-saucer-hub", OnRequest: true),
-        new("Cosmic Exploration daily reset", "daily successes", At(1, 9), Day, $"{Wiki}/Stellar_Successes", "https://www.mmogah.com/ffxiv/timers", OnRequest: true),
-        // Some articles count four days for the entry period and are a day off after that. The Lodestone says five, and then four for the results.
+        Gate(0, "Cliffhanger, Leap of Faith or Air Force One"),
+        Gate(20, "The Slice Is Right, Any Way the Wind Blows or Air Force One"),
+        Gate(40, "Leap of Faith, The Slice Is Right or Air Force One"),
+        new("Cosmic Exploration daily reset", "daily successes", At(1, 9), Day, "DescriptionString 1361", OnRequest: true),
         new("Housing lottery entry period", "results come when it closes; maintenance can move it, and Timers in the game shows it", At(1, 15), TimeSpan.FromDays(9),
-            "https://na.finalfantasyxiv.com/lodestone/playguide/contentsguide/housing_land/", "https://eorzea-weather.com/en/housing", TimeSpan.FromDays(5), OnRequest: true),
+            "DescriptionString 553 for the five and four days, https://eorzea-weather.com/en/housing for when", TimeSpan.FromDays(5), OnRequest: true),
     ];
+
+    /// <summary>Which of the three it is, is chance.</summary>
+    private static FixedTime Gate(int minute, string which) => new(
+        "GATE at the Gold Saucer", $"one of {which}", At(1, 0).AddMinutes(minute), TimeSpan.FromHours(1), "CmnGscEstablishmentGuidance_00241 36 to 38, and the notes of patch 7.4 for the minutes", OnRequest: true);
 
     /// <summary>The drawing of the Jumbo Cactpot, by the number of the region in the game's WorldDCGroupType sheet.</summary>
     public static FixedTime? FindJumboCactpot(uint? region) => region switch
     {
         1 => Drawing(At(6, 12)),
-        2 => Drawing(At(7, 2)),
+        2 or 7 => Drawing(At(7, 2)),
         3 => Drawing(At(6, 19)),
         4 => Drawing(At(6, 9)),
         _ => null,
     };
 
-    private static FixedTime Drawing(DateTimeOffset first) => new("Jumbo Cactpot drawing", "", first, Week, $"{Lodestone}/cactpot/", $"{Wiki}/Jumbo_Cactpot");
+    private static FixedTime Drawing(DateTimeOffset first) => new("Jumbo Cactpot drawing", "", first, Week, "Addon 9280, which has all regions");
 
     /// <summary>A time in the first week of 2024, which started on a Monday.</summary>
     private static DateTimeOffset At(int day, int hour) => new(2024, 1, day, hour, 0, 0, TimeSpan.Zero);

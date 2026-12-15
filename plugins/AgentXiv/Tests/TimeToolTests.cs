@@ -153,7 +153,7 @@ public sealed class TimeToolTests
     public void Starts_at_the_moment_they_ask_about()
     {
         Assert.Contains("- tomorrow 20:00, in 1 d 8 h: Indigo", Tools.DescribeSchedule("boats", null, "2026-12-16 18:30", null, null, Utc(12, 15, 12)), StringComparison.Ordinal);
-        Assert.Contains("GATE at the Gold Saucer: today 18:40, in 6 h 40 min", Tools.DescribeSchedule("events", null, "18:30", null, null, Utc(12, 15, 12)), StringComparison.Ordinal);
+        Assert.Contains("GATE at the Gold Saucer: today 18:40, in 6 h 40 min (one of Leap of Faith, The Slice Is Right or Air Force One)", Tools.DescribeSchedule("events", null, "18:30", null, null, Utc(12, 15, 12)), StringComparison.Ordinal);
         Assert.Contains("is over", Tools.DescribeSchedule("boats", null, "2026-12-14 18:30", null, null, Utc(12, 15, 12)), StringComparison.Ordinal);
         Assert.Contains("too far ahead", Tools.DescribeSchedule("boats", null, "2027-12-14 18:30", null, null, Utc(12, 15, 12)), StringComparison.Ordinal);
         Assert.Contains("isn't a time", Tools.DescribeSchedule("boats", null, "soon", null, null, Utc(12, 15, 12)), StringComparison.Ordinal);

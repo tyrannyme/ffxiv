@@ -7,6 +7,8 @@ namespace AgentXiv.Game;
 
 /// <summary>
 /// What the running game says the player has done and has left, today and this week. Null is what it doesn't know (yet).
+/// The limits in the texts are the game's own: HowToPage 1441 for 12 quests and 501 for 100 allowances, DescriptionString
+/// 1643 for 12 deliveries, Addon 5610 for 9 seals.
 /// </summary>
 public sealed record OpenTasks
 {
