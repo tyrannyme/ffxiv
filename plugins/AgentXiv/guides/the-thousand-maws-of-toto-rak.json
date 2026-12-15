@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T10:32:19.000Z",
     "tracking": {
       "mode": "sequence"
@@ -60,6 +61,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky"]
+            },
+            "glance": {
+              "see": "Everyone near the Coeurl gets poisoned, again and again.",
+              "do": "Don’t need to be close? Stay away.",
+              "say": "The mist has no cast, and it only reaches people near the boss. The tank and melee can’t avoid it.",
+              "roles": {
+                "tank": {
+                  "do": "Keep fighting, you can’t avoid it.",
+                  "say": "The poison comes back again and again. The healer keeps you up."
+                },
+                "melee": {
+                  "do": "Keep fighting, you can’t avoid it.",
+                  "say": "The poison comes back again and again. The healer keeps you up."
+                },
+                "healer": {
+                  "do": "Heal the tank and melee often.",
+                  "say": "They are poisoned almost all the time, and Esuna doesn’t remove it. Stay away from the boss yourself."
+                }
+              }
             }
           }
         ]
@@ -94,6 +114,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky"]
+            },
+            "glance": {
+              "see": "Two Warden’s Whips join the fight.",
+              "do": "Kill both Whips, then the Coeurl.",
+              "say": "They die quickly. The Coeurl still poisons everyone near it."
             }
           }
         ]
@@ -122,13 +147,27 @@
             "mechanicName": "Graffias's Tail",
             "command": "Switch to the tail immediately.",
             "see": "The tail's skin falls off and the tail becomes targetable",
-            "detail": "Breaking the tail stops Deadly Thrust's poison puddles, stuns Graffias, and gives the boss Vulnerability Up for 60 seconds.",
+            "detail": "Breaking the tail stops Deadly Thrust's poison puddles and gives the boss Vulnerability Up for 60 seconds.",
             "cues": ["adds", "poison"],
+            "castActionIds": [702],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Graffias sheds its tail, and you can target the tail.",
+              "do": "Attack the tail right away.",
+              "say": "Its poison pools keep coming until the tail is dead. After that the boss takes more damage for a minute.",
+              "cases": [
+                {
+                  "casts": [702],
+                  "see": "A large green poison pool appears under somebody.",
+                  "do": "Get out of the poison pool.",
+                  "say": "It hurts as long as you stand in it. More come until the tail is dead."
+                }
+              ]
             }
           },
           {
@@ -151,6 +190,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "game-data", "bossmod"]
+            },
+            "glance": {
+              "see": "A web pod lands where somebody stands.",
+              "do": "Walk away from the pod.",
+              "say": "It explodes in a circle and poisons you. Don’t step into the green slime at the edge, it makes you slow."
             }
           }
         ]
@@ -187,10 +231,10 @@
       {
         "id": "cgwiki",
         "title": "The Thousand Maws of Toto-Rak",
-        "url": "https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=The_Thousand_Maws_of_Toto-Rak&oldid=1490662",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Thousand_Maws_of_Toto-Rak?oldid=1599291",
         "kind": "wiki",
-        "revision": "oldid 1490662",
-        "retrievedAt": "2026-08-09T10:32:19.000Z"
+        "revision": "oldid 1599291",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -207,16 +251,23 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-thousand-maws-of-toto-rak",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T10:32:19.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Graffias module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D05Totorak/D053Graffias.cs",
+        "title": "BossMod: The Thousand Maws of Toto–Rak",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D05Totorak",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T10:32:19.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ff14beginnersite",
+        "title": "ff14beginnersite.com: The Thousand Maws of Toto–Rak",
+        "url": "https://ff14beginnersite.com/dungeons-toto-rak/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

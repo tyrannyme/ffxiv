@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T10:31:26.000Z",
     "tracking": {
       "mode": "sequence"
@@ -37,7 +38,7 @@
             "placement": "lead",
             "when": "A roaming Manor Maidservant joins the pull",
             "severity": "wipe-risk",
-            "command": "Focus it; interrupt Dark Mist or leave the circle.",
+            "command": "Focus it; stun Dark Mist or leave the circle.",
             "see": "A succubus patrol stops and begins a long point-blank cast",
             "detail": "Maidservants can wander into a pack after it is engaged. Dark Mist inflicts Terror if it lands, so do not let an unexpected patrol disable the tank or healer.",
             "cues": ["adds"],
@@ -46,14 +47,29 @@
               "sourceIds": ["cgwiki", "thonky", "xivapi-actions"]
             },
             "roleNotes": {
-              "tank": "Use Interject when the cast bar flashes.",
-              "ranged": "Use Head Graze if the tank does not interrupt it."
+              "tank": "Stun it with Low Blow. Interject doesn't stop this cast.",
+              "melee": "Leg Sweep stops the cast too."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "xivapi-actions"]
+            },
+            "glance": {
+              "see": "A maid starts a long cast with a big circle around her.",
+              "do": "Get out of the circle, then kill her.",
+              "say": "It freezes you in fear, and you can’t do anything. Maids walk around, so one can join in the middle of a fight.",
+              "roles": {
+                "tank": {
+                  "do": "Stun her with Low Blow, or get out.",
+                  "say": "It freezes you in fear, and you can’t do anything. Interject doesn’t work on this one, only a stun."
+                },
+                "melee": {
+                  "do": "Stun her with Leg Sweep, or get out.",
+                  "say": "It freezes you in fear, and you can’t do anything. A stun stops the cast."
+                }
+              }
             }
           }
         ]
@@ -79,9 +95,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Dark Mist",
-            "command": "Interrupt Dark Mist or leave the boss's circle.",
+            "command": "Stun Dark Mist or leave the boss's circle.",
             "see": "The Claviger begins a long point-blank cast",
-            "detail": "The large circle is the only attack here that needs advance attention. Stun or interrupt it when available; otherwise move outside the telegraph before the cast ends.",
+            "detail": "The large circle is the only attack here that needs advance attention. A stun stops it, an interrupt doesn't; otherwise move outside the telegraph before the cast ends.",
             "cues": ["cleave"],
             "castActionIds": [705],
             "castBar": {
@@ -89,14 +105,30 @@
               "sourceIds": ["bossmod", "cgwiki", "xivapi-actions"]
             },
             "roleNotes": {
-              "tank": "Interject or stun the cast without turning the boss into the party.",
-              "ranged": "Head Graze can stop the cast if it is flashing."
+              "tank": "Low Blow stops the cast. Keep the boss turned away from the party.",
+              "melee": "Leg Sweep can stop the cast.",
+              "ranged": "Head Graze doesn't stop this cast. Use it on Void Fire II."
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["bossmod", "cgwiki", "icy-veins", "xivapi-actions"]
+            },
+            "glance": {
+              "see": "The Claviger starts a long cast with a big circle.",
+              "do": "Get out of the circle.",
+              "say": "It freezes you in fear, and you can’t do anything. Stay out of the space in front of her too: she hits there without a warning.",
+              "roles": {
+                "tank": {
+                  "do": "Stun her with Low Blow, or get out.",
+                  "say": "It freezes you in fear. Interject doesn’t work on it. Keep her turned away from the others, she hits everyone in front of her."
+                },
+                "melee": {
+                  "do": "Stun her with Leg Sweep, or get out.",
+                  "say": "It freezes you in fear, and you can’t do anything. Stay behind her: she hits everyone in front without a warning."
+                }
+              }
             }
           }
         ]
@@ -122,6 +154,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "thonky", "autoduty"]
+            },
+            "glance": {
+              "see": "The Claviger is dead, and a Green Key lies on the floor.",
+              "do": "Take the key and go back.",
+              "say": "It opens the Ivy Door that you passed on the way. Don’t take the door that just opened in this room, it leads back to the start."
             }
           }
         ]
@@ -151,6 +188,7 @@
             "see": "The imp starts casting a reflective ice buff",
             "detail": "Ice Spikes punishes attackers and can apply Slow. After the lower-health Jester dies, finish the Steward and step out when it casts Soul Drain.",
             "cues": ["adds"],
+            "castActionIds": [859, 860],
             "castBar": {
               "abilityName": "Ice Spikes",
               "sourceIds": ["cgwiki", "gamerescape", "xivapi-actions"]
@@ -164,6 +202,29 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape", "icy-veins", "xivapi-actions"]
+            },
+            "glance": {
+              "see": "The Jester starts to cast Ice Spikes.",
+              "do": "Somebody interrupt the Jester.",
+              "say": "If it finishes, the ice hurts and sometimes slows everyone who hits it.",
+              "roles": {
+                "tank": {
+                  "do": "Use Interject on the Jester.",
+                  "say": "If the cast finishes, the ice hurts and sometimes slows everyone who hits it."
+                },
+                "ranged": {
+                  "do": "Use Head Graze on the Jester.",
+                  "say": "If the cast finishes, the ice hurts and sometimes slows everyone who hits it."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [860],
+                  "see": "The Steward casts with a big circle around it.",
+                  "do": "Get away from the Steward.",
+                  "say": "The circle hits everyone close to it. A stun also stops the cast."
+                }
+              ]
             }
           }
         ]
@@ -189,6 +250,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "autoduty"]
+            },
+            "glance": {
+              "see": "A Bloody Parchment and a glowing blue light appear.",
+              "do": "Take the parchment, use the light.",
+              "say": "The light brings you back to the entrance. The parchment then opens the sealed barrier on the stairs."
             }
           }
         ]
@@ -217,7 +283,7 @@
             "command": "Turn away from the Sentry before the gaze ends.",
             "see": "An untargetable Manor Sentry casts beside the arena",
             "detail": "Later, Beguiling Mist forces you to walk toward Amandine while the Sentry prepares the same gaze. As soon as Seduced releases you, turn your character away from the Sentry.",
-            "castActionIds": [28648],
+            "castActionIds": [28648, 28649],
             "castBar": {
               "abilityName": "Petrifying Eye",
               "sourceIds": ["bossmod", "cgwiki", "icy-veins", "xivapi-actions"]
@@ -227,6 +293,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["bossmod", "cgwiki", "icy-veins", "thonky", "xivapi-actions"]
+            },
+            "glance": {
+              "see": "A Sentry at the side casts, and a big eye appears.",
+              "do": "Turn your back to the Sentry.",
+              "say": "Everyone who looks at it when the cast ends is hit. You can’t attack it, so just look away.",
+              "cases": [
+                {
+                  "casts": [28649],
+                  "see": "Lady Amandine casts from the side of the room.",
+                  "do": "Turn away as soon as you can move.",
+                  "say": "You walk towards her and can’t stop it. When it lets go of you, turn your back to the Sentry at once."
+                }
+              ]
             }
           },
           {
@@ -238,7 +317,7 @@
             "see": "Void Call summons a targetable succubus",
             "detail": "The Handmaiden shields Amandine if its cast completes. Swap immediately; the other summoned add, Manor Sentry, cannot be attacked.",
             "cues": ["adds"],
-            "castActionIds": [28641],
+            "castActionIds": [28640, 28641],
             "castBar": {
               "abilityName": "Stoneskin",
               "sourceIds": ["bossmod", "icy-veins", "xivapi-actions"]
@@ -248,6 +327,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["bossmod", "cgwiki", "icy-veins", "thonky", "xivapi-actions"]
+            },
+            "glance": {
+              "see": "A Handmaiden joins and starts to cast Stoneskin.",
+              "do": "Kill the Handmaiden first.",
+              "say": "If she finishes, Lady Amandine gets a shield and the fight takes longer.",
+              "cases": [
+                {
+                  "casts": [28640],
+                  "see": "Lady Amandine calls for help.",
+                  "do": "Look who comes.",
+                  "say": "Is it a Handmaiden? Kill her first. Is it a Sentry? You can’t attack that one, so turn your back to it."
+                }
+              ]
             }
           },
           {
@@ -273,6 +365,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["bossmod", "cgwiki", "icy-veins", "thonky", "xivapi-actions"]
+            },
+            "glance": {
+              "see": "Lady Amandine starts a long cast at the tank.",
+              "do": "Interrupt it if you can.",
+              "say": "It’s a big hit on the tank alone. Interject and Head Graze both stop it.",
+              "roles": {
+                "tank": {
+                  "do": "Use Interject.",
+                  "say": "It’s a big hit on you. If you can’t stop it, use a defensive skill."
+                },
+                "ranged": {
+                  "do": "Use Head Graze on her.",
+                  "say": "It stops a big hit on the tank."
+                },
+                "healer": {
+                  "do": "Get ready to heal the tank.",
+                  "say": "It’s a big hit on the tank alone, if nobody stops the cast."
+                }
+              }
             }
           }
         ]
@@ -315,10 +426,10 @@
       {
         "id": "cgwiki",
         "title": "Haukke Manor",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Haukke_Manor",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Haukke_Manor?oldid=1599296",
         "kind": "wiki",
-        "revision": "oldid 1506809",
-        "retrievedAt": "2026-08-09T10:31:26.000Z"
+        "revision": "oldid 1599296",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -336,7 +447,7 @@
         "kind": "article",
         "author": "Thonky",
         "revision": "2023-10-01",
-        "retrievedAt": "2026-08-09T10:31:26.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamerescape",
@@ -348,12 +459,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Haukke Manor modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D06Haukke",
+        "title": "BossMod: Haukke Manor",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D06Haukke",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T10:31:26.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "autoduty",
@@ -363,6 +474,29 @@
         "author": "AutoDuty contributors",
         "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
         "retrievedAt": "2026-08-09T10:31:26.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Haukke Manor",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/haukke_manor.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ff14beginnersite",
+        "title": "ff14beginnersite.com: Haukke Manor",
+        "url": "https://ff14beginnersite.com/dungeons-haukke-manor/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "fawnleaper-github",
+        "title": "fawnleaper.github.io: Haukke Manor",
+        "url": "https://fawnleaper.github.io/arr/haukke",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -59,6 +60,21 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "game8-jp"]
+            },
+            "glance": {
+              "see": "Three birds fight next to the Pelican.",
+              "do": "Kill the small birds first.",
+              "say": "Their breath poisons you or puts you to sleep. More come later in the fight.",
+              "roles": {
+                "tank": {
+                  "do": "Take the small birds, turn them away.",
+                  "say": "They breathe poison and sleep at whoever is in front of them. Keep the others out of it."
+                },
+                "healer": {
+                  "do": "Use Esuna on poison and sleep.",
+                  "say": "The small birds breathe it at whoever is in front of them. More of them come later."
+                }
+              }
             }
           }
         ]
@@ -96,6 +112,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "game8-jp"]
+            },
+            "glance": {
+              "see": "A Tempest Biast appears and chases Brayflox.",
+              "do": "Kill the Biast, stay off Brayflox.",
+              "say": "She makes the drake angry and runs to one of you. It breathes fire at her, too fast to dodge, so stand away from the others.",
+              "roles": {
+                "tank": {
+                  "do": "Take the Biast away from Brayflox.",
+                  "say": "Keep the drake turned away from the others. It also breathes fire at Brayflox when she runs to one of you."
+                }
+              }
             }
           }
         ]
@@ -130,6 +157,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "game8-jp", "ffxiv-data"]
+            },
+            "glance": {
+              "see": "Somebody is caught in a big bubble.",
+              "do": "Attack the bubble.",
+              "say": "The player inside can’t move and loses health until the bubble breaks. If it’s you, hit it too."
             }
           }
         ]
@@ -158,7 +190,7 @@
             "see": "Poison pods land, grow, and begin covering the floor",
             "detail": "The pods explode in much larger circles than their landing markers. From the second Toxic Vomit onward, a second set follows: wait for the first circles to vanish, then move into their old space before the later set explodes.",
             "cues": ["poison", "sequence"],
-            "castActionIds": [28656],
+            "castActionIds": [28656, 28657, 28658],
             "castBar": {
               "abilityName": "Toxic Vomit",
               "sourceIds": ["bossmod", "ffxiv-data"]
@@ -171,6 +203,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "game8-jp", "bossmod", "ffxiv-data"]
+            },
+            "glance": {
+              "see": "Small circles appear, and green pods land there.",
+              "do": "Walk far away from the pods.",
+              "say": "They explode in big circles and poison you. Later a second set follows: when the first ones blew up, step into that place.",
+              "roles": {
+                "healer": {
+                  "do": "Walk far away from the pods.",
+                  "say": "They explode in big circles. Use Esuna on everyone who gets poisoned. Later a second set follows: step where the first ones blew up."
+                }
+              }
             }
           }
         ]
@@ -189,10 +232,10 @@
       {
         "id": "cgwiki",
         "title": "Brayflox's Longstop",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Brayflox%27s_Longstop",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Brayflox%27s_Longstop?oldid=1599300",
         "kind": "wiki",
-        "revision": "oldid 1486073",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599300",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -210,7 +253,7 @@
         "kind": "article",
         "author": "Game8",
         "revision": "2025-11-20",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxiv-data",
@@ -223,12 +266,28 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Aiatar module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D07Brayflox/D074Aiatar.cs",
+        "title": "BossMod: Brayflox's Longstop",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D07Brayflox",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Brayflox's Longstop",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/brayfloxs_longstop.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ff14beginnersite",
+        "title": "ff14beginnersite.com: Brayflox's Longstop",
+        "url": "https://ff14beginnersite.com/dungeons-brayfloxs-longstop/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

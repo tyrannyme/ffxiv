@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -50,6 +51,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "crystal-universe", "ff14-beginner"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A Gas Bomb starts to swell, with a big circle around it.",
+              "do": "Get out of the circle at once.",
+              "say": "The explosion can kill you. A bomb that comes from a chain winch blows up by itself, so leave it alone."
             }
           }
         ]
@@ -80,7 +87,7 @@
             "see": "Two sets of four cone telegraphs form around Firemane",
             "detail": "Wait outside the first set. As soon as those cones resolve, move into their cleared spaces before the second set erupts.",
             "cues": ["sequence", "cleave"],
-            "castActionIds": [40587],
+            "castActionIds": [40587, 40588, 40589],
             "castBar": {
               "abilityName": "Fireflow",
               "sourceIds": ["cgwiki", "poppoco", "game-data"]
@@ -90,6 +97,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "crystal-universe", "poppoco", "game-data"]
+            },
+            "glance": {
+              "see": "Four big cones spread out from Firemane.",
+              "do": "Stand between the cones.",
+              "say": "Right after they blow, a second set hits the gaps. Step into the place that just blew.",
+              "cases": [
+                {
+                  "casts": [40589],
+                  "see": "The first cones are gone, the gaps blow up next.",
+                  "do": "Step into where the first cones were.",
+                  "say": "Where you stood before is hit now. The spots that just blew are safe."
+                }
+              ]
             }
           }
         ]
@@ -118,8 +138,8 @@
             "mechanicName": "Hydroelectric Shock",
             "command": "Climb onto dry dirt before the water discharges.",
             "see": "The pool crackles and glows purple",
-            "detail": "Any dirt slope around the pool is safe. Stay out of the water until the discharge finishes; ranged attacks can continue from the slope.",
-            "castActionIds": [40593],
+            "detail": "The dirt slopes that stay dry are at two opposite ends of the pool. Stay out of the water until the discharge finishes; ranged attacks can continue from the slope.",
+            "castActionIds": [40593, 41113],
             "castBar": {
               "abilityName": "Hydroelectric Shock",
               "sourceIds": ["cgwiki", "poppoco", "game-data"]
@@ -129,6 +149,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "crystal-universe", "poppoco", "game-data"]
+            },
+            "glance": {
+              "see": "The water crackles and turns purple.",
+              "do": "Get out of the water.",
+              "say": "Go up a dry dirt slope at either end of the pool. You can come back after the shock."
             }
           }
         ]
@@ -169,6 +194,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "crystal-universe", "poppoco", "game-data"]
+            },
+            "glance": {
+              "see": "Tangata burns and can’t be hurt. Two torches light up.",
+              "do": "Kill the wisps flying to Tangata.",
+              "say": "Each wisp that reaches him blows up and hurts everyone. When they are all dead, you can hit him again."
             }
           },
           {
@@ -180,7 +210,7 @@
             "see": "A center circle appears before two outward donut rings",
             "detail": "Let the center circle resolve, then step into it. The following two rings expand outward, leaving that center safe.",
             "cues": ["donut", "sequence"],
-            "castActionIds": [40599],
+            "castActionIds": [40599, 40600, 40601],
             "castBar": {
               "abilityName": "Plain Pound",
               "sourceIds": ["cgwiki", "poppoco", "game-data"]
@@ -190,6 +220,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "crystal-universe", "poppoco", "game-data"]
+            },
+            "glance": {
+              "see": "Tangata casts with a big circle around him.",
+              "do": "Stand just outside the circle.",
+              "say": "As soon as it blows, step into the middle. Two rings follow, each one farther out.",
+              "cases": [
+                {
+                  "casts": [40600, 40601],
+                  "see": "The circle is gone, and the rings around it are next.",
+                  "do": "Go into the middle now.",
+                  "say": "The rings hit everything farther out. The place where the circle was stays safe."
+                }
+              ]
             }
           }
         ]
@@ -217,10 +260,10 @@
       {
         "id": "cgwiki",
         "title": "Halatali",
-        "url": "https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Halatali&oldid=1487918",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Halatali?oldid=1487918",
         "kind": "wiki",
         "revision": "oldid 1487918",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "crystal-universe",
@@ -229,7 +272,7 @@
         "kind": "article",
         "author": "Crystal Universe",
         "revision": "Patch 7.1 update",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "poppoco",
@@ -238,7 +281,7 @@
         "kind": "article",
         "author": "pyonnyan",
         "revision": "2024-12-20",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ff14-beginner",
@@ -246,7 +289,7 @@
         "url": "https://ff14beginnersite.com/dungeons-halatali/",
         "kind": "article",
         "revision": "pre-7.1 bosses; unchanged trash only",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -256,6 +299,15 @@
         "author": "xivapi",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Halatali",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D04Halatali",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

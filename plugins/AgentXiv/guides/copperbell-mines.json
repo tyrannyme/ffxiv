@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T10:30:00.000Z",
     "tracking": {
       "mode": "sequence",
@@ -46,6 +47,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky"]
+            },
+            "glance": {
+              "see": "Rubble blocks the way, with a Powder Chamber next to it.",
+              "do": "Pick up the Firesand nearby.",
+              "say": "Put it in the Powder Chamber, then use the Blasting Device. If it won’t go in, you missed one: look around, or kill the Blasting Caps in the side rooms."
             }
           }
         ]
@@ -71,11 +77,11 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Lumbering Leap",
-            "command": "Move to the edge; keep dodging each landing.",
+            "command": "Stand in the gap at the edge that no circle covers.",
             "see": "Lumbering Leap cast and three huge landing circles",
-            "detail": "The three circles leave only a small safe area. Re-read the floor after every jump instead of stopping after the first dodge.",
+            "detail": "He jumps into the three circles one after another, and together they leave only a small safe area. Find the gap that all three leave free and stay there until the last jump.",
             "cues": ["sequence"],
-            "castActionIds": [28543],
+            "castActionIds": [28543, 28544],
             "castBar": {
               "abilityName": "Lumbering Leap",
               "sourceIds": ["action-sheet", "bossmod"]
@@ -85,6 +91,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "action-sheet", "bossmod"]
+            },
+            "glance": {
+              "see": "Three huge circles cover almost the whole floor.",
+              "do": "Go to the gap at the edge.",
+              "say": "He jumps into the circles one after another. Stay in the spot that none of them covers until the last jump is over."
             }
           }
         ]
@@ -114,7 +125,7 @@
             "see": "Divide cast, then Ichorous Drips and circular telegraphs",
             "detail": "The drips appear around the room and each Burst covers the area around it. Move early so overlapping circles do not trap you.",
             "cues": ["adds", "sequence"],
-            "castActionIds": [28463],
+            "castActionIds": [28463, 28465],
             "castBar": {
               "abilityName": "Divide",
               "sourceIds": ["action-sheet", "bossmod"]
@@ -124,6 +135,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "action-sheet", "bossmod"]
+            },
+            "glance": {
+              "see": "The slime splits, and small drips land around the room.",
+              "do": "Walk away from the small drips.",
+              "say": "Each drip explodes in a wide circle a few seconds later. Find a gap between them early."
             }
           }
         ]
@@ -163,6 +179,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "action-sheet", "bossmod"]
+            },
+            "glance": {
+              "see": "A huge ring covers the floor, only its middle is free.",
+              "do": "Run right under Gyges.",
+              "say": "The ring reaches the walls, so running away doesn’t help. The only safe spot is under his feet."
             }
           },
           {
@@ -174,7 +195,7 @@
             "see": "Gigantic Smash cast and circles filling the arena",
             "detail": "The boss-centered circle is joined by circles around the room. Use one of the gaps between the outer circles.",
             "cues": ["sequence"],
-            "castActionIds": [28760],
+            "castActionIds": [28760, 28761],
             "castBar": {
               "abilityName": "Gigantic Smash",
               "sourceIds": ["action-sheet", "bossmod"]
@@ -184,6 +205,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "action-sheet", "bossmod"]
+            },
+            "glance": {
+              "see": "Gyges casts in the middle with a circle around him.",
+              "do": "Leave the middle.",
+              "say": "Five more circles come near the edge right after. Stand in a gap between them.",
+              "cases": [
+                {
+                  "casts": [28761],
+                  "see": "Five circles appear around the edge.",
+                  "do": "Stand in a gap between the circles.",
+                  "say": "They explode together, soon after the big one in the middle."
+                }
+              ]
             }
           }
         ]
@@ -228,19 +262,20 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Copperbell Mines modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D03Copperbell",
+        "title": "BossMod: Copperbell Mines",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D03Copperbell",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T10:30:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Copperbell Mines",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Copperbell_Mines",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Copperbell_Mines?oldid=1494325",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T10:30:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1494325"
       },
       {
         "id": "icy-veins",
@@ -257,7 +292,14 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/copperbell-mines",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T10:30:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ff14beginnersite",
+        "title": "ff14beginnersite.com: Copperbell Mines",
+        "url": "https://ff14beginnersite.com/dungeons-copperbell/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

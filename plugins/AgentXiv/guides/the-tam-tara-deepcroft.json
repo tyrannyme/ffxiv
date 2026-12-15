@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T10:30:31.000Z",
     "tracking": {
       "mode": "sequence"
@@ -46,9 +47,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Enthunder",
-            "command": "Stun Enthunder before it finishes.",
+            "command": "Interrupt Enthunder before it finishes.",
             "see": "The Soulcounter opens with an Enthunder cast",
-            "detail": "Stopping the opening buff prevents added lightning damage on its auto-attacks. At level 16, use a stun such as Low Blow or Leg Sweep; Paladin can also use Shield Bash.",
+            "detail": "Stopping the opening buff prevents added lightning damage on its auto-attacks. A tank's Interject (level 18) stops it. The cast is very short, so be ready as soon as the Soulcounter appears.",
             "castActionIds": [430],
             "castBar": {
               "abilityName": "Enthunder",
@@ -59,6 +60,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "pocket-guide"]
+            },
+            "glance": {
+              "see": "The Soulcounter starts to cast Enthunder.",
+              "do": "Keep hitting it.",
+              "say": "There is nothing to dodge. It charges its own attacks with lightning, so the tank takes more damage for a while.",
+              "roles": {
+                "tank": {
+                  "do": "Use Interject on it right away.",
+                  "say": "If it finishes, every normal hit on you also does lightning damage. The cast is very short. Interject comes at level 18."
+                }
+              }
             }
           }
         ]
@@ -93,6 +105,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "pocket-guide"]
+            },
+            "glance": {
+              "see": "A small imp appears, tied to Galvanth by a line.",
+              "do": "Kill the imp with the line first.",
+              "say": "Galvanth can’t be hurt while it lives. Other enemies come too, but they can wait. The last time there are two imps."
             }
           },
           {
@@ -100,10 +117,10 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Mind Blast",
-            "command": "Leave melee range before Mind Blast resolves.",
+            "command": "Leave the wide circle before Mind Blast finishes.",
             "see": "Galvanth begins a point-blank Mind Blast cast",
             "detail": "The hit inflicts Paralysis, which can interrupt your actions.",
-            "castActionIds": [362],
+            "castActionIds": [987],
             "castBar": {
               "abilityName": "Mind Blast",
               "sourceIds": ["game-data", "cgwiki", "pocket-guide"]
@@ -113,6 +130,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki", "pocket-guide"]
+            },
+            "glance": {
+              "see": "Galvanth casts with a big circle around him.",
+              "do": "Get out of the circle.",
+              "say": "It paralyzes you, and then some of your actions just fail. The circle is wide, so a small step back isn’t enough."
             }
           }
         ]
@@ -148,10 +170,10 @@
       {
         "id": "cgwiki",
         "title": "The Tam-Tara Deepcroft",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Tam-Tara_Deepcroft?oldid=1490651",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Tam-Tara_Deepcroft?oldid=1599287",
         "kind": "wiki",
-        "revision": "oldid 1490651",
-        "retrievedAt": "2026-08-09T10:30:31.000Z"
+        "revision": "oldid 1599287",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -169,7 +191,7 @@
         "kind": "article",
         "author": "FFXIV Pocket Guide",
         "revision": "Patch 2.0 guide",
-        "retrievedAt": "2026-08-09T10:30:31.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "autoduty",
@@ -179,6 +201,36 @@
         "author": "AutoDuty contributors",
         "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
         "retrievedAt": "2026-08-09T10:30:31.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Tam–Tara Deepcroft",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D02TamTara",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ff14beginnersite",
+        "title": "ff14beginnersite.com: The Tam–Tara Deepcroft",
+        "url": "https://ff14beginnersite.com/dungeons-tamtara/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "justpushstart",
+        "title": "justpushstart.com: The Tam–Tara Deepcroft",
+        "url": "https://www.justpushstart.com/?p=120529",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "fawnleaper-github",
+        "title": "fawnleaper.github.io: The Tam–Tara Deepcroft",
+        "url": "https://fawnleaper.github.io/arr/tamtara",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
