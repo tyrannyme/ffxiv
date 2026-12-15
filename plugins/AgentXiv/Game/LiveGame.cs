@@ -33,6 +33,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     private readonly IFramework framework;
     private readonly IClientState clientState;
     private readonly IPlayerState playerState;
+    private readonly RunRecorder? recorder;
     private volatile bool disposed;
 
     public LiveGame(
@@ -71,6 +72,8 @@ public sealed class LiveGame : ILiveGame, IDisposable
         var lifestream = new LifestreamClient(pluginInterface, log);
         Watcher = new GameEventWatcher(
             Events, State, lifestream, clientState, data, objects, condition, targets, buddies, duty, inventory, marketBoard, chat, toasts, framework, addons, log);
+        if (Variant.IsDev)
+            recorder = new RunRecorder(System.IO.Path.Combine(pluginInterface.ConfigDirectory.FullName, "raid-runs"), State, framework, log);
         Navigation = new NavigationService(vnavmesh, lifestream, new TravelNames(data), State, objects, targets, gui, framework, log, Watcher);
         Actions = new PlayerActionService(State, vnavmesh, objects, targets, data, clientState, unlocks, log, Watcher);
         Quests = new QuestService(data, log);
@@ -92,6 +95,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     public void Dispose()
     {
         disposed = true;
+        recorder?.Dispose();
         Camera.Dispose();
         Navigation.Dispose();
         Watcher.Dispose();
@@ -163,6 +167,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
         {
             if (!playerState.IsLoaded)
                 return null;
+            recorder?.PageAsked();
             return JsonSerializer.SerializeToNode(
                 new
                 {
@@ -170,6 +175,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
                     player = AgentFormat.Player(State.GetPlayer()).Facts,
                     duty = AgentFormat.Duty(State.GetDuty()).Facts,
                     targets = AgentFormat.Targets(State.GetTargets()).Facts,
+                    casts = State.GetEnemyCasts(),
                 },
                 Json) as JsonObject;
         },

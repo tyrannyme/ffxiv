@@ -21,6 +21,17 @@ export type LiveDuty = {
 
 export type Target = { name: string; nameId: number | null; castActionId: number | null };
 
+/** A cast that some enemy has started. `action` is its English name, and the times are seconds. */
+export type Cast = {
+  entityId: number;
+  name: string;
+  nameId: number;
+  actionId: number;
+  action: string;
+  elapsed: number;
+  total: number;
+};
+
 /** The game at one moment. */
 export type Now = {
   at: number;
@@ -29,6 +40,8 @@ export type Now = {
   level: number | null;
   duty?: LiveDuty;
   target?: Target;
+  /** What every enemy casts, also while the player has no target. */
+  casts: Cast[];
 };
 
 /** `Game/AgentFormat.cs` writes these. They are empty while no character is in the world. */
@@ -36,10 +49,13 @@ type Snapshot = {
   player?: { contentId: string; job?: string; level?: number };
   duty?: { inDuty: false } | ({ inDuty: true } & LiveDuty);
   targets?: { hard?: Target | null };
+  casts?: Cast[];
 };
 type Unlocks = { duties?: { contentFinderConditionId: number; completed: boolean | null }[] };
 
 const POLL_MS = 1_250;
+/** Most casts give three to five seconds to react, so a late look costs a lot. */
+const DUTY_POLL_MS = 300;
 const HIDDEN_POLL_MS = 15_000;
 /** The game goes quiet for a moment while it loads a zone. */
 const GRACE_MS = 30_000;
@@ -76,31 +92,35 @@ function usePoll(ask: () => Promise<void>, every: number, about?: string) {
 /** What happens in the game, or undefined when no character is in the world. */
 export function useNow(): { now?: Now; asked: boolean } {
   const [state, setState] = useState<{ now?: Now; asked: boolean }>({ asked: false });
-  usePoll(async () => {
-    const at = Date.now();
-    const snapshot = await api<Snapshot>("GET", "/api/raid/now").catch((): Snapshot => ({}));
-    setState((last) => {
-      if (!snapshot.player?.contentId)
-        return last.now && at - last.now.at < GRACE_MS ? last : { asked: true };
-      const duty = snapshot.duty?.inDuty ? snapshot.duty : undefined;
-      const before = last.now?.duty;
-      return {
-        asked: true,
-        now: {
-          at,
-          character: snapshot.player.contentId,
-          job: snapshot.player.job ?? null,
-          level: snapshot.player.level ?? null,
-          // The list is empty for a moment whenever the game draws it again.
-          duty:
-            duty && duty.objectives.length === 0 && before?.runId === duty.runId
-              ? { ...duty, objectives: before.objectives }
-              : duty,
-          target: snapshot.targets?.hard ?? undefined,
-        },
-      };
-    });
-  }, POLL_MS);
+  usePoll(
+    async () => {
+      const at = Date.now();
+      const snapshot = await api<Snapshot>("GET", "/api/raid/now").catch((): Snapshot => ({}));
+      setState((last) => {
+        if (!snapshot.player?.contentId)
+          return last.now && at - last.now.at < GRACE_MS ? last : { asked: true };
+        const duty = snapshot.duty?.inDuty ? snapshot.duty : undefined;
+        const before = last.now?.duty;
+        return {
+          asked: true,
+          now: {
+            at,
+            character: snapshot.player.contentId,
+            job: snapshot.player.job ?? null,
+            level: snapshot.player.level ?? null,
+            // The list is empty for a moment whenever the game draws it again.
+            duty:
+              duty && duty.objectives.length === 0 && before?.runId === duty.runId
+                ? { ...duty, objectives: before.objectives }
+                : duty,
+            target: snapshot.targets?.hard ?? undefined,
+            casts: snapshot.casts ?? [],
+          },
+        };
+      });
+    },
+    state.now?.duty ? DUTY_POLL_MS : POLL_MS,
+  );
   return state;
 }
 

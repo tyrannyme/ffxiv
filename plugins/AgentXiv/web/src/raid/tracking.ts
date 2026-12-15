@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { guideSections } from "./authoring";
-import type { Now, Target } from "./game";
+import type { Now } from "./game";
 import type { EncounterGuide, EncounterWatchTrigger, GuideSection } from "./types";
 
 /** How far the player is in this run of a duty. */
@@ -17,16 +17,17 @@ const STORAGE_KEY = "agent-xiv:raid-run";
 const normalize = (name: string) =>
   name.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("en");
 
-function matches(trigger: EncounterWatchTrigger, target: Target) {
+function matches(trigger: EncounterWatchTrigger, { casts, target }: Now) {
   if (trigger.type === "cast")
-    return target.castActionId !== null && trigger.actionIds.includes(target.castActionId);
+    return casts.some((cast) => trigger.actionIds.includes(cast.actionId));
+  if (!target) return false;
   return Boolean(
     (target.nameId && trigger.nameIds?.includes(target.nameId)) ||
     trigger.names?.some((name) => normalize(name) === normalize(target.name)),
   );
 }
 
-const starts = (boss: GuideSection, target: Target) =>
+const starts = (boss: GuideSection, now: Now) =>
   (
     boss.watch?.enterWhen ?? [
       {
@@ -35,7 +36,7 @@ const starts = (boss: GuideSection, target: Target) =>
         nameIds: boss.bossNameId ? [boss.bossNameId] : undefined,
       },
     ]
-  ).some((trigger) => matches(trigger, target));
+  ).some((trigger) => matches(trigger, now));
 
 function load(id: string): Run | undefined {
   try {
@@ -52,19 +53,17 @@ function load(id: string): Run | undefined {
  */
 export function advance(guide: EncounterGuide, now: Now, run: Run): Run {
   if (now.duty?.completed) return run.completed ? run : { ...run, completed: true };
-  if (!now.target) return run;
-  const { target } = now;
   const bosses = guideSections(guide, "boss");
   // Some duties have the same boss twice.
-  const stays = run.bossIndex >= 0 && starts(bosses[run.bossIndex], target);
+  const stays = run.bossIndex >= 0 && starts(bosses[run.bossIndex], now);
   const found = stays
     ? -1
-    : bosses.findIndex((boss, index) => index > run.bossIndex && starts(boss, target));
+    : bosses.findIndex((boss, index) => index > run.bossIndex && starts(boss, now));
   const next = found < 0 ? run : { ...run, bossIndex: found };
   const phase = bosses[next.bossIndex]?.watch?.phases?.find(
     (candidate) =>
       !next.phaseIds.includes(candidate.id) &&
-      candidate.enterWhen.some((trigger) => matches(trigger, target)),
+      candidate.enterWhen.some((trigger) => matches(trigger, now)),
   );
   return phase ? { ...next, phaseIds: [...next.phaseIds, phase.id] } : next;
 }

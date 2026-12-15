@@ -324,6 +324,9 @@ public sealed record BuddySnapshot(
 
 // ── Duty / FATEs ────────────────────────────────────────────────────────────
 
+/// <summary>An enemy's cast. Action is its English name, as in the guides.</summary>
+public sealed record CastSnapshot(uint EntityId, string Name, uint NameId, uint ActionId, string Action, float Elapsed, float Total);
+
 public sealed record DutySnapshot(
     bool IsDutyStarted,
     uint ContentFinderConditionId,

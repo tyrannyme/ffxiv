@@ -745,6 +745,30 @@ public sealed class GameStateService : IDisposable
             battle);
     }
 
+    /// <summary>
+    /// What every enemy casts now, not only the player's target: bosses cast while nobody can target them, and much is
+    /// cast by helpers that nobody sees.
+    /// </summary>
+    public IReadOnlyList<CastSnapshot> GetEnemyCasts()
+    {
+        var actions = dataManager.GetExcelSheet<Lumina.Excel.Sheets.Action>(Dalamud.Game.ClientLanguage.English);
+        var casts = new List<CastSnapshot>();
+        foreach (var enemy in objectTable.OfType<IBattleNpc>())
+        {
+            if (enemy.BattleNpcKind != BattleNpcSubKind.Combatant || !enemy.IsCasting)
+                continue;
+            if (actions.GetRowOrDefault(enemy.CastActionId)?.Name.ExtractText() is { Length: > 0 } action)
+                casts.Add(new CastSnapshot(
+                    enemy.EntityId, enemy.Name.TextValue, enemy.NameId, enemy.CastActionId, action, enemy.CurrentCastTime, enemy.TotalCastTime));
+        }
+
+        return casts;
+    }
+
+    /// <summary>The name of the target, when it is an enemy.</summary>
+    public string? GetEnemyTarget() =>
+        targetManager.Target is IBattleNpc { BattleNpcKind: BattleNpcSubKind.Combatant } enemy ? enemy.Name.TextValue : null;
+
     public DutySnapshot GetDuty()
     {
         if (!TryGetStableDutyCfcId(out var id))

@@ -27,6 +27,7 @@ const guide = {
 const start: Run = { bossIndex: -1, completed: false, id: "run", phaseIds: [] };
 const now = (name?: string, done: boolean[] = [false, false], completed = false): Now => ({
   at: 0,
+  casts: [],
   character: "1",
   duty: {
     completed,
