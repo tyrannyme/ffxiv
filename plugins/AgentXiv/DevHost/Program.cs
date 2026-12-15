@@ -17,10 +17,13 @@ using Action = Lumina.Excel.Sheets.Action;
 
 // DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16] [--world Name]   the whole app with a made-up game
 // DevHost check <sqpack folder> [picture folder]                        what the game files give, and how fast
+// DevHost guides <sqpack folder> <guides folder>                         what in the raid guides isn't what the game's files say
+// DevHost find <sqpack folder> <sheet> <pattern>                        the rows of a game sheet that match: HowToPage "custom deliver"
+// DevHost ask <sqpack folder> <tool> <json>                             one tool's answer: get_catch_times '{"item":"Coelacanth"}'
 
 if (args is not [var mode, var sqpack, ..])
 {
-    Console.Error.WriteLine("Usage: serve <sqpack folder> <data folder> [--fake] [--no-game] [--port n] [--duty n] [--world name] | check <sqpack folder> [picture folder] | guides <sqpack folder> <guides folder>");
+    Console.Error.WriteLine("Usage: serve <sqpack folder> <data folder> [--fake] [--no-game] [--port n] [--duty n] [--world name] | check <sqpack folder> [picture folder] | guides <sqpack folder> <guides folder> | find <sqpack folder> <sheet> <pattern> | ask <sqpack folder> <tool> <json>");
     return 1;
 }
 
@@ -35,6 +38,17 @@ if (mode == "check")
 
 if (mode == "guides")
     return GuideCheck.Run(data, args[2]);
+
+if (mode == "find")
+    return SheetSearch.Run(data, args[2], args[3]);
+
+if (mode == "ask")
+{
+    using var sites = new HttpClient();
+    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new PlayerClock(), new FakeGame(files)).Single(one => one.Name == args[2]);
+    Console.WriteLine((await tool.Run(JsonNode.Parse(args[3])!.AsObject(), CancellationToken.None)).Text);
+    return 0;
+}
 
 using var fake = args.Contains("--fake") ? new FakeOpenAi() : null;
 var port = ReadNumber("--port", AppOptions.DefaultPort);
