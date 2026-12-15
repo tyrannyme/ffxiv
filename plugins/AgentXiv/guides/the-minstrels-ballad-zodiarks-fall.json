@@ -21,6 +21,7 @@
     "variant": "synced-extreme",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -48,7 +49,7 @@
             "mechanicName": "Astral Eclipse",
             "command": "Read each sky grid; move through its two safe tiles",
             "see": "Three 3×3 meteor grids appear in turn around the arena",
-            "detail": "Each grid has two empty cells. Map those empty cells to the matching arena edge, mirrored from the sky view; stand in the center of a safe cell, then solve the next grid. Be ready to leave the final meteor for the following mechanic.",
+            "detail": "Each grid has two empty cells. Turn toward a grid: its bottom row lands on the edge right below it and its top row on the far side, while left stays left and right stays right. The west grid falls first, then south, then east. Stand in the center of a safe cell, then solve the next grid. Be ready to leave the final meteor for the following mechanic.",
             "cues": ["sequence"],
             "castBar": {
               "abilityName": "Astral Eclipse",
@@ -59,6 +60,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data"]
+            },
+            "glance": {
+              "see": "Grids of stars appear in the sky, one side after another.",
+              "do": "Stand where the star grid has a gap.",
+              "say": "Look at a grid: its bottom row lands nearest to it, left stays left. West falls first, then south, then east. Stand in the middle of the gap."
             }
           },
           {
@@ -68,7 +74,7 @@
             "mechanicName": "Paradeigma + Astral Flow",
             "command": "Solve the adds where the arena will rotate them",
             "see": "Bird, behemoth, or python holograms appear before rotating arrows lift the party",
-            "detail": "Birds are donuts with safety on their runes; behemoths cover their quadrants; pythons fire down their rows or columns. Astral Flow rotates those adds 90°, but not Exoterikos sigils—choose a spot safe from both after the rotation.",
+            "detail": "Birds are donuts with safety on their runes; behemoths cover their quadrants; pythons fire down their rows or columns. Astral Flow rotates those adds 90°, but not Exoterikos sigils—choose a spot safe from both after the rotation. From the second phase on, a line of fire turns with them and burns half of each bird's rune, so stand on the other half.",
             "cues": ["sequence", "lane"],
             "castBar": {
               "abilityName": "Astral Flow",
@@ -80,6 +86,47 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data", "bossmod"]
+            },
+            "castActionIds": [26559, 26210, 26211],
+            "glance": {
+              "see": "Animals appear. Later, arrows circle the arena.",
+              "do": "Find the place the animals miss.",
+              "say": "Safe: on the circle under a bird, off a behemoth’s quarter, out of a snake’s line. If arrows come, think where the animals turn to first.",
+              "cases": [
+                {
+                  "casts": [26210],
+                  "see": "Arrows run clockwise around the arena.",
+                  "do": "Stand where it’s safe after the turn.",
+                  "say": "All turns a quarter clockwise, but not the shapes at the edge. Under a bird, take the half that the line of fire won’t sweep. Keep off the snakes’ lines."
+                },
+                {
+                  "casts": [26211],
+                  "see": "Arrows run counterclockwise around the arena.",
+                  "do": "Stand where it’s safe after the turn.",
+                  "say": "All turns a quarter that way, but not the shapes at the edge. Under a bird, take the half that the line of fire won’t sweep. Keep off the snakes’ lines."
+                }
+              ]
+            }
+          },
+          {
+            "id": "zodiark-ex-infernal-torrent-fire-line",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Infernal Torrent",
+            "command": "Stay out of the two quarters the fire sweeps.",
+            "see": "From the second phase on, a line of fire lies corner to corner",
+            "detail": "The line turns a quarter with the floor during Astral Flow and burns everything it passes. You hang in the air and can't move meanwhile, so be in one of the two quarters it doesn't cross before the cast ends.",
+            "cues": ["sequence", "lane"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "A line of fire lies across the floor, corner to corner.",
+              "do": "Stand where the fire won’t sweep.",
+              "say": "It turns a quarter with the floor, the way the arrows go. You can’t move while it does, so stand right before the cast ends."
             }
           },
           {
@@ -89,7 +136,7 @@
             "mechanicName": "Styx",
             "command": "Stack tightly and mitigate every hit",
             "see": "A stack marker appears as Zodiark begins casting Styx",
-            "detail": "Keep the whole party together until the multihit sequence finishes. It begins at six hits and gains a hit each time it returns, so plan stronger party mitigation and healing late.",
+            "detail": "Keep the whole party together until the multihit sequence finishes. It begins at six hits and gains a hit each time it returns, up to nine, so plan stronger party mitigation and healing late. Before the eight-hit one, Phlegethon drops three sets of circles under the players: move out of them together.",
             "cues": ["stack", "raidwide"],
             "castBar": {
               "abilityName": "Styx",
@@ -100,6 +147,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data", "bossmod"]
+            },
+            "castActionIds": [26611, 26603, 26602],
+            "glance": {
+              "see": "A stack marker appears and he casts Styx.",
+              "do": "Everyone stand together.",
+              "say": "It hits six times at first and up to nine times late in the fight. Stay together until the last hit, so that everyone shares it.",
+              "roles": {
+                "healer": {
+                  "do": "Stand together and keep healing.",
+                  "say": "It hits six times at first and up to nine times late in the fight. Everyone has to live through all of them."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [26603, 26602],
+                  "see": "He casts Phlegethon. Circles appear under players.",
+                  "do": "Walk out of them together.",
+                  "say": "Three sets drop one after another where you stand. Don’t scatter, because Styx follows right away, and all of you have to share its eight hits."
+                }
+              ]
             }
           },
           {
@@ -123,13 +190,95 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data", "bossmod"]
+            },
+            "glance": {
+              "see": "He casts Ania on the main tank.",
+              "do": "Stay away from the main tank.",
+              "say": "The hit reaches a small circle around the tank. The other tank takes the boss while he casts.",
+              "roles": {
+                "tank": {
+                  "do": "Swap tanks during the cast.",
+                  "say": "After the hit, his normal attacks can kill the tank who took it. Take it away from the group."
+                },
+                "healer": {
+                  "do": "Heal the tank, and keep away.",
+                  "say": "The hit reaches a small circle around the main tank, and the tanks swap during the cast."
+                }
+              }
+            }
+          },
+          {
+            "id": "zodiark-ex-algedon",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Algedon",
+            "command": "Go to one of the two corners beside his path.",
+            "see": "Zodiark flies to the northeast or northwest corner",
+            "detail": "He charges from his corner to the opposite one in a path that is 30 of the 40 yalms wide, and it throws you off the arena. The two other corners are beside it. The first time all four corners have an animal: take the one with a bird, on the outer half of its rune, because the charge cuts through the inner half. Before the second one, a sigil covers one side, so only one corner is left.",
+            "cues": ["lane", "knockback"],
+            "castActionIds": [26604, 26605],
+            "castBar": {
+              "abilityName": "Algedon",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He flies to a corner and faces across the arena.",
+              "do": "Go to a corner he doesn’t cross.",
+              "say": "He charges to the opposite corner and throws you off the edge. The first time, the safe corner is the one with a bird. Later, check for a shape at the side.",
+              "cases": [
+                {
+                  "casts": [26604],
+                  "see": "He casts Algedon from the northwest.",
+                  "do": "Go northeast or southwest.",
+                  "say": "He throws you off the edge. The first time, take the corner with the bird, on the outer half of its circle. Later, keep clear of a shape at the side."
+                },
+                {
+                  "casts": [26605],
+                  "see": "He casts Algedon from the northeast.",
+                  "do": "Go northwest or southeast.",
+                  "say": "He throws you off the edge. The first time, take the corner with the bird, on the outer half of its circle. Later, keep clear of a shape at the side."
+                }
+              ]
+            }
+          },
+          {
+            "id": "zodiark-ex-adikia",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Adikia",
+            "command": "Go to the middle of the north or south edge.",
+            "see": "Zodiark raises both fists",
+            "detail": "He hits the east and the west edge. Both circles are so large that they meet in the center of the arena. Only the middle of the north edge and of the south edge is safe.",
+            "cues": ["sequence"],
+            "castActionIds": [26609],
+            "castBar": {
+              "abilityName": "Adikia",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "He casts Adikia and raises both fists.",
+              "do": "Middle of the north or south edge.",
+              "say": "His fists hit the east and west edge, and the circles meet in the center. The first time, snakes shoot along rows too, so check which row is free."
             }
           },
           {
             "id": "zodiark-ex-rolling-darkness",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Rolling Darkness",
+            "mechanicName": "Roiling Darkness",
             "command": "Kill the rear orbs first; finish before the gauge fills",
             "see": "Zodiark disappears, four darkness orbs spawn, and Zodiark's Power begins filling",
             "detail": "This is a hard add-phase check. Keep resolving the changing sigil patterns while destroying every orb; a full Zodiark's Power gauge wipes the party.",
@@ -139,6 +288,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Zodiark leaves and four dark orbs appear.",
+              "do": "Kill the orbs, the back ones first.",
+              "say": "His power gauge fills while they live. When it is full, everybody dies. Keep dodging the shapes at the front edge meanwhile."
             }
           },
           {
@@ -148,11 +303,11 @@
             "mechanicName": "Exoterikos",
             "command": "Read the sigil shape and take its safe side",
             "see": "A purple triangle or pink square Arcane Sigil appears at an arena edge",
-            "detail": "A triangle is a wide cone from the sigil; a square covers its half of the arena. Later, Trimorphos resolves three sigils in their spawn order—solve one at a time.",
+            "detail": "A triangle is a wide cone from the sigil; a square covers its half of the arena. The first time, one at the side and one at the front go off at the same moment. Later, Trimorphos resolves three sigils in their spawn order—solve one at a time.",
             "cues": ["sequence"],
             "castBar": {
               "abilityName": "Exoterikos",
-              "alternateAbilityNames": ["Trimorphos Exoterikos"],
+              "alternateAbilityNames": ["Trimorphos Exoterikos", "Esoterikos"],
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data"]
             },
             "trust": {
@@ -160,6 +315,60 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "console-games-wiki", "game-data", "bossmod"]
+            },
+            "castActionIds": [26561, 26560, 26562],
+            "glance": {
+              "see": "A triangle or a square lights up at the edge.",
+              "do": "Triangle: beside it. Square: far side.",
+              "say": "The triangle shoots a cone across, so the corners next to it are safe. The square hits its whole half. With three in a row, dodge them in the order they came.",
+              "cases": [
+                {
+                  "casts": [26560],
+                  "see": "A second shape lights up at the front.",
+                  "do": "Stand where both shapes miss.",
+                  "say": "Both go off together. Square at the front: the back corner beside the side triangle. Triangle at the front: the front corner beside that side triangle."
+                }
+              ]
+            }
+          },
+          {
+            "id": "zodiark-ex-triple-esoteric-ray",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Triple Esoteric Ray",
+            "command": "Dodge the first ray, then step into its place.",
+            "see": "Green sigils appear along the north edge, some before the others",
+            "detail": "Three rays cover the whole arena in two turns, three seconds apart: the middle and then both sides, or the other way round. Start in front of the sigil that came later, then move to where the first ray was. The first time, two sets of stars still fall during the cast, so finish those before you go there. The second time, a sigil at the east or west side goes off with the first ray. In the orb phase, three sigils at the north edge fire at once. A square in the middle: go to the back middle. Otherwise stand at the front, right beside a triangle and off the rays.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [26564, 26596],
+            "castBar": {
+              "abilityName": "Triple Esoteric Ray",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Green shapes appear at the north edge, not all at once.",
+              "do": "Wait by the late one, then swap.",
+              "say": "The middle fires first and then both sides, or the other way round. Once the first has fired, step into its place.",
+              "cases": [
+                {
+                  "casts": [26564],
+                  "see": "Green shapes appear at the north edge, not all at once.",
+                  "do": "Stars first, then wait by the late one.",
+                  "say": "Stars still fall during the first cast. When the first ray has fired, step into its place. Is there a shape at the side too? Keep out of its half or cone."
+                },
+                {
+                  "casts": [26596],
+                  "see": "Shapes at the north edge are about to fire.",
+                  "do": "Stand where no shape still fires.",
+                  "say": "Rays in turns: step into the first ray’s place. With the orbs: is a square in the middle, go back middle. If not, stand at the front, right beside a triangle."
+                }
+              ]
             }
           }
         ]
@@ -178,10 +387,10 @@
       {
         "id": "console-games-wiki",
         "title": "The Minstrel's Ballad: Zodiark's Fall",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad%3A_Zodiark%27s_Fall",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad:_Zodiark%27s_Fall?oldid=1599786",
         "kind": "wiki",
-        "revision": "accessed 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599786",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -193,11 +402,28 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Ex1Zodiark encounter module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Endwalker/Extreme/Ex1Zodiark",
+        "title": "BossMod: The Minstrel's Ballad: Zodiark's Fall",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Extreme/Ex1Zodiark/Ex1Zodiark.cs",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Minstrel's Ballad: Zodiark's Fall",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/zodiark-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "akhmorning",
+        "title": "akhmorning.com: The Minstrel's Ballad: Zodiark's Fall",
+        "url": "https://www.akhmorning.com/raids/fall/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

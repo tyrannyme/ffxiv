@@ -21,6 +21,7 @@
     "variant": "duty-finder-synced",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -46,8 +47,8 @@
             "placement": "lead",
             "mechanicName": "Starbirth",
             "command": "Take the empty corner; with four orbs, clear one with Light Pillar",
-            "see": "Three or four shining orbs appear around the arena",
-            "detail": "Do not let other attacks hit an orb: its large blast deals heavy damage and applies Damage Down plus Vulnerability Up. With three orbs, take the empty corner; with four, use the planned Light Pillar detonation below.",
+            "see": "Two, three or four shining orbs appear around the arena",
+            "detail": "Do not let other attacks hit an orb: its large blast deals heavy damage and applies Damage Down plus Vulnerability Up. With two orbs, stay clear of both and take Drop of Light circles to an empty edge. With three orbs, take the empty corner; with four, use the planned Light Pillar detonation below.",
             "cues": ["sequence", "proximity"],
             "castBar": {
               "abilityName": "Starbirth",
@@ -58,6 +59,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamesn", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Big shining orbs appear around the arena.",
+              "do": "Go to the part without an orb.",
+              "say": "Every orb that an attack touches blows up, and each covers a huge area. Keep circles and beams away from them. With four orbs, see Light Pillar."
             }
           },
           {
@@ -67,7 +74,7 @@
             "mechanicName": "Rightful Reprobation",
             "command": "Dodge the first lines; pre-position for their return",
             "see": "Swords fire a fan or concentric pattern across the arena",
-            "detail": "The swords fire the same pattern back after a delay with very little warning. Do not step into a line's return path.",
+            "detail": "The swords fly back after a delay with very little warning, this time across the whole arena. The concentric lines come back on the same paths. The fan also covers the opposite side, like an hourglass, so stand off to the side of it.",
             "cues": ["lane", "sequence"],
             "castBar": {
               "abilityName": "Rightful Reprobation",
@@ -78,6 +85,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "game-data"]
+            },
+            "castActionIds": [16092, 16093],
+            "glance": {
+              "see": "Swords shoot lines across the arena.",
+              "do": "Dodge, and stay out of their way back.",
+              "say": "About seven seconds later they come back, right across the arena and with almost no warning.",
+              "cases": [
+                {
+                  "casts": [16092],
+                  "see": "Swords shoot a fan of lines from one side.",
+                  "do": "Stand off to the side of the fan.",
+                  "say": "They come back through the middle and out the other end, like an hourglass. The spot across from the fan gets hit as well."
+                },
+                {
+                  "casts": [16093],
+                  "see": "Eight swords shoot lines from all around.",
+                  "do": "Stand between two lines and stay there.",
+                  "say": "They come back on the same lines a few seconds later, with almost no warning."
+                }
+              ]
             }
           },
           {
@@ -86,14 +113,61 @@
             "placement": "support",
             "mechanicName": "Winged Reprobation: Duel Descent",
             "command": "Take your tether to an edge away from party",
-            "see": "A landed sword tethers to a non-tank player",
-            "detail": "Split the two tether lines away from the group. The sword travels to your position, then its follow-up lines fan out from there.",
+            "see": "A landed sword tethers to a player",
+            "detail": "Split the two tether lines away from the group. The sword travels to your position, then its follow-up lines fan out from there. The same cast also brings the turning blades, or a sword at the wall that shoots three lines at one player three times. Look at what appears before you move.",
             "cues": ["lane"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamesn", "eorzean-tavern"]
+            },
+            "castActionIds": [16573],
+            "glance": {
+              "see": "Swords with tethers, turning blades, or a sword at the wall.",
+              "do": "Look which one it is, then move.",
+              "say": "Tied to a sword: take it to the far edge, away from the others. Turning blades: walk around with them. Sword at the wall: get out of its three lines."
+            }
+          },
+          {
+            "id": "soul-and-body-rotation",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Soul and Body / Dream of the Rood",
+            "command": "Walk around with the blades until they stop.",
+            "see": "Two or three curved blades reach out from the middle and start to turn",
+            "detail": "They sweep around the arena step by step, and only the first position is shown on the floor. Stay in the same gap and turn with it. Some blades also have a gap partway along their length.",
+            "cues": ["sequence"],
+            "castActionIds": [16083, 16085, 16087, 16089],
+            "castBar": {
+              "abilityName": "Soul and Body",
+              "alternateAbilityNames": ["Dream of the Rood"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Curved blades reach out and start to turn.",
+              "do": "Walk around with them.",
+              "say": "They keep sweeping on, step by step, and only the first position is marked. Stay in the gap between two blades.",
+              "cases": [
+                {
+                  "casts": [16083, 16087],
+                  "see": "Curved blades reach out and start to turn.",
+                  "do": "Face the middle and walk to your left.",
+                  "say": "The blades sweep that way, step by step. Stay in the gap between two of them until they stop."
+                },
+                {
+                  "casts": [16085, 16089],
+                  "see": "Curved blades reach out and start to turn.",
+                  "do": "Face the middle and walk to your right.",
+                  "say": "The blades sweep that way, step by step. Stay in the gap between two of them until they stop."
+                }
+              ]
             }
           },
           {
@@ -113,6 +187,44 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamesn", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Innocence is gone. Three enemies appear.",
+              "do": "Kill Forgiven Shame first.",
+              "say": "Then kill both Venery. All three have to be dead before the gauge is full, in about a minute, or everyone dies.",
+              "roles": {
+                "tank": {
+                  "do": "Take one Venery each, far apart.",
+                  "say": "One is in the east, one in the west. Close together they get tied to each other and take much less damage."
+                }
+              }
+            }
+          },
+          {
+            "id": "light-pillar-line-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Light Pillar",
+            "command": "Everyone stands in the line together.",
+            "see": "A line marker points from Innocence at one player",
+            "detail": "The whole party has to share this beam. When orbs are out, the marked player aims it past them, because it sets them off. Only with four orbs do you hit one on purpose.",
+            "cues": ["line-stack"],
+            "castActionIds": [16190],
+            "castBar": {
+              "abilityName": "Light Pillar",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A line points from the boss at one player.",
+              "do": "Stand in the line together.",
+              "say": "Everyone has to share it. If you’re the one it points at, aim it past the orbs. Only when there are four orbs do you aim it at the far one."
             }
           },
           {
@@ -129,6 +241,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamesn"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four orbs, and no part of the arena is free.",
+              "do": "Stay by the boss, aim at the far orb.",
+              "say": "Pull the boss to the wall between two orbs. The beam blows up the orb across from you, and that is where you run before the others go off."
+            }
+          },
+          {
+            "id": "god-ray-growing-cones",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "God Ray",
+            "command": "Stand in a gap between the cones, all the way out.",
+            "see": "Three small cones appear around the feet of Innocence",
+            "detail": "The marks only show the first five yalms. A moment later the cones grow to the wall without another mark. It happens three times in a row, and the first one comes together with the returning swords.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [16100],
+            "castBar": {
+              "abilityName": "God Ray",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Three small cones appear around the boss.",
+              "do": "Stand in a gap between the cones.",
+              "say": "They look small, but they grow all the way to the wall without another mark. It comes three times, and the first time the swords fly back too."
             }
           },
           {
@@ -138,7 +282,7 @@
             "mechanicName": "Beatific Vision",
             "command": "Run to the far edge, left or right of him",
             "see": "Innocence moves to an edge and begins his straight charge",
-            "detail": "Maximize distance from the center line of the charge; proximity damage is lower at the far side edges.",
+            "detail": "Maximize distance from the center line of the charge; proximity damage is lower at the far side edges. The first time, the swords of Rightful Reprobation fly back about a second after this cast starts, so stay between their lines until they have passed.",
             "cues": ["proximity"],
             "castBar": {
               "abilityName": "Beatific Vision",
@@ -149,6 +293,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "pcgamesn", "game-data"]
+            },
+            "glance": {
+              "see": "Innocence stands at the edge and charges up.",
+              "do": "Run to the wall on his left or right.",
+              "say": "Swords still at the wall? Let them fly back first, that takes a second. The further you are from his path, the less it hurts. Stay clear of orbs too."
             }
           }
         ]
@@ -158,10 +307,10 @@
       {
         "id": "cgwiki",
         "title": "The Crown of the Immaculate (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Crown_of_the_Immaculate_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Crown_of_the_Immaculate_%28Extreme%29?oldid=1590545",
         "kind": "wiki",
-        "revision": "oldid 1512737",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1590545",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "pcgamesn",
@@ -169,7 +318,7 @@
         "url": "https://www.pcgamesn.com/final-fantasy-xiv/ffxiv-innocence-crown-of-the-immaculate-ex-lightwarden-guide",
         "kind": "article",
         "author": "Harry Shepherd",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -185,6 +334,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Crown of the Immaculate (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Shadowbringers/Extreme/Ex2Innocence/Ex2Innocence.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Crown of the Immaculate (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/innocence-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

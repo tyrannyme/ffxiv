@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -54,6 +55,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["akhmorning", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Everyone gets a number from 1 to 8.",
+              "do": "Odd numbers go blue, even numbers red.",
+              "say": "1 to 4 stand in the corners next to the boss, 5 to 8 in the middle. Once you’re hit, swap with the one four higher or lower. Two hits kill."
             }
           },
           {
@@ -71,6 +78,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["akhmorning", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two platforms, with teleporters between them.",
+              "do": "Four people on each platform.",
+              "say": "Diamond Rain hurts more for every person on your platform. After a teleport you can’t use one again for 20 seconds, so think before you jump."
             }
           },
           {
@@ -91,6 +103,56 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["akhmorning", "cgwiki", "game-data"]
+            },
+            "castActionIds": [24474, 24475, 24476, 24477, 24482, 24483, 24484, 24485, 24516],
+            "glance": {
+              "see": "One hand of the boss glows and grows a claw.",
+              "do": "Teleport away from the claw side.",
+              "say": "That platform gets cut. Then look at the boss: a cannon on the chest means stand together, open shoulders mean spread out.",
+              "cases": [
+                {
+                  "casts": [24474, 24476],
+                  "see": "The claw glows on the red side.",
+                  "do": "Be on the blue platform.",
+                  "say": "The other platform gets cut. Afterwards the group that can still teleport goes across, four people on each side."
+                },
+                {
+                  "casts": [24475, 24477],
+                  "see": "The claw glows on the blue side.",
+                  "do": "Be on the red platform.",
+                  "say": "The other platform gets cut. Afterwards the group that can still teleport goes across, four people on each side."
+                },
+                {
+                  "casts": [24482],
+                  "see": "The claw glows on the red side.",
+                  "do": "Be on the blue platform.",
+                  "say": "The other platform gets cut. Right after it everyone is hit by a circle, so spread out. Then the group that can still teleport goes across."
+                },
+                {
+                  "casts": [24483],
+                  "see": "The claw glows on the blue side.",
+                  "do": "Be on the red platform.",
+                  "say": "The other platform gets cut. Right after it everyone is hit by a circle, so spread out. Then the group that can still teleport goes across."
+                },
+                {
+                  "casts": [24484],
+                  "see": "The claw glows on the red side.",
+                  "do": "Be on the blue platform.",
+                  "say": "The other platform gets cut. Then comes a big beam that everyone has to share. After that, the group that can still teleport goes across."
+                },
+                {
+                  "casts": [24485],
+                  "see": "The claw glows on the blue side.",
+                  "do": "Be on the red platform.",
+                  "say": "The other platform gets cut. Then comes a big beam that everyone has to share. After that, the group that can still teleport goes across."
+                },
+                {
+                  "casts": [24516],
+                  "see": "Every player gets hit by a circle.",
+                  "do": "Spread out.",
+                  "say": "Nobody should stand close to anybody. After that, the group that can still teleport goes across, so that four people are on each side."
+                }
+              ]
             }
           },
           {
@@ -110,13 +172,24 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["akhmorning", "cgwiki"]
+            },
+            "glance": {
+              "see": "Both tanks get a flare marker.",
+              "do": "Get far away from the tanks.",
+              "say": "The closer you are to a marker, the more it hurts. Go to the other end of your platform.",
+              "roles": {
+                "tank": {
+                  "do": "Go to the far end, away from everyone.",
+                  "say": "It hits you hard and everyone near you too. Use a cooldown, and never stand together with the other tank."
+                }
+              }
             }
           },
           {
             "id": "bits-knockback-then-bane",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Articulated Bits and Airship's Bane",
+            "mechanicName": "Code Chi-Xi-Stigma and Airship's Bane",
             "command": "Get knocked away from your Bit; save teleport.",
             "see": "A Bit tethers to you and blue knockback circles appear",
             "detail": "If your Bit is on your platform, use the knockback to cross; otherwise travel along your platform. Immediately teleport off the platform Diamond Weapon marks to destroy.",
@@ -126,6 +199,118 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["akhmorning", "cgwiki"]
+            },
+            "castActionIds": [24493, 24505, 24529, 24530, 24574, 24531],
+            "glance": {
+              "deadly": true,
+              "see": "A fist is tied to you, a blue circle appears.",
+              "do": "Get thrown away from your fist.",
+              "say": "Fist on your platform: let the circle throw you across. Fist on the other one: get thrown along yours. Then teleport off the platform that lights up.",
+              "cases": [
+                {
+                  "casts": [24493],
+                  "see": "The boss casts Code Chi-Xi-Stigma.",
+                  "do": "Don’t use a teleporter now.",
+                  "say": "Next a fist ties itself to you and a blue circle throws you. Right after that you need the teleporter to get off a platform that is destroyed."
+                },
+                {
+                  "casts": [24505, 24529, 24530],
+                  "see": "A fist is tied to you, a blue circle appears.",
+                  "do": "Get thrown away from your fist.",
+                  "say": "Fist on your platform: let the circle throw you across. Fist on the other one: fly the long way down yours. Don’t teleport yet."
+                },
+                {
+                  "casts": [24574, 24531],
+                  "see": "One of the two platforms lights up.",
+                  "do": "Teleport off that platform.",
+                  "say": "It gets hit and destroyed. If you are on the other one, stay there."
+                }
+              ]
+            }
+          },
+          {
+            "id": "auri-arts-zigzag",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Auri Arts (zigzag)",
+            "command": "Stand at the middle orb on the long side the boss faces away from.",
+            "see": "Orbs along both long sides, and the boss turns to one in a corner",
+            "detail": "It jumps to that corner and bounces from side to side down the platform. Only the triangles it never crosses are safe. If fists cover the first one, the fourth orb on the other long side works too, counted from the orb it jumps to. Then it hangs from the middle orb and looks north or south. The orb it looks at shows which half, east or west, is hit next.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [24568, 24495, 24498, 24526],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "akhmorning"]
+            },
+            "glance": {
+              "see": "Orbs on both sides. The boss turns to a corner.",
+              "do": "Go to the middle orb behind the boss.",
+              "say": "It bounces from side to side and never crosses that spot. If fists cover it, go across to the fourth orb, counted from the one it looks at.",
+              "cases": [
+                {
+                  "casts": [24568, 24495],
+                  "see": "Orbs on both sides. The boss turns to a corner.",
+                  "do": "Go to the middle orb behind the boss.",
+                  "say": "It bounces from side to side and never crosses that spot. If fists cover it, go across to the fourth orb, counted from the one it looks at."
+                },
+                {
+                  "casts": [24498, 24526],
+                  "see": "The boss hangs upside down and looks at an orb.",
+                  "do": "Leave the half that orb is on.",
+                  "say": "East or west, that half is hit along the whole platform. Go by its head, not by its body."
+                }
+              ]
+            }
+          },
+          {
+            "id": "auri-arts-slam",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Auri Arts (slam)",
+            "command": "One orb: stay near the boss. Two orbs: run to the other end.",
+            "see": "The boss sits on an orb at the north or south end",
+            "detail": "With no orb across from it, it lands on the far end. With an orb across from it, it dashes through the middle, bounces back and lands where it started. The landing throws you off the platform.",
+            "cues": ["knockback", "sequence"],
+            "castActionIds": [24501, 24527],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "akhmorning"]
+            },
+            "glance": {
+              "see": "The boss sits on an orb at one end.",
+              "do": "No orb across from it? Stay near it.",
+              "say": "Is there an orb at the other end too? Then run there along the side: it dashes through the middle and lands back where it started."
+            }
+          },
+          {
+            "id": "vertical-cleave-knockback",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Vertical Cleave",
+            "command": "Stand by the laser and get thrown to the corner furthest away.",
+            "see": "The boss jumps to the orb over the east or west edge",
+            "detail": "A laser on the floor shows where it lands. From there it throws everyone about 20 yalms, which is off the platform unless you fly diagonally. If fists cover one end, pick the corner at the other end.",
+            "cues": ["knockback"],
+            "castActionIds": [24503],
+            "castBar": {
+              "abilityName": "Vertical Cleave",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "akhmorning"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The boss jumps to the orb at the side edge.",
+              "do": "Stand by the laser, aim for a corner.",
+              "say": "It throws you almost the width of the platform, so only the long diagonal keeps you on it. Arm’s Length or Surecast works too."
             }
           },
           {
@@ -142,6 +327,32 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["akhmorning", "cgwiki"]
+            },
+            "castActionIds": [24492, 24523, 24900],
+            "glance": {
+              "see": "Everyone gets a marker for chasing circles.",
+              "do": "Drop it at the outer edge and teleport.",
+              "say": "The circles run after you, and the other platform gets you clear. Then eight towers appear: one person in each, between the fists’ beams.",
+              "cases": [
+                {
+                  "casts": [24492],
+                  "see": "Everyone gets a marker for chasing circles.",
+                  "do": "Wait at the outer edge of your platform.",
+                  "say": "The first circle lands where you stand. Don’t teleport before it appears on the floor."
+                },
+                {
+                  "casts": [24523],
+                  "see": "A circle appears where you stand.",
+                  "do": "Teleport across and keep running.",
+                  "say": "It runs after you, faster than you can. Get as far as possible from the place where it started, and stay out of the fists’ beams."
+                },
+                {
+                  "casts": [24900],
+                  "see": "Towers are coming, four on each platform.",
+                  "do": "One person in each tower.",
+                  "say": "One that stays empty hits everyone. First get away from the circles that chase you, then step in between the fists’ beams."
+                }
+              ]
             }
           }
         ]
@@ -153,14 +364,15 @@
         "title": "Diamond Weapon (Ex) | The Cloud Deck (Extreme) Guide",
         "url": "https://www.akhmorning.com/raids/diamond-weapon/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "The Cloud Deck (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Cloud_Deck_%28Extreme%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Cloud_Deck_%28Extreme%29?oldid=1590551",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1590551"
       },
       {
         "id": "game-data",
@@ -169,6 +381,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Cloud Deck (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Shadowbringers/Extreme/Ex8DiamondWeapon/Ex8DiamondWeapon.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Cloud Deck (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/diamond_weapon-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "youtube",
+        "title": "youtube.com: The Cloud Deck (Extreme)",
+        "url": "https://www.youtube.com/watch?v=_xjA5JWyzKg",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,7 +50,7 @@
             "mechanicName": "Aetheroplasm Production",
             "command": "Take alternating colors with your assigned pair.",
             "see": "Blue and yellow orbs appear around the edge",
-            "detail": "Soak every orb with the agreed pair or light party plan. Taking the same color twice kills the player; leaving an orb up wipes the raid.",
+            "detail": "Soak every orb with the agreed pair or light party plan. The same color twice in a row can kill, because the first orb makes you take more damage from it. One player alone in an orb dies too; leaving an orb up wipes the raid.",
             "cues": ["sequence"],
             "castActionIds": [21930, 21931],
             "trust": {
@@ -57,6 +58,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "xiv-jp-raids", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Blue and yellow orbs appear around the edge.",
+              "do": "In pairs: one color, then the other.",
+              "say": "Run into your orb together, because alone it kills. Then move on to the other color. An orb nobody takes wipes the group."
+            }
+          },
+          {
+            "id": "emerald-beam-rotating-laser",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Emerald Beam",
+            "command": "Turn with the laser, and stay off the outer ring.",
+            "see": "Arrows turn around the boss and it charges Emerald Beam",
+            "detail": "Laser cones from its front and back sweep around while circles and rings go off from the middle outward. At the end the outer ring of the floor breaks off, and whoever stands there falls.",
+            "cues": ["cleave", "donut", "sequence"],
+            "castActionIds": [21873, 21875, 21877, 21879],
+            "castBar": {
+              "abilityName": "Emerald Beam",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Arrows turn around the boss. It charges Emerald Beam.",
+              "do": "Turn with the laser, off the edge.",
+              "say": "Follow it around and dodge the rings as they come outward. The outer part of the floor breaks off, and you fall with it."
             }
           },
           {
@@ -66,7 +99,7 @@
             "mechanicName": "Magitek Magnetism",
             "command": "Read the signs; take the safe gap after the mines move.",
             "see": "Mines spawn with plus or minus signs overhead",
-            "detail": "Like signs repel and opposite signs attract. If you receive a line marker during the mine pattern, bait it away from the safe gap before moving in.",
+            "detail": "Like signs repel and opposite signs attract. If you receive a line marker during the mine pattern, bait it away from the safe gap before moving in. The first time, both tanks have a flare and stand left and right of the mine without a partner, while the group takes the gap.",
             "cues": ["sequence", "lane"],
             "castActionIds": [21908, 21909],
             "trust": {
@@ -74,6 +107,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "game-data"]
+            },
+            "glance": {
+              "see": "Mines appear with plus and minus signs.",
+              "do": "Between the two mines with one sign.",
+              "say": "Equal signs push apart, so the gap between those two becomes safe. If you have a line marker, aim it away from there first.",
+              "roles": {
+                "tank": {
+                  "do": "Flare on you? Away from everyone.",
+                  "say": "The first time, both tanks have one: go left and right of the mine without a partner, not onto it. Later, go between the two mines with the same sign."
+                }
+              }
+            }
+          },
+          {
+            "id": "bit-storm-and-photon-ring",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Bit Storm / Photon Ring",
+            "command": "Hands come out: go under. Hands go in: get out.",
+            "see": "The floating hands come out, or they go back in",
+            "detail": "When the hands come out, Bit Storm hits everything except right under the boss. When they go back in, Photon Ring hits a big circle around it. Neither shows on the floor.",
+            "cues": ["donut", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Its floating hands come out, or go back in.",
+              "do": "Out: go under it. In: get away.",
+              "say": "Nothing shows on the floor. Hands out means only the spot under the boss is safe. Hands in means a big circle around it is hit."
             }
           },
           {
@@ -85,11 +150,84 @@
             "see": "A red shared marker appears on the main tank",
             "detail": "The two tanks share the buster. The remaining players receive simultaneous personal damage, so use assigned clock spots or a loose radial spread.",
             "cues": ["tankbuster", "spread"],
+            "castActionIds": [21815, 21851],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "xiv-jp-raids", "game-data"]
+            },
+            "glance": {
+              "see": "A red marker for two appears on the main tank.",
+              "do": "Spread out. Only the tanks stack.",
+              "say": "Everyone else is hit on their own at the same moment, and nothing shows it on the floor. Keep away from the others and from the tanks.",
+              "roles": {
+                "tank": {
+                  "do": "Stack with the other tank.",
+                  "say": "You two share this hit. Keep away from the group, because everyone else has to spread out."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [21851],
+                  "see": "A red marker for two appears on the main tank.",
+                  "do": "Everyone in their own direction.",
+                  "say": "A cone goes out toward each of you, so nobody may stand in front of or behind anybody else.",
+                  "roles": {
+                    "tank": {
+                      "do": "Stack with the other tank.",
+                      "say": "You two share this hit. Everyone else stands around the boss, each in their own direction."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "split-expire-aire-tam-storm-crusher",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Split",
+            "command": "Get away from what stays. Then mind the circle.",
+            "see": "The boss splits in two halves and one flies away",
+            "detail": "If the legs stay, they cast Expire around themselves, and then a circle at the edge grows over a large part of the floor. If the top half stays, it hits one side first, and then Emerald Crusher throws everyone away from its circle, a few seconds before the next swords go off.",
+            "cues": ["proximity", "knockback", "sequence"],
+            "castActionIds": [21905, 21969, 21903, 21968, 21974],
+            "castBar": {
+              "abilityName": "Expire",
+              "alternateAbilityNames": ["Aire Tam Storm", "Emerald Crusher"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The boss splits in two and one half flies away.",
+              "do": "Look which half stays.",
+              "say": "Legs: get away from them, then from the growing circle. Top half: avoid the glowing side, then get ready to be thrown.",
+              "cases": [
+                {
+                  "casts": [21905, 21969],
+                  "see": "The legs stay and cast Expire.",
+                  "do": "Get away from the legs.",
+                  "say": "A big circle around them is hit. After that, another circle at the edge starts to grow, so look for it now."
+                },
+                {
+                  "casts": [21903, 21968],
+                  "see": "A circle at the edge starts to grow.",
+                  "do": "Get far away from that circle.",
+                  "say": "It grows over a large part of the floor. In the second half of the fight, the swords go off right after it."
+                },
+                {
+                  "casts": [21974],
+                  "see": "A circle appears and it casts Emerald Crusher.",
+                  "do": "Stand close to the circle.",
+                  "say": "It throws you far away from it. Don’t land in the fire at the edge or on the first swords, which go off right after."
+                }
+              ]
             }
           },
           {
@@ -101,12 +239,24 @@
             "see": "Blue directional arrows appear beneath non-tanks",
             "detail": "Spread along the walls without touching the lethal boundary, and aim the resulting line and knockback away from other players. Avoid corners so adjacent lanes remain clear.",
             "cues": ["knockback", "lane"],
-            "castActionIds": [21957],
+            "castActionIds": [21955],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "An arrow appears under everyone but the tanks.",
+              "do": "Back to the edge, arrow pointing across.",
+              "say": "It throws you a long way along your arrow, and the fire at the edge kills. Don’t touch the fire, stay out of corners, and don’t aim at anyone.",
+              "roles": {
+                "tank": {
+                  "do": "Dodge the lines of the others.",
+                  "say": "You have no arrow. A line shoots from every other player across the arena and throws whoever it hits."
+                }
+              }
             }
           },
           {
@@ -116,7 +266,7 @@
             "mechanicName": "Tertius Terminus Est",
             "command": "Read sword order; move into a cleared pattern.",
             "see": "Three waves of plus- and x-shaped swords land",
-            "detail": "The sword waves detonate in landing order. Use the final wave's safe space or wait beside the first and step into its cleared area; do not commit to a fixed pattern before seeing the order.",
+            "detail": "The sword waves detonate in landing order. Wait where the third set landed, or just beside the first, and step into the first set's place once it has gone off; do not commit to a fixed pattern before seeing the order.",
             "cues": ["sequence", "lane"],
             "castActionIds": [21964],
             "trust": {
@@ -124,6 +274,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamepur", "reddit-guide", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Swords land in three sets, shaped like + and x.",
+              "do": "From the third set to the first.",
+              "say": "The sets go off in the order they landed. Start where the third one landed, then move to where the first one was as soon as it has gone off."
             }
           },
           {
@@ -141,6 +297,86 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "reddit-guide", "game-data"]
+            },
+            "glance": {
+              "see": "One side of the boss glows.",
+              "do": "Go to the side that doesn’t glow.",
+              "say": "The glowing side hits its whole half of the arena, and nothing shows on the floor. Right after it, be ready to be thrown by Emerald Crusher."
+            }
+          },
+          {
+            "id": "legio-phantasmatis-full-rank-cannon",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Legio Phantasmatis",
+            "command": "Dodge the rows and airships, then take the middle.",
+            "see": "The Black Wolf takes over, with airships and rows of soldiers",
+            "detail": "Airships bomb their lanes one after another. The second time, three rows of soldiers shoot across from the north too, two seconds apart, and each row has one gap. Both times it ends with Magitek Cannon, which throws everyone away from the middle. It throws 20 yalms, exactly as far as from the middle to an edge, so stand a step off the middle toward a corner.",
+            "cues": ["lane", "knockback", "sequence"],
+            "castActionIds": [21940, 21946, 21952, 21950],
+            "castBar": {
+              "abilityName": "Legio Phantasmatis",
+              "alternateAbilityNames": ["Mechanized Maneuver", "Full Rank", "Magitek Cannon"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The Black Wolf appears, with airships at the side.",
+              "do": "Watch the lanes, then the middle.",
+              "say": "Airships bomb their lanes one after another. At the end everyone is thrown outward, and the fire at the edge kills.",
+              "cases": [
+                {
+                  "casts": [21952],
+                  "see": "Three rows of soldiers stand in the north.",
+                  "do": "North, into the gap of the first row.",
+                  "say": "The rows shoot one after another, and the next gap is right beside the last one. Keep out of the airships’ lanes too."
+                },
+                {
+                  "casts": [21950],
+                  "see": "It casts Magitek Cannon.",
+                  "do": "A step off the middle, toward a corner.",
+                  "say": "It throws you 20 yalms outward. The edge is 20 away and its fire kills, so only toward a corner do you have enough floor."
+                }
+              ]
+            }
+          },
+          {
+            "id": "secundus-terminus-est-plus-or-cross",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Secundus Terminus Est",
+            "command": "Plus: go to a corner. Cross: middle of an edge.",
+            "see": "A glowing plus or x appears under every player",
+            "detail": "Your mark becomes a sword that shoots lines in its shape, and the mark itself is a circle that hits whoever is close. Plus in the corners and x at the middle of the edges keeps the lines off the others, and the middle is free afterwards.",
+            "cues": ["spread", "lane"],
+            "castActionIds": [21960, 21963],
+            "castBar": {
+              "abilityName": "Secundus Terminus Est",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A glowing + or x appears under you.",
+              "do": "+ to a corner, x to an edge’s middle.",
+              "say": "Your mark shoots lines in its shape. Stand alone out there, and move to the middle of the arena once the mark has dropped.",
+              "cases": [
+                {
+                  "casts": [21963],
+                  "see": "The marks have dropped and turn into swords.",
+                  "do": "Go to the middle of the arena.",
+                  "say": "Each sword now shoots long lines in its shape, right where you dropped it. With + in the corners and x at the edges, the middle stays free."
+                }
+              ]
             }
           }
         ]
@@ -150,9 +386,10 @@
       {
         "id": "cgwiki",
         "title": "Castrum Marinum (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Castrum_Marinum_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Castrum_Marinum_%28Extreme%29?oldid=1590550",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1590550"
       },
       {
         "id": "gamepur",
@@ -167,7 +404,7 @@
         "title": "Emerald Weapon EX",
         "url": "https://xivjpraids.com/5.0_shadowbringers/extreme_trials/emerald_weapon/",
         "kind": "community",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "reddit-guide",
@@ -183,6 +420,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Castrum Marinum (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Shadowbringers/Extreme/Ex7EmeraldWeapon/Ex7EmeraldWeapon.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Castrum Marinum (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/emerald_weapon-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

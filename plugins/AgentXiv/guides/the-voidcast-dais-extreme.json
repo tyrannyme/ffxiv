@@ -21,6 +21,7 @@
     "variant": "synced-extreme",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -43,14 +44,50 @@
         },
         "cards": [
           {
+            "id": "terrastorm-and-arctic-assault",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Terrastorm / Arctic Assault",
+            "command": "Go to a corner that no meteor and no ice hits.",
+            "see": "Two meteors hang over opposite corners, or ice walls rise in the middle",
+            "detail": "Each meteor hits a circle of 16 yalms, so only the two other corners are free. Later Arctic Assault freezes two quarters of the floor at nearly the same time. One corner is left then, and both healer groups have to stack in it.",
+            "cues": ["sequence"],
+            "castActionIds": [33892, 33894, 33887, 33889],
+            "castBar": {
+              "abilityName": "Terrastorm",
+              "alternateAbilityNames": ["Arctic Assault"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "community-wiki"]
+            },
+            "glance": {
+              "see": "Two meteors hang over opposite corners.",
+              "do": "Go to a corner without a meteor.",
+              "say": "Each one hits a huge circle. The second time, ice covers one of the two free corners as well, and both groups of four stack in the last one.",
+              "cases": [
+                {
+                  "casts": [33887, 33889],
+                  "see": "Ice walls rise from the middle of the floor.",
+                  "do": "Into a quarter without ice.",
+                  "say": "The ice hits two of the four quarters. With meteors only one corner is left for both groups. With Gale Sphere, stand in the gap of the second lines."
+                }
+              ]
+            }
+          },
+          {
             "id": "azdajas-shadow-memory",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Azdaja's Shadow → Phases of the Shadow",
             "command": "Read the dragon · Remember it for Shadow",
             "see": "Azdaja circles Golbez during Azdaja's Shadow",
-            "detail": "Wide rings mean donut then spreads: move in, then spread. A small ring and orbs mean point-blank then healer stacks: move out, then stack. The same result resolves after the next Phases of the Shadow.",
+            "detail": "Wide rings mean donut then spreads: move in, then spread. A small ring and orbs mean point-blank then healer stacks: move out, then stack. The same result resolves after the next Phases of the Shadow. Right after this cast, the three Flames of Eventide hit the tank first.",
             "cues": ["donut", "sequence"],
+            "castActionIds": [33912, 33913, 34559, 33977, 34540, 34541],
             "castBar": {
               "abilityName": "Azdaja's Shadow",
               "followupAbilityNames": ["Phases of the Shadow"],
@@ -61,6 +98,102 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "community-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "The dragon circles Golbez.",
+              "do": "Remember: wide rings or small ring.",
+              "say": "Wide rings: go in, then spread. Small ring with orbs: go out, then stack with your healer. It happens after his next Phases of the Shadow.",
+              "cases": [
+                {
+                  "casts": [33913],
+                  "see": "The dragon circles in wide rings.",
+                  "do": "Off the tank’s line. Remember: in.",
+                  "say": "First he shoots three lines at the tank, right after this cast. The rings come only after his next Phases of the Shadow: go in, then spread.",
+                  "roles": {
+                    "tank": {
+                      "do": "Swap after the second line hit.",
+                      "say": "Three line hits come now, and the third stack kills. Turn them away from the group. Later, after Phases of the Shadow: in, then spread."
+                    }
+                  }
+                },
+                {
+                  "casts": [33912],
+                  "see": "The dragon circles with a small ring and orbs.",
+                  "do": "Off the tank’s line. Remember: out.",
+                  "say": "First he shoots three lines at the tank, right after this cast. After his next Phases of the Shadow: go out, then stack in fours on your healer.",
+                  "roles": {
+                    "tank": {
+                      "do": "Swap after the second line hit.",
+                      "say": "Three line hits come now, and the third stack kills. Turn them away from the group. Later, after Phases of the Shadow: out, then stack."
+                    }
+                  }
+                },
+                {
+                  "casts": [34559],
+                  "see": "He casts Azdaja’s Shadow in the middle.",
+                  "do": "Get healed up for a chain of hits.",
+                  "say": "Nothing to remember this time. About ten seconds later a chain of big hits on everyone starts. The first and the last are the biggest."
+                },
+                {
+                  "casts": [33977],
+                  "see": "He casts Azdaja’s Shadow late in the fight.",
+                  "do": "Kill him now.",
+                  "say": "Nothing to remember any more. The last hit of the Black Fang that follows wipes the group, about 15 seconds after this cast."
+                },
+                {
+                  "casts": [34541],
+                  "see": "The dragon returns while he slashes front, then back.",
+                  "do": "After the back hit: in, then spread.",
+                  "say": "Everything is hit except right under Golbez. Then everyone gets a circle, and they must not touch."
+                },
+                {
+                  "casts": [34540],
+                  "see": "The dragon returns while he slashes front, then back.",
+                  "do": "After the back hit: out, then stack.",
+                  "say": "A big circle around Golbez is hit. Then stack in two groups of four, one on each healer."
+                }
+              ]
+            }
+          },
+          {
+            "id": "phases-of-the-blade-back-then-front",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Phases of the Blade / Phases of the Shadow",
+            "command": "Start behind him, then run to his front.",
+            "see": "Golbez raises his blade for a cut across half the arena",
+            "detail": "He hits everything in front of him and, three and a half seconds later, everything behind him. Phases of the Shadow is the same and continues with what the dragon showed.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [34523, 34535, 34546, 34543],
+            "castBar": {
+              "abilityName": "Phases of the Blade",
+              "alternateAbilityNames": ["Phases of the Shadow"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "community-wiki"]
+            },
+            "glance": {
+              "see": "He casts Phases of the Blade or of the Shadow.",
+              "do": "Behind him, then to his front.",
+              "say": "He hits the whole half in front of him, and a moment later the whole half behind. Move as soon as the first hit is done.",
+              "cases": [
+                {
+                  "casts": [34535],
+                  "see": "He casts Phases of the Shadow.",
+                  "do": "Behind him, then to his front.",
+                  "say": "After that comes what the dragon showed. Wide rings: in, then spread. Small ring with orbs: out, then stack on your healer."
+                },
+                {
+                  "casts": [34546, 34543],
+                  "see": "The half in front of him has been hit.",
+                  "do": "Run to his front now.",
+                  "say": "The half behind him is hit a moment later. After Phases of the Shadow, do what the dragon showed right after that."
+                }
+              ]
             }
           },
           {
@@ -81,6 +214,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "community-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "His shadows go to the four edges, one after another.",
+              "do": "Remember the order of the edges.",
+              "say": "Lines shoot from each edge in that order. Stand in the gap of the first edge, then move on to the next gap. Ice walls cover half the arena at the second."
             }
           },
           {
@@ -90,7 +228,7 @@
             "mechanicName": "Flames of Eventide",
             "command": "Tanks: swap after two cleaves · Clear the line",
             "see": "Three heavy line cleaves follow Azdaja's Shadow",
-            "detail": "The first tank mitigates two hits; the other provokes for the third. Each hit adds Flames of Eventide, and three stacks kill even through invulnerability.",
+            "detail": "The first tank mitigates two hits; the other provokes for the third. Each hit adds Flames of Eventide, and three stacks kill.",
             "cues": ["tankbuster"],
             "roleNotes": {
               "tank": "Stand aside for the swap so the third line misses the party.",
@@ -101,6 +239,49 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "community-wiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three heavy line hits on the tank after Azdaja’s Shadow.",
+              "do": "Stay off the line to the tank.",
+              "say": "Each hit goes through everyone between him and far behind the tank. The tanks swap before the third.",
+              "roles": {
+                "tank": {
+                  "do": "Swap after the second hit.",
+                  "say": "Every hit leaves a stack on you, and the third stack kills. Step aside as you swap, so that the line doesn’t go through the group."
+                },
+                "healer": {
+                  "do": "Heal the tank, and stay off the line.",
+                  "say": "Three heavy hits, about three seconds apart. The first tank takes two, then the other takes the third."
+                }
+              }
+            }
+          },
+          {
+            "id": "double-meteor-markers-and-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Double Meteor",
+            "command": "No marker: fill a tower. Flares: far away.",
+            "see": "Two players get a flare, one a dragon marker, and two towers appear",
+            "detail": "The player with the dragon marker stands in the middle and pushes everyone else 13 yalms away. The floor ends 15 yalms from the middle, so start close to that player. Five players without a marker fill the two towers, one for two and one for three. The flares go off far from everybody, and a wide line then hits the tethered player.",
+            "cues": ["knockback", "proximity", "sequence"],
+            "castActionIds": [33973],
+            "castBar": {
+              "abilityName": "Double Meteor",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "community-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Markers on three players, and two towers appear.",
+              "do": "No marker? Into your tower.",
+              "say": "Dragon marker: to the middle. It throws you 13 yalms, so start close to it. An empty tower hits everyone. Flares go far off. Last, dodge the tethered line."
             }
           },
           {
@@ -121,6 +302,99 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "community-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Circles of stardust start at the edge and travel.",
+              "do": "Wait beside the first circle.",
+              "say": "As soon as it has gone off, step into its place. The next ones move on, so don’t stand where they are going. A stack in pairs follows."
+            }
+          },
+          {
+            "id": "stacks-of-four-or-two",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Void Tornado / Void Aero III",
+            "command": "Tornado and Blizzard: fours. Aero and Quasar: pairs.",
+            "see": "Stack markers appear on some players",
+            "detail": "Void Tornado and Void Blizzard III need a group of four on each healer. Void Aero III and Abyssal Quasar need pairs. In the later Gale Spheres one kind comes before the first line and the other kind after the last. Void Blizzard III comes together with Terrastorm and Arctic Assault, so both groups share the one free corner.",
+            "cues": ["stack"],
+            "castActionIds": [33884, 33885, 33890, 33963],
+            "castBar": {
+              "abilityName": "Void Tornado",
+              "alternateAbilityNames": ["Void Aero III", "Void Blizzard III", "Abyssal Quasar"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "community-wiki"]
+            },
+            "glance": {
+              "see": "Stack markers appear on some players.",
+              "do": "Count them: two or four markers.",
+              "say": "Two markers: groups of four on the healers. Four markers: pairs. Keep the groups apart from each other.",
+              "cases": [
+                {
+                  "casts": [33885],
+                  "see": "Stack markers on both healers.",
+                  "do": "Stack on your healer, in fours.",
+                  "say": "Two groups of four share the two hits. Keep them apart, and stand where the lines of Gale Sphere miss you."
+                },
+                {
+                  "casts": [33890],
+                  "see": "Stack markers on both healers, with meteors and ice.",
+                  "do": "In fours, both in the free corner.",
+                  "say": "Meteors and ice hit the other three quarters. Both groups stand side by side in the last one, each on its healer, without overlapping."
+                },
+                {
+                  "casts": [33884, 33963],
+                  "see": "Stack markers on four players.",
+                  "do": "Stack in pairs.",
+                  "say": "Two players share each hit. Keep clear of the other pairs."
+                }
+              ]
+            }
+          },
+          {
+            "id": "eventide-fall-or-triad",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Eventide Fall / Eventide Triad",
+            "command": "Fall: two groups of four. Triad: split by role.",
+            "see": "Golbez begins casting Eventide Fall or Eventide Triad",
+            "detail": "Eventide Fall shoots two lines, and each needs its group of four. Eventide Triad cuts three times, at a tank, a healer and a damage dealer, so each role stands together and away from the others.",
+            "cues": ["line-stack", "cleave"],
+            "castActionIds": [33925, 33920],
+            "castBar": {
+              "abilityName": "Eventide Fall",
+              "alternateAbilityNames": ["Eventide Triad"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "community-wiki"]
+            },
+            "glance": {
+              "see": "He casts Eventide Fall or Eventide Triad.",
+              "do": "Read which one it is.",
+              "say": "Fall: two groups of four, one line each. Triad: tanks, healers and damage dealers each stand in their own place.",
+              "cases": [
+                {
+                  "casts": [33925],
+                  "see": "He casts Eventide Fall.",
+                  "do": "Two groups of four, apart.",
+                  "say": "He shoots a line at each group, and four players have to share it. Stand in line with your healer."
+                },
+                {
+                  "casts": [33920],
+                  "see": "He casts Eventide Triad.",
+                  "do": "Split up by role.",
+                  "say": "He cuts at a tank, a healer and a damage dealer, one after the other. Each role stands together and well away from the other two."
+                }
+              ]
             }
           },
           {
@@ -145,6 +419,21 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "community-wiki", "bossmod"]
+            },
+            "glance": {
+              "see": "He casts Void Meteor on both tanks.",
+              "do": "Stay away from both tanks.",
+              "say": "Each tank is hit five times, with a circle around them. The last hit is the biggest.",
+              "roles": {
+                "tank": {
+                  "do": "Get away from everyone.",
+                  "say": "Both of you are hit five times, the last one hardest. The circles must not touch the other tank."
+                },
+                "healer": {
+                  "do": "Heal both tanks, and keep away.",
+                  "say": "Both are hit five times, and the last hit is the biggest."
+                }
+              }
             }
           }
         ]
@@ -161,11 +450,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod Ex6Golbez encounter module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Endwalker/Extreme/Ex6Golbez",
+        "title": "BossMod: The Voidcast Dais (Extreme)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Extreme/Ex6Golbez/Ex6Golbez.cs",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "icy-veins",
@@ -179,9 +469,10 @@
       {
         "id": "community-wiki",
         "title": "The Voidcast Dais (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Voidcast_Dais_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Voidcast_Dais_%28Extreme%29?oldid=1490689",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1490689"
       },
       {
         "id": "official",
@@ -189,6 +480,22 @@
         "url": "https://na.finalfantasyxiv.com/lodestone/playguide/db/duty/ea1daa24090/",
         "kind": "official",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Voidcast Dais (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/golbez-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "xivjpraids",
+        "title": "xivjpraids.com: The Voidcast Dais (Extreme)",
+        "url": "https://xivjpraids.com/6.0_endwalker/extreme_trials/golbez/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

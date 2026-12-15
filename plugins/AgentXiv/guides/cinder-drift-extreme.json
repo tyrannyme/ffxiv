@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -57,6 +58,58 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Glowing cracks run outwards from the boss.",
+              "do": "Stay away from the ends of the cracks.",
+              "say": "The ends and the middle blow up. Then each of you drops three mines: keep moving, and never step on one.",
+              "cases": [
+                {
+                  "casts": [19148],
+                  "see": "Glowing cracks run outwards from the boss.",
+                  "do": "Stay away from the ends of the cracks.",
+                  "say": "Every crack blows up at its end, and the middle blows up too. Keep to your own spot, the mines come next."
+                },
+                {
+                  "casts": [19151],
+                  "see": "The floor turns to quicksand.",
+                  "do": "Get on a crack.",
+                  "say": "Quicksand kills you in seconds. Start at the outer end and walk inwards while you drop your three mines."
+                },
+                {
+                  "casts": [19152],
+                  "see": "The cracks start to burn.",
+                  "do": "Get off the cracks.",
+                  "say": "They split the floor into parts. Start at the wall and move inwards while you drop your three mines, away from your partner."
+                }
+              ]
+            }
+          },
+          {
+            "id": "liquefaction-before-ravensflight",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Liquefaction",
+            "command": "First time: get in the middle. Second time: out of the middle.",
+            "see": "The boss digs its claws in, no cracks appear, and it casts Liquefaction",
+            "detail": "Part of the floor turns to quicksand, which slows you down and kills after six seconds. The first time only the middle stays solid, the second time only the outer part does. Ravensflight follows.",
+            "cues": ["sequence"],
+            "castActionIds": [19180],
+            "castBar": {
+              "abilityName": "Liquefaction",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Part of the floor turns to quicksand.",
+              "do": "Get on the solid floor.",
+              "say": "Quicksand slows you and kills within seconds. The first time the middle is safe, the second time the outside is."
             }
           },
           {
@@ -65,7 +118,7 @@
             "placement": "support",
             "mechanicName": "Ravensflight",
             "command": "Follow the arrows; move to the side away from the claw.",
-            "see": "Ground arrows appear, followed by a claw icon and a quicksand icon",
+            "see": "Ground arrows appear, one with a claw icon and one with a quicksand icon",
             "detail": "Each arrow shows Ruby Weapon's next charge. The claw makes that side wider; the quicksand icon swaps the safe floor, so move promptly after it resolves. Do not rely on a fixed cardinal callout.",
             "cues": ["lane", "sequence"],
             "castActionIds": [19105],
@@ -74,6 +127,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "attack-phase-1", "game-data"]
+            },
+            "glance": {
+              "see": "Arrows appear on the floor, two of them with an icon.",
+              "do": "Keep off its path, away from the claw.",
+              "say": "It charges from arrow to arrow. The claw reaches much further on its side. At the quicksand icon the safe floor swaps, so run over at once."
             }
           },
           {
@@ -83,9 +141,9 @@
             "mechanicName": "Stamp",
             "command": "Mitigate Stamp, then swap tanks.",
             "see": "The main tank takes the Stamp hit",
-            "detail": "Stamp leaves Blunt Resistance Down, making the same tank unsafe for the next buster. Healers should cover the heavy hit while the tanks exchange enmity.",
+            "detail": "Stamp leaves Blunt Resistance Down, making the boss's next hits dangerous for the same tank. Healers should cover the heavy hit while the tanks exchange enmity.",
             "cues": ["tankbuster"],
-            "castActionIds": [19143],
+            "castActionIds": [19203],
             "roleNotes": {
               "tank": "Use strong mitigation, then provoke after the hit.",
               "healer": "Plan a strong single-target heal through the buster before the swap settles."
@@ -95,6 +153,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gameskinny", "attack-phase-1", "game-data"]
+            },
+            "glance": {
+              "see": "The boss casts Stamp at the tank.",
+              "do": "Let the tank take it, then swap tanks.",
+              "say": "It is a huge hit, and the boss hurts the same tank much more afterwards. The other tank takes the boss straight away.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Use a big cooldown, then swap.",
+                  "say": "The hit leaves you weak against everything the boss does next. The other tank provokes right after it."
+                },
+                "healer": {
+                  "do": "Get the tank to full health.",
+                  "say": "It is a huge hit on one tank. The other tank takes the boss right after it."
+                }
+              }
             }
           },
           {
@@ -106,12 +180,78 @@
             "see": "Either two healer stack markers or personal circle markers appear",
             "detail": "For the stack version, split into the assigned four-player groups. For the spread version, separate before the circles resolve; it commonly overlaps the next movement mechanic.",
             "cues": ["stack", "spread"],
-            "castActionIds": [19138, 19140, 19142],
+            "castActionIds": [19160, 19158],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gameskinny", "attack-phase-1", "game-data"]
+            },
+            "glance": {
+              "see": "Markers on both healers, or a circle on everyone.",
+              "do": "Two groups on healers, or spread out.",
+              "say": "Markers on the healers want four people each. A circle on every player means nobody stands close to anybody.",
+              "cases": [
+                {
+                  "casts": [19160],
+                  "see": "Both healers get a marker, under the boss.",
+                  "do": "Stand with your healer, under the boss.",
+                  "say": "Four people each, one group left and one right. Everything outside the boss is hit at the same time."
+                },
+                {
+                  "casts": [19158],
+                  "see": "Everyone gets a circle while the boss charges.",
+                  "do": "Spread out along the side walls.",
+                  "say": "Circles that touch hit twice. Stay out of the middle, the boss is cutting its way through there."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ruby-dynamics-cut-and-run",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ruby Dynamics → Cut and Run",
+            "command": "Get under the boss in two groups, then out to the side walls.",
+            "see": "The boss jumps to the edge of the arena and casts Ruby Dynamics",
+            "detail": "Only the space under the boss is safe, and nothing on the floor shows it. Then it cuts straight across the arena while everyone has a circle. At the end both sides are hit hard, so leave the side walls.",
+            "cues": ["donut", "stack", "spread", "proximity", "sequence"],
+            "castActionIds": [19209, 19205, 19156],
+            "castBar": {
+              "abilityName": "Ruby Dynamics",
+              "followupAbilityNames": ["Cut and Run"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The boss jumps to the edge of the arena.",
+              "do": "Get under the boss.",
+              "say": "Everything else is hit, and nothing on the floor shows it. One group on its left, one on its right, then out to the side walls.",
+              "cases": [
+                {
+                  "casts": [19209],
+                  "see": "The boss is at the edge and casts Ruby Dynamics.",
+                  "do": "Get under the boss.",
+                  "say": "Everything else is hit, and nothing on the floor shows it. One group on its left, one on its right, each with a healer."
+                },
+                {
+                  "casts": [19205],
+                  "see": "The boss casts Cut and Run.",
+                  "do": "Go out to the side walls and spread.",
+                  "say": "It cuts straight across the arena and far to both sides. Everyone also has a circle, so keep away from each other."
+                },
+                {
+                  "casts": [19156],
+                  "see": "Both sides of the arena are about to be hit.",
+                  "do": "Once it’s past, leave the side walls.",
+                  "say": "The closer you are to where they land, the more it hurts. Wait until the boss has cut past you, then go into its path."
+                }
+              ]
             }
           },
           {
@@ -132,6 +272,123 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "attack-phase-2", "game-data"]
+            },
+            "glance": {
+              "see": "An orange and a blue image of the raven appear.",
+              "do": "Attack the one in the other colour.",
+              "say": "You can’t hurt the one in your own colour. Keep the two far apart, and kill both before Dalamud falls or everyone dies.",
+              "roles": {
+                "tank": {
+                  "do": "Take the other colour and pull it away.",
+                  "say": "One tank on each. Next to each other they get much harder to kill."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [19133],
+                  "see": "An orange and a blue image of the raven appear.",
+                  "do": "Attack the one in the other colour.",
+                  "say": "You can’t hurt the one in your own colour. Keep the two far apart, and kill both before Dalamud falls or everyone dies."
+                },
+                {
+                  "casts": [19196],
+                  "see": "The boss casts Change of Heart.",
+                  "do": "Switch to the other image.",
+                  "say": "The two images swap colours, so the one you were hitting takes no more damage from you. Tanks swap as well."
+                }
+              ]
+            }
+          },
+          {
+            "id": "iron-chariot-lunar-dynamo",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Iron Chariot / Lunar Dynamo",
+            "command": "Iron Chariot: get away from it. Lunar Dynamo: get close to it.",
+            "see": "A Raven's Image casts Iron Chariot or Lunar Dynamo",
+            "detail": "Nothing on the floor shows either of them. The two images can do different things, so watch the one you are fighting, and do not dodge into the middle between them.",
+            "cues": ["donut"],
+            "castActionIds": [20144, 20145],
+            "castBar": {
+              "abilityName": "Iron Chariot",
+              "alternateAbilityNames": ["Lunar Dynamo"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The image you fight casts one of two attacks.",
+              "do": "Chariot: get away. Dynamo: get close.",
+              "say": "Nothing on the floor shows it. Don’t dodge into the middle of the arena, the other image can hit you there.",
+              "cases": [
+                {
+                  "casts": [20145],
+                  "see": "An image casts Iron Chariot.",
+                  "do": "Get away from it.",
+                  "say": "It hits all around that image. Don’t run to the middle of the arena, the other image can hit you there."
+                },
+                {
+                  "casts": [20144],
+                  "see": "An image casts Lunar Dynamo.",
+                  "do": "Stand right at that image.",
+                  "say": "It hits a big ring and leaves only a small spot around the image safe. Nothing on the floor shows it."
+                }
+              ]
+            }
+          },
+          {
+            "id": "negative-affect-heads",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Negative Affect",
+            "command": "Lead each head into the image of the other colour.",
+            "see": "An orange and a blue head appear, each tied to a player",
+            "detail": "The heads can't be attacked and follow the tied player. One that touches a player blows up: it hurts everyone and makes the whole group deal less damage. Touching the image of the other colour takes its extra damage away.",
+            "cues": ["adds"],
+            "castActionIds": [19192],
+            "castBar": {
+              "abilityName": "Negative Affect",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two coloured heads follow two players.",
+              "do": "Lead them into the other colour’s image.",
+              "say": "Blue head into the orange image, orange into the blue one. If it touches a player it blows up and hurts everyone, so clear the way."
+            }
+          },
+          {
+            "id": "negative-aura-look-away",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Negative Aura",
+            "command": "Look away from the boss.",
+            "see": "The boss casts Negative Aura",
+            "detail": "Anyone who looks at the boss runs around in fear, and the edge of the arena kills in this phase.",
+            "castActionIds": [19198],
+            "castBar": {
+              "abilityName": "Negative Aura",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The boss casts Negative Aura.",
+              "do": "Look away from the boss.",
+              "say": "If you look at it you run around in fear, and the edge of the arena kills."
             }
           },
           {
@@ -141,9 +398,9 @@
             "mechanicName": "Meteor Mine → Magitek Meteor",
             "command": "Place meteors apart, then use the last meteor for line of sight.",
             "see": "Numbered personal meteor markers appear, followed by the falling meteor",
-            "detail": "Each player drops one meteor in order; overlapping placements are lethal. Keep the final meteor slightly in from the edge so the party can get behind it for Magitek Meteor. Aim Screech's knockback toward that cover or negate it.",
+            "detail": "Each player drops one meteor in order; overlapping placements are lethal. Keep the final meteor slightly in from the edge so the party can get behind it for Magitek Meteor. Magitek Meteor only falls about 15 seconds after its cast, so finish placing all eight first. Aim Screech's knockback toward that cover or negate it.",
             "cues": ["proximity", "sequence"],
-            "castActionIds": [19116, 19121, 19128],
+            "castActionIds": [20105, 19182, 19121],
             "roleNotes": {
               "tank": "Afterward, catch a Mark II Magitek Comet and use mitigation."
             },
@@ -152,6 +409,69 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "attack-phase-2", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Every player gets a number.",
+              "do": "Drop your meteor far from the others.",
+              "say": "Two that land close together kill everyone. Then hide behind the last one from the giant meteor, and get away before it blows up too.",
+              "cases": [
+                {
+                  "casts": [20105],
+                  "see": "Every player gets a number.",
+                  "do": "Drop your meteor far from the others.",
+                  "say": "They fall in that order, and two close together kill everyone. The eighth goes a bit away from the wall so you can hide behind it."
+                },
+                {
+                  "casts": [19121],
+                  "see": "The boss calls a giant meteor, but it falls later.",
+                  "do": "Drop your meteor, then go to the middle.",
+                  "say": "Keep to the order, and keep them apart. Once the eighth is down, you hide behind that one. The boss is about to push you outwards."
+                },
+                {
+                  "casts": [19182],
+                  "see": "The boss casts Screech.",
+                  "do": "Get pushed towards the last meteor.",
+                  "say": "The edge kills, so stand close to the boss. Hide behind that meteor until the giant one hits, then run at once: yours is about to blow up too."
+                }
+              ]
+            }
+          },
+          {
+            "id": "mark-ii-comet-tanks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mark II Magitek Comet",
+            "command": "Each tank catches a comet. Everyone else kills them.",
+            "see": "Arrows move around the arena until one becomes a glowing circle",
+            "detail": "A tank has to stand in each of the two glowing circles. The tank holds the comet up, can't act and takes heavy damage the whole time, until the comet is dead. A comet that nobody catches hits everyone extremely hard. Aim the Bradamante lines away from the tanks.",
+            "cues": ["adds", "tankbuster"],
+            "castActionIds": [19126],
+            "castBar": {
+              "abilityName": "Mark II Magitek Comet",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Moving arrows turn into two glowing circles.",
+              "do": "Kill the comets the tanks hold up.",
+              "say": "Both have to die before Dalamud falls, or it’s over. If you get an arrow on you, point it away from the tanks.",
+              "roles": {
+                "tank": {
+                  "do": "Stand in a glowing circle, one each.",
+                  "say": "You catch the comet and hold it up. Use your big cooldowns first. One that nobody catches can kill the whole party."
+                },
+                "healer": {
+                  "do": "Keep both tanks alive.",
+                  "say": "They can’t move while they hold up the comets, and the damage never stops. If one dies, the comet hits everyone."
+                }
+              }
             }
           }
         ]
@@ -161,9 +481,10 @@
       {
         "id": "cgwiki",
         "title": "Cinder Drift (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Cinder_Drift_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Cinder_Drift_%28Extreme%29?oldid=1599909",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599909"
       },
       {
         "id": "hungrychad",
@@ -171,7 +492,7 @@
         "url": "https://www.hungrychad.com/2020/02/final-fantasy-xiv-ruby-weapon-extreme-guide.html",
         "kind": "article",
         "author": "Chad",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gameskinny",
@@ -179,7 +500,7 @@
         "url": "https://www.gameskinny.com/tips/ffxiv-cinder-drift-extreme-raid-guide/",
         "kind": "article",
         "author": "Yaneki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "attack-phase-1",
@@ -187,7 +508,7 @@
         "url": "https://attackofthefanboy.com/guides/final-fantasy-xiv-ruby-weapon-extreme-phase-1-guide/",
         "kind": "article",
         "author": "Brandon Adams",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "attack-phase-2",
@@ -195,7 +516,7 @@
         "url": "https://attackofthefanboy.com/guides/final-fantasy-xiv-ruby-weapon-extreme-phase-2-guide/",
         "kind": "article",
         "author": "Brandon Adams",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -204,6 +525,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Cinder Drift (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Shadowbringers/Extreme/Ex4RubyWeapon/Ex4RubyWeapon.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Cinder Drift (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/ruby_weapon-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

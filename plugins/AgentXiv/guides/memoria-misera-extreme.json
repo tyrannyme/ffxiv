@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -48,7 +49,7 @@
             "mechanicName": "Altius → Terminus Est",
             "command": "Place crosses together; rotate off their lines.",
             "see": "Altius casts and every player receives a glowing X",
-            "detail": "The X records your facing and later fires a long line. Use the party's agreed bait so the lines overlap, then move to the open side. Do not let the follow-up push you into the glowing wall.",
+            "detail": "The X records your facing and later fires a long line. Use the party's agreed bait so the lines overlap, then move to the open side. Copies of Varis can shoot at the same moment, so don't aim the crosses into the strip that the copies leave free. Do not let the follow-up push you into the glowing wall.",
             "cues": ["lane", "sequence"],
             "castBar": {
               "abilityName": "Altius",
@@ -60,6 +61,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "game-data", "joonbob"]
+            },
+            "castActionIds": [19658, 19636],
+            "glance": {
+              "see": "Everyone gets a glowing X after Altius.",
+              "do": "Stack up and all face the same way.",
+              "say": "Each X later shoots a long line the way you were facing. Same direction means one line to avoid. Then step out of it.",
+              "cases": [
+                {
+                  "casts": [19658],
+                  "see": "He casts Altius, and everyone gets a glowing X.",
+                  "do": "Stack up and all face the same way.",
+                  "say": "Each X later shoots a long line the way you face now. If copies of Varis stand in the north, don’t aim into the strip they leave free."
+                },
+                {
+                  "casts": [19636],
+                  "see": "The glowing swords are about to shoot.",
+                  "do": "Get out of the swords’ lines.",
+                  "say": "Each one shoots straight ahead, right across the arena. Are copies of Varis in the north? Then only one strip has no sword, so be in it."
+                }
+              ]
             }
           },
           {
@@ -67,7 +88,7 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Alea Iacta Est",
-            "command": "Dodge the front swings; cross behind for the last.",
+            "command": "Get behind him for four swings, then cross to his other side.",
             "see": "Varis turns to a player and casts Alea Iacta Est",
             "detail": "Four wide swings strike in front of Varis, then the delayed fifth strikes behind him. Follow the boss's facing rather than assuming a fixed safe side.",
             "cues": ["cleave", "sequence"],
@@ -80,6 +101,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "game-data", "joonbob"]
+            },
+            "glance": {
+              "see": "Varis turns to a player and casts Alea Iacta Est.",
+              "do": "Get behind him, then run to his front.",
+              "say": "He swings four times to the front and then once behind him. The fifth hits exactly where you were safe, so cross right after the fourth."
             }
           },
           {
@@ -89,7 +115,7 @@
             "mechanicName": "Gunshield charge",
             "command": "Read the Gunshield, then prepare before 100% Charge.",
             "see": "A Gunshield cast starts the duty Charge gauge",
-            "detail": "Loaded hits every player, so spread. Electrified knocks back, so stay central or use knockback resistance. Reinforced shields sides of Varis; attack and stand on the unshielded side. The effect waits for Charge to fill, so solve the overlapping mechanic first.",
+            "detail": "Loaded hits every player, so spread. Electrified knocks back, so stay central or use knockback resistance. Reinforced shields either his front and back or his left and right; stop attacking until you see which, then attack from an open side. The effect waits for Charge to fill, so solve the overlapping mechanic first.",
             "cues": ["knockback", "spread"],
             "castBar": {
               "abilityName": "Loaded Gunshield",
@@ -101,6 +127,54 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "game-data", "joonbob"]
+            },
+            "castActionIds": [19671, 19672, 19673],
+            "glance": {
+              "deadly": true,
+              "see": "He casts a Gunshield and a Charge bar fills up.",
+              "do": "Get ready before the bar is at 100.",
+              "say": "Loaded means spread out, Electrified throws you back, Reinforced blocks two of his sides. Whatever comes before the bar is full comes first.",
+              "cases": [
+                {
+                  "casts": [19672],
+                  "see": "He casts Loaded Gunshield.",
+                  "do": "Spread out before the bar is full.",
+                  "say": "At 100 everyone gets hit by a big circle. Two circles on one person kill."
+                },
+                {
+                  "casts": [19671],
+                  "see": "He casts Electrified Gunshield.",
+                  "do": "Be right next to him when it’s full.",
+                  "say": "It throws you back, and the glowing edge locks you in a prison. If another attack comes first, dodge that, then run in. Arm’s Length or Surecast works too."
+                },
+                {
+                  "casts": [19673],
+                  "see": "He casts Reinforced Gunshield.",
+                  "do": "Stop attacking just before it’s full.",
+                  "say": "Shields cover his front and back, or his left and right. Hitting a shield throws you back, so go to an open side first."
+                }
+              ]
+            }
+          },
+          {
+            "id": "confines-of-memory",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Confines of Memory",
+            "command": "Break the prison around a trapped player.",
+            "see": "A player touches the glowing edge and is locked in a prison",
+            "detail": "The glowing border traps anyone who touches it, for example after a knockback. The prison keeps hurting them until they die or the others destroy it.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A player at the edge is locked in a prison.",
+              "do": "Destroy the prison right away.",
+              "say": "It keeps hurting the player inside until they die or you break it. The whole glowing edge does this, so stay away from it."
             }
           },
           {
@@ -121,6 +195,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "game-data", "joonbob"]
+            },
+            "glance": {
+              "see": "He casts Fortius and an arrow turns around him.",
+              "do": "Spread out at the edge of the arena.",
+              "say": "Everyone drops a puddle and gets hit by a cone. Walk straight in, let the first turn pass, then step to where a cone just hit."
             }
           },
           {
@@ -144,6 +223,58 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "game-data", "joonbob"]
+            },
+            "glance": {
+              "see": "He casts Citius at the tank.",
+              "do": "Stay behind him.",
+              "say": "It hits a wide area in front of him. Only the two tanks belong in there, because they share it.",
+              "roles": {
+                "tank": {
+                  "do": "Take it together, side by side.",
+                  "say": "It is a huge hit that both tanks share. Use cooldowns, and face him away from the others."
+                }
+              }
+            }
+          },
+          {
+            "id": "ignis-est-ventus-est",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ignis Est / Ventus Est",
+            "command": "Ignis: get out of the inner circle. Ventus: get inside it.",
+            "see": "He sends a red or a green sword at a player",
+            "detail": "A few seconds later the sword shoots a long line the way it points. At the same moment Ignis (red) hits the area around Varis, and Ventus (green) hits everything except the area around him. Neither is shown on the floor. When Electrified Gunshield is charging, the knockback comes about a second after Ignis: stay just outside the circle, then run in.",
+            "cues": ["donut", "lane"],
+            "castActionIds": [19637, 19654],
+            "castBar": {
+              "abilityName": "Ignis Est",
+              "alternateAbilityNames": ["Ventus Est"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "He sends a red or a green sword at a player.",
+              "do": "Red: get away. Green: get close.",
+              "say": "Nothing on the floor shows it. The sword also shoots a long line the way it points, so stay out of that too.",
+              "cases": [
+                {
+                  "casts": [19637],
+                  "see": "He sends a red sword at a player.",
+                  "do": "Get away from Varis.",
+                  "say": "The area around him burns, and the sword shoots a long line. With Electrified Gunshield, run in right after it burns: a second later he pushes you back."
+                },
+                {
+                  "casts": [19654],
+                  "see": "He sends a green sword at a player.",
+                  "do": "Get close to Varis.",
+                  "say": "Everything but the area around him is hit. The green sword also shoots a long line the way it points."
+                }
+              ]
             }
           },
           {
@@ -160,6 +291,101 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "joonbob"]
+            },
+            "glance": {
+              "see": "Both healers get a marker.",
+              "do": "Four people on each healer.",
+              "say": "It hits very hard and has to be shared. Keep the two groups apart, and if there is only one safe strip, use both ends of it."
+            }
+          },
+          {
+            "id": "vivere-militare-est-clash",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Vivere Militare Est",
+            "command": "Tanks hold the two blades. Everyone else kills the Bladesblood.",
+            "see": "Varis throws a giant sword, and two Blade's Pulses appear",
+            "detail": "Each tank uses one Blade's Pulse and keeps pressing the button that comes up. The others destroy the Bladesblood before its 60-second cast ends, or the party dies. Everyone takes damage the whole time.",
+            "cues": ["adds", "raidwide"],
+            "castActionIds": [19660, 19661],
+            "castBar": {
+              "abilityName": "Vivere Militare Est",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A giant sword hangs over the arena.",
+              "do": "Kill the Bladesblood.",
+              "say": "If it is still there when its cast ends, everyone dies. The tanks hold the sword back meanwhile, and the whole party keeps taking damage.",
+              "roles": {
+                "tank": {
+                  "do": "Use one of the two blades, one each.",
+                  "say": "Then keep hitting the button on your screen. If one of you lets go or dies, the whole party dies."
+                },
+                "healer": {
+                  "do": "Keep both tanks alive.",
+                  "say": "They can’t do anything but push. Everyone takes damage all the time until the sword is dead."
+                }
+              }
+            }
+          },
+          {
+            "id": "terminus-est-clones",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Terminus Est clones",
+            "command": "Find the one strip without a sword and stand in it.",
+            "see": "Four copies of Varis appear along the north edge",
+            "detail": "Each one shoots a wide line across the whole arena and together they leave one safe strip. They shoot about ten seconds later, but in the last phase only after about 30 seconds: spread out for Fortius first, then go to the strip. The next attack follows right away, often the knockback of Electrified Gunshield.",
+            "cues": ["lane"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Four copies of Varis appear in the north.",
+              "do": "Stand in the strip without a sword.",
+              "say": "Each copy shoots a wide line across the whole arena. If he casts Fortius before that, spread out for it first and come to the strip afterwards."
+            }
+          },
+          {
+            "id": "reinforcements-turrets",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Reinforcements",
+            "command": "Tanks take the two tethers. Everyone else kills the three turrets.",
+            "see": "Turrets appear, and two of them tie themselves to players",
+            "detail": "The two tied turrets fire a tank-sized hit at whoever holds the tether. The three turrets you can attack blow up for huge damage on everyone if they live too long.",
+            "cues": ["adds", "tankbuster"],
+            "castActionIds": [19690],
+            "castBar": {
+              "abilityName": "Reinforcements",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Turrets appear, two of them tied to players.",
+              "do": "Kill the three turrets.",
+              "say": "They blow up and can kill the whole party. If a turret is tied to you, let a tank take the tether.",
+              "roles": {
+                "tank": {
+                  "do": "Take one of the two tethers, one each.",
+                  "say": "Run between the turret and the tied player. After a few seconds it fires a huge hit, and that one is meant for a tank."
+                }
+              }
             }
           },
           {
@@ -169,13 +395,40 @@
             "mechanicName": "Magitek shield check",
             "command": "Burn the shield; stack Torch and spread Spark.",
             "see": "Varis gains a targetable shield before a long Altius",
-            "detail": "Destroy the shield before its Altius wipe. During the check, Magitek Torch is the shared line soak and Magitek Spark gives each player a line, so use the party's assigned stack or spread response.",
+            "detail": "Destroy the shield before its Altius wipe. During the check, Magitek Torch is the shared line soak and Magitek Spark fires a narrow cone at each player, so use the party's assigned stack or spread response.",
             "cues": ["adds", "line-stack"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "joonbob"]
+            },
+            "castActionIds": [19681, 20047, 20048],
+            "glance": {
+              "deadly": true,
+              "see": "Varis hides behind a big shield in the north.",
+              "do": "Destroy the shield.",
+              "say": "He is casting Altius, and if the shield is still up when it ends, everyone dies. Torch wants you all together, Spark wants you apart.",
+              "cases": [
+                {
+                  "casts": [19681],
+                  "see": "Varis hides behind a big shield in the north.",
+                  "do": "Destroy the shield.",
+                  "say": "He is casting Altius, and if the shield is still up when it ends, everyone dies."
+                },
+                {
+                  "casts": [20047],
+                  "see": "The shield casts Magitek Torch.",
+                  "do": "Stand together in one line.",
+                  "say": "It shoots one beam at somebody, and only the whole party together survives it. Nothing on the floor shows it."
+                },
+                {
+                  "casts": [20048],
+                  "see": "The shield casts Magitek Spark.",
+                  "do": "Fan out in front of the shield.",
+                  "say": "Everyone gets hit by a narrow beam. Two beams on one person kill."
+                }
+              ]
             }
           }
         ]
@@ -185,9 +438,10 @@
       {
         "id": "cgwiki",
         "title": "Memoria Misera (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Memoria_Misera_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Memoria_Misera_%28Extreme%29?oldid=1590547",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1590547"
       },
       {
         "id": "gamer-escape",
@@ -202,7 +456,7 @@
         "url": "https://www.youtube.com/watch?v=5nxprtwiUJI",
         "kind": "video",
         "author": "Joonbob",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -211,6 +465,24 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Memoria Misera (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Shadowbringers/Extreme/Ex5Varis/Ex5Varis.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Memoria Misera (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/05-shb/trial/varis-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

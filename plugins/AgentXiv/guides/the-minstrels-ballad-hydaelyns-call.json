@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -46,9 +47,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Crystallize",
-            "command": "Resolve the weapon first, then the element.",
-            "see": "Crystallize casts as a colored weapon form appears",
-            "detail": "Red chakrams: move close for the donut. Green staff: move out. Blue sword: take an intercardinal gap. Then resolve Water in two light parties, Ice spread, or Earth as a full stack.",
+            "command": "Dodge the next attack first, then the element.",
+            "see": "Crystallize casts, and often a colored weapon form appears after it",
+            "detail": "Red chakrams: move close for the donut. Green staff: move out. Blue sword: take an intercardinal gap. The weapon comes first only up to the adds. After the second Lightwave, Ice waits behind Parhelic Circle, and Water hits just before the first chakrams of Subparhelion. From the third Lightwave on, Shining Saber or an Aureole comes first, then the element, and the weapon last. Water is two light parties, Ice spread, Earth a full stack.",
             "cues": ["sequence", "spread"],
             "castBar": {
               "abilityName": "Crystallize",
@@ -60,6 +61,116 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["akhmorning", "icy-veins", "game-data", "bossmod"]
+            },
+            "glance": {
+              "see": "She casts Crystallize. Her next attack follows.",
+              "do": "Dodge what comes next, then the element.",
+              "say": "Most of the time another attack hits before the element. Then Water is two groups of four, Ice is spread out, Earth is everyone together.",
+              "cases": [
+                {
+                  "casts": [26010],
+                  "see": "She casts Crystallize with Water.",
+                  "do": "Next attack first, then groups of four.",
+                  "say": "Red weapon: close. Green: away. Blue: diagonal. Shining Saber: all stack. Right after that one attack, four players go to each healer, with the groups apart."
+                },
+                {
+                  "casts": [28373],
+                  "see": "She casts Crystallize with Water.",
+                  "do": "Into your group of four, at your healer.",
+                  "say": "During Parhelion, Water hits first, so stand ready beside the first chakrams’ path. Only if a blue weapon appears: go diagonal, then stack."
+                },
+                {
+                  "casts": [26012, 26013],
+                  "see": "She casts Crystallize with Ice.",
+                  "do": "Dodge what comes next, then spread out.",
+                  "say": "Red weapon: close. Green: away. Or it’s Parhelic Circle or an Aureole. After that one attack, two circles on top of each other can kill."
+                },
+                {
+                  "casts": [26011, 26014],
+                  "see": "She casts Crystallize with Earth.",
+                  "do": "Dodge what comes next, then all stack.",
+                  "say": "Before the adds it’s the blue weapon: go diagonal. Late in the fight it’s an Aureole, and the weapon comes last. Right after the first one, all stand together."
+                }
+              ]
+            }
+          },
+          {
+            "id": "shining-saber-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shining Saber",
+            "command": "Everyone stack together.",
+            "see": "Hydaelyn casts Shining Saber at one player",
+            "detail": "The big hit is shared by everyone close to the target. It opens the fight, follows the second Lightwave, and comes back while a Water Crystallize is waiting: stack for it first, then split into two groups.",
+            "cues": ["stack"],
+            "castActionIds": [26824],
+            "castBar": {
+              "abilityName": "Shining Saber",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "She casts Shining Saber.",
+              "do": "Everyone stand together.",
+              "say": "One big hit that the whole group has to share. If Water is waiting late in the fight, split into two groups right after it."
+            }
+          },
+          {
+            "id": "mousas-scorn-and-heros-sundering",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mousa's Scorn / Heros's Sundering",
+            "command": "Scorn: both tanks stack. Sundering: aim it away.",
+            "see": "Hydaelyn casts a heavy hit at the main tank",
+            "detail": "Mousa's Scorn is a small circle that both tanks share. Heros's Sundering is a wide cone toward its target, so the tank turns Hydaelyn away from the group and everyone else leaves the front.",
+            "cues": ["tankbuster", "cleave"],
+            "castActionIds": [26048, 26047],
+            "castBar": {
+              "abilityName": "Mousa's Scorn",
+              "alternateAbilityNames": ["Heros's Sundering"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "She casts a heavy hit at the main tank.",
+              "do": "Stay away from the main tank.",
+              "say": "Both hits are for the tanks and reach whoever stands close or in front of her.",
+              "cases": [
+                {
+                  "casts": [26048],
+                  "see": "She casts Mousa's Scorn.",
+                  "do": "Only the tanks stand together.",
+                  "say": "The two tanks share this hit. Anyone else in the small circle takes tank damage.",
+                  "roles": {
+                    "tank": {
+                      "do": "Stack with the other tank.",
+                      "say": "You share this hit. Alone, the main tank can die."
+                    }
+                  }
+                },
+                {
+                  "casts": [26047],
+                  "see": "She casts Heros's Sundering.",
+                  "do": "Get out from in front of her.",
+                  "say": "A wide cone goes out toward the main tank. It hits everyone who stands in front of her.",
+                  "roles": {
+                    "tank": {
+                      "do": "Turn her away from the group.",
+                      "say": "A wide cone goes out toward you. Nobody else may stand in it."
+                    }
+                  }
+                }
+              ]
             }
           },
           {
@@ -70,7 +181,7 @@
             "severity": "wipe-risk",
             "command": "Kill glowing crystals first; keep Echoes away.",
             "see": "Six crystals appear and one side begins glowing",
-            "detail": "Each Echo tethers to nearby crystals, accelerating Conviction—especially glowing ones. Tanks pick up an Echo each, keep them away from the glowing crystals, and mitigate their heavy autos.",
+            "detail": "Conviction fills while crystals live, fastest from the glowing ones, and Hydaelyn wipes the group at 100. Tanks pick up an Echo each, keep them away from the glowing crystals, and mitigate their heavy autos.",
             "cues": ["adds"],
             "roleNotes": {
               "tank": "Take one Echo each; do not let either tether to glowing crystals.",
@@ -81,6 +192,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["akhmorning", "cgwiki", "icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Six crystals appear. One side glows.",
+              "do": "Kill the glowing crystals first.",
+              "say": "They fill her Conviction gauge, and at 100 everybody dies. After them, kill the other crystals, then the two Echoes.",
+              "roles": {
+                "tank": {
+                  "do": "Take one Echo each, away from the glow.",
+                  "say": "Keep them away from the glowing crystals, on the other side. They hit very hard. Swap sides once the glowing ones are dead."
+                },
+                "healer": {
+                  "do": "Keep both tanks healed up.",
+                  "say": "The Echoes hit the tanks very hard. Once everything is dead, a big hit on everyone follows."
+                }
+              }
             }
           },
           {
@@ -103,6 +230,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["akhmorning", "icy-veins", "cgwiki", "game-data", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She casts Lightwave. Waves of light appear.",
+              "do": "Crystals: hide. None: the free corner.",
+              "say": "A crystal that a wave hits blasts the whole arena, so hide behind another one. Without crystals, go to the corner no wave crosses. Running into a wave kills.",
+              "cases": [
+                {
+                  "casts": [26217],
+                  "see": "She casts Infralateral Arc.",
+                  "do": "Each role behind its own crystal.",
+                  "say": "She cuts at a tank, a healer and a damage dealer. The crystal also hides you from the next blast, so stand on its far side."
+                }
+              ]
             }
           },
           {
@@ -112,7 +253,7 @@
             "mechanicName": "Lightwave II and Heros's Glory",
             "command": "Use center LoS; finish behind Hydaelyn.",
             "see": "A center crystal, four corner crystals, and waves appear",
-            "detail": "Dodge the first four explosions behind the center crystal, moving around it between hits. Let Heros's Glory finish before moving; for the final blast, use the corner crystal behind Hydaelyn to avoid both the frontal cleave and explosion.",
+            "detail": "Get behind Hydaelyn for the first Heros's Glory, before any blast. Dodge the first four explosions behind the center crystal, moving around it between hits. The second Glory ends about a second before the final blast, so go during its cast: use the corner crystal behind Hydaelyn to avoid both the frontal cleave and explosion.",
             "cues": ["sequence", "cleave"],
             "castBar": {
               "abilityName": "Lightwave",
@@ -125,6 +266,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["akhmorning", "icy-veins", "cgwiki", "game-data", "bossmod"]
+            },
+            "glance": {
+              "see": "She casts Heros's Glory.",
+              "do": "Get behind her.",
+              "say": "It hits everything in front of her. The second time, also hide behind the corner crystal at her back, because the middle crystal blows up a second later."
             }
           },
           {
@@ -147,6 +293,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["akhmorning", "icy-veins", "cgwiki", "game-data", "bossmod"]
+            },
+            "glance": {
+              "see": "She casts Aureole or Lateral Aureole.",
+              "do": "Read which one it is.",
+              "say": "Aureole: her sides are safe. Lateral Aureole: in front of her or behind her is safe. The safe part is narrow.",
+              "cases": [
+                {
+                  "casts": [27793, 28433],
+                  "see": "She casts Aureole.",
+                  "do": "Go to her side.",
+                  "say": "It hits her front and back. Only a narrow slice right at her side is safe."
+                },
+                {
+                  "casts": [26053, 28435],
+                  "see": "She casts Lateral Aureole.",
+                  "do": "Go right in front of her or behind.",
+                  "say": "It hits both her sides. Only a narrow slice straight in front or behind is safe."
+                }
+              ]
             }
           },
           {
@@ -156,19 +321,58 @@
             "mechanicName": "Parhelion and Subparhelion",
             "command": "Light-party stack, then run through spawn order.",
             "see": "Three chakram sets land at the arena edge",
-            "detail": "Chakrams fire across the arena in the order they spawned. Water resolves with the first Subparhelion, so start as opposing light parties in front of the third set, then move toward the first set's origin after it fires.",
+            "detail": "Each set cuts lines across the floor on its way out, and fires back across the arena in the order the sets went out. Water resolves with the first Subparhelion, so start in two light parties just outside the first set's lines, then step into those lines once they have fired.",
             "cues": ["sequence", "lane"],
             "castBar": {
               "abilityName": "Parhelion",
               "followupAbilityNames": ["Subparhelion"],
               "sourceIds": ["akhmorning", "icy-veins", "cgwiki", "game-data", "bossmod"]
             },
-            "castActionIds": [26032, 27734],
+            "castActionIds": [26032, 26034, 27734],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["akhmorning", "icy-veins", "cgwiki", "game-data", "bossmod"]
+            },
+            "glance": {
+              "see": "Three sets of chakrams fly out, one after another.",
+              "do": "Off their lines. Remember the first set.",
+              "say": "They cut lines on the way out already. Later they fly back in the same order, so then stand beside the first set’s path, in your group of four for Water.",
+              "cases": [
+                {
+                  "casts": [27734],
+                  "see": "She casts Subparhelion.",
+                  "do": "Into the first set’s path once it flew.",
+                  "say": "Stand beside it in your group of four, because Water hits at the same moment. The second and third set follow quickly."
+                }
+              ]
+            }
+          },
+          {
+            "id": "parhelic-circle-line-ends",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Parhelic Circle",
+            "command": "Off the middle and the line ends, then spread.",
+            "see": "A snowflake of green lines appears on the floor",
+            "detail": "The middle of the figure and the end of every line explode. Ice from Crystallize follows about three and a half seconds later, so dodge to a place where you can spread out.",
+            "cues": ["spread", "sequence"],
+            "castActionIds": [26028],
+            "castBar": {
+              "abilityName": "Parhelic Circle",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Green lines draw a snowflake on the floor.",
+              "do": "Off the middle and the line ends.",
+              "say": "Those spots explode. Ice comes right after it, so spread out as soon as they have."
             }
           },
           {
@@ -176,21 +380,46 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Lightwave III and Echoes",
-            "command": "Stack in the open corner; tanks center, others spread.",
+            "command": "Stack in the open corner, then tanks pair, others spread.",
             "see": "Lightwaves cover three lanes and Echoes begins casting",
-            "detail": "Find the corner with the largest gap and soak all Echoes together. Then tanks pair in center for Mousa's Scorn, non-tanks spread along the sides, and collapse to center after the next waves leave it safe.",
+            "detail": "Find the corner with the largest gap and soak all five Echoes hits together. Then the tanks share Dichroic Spectrum away from everyone, and everybody else spreads out for Bright Spectrum without touching a wave. Finish in the center: the second set of waves misses it.",
             "cues": ["stack", "sequence"],
             "castBar": {
               "abilityName": "Echoes",
-              "followupAbilityNames": ["Mousa's Scorn"],
+              "followupAbilityNames": ["Bright Spectrum", "Dichroic Spectrum"],
               "sourceIds": ["akhmorning", "icy-veins", "cgwiki", "game-data", "bossmod"]
             },
-            "castActionIds": [26037, 26038, 26039, 26048, 26041],
+            "castActionIds": [26260, 26261, 26037, 26038, 26039, 26040, 26041],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["akhmorning", "icy-veins", "cgwiki", "game-data", "bossmod"]
+            },
+            "glance": {
+              "see": "Waves from all sides. She casts Echoes.",
+              "do": "Stack in the corner without a wave.",
+              "say": "Echoes hits five times, so stay together to the end. Then spread out, and go to the middle before the next waves arrive.",
+              "cases": [
+                {
+                  "casts": [26260, 26261],
+                  "see": "She casts Lightwave. Waves come from all four sides.",
+                  "do": "All to the corner without a wave.",
+                  "say": "Nothing to hide behind this time. Echoes hits that group five times there, so go together. Running into a wave kills."
+                },
+                {
+                  "casts": [26040, 26041],
+                  "see": "Circles appear on everyone.",
+                  "do": "Spread out, then go to the middle.",
+                  "say": "Your circles must not touch. Don’t run into a wave. The next waves leave the middle free.",
+                  "roles": {
+                    "tank": {
+                      "do": "Stack with the other tank, alone.",
+                      "say": "You two share this hit away from everyone. Then go to the middle, which the next waves miss."
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -202,7 +431,7 @@
         "title": "The Minstrel's Ballad: Call",
         "url": "https://www.akhmorning.com/raids/call/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -214,9 +443,10 @@
       {
         "id": "cgwiki",
         "title": "The Minstrel's Ballad: Hydaelyn's Call",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad%3A_Hydaelyn%27s_Call",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad:_Hydaelyn%27s_Call?oldid=1490527",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1490527"
       },
       {
         "id": "game-data",
@@ -228,11 +458,21 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Ex2Hydaelyn encounter module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Endwalker/Extreme/Ex2Hydaelyn",
+        "title": "BossMod: The Minstrel's Ballad: Hydaelyn's Call",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Extreme/Ex2Hydaelyn/Ex2Hydaelyn.cs",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Minstrel's Ballad: Hydaelyn's Call",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/hydaelyn-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
