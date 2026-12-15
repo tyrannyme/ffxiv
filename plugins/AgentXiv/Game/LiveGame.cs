@@ -76,7 +76,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
             Events, State, clientState, data, objects, condition, targets, buddies, duty, inventory, marketBoard, chat, toasts, framework, addons, log);
         if (Variant.IsDev)
             recorder = new RunRecorder(System.IO.Path.Combine(pluginInterface.ConfigDirectory.FullName, "raid-runs"), State, framework, log);
-        Interact = new InteractService(State, objects, targets, gui, log);
+        Interact = new InteractService(State, objects, targets, gui, condition, log);
         Zones = new Zones(() => data.GameData);
         Actions = new PlayerActionService(State, Zones, objects, targets, data, clientState, unlocks, log, Watcher);
         Quests = new QuestService(data, log);

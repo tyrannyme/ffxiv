@@ -114,7 +114,7 @@ internal sealed class GameTools(LiveGame game)
 
         Act("ingame_interact",
             "Talks to an NPC or uses an object near the player, by name or entityId. They have to stand next to it already. " +
-            "confirm_yes answers an open yes/no question.",
+            "confirm_yes answers the yes/no question that this opened, and no other.",
             Schema.Object(
                 Choice("mode", null, "name", "entityId", "confirm_yes").Required(), Text("name"), Integer("entityId")),
             FreshnessKeys.Actions,

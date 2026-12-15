@@ -1,6 +1,7 @@
 using System;
 using System.Numerics;
 using AgentXiv.Game.State;
+using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Types;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
@@ -12,10 +13,16 @@ namespace AgentXiv.Game.Actions;
 
 /// <summary>Talks to people and uses objects that the player already stands next to. It never moves the player.</summary>
 public sealed class InteractService(
-    GameStateService gameState, IObjectTable objectTable, ITargetManager targetManager, IGameGui gameGui, IPluginLog log)
+    GameStateService gameState, IObjectTable objectTable, ITargetManager targetManager, IGameGui gameGui, ICondition condition, IPluginLog log)
 {
     /// <summary>The game's number for "no entity".</summary>
     private const uint NoEntityId = 0xE0000000;
+
+    /// <summary>How long a question can still belong to what we interacted with.</summary>
+    private static readonly TimeSpan QuestionTime = TimeSpan.FromMinutes(1);
+
+    /// <summary>When we last interacted with something whose question isn't answered yet.</summary>
+    private DateTime? interactedAt;
 
     public ActionResult Interact(uint entityId)
     {
@@ -48,14 +55,24 @@ public sealed class InteractService(
             : result;
     }
 
+    /// <summary>
+    /// Answers the question of what we just interacted with. The game asks about throwing items away and about gear sets
+    /// in the same window, and those are the player's to answer.
+    /// </summary>
     public unsafe ActionResult ConfirmYes()
     {
         var dialog = FindYesNoDialog();
         if (dialog is null)
             return ActionResult.Fail("No ready SelectYesno dialog.");
+        var isTalking = condition.Any(ConditionFlag.OccupiedInEvent, ConditionFlag.OccupiedInQuestEvent);
+        if (!isTalking || interactedAt is not { } at || DateTime.UtcNow - at > QuestionTime)
+            return ActionResult.Fail("This question isn't from something you just interacted with. The player has to answer it.");
 
+        interactedAt = null;
+        var question = ((AddonSelectYesno*)dialog)->PromptText;
+        var text = question is null ? "" : question->NodeText.ToString();
         dialog->FireCallbackInt(0);
-        return ActionResult.Success("Confirmed SelectYesno (Yes).");
+        return ActionResult.Success($"Answered Yes to: {text}");
     }
 
     /// <summary>Returns the open yes/no dialog whose Yes button can be pressed, or null.</summary>
@@ -123,6 +140,8 @@ public sealed class InteractService(
                 if (go is null)
                     return ActionResult.Fail("Object address null.");
 
+                // A question that was open before isn't the object's.
+                interactedAt = FindYesNoDialog() is null ? DateTime.UtcNow : null;
                 ts->InteractWithObject(go, false);
             }
 
