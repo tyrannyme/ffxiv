@@ -68,6 +68,9 @@ public sealed class ChatService : IDisposable
         public Dictionary<string, string> Pictures { get; } = [];
     }
 
+    /// <summary>An answer stopped because of something the player may have to look at.</summary>
+    public event Action<PlanProblem>? AnswerFailed;
+
     /// <param name="getAccount">Tells which ChatGPT account answers.</param>
     public ChatService(
         ChatStore store, Agent agent, string instructions, Func<CancellationToken, Task<string?>> getAccount, Action<string, Exception> onError)
@@ -311,6 +314,7 @@ public sealed class ChatService : IDisposable
                 onError($"An answer failed ({known.Code}, request {known.RequestId})", error);
             if (known.Problem == PlanProblem.SignedOut)
                 Announce(new JsonObject { ["type"] = "account" });
+            AnswerFailed?.Invoke(known.Problem);
         }
 
         lock (gate)

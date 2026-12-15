@@ -28,6 +28,9 @@ public sealed record AppOptions
     /// <summary>The running game. The interface and the guides work without it.</summary>
     public ILiveGame? Game { get; init; }
     public required Action<string, Exception> OnError { get; init; }
+
+    /// <summary>Tells the player about an answer that stopped, while they may be looking at the game.</summary>
+    public Action<PlanProblem>? OnAnswerFailed { get; init; }
     public int Port { get; init; } = DefaultPort;
     public OpenAiEndpoints OpenAi { get; init; } = new();
 }
@@ -80,6 +83,7 @@ public sealed class App : IDisposable
         chatStore = new ChatStore(options.DataFolder);
         chats = new ChatService(
             chatStore, agent, ReadInstructions(), async ct => (await store.ReadAsync(ct).ConfigureAwait(false)).ActiveClientId, options.OnError);
+        chats.AnswerFailed += options.OnAnswerFailed;
         server = Listen(options.Port);
     }
 

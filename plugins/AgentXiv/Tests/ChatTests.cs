@@ -208,8 +208,11 @@ public sealed class ChatTests : IAsyncLifetime
     public async Task A_problem_is_shown_and_can_be_retried()
     {
         openAi.NextAnswers.Enqueue(response => FakeOpenAi.ErrorAsync(response, 429, "subscription_sharing_usage_limit_exceeded"));
+        var told = new List<PlanProblem>();
+        chats.AnswerFailed += told.Add;
         Send("potion");
         Assert.Equal("LimitReached", (string?)(await FinishAsync())["problem"]!["problem"]);
+        Assert.Equal([PlanProblem.LimitReached], told);
 
         chats.Retry(id);
         Assert.Equal("done", (string?)(await FinishAsync())["state"]);

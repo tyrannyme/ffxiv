@@ -6,7 +6,6 @@ using AgentXiv.Server;
 using Dalamud.Game.Command;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
-using Dalamud.Utility;
 
 namespace AgentXiv;
 
@@ -17,12 +16,14 @@ public sealed class Plugin : IDalamudPlugin
     private readonly IDalamudPluginInterface pluginInterface;
     private readonly ICommandManager commands;
     private readonly LiveGame game;
+    private readonly GameMessages messages;
     private readonly App app;
 
-    public Plugin(IDalamudPluginInterface pluginInterface, ICommandManager commands, IDataManager data, IPluginLog log)
+    public Plugin(IDalamudPluginInterface pluginInterface, ICommandManager commands, IDataManager data, IChatGui chat, IFramework framework, IPluginLog log)
     {
         this.pluginInterface = pluginInterface;
         this.commands = commands;
+        messages = new GameMessages(chat, framework, log);
 
         game = pluginInterface.Create<LiveGame>() ?? throw new InvalidOperationException("The game's services are missing.");
         try
@@ -34,6 +35,7 @@ public sealed class Plugin : IDalamudPlugin
                 Protector = new WindowsProtector(),
                 Files = new GameFiles(data.GameData),
                 Game = game,
+                OnAnswerFailed = problem => messages.AnswerFailed(problem, app!.Address),
                 OnError = (message, error) => log.Error(error, "{Message}", message),
             });
         }
@@ -58,7 +60,7 @@ public sealed class Plugin : IDalamudPlugin
         game.Dispose();
     }
 
-    private void Open() => Util.OpenLink(app.Address);
+    private void Open() => messages.Open(app.Address);
 
-    private void OpenSettings() => Util.OpenLink($"{app.Address}?settings");
+    private void OpenSettings() => messages.Open($"{app.Address}?settings", "Agent XIV's settings are");
 }
