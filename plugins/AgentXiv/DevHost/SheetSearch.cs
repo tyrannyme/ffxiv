@@ -6,6 +6,9 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using Lumina;
 using Lumina.Data;
+using Lumina.Data.Files.Excel;
+using Lumina.Data.Structs.Excel;
+using Lumina.Excel;
 using Lumina.Excel.Sheets;
 using Lumina.Text.ReadOnly;
 
@@ -14,12 +17,15 @@ namespace AgentXiv.DevHost;
 /// <summary>
 /// Prints the rows of one of the game's sheets that match a pattern: "find &lt;sqpack folder&gt; HowToPage 'allied societ'".
 /// Rows that another row points to are printed with their name. Texts are printed with their macros, because those hold
-/// the numbers: &lt;setresettime(17,2)&gt; is 17:00 in Japan on weekday 2, where Sunday is 0.
+/// the numbers: &lt;setresettime(17,2)&gt; is 17:00 in Japan on weekday 2, where Sunday is 0. With "all" for the sheet it
+/// searches the texts of every sheet, also what people in the game say.
 /// </summary>
 internal static class SheetSearch
 {
     public static int Run(GameData data, string name, string pattern)
     {
+        if (name == "all")
+            return SearchTexts(data, new Regex(pattern, RegexOptions.IgnoreCase));
         if (typeof(Item).Assembly.GetType($"Lumina.Excel.Sheets.{name}") is not { } type)
         {
             Console.Error.WriteLine($"There is no sheet {name}.");
@@ -39,6 +45,25 @@ internal static class SheetSearch
                     .Where(cell => cell.Text is not ("" or "0" or "False" or "[]")).Select(cell => $"{cell.Name}={cell.Text}"));
                 if (wanted.IsMatch(line))
                     Console.WriteLine(line);
+            }
+        }
+
+        return 0;
+    }
+
+    private static int SearchTexts(GameData data, Regex wanted)
+    {
+        foreach (var name in data.Excel.SheetNames)
+        {
+            if (data.GetFile<ExcelHeaderFile>($"exd/{name}.exh") is not { } header || header.Header.Variant == ExcelVariant.Subrows)
+                continue;
+            var texts = Enumerable.Range(0, header.ColumnDefinitions.Length).Where(column => header.ColumnDefinitions[column].Type == ExcelColumnDataType.String).ToArray();
+            if (texts.Length == 0)
+                continue;
+            foreach (var row in data.Excel.GetSheet<RawRow>(header.Languages.Contains(Language.English) ? Language.English : Language.None, name))
+            {
+                foreach (var text in texts.Select(column => row.ReadStringColumn(column).ToMacroString()).Where(text => wanted.IsMatch(text)))
+                    Console.WriteLine($"{name} {row.RowId}\t{text.ReplaceLineEndings(" ")}");
             }
         }
 

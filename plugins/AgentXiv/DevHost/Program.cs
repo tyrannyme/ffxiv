@@ -18,7 +18,7 @@ using Action = Lumina.Excel.Sheets.Action;
 // DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16] [--world Name]   the whole app with a made-up game
 // DevHost check <sqpack folder> [picture folder]                        what the game files give, and how fast
 // DevHost guides <sqpack folder> <guides folder>                         what in the raid guides isn't what the game's files say
-// DevHost find <sqpack folder> <sheet> <pattern>                        the rows of a game sheet that match: HowToPage "custom deliver"
+// DevHost find <sqpack folder> <sheet> <pattern>                        the rows of a game sheet that match, or of "all"
 // DevHost ask <sqpack folder> <tool> <json>                             one tool's answer: get_catch_times '{"item":"Coelacanth"}'
 
 if (args is not [var mode, var sqpack, ..])
