@@ -213,6 +213,13 @@ public sealed class App : IDisposable
             return;
         }
 
+        // The page makes every place with coordinates a link, also one that the AI wrote as plain words.
+        if (request.Method == "GET" && request.Path == "/api/zones")
+        {
+            await response.JsonAsync(200, new JsonArray([.. options.Files.Zones.Names.Select(name => JsonValue.Create(name))])).ConfigureAwait(false);
+            return;
+        }
+
         if (request.Method == "POST" && request.Path == "/api/flag")
         {
             // Like the teleport button: only a press on our own page gets here.

@@ -61,6 +61,13 @@ public sealed class TeleportButtonTests : IDisposable
     }
 
     [Fact]
+    public async Task The_page_knows_every_zone_a_flag_can_be_in()
+    {
+        using var zones = await http.GetAsync("/api/zones");
+        Assert.Equal("""["Moon Harbor"]""", await zones.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
     public async Task Only_our_page_can_set_the_flag()
     {
         const string spot = """{"zone":"Moon Harbor","x":10.2,"y":11.3}""";

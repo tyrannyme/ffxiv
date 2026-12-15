@@ -60,7 +60,7 @@ public sealed class ItemToolTests
         // The other offer and what the chair itself buys are not ways to get it.
         var exchange = Assert.Single(sources["exchanges"]!.AsArray())!;
         Assert.Equal("""[{"name":"Moon Nut","amount":300}]""", exchange["costs"]!.ToJsonString());
-        Assert.Equal("""[{"name":"Mona","zone":"Moon Harbor","spot":"Quiet Pier","x":13.9,"y":13.49,"aetheryte":"Harbor Gate","teleport":"/teleport/4"}]""", exchange["by"]!.ToJsonString());
+        Assert.Equal("""[{"name":"Mona","zone":"Moon Harbor","spot":"Quiet Pier","x":13.9,"y":13.49,"aetheryte":"Harbor Gate","teleport":"/teleport/4","flag":"/flag/Moon-Harbor/13.9/13.5"}]""", exchange["by"]!.ToJsonString());
         var recipe = Assert.Single(sources["recipes"]!.AsArray())!;
         Assert.Equal("Carpenter", (string?)recipe["job"]);
         Assert.Equal("""[{"name":"Moon Plank","amount":3}]""", recipe["ingredients"]!.ToJsonString());

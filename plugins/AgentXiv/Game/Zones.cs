@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using Lumina;
 using Lumina.Excel.Sheets;
@@ -23,6 +24,9 @@ public sealed record Zone(uint Id, uint MapId, string Name, int OffsetX, int Off
 
     public (float X, float Z) ToWorld(double mapX, double mapY) => (ToWorld(mapX, OffsetX), ToWorld(mapY, OffsetY));
 
+    /// <summary>As a link in an answer this becomes words that put the flag there when the player presses them.</summary>
+    public string Flag(double x, double y) => string.Create(CultureInfo.InvariantCulture, $"/flag/{Zones.Shorten(Name, "-")}/{x:0.0}/{y:0.0}");
+
     /// <summary>The aetheryte closest to these map coordinates.</summary>
     public ZoneAetheryte? FindAetheryte(double x, double y) =>
         Aetherytes.MinBy(one => one is { X: { } left, Y: { } top } ? Math.Pow(left - x, 2) + Math.Pow(top - y, 2) : double.MaxValue);
@@ -40,7 +44,18 @@ public sealed class Zones(Func<GameData> data, IReadOnlyList<Zone>? madeUp = nul
 
     private readonly Lazy<IReadOnlyList<Zone>> zones = new(() => madeUp ?? Read(data()));
 
-    public Zone? Find(string name) => zones.Value.FirstOrDefault(zone => zone.Name.Equals(name.Trim(), StringComparison.OrdinalIgnoreCase));
+    /// <summary>The zones for which the game says which aetheryte leads there, each once. That is every city, field and housing ward.</summary>
+    public IReadOnlyList<string> Names => [.. zones.Value.Where(zone => zone.Aetherytes.Count > 0).Select(zone => zone.Name).Distinct()];
+
+    /// <summary>The zone with this name. When there is none, only letters and digits count, because a link has no spaces: Uldah-Steps-of-Nald.</summary>
+    public Zone? Find(string name) => zones.Value.FirstOrDefault(zone => zone.Name.Equals(name.Trim(), StringComparison.OrdinalIgnoreCase))
+        ?? (Shorten(name, "") is { Length: > 0 } letters
+            ? zones.Value.FirstOrDefault(zone => Shorten(zone.Name, "").Equals(letters, StringComparison.OrdinalIgnoreCase)) : null);
+
+    /// <summary>A name with nothing but its letters and digits, and something between the words.</summary>
+    internal static string Shorten(string name, string between) => string.Join(between, name
+        .Split([' ', '-', '–', '—', '/'], StringSplitOptions.RemoveEmptyEntries)
+        .Select(word => string.Concat(word.Where(char.IsLetterOrDigit))).Where(word => word.Length > 0));
 
     public Zone? Find(uint id, uint mapId) => zones.Value.FirstOrDefault(zone => zone.Id == id && zone.MapId == mapId);
 

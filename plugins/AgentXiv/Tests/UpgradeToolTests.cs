@@ -20,7 +20,7 @@ public sealed class UpgradeToolTests
     [Fact]
     public void Says_that_nothing_is_better()
     {
-        var answer = UpgradeTool.Describe(Knight, 100, "weapon", [Blade], [], null, new Dictionary<uint, (double?, double?)>(), Best, "https://example.com/");
+        var answer = UpgradeTool.Describe(Knight, 100, "weapon", [Blade], [], null, new Dictionary<uint, (double?, double?)>(), Best, "https://example.com/", MadeUpGame.Files.Zones);
 
         Assert.NotNull(answer["nothingBetter"]);
         Assert.Equal(Blade.Stats, (string?)answer["wears"]![0]!["stats"]);
@@ -42,7 +42,7 @@ public sealed class UpgradeToolTests
             Card(15, 865, """[{ "how": "duty", "by": "The Moon" }]"""),
             Card(16, 860, """[{ "how": "exchange", "by": "Mona", "costs": [{ "name": "Moon Nut", "amount": 600, "have": 600 }], "place": { "zone": "Moon Harbor", "x": 13.9, "y": 13.5 } }]"""),
             Card(17, 850, """[{ "how": "market" }]"""),
-        ], mine, new Dictionary<uint, (double?, double?)> { [14] = (5000, 900), [17] = (5000, 4000) }, null, null);
+        ], mine, new Dictionary<uint, (double?, double?)> { [14] = (5000, 900), [17] = (5000, 4000) }, null, null, MadeUpGame.Files.Zones);
 
         Assert.Equal(["Blade 14", "Blade 16"], Names(answer["canPayForNow"]));
         Assert.Equal(["Blade 15"], Names(answer["hasButDoesNotWear"]));
@@ -52,6 +52,7 @@ public sealed class UpgradeToolTests
         var shop = answer["canPayForNow"]![1]!["ways"]![0]!;
         Assert.Equal("600 Moon Nut (has 600)", (string?)shop["costs"]);
         Assert.Equal("Moon Harbor (13.9, 13.5)", (string?)shop["where"]);
+        Assert.Equal("/flag/Moon-Harbor/13.9/13.5", (string?)shop["flag"]);
         Assert.Equal("/item/16", (string?)answer["canPayForNow"]![1]!["card"]);
     }
 }

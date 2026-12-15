@@ -60,14 +60,14 @@ public sealed class UpgradeTool(GameFiles files, HttpClient http, ItemCards card
         var prices = await pricing.ConfigureAwait(false);
         var (best, set) = await choosing.ConfigureAwait(false);
 
-        return Describe(job, player.Level, place.Name, here, described, mine, prices, best, set);
+        return Describe(job, player.Level, place.Name, here, described, mine, prices, best, set, files.Zones);
     }
 
     /// <param name="cards">Of everything better, best first.</param>
     /// <param name="prices">The lowest price on the player's world and on their data center.</param>
     public static JsonObject Describe(
         JobMatch job, int level, string place, IReadOnlyList<WornItem> here, IReadOnlyList<JsonObject> cards, Belongings? mine,
-        IReadOnlyDictionary<uint, (double? World, double? DataCenter)> prices, JsonArray? best, string? set)
+        IReadOnlyDictionary<uint, (double? World, double? DataCenter)> prices, JsonArray? best, string? set, Zones zones)
     {
         var gil = mine?.Have.GetValueOrDefault(1u) ?? 0;
         var found = cards.Select(card =>
@@ -82,7 +82,7 @@ public sealed class UpgradeTool(GameFiles files, HttpClient http, ItemCards card
                 ["item"] = card["name"]!.DeepClone(),
                 ["itemLevel"] = card["itemLevel"]?.DeepClone(),
                 ["card"] = $"/item/{id}",
-                ["ways"] = has ? null : new JsonArray([.. ways.Take(MostWays).Select(way => DescribeWay(way.Way, price))]),
+                ["ways"] = has ? null : new JsonArray([.. ways.Take(MostWays).Select(way => DescribeWay(way.Way, price, zones))]),
                 ["note"] = card["note"]?.DeepClone(),
             }));
         }).ToArray();
@@ -110,7 +110,7 @@ public sealed class UpgradeTool(GameFiles files, HttpClient http, ItemCards card
             items.Select(one => (JsonNode?)one.Item).ToArray() is { Length: > 0 } list ? new JsonArray(list) : null;
     }
 
-    private static JsonObject DescribeWay(JsonObject way, (double? World, double? DataCenter) price)
+    private static JsonObject DescribeWay(JsonObject way, (double? World, double? DataCenter) price, Zones zones)
     {
         var place = way["place"];
         var isMarket = (string?)way["how"] is "market";
@@ -121,6 +121,7 @@ public sealed class UpgradeTool(GameFiles files, HttpClient http, ItemCards card
             ["costs"] = way["costs"] is JsonArray costs
                 ? string.Join(", ", costs.Select(cost => $"{cost!["amount"]} {cost["name"]}{(cost["have"] is { } have ? $" (has {have})" : "")}")) : null,
             ["where"] = place is null ? null : $"{place["zone"]} ({place["x"]}, {place["y"]})",
+            ["flag"] = place is null ? null : zones.Find($"{place["zone"]}")?.Flag((double)place["x"]!, (double)place["y"]!),
             ["cheapestOnTheirWorld"] = isMarket ? price.World : null,
             ["cheapestOnTheirDataCenter"] = isMarket ? price.DataCenter : null,
         });

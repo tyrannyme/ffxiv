@@ -145,7 +145,7 @@ public sealed class ItemTools(GameFiles files, HttpClient http)
         Add("fishing", Find("fishingSpots", "fishing", spot => new JsonObject
         {
             ["spot"] = Copy(spot["n"]), ["zone"] = Place(spot["z"]), ["level"] = Copy(spot["l"]), ["x"] = Copy(spot["x"]), ["y"] = Copy(spot["y"]),
-            ["aetheryte"] = Aetheryte(spot["z"], spot["x"], spot["y"])?.Name, ["teleport"] = Aetheryte(spot["z"], spot["x"], spot["y"])?.Button,
+            ["aetheryte"] = Aetheryte(spot["z"], spot["x"], spot["y"])?.Name, ["teleport"] = Aetheryte(spot["z"], spot["x"], spot["y"])?.Button, ["flag"] = Flag(spot["z"], spot["x"], spot["y"]),
         }));
         Add("duties", Find("instances", "instance", duty => new JsonObject
         {
@@ -201,6 +201,7 @@ public sealed class ItemTools(GameFiles files, HttpClient http)
             ["y"] = Number(List(person["c"]).ElementAtOrDefault(1)),
             ["aetheryte"] = Aetheryte(person["l"], List(person["c"]).ElementAtOrDefault(0), List(person["c"]).ElementAtOrDefault(1))?.Name,
             ["teleport"] = Aetheryte(person["l"], List(person["c"]).ElementAtOrDefault(0), List(person["c"]).ElementAtOrDefault(1))?.Button,
+            ["flag"] = Flag(person["l"], List(person["c"]).ElementAtOrDefault(0), List(person["c"]).ElementAtOrDefault(1)),
         };
 
         JsonArray Amounts(JsonNode? list) => new([.. List(list).OfType<JsonObject>().Select(part => (JsonNode?)Tidy(new JsonObject
@@ -213,6 +214,7 @@ public sealed class ItemTools(GameFiles files, HttpClient http)
         JsonNode? ItemName(JsonNode? id) => Number(id) is > 0 and <= uint.MaxValue and var number ? files.FindItem((uint)number)?.Name : null;
         ZoneAetheryte? Aetheryte(JsonNode? zone, JsonNode? x, JsonNode? y) => Number(x) is { } left && Number(y) is { } top
             ? files.Zones.Find($"{Place(zone)}")?.FindAetheryte(left, top) : null;
+        string? Flag(JsonNode? zone, JsonNode? x, JsonNode? y) => Number(x) is { } left && Number(y) is { } top ? files.Zones.Find($"{Place(zone)}")?.Flag(left, top) : null;
         JsonNode? Place(JsonNode? id) => Number(id) is > 0 and <= uint.MaxValue and var number ? files.FindPlace((uint)number) : null;
     }
 

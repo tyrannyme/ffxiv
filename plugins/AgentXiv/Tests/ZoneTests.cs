@@ -36,4 +36,18 @@ public sealed class ZoneTests
         Assert.Equal("Next Door", (Harbor with { Aetherytes = [new ZoneAetheryte(5, "Next Door")] }).FindAetheryte(13, 14)?.Name);
         Assert.Null((Harbor with { Aetherytes = [] }).FindAetheryte(13, 14)?.Name);
     }
+
+    [Fact]
+    public void A_link_finds_its_zone_without_spaces_and_signs()
+    {
+        var steps = Harbor with { Name = "Ul'dah - Steps of Nald" };
+        var zones = new Zones(() => null!, [Harbor, steps, Harbor with { Name = "Moonharbor" }, Harbor with { Name = "The Moon", Aetherytes = [] }]);
+
+        Assert.Equal("/flag/Uldah-Steps-of-Nald/10.2/9.0", steps.Flag(10.21, 9));
+        Assert.Same(steps, zones.Find("Uldah-Steps-of-Nald"));
+        Assert.Equal("Moonharbor", zones.Find("moonharbor")?.Name);
+        Assert.Same(Harbor, zones.Find("Moon-Harbor"));
+        Assert.Null(zones.Find(" - "));
+        Assert.Equal(["Moon Harbor", "Ul'dah - Steps of Nald", "Moonharbor"], zones.Names);
+    }
 }
