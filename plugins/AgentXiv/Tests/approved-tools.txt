@@ -2,8 +2,10 @@
 # None of it may open, change or run anything on the player's computer. Check a new line against the rule in AGENTS.md.
 # OpenAI's own web_search runs on OpenAI's side.
 
+get_best_in_slot(job)
 get_item_sources(item)
 get_market_prices(item, where, hqOnly)
+get_news(kind)
 get_raid_guide(duty)
 ingame_achievement(action, q, id)
 ingame_emote(action, q, id, name)
@@ -35,3 +37,4 @@ ingame_target(action, entityId, name, slot)
 ingame_travel(kind, name, aetheryteId, subIndex, city, ward, plot, world)
 ingame_unlocks(kind, q, limit, unlockedOnly)
 search_items(query)
+search_skills(query)

@@ -11,7 +11,6 @@ public sealed class CitationFilter
 {
     private const string Start = "([";
     private const string End = "))";
-    private const string Mark = "utm_source=openai";
     private const int MaxLength = 2000;
     private readonly StringBuilder held = new();
 
@@ -43,7 +42,7 @@ public sealed class CitationFilter
             }
 
             end += End.Length;
-            if (text.IndexOf(Mark, start, end - start, StringComparison.Ordinal) < 0)
+            if (!IsCitation(text[start..end]))
             {
                 Show(end);
                 continue;
@@ -61,6 +60,18 @@ public sealed class CitationFilter
             shown.Append(held.ToString(0, length));
             held.Remove(0, length);
         }
+    }
+
+    /// <summary>The address has OpenAI's mark, or the words of the link are only the site it goes to.</summary>
+    private static bool IsCitation(string link)
+    {
+        if (link.Contains("utm_source=openai", StringComparison.Ordinal))
+            return true;
+        return link.Split("](", 2) is [var words, var address]
+            && Uri.TryCreate(address[..^End.Length], UriKind.Absolute, out var target)
+            && Bare(target.Host).Equals(Bare(words[Start.Length..]), StringComparison.OrdinalIgnoreCase);
+
+        static string Bare(string host) => host.StartsWith("www.", StringComparison.OrdinalIgnoreCase) ? host[4..] : host;
     }
 
     /// <summary>Gives what was held back, at the end of an answer.</summary>

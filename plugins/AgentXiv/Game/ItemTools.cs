@@ -2,11 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Net;
 using System.Net.Http;
-using System.Text.Json;
 using System.Text.Json.Nodes;
-using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 
@@ -33,7 +30,7 @@ public sealed class ItemTools(GameFiles files, HttpClient http)
             Schema.Object(Schema.Text("item", "The exact name or the ID, from search_items or the game.").Required()),
             (arguments, ct) => AnswerAsync(arguments, async item =>
             {
-                var page = await ReadAsync($"https://www.garlandtools.org/db/doc/item/en/3/{item.Id}.json", ct).ConfigureAwait(false);
+                var page = await Sites.ReadAsync(http, $"https://www.garlandtools.org/db/doc/item/en/3/{item.Id}.json", ct).ConfigureAwait(false) as JsonObject;
                 return page is null
                     ? Problem($"Garland Tools doesn't know {item.Name}.")
                     : DescribeSources(page, item, files);
@@ -55,8 +52,8 @@ public sealed class ItemTools(GameFiles files, HttpClient http)
                 if (files.FindMarket(asked) is not { } market)
                     return Problem("There is no world, data center or region with that name.");
                 var hq = arguments.Flag("hqOnly") ? "&hq=true" : "";
-                var page = await ReadAsync(
-                    $"https://universalis.app/api/v2/{Uri.EscapeDataString(market)}/{item.Id}?listings=8&entries=5{hq}", ct).ConfigureAwait(false);
+                var page = await Sites.ReadAsync(
+                    http, $"https://universalis.app/api/v2/{Uri.EscapeDataString(market)}/{item.Id}?listings=8&entries=5{hq}", ct).ConfigureAwait(false) as JsonObject;
                 return page is null
                     ? Problem($"Universalis has no prices for {item.Name} on {market}.")
                     : DescribePrices(page, item, market, DateTimeOffset.UtcNow);
@@ -71,26 +68,6 @@ public sealed class ItemTools(GameFiles files, HttpClient http)
         var problem = Problem("No item has exactly that name.");
         problem["closest"] = new JsonArray([.. files.FindItems(asked, 8).Select(match => JsonValue.Create(match.Name))]);
         return problem.ToJsonString();
-    }
-
-    /// <summary>The site's answer, or null when it doesn't know the item.</summary>
-    private async Task<JsonObject?> ReadAsync(string address, CancellationToken ct)
-    {
-        using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        limit.CancelAfter(TimeSpan.FromSeconds(15));
-        var site = new Uri(address).Host;
-        try
-        {
-            using var response = await http.GetAsync(address, limit.Token).ConfigureAwait(false);
-            if (response.StatusCode == HttpStatusCode.NotFound)
-                return null;
-            response.EnsureSuccessStatusCode();
-            return JsonNode.Parse(await response.Content.ReadAsStringAsync(limit.Token).ConfigureAwait(false)) as JsonObject;
-        }
-        catch (Exception error) when (error is HttpRequestException or JsonException || (error is OperationCanceledException && !ct.IsCancellationRequested))
-        {
-            throw new InvalidOperationException($"{site} can't be reached right now.", error);
-        }
     }
 
     private static JsonObject Problem(string text) => new() { ["problem"] = text };
@@ -254,15 +231,15 @@ public sealed class ItemTools(GameFiles files, HttpClient http)
         });
     }
 
-    private static JsonArray List(JsonNode? node) => node as JsonArray ?? [];
+    internal static JsonArray List(JsonNode? node) => node as JsonArray ?? [];
 
     private static JsonNode? Copy(JsonNode? node) => node?.DeepClone();
 
     /// <summary>Garland writes some numbers as text.</summary>
-    private static double? Number(JsonNode? node) =>
+    internal static double? Number(JsonNode? node) =>
         node is JsonValue value && double.TryParse(value.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var number) ? number : null;
 
-    private static JsonObject Tidy(JsonObject described)
+    internal static JsonObject Tidy(JsonObject described)
     {
         foreach (var name in described.Where(field => field.Value is null).Select(field => field.Key).ToArray())
             described.Remove(name);

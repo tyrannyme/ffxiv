@@ -12,8 +12,11 @@ namespace AgentXiv.Game;
 
 public sealed record ItemMatch(uint Id, string Name, uint Icon, string Category, uint ItemLevel, byte EquipLevel, bool CanTrade);
 
+/// <param name="Short">The three letters players use, such as WAR.</param>
+public sealed record JobMatch(uint Id, string Short, string Name);
+
 /// <summary>What the game calls things. Markets are the worlds, data centers and regions with a market board to compare.</summary>
-public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets);
+public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs);
 
 /// <summary>Reads the player's own copy of the game: its tables and its pictures.</summary>
 public sealed class GameFiles(GameData data, GameNames? madeUp = null)
@@ -38,6 +41,10 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
         .Concat(Regions)
         .Where(name => name.Length > 0)
         .Distinct()]);
+
+    private readonly Lazy<JobMatch[]> jobs = new(() => madeUp is not null ? [.. madeUp.Jobs] : [.. data.GetExcelSheet<ClassJob>(Lumina.Data.Language.English)!
+        .Select(job => new JobMatch(job.RowId, job.Abbreviation.ExtractText(), CultureInfo.InvariantCulture.TextInfo.ToTitleCase(job.Name.ExtractText())))
+        .Where(job => job.Name.Length > 0)]);
 
     /// <summary>The region of a world, by its number in the game.</summary>
     public (uint Id, string Name)? FindRegion(string world)
@@ -88,6 +95,14 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
         return markets.Value.FirstOrDefault(market => market.Equals(asked, StringComparison.OrdinalIgnoreCase));
     }
 
+    /// <summary>The class or job with this name or these three letters.</summary>
+    public JobMatch? FindJob(string name)
+    {
+        var asked = name.Replace(" ", "", StringComparison.Ordinal);
+        return jobs.Value.FirstOrDefault(job => asked.Equals(job.Short, StringComparison.OrdinalIgnoreCase)
+            || asked.Equals(job.Name.Replace(" ", "", StringComparison.Ordinal), StringComparison.OrdinalIgnoreCase));
+    }
+
     /// <summary>The icon of the item with exactly this name, or null when there is none.</summary>
     public uint? FindItemIcon(string name) =>
         FindItem(name)?.Icon;
@@ -120,6 +135,11 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
 
     public IReadOnlyList<Tool> CreateTools() =>
     [
+        new Tool("game", "search_skills",
+            "Find the skills of jobs by name in the player's copy of the game: which job has it, from what level, its cast and recast time, and the address of its icon. " +
+            "It doesn't know what a skill does.",
+            Schema.Object(Schema.Text("query", "Words from the skill's name.").Required()),
+            (arguments, _) => System.Threading.Tasks.Task.FromResult<ToolResult>(DescribeSkills(arguments.Need("query")).ToJsonString())),
         new Tool(
             "game",
             "search_items",
@@ -137,4 +157,29 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
                     ["canTrade"] = item.CanTrade,
                 })]).ToJsonString())),
     ];
+
+    private JsonArray DescribeSkills(string query)
+    {
+        var words = query.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (madeUp is not null || words.Length == 0)
+            return [];
+        return new([.. data.GetExcelSheet<Lumina.Excel.Sheets.Action>()!
+            .Where(skill => skill.IsPlayerAction && skill.ClassJobCategory.RowId > 0)
+            .Select(skill => (Skill: skill, Name: skill.Name.ExtractText()))
+            .Where(skill => words.All(word => skill.Name.Contains(word, StringComparison.OrdinalIgnoreCase)))
+            .OrderBy(skill => skill.Name.Length)
+            .Take(10)
+            .Select(skill => ItemTools.Tidy(new JsonObject
+            {
+                ["id"] = skill.Skill.RowId,
+                ["name"] = skill.Name,
+                ["picture"] = $"/game/icon/{skill.Skill.Icon}.png",
+                ["jobs"] = skill.Skill.ClassJobCategory.ValueNullable?.Name.ExtractText(),
+                ["fromLevel"] = skill.Skill.ClassJobLevel,
+                ["pvpOnly"] = skill.Skill.IsPvP ? true : null,
+                ["castSeconds"] = skill.Skill.Cast100ms / 10.0,
+                ["recastSeconds"] = skill.Skill.Recast100ms / 10.0,
+                ["charges"] = skill.Skill.MaxCharges > 1 ? (int)skill.Skill.MaxCharges : null,
+            }))]);
+    }
 }

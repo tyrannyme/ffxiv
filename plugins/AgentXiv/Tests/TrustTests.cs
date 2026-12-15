@@ -47,7 +47,7 @@ public sealed class TrustTests : IDisposable
         // The real tools and the real code behind them, with a recorder in place of every Dalamud service.
         var constructor = typeof(LiveGame).GetConstructors().Single();
         game = (LiveGame)constructor.Invoke([.. constructor.GetParameters().Select(service => Recorder.Create(service.ParameterType, this))]);
-        tools = AgentTools.Create(MadeUpGame.Files, new RaidGuides(), new HttpClient(sites), game);
+        tools = AgentTools.Create(MadeUpGame.Files, new RaidGuides(), new HttpClient(sites), new PlayerClock(), game);
     }
 
     public void Dispose()
@@ -80,7 +80,9 @@ public sealed class TrustTests : IDisposable
         }
 
         Assert.NotEmpty(calls);
-        Assert.Empty(sites.Asked);
+        // The kinds of news are a fixed list, so those are all that was asked for.
+        Assert.DoesNotContain(sites.Asked, address => !address.StartsWith("https://lodestonenews.com/news/", StringComparison.Ordinal)
+            || Hostile.Any(hostile => Uri.UnescapeDataString(address).Contains(hostile, StringComparison.OrdinalIgnoreCase)));
         var leaked = calls.Where(call => !call.Call.StartsWith(nameof(IPluginLog), StringComparison.Ordinal)
             && call.Arguments.OfType<string>().Any(text => Hostile.Any(hostile => text.Contains(hostile, StringComparison.OrdinalIgnoreCase))));
         Assert.Empty(leaked.Select(call => call.Call).Distinct());
@@ -92,18 +94,25 @@ public sealed class TrustTests : IDisposable
     {
         var online = tools.Where(tool => tool.Name is "get_item_sources" or "get_market_prices").ToArray();
         Assert.Equal(2, online.Length);
+        var gear = tools.Single(tool => tool.Name == "get_best_in_slot");
+        var news = tools.Single(tool => tool.Name == "get_news");
         foreach (var hostile in Hostile)
         {
             await RunAsync(online[0], new JsonObject { ["item"] = hostile });
             await RunAsync(online[1], new JsonObject { ["item"] = "Moon Nut", ["where"] = hostile });
+            await RunAsync(gear, new JsonObject { ["job"] = hostile });
+            await RunAsync(news, new JsonObject { ["kind"] = hostile });
         }
 
         Assert.Empty(sites.Asked);
 
         await RunAsync(online[0], new JsonObject { ["item"] = "moon nut" });
         await RunAsync(online[1], new JsonObject { ["item"] = "101", ["where"] = "north america" });
+        await RunAsync(gear, new JsonObject { ["job"] = "moon knight" });
+        await RunAsync(news, new JsonObject { ["kind"] = "maintenance" });
         Assert.Equal(
-            ["https://www.garlandtools.org/db/doc/item/en/3/101.json", "https://universalis.app/api/v2/North-America/101?listings=8&entries=5"],
+            ["https://www.garlandtools.org/db/doc/item/en/3/101.json", "https://universalis.app/api/v2/North-America/101?listings=8&entries=5",
+                "https://staticbis.xivgear.app/mkn/current.json", "https://lodestonenews.com/news/maintenance/current?locale=na"],
             sites.Asked);
     }
 

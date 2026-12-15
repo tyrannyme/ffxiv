@@ -75,6 +75,7 @@ public sealed class MomentTests
     [Theory]
     [InlineData("It opens on Friday. ([site](https://example.com/a(b)?utm_source=openai)) Bring a hat.", "It opens on Friday. Bring a hat.")]
     [InlineData("One. ([a](https://a.example/?utm_source=openai), [b](https://b.example/?utm_source=openai))\n\nTwo.", "One.\n\nTwo.")]
+    [InlineData("It is the second. ([site.example](https://www.site.example/best))", "It is the second.")]
     [InlineData("Keep ([this](/?mode=raid&duty=4)) and f(x) and ([unfinished", "Keep ([this](/?mode=raid&duty=4)) and f(x) and ([unfinished")]
     public void Links_to_sources_leave_the_sentences(string written, string expected)
     {

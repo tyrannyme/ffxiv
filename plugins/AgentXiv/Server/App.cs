@@ -84,7 +84,7 @@ public sealed class App : IDisposable
         webRoot = Path.GetFullPath(options.WebRoot) + Path.DirectorySeparatorChar;
         store = new CredentialStore(options.DataFolder, options.Protector);
         signIn = new SignIn(http, store, options.OpenAi);
-        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, options.Game));
+        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, clock, options.Game));
         portraits = new Portraits(http, Path.Combine(options.DataFolder, "portraits"));
         moment = new Moment(clock, options.Files, options.Game);
         chatStore = new ChatStore(options.DataFolder);
