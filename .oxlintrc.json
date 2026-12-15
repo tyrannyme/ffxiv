@@ -10,7 +10,8 @@
     "apps/agent-xiv/.eve/**",
     "apps/agent-xiv/.next/**",
     "apps/agent-xiv/.output/**",
-    "plugins/*/web/dist/**"
+    "plugins/*/web/dist/**",
+    "site/dist/**"
   ],
   "overrides": [
     {

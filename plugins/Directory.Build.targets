@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <!-- What players download: only what Windows and Wine load, and the licenses. Dalamud's packager zips it after this. -->
+  <Target Name="PrepareDownload" BeforeTargets="DefaultDalamudPackagerRelease" Condition="'$(Configuration)' == 'Release' and '$(Use_DalamudPackager)' != 'false'">
+    <ItemGroup>
+      <OtherPlatform Include="$(OutputPath)runtimes\**\*" Exclude="$(OutputPath)runtimes\win-x64\**\*" />
+    </ItemGroup>
+    <Delete Files="@(OtherPlatform)" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\LICENSE;$(MSBuildThisFileDirectory)..\THIRD_PARTY_NOTICES.md" DestinationFolder="$(OutputPath)" />
+  </Target>
+</Project>

@@ -16,4 +16,6 @@ minimumReleaseAgeExclude:
   - rolldown
   - workflow
 allowBuilds:
+  esbuild: false
   sharp: false
+  workerd: false

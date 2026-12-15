@@ -9,6 +9,7 @@
     "sync": "pnpm --filter agent-xiv sync",
     "build": "pnpm build:app && pnpm build:web && pnpm build:plugins",
     "build:app": "pnpm --filter agent-xiv build",
+    "build:site": "node scripts/build-site.mjs",
     "build:web": "pnpm --filter agent-xiv-web build",
     "build:plugins": "dotnet build plugins/plugins.slnx",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
@@ -22,7 +23,8 @@
   "devDependencies": {
     "oxfmt": "^0.61.0",
     "oxlint": "^1.76.0",
-    "oxlint-tsgolint": "^7.0.2001"
+    "oxlint-tsgolint": "^7.0.2001",
+    "wrangler": "4.173.1"
   },
   "devEngines": {
     "packageManager": {

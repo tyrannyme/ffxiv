@@ -79,11 +79,23 @@ Nothing here can test a plugin inside the game, so do that yourself and say in t
 3. Add a 512×512 `images/icon.png`.
 4. Add the project to [`plugins/plugins.slnx`](plugins/plugins.slnx).
 5. Write a short `README.md` for players: what it does, how to set it up and what it can't do. Technical details go in a file of their own.
-6. Add a short section to the [main README](README.md) that says what it does for a player.
+6. Add a `CHANGELOG.md`, and the name of the plugin to [`scripts/plugins.mjs`](scripts/plugins.mjs).
+7. Add a short section to the [main README](README.md) that says what it does for a player.
 
 [SamplePlugin](https://github.com/goatcorp/SamplePlugin) shows what the code of a plugin looks like. Our [Dalamud notes](docs/research/dalamud.md) list the services you'll want.
 
 An app goes in `apps/<name>/` with its own `package.json`. The workspace picks it up.
+
+## Releasing a plugin
+
+Players get only what CI built.
+
+1. Set the version in the plugin's `.csproj`, and say what changed for a player in its `CHANGELOG.md`.
+2. Push that to `main`, then push a tag with the plugin's name and version, such as `XivNtfy-v0.2.0`.
+3. CI runs the checks, builds the plugin and drafts a release. Look at the draft.
+4. Publish it. That updates [ffxiv.tyranny.me](https://ffxiv.tyranny.me), where Dalamud finds the new version.
+
+[`site/`](site) is that page, and `pnpm build:site` makes it. The list that Dalamud reads, `repo.json`, comes from the published releases.
 
 ## Raid guides
 

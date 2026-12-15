@@ -5,6 +5,8 @@ node_modules/
 bin/
 obj/
 plugins/*/web/dist/
+site/dist/
+/release/
 *.tsbuildinfo
 next-env.d.ts
 *.user

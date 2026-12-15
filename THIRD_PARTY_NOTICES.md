@@ -4,9 +4,19 @@ Everything in this repository is under the [MIT license](LICENSE), except for wh
 
 ## Code in this repository
 
-**shadcn/ui** (`apps/agent-xiv/components/ui`): MIT, Copyright (c) 2023 shadcn. [Source](https://github.com/shadcn-ui/ui). The terms are the same as in [LICENSE](LICENSE), with that copyright line. Some files are changed.
+**shadcn/ui** (`apps/agent-xiv/components/ui` and `plugins/AgentXiv/web/src/components/ui`): MIT, Copyright (c) 2023 shadcn. [Source](https://github.com/shadcn-ui/ui). The terms are the same as in [LICENSE](LICENSE), with that copyright line. Some files are changed.
 
-**AI Elements** (`apps/agent-xiv/components/ai-elements`): Apache License 2.0, Copyright 2023 Vercel, Inc. [Source](https://github.com/vercel/ai-elements), [license](apps/agent-xiv/components/ai-elements/LICENSE). The files are changed to fit the app.
+**AI Elements** (`apps/agent-xiv/components/ai-elements` and `plugins/AgentXiv/web/src/components/ai-elements`): Apache License 2.0, Copyright 2023 Vercel, Inc. [Source](https://github.com/vercel/ai-elements), [license](apps/agent-xiv/components/ai-elements/LICENSE). The files are changed to fit the app.
+
+## In the downloads
+
+The plugins' downloads also contain these, unchanged:
+
+- **Microsoft.Data.Sqlite** and **System.Security.Cryptography.ProtectedData**: MIT, Copyright (c) .NET Foundation and Contributors. [Source](https://github.com/dotnet/dotnet). The terms are the same as in [LICENSE](LICENSE), with that copyright line.
+- **SQLitePCLRaw**: Apache License 2.0, Copyright 2014-2024 SourceGear, LLC. [Source](https://github.com/ericsink/SQLitePCL.raw), [license](https://www.apache.org/licenses/LICENSE-2.0).
+- **SQLite**: public domain. [Source](https://sqlite.org/).
+- **Geist** and **Geist Mono** (Agent XIV): SIL Open Font License 1.1, Copyright 2024 The Geist Project Authors. [Source](https://github.com/vercel/geist-font), [license](https://openfontlicense.org/open-font-license-official-text/).
+- Agent XIV's interface contains JavaScript packages, listed with their licenses in `web/licenses.md` in the download.
 
 ## Downloaded by scripts, not in this repository
 

@@ -1,0 +1,10 @@
+// https://ffxiv.tyranny.me. Only .github/workflows/site.yml in tyrannyme/ffxiv uses this.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "ffxiv",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "ffxiv.tyranny.me", "custom_domain": true }],
+  "assets": { "directory": "./dist" },
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-released="false">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Final Fantasy XIV plugins for PC · Tyranny</title>
+    <meta
+      name="description"
+      content="Get duty alerts on your phone with XIV ntfy, ask Agent XIV about your gear, or connect your own programs with Agent Bridge."
+    />
+    <meta property="og:title" content="Final Fantasy XIV plugins by Tyranny" />
+    <meta
+      property="og:description"
+      content="Free plugins for PC. Get duty alerts on your phone and ask an AI companion about your game."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ffxiv.tyranny.me/" />
+    <meta property="og:image" content="https://ffxiv.tyranny.me/social.png" />
+    <meta
+      property="og:image:alt"
+      content="A blue crystal above a harbor beside the word ffxiv and three gold plugin icons."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/crown.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/site.css" />
+    <script defer src="/copy.js"></script>
+  </head>
+  <body>
+    <header>
+      <span class="brand"><img src="/crown.svg" width="30" height="30" alt="" />Tyranny</span>
+      <nav>
+        <a href="#privacy">Privacy</a>
+        <a href="https://github.com/tyrannyme/ffxiv/issues/new">Help</a>
+        <a href="https://github.com/tyrannyme/ffxiv">Source <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <h1>Free plugins for Final Fantasy XIV on PC</h1>
+          <p class="soon">One-link install is on its way.</p>
+          <a class="released button" href="#install"
+            >How to install <span aria-hidden="true">↓</span></a
+          >
+        </div>
+      </div>
+      <div class="plugins">
+        <article>
+          <img src="/icons/XivNtfy.png" width="72" height="72" alt="" />
+          <h2>XIV ntfy</h2>
+          <p>
+            Queue for a duty and go make tea. Your phone will buzz when the duty pops. You can
+            answer ready checks, party invites and tells right from your phone.
+          </p>
+          <p class="note">You still accept duties in the game.</p>
+          <a href="https://github.com/tyrannyme/ffxiv/tree/main/plugins/XivNtfy"
+            >Set up phone alerts <span aria-hidden="true">↗</span></a
+          >
+        </article>
+        <article>
+          <img src="/icons/AgentXiv.png" width="72" height="72" alt="" />
+          <h2>Agent XIV</h2>
+          <p>
+            An AI companion in your browser. Ask what to wear next or where to find an item. It can
+            look at your gear and bags to answer you.
+          </p>
+          <p class="note">
+            Early version: raid guides and market prices are still to come. Requires ChatGPT Plus or
+            Pro.
+          </p>
+          <a href="https://github.com/tyrannyme/ffxiv/tree/main/plugins/AgentXiv"
+            >What Agent XIV can do <span aria-hidden="true">↗</span></a
+          >
+        </article>
+      </div>
+      <article class="bridge">
+        <img src="/icons/AgentBridge.png" width="48" height="48" alt="" />
+        <div>
+          <h2>Agent Bridge</h2>
+          <p>For programmers. Let programs on your PC read and act in your game.</p>
+        </div>
+        <a href="https://github.com/tyrannyme/ffxiv/tree/main/plugins/AgentBridge"
+          >Read the docs <span aria-hidden="true">↗</span></a
+        >
+      </article>
+      <section class="released" id="install">
+        <h2>How to install</h2>
+        <div class="address">
+          <a id="repo" href="https://ffxiv.tyranny.me/repo.json"
+            >https://ffxiv.tyranny.me/repo.json</a
+          >
+          <button hidden type="button">Copy link</button>
+        </div>
+        <div role="status"></div>
+        <ol>
+          <li>Start the game with <a href="https://goatcorp.github.io">XIVLauncher</a>.</li>
+          <li>
+            Type <code>/xlsettings</code> in chat and open <strong>Experimental</strong>. Paste the
+            link above under <strong>Custom Plugin Repositories</strong>, press <strong>+</strong>,
+            then save.
+          </li>
+          <li>
+            Type <code>/xlplugins</code>, find the plugin by name and press
+            <strong>Install</strong>.
+          </li>
+        </ol>
+      </section>
+      <section id="privacy">
+        <h2>What leaves your PC?</h2>
+        <p>
+          <strong>XIV ntfy</strong> sends notifications to the ntfy server you choose. The default
+          is ntfy.sh. Anyone with your topic name can read them, so keep it private.
+        </p>
+        <p>
+          <strong>Agent XIV</strong> sends your questions and what it sees in your game to OpenAI to
+          answer you. Your chats are saved on your PC. The AI can’t open, change or run anything on
+          your computer.
+        </p>
+        <p>
+          <strong>Agent Bridge</strong> sends nothing outside your PC. Only programs on your PC can
+          reach it.
+        </p>
+      </section>
+      <p class="risk">
+        Square Enix doesn’t allow third-party tools. Use these plugins at your own risk.
+      </p>
+    </main>
+    <footer>
+      <span
+        >Free under the
+        <a href="https://github.com/tyrannyme/ffxiv/blob/main/LICENSE">MIT license</a>.</span
+      >
+      <span>Not affiliated with or endorsed by Square Enix or OpenAI.</span>
+    </footer>
+  </body>
+</html>

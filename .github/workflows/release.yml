@@ -1,0 +1,39 @@
+name: Release
+
+# A tag such as XivNtfy-v0.1.0 builds that plugin and drafts its release. Publishing the draft updates the site.
+on:
+  push:
+    tags: ["*-v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'tyrannyme/ffxiv'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Check the tag
+        run: node scripts/release.mjs check "$GITHUB_REF_NAME"
+      - run: pnpm check
+      - run: pnpm build:web
+      - run: dotnet test plugins/AgentXiv/Tests/AgentXiv.Tests.csproj -p:RestoreLockedMode=true
+      - name: Build the plugin
+        run: |
+          plugin="${GITHUB_REF_NAME%-v*}"
+          dotnet build "plugins/$plugin/$plugin.csproj" -c Release -p:RestoreLockedMode=true
+      - name: Check and name the download
+        run: node scripts/release.mjs pack "$GITHUB_REF_NAME"
+      - name: Draft the release
+        run: node scripts/release.mjs draft "$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}
