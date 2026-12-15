@@ -7,8 +7,9 @@
   "scripts": {
     "app": "pnpm --filter agent-xiv dev",
     "sync": "pnpm --filter agent-xiv sync",
-    "build": "pnpm build:app && pnpm build:plugins",
+    "build": "pnpm build:app && pnpm build:web && pnpm build:plugins",
     "build:app": "pnpm --filter agent-xiv build",
+    "build:web": "pnpm --filter agent-xiv-web build",
     "build:plugins": "dotnet build plugins/plugins.slnx",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "format": "oxfmt",

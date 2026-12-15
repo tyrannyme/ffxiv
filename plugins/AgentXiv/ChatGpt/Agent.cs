@@ -25,9 +25,21 @@ public sealed record Tool(
 public abstract record AgentEvent
 {
     public sealed record Text(string Delta) : AgentEvent;
+
+    /// <summary>A short summary of what the model is thinking about.</summary>
+    public sealed record Reasoning(string Delta) : AgentEvent;
+
+    /// <summary>The next text or summary is a new one.</summary>
+    public sealed record NewPart : AgentEvent;
     public sealed record ToolStarted(string CallId, string Name, string Arguments) : AgentEvent;
     public sealed record ToolFinished(string CallId, string Output, bool Failed) : AgentEvent;
+
+    /// <summary>One request is done, and what it used. Its answer is now in the conversation.</summary>
+    public sealed record StepFinished(long InputTokens, long CachedTokens, long OutputTokens) : AgentEvent;
 }
+
+/// <summary>What a request needs besides the conversation.</summary>
+public sealed record AgentOptions(string Model, string Reasoning, string Instructions);
 
 /// <summary>
 /// Answers one message: asks the model, runs the tools it calls and asks again until it is done.
@@ -64,18 +76,28 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
     /// its tools are added to it.
     /// </param>
     public async IAsyncEnumerable<AgentEvent> RunAsync(
-        string model, string instructions, JsonArray conversation, [EnumeratorCancellation] CancellationToken ct)
+        AgentOptions options, JsonArray conversation, [EnumeratorCancellation] CancellationToken ct)
     {
         for (var step = 0; step < MaxSteps; step++)
         {
             var calls = new List<JsonObject>();
             var output = new List<JsonObject>();
-            await foreach (var message in StreamAsync(CreateBody(model, instructions, conversation), ct).ConfigureAwait(false))
+            JsonNode? usage = null;
+            await foreach (var message in StreamAsync(CreateBody(options, conversation, tools), ct).ConfigureAwait(false))
             {
                 switch ((string?)message["type"])
                 {
                     case "response.output_text.delta":
                         yield return new AgentEvent.Text((string?)message["delta"] ?? "");
+                        break;
+                    case "response.reasoning_summary_text.delta":
+                        yield return new AgentEvent.Reasoning((string?)message["delta"] ?? "");
+                        break;
+                    case "response.reasoning_summary_part.added" or "response.content_part.added":
+                        yield return new AgentEvent.NewPart();
+                        break;
+                    case "response.completed":
+                        usage = message["response"]?["usage"];
                         break;
                     case "response.output_item.done" when message["item"] is JsonObject item:
                         output.Add((JsonObject)item.DeepClone());
@@ -88,6 +110,10 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
             // Kept only once the answer is complete: a call without its result would be refused next time.
             foreach (var item in output)
                 conversation.Add(item);
+            yield return new AgentEvent.StepFinished(
+                (long?)usage?["input_tokens"] ?? 0,
+                (long?)usage?["input_tokens_details"]?["cached_tokens"] ?? 0,
+                (long?)usage?["output_tokens"] ?? 0);
             if (calls.Count == 0)
                 yield break;
 
@@ -126,13 +152,24 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
         }
     }
 
-    private JsonObject CreateBody(string model, string instructions, JsonArray conversation) => new()
+    private static JsonObject CreateBody(AgentOptions options, JsonArray conversation, IReadOnlyList<Tool> tools)
     {
-        ["model"] = model,
-        ["instructions"] = instructions,
-        ["input"] = conversation.DeepClone(),
+        var body = new JsonObject
+        {
+            ["model"] = options.Model,
+            ["instructions"] = options.Instructions,
+            ["input"] = conversation.DeepClone(),
+            ["reasoning"] = new JsonObject { ["effort"] = options.Reasoning, ["summary"] = "auto" },
+            // Nothing is stored, so the model's reasoning comes back to us, encrypted, for the next request.
+            ["include"] = new JsonArray("reasoning.encrypted_content"),
+            ["store"] = false,
+            ["stream"] = true,
+        };
+        if (tools.Count == 0)
+            return body;
+
         // This route only takes functions inside a namespace.
-        ["tools"] = new JsonArray([.. tools.GroupBy(tool => tool.Group).Select(group => new JsonObject
+        body["tools"] = new JsonArray([.. tools.GroupBy(tool => tool.Group).Select(group => new JsonObject
         {
             ["type"] = "namespace",
             ["name"] = group.Key,
@@ -144,12 +181,9 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
                 ["description"] = tool.Description,
                 ["parameters"] = tool.Parameters.DeepClone(),
             })]),
-        })]),
-        // Nothing is stored, so the model's reasoning comes back to us, encrypted, for the next request.
-        ["include"] = new JsonArray("reasoning.encrypted_content"),
-        ["store"] = false,
-        ["stream"] = true,
-    };
+        })]);
+        return body;
+    }
 
     private async IAsyncEnumerable<JsonObject> StreamAsync(JsonObject body, [EnumeratorCancellation] CancellationToken ct)
     {
@@ -179,6 +213,7 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
             switch ((string?)message["type"])
             {
                 case "response.completed":
+                    yield return message;
                     yield break;
                 case "response.failed":
                     throw Problem(message["response"]?["error"]);

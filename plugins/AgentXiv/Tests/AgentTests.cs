@@ -54,7 +54,7 @@ public sealed class AgentTests : IAsyncLifetime
     private async Task<List<AgentEvent>> AskAsync()
     {
         var events = new List<AgentEvent>();
-        await foreach (var happened in agent.RunAsync("fake-large", "Be brief.", conversation, CancellationToken.None))
+        await foreach (var happened in agent.RunAsync(new AgentOptions("fake-large", "low", "Be brief."), conversation, CancellationToken.None))
             events.Add(happened);
         return events;
     }
@@ -66,8 +66,8 @@ public sealed class AgentTests : IAsyncLifetime
     {
         var events = await AskAsync();
 
-        Assert.IsType<AgentEvent.ToolStarted>(events[0]);
-        Assert.False(Assert.IsType<AgentEvent.ToolFinished>(events[1]).Failed);
+        Assert.Single(events.OfType<AgentEvent.ToolStarted>());
+        Assert.False(Assert.Single(events.OfType<AgentEvent.ToolFinished>()).Failed);
         Assert.Equal("The closest match is Potion, item level 5.", TextOf(events));
         Assert.Empty(openAi.Problems);
         Assert.Equal(["user", "reasoning", "function_call", "function_call_output", "message"],

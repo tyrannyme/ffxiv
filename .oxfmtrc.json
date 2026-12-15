@@ -7,6 +7,7 @@
     "apps/agent-xiv/.eve/**",
     "apps/agent-xiv/.next/**",
     "apps/agent-xiv/.output/**",
+    "plugins/*/web/dist/**",
     "plugins/**/packages.lock.json",
     "pnpm-lock.yaml"
   ]

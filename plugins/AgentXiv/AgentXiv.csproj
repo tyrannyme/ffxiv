@@ -5,15 +5,20 @@
     <Description>An AI companion for Final Fantasy XIV, in your browser, using your own ChatGPT plan.</Description>
     <IsPackable>false</IsPackable>
     <!-- These are projects of their own. -->
-    <DefaultItemExcludes>$(DefaultItemExcludes);Tests/**;DevHost/**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Tests/**;DevHost/**;web/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.6" />
   </ItemGroup>
   <ItemGroup>
     <!-- Dalamud loads the installer icon from images/icon.png next to the DLL. -->
     <None Include="images\icon.png" CopyToOutputDirectory="PreserveNewest" />
-    <!-- The interface, served by the plugin. -->
-    <None Include="web\**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The interface, served by the plugin. "pnpm build:web" makes it. -->
+    <None Include="web\dist\**" Link="web\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <Target Name="CheckWeb" BeforeTargets="Build" Condition="!Exists('web\dist\index.html')">
+    <Error Condition="'$(Configuration)' == 'Release'" Text="The interface is missing. Run &quot;pnpm build:web&quot; first." />
+    <Warning Condition="'$(Configuration)' != 'Release'" Text="The interface is missing. Run &quot;pnpm build:web&quot; to see it." />
+  </Target>
 </Project>

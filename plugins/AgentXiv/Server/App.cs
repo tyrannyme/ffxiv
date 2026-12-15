@@ -2,12 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Net.Http;
 using System.Net.Sockets;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
+using AgentXiv.Chats;
 using AgentXiv.Game;
 
 namespace AgentXiv.Server;
@@ -30,7 +32,7 @@ public sealed record AppOptions
 public sealed class App : IDisposable
 {
     private const string ContentPolicy =
-        "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
+        "default-src 'self'; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
 
     private static readonly Dictionary<string, string> ContentTypes = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -42,6 +44,10 @@ public sealed class App : IDisposable
         [".png"] = "image/png",
         [".webp"] = "image/webp",
         [".woff2"] = "font/woff2",
+        [".jpg"] = "image/jpeg",
+        [".gif"] = "image/gif",
+        [".pdf"] = "application/pdf",
+        [".txt"] = "text/plain; charset=utf-8",
     };
 
     private readonly AppOptions options;
@@ -56,6 +62,8 @@ public sealed class App : IDisposable
     private readonly CredentialStore store;
     private readonly SignIn signIn;
     private readonly Agent agent;
+    private readonly ChatStore chatStore;
+    private readonly ChatService chats;
     private readonly LocalServer server;
 
     public App(AppOptions options)
@@ -65,6 +73,9 @@ public sealed class App : IDisposable
         store = new CredentialStore(options.DataFolder, options.Protector);
         signIn = new SignIn(http, store, options.OpenAi);
         agent = new Agent(http, signIn, options.OpenAi, options.Files.CreateTools());
+        chatStore = new ChatStore(options.DataFolder);
+        chats = new ChatService(
+            chatStore, agent, async ct => (await store.ReadAsync(ct).ConfigureAwait(false)).ActiveClientId, options.OnError);
         server = Listen(options.Port);
     }
 
@@ -75,6 +86,7 @@ public sealed class App : IDisposable
     public void Dispose()
     {
         server.Dispose();
+        chats.Dispose();
         http.Dispose();
         store.Dispose();
     }
@@ -119,6 +131,7 @@ public sealed class App : IDisposable
                     return;
                 case ("POST", "/api/sign-out"):
                     var revoked = await signIn.SignOutAsync(ct).ConfigureAwait(false);
+                    chats.Announce(new JsonObject { ["type"] = "account" });
                     await response.JsonAsync(200, new JsonObject { ["revoked"] = revoked }).ConfigureAwait(false);
                     return;
                 case ("GET", "/api/models"):
@@ -127,8 +140,10 @@ public sealed class App : IDisposable
                         models.Add(new JsonObject { ["id"] = id, ["name"] = name });
                     await response.JsonAsync(200, models).ConfigureAwait(false);
                     return;
-                case ("POST", "/api/chat"):
-                    await ChatAsync(request.Json(), response, ct).ConfigureAwait(false);
+                case ("GET", "/api/stream"):
+                    await response.StartEventsAsync().ConfigureAwait(false);
+                    await foreach (var change in chats.WatchAsync(request.Query.GetValueOrDefault("chat"), ct).ConfigureAwait(false))
+                        await response.EventAsync(change, ct).ConfigureAwait(false);
                     return;
             }
         }
@@ -138,10 +153,18 @@ public sealed class App : IDisposable
             return;
         }
 
+        if (request.Path.StartsWith("/api/chats/", StringComparison.Ordinal))
+        {
+            await ChangeChatAsync(request, response).ConfigureAwait(false);
+            return;
+        }
+
         if (request.Method is not ("GET" or "HEAD"))
             return;
         if (request.Path.StartsWith("/game/", StringComparison.Ordinal))
             await ServeGamePictureAsync(request.Path, response).ConfigureAwait(false);
+        else if (chatStore.FindFile(request.Path) is { } file)
+            await ServeChatFileAsync(file, response, ct).ConfigureAwait(false);
         else
             await ServeFileAsync(request.Path, response, ct).ConfigureAwait(false);
     }
@@ -149,6 +172,7 @@ public sealed class App : IDisposable
     private async Task FinishSignInAsync(Request request, Response response, CancellationToken ct)
     {
         string? problem = null;
+        var first = (await store.ReadAsync(ct).ConfigureAwait(false)).Accounts.Count == 0;
         try
         {
             await signIn.FinishAsync(request.Query, ct).ConfigureAwait(false);
@@ -162,37 +186,87 @@ public sealed class App : IDisposable
             problem = "ChatGPT can't be reached right now. Check your connection, then start again.";
         }
 
+        chats.Announce(new JsonObject { ["type"] = "account" });
         // Leaves the code out of the page's address and its history.
-        await response.RedirectAsync(problem is null ? "/?signed-in" : $"/?sign-in-problem={Uri.EscapeDataString(problem)}").ConfigureAwait(false);
+        await response.RedirectAsync(problem is null ? first ? "/?signed-in=first" : "/" : $"/?sign-in-problem={Uri.EscapeDataString(problem)}").ConfigureAwait(false);
     }
 
-    private async Task ChatAsync(JsonObject body, Response response, CancellationToken ct)
+    /// <summary>Handles /api/chats/{id} and /api/chats/{id}/{action}.</summary>
+    private async Task ChangeChatAsync(Request request, Response response)
     {
-        var message = (string?)body["message"] ?? throw new BadRequestException(400, "Send a message.");
-        var model = (string?)body["model"] ?? throw new BadRequestException(400, "Choose a model.");
-        var conversation = new JsonArray(new JsonObject { ["role"] = "user", ["content"] = message });
+        var parts = request.Path.Split('/');
+        if (parts.Length is not (4 or 5 or 6) || !Guid.TryParseExact(parts[3], "D", out _))
+            return;
+        var id = parts[3];
+        switch (request.Method, parts.ElementAtOrDefault(4))
+        {
+            case ("POST", "messages"):
+                var body = request.Json();
+                var text = ((string?)body["text"] ?? "").Trim();
+                var uploads = (body["files"] as JsonArray ?? []).OfType<JsonObject>().Select(ReadUpload).ToArray();
+                if (text.Length == 0 && uploads.Length == 0)
+                    throw new BadRequestException(400, "Write a message first.");
+                chats.Send(
+                    id,
+                    text,
+                    uploads,
+                    (string?)body["model"] is { Length: > 0 } model ? model : throw new BadRequestException(400, "Choose a model."),
+                    (string?)body["reasoning"] ?? "medium",
+                    (bool?)body["steer"] == true);
+                break;
+            case ("POST", "stop"):
+                await chats.StopAsync(id).ConfigureAwait(false);
+                break;
+            case ("POST", "retry"):
+                chats.Retry(id);
+                break;
+            case ("PATCH", null):
+                var change = request.Json();
+                chats.Change(id, chat => chat with
+                {
+                    Title = (string?)change["title"] is { Length: > 0 and <= 120 } title ? title : chat.Title,
+                    Pinned = (bool?)change["pinned"] ?? chat.Pinned,
+                    Model = (string?)change["model"] ?? chat.Model,
+                    Reasoning = (string?)change["reasoning"] ?? chat.Reasoning,
+                });
+                break;
+            case ("DELETE", "queue") when parts.Length == 6:
+                chats.Unqueue(id, parts[5]);
+                break;
+            case ("DELETE", null):
+                await chats.DeleteAsync(id).ConfigureAwait(false);
+                break;
+            default:
+                return;
+        }
 
-        await response.StartEventsAsync().ConfigureAwait(false);
+        await response.JsonAsync(200, new JsonObject()).ConfigureAwait(false);
+    }
+
+    /// <summary>Files arrive as data URLs: data:image/png;base64,…</summary>
+    private static Upload ReadUpload(JsonObject file)
+    {
+        var url = (string?)file["url"] ?? "";
+        var comma = url.IndexOf(',');
         try
         {
-            const string instructions = "You are Agent XIV, a companion for Final Fantasy XIV players. Look items up instead of guessing.";
-            await foreach (var happened in agent.RunAsync(model, instructions, conversation, ct).ConfigureAwait(false))
-            {
-                await response.EventAsync(happened switch
-                {
-                    AgentEvent.Text text => new JsonObject { ["type"] = "text", ["delta"] = text.Delta },
-                    AgentEvent.ToolStarted tool => new JsonObject { ["type"] = "tool", ["id"] = tool.CallId, ["name"] = tool.Name, ["input"] = tool.Arguments },
-                    AgentEvent.ToolFinished tool => new JsonObject { ["type"] = "result", ["id"] = tool.CallId, ["output"] = tool.Output, ["failed"] = tool.Failed },
-                    _ => throw new InvalidOperationException($"Unknown event {happened}"),
-                }, ct).ConfigureAwait(false);
-            }
-
-            await response.EventAsync(new JsonObject { ["type"] = "done" }, ct).ConfigureAwait(false);
+            if (url.StartsWith("data:", StringComparison.Ordinal) && comma > 0)
+                return new Upload((string?)file["filename"] ?? "Attachment", (string?)file["mediaType"] ?? "", Convert.FromBase64String(url[(comma + 1)..]));
         }
-        catch (PlanException problem)
+        catch (FormatException)
         {
-            await response.EventAsync(Describe(problem), ct).ConfigureAwait(false);
+            // Handled below.
         }
+
+        throw new BadRequestException(400, "That file couldn't be read.");
+    }
+
+    private static async Task ServeChatFileAsync(string file, Response response, CancellationToken ct)
+    {
+        response.Headers["Cache-Control"] = "private, max-age=31536000, immutable";
+        // Nothing in a file can act as our page.
+        response.Headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'; sandbox";
+        await response.BytesAsync(200, ContentTypes[Path.GetExtension(file)], await File.ReadAllBytesAsync(file, ct).ConfigureAwait(false)).ConfigureAwait(false);
     }
 
     private static JsonObject Describe(PlanException problem) => new()

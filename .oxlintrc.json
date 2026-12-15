@@ -9,11 +9,21 @@
     ".repos/**",
     "apps/agent-xiv/.eve/**",
     "apps/agent-xiv/.next/**",
-    "apps/agent-xiv/.output/**"
+    "apps/agent-xiv/.output/**",
+    "plugins/*/web/dist/**"
   ],
   "overrides": [
     {
-      "files": ["apps/agent-xiv/components/ui/**", "apps/agent-xiv/components/ai-elements/**"],
+      "files": ["plugins/*/web/**"],
+      "rules": {
+        "jsx-a11y/anchor-has-content": "off",
+        "jsx-a11y/control-has-associated-label": "off",
+        "nextjs/no-html-link-for-pages": "off",
+        "nextjs/no-img-element": "off"
+      }
+    },
+    {
+      "files": ["**/components/ui/**", "**/components/ai-elements/**"],
       "rules": {
         "jsx-a11y/click-events-have-key-events": "off",
         "jsx-a11y/heading-has-content": "off",

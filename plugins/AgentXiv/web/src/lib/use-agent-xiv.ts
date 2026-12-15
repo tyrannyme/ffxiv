@@ -1,0 +1,149 @@
+import { useCallback, useEffect, useReducer, useState } from "react";
+
+import {
+  api,
+  ApiError,
+  type Account,
+  type Chat,
+  type Message,
+  type Model,
+  type Problem,
+  type QueuedMessage,
+  type StreamEvent,
+} from "./api";
+
+type Live = {
+  connected: boolean;
+  /** Unknown until the plugin has answered. */
+  chats?: Chat[];
+  /** The chat that `messages` and `queue` belong to. */
+  chatId?: string;
+  loaded: boolean;
+  messages: Message[];
+  queue: QueuedMessage[];
+};
+
+type Action = StreamEvent | { type: "open"; chatId: string } | { type: "disconnected" };
+
+const initialLive: Live = { connected: true, loaded: false, messages: [], queue: [] };
+
+const RETRY_MS = 15_000;
+const signedOut: Account = { canUsePlan: false, email: null, signedIn: false };
+
+function applyEvent(live: Live, event: Action): Live {
+  switch (event.type) {
+    case "open":
+      return live.chatId === event.chatId
+        ? live
+        : { ...live, chatId: event.chatId, loaded: false, messages: [], queue: [] };
+    case "disconnected":
+      return { ...live, connected: false };
+    case "snapshot":
+      return {
+        ...live,
+        chats: event.chats,
+        connected: true,
+        loaded: true,
+        messages: event.messages ?? [],
+        queue: event.queue ?? [],
+      };
+    case "chat":
+      return {
+        ...live,
+        chats: [event.chat, ...(live.chats ?? []).filter((chat) => chat.id !== event.chat.id)],
+      };
+    case "chat-removed":
+      return { ...live, chats: live.chats?.filter((chat) => chat.id !== event.id) };
+    case "message": {
+      const index = live.messages.findIndex((message) => message.id === event.message.id);
+      return {
+        ...live,
+        messages:
+          index < 0 ? [...live.messages, event.message] : live.messages.with(index, event.message),
+      };
+    }
+    case "message-removed":
+      return { ...live, messages: live.messages.filter((message) => message.id !== event.id) };
+    case "delta": {
+      const index = live.messages.findIndex((message) => message.id === event.id);
+      const message = live.messages[index];
+      const part = message?.parts[event.part];
+      if (!message || (part?.type !== "text" && part?.type !== "reasoning")) return live;
+      const parts = message.parts.with(event.part, { ...part, text: part.text + event.delta });
+      return { ...live, messages: live.messages.with(index, { ...message, parts }) };
+    }
+    case "queue":
+      return { ...live, queue: event.queue };
+    case "account":
+      return live;
+  }
+  return live;
+}
+
+/** Follows the plugin: the list of chats, one chat's messages, and who is signed in. */
+export function useAgentXiv(chatId: string) {
+  const [live, dispatch] = useReducer(applyEvent, initialLive);
+  const [account, setAccount] = useState<Account>();
+  const [models, setModels] = useState<Model[]>([]);
+
+  const [modelsProblem, setModelsProblem] = useState<Problem>();
+
+  const refreshAccount = useCallback(async () => {
+    try {
+      const next = await api<Account>("GET", "/api/account");
+      setAccount(next);
+      setModels(next.signedIn && next.canUsePlan ? await api<Model[]>("GET", "/api/models") : []);
+      setModelsProblem(undefined);
+    } catch (error) {
+      // Without a problem, the plugin itself is gone, and the stream already says so.
+      const problem = error instanceof ApiError ? error.problem : undefined;
+      if (problem?.problem === "SignedOut") setAccount(signedOut);
+      setModelsProblem(problem);
+    }
+  }, []);
+
+  const { connected } = live;
+  useEffect(() => {
+    if (connected) void refreshAccount();
+  }, [connected, refreshAccount]);
+
+  useEffect(() => {
+    if (!modelsProblem) return undefined;
+    const timeout = window.setTimeout(() => void refreshAccount(), RETRY_MS);
+    return () => window.clearTimeout(timeout);
+  }, [modelsProblem, refreshAccount]);
+
+  useEffect(() => {
+    let source: EventSource | undefined;
+
+    const connect = () => {
+      dispatch({ type: "open", chatId });
+      source = new EventSource(`/api/stream?chat=${encodeURIComponent(chatId)}`);
+      source.addEventListener("message", ({ data }: MessageEvent<string>) => {
+        const event = JSON.parse(data) as StreamEvent;
+        if (event.type === "account") void refreshAccount();
+        dispatch(event);
+      });
+      source.addEventListener("error", () => dispatch({ type: "disconnected" }));
+    };
+
+    // A browser allows six connections to one address, so a tab nobody looks at gives its own back.
+    const handleVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        source?.close();
+        source = undefined;
+      } else if (!source) {
+        connect();
+      }
+    };
+
+    connect();
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
+      source?.close();
+    };
+  }, [chatId, refreshAccount]);
+
+  return { ...live, account, models, modelsProblem };
+}

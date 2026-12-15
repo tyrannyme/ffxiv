@@ -18,7 +18,8 @@ namespace AgentXiv.Server;
 public sealed class LocalServer : IDisposable
 {
     private const int MaxHeaderBytes = 32 * 1024;
-    private const int MaxBodyBytes = 24 * 1024 * 1024;
+    /// <summary>Five attachments of 10 MB, as text.</summary>
+    private const int MaxBodyBytes = 72 * 1024 * 1024;
 
     private readonly TcpListener listener;
     private readonly Func<Request, Response, CancellationToken, Task> handle;

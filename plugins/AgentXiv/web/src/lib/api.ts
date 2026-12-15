@@ -1,0 +1,171 @@
+/** What the plugin sends. `Chats/ChatService.cs` writes these. */
+
+export type Chat = {
+  id: string;
+  title: string;
+  icon: string | null;
+  pinned: boolean;
+  model: string;
+  reasoning: Reasoning;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type TextPart = { type: "text" | "reasoning"; text: string };
+export type FilePart = {
+  type: "file";
+  filename: string;
+  mediaType: string;
+  size: number;
+  url: string;
+};
+export type ToolPart = {
+  type: "dynamic-tool";
+  toolCallId: string;
+  toolName: string;
+  state: "input-available" | "output-available" | "output-error";
+  input?: unknown;
+  output?: unknown;
+  errorText?: string;
+};
+export type MessagePart = TextPart | FilePart | ToolPart;
+
+export type Message = {
+  id: string;
+  role: "user" | "assistant";
+  parts: MessagePart[];
+  createdAt: string;
+  /** Only answers have the rest. */
+  state?: "running" | "done" | "stopped" | "failed";
+  finishedAt?: string;
+  problem?: Problem;
+  usage?: Usage;
+};
+
+export type Usage = {
+  inputTokens: number;
+  cachedTokens: number;
+  outputTokens: number;
+  contextTokens: number;
+};
+
+export type Problem = {
+  problem:
+    | "Failed"
+    | "SignedOut"
+    | "PlanNotAllowed"
+    | "NotEligible"
+    | "LimitReached"
+    | "Unavailable"
+    | "NoConnection";
+  code?: string | null;
+  requestId?: string | null;
+};
+
+export type QueuedMessage = { id: string; text: string };
+
+export type Account = {
+  signedIn: boolean;
+  canUsePlan: boolean;
+  email: string | null;
+};
+
+export type Model = { id: string; name: string };
+
+export const REASONING_LABELS = {
+  low: "Low",
+  medium: "Medium",
+  high: "High",
+  xhigh: "Extra High",
+} as const;
+export type Reasoning = keyof typeof REASONING_LABELS;
+export const DEFAULT_REASONING: Reasoning = "medium";
+
+export type StreamEvent =
+  | {
+      type: "snapshot";
+      chats: Chat[];
+      messages: Message[] | null;
+      queue: QueuedMessage[] | null;
+    }
+  | { type: "chat"; chat: Chat }
+  | { type: "chat-removed"; id: string }
+  | { type: "message"; message: Message }
+  | { type: "message-removed"; id: string }
+  | { type: "delta"; id: string; part: number; delta: string }
+  | { type: "queue"; queue: QueuedMessage[] }
+  | { type: "account" };
+
+/** A request the plugin refused. `problem` is set when ChatGPT was the reason. */
+export class ApiError extends Error {
+  readonly problem?: Problem;
+
+  constructor(message: string, problem?: Problem) {
+    super(message);
+    this.problem = problem;
+  }
+}
+
+export async function api<T = unknown>(method: string, path: string, body?: unknown): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(path, {
+      body: body === undefined ? undefined : JSON.stringify(body),
+      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      method,
+    });
+  } catch {
+    throw new ApiError("Agent XIV isn’t running. Start the game, then try again.");
+  }
+  if (response.ok) return (await response.json()) as T;
+  const text = await response.text();
+  if (response.headers.get("Content-Type")?.startsWith("application/json")) {
+    const problem = JSON.parse(text) as Problem;
+    throw new ApiError(describeProblem(problem).title, problem);
+  }
+  throw new ApiError(text || "That didn’t work. Try again.");
+}
+
+export const USAGE_URL = "https://chatgpt.com/settings/usage";
+
+export function describeProblem({ problem }: Problem): { title: string; description: string } {
+  switch (problem) {
+    case "SignedOut":
+      return {
+        title: "You’re signed out",
+        description: "Continue with ChatGPT to keep chatting.",
+      };
+    case "PlanNotAllowed":
+      return {
+        title: "Agent XIV can’t use your ChatGPT plan",
+        description: "Sign in again and allow Agent XIV to use your plan.",
+      };
+    case "NotEligible":
+      return {
+        title: "This needs ChatGPT Plus or Pro",
+        description:
+          "ChatGPT doesn’t let this account use its plan in other apps. Raid guides still work without it.",
+      };
+    case "LimitReached":
+      return {
+        title: "Usage limit reached",
+        description: "Review your plan’s limit and the one for Agent XIV in ChatGPT settings.",
+      };
+    case "Unavailable":
+      return {
+        title: "ChatGPT is busy",
+        description: "It couldn’t answer just now. Try again in a moment.",
+      };
+    case "NoConnection":
+      return {
+        title: "ChatGPT can’t be reached",
+        description: "Check your internet connection, then try again.",
+      };
+    case "Failed":
+      return {
+        title: "The answer stopped early",
+        description: "Something went wrong on the way. Try again.",
+      };
+  }
+  return problem satisfies never;
+}

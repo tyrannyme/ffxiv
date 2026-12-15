@@ -1,5 +1,6 @@
 packages:
   - apps/*
+  - plugins/*/web
 minimumReleaseAgeExclude:
   - "@ai-sdk/*"
   - "@next/*"

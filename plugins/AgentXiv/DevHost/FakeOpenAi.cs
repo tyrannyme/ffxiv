@@ -26,6 +26,32 @@ public sealed class FakeOpenAi : IDisposable
         "user", "previous_response_id",
     ];
 
+    private const string Guide = """
+        ## A quick opener
+
+        Start **before** the pull, then keep *rolling*. 
+
+        | Step | Action | When |
+        | --- | --- | --- |
+        | 1 | Sprint | 5 seconds before |
+        | 2 | Potion | 2 seconds before |
+        | 3 | Your longest cast | At the pull |
+
+        1. Stand behind the boss.
+        2. Use `/countdown 15` so that everyone starts together.
+           - Say it in chat too.
+           - Wait for the healers.
+
+        ```
+        /macroicon "Sprint"
+        /ac "Sprint" <me>
+        ```
+
+        > A wipe costs a minute. A late start costs the fight.
+
+        Read more on [the official site](https://na.finalfantasyxiv.com/).
+        """;
+
     private readonly RSA key = RSA.Create(2048);
     private readonly LocalServer server;
     private readonly Lock gate = new();
@@ -259,13 +285,30 @@ public sealed class FakeOpenAi : IDisposable
             return;
         }
 
-        // The script: look the message up as an item, then answer with the first match.
+        // The script: "limit" hits the usage limit, "guide" gets a long answer, and anything else is looked up as an item.
         var input = body["input"]!.AsArray();
+        var content = input.OfType<JsonObject>().Last(item => (string?)item["role"] == "user")["content"];
+        var question = content is JsonArray parts ? (string?)parts.LastOrDefault()?["text"] ?? "" : (string?)content ?? "";
+        if (question == "limit")
+        {
+            await ErrorAsync(response, 429, "subscription_sharing_usage_limit_exceeded").ConfigureAwait(false);
+            return;
+        }
+
         await response.StartEventsAsync().ConfigureAwait(false);
         await response.EventAsync(new JsonObject { ["type"] = "response.created" }).ConfigureAwait(false);
-        if (input.OfType<JsonObject>().LastOrDefault(item => (string?)item["type"] == "function_call_output") is not { } result)
+        if (question == "guide")
         {
-            var question = (string?)input.OfType<JsonObject>().Last(item => (string?)item["role"] == "user")["content"] ?? "";
+            foreach (var summary in new[] { "**Reading the question**", "**Planning the opener**" })
+            {
+                await response.EventAsync(new JsonObject { ["type"] = "response.reasoning_summary_text.delta", ["delta"] = summary }).ConfigureAwait(false);
+                await Task.Delay(500).ConfigureAwait(false);
+            }
+
+            await WriteAsync(Guide).ConfigureAwait(false);
+        }
+        else if (input[^1] is not JsonObject result || (string?)result["type"] != "function_call_output")
+        {
             await ItemAsync(new JsonObject { ["type"] = "reasoning", ["id"] = "rs_1", ["summary"] = new JsonArray(), ["encrypted_content"] = "sealed" }).ConfigureAwait(false);
             await ItemAsync(new JsonObject
             {
@@ -281,6 +324,13 @@ public sealed class FakeOpenAi : IDisposable
         {
             var first = (JsonNode.Parse((string)result["output"]!) as JsonArray)?.FirstOrDefault();
             var text = first is null ? "I found nothing." : $"The closest match is {first["name"]}, item level {first["itemLevel"]}.";
+            await WriteAsync(text).ConfigureAwait(false);
+        }
+
+        await response.EventAsync(new JsonObject { ["type"] = "response.completed", ["response"] = new JsonObject() }).ConfigureAwait(false);
+
+        async Task WriteAsync(string text)
+        {
             foreach (var word in text.Split(' '))
             {
                 await response.EventAsync(new JsonObject { ["type"] = "response.output_text.delta", ["delta"] = word + " " }).ConfigureAwait(false);
@@ -295,8 +345,6 @@ public sealed class FakeOpenAi : IDisposable
                 ["content"] = new JsonArray(new JsonObject { ["type"] = "output_text", ["text"] = text }),
             }).ConfigureAwait(false);
         }
-
-        await response.EventAsync(new JsonObject { ["type"] = "response.completed", ["response"] = new JsonObject() }).ConfigureAwait(false);
 
         Task ItemAsync(JsonObject item) =>
             response.EventAsync(new JsonObject { ["type"] = "response.output_item.done", ["item"] = item });
