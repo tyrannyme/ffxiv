@@ -1,3 +1,5 @@
+using System;
+using System.Globalization;
 using System.Linq;
 using System.Text.Json.Nodes;
 using System.Threading;
@@ -22,6 +24,7 @@ public sealed class RaidGuideTests
             var sources = guide["sources"]!.AsArray().Select(source => (string)source!["id"]!).ToHashSet();
             Assert.Equal($"cfc:{id}", (string?)guide["dutyId"]);
             Assert.All(guide["sources"]!.AsArray(), source => Assert.StartsWith("https://", (string?)source!["url"]));
+            Assert.True(guide["checkedOn"] is not { } date || DateOnly.TryParseExact((string)date!, "yyyy-MM-dd", out _), $"{id} has no date in checkedOn.");
             Assert.All(guide["sections"]!.AsArray(), section =>
             {
                 Assert.NotEmpty(section!["cards"]!.AsArray());
@@ -40,6 +43,8 @@ public sealed class RaidGuideTests
         var answer = await AskAsync(asked);
         Assert.Equal(expected, (string?)answer["duty"]);
         Assert.StartsWith("/?mode=raid&duty=", (string?)answer["raidMode"]);
+        var isChecked = Guides.Find(uint.Parse(((string)answer["raidMode"]!).Split('=')[^1], CultureInfo.InvariantCulture))!["checkedOn"] is not null;
+        Assert.StartsWith(isChecked ? "Yes" : "No", (string?)answer["checked"]);
     }
 
     [Theory]

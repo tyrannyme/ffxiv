@@ -115,7 +115,7 @@ public sealed class RaidGuides(IFightNames? names = null, string? folder = null)
     [
         new Tool("game", "get_raid_guide",
             "The guide for a dungeon, trial or raid that the player can open in Raid Mode: what to watch for and what to do, boss by boss. " +
-            "Use it before you explain a fight. An AI wrote most of them from the sources they list, so say so when the player relies on a detail.",
+            "Use it before you explain a fight. `checked` says whether somebody compared it with the fight's data. When not, say so in a few words in your answer.",
             Schema.Object(Schema.Text("duty", "Its name as in the Duty Finder, such as The Navel (Hard).").Required()),
             (arguments, _) =>
             {
@@ -153,6 +153,8 @@ public sealed class RaidGuides(IFightNames? names = null, string? folder = null)
         {
             ["duty"] = name,
             ["raidMode"] = $"/?mode=raid&duty={id}",
+            // The date when somebody compared every card with the fight's data. Many guides were wrong before that.
+            ["checked"] = (string?)guide["checkedOn"] is { Length: > 0 } date ? $"Yes, on {date}." : "No. An AI wrote it from its sources and some of its advice can be wrong, so tell the player that it isn't checked yet.",
             ["sections"] = new JsonArray([.. guide["sections"]!.AsArray().Select(section => (JsonNode?)new JsonObject
             {
                 ["name"] = section!["name"]!.DeepClone(),

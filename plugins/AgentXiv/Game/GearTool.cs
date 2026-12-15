@@ -122,7 +122,7 @@ public sealed class GearTool(GameFiles files, HttpClient http, ILiveGame? game)
         return new JsonObject
         {
             ["items"] = owned,
-            ["about"] = "Only what they wear, their bags and their armoury chest. Anything else in these sets can still be in a saddlebag, with a retainer or in the glamour dresser.",
+            ["about"] = "This looked at what they wear, their bags and their armoury chest. It did not look in the saddlebag, at retainers or in the glamour dresser. So never say that they don't have an item: say that it isn't in those three, and that you didn't look in the saddlebag.",
         };
     }
 }
