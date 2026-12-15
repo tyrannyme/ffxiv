@@ -83,13 +83,13 @@
             "id": "hades-arm-sweep",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Echoes of the Lost",
+            "mechanicName": "Echo of the Lost",
             "command": "Run behind the arm Hades raises.",
             "see": "Hades lifts one arm and stretches it across the arena",
             "detail": "The sweep covers nearly the whole platform; the narrow space behind the outstretched arm is safe.",
             "cues": ["cleave"],
             "castBar": {
-              "abilityName": "Echoes of the Lost",
+              "abilityName": "Echo of the Lost",
               "sourceIds": ["cgwiki", "thonky", "ravens"]
             },
             "trust": {

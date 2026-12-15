@@ -170,6 +170,12 @@ public sealed class App : IDisposable
                 case ("GET", "/api/character"):
                     await response.JsonAsync(200, await DescribeCharacterAsync(ct).ConfigureAwait(false)).ConfigureAwait(false);
                     return;
+                case ("GET", "/api/map"):
+                    // A spot at (x, y) is (x - 1) / size of the width from the left, and (y - 1) / size of the height from the top.
+                    await response.JsonAsync(200, options.Files.FindMap(request.Query.GetValueOrDefault("zone") ?? "") is { } map
+                        ? new JsonObject { ["picture"] = $"/game/map/{map.Id}.png", ["size"] = map.Size }
+                        : []).ConfigureAwait(false);
+                    return;
                 case ("GET", "/api/search"):
                     await response.JsonAsync(200, new JsonArray([.. chatStore.Search(request.Query.GetValueOrDefault("q") ?? "").Select(id => JsonValue.Create(id))])).ConfigureAwait(false);
                     return;
@@ -230,7 +236,9 @@ public sealed class App : IDisposable
         {
             ["name"] = name,
             ["job"] = (string?)player["job"],
+            ["role"] = options.Files.FindJob((string?)player["job"] ?? "")?.Role,
             ["level"] = (int?)player["level"],
+            ["itemLevel"] = (int?)state["itemLevel"],
             ["world"] = (string?)player["world"],
             ["companyTag"] = (string?)player["companyTag"],
             ["location"] = (string?)state["session"]?["territory"],
@@ -420,6 +428,7 @@ public sealed class App : IDisposable
         {
             [_, _, "icon", var file] when ReadNumber(file) is { } id => options.Files.GetIcon(id),
             [_, _, "duty", var file] when ReadNumber(file) is { } id => options.Files.GetDutyPicture(id),
+            [_, _, "map", var file] when ReadNumber(file) is { } id => options.Files.GetMap(id),
             [_, _, "item-icon"] when options.Files.FindItemIcon(request.Query.GetValueOrDefault("name") ?? "") is { } id => options.Files.GetIcon(id),
             _ => null,
         };

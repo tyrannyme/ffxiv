@@ -55,6 +55,7 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
     public Task<JsonObject?> GetRaidModeAsync(CancellationToken ct) => Task.FromResult<JsonObject?>(new JsonObject
     {
         ["session"] = new JsonObject { ["territory"] = "Tuliyollal" },
+        ["itemLevel"] = 780,
         ["player"] = new JsonObject { ["contentId"] = "1", ["name"] = "Mossy Quill", ["job"] = "WAR", ["level"] = 100, ["world"] = world, ["homeWorld"] = world, ["companyTag"] = "MOSS" },
         ["duty"] = duty == 0 ? new JsonObject { ["inDuty"] = false } : DescribeRun(),
         ["targets"] = new JsonObject { ["hard"] = duty == 0 ? null : DescribeTarget() },

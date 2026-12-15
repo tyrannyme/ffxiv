@@ -18,7 +18,7 @@ internal static class MadeUpGame
         ],
         new Dictionary<uint, string> { [7] = "Moon Harbor", [8] = "Quiet Pier" },
         ["Moonworld", "North-America"],
-        [new JobMatch(200, "MKN", "Moon Knight")]));
+        [new JobMatch(200, "MKN", "Moon Knight", "tank")]));
 }
 
 public sealed class ItemToolTests

@@ -13,7 +13,8 @@ namespace AgentXiv.Game;
 public sealed record ItemMatch(uint Id, string Name, uint Icon, string Category, uint ItemLevel, byte EquipLevel, bool CanTrade);
 
 /// <param name="Short">The three letters players use, such as WAR.</param>
-public sealed record JobMatch(uint Id, string Short, string Name);
+/// <param name="Role">tank, healer, melee, ranged, caster, crafter or gatherer.</param>
+public sealed record JobMatch(uint Id, string Short, string Name, string Role);
 
 /// <summary>What the game calls things. Markets are the worlds, data centers and regions with a market board to compare.</summary>
 public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs);
@@ -43,8 +44,20 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
         .Distinct()]);
 
     private readonly Lazy<JobMatch[]> jobs = new(() => madeUp is not null ? [.. madeUp.Jobs] : [.. data.GetExcelSheet<ClassJob>(Lumina.Data.Language.English)!
-        .Select(job => new JobMatch(job.RowId, job.Abbreviation.ExtractText(), CultureInfo.InvariantCulture.TextInfo.ToTitleCase(job.Name.ExtractText())))
+        .Select(job => new JobMatch(job.RowId, job.Abbreviation.ExtractText(), CultureInfo.InvariantCulture.TextInfo.ToTitleCase(job.Name.ExtractText()), FindRole(job)))
         .Where(job => job.Name.Length > 0)]);
+
+    private static string FindRole(ClassJob job) => (job.Role, job.PrimaryStat, job.ClassJobCategory.RowId) switch
+    {
+        (1, _, _) => "tank",
+        (4, _, _) => "healer",
+        (2, _, _) => "melee",
+        // 4 is Intelligence.
+        (3, 4, _) => "caster",
+        (3, _, _) => "ranged",
+        (_, _, 33) => "crafter",
+        _ => "gatherer",
+    };
 
     /// <summary>The region of a world, by its number in the game.</summary>
     public (uint Id, string Name)? FindRegion(string world)
@@ -132,6 +145,35 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
     /// <summary>The picture Duty Finder shows, by the duty's ContentFinderCondition number.</summary>
     public byte[]? GetDutyPicture(uint dutyId) =>
         data.GetExcelSheet<ContentFinderCondition>()!.GetRowOrDefault(dutyId) is { Image: > 0 } duty ? GetIcon(duty.Image) : null;
+
+    /// <summary>The map of the zone with this name, and how many map coordinates it is wide and high, starting at 1.</summary>
+    public (uint Id, double Size)? FindMap(string zone)
+    {
+        if (madeUp is not null)
+            return null;
+        // Some duties use the map of a city or a field, so those come first.
+        foreach (var territory in data.GetExcelSheet<TerritoryType>()!.OrderBy(territory => territory.TerritoryIntendedUse.RowId is 0 or 1 ? 0 : 1))
+        {
+            if (territory.Map.ValueNullable is { RowId: > 0, SizeFactor: > 0 } map
+                && map.PlaceName.ValueNullable?.Name.ExtractText().Equals(zone.Trim(), StringComparison.OrdinalIgnoreCase) == true
+                && FindMapFile(map) is not null)
+                return (map.RowId, 4100.0 / map.SizeFactor);
+        }
+
+        return null;
+    }
+
+    public byte[]? GetMap(uint id) =>
+        data.GetExcelSheet<Map>()!.GetRowOrDefault(id) is { } map && FindMapFile(map) is { } path && data.GetFile<TexFile>(path) is { } texture
+            ? Png.Encode(texture.ImageData, texture.Header.Width, texture.Header.Height)
+            : null;
+
+    private string? FindMapFile(Map map)
+    {
+        var name = map.Id.ExtractText();
+        var path = $"ui/map/{name}/{name.Replace("/", "", StringComparison.Ordinal)}_m.tex";
+        return name.Length > 0 && data.FileExists(path) ? path : null;
+    }
 
     public IReadOnlyList<Tool> CreateTools() =>
     [

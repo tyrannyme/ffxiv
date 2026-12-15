@@ -64,14 +64,14 @@
             "id": "fourfold-fires-chthonic-vent",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Fourfold Fires → Cthonic Vent",
+            "mechanicName": "Fourfold Fires → Chthonic Vent",
             "command": "Start center · Follow the snakes to untouched puddles",
             "see": "Corner proximity markers become fire puddles, then two puddles tether",
             "detail": "Avoid the four corner impacts from the center. Each tethered serpent erupts its starting puddle, then jumps to another; move to a puddle it has not reached yet and repeat as it jumps.",
             "cues": ["proximity", "sequence"],
             "castBar": {
               "abilityName": "Fourfold Fires",
-              "followupAbilityNames": ["Cthonic Vent"],
+              "followupAbilityNames": ["Chthonic Vent"],
               "sourceIds": ["icy-veins", "ffxiv-wiki"]
             },
             "trust": {

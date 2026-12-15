@@ -20,7 +20,7 @@ using Action = Lumina.Excel.Sheets.Action;
 
 if (args is not [var mode, var sqpack, ..])
 {
-    Console.Error.WriteLine("Usage: serve <sqpack folder> <data folder> [--fake] [--no-game] [--port n] [--duty n] [--world name] | check <sqpack folder> [picture folder]");
+    Console.Error.WriteLine("Usage: serve <sqpack folder> <data folder> [--fake] [--no-game] [--port n] [--duty n] [--world name] | check <sqpack folder> [picture folder] | guides <sqpack folder> <guides folder>");
     return 1;
 }
 
@@ -32,6 +32,9 @@ if (mode == "check")
     await CheckAsync();
     return 0;
 }
+
+if (mode == "guides")
+    return GuideCheck.Run(data, args[2]);
 
 using var fake = args.Contains("--fake") ? new FakeOpenAi() : null;
 var port = ReadNumber("--port", AppOptions.DefaultPort);

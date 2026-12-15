@@ -176,6 +176,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
                     duty = AgentFormat.Duty(State.GetDuty()).Facts,
                     targets = AgentFormat.Targets(State.GetTargets()).Facts,
                     casts = State.GetEnemyCasts(),
+                    itemLevel = State.GetEquipment() is { AverageItemLevel: > 0 } equipment ? equipment.AverageItemLevel : (short?)null,
                 },
                 Json) as JsonObject;
         },

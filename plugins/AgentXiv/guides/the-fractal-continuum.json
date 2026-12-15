@@ -80,13 +80,13 @@
             "id": "minotaur-1111-tonze-swipe",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "1111-tonze Swipe",
+            "mechanicName": "1111-tonze Swing",
             "command": "Use an incubator; kill the spawned add",
-            "see": "Minotaur starts casting 1111-tonze Swipe in the arena center",
+            "see": "Minotaur starts casting 1111-tonze Swing in the arena center",
             "detail": "Interact with a Biomass Incubator during the cast to summon a Continuum Conservator and stop the wipe. Kill it immediately before Minotaur can consume it for a damage buff.",
             "cues": ["adds", "raidwide"],
             "castBar": {
-              "abilityName": "1111-tonze Swipe",
+              "abilityName": "1111-tonze Swing",
               "sourceIds": ["ffxiv-pocket-guide", "console-games-wiki"]
             },
             "trust": {

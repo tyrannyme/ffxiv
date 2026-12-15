@@ -121,17 +121,17 @@
             "id": "secondary-primary-head",
             "type": "mechanic",
             "placement": "reference",
-            "mechanicName": "Secondary & Primary Head",
+            "mechanicName": "Secondary & Main Head",
             "command": "Off-tank Provoke during Secondary Head.",
             "see": "Kaliya begins casting Secondary Head on the main tank",
-            "detail": "Secondary Head stuns and debuffs the main tank; Primary Head then kills that tank if it remains on them. Provoke after Secondary Head starts, not before it, to take the follow-up safely.",
+            "detail": "Secondary Head stuns and debuffs the main tank; Main Head then kills that tank if it remains on them. Provoke after Secondary Head starts, not before it, to take the follow-up safely.",
             "cues": ["tankbuster", "sequence"],
             "roleNotes": {
               "tank": "Both tanks share Resonate in front; the off-tank swaps only during Secondary Head."
             },
             "castBar": {
               "abilityName": "Secondary Head",
-              "followupAbilityNames": ["Primary Head"],
+              "followupAbilityNames": ["Main Head"],
               "sourceIds": ["console-games-wiki"]
             },
             "trust": {
