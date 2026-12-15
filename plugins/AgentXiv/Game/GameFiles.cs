@@ -10,7 +10,8 @@ using Lumina.Excel.Sheets;
 
 namespace AgentXiv.Game;
 
-public sealed record ItemMatch(uint Id, string Name, uint Icon, string Category, uint ItemLevel, byte EquipLevel, bool CanTrade);
+/// <param name="IsWorn">Only then does its item level mean something to a player.</param>
+public sealed record ItemMatch(uint Id, string Name, uint Icon, string Category, uint ItemLevel, byte EquipLevel, bool CanTrade, bool IsWorn = false);
 
 /// <param name="Short">The three letters players use, such as WAR.</param>
 /// <param name="Role">tank, healer, melee, ranged, caster, crafter or gatherer.</param>
@@ -37,7 +38,8 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
             item.ItemUICategory.ValueNullable?.Name.ExtractText() ?? "",
             item.LevelItem.RowId,
             item.LevelEquip,
-            !item.IsUntradable))
+            !item.IsUntradable,
+            item.EquipSlotCategory.RowId > 0))
         .Where(item => item.Name.Length > 0)]);
 
     private readonly Lazy<string[]> markets = new(() => madeUp is not null ? [.. madeUp.Markets] : [.. data.GetExcelSheet<World>()!
@@ -96,7 +98,31 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
             .Take(limit)];
     }
 
-    /// <summary>The item with exactly this name or number.</summary>
+    /// <summary>Every item by name, short enough to send at once: its number, icon, item level when it is worn, and kind.
+    /// A 1 at the end says that a job, a duty, an attack or an enemy has the same name.</summary>
+    public JsonObject DescribeItems()
+    {
+        var kinds = new List<string>();
+        var found = new JsonObject();
+        var others = jobs.Value.Select(job => job.Name).Concat(madeUp is not null ? [] : data.GetExcelSheet<ContentFinderCondition>()!.Select(duty => duty.Name.ExtractText())
+            .Concat(data.GetExcelSheet<Lumina.Excel.Sheets.Action>()!.Select(action => action.Name.ExtractText()))
+            .Concat(data.GetExcelSheet<BNpcName>()!.Select(enemy => enemy.Singular.ExtractText()))).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var item in items.Value)
+        {
+            var kind = kinds.IndexOf(item.Category);
+            if (kind < 0)
+            {
+                kind = kinds.Count;
+                kinds.Add(item.Category);
+            }
+
+            // A few names are there twice. The first is the one that players know.
+            found.TryAdd(item.Name, new JsonArray(item.Id, item.Icon, item.IsWorn ? item.ItemLevel : 0, kind, others.Contains(item.Name) ? 1 : 0));
+        }
+
+        return new JsonObject { ["kinds"] = new JsonArray([.. kinds.Select(kind => JsonValue.Create(kind))]), ["items"] = found };
+    }
+
     /// <summary>The names of duties, enemies and casts, to compare a raid guide with.</summary>
     public IFightNames? FightNames { get; } = madeUp is null ? new FightNames(data) : madeUp.FightNames;
 
@@ -106,6 +132,7 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
     public (string Name, QuestPlace? Next)? FindQuest(uint quest, byte step) =>
         madeUp is null && data.GetExcelSheet<Quest>()!.GetRowOrDefault(quest) is { } row ? (row.Name.ExtractText(), QuestPlaces.Find(data, Zones, quest, step)) : null;
 
+    /// <summary>The item with exactly this name or number.</summary>
     public ItemMatch? FindItem(string nameOrId) =>
         uint.TryParse(nameOrId, NumberStyles.None, CultureInfo.InvariantCulture, out var id)
             ? FindItem(id)

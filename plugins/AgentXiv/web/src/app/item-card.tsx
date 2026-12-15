@@ -35,11 +35,6 @@ type Item = {
 const number = new Intl.NumberFormat();
 const list = new Intl.ListFormat("en", { type: "disjunction" });
 
-/** The item that a link in an answer stands for. */
-export function readItem(href: string | undefined) {
-  return /^\/item\/(\d+)$/u.exec(href ?? "")?.[1];
-}
-
 /**
  * An item, what it costs and where it is. Everything on it comes from the game's data and not from the AI, whose words
  * (`children`) only stand here until that has arrived.

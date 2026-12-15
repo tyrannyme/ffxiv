@@ -39,6 +39,15 @@ public sealed class ItemToolTests
     private static readonly ItemMatch Chair = MadeUpGame.Files.FindItem(100)!;
 
     [Fact]
+    public void Lists_the_items_for_the_page_each_kind_once()
+    {
+        var all = MadeUpGame.Files.DescribeItems();
+
+        Assert.Equal("""["Furnishing","Other","Lumber"]""", all["kinds"]!.ToJsonString());
+        Assert.Equal("[102,3,0,2,0]", all["items"]!["Moon Plank"]!.ToJsonString());
+    }
+
+    [Fact]
     public void Says_who_sells_an_item_for_what_and_where()
     {
         var page = JsonNode.Parse("""

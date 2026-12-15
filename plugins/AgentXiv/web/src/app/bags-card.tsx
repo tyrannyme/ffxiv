@@ -1,5 +1,5 @@
 import { Undo2Icon } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
@@ -18,8 +18,17 @@ const number = new Intl.NumberFormat();
 
 type Answer = { problem?: string; stays?: BagChange["putBack"]["stays"]; stopped?: string };
 
-/** What the AI moved in the player's bags, with the button that puts it back. `isNew` shows it happening. */
-export function BagsCard({ id, isNew }: Readonly<{ id: string; isNew: boolean }>) {
+/** What moved in the player's bags, with the button that puts it back. `isNew` shows it happening. */
+export function BagsCard({
+  children = null,
+  id,
+  isNew,
+}: Readonly<{
+  /** Stands here until the bags are known. */
+  children?: ReactNode;
+  id: string;
+  isNew: boolean;
+}>) {
   const [change, setChange] = useState<BagChange | { problem: string }>();
 
   useEffect(() => {
@@ -44,7 +53,7 @@ export function BagsCard({ id, isNew }: Readonly<{ id: string; isNew: boolean }>
     };
   }, [id]);
 
-  if (!change) return null;
+  if (!change) return children;
   if ("problem" in change) return <p className="text-sm text-muted-foreground">{change.problem}</p>;
   return <LoadedCard change={change} isNew={isNew} key={`${change.putBack.done}`} />;
 }

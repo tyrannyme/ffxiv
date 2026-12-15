@@ -2,11 +2,13 @@ import { cjk } from "@streamdown/cjk";
 import { type ComponentProps, memo, useMemo } from "react";
 import { defaultRehypePlugins, Streamdown } from "streamdown";
 
-import { ItemCard, readItem } from "@/app/item-card";
+import { ItemCard } from "@/app/item-card";
+import { ItemName } from "@/app/item-name";
 import { PlaceLink } from "@/app/place-link";
 import { readTeleport, TeleportButton } from "@/app/teleport-button";
 import { TimeLeft } from "@/app/time-left";
-import { useZones } from "@/app/use-zones";
+import { useItems, useZones } from "@/app/use-game-names";
+import { linkItems, readItem } from "@/lib/items";
 import { linkPlaces, readFlag, repairFlagLinks } from "@/lib/places";
 import { readTime } from "@/lib/time-left";
 import { cn } from "@/lib/utils";
@@ -25,7 +27,8 @@ function MessageLink({ children, href }: ComponentProps<"a">) {
   const moment = readTime(href);
   if (moment) return <TimeLeft moment={moment} />;
   const item = readItem(href);
-  if (item) return <ItemCard id={item}>{children}</ItemCard>;
+  if (item?.isInline) return <ItemName id={item.id}>{children}</ItemName>;
+  if (item) return <ItemCard id={item.id}>{children}</ItemCard>;
   return (
     <a
       className="font-medium wrap-anywhere text-brand-highlight underline underline-offset-3"
@@ -40,20 +43,24 @@ function MessageLink({ children, href }: ComponentProps<"a">) {
 
 export const MessageResponse = memo(
   ({ children, className, ...props }: MessageResponseProps) => {
+    const items = useItems();
     const zones = useZones();
     const rehypePlugins = useMemo<MessageResponseProps["rehypePlugins"]>(
       () =>
         [
           ...Object.values(defaultRehypePlugins),
           ...(zones ? [[linkPlaces, { zones }] as const] : []),
+          [linkItems, { items }] as const,
         ] as never,
-      [zones],
+      [items, zones],
     );
     return (
       <Streamdown
         className={cn("size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0", className)}
         components={streamdownComponents}
         controls={{ table: false }}
+        // It doesn't look at new plugins by itself, so what was shown before the names came would stay without them.
+        key={`${!!items}${!!zones}`}
         linkSafety={{ enabled: false }}
         plugins={streamdownPlugins}
         rehypePlugins={rehypePlugins}

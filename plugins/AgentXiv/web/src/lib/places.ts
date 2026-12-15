@@ -1,19 +1,9 @@
+import { linkPhrases } from "./link-phrases";
+
 /** A spot on one of the game's maps, as the player reads it there. */
 export type Spot = { zone: string; x: number; y: number };
 
-/** What this needs to know of the nodes that Markdown becomes. */
-type Node = {
-  type: string;
-  tagName?: string;
-  value?: string;
-  properties?: Record<string, unknown>;
-  children?: Node[];
-};
 type Match = { start: number; end: number; spot: Spot };
-
-const LINE_TAGS = new Set(["p", "li", "td", "th", "h1", "h2", "h3", "h4", "h5", "h6"]);
-const INLINE_TAGS = new Set(["strong", "b", "em", "i", "del", "u", "span", "a", "code", "br"]);
-const CLOSED_TAGS = new Set(["a", "code", "pre"]);
 
 const NUMBER = String.raw`~?(\d{1,2}(?:\.\d{1,2})?)`;
 /** "X: 10.8, Y: 10.4" in the ways people write it, or "(10.8, 10.4)". */
@@ -198,80 +188,13 @@ export function findPlaces(text: string, zones: Zones, zoneOfRow?: string): Matc
 
 /** A rehype plugin that makes links of the places that the AI wrote without one. */
 export function linkPlaces({ zones }: { zones: Zones }) {
-  return (tree: Node) => visit(tree, zones);
-}
-
-function visit(node: Node, zones: Zones, zoneOfRow?: string) {
-  if (!node.children || CLOSED_TAGS.has(node.tagName ?? "")) return;
-  let row = zoneOfRow;
-  if (node.tagName === "tr") {
-    const names = new Set(
-      zones.findAll(node.children.map(readText).join("\n")).map((zone) => zone.name),
-    );
-    row = names.size === 1 ? [...names][0] : undefined;
-  }
-  if (!LINE_TAGS.has(node.tagName ?? "")) {
-    for (const child of node.children) visit(child, zones, row);
-    return;
-  }
-
-  const children: Node[] = [];
-  let line: Node[] = [];
-  const finishLine = () => {
-    const places = findPlaces(line.map(readText).join(""), zones, row);
-    for (const place of places.toReversed()) line = wrap(line, place);
-    children.push(...line);
-    line = [];
-  };
-  for (const child of node.children) {
-    if (child.type === "text" || INLINE_TAGS.has(child.tagName ?? "")) {
-      line.push(child);
-      continue;
-    }
-    finishLine();
-    visit(child, zones, row);
-    children.push(child);
-  }
-  finishLine();
-  node.children = children;
-}
-
-/** What is a link or code already keeps its length, and nothing is found in it. */
-function readText(node: Node): string {
-  const text = node.value ?? node.children?.map(readText).join("") ?? "";
-  return CLOSED_TAGS.has(node.tagName ?? "") ? "￼".repeat(text.length) : text;
-}
-
-function wrap(nodes: readonly Node[], { end, spot, start }: Match): Node[] {
-  const before: Node[] = [];
-  const inside: Node[] = [];
-  const after: Node[] = [];
-  let at = 0;
-  for (const node of nodes) {
-    const text = readText(node);
-    const from = Math.max(0, start - at);
-    const to = Math.min(text.length, end - at);
-    if (to <= 0) (inside.length > 0 || at >= end ? after : before).push(node);
-    else if (from >= text.length) before.push(node);
-    else if (node.type === "text") {
-      if (from > 0) before.push({ type: "text", value: text.slice(0, from) });
-      inside.push({ type: "text", value: text.slice(from, to) });
-      if (to < text.length) after.push({ type: "text", value: text.slice(to) });
-    } else if (start > at && end < at + text.length) {
-      // All of it is in here, with more words around it.
-      before.push({
-        ...node,
-        children: wrap(node.children ?? [], { end: end - at, spot, start: from }),
-      });
-    } else {
-      inside.push(node);
-    }
-    at += text.length;
-  }
-  if (inside.length === 0) return [...before, ...after];
-  return [
-    ...before,
-    { children: inside, properties: { href: flagAddress(spot) }, tagName: "a", type: "element" },
-    ...after,
-  ];
+  return linkPhrases((text, row) => {
+    const names = new Set(row ? zones.findAll(row).map((zone) => zone.name) : []);
+    const zoneOfRow = names.size === 1 ? [...names][0] : undefined;
+    return findPlaces(text, zones, zoneOfRow).map(({ end, spot, start }) => ({
+      end,
+      href: flagAddress(spot),
+      start,
+    }));
+  });
 }

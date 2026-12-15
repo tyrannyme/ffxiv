@@ -15,6 +15,7 @@ import { AgentTurnActivity, AgentWorkingIndicator } from "./agent-turn-activity"
 import { BagsCard } from "./bags-card";
 import { PictureButton } from "./picture-viewer";
 import { PlacesInAnswer } from "./place-link";
+import { PlanCard } from "./plan-card";
 import { CopyButton, MessageTime, UserMessage } from "./user-message";
 
 type AgentMessageProps = Readonly<{
@@ -100,8 +101,9 @@ function AnswerMessage({ canRegenerate, message, onAnswer, onRegenerate }: Agent
           {isStreaming
             ? null
             : message.parts.map((part) => {
-                const change = part.type === "dynamic-tool" ? readChange(part) : undefined;
-                return change ? <BagsCard id={change} isNew={wasStreaming} key={change} /> : null;
+                const { change, plan } = part.type === "dynamic-tool" ? readFacts(part) : {};
+                if (change) return <BagsCard id={change} isNew={wasStreaming} key={change} />;
+                return plan ? <PlanCard canMove={!!onAnswer} id={plan} key={plan} /> : null;
               })}
           {message.sources && !isStreaming && copyText ? (
             <Sources sources={message.sources} />
@@ -322,13 +324,15 @@ function Choices({
   );
 }
 
-/** What a tool is doing, and what it has done. */
-/** The ID of what it changed in the player's bags. */
-function readChange({ output }: ToolPart): string | undefined {
-  const { facts } = (output ?? {}) as { facts?: { change?: unknown } };
-  return typeof facts?.change === "string" ? facts.change : undefined;
+/** The ID of what it changed in the player's bags, or of what it would like to change. */
+function readFacts({ output }: ToolPart): { change?: string; plan?: string } {
+  const { facts } = (output ?? {}) as { facts?: { change?: unknown; plan?: unknown } };
+  return { change: readId(facts?.change), plan: readId(facts?.plan) };
 }
 
+const readId = (value: unknown) => (typeof value === "string" ? value : undefined);
+
+/** What a tool is doing, and what it has done. */
 const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: string]>> = {
   ingame_achievement: ["Checking achievements", "Checked achievements"],
   ingame_equip_items: ["Putting gear on", "Put gear on"],

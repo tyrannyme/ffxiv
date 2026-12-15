@@ -229,6 +229,13 @@ public sealed class App : IDisposable
             return;
         }
 
+        // So that the page can put an item's picture in front of its name.
+        if (request.Method == "GET" && request.Path == "/api/items")
+        {
+            await response.JsonAsync(200, options.Files.DescribeItems()).ConfigureAwait(false);
+            return;
+        }
+
         if (request.Method == "POST" && request.Path == "/api/flag")
         {
             // Like the teleport button: only a press on our own page gets here.
