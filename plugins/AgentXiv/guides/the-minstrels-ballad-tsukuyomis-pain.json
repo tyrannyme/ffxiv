@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss",
@@ -47,6 +48,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki"]
+            },
+            "glance": {
+              "see": "The duty is The Minstrel’s Ballad: Tsukuyomi’s Pain.",
+              "do": "Agree on spots before you start.",
+              "say": "This is the Extreme fight with level sync. You need three role groups for the spear, and a spot for each of the three meteors."
             }
           }
         ]
@@ -86,6 +92,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "game-data"]
+            },
+            "glance": {
+              "see": "She casts Nightfall and takes a gun or a spear.",
+              "do": "Gun: together. Spear: by role.",
+              "say": "Gun is one line that everyone shares. Spear hits a tank, a healer and a damage dealer one after another, so keep the three roles apart.",
+              "cases": [
+                {
+                  "casts": [11196],
+                  "see": "She casts Nightfall and takes a gun.",
+                  "do": "Everyone together.",
+                  "say": "She shoots a line at one player, and no marker shows it. Everyone shares it. “Beg for mercy” means the gun."
+                },
+                {
+                  "casts": [11197],
+                  "see": "She casts Nightfall and takes a spear.",
+                  "do": "Split: tanks, healers, damage dealers.",
+                  "say": "One wide swing for each role, about two seconds apart. Two of them on you can kill you. “Your end is near” means the spear."
+                }
+              ]
             }
           },
           {
@@ -102,6 +127,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Yotsuyu kneels in the middle, with enemies around her.",
+              "do": "Kill the ones tethered to her first.",
+              "say": "They hit her and fill the Suffering gauge. At 100 everyone dies. Zenos comes last, and his hits fill it fast, so kill him at once.",
+              "roles": {
+                "tank": {
+                  "do": "Gather the enemies without a tether.",
+                  "say": "Pull them together so that they die at once. The tethered ones ignore you and fill the Suffering gauge, and at 100 everyone dies."
+                }
+              }
             }
           },
           {
@@ -124,6 +161,133 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The floor is black and white, and you get stacks.",
+              "do": "Go to the colour you don’t have.",
+              "say": "White gives Moonlit, black gives Moonshadowed, one stack every five seconds. Five kill you. The other colour sets you back to one.",
+              "cases": [
+                {
+                  "casts": [11952],
+                  "see": "She casts Supreme Selenomancy.",
+                  "do": "Run to the colour you don’t have.",
+                  "say": "You get four stacks at once, and the fifth kills you. Moonlit goes to black, Moonshadowed goes to white."
+                },
+                {
+                  "casts": [11222],
+                  "see": "White orbs draw rings around them.",
+                  "do": "Into the gap, or out of the ring.",
+                  "say": "Right at the orb is safe. At the start, be on the right colour too. When one single orb comes last, get inside its ring."
+                },
+                {
+                  "casts": [11217],
+                  "see": "Huge circles appear on the floor.",
+                  "do": "Run to the spot without a circle.",
+                  "say": "The three meteors land there and cover most of the arena. Later they blow up again in the same places, so remember the safe spot."
+                },
+                {
+                  "casts": [11224],
+                  "see": "She casts Antitwilight. The floor is white.",
+                  "do": "Stand in a black puddle.",
+                  "say": "A meteor that landed on black left it. Its veil saves you, and without it you die. Stay in until the hit is over."
+                },
+                {
+                  "casts": [11223],
+                  "see": "She casts Perilune. The floor is black.",
+                  "do": "Stand in a white puddle.",
+                  "say": "A meteor that landed on white left it. Its veil saves you, and without it you die. Stay in until the hit is over."
+                }
+              ]
+            }
+          },
+          {
+            "id": "moonfall-meteor-markers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Moonfall markers",
+            "command": "Take your meteor to your spot at the edge.",
+            "see": "A meteor marker appears on one tank, one healer, and one DPS",
+            "detail": "The meteor lands where you are a few seconds later. Keep the three far apart, or they blow up and the whole party gets Damage Down. At least one must land on the smaller color, because its puddle saves everyone later.",
+            "cues": ["spread"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A meteor marker appears over three players.",
+              "do": "Take yours to its spot at the edge.",
+              "say": "Too close to another, they hurt everyone and weaken the party. One has to land on the smaller colour, or nobody has a puddle later."
+            }
+          },
+          {
+            "id": "midnight-rain-last-reset",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Midnight Rain",
+            "command": "Stand on the smaller color before it disappears.",
+            "see": "The smaller color is about to vanish and Tsukuyomi casts Midnight Rain",
+            "detail": "The whole floor takes the larger color and nobody can reset for about 16 seconds. Get your last stack from the smaller color. If you still carry stacks of the larger one, you reach five and die.",
+            "cues": ["sequence"],
+            "castActionIds": [11214],
+            "castBar": {
+              "abilityName": "Midnight Rain",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She casts Midnight Rain.",
+              "do": "Be on the smaller colour now.",
+              "say": "The floor turns into the bigger colour, and you can’t reset until the puddles come. With stacks of that colour on you, you don’t live that long."
+            }
+          },
+          {
+            "id": "zashiki-asobi-hagetsu",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Zashiki-asobi / Hagetsu",
+            "command": "Start at the last three fans, then cross over.",
+            "see": "Six fans cover the middle and one side, three more cover the rest",
+            "detail": "The six fans burst first, the other three about three seconds later. In the last phase one tank, one healer and one DPS are also marked with Hagetsu, a circle of 6 yalms each that goes off just before the first fans. They spread out inside the safe third.",
+            "cues": ["sequence", "spread"],
+            "castActionIds": [11205, 11548],
+            "castBar": {
+              "abilityName": "Zashiki-asobi",
+              "alternateAbilityNames": ["Hagetsu"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Fans land all over the floor, six and then three.",
+              "do": "Start where the last three fans are.",
+              "say": "The other six burst first, the middle one too. When they have, cross over at once, because the last three burst three seconds later.",
+              "cases": [
+                {
+                  "casts": [11205],
+                  "see": "Fans land all over the floor, six and then three.",
+                  "do": "Start where the last three fans are.",
+                  "say": "The other six burst first, the middle one too. When they have, cross over at once. She is already getting her gun or spear out by then."
+                },
+                {
+                  "casts": [11548],
+                  "see": "Red markers on a tank, a healer and a damage dealer.",
+                  "do": "Spread out at the last three fans.",
+                  "say": "Each marker goes off in a circle around that player, so don’t get hit by two. When the first six fans have burst, cross over."
+                }
+              ]
             }
           },
           {
@@ -133,7 +297,7 @@
             "mechanicName": "Bright Blade / Dark Blade",
             "command": "Bright: go right. Dark: go left. Then match moon range.",
             "see": "Tsukuyomi takes on Full Moon or New Moon before a blade cast",
-            "detail": "Bright Blade covers her left and front, so move to her right; Dark Blade covers her right and front, so move left. Stay close for New Moon and far for Full Moon to avoid the paired moon damage. This is an in-fight left/right call, not a north/south diagram.",
+            "detail": "Bright Blade covers her left side, so move to her right; Dark Blade covers her right side, so move left. Each swing is 210 degrees wide, more than half the arena, so stand well to her side and not near her front or back. Stay close for New Moon and far for Full Moon to avoid the paired moon damage. This is an in-fight left/right call, not a north/south diagram.",
             "cues": ["cleave", "donut"],
             "castActionIds": [11226, 11227],
             "castBar": {
@@ -146,6 +310,51 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "game-data"]
+            },
+            "glance": {
+              "see": "She turns white or black, then casts a blade.",
+              "do": "Bright: her right. Dark: her left.",
+              "say": "White means stay far from her, black means stand close. Think of it from where she looks, not from where you look.",
+              "cases": [
+                {
+                  "casts": [11227],
+                  "see": "She casts Bright Blade.",
+                  "do": "Go to her right side.",
+                  "say": "It covers her left and a bit more. If she is white, stay more than 10 yalms away. If she is black, stand right next to her."
+                },
+                {
+                  "casts": [11226],
+                  "see": "She casts Dark Blade.",
+                  "do": "Go to her left side.",
+                  "say": "It covers her right and a bit more. If she is white, stay more than 10 yalms away. If she is black, stand right next to her."
+                }
+              ]
+            }
+          },
+          {
+            "id": "lunacy-stack-last-fan",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Lunacy",
+            "command": "Stack on the last fan, then go to the middle together.",
+            "see": "A stack marker appears while fans land around the arena",
+            "detail": "Lunacy hits four times, and once more each time she uses it. The fans burst in the order they landed, the middle one first. Share the first hit at the last fan and move in together when the middle is clear.",
+            "cues": ["stack", "sequence"],
+            "castActionIds": [11228],
+            "castBar": {
+              "abilityName": "Lunacy",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A stack marker, and fans land in a circle.",
+              "do": "Everyone to the last fan.",
+              "say": "It hits four times or more, so stay together. When the middle fan has burst, move there as a group. The outer ones go off one by one."
             }
           },
           {
@@ -162,6 +371,23 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees"]
+            },
+            "castActionIds": [11195, 11954],
+            "glance": {
+              "see": "She casts Torment unto Death on the tank.",
+              "do": "Stay out from in front of her.",
+              "say": "It hits everyone in front of her, and the tank takes far more damage afterwards.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Turn her away, then swap.",
+                  "say": "Brace for it and keep everyone else out of the front. It leaves you far weaker, so the other tank takes over right after."
+                },
+                "healer": {
+                  "do": "Get ready to heal the tank.",
+                  "say": "Heavy hit on the tank, then the other one takes over. Stay out from in front of her."
+                }
+              }
             }
           }
         ]
@@ -179,9 +405,10 @@
       {
         "id": "cgwiki",
         "title": "The Minstrel's Ballad: Tsukuyomi's Pain",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad%3A_Tsukuyomi%27s_Pain",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad:_Tsukuyomi%27s_Pain?oldid=1536666",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1536666"
       },
       {
         "id": "clees",
@@ -189,7 +416,39 @@
         "url": "https://clees.me/guides/tsukuyomi-ex/",
         "kind": "article",
         "author": "CleeS",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Minstrel's Ballad: Tsukuyomi's Pain",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Extreme/Ex4Tsukuyomi/Ex4Tsukuyomi.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Minstrel's Ballad: Tsukuyomi's Pain",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/tsukuyomi-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "hungrychad",
+        "title": "hungrychad.com: The Minstrel's Ballad: Tsukuyomi's Pain",
+        "url": "https://www.hungrychad.com/2020/01/final-fantasy-xiv-tsukuyomi-extreme.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "eorzeantavern",
+        "title": "eorzeantavern.com: The Minstrel's Ballad: Tsukuyomi's Pain",
+        "url": "https://eorzeantavern.com/tsukuyomis-pain/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

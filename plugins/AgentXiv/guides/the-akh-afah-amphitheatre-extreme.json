@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -60,6 +61,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "akhmorning", "ffxivinfo"]
+            },
+            "glance": {
+              "see": "Shiva takes a sword, a staff or a bow in her hand.",
+              "do": "Look at her weapon.",
+              "say": "Sword: stand together and share the first hit. Staff: spread out at once. Bow: get behind her.",
+              "roles": {
+                "tank": {
+                  "do": "Swap when the weapon changes.",
+                  "say": "Her sword hits make the staff hurt you more, and the staff does the same for the sword. One tank takes her with the sword, one with the staff."
+                }
+              }
             }
           },
           {
@@ -71,7 +83,7 @@
             "see": "Sword stance opens with Icebrand, then Shiva casts Glacier Bash",
             "detail": "Icebrand is a shared frontal hit: the active tank turns Shiva to the party only long enough to split it, then faces her away. The tank baits Glacier Bash away and runs through her during its cast to avoid the stun.",
             "cues": ["stack", "cleave"],
-            "castActionIds": [2454, 2465],
+            "castActionIds": [3041, 3049],
             "castBar": {
               "abilityName": "Glacier Bash",
               "sourceIds": ["cgwiki", "akhmorning", "game-data"]
@@ -84,6 +96,43 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "akhmorning", "ffxivinfo", "game-data"]
+            },
+            "glance": {
+              "see": "Shiva holds the sword and starts Glacier Bash.",
+              "do": "Get behind Shiva.",
+              "say": "It hits hard and stuns everyone in front of her. Icebrand, the first hit with the sword, has no cast bar and needs the group together in front of her.",
+              "roles": {
+                "tank": {
+                  "do": "Run through her to her back.",
+                  "say": "Glacier Bash hits hard and stuns in front of her. Before it, turn her to the group so that everyone shares Icebrand, then turn her away again."
+                }
+              }
+            }
+          },
+          {
+            "id": "shiva-sword-whiteout",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sword: Whiteout",
+            "command": "Stand right next to Shiva.",
+            "see": "Shiva holds the sword and casts Whiteout",
+            "detail": "It hits everywhere except right next to her, and nothing on the floor shows it. Stay near the middle afterwards: Heavenly Strike follows without a cast bar and pushes everyone back.",
+            "cues": ["donut", "knockback"],
+            "castActionIds": [3052],
+            "castBar": {
+              "abilityName": "Whiteout",
+              "sourceIds": ["cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cactbot", "cgwiki", "akhmorning"]
+            },
+            "glance": {
+              "see": "Shiva holds the sword and casts Whiteout.",
+              "do": "Get right next to Shiva.",
+              "say": "It hits everywhere but close to her, and the floor doesn't show it. Soon after, a hit without a cast bar pushes everyone back."
             }
           },
           {
@@ -105,6 +154,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "akhmorning", "ffxivinfo", "game-data"]
+            },
+            "glance": {
+              "see": "She has the staff, and ice marks hang over players.",
+              "do": "Spread out.",
+              "say": "Each marked player gets a circle of ice. Don't let yours touch anyone. Later in the fight more ice falls from above at the same time."
             }
           },
           {
@@ -125,6 +179,27 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "akhmorning", "ffxivinfo"]
+            },
+            "castActionIds": [2466],
+            "glance": {
+              "deadly": true,
+              "see": "Four Ice Soldiers appear.",
+              "do": "Kill all four soldiers.",
+              "say": "You have about 60 seconds. If one is alive when Diamond Dust comes, everyone dies. She holds the sword, so share Icebrand too.",
+              "roles": {
+                "tank": {
+                  "do": "One gathers the soldiers, one has Shiva.",
+                  "say": "You have about 60 seconds. If one is alive when Diamond Dust comes, everyone dies. Shiva still opens with Icebrand, so turn her to the group."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [2466],
+                  "see": "Diamond Dust is being cast.",
+                  "do": "Heal up.",
+                  "say": "With the soldiers dead, you live through this one. If she casts it again near the end of the fight, time is up and everyone dies."
+                }
+              ]
             }
           },
           {
@@ -134,17 +209,29 @@
             "mechanicName": "Bow: Glass Dance → Avalanche",
             "command": "Get behind Shiva; marked player baits Avalanche.",
             "see": "Shiva draws a bow, then a player receives a blue arrow",
-            "detail": "Glass Dance covers all but directly behind Shiva. For Avalanche, keep everyone clear of the marked player; they stand directly behind Shiva so the knockback goes away from an arena wall. A wall freezes the player in an Ice Boulder.",
+            "detail": "Glass Dance covers all but directly behind Shiva. For Avalanche, keep everyone out of the marked player's line; they stand directly behind Shiva. It throws them most of the way across the floor, so Shiva has to stand close to the edge, with her back to the middle. A player who hits the edge freezes in an Ice Boulder.",
             "cues": ["knockback", "lane"],
             "castActionIds": [3039, 3040],
             "roleNotes": {
-              "tank": "Keep Shiva positioned so the marked player can be knocked away from a wall."
+              "tank": "After Glass Dance, take Shiva close to the edge and face her outward, so that the marked player flies across the middle."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "akhmorning", "ffxivinfo"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Shiva takes out the bow.",
+              "do": "Get behind Shiva.",
+              "say": "Her ice hits all but that spot. Soon one player gets a mark: that one stays behind her, the rest leave the line. Break the ice if someone freezes.",
+              "roles": {
+                "tank": {
+                  "do": "Get behind her, then move her.",
+                  "say": "After the ice, take her close to the edge and face her outward. The marked player is thrown far, and whoever hits the edge is frozen."
+                }
+              }
             }
           },
           {
@@ -156,12 +243,17 @@
             "see": "The floor freezes and you gain Thin Ice",
             "detail": "Any movement makes you slide uncontrollably. Finish required movement before the floor freezes, then stay still while continuing to attack; sliding into the frozen arena edge traps you in an Ice Boulder that allies must destroy.",
             "cues": ["push"],
-            "castActionIds": [2457],
+            "castActionIds": [3043],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "akhmorning", "ffxivinfo", "game-data"]
+            },
+            "glance": {
+              "see": "The floor turns to ice.",
+              "do": "Stop moving now.",
+              "say": "One step and you slide, and the edge freezes you in a block of ice. The others then have to break you out. You can still attack while you stand still."
             }
           },
           {
@@ -169,16 +261,21 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Icicle Impact",
-            "command": "Read the first circles, then move to the opposite set.",
+            "command": "Find the free spot. It depends on the pattern.",
             "see": "Icicle circles land in cardinal or intercardinal positions",
-            "detail": "For the two-wave pattern before Sword or Staff, the second wave covers the opposite cardinal/intercardinal set and the center. Before Bow, nine circles resolve in order: wait beside the first outer circle, then move into the center after its impact. Use assigned safe spots whenever Hailstorm follows.",
+            "detail": "Before the soldiers, circles cover the middle and all but one spot at the edge: find that spot. After them, before Sword or Staff, the first four circles leave the middle free, and the second wave covers the middle and the other four spots, so move to where a first circle fell. Before Bow, nine circles fall in order, the middle first: wait at the edge where the last one will fall, and run into the middle as soon as the ice there has fallen. Each hit adds a vulnerability.",
             "cues": ["sequence"],
-            "castActionIds": [2462],
+            "castActionIds": [3051],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["ffxivinfo", "akhmorning", "cgwiki"]
+            },
+            "glance": {
+              "see": "Big circles appear on the floor.",
+              "do": "Find the spot without a circle.",
+              "say": "Early on, one spot at the edge stays free. Four at once: middle, then where one fell. One by one: wait by the last, and go in once the middle has fallen."
             }
           }
         ]
@@ -188,10 +285,10 @@
       {
         "id": "cgwiki",
         "title": "The Akh Afah Amphitheatre (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Akh_Afah_Amphitheatre_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Akh_Afah_Amphitheatre_%28Extreme%29?oldid=1522334",
         "kind": "wiki",
-        "revision": "oldid 1439229",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1522334",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "akhmorning",
@@ -199,7 +296,7 @@
         "url": "https://www.akhmorning.com/raids/shiva-unreal/",
         "kind": "article",
         "author": "AkhMorning",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
@@ -207,7 +304,7 @@
         "url": "https://www.ffxivinfo.com/trials/shiva-extreme",
         "kind": "article",
         "author": "FFXIV Info",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -216,6 +313,38 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Akh Afah Amphitheatre (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/RealmReborn/Extreme/Ex6Shiva/Ex6Shiva.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Akh Afah Amphitheatre (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/trial/shiva-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cloud7050-github",
+        "title": "cloud7050.github.io: The Akh Afah Amphitheatre (Extreme)",
+        "url": "https://cloud7050.github.io/ff-mine/shiva",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "docs-google",
+        "title": "docs.google.com: The Akh Afah Amphitheatre (Extreme)",
+        "url": "https://docs.google.com/document/d/1YocVjlu-CJ4mqHuJBgJOXWW4QkdMEFfQgHAfgH8O7gE",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

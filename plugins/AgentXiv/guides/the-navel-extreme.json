@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -73,11 +74,11 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Granite Gaol → Upheaval",
-            "command": "Break the DPS Gaol; let Upheaval free the healer.",
+            "command": "Break the DPS Gaol, then ride Upheaval to the healer's.",
             "see": "A DPS and healer are marked for linked Granite Gaols",
-            "detail": "Put the DPS Gaol under Titan and the healer's at the far edge, separated so the tether does not strengthen them. Kill the DPS Gaol, then use Upheaval's knockback toward the healer Gaol; do not free that healer into the following Landslide.",
+            "detail": "Put the DPS Gaol under Titan and the healer's at the far edge, separated so the tether does not strengthen them. Kill the DPS Gaol, then stand close behind Titan for Upheaval: from farther away its push throws you off. Use it to reach the healer Gaol, and do not free that healer into the following Landslide.",
             "cues": ["adds", "knockback"],
-            "castActionIds": [645, 1652, 1466],
+            "castActionIds": [645, 1652, 1466, 1477],
             "castBar": {
               "abilityName": "Upheaval",
               "sourceIds": ["bossmod", "game-data"]
@@ -87,6 +88,106 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "lodestone-guide", "bossmod", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two players get locked in rocks, then Titan casts Upheaval.",
+              "do": "Break the rock at Titan, stay close.",
+              "say": "Marked? DPS to Titan, healer far away. Upheaval throws everyone back, and from far away you fly off the platform, so stand right behind Titan.",
+              "roles": {
+                "healer": {
+                  "do": "Marked? Run to the far edge.",
+                  "say": "Close to the other rock, both get tougher. Not marked? Stand right behind Titan, or Upheaval throws you off the platform."
+                },
+                "tank": {
+                  "do": "Stand behind Titan for Upheaval too.",
+                  "say": "You get thrown back as well. Keep Titan near the edge, so the whole platform is behind you, or use Arm’s Length."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [645, 1652],
+                  "see": "Two of you are marked, usually a healer and a DPS.",
+                  "do": "Marked? DPS to Titan, healer far away.",
+                  "say": "Both get locked in rocks. Too close together, and the rocks get tougher. Break the one at Titan first, then the far one before its cast ends.",
+                  "roles": {
+                    "healer": {
+                      "do": "Marked? Run to the far edge.",
+                      "say": "Get away from the marked DPS, or both rocks get tougher. The others break you out after Upheaval."
+                    }
+                  }
+                },
+                {
+                  "casts": [1477],
+                  "see": "Two players are locked in rocks.",
+                  "do": "Break the rock at Titan, then the other.",
+                  "say": "When a rock’s cast ends, the player in it dies. Stay close behind Titan until Upheaval has thrown you back, and dodge the Landslide right after."
+                },
+                {
+                  "casts": [1466],
+                  "see": "Titan casts Upheaval.",
+                  "do": "Stand close behind Titan.",
+                  "say": "It throws everyone back, and from far away you fly off the platform. Let it carry you towards the healer’s rock. A Landslide comes right after.",
+                  "roles": {
+                    "tank": {
+                      "do": "Step behind Titan too.",
+                      "say": "You get thrown back as well, and there is no floor behind you at the edge. Arm’s Length works too."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "geocrush-inside-the-red-ring",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Geocrush",
+            "command": "Go to the edge, just inside the marked ring.",
+            "see": "Titan jumps away and the outer ring of the floor is marked",
+            "detail": "The landing hurts most in the middle, and the marked outer ring falls away after the first two jumps. Later jumps take no more floor, but the edge is still the place to be. Late in the fight bombs go off just before he lands: stay in the gap until they have, then run to the edge.",
+            "cues": ["proximity"],
+            "castActionIds": [1472],
+            "castBar": {
+              "abilityName": "Geocrush",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "ffxivinfo"]
+            },
+            "glance": {
+              "see": "Titan jumps away.",
+              "do": "Go to the edge, but not on the ring.",
+              "say": "It hurts most in the middle, and the marked outer ring falls away with you on it. Bombs about to go off? Stay in the gap until they have, then run."
+            }
+          },
+          {
+            "id": "weight-of-the-land-stay-together",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Weight of the Land",
+            "command": "Stay together, then all step out of the circles.",
+            "see": "Titan casts Weight of the Land and circles appear under players",
+            "detail": "The circles land under random players, so a party that stands together keeps most of the floor free. After the Heart it can come twice in a row: the second set lands where you stepped to, so keep moving.",
+            "cues": ["sequence"],
+            "castActionIds": [1469, 1470],
+            "castBar": {
+              "abilityName": "Weight of the Land",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "ffxivinfo"]
+            },
+            "glance": {
+              "see": "Titan casts Weight of the Land.",
+              "do": "Stay together, then step out.",
+              "say": "Circles land under some of you. After the Heart there can be a second set right behind the first, so don’t stop after one step."
             }
           },
           {
@@ -103,6 +204,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Titan is gone and his Heart appears.",
+              "do": "Kill the Heart.",
+              "say": "It has to be dead by the third Weight of the Land, or Earthen Fury kills everyone. Free people from rocks, then go straight back to it."
             }
           },
           {
@@ -110,9 +217,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Bomb Boulders + Landslide",
-            "command": "Dodge Landslide, then enter the first blast's space.",
+            "command": "Stand in the gap between the bombs, out of the Landslide line.",
             "see": "Bomb Boulders land in sequence as Titan begins Landslide",
-            "detail": "Bombs explode in their landing order. Start near a late bomb, leave the Landslide line, and move into space cleared by the early explosion for the remaining detonations. Do not commit to a fixed clock position: the visible order is the cue.",
+            "detail": "Most sets explode in their landing order. Start near a late bomb, leave the Landslide line, and move into space cleared by the early explosion for the remaining detonations. Before the Heart, the first set and every second one after it land on one side and go off all at once, so stand on the free side for those. Landslide can come before the bombs, between them or right after them, and it throws you off the platform. Do not commit to a fixed clock position: the visible order is the cue.",
             "cues": ["sequence", "lane"],
             "castActionIds": [1467, 1468, 1471],
             "castBar": {
@@ -124,6 +231,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "eorzean-tavern", "bossmod", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Lines appear on the floor, often with bombs around.",
+              "do": "Get out of the line.",
+              "say": "It throws you off the platform, so it matters more than any bomb. With bombs around, stand in a gap between them that no line crosses.",
+              "cases": [
+                {
+                  "casts": [1467, 1468],
+                  "see": "Lines shoot out from Titan.",
+                  "do": "Get out of the line.",
+                  "say": "It throws you off the platform, so it matters more than any bomb. There are more lines at once later in the fight."
+                },
+                {
+                  "casts": [1471],
+                  "see": "The bombs are about to go off.",
+                  "do": "Stand in the gap, but out of any line.",
+                  "say": "Landslide can throw you off now. First to land, first to go, so wait by a late one. All on one side: go to the other. No gap: stand where you killed one."
+                }
+              ]
             }
           },
           {
@@ -145,6 +272,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod", "game-data"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "No cast bar. It comes between the other attacks.",
+              "do": "Stay out from in front of Titan.",
+              "say": "He hits the tank hard, and everyone else who stands in front.",
+              "roles": {
+                "tank": {
+                  "do": "Face him away, swap at 2 to 3 stacks.",
+                  "say": "Every hit makes the next one hurt more. Brace for each one, then let the other tank take over until your stacks are gone."
+                },
+                "healer": {
+                  "do": "Heal the tank up, stay behind Titan.",
+                  "say": "These hits have no cast bar, and each one makes the next one hurt more. The tanks swap after two or three."
+                }
+              }
             }
           },
           {
@@ -152,7 +295,7 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Granite Gaolers",
-            "command": "Off-tank the Gaolers aside; kill them before puddles trap you.",
+            "command": "Off-tank the Gaolers aside; they leave puddles when they die.",
             "see": "Two Granite Gaolers appear after Titan's Heart breaks",
             "detail": "Pick both adds up away from the party while the group burns them. Their deaths leave persistent ground hazards, so keep their placement clear of the boss group's movement space and continue prioritizing incoming Landslides and bombs.",
             "cues": ["adds", "poison"],
@@ -164,6 +307,64 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["ffxivinfo", "lodestone-guide", "bossmod"]
+            },
+            "glance": {
+              "see": "Two small Titans appear after the Heart is dead.",
+              "do": "Kill both, away from the party.",
+              "say": "They leave puddles where they die. Landslides and bombs keep coming, and the two cast Landslide as well.",
+              "roles": {
+                "tank": {
+                  "do": "Off-tank: pull both to the side.",
+                  "say": "They leave puddles where they die, so keep them away from where the party stands. They come back later in the fight."
+                }
+              }
+            }
+          },
+          {
+            "id": "all-bombs-break-one",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Bombs everywhere",
+            "command": "All kill the same bomb and stand in its place.",
+            "see": "Bombs drop all over the floor at the same time, with no gap",
+            "detail": "They all go off together and cover the whole platform, so the gap has to be made. Tumult and Weight of the Land come while you work on it, and Titan jumps for Geocrush as the bombs go off.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "ffxivinfo"]
+            },
+            "glance": {
+              "see": "Bombs drop everywhere at once, with no gap.",
+              "do": "All kill the same bomb.",
+              "say": "The rest go off together. Stand where the dead one was, and keep dodging the circles while you hit it."
+            }
+          },
+          {
+            "id": "upheaval-enrage",
+            "type": "mechanic",
+            "placement": "reference",
+            "mechanicName": "Upheaval (after 10 minutes)",
+            "command": "Kill Titan now. Use knockback immunity.",
+            "see": "Titan casts a much longer Upheaval, over and over",
+            "detail": "About ten minutes in, Titan only repeats a ten second Upheaval. It pushes farther than the platform is wide, so standing close no longer helps.",
+            "cues": ["knockback"],
+            "castActionIds": [1474],
+            "castBar": {
+              "abilityName": "Upheaval",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Titan casts a very long Upheaval, again and again.",
+              "do": "Use Arm’s Length or Surecast.",
+              "say": "Ten minutes are over. This push is longer than the platform, so standing close doesn’t help any more. Kill him now."
             }
           }
         ]
@@ -182,10 +383,10 @@
       {
         "id": "cgwiki",
         "title": "The Navel (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Navel_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Navel_%28Extreme%29?oldid=1586619",
         "kind": "wiki",
-        "revision": "retrieved-2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1586619",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
@@ -193,7 +394,7 @@
         "url": "https://www.ffxivinfo.com/trials/titan-extreme",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -208,16 +409,16 @@
         "url": "https://na.finalfantasyxiv.com/lodestone/character/41205131/blog/5298901/",
         "kind": "community",
         "author": "Peregrine Waster",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Navel (Extreme)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Extreme/Ex3Titan",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Extreme/Ex3Titan/Ex3Titan.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -226,6 +427,15 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Navel (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/trial/titan-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

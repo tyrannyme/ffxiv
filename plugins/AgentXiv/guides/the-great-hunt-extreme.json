@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -47,16 +48,68 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Rathalos's wind-ups",
-            "command": "Watch his facing; hold the left flank when close.",
+            "command": "Watch his facing; go to his side or out of reach.",
             "see": "Rathalos turns toward a player, raises his tail, or rears up",
-            "detail": "Rathalos ignores enmity and picks targets independently. Sidestep any charge path; leave the rear for his two counterclockwise tail sweeps; move to a flank or behind for the frontal bite, Mangle, and Sweeping Flames. Staying at the left flank minimizes the grounded tail-sweep risk.",
+            "detail": "Rathalos ignores enmity and picks targets on his own. Sidestep any charge path. When he bites in front, his tail hits behind him and most of his left side, so go to his right or back off. The tail sweep starts on his right, then he turns around and does it again, so back off at least 12 yalms. In the air, stay out of his front.",
             "cues": ["cleave", "lane"],
-            "castActionIds": [10323, 10326, 10339],
+            "castActionIds": [10323, 10326, 10337, 10339],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["official-blog", "cgwiki", "hungrychad", "bossmod"]
+            },
+            "glance": {
+              "see": "He turns to someone, lifts his tail or rears up.",
+              "do": "Get out of his way, or well back.",
+              "say": "He doesn’t care who the tank is and can turn on anyone. When he faces you, step to the side. When his tail goes up, 12 yalms away is safe.",
+              "cases": [
+                {
+                  "casts": [10323],
+                  "see": "He lifts his tail and opens his mouth.",
+                  "do": "Go to his right, or back off.",
+                  "say": "He bites in front, and the tail hits behind him and on his left. From 12 yalms away nothing reaches you."
+                },
+                {
+                  "casts": [10326, 10337],
+                  "see": "He faces someone and gets ready to charge.",
+                  "do": "Step out of his path.",
+                  "say": "He runs all the way to that player and takes everyone on the way with him. You have about two seconds."
+                },
+                {
+                  "casts": [10339],
+                  "see": "In the air, he draws back for a swipe.",
+                  "do": "Get out from in front of him.",
+                  "say": "It comes in about a second. His sides and his back are safe, and so is far away."
+                }
+              ]
+            }
+          },
+          {
+            "id": "flaming-recoil-get-behind",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Flaming Recoil",
+            "command": "Get behind him.",
+            "see": "Rathalos turns to a player, lowers his body and holds still",
+            "detail": "He jumps backward and blasts fire at the ground in front of him. It can kill in one hit, and nothing on the floor shows it. You have about two seconds.",
+            "cues": ["cleave"],
+            "castActionIds": [10329, 10331],
+            "castBar": {
+              "abilityName": "Flaming Recoil",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cactbot", "bossmod", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He turns to someone, crouches and holds still.",
+              "do": "Get behind him.",
+              "say": "He jumps back and blasts fire where he was looking. It can kill you in one hit, and you have two seconds."
             }
           },
           {
@@ -72,6 +125,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Someone dies.",
+              "do": "Dead? Return, don’t wait for a raise.",
+              "say": "The third death in the group ends the fight for everyone. If you return, you are back at once with full health and no Weakness."
             }
           },
           {
@@ -91,6 +150,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A big beast charges in, and Rathalos goes down.",
+              "do": "One rides, the rest kill Garula.",
+              "say": "Then hide behind its body, so that it lies between you and Rathalos. If it isn’t dead in time, or you stand in the open, his fire kills you.",
+              "roles": {
+                "tank": {
+                  "do": "Grab Garula and turn it away.",
+                  "say": "It hits very hard in front and can also hit the one riding Rathalos. When it’s dead, hide behind its body from his fire."
+                },
+                "healer": {
+                  "do": "Keep the rider and the tank alive.",
+                  "say": "The rider loses health the whole time, and if they fall the fight is lost. When Garula is dead, hide behind its body."
+                }
+              }
             }
           },
           {
@@ -100,13 +175,24 @@
             "mechanicName": "Scalebound",
             "command": "Use Mega Potions before low HP becomes lethal.",
             "see": "The arena burns and Rathalos takes flight",
-            "detail": "In the flying phase, ordinary healing received becomes zero; each player has only ten Mega Potions. Shields still work, and healers can Esuna Burns or poison, but cannot restore party HP through Scalebound.",
+            "detail": "In the flying phase, ordinary healing received becomes zero; each player has only ten Mega Potions. Healers can still remove Burns or poison, but cannot restore party HP through Scalebound.",
             "cues": ["poison"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["official-blog", "cgwiki", "hungrychad"]
+            },
+            "glance": {
+              "see": "The arena burns and Rathalos flies.",
+              "do": "Drink Mega Potions. Nothing else heals.",
+              "say": "You have ten for the whole fight. Drink while you can still survive the next hit.",
+              "roles": {
+                "healer": {
+                  "do": "Clear Burns and poison, and attack.",
+                  "say": "Your heals do nothing from here on. You can still remove Burns and poison. Everyone drinks their own Mega Potions."
+                }
+              }
             }
           },
           {
@@ -114,15 +200,20 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Down Counter",
-            "command": "Use GCD attacks; burst the tail when Rathalos falls.",
+            "command": "Use weaponskills and spells; burst the tail when he falls.",
             "see": "The flying-phase Down Counter fills and Rathalos is knocked down",
-            "detail": "Only global-cooldown attacks fill the gauge. Rathalos is durable in the air but vulnerable while down; breaking the exposed tail removes about 30% of his maximum HP and ends that down window immediately.",
+            "detail": "Only weaponskills and spells fill the gauge, abilities don’t. Rathalos is durable in the air but vulnerable while down; breaking the exposed tail removes about 30% of his maximum HP and ends that down window immediately.",
             "cues": ["sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "His gauge is full and he falls to the ground.",
+              "do": "Hit the tail with all you have.",
+              "say": "He takes little damage in the air, so save your big attacks for now. Breaking the tail takes off almost a third of his health."
             }
           },
           {
@@ -144,6 +235,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "hungrychad", "eorzean-tavern", "bossmod", "game-data"]
+            },
+            "glance": {
+              "see": "A stack marker on someone, and he is in the air.",
+              "do": "Share it, then step out of the fire.",
+              "say": "Three fireballs come one after another, and each leaves burning ground. Move on a little together after every hit.",
+              "roles": {
+                "tank": {
+                  "do": "Share it, or take it alone.",
+                  "say": "If it’s on you, you can take all three alone with your cooldowns and a Mega Potion. Step out of the fire after each one."
+                }
+              }
             }
           }
         ]
@@ -157,15 +259,15 @@
         "kind": "official",
         "author": "FINAL FANTASY XIV Community Team",
         "revision": "Patch 4.36",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "The Great Hunt (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Great_Hunt_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Great_Hunt_%28Extreme%29?oldid=1579406",
         "kind": "wiki",
-        "revision": "retrieved-2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1579406",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hungrychad",
@@ -173,7 +275,7 @@
         "url": "https://www.hungrychad.com/2020/01/final-fantasy-xiv-rathalos-extreme-guide.html",
         "kind": "article",
         "author": "Chad",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -185,11 +287,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: The Great Hunt (Extreme)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Stormblood/Extreme/Ex5Rathalos.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Extreme/Ex5Rathalos.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -198,6 +300,36 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Great Hunt (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/rathalos-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "mein-mmo",
+        "title": "mein-mmo.de: The Great Hunt (Extreme)",
+        "url": "https://mein-mmo.de/en/rathalos-ex-guide-to-the-new-high-difficulty-in-final-fantasy-xiv,258264",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "dtgre",
+        "title": "dtgre.com: The Great Hunt (Extreme)",
+        "url": "https://www.dtgre.com/2018/08/defeat-rathalos-extreme-and-features-of.html",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "forum-square-enix",
+        "title": "forum.square-enix.com: The Great Hunt (Extreme)",
+        "url": "https://forum.square-enix.com/ffxiv/threads/372433-Rathalos-EX?p=4745427",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

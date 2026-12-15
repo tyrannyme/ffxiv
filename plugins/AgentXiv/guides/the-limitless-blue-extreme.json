@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,13 +50,19 @@
             "mechanicName": "Cetacean Rage",
             "command": "Use the Field Generator as Bismarck dives.",
             "see": "Bismarck dips beneath the island before the ram",
-            "detail": "Assign a player before the pull. Activating the generator just before Cetacean Rage protects Island Integrity; the generator is only available for the first ram, and losing the island wipes the party.",
+            "detail": "Assign a player before the pull. Activating the generator just before Cetacean Rage protects Island Integrity; the generator is only there in the first phase, and losing the island wipes the party.",
             "cues": ["raidwide"],
+            "castActionIds": [4010, 4918],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "blue-mage-guild"]
+            },
+            "glance": {
+              "see": "Bismarck sinks below the island.",
+              "do": "Use the Field Generator if it's there.",
+              "say": "In the first phase one player turns it on as he sinks. After that it's gone, so heal up for the hit. If the island breaks, everybody dies."
             }
           },
           {
@@ -72,6 +79,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "blue-mage-guild", "aspects-of-love"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The two Dragonkiller cannons can be used.",
+              "do": "Fire both, then jump on his back.",
+              "say": "You have ten seconds to fire. Break the shell. If he shakes before that, run off or you fall. Over 3 Turbulence can kill you, so don't go up with any left."
             }
           },
           {
@@ -83,6 +96,7 @@
             "see": "The blue and green Sanuwas appear and give color debuffs",
             "detail": "Tanks keep the pair apart and face their cleaves away. Dead Water/Wind reflects damage when you attack the same-color Sanuwa; tanks may need to swap if their debuff is wrong. Defeat both before Bismarck returns to wipe the party.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [4032, 4034],
             "roleNotes": {
               "tank": "Take one Sanuwa each; separate them and swap if your color is wrong."
             },
@@ -91,6 +105,39 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "blue-mage-guild", "aspects-of-love"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A blue and a green Sanuwa appear.",
+              "do": "Hit the one that isn't your color.",
+              "say": "The one in your color throws your damage back at you. Both have to die before Bismarck returns, or everybody dies.",
+              "roles": {
+                "tank": {
+                  "do": "Take one each and pull them apart.",
+                  "say": "Close together they take much less damage. Face them away from the group, and swap if you got the color of yours."
+                }
+              }
+            }
+          },
+          {
+            "id": "vundu-adds-island",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Nat'maii Vundu",
+            "command": "Kill Nat'maii first, before you board Bismarck.",
+            "see": "Nat'maii Vundu and two smaller Vundu land on the island",
+            "detail": "While they live they keep damaging the island, and Nat'maii hits harder the longer he lives. The island breaking wipes the party. Have them dead when the Dragonkillers are ready.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "Three Vundu land on the island.",
+              "do": "Kill Nat'maii, the big one, first.",
+              "say": "While they live they break down the island, and without the island everybody dies. Get them down before you jump on Bismarck."
             }
           },
           {
@@ -100,8 +147,9 @@
             "mechanicName": "Showers: Sharp Gust → Rain Storm",
             "command": "Move center for the knockback; return there for the donut.",
             "see": "Dark-yellow clouds and Showers weather",
-            "detail": "Avoid the blue ground AoEs first. Sharp Gust knocks outward from the island's center; Rain Storm follows as a center donut, so immediately return to the center. Keep Vapor Bubbles from surviving this sequence.",
+            "detail": "Avoid the blue ground AoEs first. Sharp Gust pushes everybody about 12 yalms in one direction, and from the middle you stay on the island. Rain Storm follows as a center donut, so immediately return to the center. Keep Vapor Bubbles from surviving this sequence.",
             "cues": ["knockback", "donut"],
+            "castActionIds": [4015, 4705, 4012, 4069],
             "castBar": {
               "abilityName": "Sharp Gust",
               "followupAbilityNames": ["Rain Storm"],
@@ -112,6 +160,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "blue-mage-guild", "aspects-of-love"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The clouds turn dark yellow.",
+              "do": "Go to the middle of the island.",
+              "say": "Sharp Gust pushes you 12 yalms, and only the middle has enough floor on every side. Then run straight back, because only the middle is safe again.",
+              "cases": [
+                {
+                  "casts": [4015, 4705],
+                  "see": "Bismarck casts Sharp Gust.",
+                  "do": "Stand in the middle of the island.",
+                  "say": "It pushes you 12 yalms, and from the side you fall off. Arm's Length or Surecast holds you. Run back to the middle right after."
+                },
+                {
+                  "casts": [4012, 4069],
+                  "see": "Bismarck casts Rain Storm.",
+                  "do": "Run back to the middle.",
+                  "say": "Everything is hit except a small circle in the middle of the island."
+                }
+              ]
             }
           },
           {
@@ -123,6 +191,7 @@
             "see": "Grey clouds and Rain weather",
             "detail": "Primal Tears heavily damages the center and applies Vulnerability Up. Deep Draught greatly empowers any surviving Vapor Bubbles, so kill them immediately after moving clear.",
             "cues": ["adds", "proximity"],
+            "castActionIds": [4014],
             "castBar": {
               "abilityName": "Primal Tears",
               "followupAbilityNames": ["Deep Draught"],
@@ -133,6 +202,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "aspects-of-love"]
+            },
+            "glance": {
+              "see": "The clouds turn grey and it rains.",
+              "do": "Get out of the middle.",
+              "say": "The middle gets a big hit with no mark on the floor. Then kill all the Vapor Bubbles, because the ones that are left hit much harder."
             }
           },
           {
@@ -144,6 +218,7 @@
             "see": "Purple clouds and Thunderstorms weather",
             "detail": "Lightning Bolt targets several players, so do not overlap. Thunderhead destroys surviving bubbles; if none remain, its heavier strikes hit players instead.",
             "cues": ["spread", "adds"],
+            "castActionIds": [4016, 4071, 4906, 4070],
             "castBar": {
               "abilityName": "Lightning Bolt",
               "followupAbilityNames": ["Thunderhead"],
@@ -154,6 +229,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "aspects-of-love"]
+            },
+            "glance": {
+              "see": "The clouds turn purple.",
+              "do": "Spread out and leave the bubbles alone.",
+              "say": "Lightning hits several of you, so keep your distance. The next, stronger lightning hits the Vapor Bubbles, but if they are dead it hits you.",
+              "cases": [
+                {
+                  "casts": [4906, 4070],
+                  "see": "Bismarck casts Thunderhead.",
+                  "do": "Stay away from the bubbles.",
+                  "say": "The lightning strikes the Vapor Bubbles and hits a circle around them. If no bubble is left, it strikes players."
+                }
+              ]
             }
           }
         ]
@@ -171,10 +259,10 @@
       {
         "id": "consolegameswiki",
         "title": "The Limitless Blue (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Limitless_Blue_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Limitless_Blue_%28Extreme%29?oldid=1490482",
         "kind": "wiki",
         "revision": "oldid 1490482",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "blue-mage-guild",
@@ -182,14 +270,46 @@
         "url": "https://bluemageguild.wordpress.com/2020/06/10/week-of-6-9-2020-blue-log-the-limitless-blue-extreme-mightier-than-the-expanse-reclear/",
         "kind": "community",
         "author": "kvasir369",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "aspects-of-love",
         "title": "Heavensward Extremes — The Limitless Blue",
         "url": "https://aspectsof.love/docs/ffxiv/extremes/heavens/",
         "kind": "community",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Limitless Blue (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Extreme/Ex2Bismarck/Ex2Bismarck.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Limitless Blue (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/trial/bismarck-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "clees",
+        "title": "clees.me: The Limitless Blue (Extreme)",
+        "url": "https://web.archive.org/web/2024/https://clees.me/guides/bismarck-ex/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameranbu",
+        "title": "gameranbu.jp: The Limitless Blue (Extreme)",
+        "url": "https://gameranbu.jp/ff14/9df38d3c2525fa1c37bd",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

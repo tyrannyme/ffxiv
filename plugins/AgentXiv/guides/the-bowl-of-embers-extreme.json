@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -48,14 +49,97 @@
             "placement": "lead",
             "mechanicName": "Infernal Nails",
             "command": "Kill Nails one at a time; finish all before Hellfire.",
-            "see": "Infernal Nails appear and Ifrit becomes unavailable",
-            "detail": "Each Nail death triggers raidwide Infernal Surge and a brief vulnerability increase, so do not AoE several down together. The waves escalate, ending with 13 Nails and a large central Nail; save burst or melee Limit Break for that final check.",
+            "see": "Infernal Nails appear around the arena",
+            "detail": "Each Nail death triggers raidwide Infernal Surge and a brief vulnerability increase, so do not AoE several down together. The waves escalate, ending with 13 Nails, the one in the middle much larger; save burst or melee Limit Break for that final check. Ifrit keeps fighting in between.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [1536],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Burning nails stick in the floor.",
+              "do": "Kill the nails one by one.",
+              "say": "Any nail still standing at Hellfire means everyone dies. Each dying nail hits everyone and makes the next hit hurt more, so never several at once.",
+              "cases": [
+                {
+                  "casts": [1536],
+                  "see": "Ifrit casts Hellfire.",
+                  "do": "Heal up.",
+                  "say": "With every nail gone, you live through the first three. Soon after, fire covers almost the whole floor, so look for the gap. The fourth kills everyone."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ifrit-eruption",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Eruption",
+            "command": "Damage dealers: stay together and dodge as one group.",
+            "see": "The floor bursts into fire circles under a player",
+            "detail": "Circles come up under three damage dealers one after another. If everyone runs their own way, they cover the floor and hit others. While Infernal Nails stand, a single Eruption goes to the second tank, who keeps it away from the damage dealers.",
+            "cues": ["sequence"],
+            "castActionIds": [1676, 1677],
+            "castBar": {
+              "abilityName": "Eruption",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "ffxivinfo"]
+            },
+            "glance": {
+              "see": "Fire circles come up under a player.",
+              "do": "Dodge together, all the same way.",
+              "say": "It comes under three damage dealers one after another. If each runs their own way, it hits everyone. While nails stand, it's under the second tank.",
+              "roles": {
+                "tank": {
+                  "do": "Keep it away from the damage dealers.",
+                  "say": "While nails stand, it comes under the second tank. Stand away from the damage dealers then, but close enough to take Ifrit."
+                }
+              }
+            }
+          },
+          {
+            "id": "ifrit-radiant-plume-gap",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Radiant Plume",
+            "command": "Get into the free spot next to Ifrit.",
+            "see": "After Hellfire, fire circles cover almost the whole floor",
+            "detail": "Two small spots stay free, opposite each other. One is at about one o'clock after the first Hellfire, a little past two after the second and between three and four after the third. The tank takes Ifrit to that one; a healer with Searing Wind uses the other.",
+            "cues": ["sequence"],
+            "castActionIds": [1356, 1359],
+            "castBar": {
+              "abilityName": "Radiant Plume",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Fire circles cover almost the whole floor.",
+              "do": "Get into the gap next to Ifrit.",
+              "say": "Only two small spots stay free, right across from each other. They move clockwise: about one, then past two, then between three and four o'clock.",
+              "roles": {
+                "tank": {
+                  "do": "Take Ifrit to the gap.",
+                  "say": "It's at about one, then past two, then between three and four o'clock. Be there with him before the circles come, and keep him facing the wall."
+                },
+                "healer": {
+                  "do": "Get into the gap next to Ifrit.",
+                  "say": "If Searing Wind is on you, use the other free spot, right across the floor, so that it hits nobody."
+                }
+              }
             }
           },
           {
@@ -76,6 +160,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "The tank's Suppuration count goes up.",
+              "do": "Stay out from in front of Ifrit.",
+              "say": "His fire in front has no cast bar. Each hit leaves you with less health and more damage taken, so only one tank belongs there.",
+              "roles": {
+                "tank": {
+                  "do": "Swap tanks before it gets high.",
+                  "say": "Each stack takes away health and makes hits hurt more. Keep him facing the wall, and let the other tank take him until yours is gone."
+                },
+                "healer": {
+                  "do": "Watch the tank's health.",
+                  "say": "With every stack the tank has less health and takes more damage, until the tanks swap. Stay out from in front of Ifrit."
+                }
+              }
             }
           },
           {
@@ -87,6 +187,7 @@
             "see": "A healer receives the Searing Wind effect",
             "detail": "The periodic blast damages and knocks back nearby allies, not its target. Use a separate safe area through Plumes and Cyclones; the other healer stays with the group.",
             "cues": ["spread", "knockback"],
+            "castActionIds": [1529],
             "roleNotes": {
               "healer": "Trade the isolated position as Ifrit assigns Searing Wind to the other healer."
             },
@@ -95,6 +196,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "job": "healer",
+              "see": "Ifrit casts Inferno Howl on a healer.",
+              "do": "Get away from that healer.",
+              "say": "Fire bursts around that healer three times, six seconds apart. It hurts a lot and throws you back, but not the healer.",
+              "roles": {
+                "healer": {
+                  "do": "If it's you, go far from everyone.",
+                  "say": "Three bursts come from you, six seconds apart. They hurt everyone near you, but not you. The other healer stays with the group."
+                }
+              }
             }
           },
           {
@@ -104,7 +217,7 @@
             "mechanicName": "Infernal Fetters",
             "command": "Stay close to your tether partner.",
             "see": "A DPS and off-tank are linked by Infernal Fetters",
-            "detail": "Distance makes the tether's damage, vulnerability, and damage penalty worse. Coordinate around the off-tank's swap position without crossing Ifrit's frontal cleave.",
+            "detail": "Distance makes the tether's damage over time and the penalty on your own damage worse. Coordinate around the off-tank's swap position without crossing Ifrit's frontal cleave.",
             "cues": ["sequence"],
             "roleNotes": {
               "tank": "The tethered off-tank still needs room to take the planned swap."
@@ -114,6 +227,49 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "A chain of fire links two players.",
+              "do": "Stay close to your partner.",
+              "say": "The farther apart you are, the more it burns and the less damage you deal. It's mostly the second tank and one damage dealer.",
+              "roles": {
+                "tank": {
+                  "do": "Stay close to your partner.",
+                  "say": "Distance makes the chain burn more. You may still have to take Ifrit, so keep your partner out from in front of him."
+                }
+              }
+            }
+          },
+          {
+            "id": "ifrit-crimson-cyclone",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Crimson Cyclone",
+            "command": "Stand beside the left-most Ifrit, then move in.",
+            "see": "Ifrit jumps away and several Ifrits stand at the edge",
+            "detail": "They charge across the arena one after another, in wide lines that the floor doesn't show. The left-most one, seen from the middle, goes first, and the others follow clockwise. Wait next to it, and step into its lane once it has passed. The healer with Searing Wind starts next to the last one instead.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [1532],
+            "castBar": {
+              "abilityName": "Crimson Cyclone",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "ffxivinfo"]
+            },
+            "glance": {
+              "see": "Several Ifrits stand at the edge.",
+              "do": "Stand next to the left-most Ifrit.",
+              "say": "Seen from the middle, the left-most charges first and the others follow clockwise. The floor shows nothing. When it has passed, step into its lane.",
+              "roles": {
+                "healer": {
+                  "do": "Stand next to the left-most Ifrit.",
+                  "say": "It charges first, then you step into its lane. With Searing Wind on you, start next to the last one instead, far from the group."
+                }
+              }
             }
           },
           {
@@ -123,13 +279,19 @@
             "mechanicName": "Final Hellfire",
             "command": "Defeat Ifrit before the final Hellfire finishes.",
             "see": "No Nails appear before Ifrit begins another Hellfire",
-            "detail": "After the third Nail check, the next Hellfire is a hard enrage rather than another add phase.",
+            "detail": "The Hellfire after the third Nail check is still one you live through. No Nails come after that, and the fourth Hellfire is the hard enrage.",
             "cues": ["raidwide"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The third Hellfire is over.",
+              "do": "Kill Ifrit now.",
+              "say": "No more nails come. The next Hellfire kills everyone, so use everything you have."
             }
           }
         ]
@@ -139,10 +301,10 @@
       {
         "id": "cgwiki",
         "title": "The Bowl of Embers (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Bowl_of_Embers_%28Extreme%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Bowl_of_Embers_%28Extreme%29?oldid=1439246",
         "kind": "wiki",
         "revision": "oldid 1439246",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
@@ -150,7 +312,7 @@
         "url": "https://www.ffxivinfo.com/trials/ifrit-extreme",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -162,11 +324,33 @@
       {
         "id": "bossmod",
         "title": "BossMod: The Bowl of Embers (Extreme)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Extreme/Ex4Ifrit",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Extreme/Ex4Ifrit/Ex4Ifrit.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxivguild",
+        "title": "ffxivguild.com: The Bowl of Embers (Extreme)",
+        "url": "https://ffxivguild.com/?p=5266",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "forum-square-enix",
+        "title": "forum.square-enix.com: The Bowl of Embers (Extreme)",
+        "url": "https://forum.square-enix.com/ffxiv/threads/142125",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: The Bowl of Embers (Extreme)",
+        "url": "https://guidestrats.com/ffxiv-the-bowl-of-embers-extreme/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "Wayback copy of 2023"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -60,6 +61,105 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "The tank has three stacks of Viscous Aetheroplasm.",
+              "do": "Stay out from in front of Ultima.",
+              "say": "Five stacks kill whoever has them, and the hit also reaches those right next to the tank. Later a wide laser hits everyone in front, without a cast bar.",
+              "roles": {
+                "tank": {
+                  "do": "Swap tanks at three.",
+                  "say": "A new stack comes about every 20 seconds, later sometimes after only 12, and the fifth kills. At four it's the last moment to swap."
+                }
+              }
+            }
+          },
+          {
+            "id": "garuda-push-into-mistral-song",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Vulcan Burst → Mistral Song",
+            "command": "Get where the push throws you behind Garuda.",
+            "see": "Garuda lands in the middle and turns to one side",
+            "detail": "Just before her wide attack hits, Ultima pushes everyone near it 30 yalms away, without a cast bar. Stand so that you fly to Garuda's back or past her side, or cancel the push. Being hit leaves a vulnerability.",
+            "cues": ["knockback", "cleave"],
+            "castActionIds": [1517],
+            "castBar": {
+              "abilityName": "Mistral Song",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Garuda lands in the middle and casts Mistral Song.",
+              "do": "Get behind Garuda.",
+              "say": "A moment before it hits, Ultima throws everyone nearby to the wall. Stand so that you fly away from Garuda's front, or cancel the push."
+            }
+          },
+          {
+            "id": "eye-of-the-storm-geocrush",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Eye of the Storm → Geocrush",
+            "command": "Wait just inside the wind, then run to the edge.",
+            "see": "Wind covers the outer floor and Titan marks the middle",
+            "detail": "The wind hits first, and Titan lands in the middle about three seconds later. Stay at the inner border of the wind so that the way out is short. The farther you are from Titan, the less it hurts.",
+            "cues": ["donut", "proximity", "sequence"],
+            "castActionIds": [1519, 1520],
+            "castBar": {
+              "abilityName": "Eye of the Storm",
+              "alternateAbilityNames": ["Geocrush"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Wind covers the outer floor, the middle is free.",
+              "do": "Wait at the wind, then run to the edge.",
+              "say": "The wind hits first, then Titan lands in the middle less than three seconds later. The farther out you are by then, the less it hurts.",
+              "cases": [
+                {
+                  "casts": [1520],
+                  "see": "Titan comes down on the middle.",
+                  "do": "To the edge when the wind is gone.",
+                  "say": "Don't run into the wind while it blows. It ends less than three seconds before Titan lands, so wait right next to it."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ifrit-crimson-cyclone-line",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Crimson Cyclone",
+            "command": "Get out of Ifrit's line through the middle.",
+            "see": "Ifrit stands at the edge while fire circles appear",
+            "detail": "He charges across the whole arena, and the floor doesn't show the line. Fire circles go off before and right after, so pick a spot beside his line that is free of them. He comes again about eight seconds later.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [1525],
+            "castBar": {
+              "abilityName": "Crimson Cyclone",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Ifrit stands at the edge, facing the middle.",
+              "do": "Get out of his line.",
+              "say": "He charges right through the middle and the floor doesn't show it. Watch the fire circles too. About eight seconds later he does it again."
             }
           },
           {
@@ -77,6 +177,65 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Ultima casts Aetheric Boom.",
+              "do": "Run into one orb of each pair, together.",
+              "say": "First it throws you back. Then linked orbs fly at each other, and if two meet, everyone dies. Take the shortest link first. One orb is too much for one player.",
+              "roles": {
+                "tank": {
+                  "do": "Run into one orb of each pair, together.",
+                  "say": "If two linked orbs meet, everyone dies. The third time there are four pairs: use the tank limit break during this cast, if all three bars are full."
+                }
+              }
+            }
+          },
+          {
+            "id": "homing-aetheroplasm-orbs",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Homing Aetheroplasm",
+            "command": "Marked: lead the orb away. Others: stay clear of it.",
+            "see": "A mark appears over a player and a green orb follows them",
+            "detail": "The orb follows the marked player and bursts in a circle of about 6 yalms. Nobody else should cross the path between the orb and that player.",
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A mark hangs over a player, and an orb follows.",
+              "do": "If it's you, lead the orb away.",
+              "say": "It bursts and hurts everyone close to it. Without a mark, stay away from the orb, and don't step between it and the marked player."
+            }
+          },
+          {
+            "id": "freefire-airship-crash",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Freefire",
+            "command": "Get far away from the crash markers.",
+            "see": "Markers show where airships will crash",
+            "detail": "The damage falls off with distance. The first time there are two, so stand at the edge between them; the second time there are four around the edge, so go to the middle. The tank who has Ultima stays at the edge and uses the strongest cooldown: in the middle, the uncast Diffractive Laser would hit the whole group. Magitek Bits keep firing lines at the same time.",
+            "cues": ["proximity"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Markers show where airships will crash.",
+              "do": "Get far away from all markers.",
+              "say": "Close to one it hurts a lot. With two markers, go to the edge between them. With four, go to the middle, and watch the lines from the Magitek Bits.",
+              "roles": {
+                "tank": {
+                  "do": "With Ultima on you, stay at the edge.",
+                  "say": "Two markers: between them. Four: stay and use your strongest cooldown. In the middle, his wide laser hits the whole group. The other tank goes in."
+                }
+              }
             }
           },
           {
@@ -97,6 +256,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "xiv-jp-raids", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four pairs of orbs appear, very close together.",
+              "do": "Break all four pairs fast.",
+              "say": "If one pair meets, everyone dies, and here there is almost no time. Go straight to the orbs you agreed on.",
+              "roles": {
+                "tank": {
+                  "do": "Use the tank limit break.",
+                  "say": "Use it while Ultima casts Aetheric Boom, if all three bars are full. Then every pair has to be broken at once."
+                }
+              }
             }
           },
           {
@@ -118,6 +289,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Ultima stands in the middle and casts Ultima.",
+              "do": "Hit it with all you have.",
+              "say": "Ten minutes are over. When this 11 second cast ends, everyone dies, so use any limit break you have left."
             }
           }
         ]
@@ -136,10 +313,10 @@
       {
         "id": "cgwiki",
         "title": "The Minstrel's Ballad: Ultima's Bane",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad:_Ultima%27s_Bane",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad:_Ultima%27s_Bane?oldid=1439380",
         "kind": "wiki",
         "revision": "oldid 1439380",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -155,16 +332,40 @@
         "url": "https://xivjpraids.com/2.0_a_realm_reborn/extreme_trials/ultima/",
         "kind": "community",
         "author": "XIV JP Raids",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Minstrel's Ballad: Ultima's Bane modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Extreme/Ex1Ultima",
+        "title": "BossMod: The Minstrel's Ballad: Ultima's Bane",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Extreme/Ex1Ultima/Ex1Ultima.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Minstrel's Ballad: Ultima's Bane",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/trial/ultima-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: The Minstrel's Ballad: Ultima's Bane",
+        "url": "https://guidestrats.com/ffxiv-minstrels-ballad-ultimas-bane/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "Wayback copy of 2023"
+      },
+      {
+        "id": "bluegartr",
+        "title": "bluegartr.com: The Minstrel's Ballad: Ultima's Bane",
+        "url": "https://www.bluegartr.com/threads/119464-The-Minstrel-s-Ballad-Ultima-Bane-Guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

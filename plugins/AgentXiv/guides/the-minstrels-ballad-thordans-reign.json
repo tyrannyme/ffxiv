@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss",
@@ -48,23 +49,33 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "xiv-jp-raids"]
+            },
+            "glance": {
+              "see": "You stand in front of King Thordan.",
+              "do": "Agree on who goes where.",
+              "say": "Everybody needs a spot to spread to, each tank needs a knight, and three players in turn get a knight jumping on them."
             }
           },
           {
             "id": "unsynced-forced-knights",
             "type": "duty-note",
             "placement": "reference",
-            "when": "Unsynced farm",
+            "when": "Before the pull",
             "severity": "important",
-            "command": "Expect the full adds phase; it cannot be skipped.",
-            "see": "Thordan reaches 0.1% in the opening phase",
-            "detail": "Extra damage does not bypass the transition: Thordan's health locks and the Knights phase still plays. Keep the key add priorities in view even on an unrestricted run.",
+            "command": "Know which knights to kill first.",
+            "see": "Thordan drops to about 70% in the opening phase",
+            "detail": "At about 70% health, or after 80 seconds, Thordan leaves and his knights fight in groups. Hit Zephirin during his long cast, then the knight with the sword, and at the end the small comets before the big meteor.",
             "cues": ["adds"],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki"]
+            },
+            "glance": {
+              "see": "The fight is about to start.",
+              "do": "Be ready for the knights.",
+              "say": "At about 70% Thordan leaves and his knights come, one group after the other. Know which of them to kill first."
             }
           }
         ]
@@ -86,19 +97,97 @@
         },
         "cards": [
           {
+            "id": "dragons-gaze-look-away",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "The Dragon's Gaze",
+            "command": "Look away from Thordan, later from the eye too.",
+            "see": "Thordan casts the Dragon's Gaze",
+            "detail": "Whoever faces him when the cast ends runs around in fear and takes more damage. After the knights, a giant dragon eye outside the arena casts the same thing at the same time, so turn your back to both.",
+            "castActionIds": [5257, 5258],
+            "castBar": {
+              "abilityName": "the Dragon's Gaze",
+              "alternateAbilityNames": ["the Dragon's Glory"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Thordan casts the Dragon's Gaze.",
+              "do": "Turn your back to him.",
+              "say": "If you face him, you run around in fear. After the knights, turn away from the giant eye outside too, because then fear can run you into the ring that kills.",
+              "roles": {
+                "tank": {
+                  "do": "Turn your back to him.",
+                  "say": "When the giant eye is outside, pull Thordan to that side before this. Then everyone can turn away from both at once."
+                }
+              }
+            }
+          },
+          {
+            "id": "dragons-rage-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "The Dragon's Rage",
+            "command": "Stack on the marked player.",
+            "see": "One player gets an orange stack marker",
+            "detail": "The whole party shares it. With the knights Grinnaux and Guerrique a push comes first, so gather in the middle and fly together. With the charging knights, only the players with a tether or a blue marker stay away.",
+            "cues": ["stack"],
+            "castActionIds": [5259],
+            "castBar": {
+              "abilityName": "the Dragon's Rage",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "One player gets an orange stack marker.",
+              "do": "Stack up on that player.",
+              "say": "All of you share it. If a push comes first, wait together in the middle and fly the same way. With a tether or a blue marker, stay away."
+            }
+          },
+          {
             "id": "heavensflame-break-chains",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Heavensflame and Conviction",
             "command": "Spread, break chains, then occupy a tower.",
             "see": "Burning-chain tethers and red circles, followed by towers",
-            "detail": "Break your Burning Chain while moving to a safe clock spot. Then take an unoccupied Conviction tower; wait for any circle in it to resolve first. A missed tower heavily damages and paralyzes the party.",
+            "detail": "Break your Burning Chain while moving to a safe clock spot. Then take an unoccupied Conviction tower; wait for any circle in it to resolve first. A missed tower heavily damages and paralyzes the party. In the last phase a knight also sends out four red rings (Heavy Impact), and the second one hits at the same moment as the towers.",
             "cues": ["spread", "sequence"],
+            "castActionIds": [5291, 5292, 5276, 5277],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "xiv-jp-raids"]
+            },
+            "glance": {
+              "see": "Fire chains tie you together, red circles appear.",
+              "do": "Run apart until the chain breaks.",
+              "say": "The chain hurts until it breaks. Keep out of the red circles, and in the first round go to a tower right after.",
+              "cases": [
+                {
+                  "casts": [5291, 5292],
+                  "see": "Red circles open under players.",
+                  "do": "Run out and break your chain.",
+                  "say": "Start together in the middle and run to your own spot. The chain hurts until it breaks. If a tower has a red circle in it, wait until that bursts."
+                },
+                {
+                  "casts": [5276, 5277],
+                  "see": "Four towers appear.",
+                  "do": "Stand in an empty tower.",
+                  "say": "An empty one hurts and paralyzes everybody. In the last phase, also stay out of the red rings there, and look away from Thordan and the eye."
+                }
+              ]
             }
           },
           {
@@ -106,15 +195,148 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Sacred Cross → Spiral Thrust",
-            "command": "Burn Zephirin below half; leave the charge lanes.",
+            "command": "Burn Zephirin; leave the charge lanes.",
             "see": "Zephirin's long Sacred Cross cast, then three edge knights",
-            "detail": "Lower Ser Zephirin below 50% before Sacred Cross resolves. Afterward, the three knights charge through the arena; move out of their straight lanes rather than trying to absorb the knockback.",
+            "detail": "The lower Ser Zephirin's health is when Sacred Cross resolves, the less it hurts. Afterward, the three knights charge through the arena; move out of their straight lanes rather than trying to absorb the knockback.",
             "cues": ["adds", "lane"],
+            "castActionIds": [5264, 5265, 5286],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki"]
+            },
+            "glance": {
+              "see": "Zephirin starts a long Sacred Cross.",
+              "do": "Hit Zephirin as hard as you can.",
+              "say": "The less health he has at the end of the cast, the less it hurts. With too much left it kills you.",
+              "cases": [
+                {
+                  "casts": [5265],
+                  "see": "Zephirin casts again, with a tether to Thordan.",
+                  "do": "Leave Thordan and hit Zephirin.",
+                  "say": "Thordan can't be hurt until it is over. The less health Zephirin has then, the less it hurts. More hits on everyone come meanwhile."
+                },
+                {
+                  "casts": [5286],
+                  "see": "Knights line up at the edge of the arena.",
+                  "do": "Get out of their way.",
+                  "say": "Each one charges straight through the middle to the other side. It throws you far, and the ring at the edge kills."
+                }
+              ]
+            }
+          },
+          {
+            "id": "adelphel-janlenoux-sword",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Divine Right",
+            "command": "Hit the knight with the sword; keep the two apart.",
+            "see": "Ser Adelphel and Ser Janlenoux land, one gets a sword and one a shield",
+            "detail": "The knight with the sword hits harder, the one with the shield takes less damage. Close together they share both. Divine Right swaps sword and shield, so change your target. Holy Bladedance is a chain of hits on each tank.",
+            "cues": ["adds", "tankbuster"],
+            "roleNotes": {
+              "tank": "Take one knight each, keep them apart, and save your strongest cooldown for Holy Bladedance from the one with the sword."
+            },
+            "castActionIds": [5267, 5270],
+            "castBar": {
+              "abilityName": "Divine Right",
+              "followupAbilityNames": ["Holy Bladedance"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "One knight gets a sword, the other a shield.",
+              "do": "Hit the one with the sword.",
+              "say": "The one with the shield takes less damage. Every Divine Right swaps the two, so look again and change your target.",
+              "roles": {
+                "tank": {
+                  "do": "Take one knight each, far apart.",
+                  "say": "Close together they share the sword and the shield. Face them away from the others, because both hit everything in front of them."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [5270],
+                  "see": "Both knights cast Holy Bladedance.",
+                  "do": "Get the tanks to full health.",
+                  "say": "Each tank takes a chain of hits. The one at the knight with the sword takes far more.",
+                  "roles": {
+                    "tank": {
+                      "do": "Use your strongest cooldown.",
+                      "say": "It is a chain of hits on you. The knight with the sword hits far harder than the one with the shield."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "skyward-leap-marker",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Skyward Leap",
+            "command": "Blue marker: run away from the group.",
+            "see": "A player gets a blue circle over the head, three of them in turn during the two knights",
+            "detail": "A knight lands on the marked player and the hit gets weaker with distance. Run to the far side, wait for the landing and come back. It returns once in the last phase, together with a stack marker.",
+            "cues": ["proximity"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "Somebody gets a blue circle over the head.",
+              "do": "If it's you, run far away from all.",
+              "say": "A knight lands on you, and it hurts the others less the farther away they are. Stop before the ring at the edge, because that kills."
+            }
+          },
+          {
+            "id": "ice-tethers-and-push",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dimensional Collapse and Faith Unmoving",
+            "command": "Drop the circles together, spread, then back to the middle.",
+            "see": "Black circles appear under everyone, with tethers on three players and ice markers on the rest",
+            "detail": "The circles grow to three times their size before they burst. Then Faith Unmoving pushes everybody 16 yalms away from Ser Grinnaux without a cast bar, and the outer ring kills. Start in the middle with no ice behind you.",
+            "cues": ["spread", "knockback", "sequence"],
+            "castActionIds": [5273, 5274, 5287, 5294],
+            "castBar": {
+              "abilityName": "Dimensional Collapse",
+              "alternateAbilityNames": ["Spiral Pierce", "Hiemal Storm"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Black circles open under everyone.",
+              "do": "Get out, then back to the middle.",
+              "say": "The circles grow. Right after they burst, a push of 16 yalms comes with no cast bar, and the ring at the edge kills. Have no ice behind you.",
+              "cases": [
+                {
+                  "casts": [5287],
+                  "see": "A knight has a tether to you or somebody else.",
+                  "do": "With a tether, go out on your own.",
+                  "say": "He charges at the tethered player in a wide line. The others keep out of that line. Don't touch the ring at the edge."
+                },
+                {
+                  "casts": [5294],
+                  "see": "Some of you get an ice marker.",
+                  "do": "Take it away from the others.",
+                  "say": "It bursts in a circle and leaves ice on the floor there. Drop it near the edge, but don't touch the ring, because that kills."
+                }
+              ]
             }
           },
           {
@@ -124,13 +346,19 @@
             "mechanicName": "Comet and Meteor Circles",
             "command": "Kill Comet Circles, then burn the center Meteor.",
             "see": "Eight edge Comet Circles and one central Meteor Circle",
-            "detail": "Prioritize the eight Comet Circles, then immediately switch to the central Meteor Circle. One small comet landing is survivable, but two are not; use Limit Break if the central add is at risk.",
+            "detail": "Prioritize the eight Comet Circles, because they land first and each one hits the whole party. Then immediately switch to the central Meteor Circle, which wipes the party; use Limit Break if it is at risk.",
             "cues": ["adds", "sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "xiv-jp-raids"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Eight circles at the edge and one in the middle.",
+              "do": "Kill the small ones, then the middle.",
+              "say": "The small ones land first and hit everybody. If the big one in the middle lands, the party dies. Use the Limit Break if time gets short."
             }
           },
           {
@@ -150,6 +378,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki"]
+            },
+            "glance": {
+              "see": "Thordan is back and pushes you again and again.",
+              "do": "Walk back toward him after each push.",
+              "say": "There are seven small pushes, and the ring at the edge kills. Then comes a huge hit on everyone, so be healed up and shielded.",
+              "roles": {
+                "healer": {
+                  "do": "Heal everyone up, then shield.",
+                  "say": "Seven small hits come before the huge one. Everybody who died during the knights makes it bigger. Keep away from the ring at the edge."
+                }
+              }
             }
           },
           {
@@ -161,6 +400,7 @@
             "see": "A healer is marked, then Zephirin appears to charge them",
             "detail": "The marked healer moves outward. Put the off-tank closest to Zephirin, the rest of the party between that tank and healer, and keep the main tank out; a death to the charge causes a wipe.",
             "cues": ["line-stack", "tankbuster"],
+            "castActionIds": [5271, 5266],
             "roleNotes": {
               "tank": "Off-tank anchors the interception with heavy mitigation; main tank stays out while holding Thordan."
             },
@@ -169,6 +409,36 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A healer gets a green marker.",
+              "do": "Get between Zephirin and that healer.",
+              "say": "He charges at the healer, who can't move. Everybody in the line takes a part of it. If somebody dies to it, the whole party dies.",
+              "roles": {
+                "tank": {
+                  "do": "Off-tank first in line, main tank out.",
+                  "say": "The first one in the line takes the most. The main tank stays away, because a heavy hit from Thordan follows at once."
+                },
+                "healer": {
+                  "do": "If marked, move out toward the edge.",
+                  "say": "You get stunned there, so stay off the ring that kills. The others stand between you and the middle. Not you? Then stand behind the off-tank."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [5266],
+                  "see": "Zephirin aims at the stunned healer.",
+                  "do": "Stand in the line, behind the off-tank.",
+                  "say": "Everybody but the main tank shares the charge. If somebody dies to it, the whole party dies.",
+                  "roles": {
+                    "tank": {
+                      "do": "Off-tank first in line, main tank out.",
+                      "say": "The first one in the line takes the most. The main tank stays away, because a heavy hit from Thordan follows at once."
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -178,10 +448,10 @@
       {
         "id": "console-games-wiki",
         "title": "The Minstrel's Ballad: Thordan's Reign",
-        "url": "https://consolegameswiki.com/wiki/The_Minstrel%27s_Ballad%3A_Thordan%27s_Reign",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad:_Thordan%27s_Reign?oldid=1536731",
         "kind": "wiki",
-        "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1536731",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "xiv-jp-raids",
@@ -189,7 +459,7 @@
         "url": "https://xivjpraids.com/3.0_heavensward/extreme_trials/thordan/",
         "kind": "community",
         "author": "XIV JP Raids",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -198,6 +468,38 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Minstrel's Ballad: Thordan's Reign",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Extreme/Ex3Thordan/Ex3Thordan.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Minstrel's Ballad: Thordan's Reign",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/trial/thordan-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameranbu",
+        "title": "gameranbu.jp: The Minstrel's Ballad: Thordan's Reign",
+        "url": "https://gameranbu.jp/ff14/ef44aa7ba85776e49e96",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "eorzeantavern",
+        "title": "eorzeantavern.com: The Minstrel's Ballad: Thordan's Reign",
+        "url": "https://eorzeantavern.com/thordans-reign/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

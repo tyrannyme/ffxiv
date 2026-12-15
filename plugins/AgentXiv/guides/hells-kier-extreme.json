@@ -21,6 +21,7 @@
     "variant": "level-synced",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss",
@@ -48,6 +49,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "hungrychad"]
+            },
+            "glance": {
+              "see": "Four dead birds lie in the middle of the arena.",
+              "do": "Pick your bird and your partner.",
+              "say": "Each damage dealer revives one bird and takes it to their own safe spot. A tank or healer helps them kill it there. Agree on it now."
             }
           }
         ]
@@ -69,19 +75,64 @@
         },
         "cards": [
           {
+            "id": "rout-spread-off-the-birds",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Rout → Rekindle",
+            "command": "Spread along the edge, away from the dead birds.",
+            "see": "Suzaku leaves, and spread circles appear on the players",
+            "detail": "Every circle that touches a Scarlet Lady corpse revives it. Suzaku also charges in a straight line through the arena, so stay out of her path.",
+            "cues": ["spread", "lane"],
+            "castActionIds": [13040],
+            "castBar": {
+              "abilityName": "Rout",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-extreme"]
+            },
+            "glance": {
+              "see": "She leaves, and you get a circle.",
+              "do": "Spread out, away from the birds.",
+              "say": "A circle that touches a dead bird in the middle brings it back. Stay out of the line she charges along, too."
+            }
+          },
+          {
             "id": "phoenix-down-ladies",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Phoenix Down → Rekindle",
-            "command": "Revive only your Lady; kill it within 15 seconds.",
+            "command": "Revive only your Lady; kill it fast.",
             "see": "Small plumes spawn by the large feathers, then DPS gain Rekindle",
-            "detail": "Kill the assigned small plume and place your Rekindle on only your assigned corpse. Drag that Lady clear of feather AoEs to the assigned safe spot and kill it with your partner. A surviving Lady casts Ashes to Ashes and wipes the party.",
+            "detail": "Kill the assigned small plume and place your Rekindle on only your assigned corpse. Drag that Lady clear of feather AoEs to the assigned safe spot and kill it with your partner. A surviving Lady casts Ashes to Ashes, a heavy hit on the whole party.",
             "cues": ["adds", "sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "hungrychad", "game-data"]
+            },
+            "glance": {
+              "see": "Feathers drop, then damage dealers get circles.",
+              "do": "Kill the small feather in your spot.",
+              "say": "Damage dealers then touch only their own bird with the circle, pull it out of the red circles and kill it fast. A live bird blows up on everyone.",
+              "roles": {
+                "melee": {
+                  "do": "Kill your feather, revive one bird.",
+                  "say": "Touch only your own bird with your circle. Pull it out of the red circles into your safe spot and kill it fast, or it blows up on everyone."
+                },
+                "ranged": {
+                  "do": "Kill your feather, revive one bird.",
+                  "say": "Touch only your own bird with your circle. Pull it out of the red circles into your safe spot and kill it fast, or it blows up on everyone."
+                },
+                "caster": {
+                  "do": "Kill your feather, revive one bird.",
+                  "say": "Touch only your own bird with your circle. Pull it out of the red circles into your safe spot and kill it fast, or it blows up on everyone."
+                }
+              }
             }
           },
           {
@@ -91,13 +142,148 @@
             "mechanicName": "Eternal Flame dance",
             "command": "Take a circle; face every arrow before its orb arrives.",
             "see": "Eight lotus circles appear with arrows and incoming light orbs",
-            "detail": "Turn your character for all ten arrows. Each miss adds four Scarlet Melody units, making the following Scarlet Fever raidwide stronger and potentially fatal.",
+            "detail": "Turn your character for all ten arrows. Each miss makes the Scarlet Fever that follows hit the whole party harder.",
             "cues": ["sequence", "raidwide"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "final-fantasy-insider", "game-data"]
+            },
+            "glance": {
+              "see": "Eight circles on the floor, and arrows start to show.",
+              "do": "Stand in one and face its arrow.",
+              "say": "One player per circle. Turn before the ball of light reaches you, ten times in all. Each miss makes the big hit afterwards stronger."
+            }
+          },
+          {
+            "id": "scarlet-fever-hole",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Scarlet Fever",
+            "command": "Leave the middle; a hole opens there.",
+            "see": "Suzaku casts Scarlet Fever after the arrows",
+            "detail": "It hits the whole party, harder for every missed arrow. Then the middle of the floor is gone and so are the walls, so you can fall at both ends from now on.",
+            "cues": ["raidwide"],
+            "castActionIds": [13017],
+            "castBar": {
+              "abilityName": "Scarlet Fever",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-extreme"]
+            },
+            "glance": {
+              "see": "The arrows stop and she casts Scarlet Fever.",
+              "do": "Get out of the middle.",
+              "say": "A hole opens there and the walls at the edge are gone. It is also a big hit on everyone, worse for each missed arrow."
+            }
+          },
+          {
+            "id": "melody-pull-refrain-push",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mesmerizing Melody / Ruthless Refrain",
+            "command": "Melody: stand far out. Refrain: stand close to the hole.",
+            "see": "Suzaku stands over the hole and casts one of the two",
+            "detail": "Melody pulls you 11 yalms to the middle, Refrain throws you 11 yalms outward. The wrong distance drops you into the hole or off the edge. Both are cast again during Scarlet Hymn.",
+            "cues": ["knockback", "push"],
+            "castActionIds": [13018, 13019],
+            "castBar": {
+              "abilityName": "Mesmerizing Melody",
+              "alternateAbilityNames": ["Ruthless Refrain"],
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-extreme"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She casts Mesmerizing Melody or Ruthless Refrain.",
+              "do": "Melody: far out. Refrain: close in.",
+              "say": "Melody pulls you toward the hole, Refrain throws you toward the edge. Either way you can fall.",
+              "cases": [
+                {
+                  "casts": [13018],
+                  "see": "She casts Mesmerizing Melody.",
+                  "do": "Go far out, near the edge.",
+                  "say": "It pulls everyone toward the middle. From close up you go right into the hole."
+                },
+                {
+                  "casts": [13019],
+                  "see": "She casts Ruthless Refrain.",
+                  "do": "Stand close to the hole.",
+                  "say": "It throws everyone outward, and from far out you go over the edge. If towers are up: no circle, line up with one. With a circle, line up between two."
+                }
+              ]
+            }
+          },
+          {
+            "id": "well-of-flame-then-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Well of Flame",
+            "command": "Leave the wide line and spread, then share the stack.",
+            "see": "Suzaku turns to a player and casts Well of Flame",
+            "detail": "The line is 20 yalms wide. Most times spread circles are up already and go off less than a second after it, so spread while you leave. After the towers there are none. Most times a stack marker on a healer follows. Share that one with everyone.",
+            "cues": ["lane", "spread", "stack"],
+            "castActionIds": [13025],
+            "castBar": {
+              "abilityName": "Well of Flame",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-extreme"]
+            },
+            "glance": {
+              "see": "She turns to a player and casts Well of Flame.",
+              "do": "Get out from in front, and spread out.",
+              "say": "It is half the arena wide. If you have a circle, it goes off right after the line. If a healer then gets a stack marker, everyone goes in to share."
+            }
+          },
+          {
+            "id": "phantom-flurry-behind",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Phantom Flurry",
+            "command": "Get behind Suzaku; tanks swap.",
+            "see": "Suzaku casts Phantom Flurry on the tank",
+            "detail": "First come several hits on the tank that leave a vulnerability. About six seconds later everything in front of her is hit, half the arena.",
+            "cues": ["tankbuster", "cleave"],
+            "castActionIds": [13020, 13022],
+            "castBar": {
+              "abilityName": "Phantom Flurry",
+              "sourceIds": ["bossmod"]
+            },
+            "roleNotes": {
+              "tank": "Use a cooldown, swap, and be behind her before the second cast ends."
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-extreme"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She casts Phantom Flurry.",
+              "do": "Get behind her.",
+              "say": "After the hits on the tank she strikes the whole half of the arena in front of her. That one can kill you outright.",
+              "roles": {
+                "tank": {
+                  "do": "Swap, then get behind her.",
+                  "say": "The hits make you take more damage, so the other tank takes over. The half of the arena in front of her is struck right after, tanks too."
+                }
+              }
             }
           },
           {
@@ -114,6 +300,38 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "hungrychad", "game-data"]
+            },
+            "glance": {
+              "see": "The floor has four colours. A bird flies to some runes.",
+              "do": "Stand next to the first colour to blow.",
+              "say": "The bird touches the runes one by one, and that colour blows up. Step onto it right after. The same colour can blow again later."
+            }
+          },
+          {
+            "id": "close-quarter-crescendo-forced-run",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Close-quarter Crescendo",
+            "command": "Start far back, opposite the arrow, and off to one side.",
+            "see": "An orb with an arrow is tethered to you",
+            "detail": "After some seconds you run the way the arrow points for four seconds, more than half the arena. Start well back on the other side, and not in line with the hole. Later it comes together with Scarlet Hymn.",
+            "cues": ["sequence"],
+            "castActionIds": [13028],
+            "castBar": {
+              "abilityName": "Close-quarter Crescendo",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki-extreme"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "An orb with an arrow is tied to you.",
+              "do": "Stand opposite to where it points.",
+              "say": "You will run that way for four seconds. Start far back so that you stop before the edge, and off to one side so that you miss the hole."
             }
           },
           {
@@ -125,11 +343,21 @@
             "see": "Four cardinal towers appear with Rekindle markers and Ruthless Refrain",
             "detail": "Pre-position near center. The unmarked half takes the cardinal towers after the knockback; Rekindle-marked players must avoid towers and spread to their assigned safe spots. An empty tower damages the party, while tower resistance down makes marked players unsafe inside.",
             "cues": ["knockback", "spread"],
+            "castActionIds": [12860],
+            "castBar": {
+              "abilityName": "Incandescent Interlude",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "hungrychad", "game-data"]
+            },
+            "glance": {
+              "see": "Four towers appear and four players get circles.",
+              "do": "No circle on you? Take a tower.",
+              "say": "One player each. Start near the middle, because she throws everyone outward. With a circle on you, stay out and land between the towers."
             }
           }
         ]
@@ -148,10 +376,10 @@
       {
         "id": "cgwiki-extreme",
         "title": "Hells' Kier (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Hells%27_Kier_%28Extreme%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Hells%27_Kier_%28Extreme%29?oldid=1524884",
         "kind": "wiki",
-        "revision": "retrieved-2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1524884",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hungrychad",
@@ -159,7 +387,7 @@
         "url": "https://www.hungrychad.com/2020/01/final-fantasy-xiv-suzaku-extreme-guide.html",
         "kind": "article",
         "author": "HungryChad",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "final-fantasy-insider",
@@ -176,6 +404,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Hells' Kier (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Extreme/Ex7Suzaku/Ex7Suzaku.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Hells' Kier (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/suzaku-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "eorzeantavern",
+        "title": "eorzeantavern.com: Hells' Kier (Extreme)",
+        "url": "https://eorzeantavern.com/hells-kier-extreme/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

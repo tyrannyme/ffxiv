@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,11 +52,32 @@
             "see": "A Spiny Plume appears alongside Razor Plumes",
             "detail": "Kill the Razor Plumes first. Once Garuda vanishes, kill Spiny, step out of its death blast, then get inside the shield it leaves; without that shield, Garuda's return attack wipes the party.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [1384, 1555],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A Spiny Plume appears.",
+              "do": "Don't kill it until Garuda leaves.",
+              "say": "When it dies, it leaves a shield that saves you from her next big attack. Kill it too early and everyone dies.",
+              "cases": [
+                {
+                  "casts": [1555],
+                  "see": "The Spiny Plume dies in a red circle.",
+                  "do": "Step out, then get in the shield.",
+                  "say": "Its last blast hurts. Then the shield appears right there and stays for about ten seconds. Outside it, you die."
+                },
+                {
+                  "casts": [1384],
+                  "see": "Garuda is back and casts Mistral Shriek.",
+                  "do": "Get in the shield.",
+                  "say": "It hits everyone, and only the shield that the Spiny Plume left lets you live."
+                }
+              ]
             }
           },
           {
@@ -75,6 +97,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "job": "tank",
+              "see": "The Spiny Plume's target has two Thermal Low.",
+              "do": "Leave the Spiny Plume to the tanks.",
+              "say": "If one player gets a third stack, a blast kills everyone. The tanks take turns, so don't pull it to you.",
+              "roles": {
+                "tank": {
+                  "do": "Take it from the other tank at two.",
+                  "say": "A third stack on one player sets off a blast that kills everyone. Don't kill the plume before Garuda leaves."
+                }
+              }
             }
           },
           {
@@ -84,7 +119,7 @@
             "mechanicName": "Chirada and Suparna",
             "command": "Separate the sisters, then burn one at a time.",
             "see": "Chirada and Suparna enter together",
-            "detail": "Each tank takes one and keeps them apart before the party commits to its assigned focus target. The sisters take less damage while close together. Do not rely on a fixed kill order: current references disagree, but agree that separation and a single focus are required.",
+            "detail": "Each tank takes one and keeps them apart before the party commits to its assigned focus target. The sisters take less damage while close together. Each time they return later, whirlwinds stand on the floor and throw back whoever is inside; the gaps are in the northwest, northeast, southwest and southeast. Do not rely on a fixed kill order: current references disagree, but agree that separation and a single focus are required.",
             "cues": ["adds", "sequence"],
             "roleNotes": {
               "tank": "Take one sister each and keep their positions separated."
@@ -94,6 +129,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "Chirada and Suparna appear.",
+              "do": "Kill one sister, then the other.",
+              "say": "They take less damage close together, so let the tanks part them first. Later, whirlwinds come with them and throw you back, so stand in the gaps.",
+              "roles": {
+                "tank": {
+                  "do": "Take one each and pull them apart.",
+                  "say": "They take less damage while they are close together. Turn yours away from the group. Later, keep out of the whirlwinds, because they throw you back."
+                }
+              }
             }
           },
           {
@@ -110,22 +156,72 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "A Satin Plume appears with the others.",
+              "do": "Kill the Satin Plume first.",
+              "say": "After about 25 seconds it puts everyone to sleep. Then go for the Razor Plumes, because they blow up."
+            }
+          },
+          {
+            "id": "garuda-mistral-song-pillar",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mistral Song",
+            "command": "Put a stone pillar between you and Garuda.",
+            "see": "Garuda vanishes while the stone pillars still stand",
+            "detail": "Before her sisters have come, she returns at one side after about seven seconds, and the attack follows almost at once. Look where she lands and hide behind a pillar on the far side of her; without it the hit can kill you. Once the sisters are dead she returns with Aerial Blast instead, and hiding doesn't help.",
+            "cues": ["cleave"],
+            "castActionIds": [1761],
+            "castBar": {
+              "abilityName": "Mistral Song",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Garuda vanishes before her sisters have come.",
+              "do": "Hide behind a pillar.",
+              "say": "She comes back at one side and attacks almost at once. The pillar has to be between you and her, or the hit can kill you."
             }
           },
           {
             "id": "monoliths-reckoning",
             "type": "mechanic",
             "placement": "reference",
-            "mechanicName": "Monoliths → Reckoning",
+            "mechanicName": "Monoliths → Aerial Blast",
             "command": "Keep damage and plumes off the stone pillars.",
             "see": "The four stone pillars remain in the early arena",
-            "detail": "Their survival is the party's protection for Reckoning. If too many are destroyed, its unavoidable damage wipes the group.",
+            "detail": "Their survival is the party's protection for the first Aerial Blast. If too many are destroyed, its unavoidable damage wipes the group. After it the pillars are gone, and only the Spiny Plume's shield helps.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [1554],
+            "castBar": {
+              "abilityName": "Aerial Blast",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four stone pillars stand on the floor.",
+              "do": "Keep attacks off the pillars.",
+              "say": "They weaken the first Aerial Blast. If too many are broken by then, everyone dies. Circles that fall on you break them, so stay away from them.",
+              "cases": [
+                {
+                  "casts": [1554],
+                  "see": "Garuda casts Aerial Blast.",
+                  "do": "If there is a shield, get in it.",
+                  "say": "The first time there is none, and the pillars that still stand let you live. After that, only the Spiny Plume's shield does."
+                }
+              ]
             }
           }
         ]
@@ -135,9 +231,10 @@
       {
         "id": "cgwiki",
         "title": "The Howling Eye (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Howling_Eye_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Howling_Eye_%28Extreme%29?oldid=1586625",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1586625"
       },
       {
         "id": "eorzean-tavern",
@@ -152,16 +249,16 @@
         "url": "https://www.ffxivinfo.com/trials/garuda-extreme",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Howling Eye (Extreme)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Extreme/Ex2Garuda",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Extreme/Ex2Garuda/Ex2Garuda.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -170,6 +267,14 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: The Howling Eye (Extreme)",
+        "url": "https://guidestrats.com/ffxiv-the-howling-eye-extreme/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "Wayback copy of 2023"
       }
     ]
   }

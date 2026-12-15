@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,7 +50,7 @@
             "mechanicName": "State of Shock",
             "command": "Split the two distant stack soaks; swap tank aggro.",
             "see": "Byakko grabs a tank and a stack marker appears across the arena",
-            "detail": "This happens twice. Players who soaked the first slam receive Physical Vulnerability Up, so use two groups. The grabbed tank loses enmity; the other tank takes the next grab. Sweep the Leg follows immediately—move behind Byakko.",
+            "detail": "This happens twice. Players who soaked the first slam, Highest Stakes, receive Physical Vulnerability Up, so use two groups of three. The grabbed tank loses enmity; the other tank takes the next grab. After the free fall, Sweep the Leg follows the second slam—move behind Byakko.",
             "cues": ["stack", "sequence"],
             "roleNotes": {
               "tank": "Mitigate the grab/slam and take the next grab after the enmity reset."
@@ -59,6 +60,83 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "He grabs a tank, and a stack marker appears.",
+              "do": "Share the one that is your group’s.",
+              "say": "It comes twice, for three players and the grabbed tank each. The first leaves you weak to the second, so nobody takes both.",
+              "roles": {
+                "tank": {
+                  "do": "Other tank grabbed? Provoke.",
+                  "say": "The grab wipes that tank’s enmity, and the second grab takes the next in line. So each tank is grabbed once."
+                }
+              }
+            }
+          },
+          {
+            "id": "sweep-the-leg",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Sweep the Leg",
+            "command": "Standing: get behind him. Falling: go to the middle.",
+            "see": "Byakko casts Sweep the Leg",
+            "detail": "On the ground it hits three quarters of the circle around him, everything but his back, and throws you away. In the free fall it is a ring instead, and only the spot under him is safe.",
+            "cues": ["cleave", "donut"],
+            "castActionIds": [10203, 10228],
+            "castBar": {
+              "abilityName": "Sweep the Leg",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Byakko casts Sweep the Leg.",
+              "do": "Get behind him. In the fall: middle.",
+              "say": "On the ground only his back is safe. While you fall, it is a ring with a small safe spot in the middle.",
+              "cases": [
+                {
+                  "casts": [10203],
+                  "see": "He casts Sweep the Leg on the ground.",
+                  "do": "Get behind him.",
+                  "say": "It hits everything except his back, hurts a lot and throws you away. After the two grabs it comes almost at once."
+                },
+                {
+                  "casts": [10228],
+                  "see": "He jumps up to you while you fall.",
+                  "do": "Go to the middle.",
+                  "say": "It is a ring with a small safe spot in the middle. Keep away from the edge, because that kills you."
+                }
+              ]
+            }
+          },
+          {
+            "id": "unrelenting-anguish-bubbles",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Unrelenting Anguish → Ominous Wind",
+            "command": "Dodge the red orbs; keep bubbles apart.",
+            "see": "Byakko sends red orbs out in spirals",
+            "detail": "Every orb you touch hurts and leaves Vulnerability Up. A few seconds later one tank, one healer and one DPS get a bubble, and bubbles that come within 6 yalms of each other explode.",
+            "cues": ["spread"],
+            "castActionIds": [10221],
+            "castBar": {
+              "abilityName": "Unrelenting Anguish",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Byakko casts Unrelenting Anguish.",
+              "do": "Dodge the red orbs.",
+              "say": "Each one leaves you weaker. Soon three players get a bubble. If you are one of them, stay away from the other two, or they explode."
             }
           },
           {
@@ -68,16 +146,22 @@
             "mechanicName": "Free-fall",
             "command": "Dodge the shots; enter center for each donut.",
             "see": "The party is launched into the free-fall transition",
-            "detail": "No actions work while falling. The outer ring is lethal here: avoid Byakko's rising orbs and Hakutei's center line, then move into the center when Byakko jumps up with a donut. Heal and shield for Fell Swoop on landing.",
+            "detail": "No actions work while falling. The outer ring is lethal here: avoid Byakko's rising orbs and Hakutei's center line, Imperial Guard, then move into the center when Byakko jumps up with a donut. Fell Swoop hits while you are stunned on landing, so take as few hits as you can on the way down.",
             "cues": ["donut", "lane"],
             "roleNotes": {
-              "healer": "Prepare recovery for Fell Swoop immediately after the landing stun."
+              "healer": "You cannot heal during the fall. Heal up right after Fell Swoop."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You are falling, and orbs fly up at you.",
+              "do": "Dodge the orbs, stay off the edge.",
+              "say": "The outer ring kills you. When the tiger aims a line through the middle, step aside. Nobody can heal now, and a big hit waits at the landing."
             }
           },
           {
@@ -86,14 +170,19 @@
             "placement": "support",
             "mechanicName": "Gale Force",
             "command": "Place the three puddles far apart; never overlap.",
-            "see": "One tank, one healer, and one DPS receive expanding puddles",
-            "detail": "This Extreme-only overlap occurs with Unrelenting Anguish. Keep moving through a clean gap in the red-orb spiral while placing each puddle away from the other two; overlapping puddles wipe the party.",
+            "see": "One tank, one healer, and one DPS get markers, then drop growing puddles",
+            "detail": "It comes while other attacks are still going on. Keep moving through a clean gap while placing each puddle at the edge, away from the other two. They grow for many seconds, and if two touch, the whole party is hit hard.",
             "cues": ["spread", "sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["eorzean-tavern", "hungrychad"]
+            },
+            "glance": {
+              "see": "A tank, a healer and a damage dealer get markers.",
+              "do": "Drop it at the edge, far from others.",
+              "say": "It leaves a ball that grows a lot. If two of them touch, everyone is hit hard, so each of the three goes to a different side."
             }
           },
           {
@@ -102,9 +191,14 @@
             "placement": "support",
             "mechanicName": "Hakutei add check",
             "command": "Tank Hakutei away; burn him and pop his orbs.",
-            "see": "Byakko leaves and Hakutei appears, then runs to center",
-            "detail": "Keep Hakutei's cleave away from the group. Switch hard when he centers: the Roar of Thunder scales with his remaining health. Destroy the Aramata Orbs before they can heal him.",
+            "see": "The tiger Hakutei appears beside Byakko, and later runs to center",
+            "detail": "Keep Hakutei's cleave away from the group. Switch hard when he centers: the Roar of Thunder scales with his remaining health. Destroy the Aramata Orbs before they can heal him. The second time Byakko stays and keeps hitting everyone, and there is much less time to hurt the tiger. Many groups then stay on Byakko and let a tank’s Limit Break 3 take the hit.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [10233],
+            "castBar": {
+              "abilityName": "the Roar of Thunder",
+              "sourceIds": ["bossmod"]
+            },
             "roleNotes": {
               "tank": "Pick up Hakutei and keep his cleave facing away from the party."
             },
@@ -113,6 +207,71 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["eorzean-tavern", "hungrychad"]
+            },
+            "glance": {
+              "see": "A white tiger joins, and later runs to the middle.",
+              "do": "Hit the tiger hard.",
+              "say": "In the middle it casts for 20 seconds, and the more health it has left, the harder that hits everyone. White orbs heal it if they get there.",
+              "roles": {
+                "tank": {
+                  "do": "Take the tiger, turn it away.",
+                  "say": "It swipes at everyone in front of it. Hold it away from the group until it runs to the middle."
+                },
+                "healer": {
+                  "do": "Run into the white orbs.",
+                  "say": "If they reach the tiger, they heal it and its big hit gets worse. They barely hurt you, so spare the damage dealers."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [10233],
+                  "see": "The tiger casts the Roar of Thunder in the middle.",
+                  "do": "Hit the tiger hard.",
+                  "say": "The more health it has left, the harder it hits everyone. The second time there is little time for that, so a tank may use Limit Break 3 instead.",
+                  "roles": {
+                    "tank": {
+                      "do": "Second time: Limit Break 3 late.",
+                      "say": "The first time, just hit the tiger. The second time, if your group wants the Limit Break, use it when the cast is about two thirds done."
+                    },
+                    "healer": {
+                      "do": "Run into the white orbs.",
+                      "say": "If they reach the tiger, they heal it and its big hit gets worse. They barely hurt you, so spare the damage dealers."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "distant-clap-white-herald",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Distant Clap / White Herald",
+            "command": "Get under Byakko; the marked tank runs far away.",
+            "see": "Byakko casts Distant Clap, and the tiger may have marked its tank",
+            "detail": "Distant Clap is a ring that starts 4 yalms from him and reaches 25. Just before it, White Herald hits the marked tank, and less the farther away you are. So everyone else goes under Byakko and the tank to the far side of the arena.",
+            "cues": ["donut", "proximity"],
+            "castActionIds": [10205],
+            "castBar": {
+              "abilityName": "Distant Clap",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Byakko casts Distant Clap.",
+              "do": "Get right under him.",
+              "say": "It is a ring, and only a small spot under him is safe. If the tiger has marked you, run to the far side of the arena instead.",
+              "roles": {
+                "tank": {
+                  "do": "Marked? Run far away. If not, go under.",
+                  "say": "The tiger’s marker hits harder the closer it is, so keep it off the group. Go to the side that is farthest from Byakko."
+                }
+              }
             }
           },
           {
@@ -124,11 +283,21 @@
             "see": "Two outward lightning patterns fire from the center in sequence",
             "detail": "The cardinal and intercardinal patterns resolve one after another. Move only after the first set passes, into the space it just cleared, to avoid the delayed second set and its Paralysis.",
             "cues": ["lane", "sequence"],
+            "castActionIds": [10213],
+            "castBar": {
+              "abilityName": "Hundredfold Havoc",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Blasts run outward from the middle, in a cross.",
+              "do": "Step in where the first set has passed.",
+              "say": "The second set comes three seconds later, in the gaps between the first, and paralyses you. With a Gale Force marker, still drop it at the edge."
             }
           }
         ]
@@ -146,23 +315,49 @@
       {
         "id": "cgwiki",
         "title": "The Jade Stoa (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Jade_Stoa_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Jade_Stoa_%28Extreme%29?oldid=1490471",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1490471"
       },
       {
         "id": "eorzean-tavern",
         "title": "The Jade Stoa (Extreme) Guide — Byakko EX Mechanics",
         "url": "https://eorzeantavern.com/jade-stoa-extreme/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hungrychad",
         "title": "Byakko (Extreme) Guide — Final Fantasy XIV",
         "url": "https://www.hungrychad.com/2020/01/final-fantasy-xiv-byakko-extreme-guide.html",
         "kind": "community",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Jade Stoa (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Extreme/Ex6Byakko/Ex6Byakko.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Jade Stoa (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/04-sb/trial/byakko-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "mein-mmo",
+        "title": "mein-mmo.de: The Jade Stoa (Extreme)",
+        "url": "https://mein-mmo.de/en/seelensturm-byakko-boss-guide-fuer-final-fantasy-xiv,204968",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

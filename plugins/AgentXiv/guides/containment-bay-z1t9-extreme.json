@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -43,19 +44,52 @@
         },
         "cards": [
           {
+            "id": "zurvan-caged-platforms",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Breaking platform",
+            "command": "Leave the glowing quarter. South stays.",
+            "see": "A quarter of the platform glows while Zurvan is still chained up, around his Flare Star",
+            "detail": "The east quarter breaks first, then north, then west, each about five seconds after it starts to glow. Whoever is still on it falls. Drop the Flare Star circles together, away from the quarter you need next.",
+            "cues": ["sequence"],
+            "castActionIds": [7246, 7247],
+            "castBar": {
+              "abilityName": "Flare Star",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-extreme"]
+            },
+            "glance": {
+              "see": "A quarter of the platform glows.",
+              "do": "Leave that quarter.",
+              "say": "It breaks off and you fall. East goes first, then north, then west. South stays. Drop the Flare Star circles together and step out."
+            }
+          },
+          {
             "id": "zurvan-broken-seal",
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Broken Seal",
             "command": "Soak a tower matching your Fire or Ice",
             "see": "Four red and four blue towers appear while Fire/Ice tether pairs are active",
-            "detail": "Stay with your same-color tether partner and fill an empty matching tower. The formation predicts the next attack: cross = get behind, inner ring = edge, outer ring = close.",
+            "detail": "The tether is there about 40 seconds before the towers. Stay close to your partner all that time, or you both keep taking damage and every other hit hurts more. Then fill an empty matching tower each. The formation predicts the next attack: cross = get behind, inner ring = edge, outer ring = close.",
             "cues": ["sequence", "donut"],
+            "castActionIds": [7623],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "pocket-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four red and four blue towers appear.",
+              "do": "Take a tower in your color.",
+              "say": "Stay close to your tether partner, one player to a tower. An empty one hurts everybody, the wrong color hits you hard. Wait until it goes off, then dodge."
             }
           },
           {
@@ -65,13 +99,33 @@
             "mechanicName": "Soar + Flaming Halberd",
             "command": "Dodge the charge lanes and take separate safe spots",
             "see": "Three Soar lanes appear, then six players receive Flame Halberd circles",
-            "detail": "Use the group’s assigned Soar pattern: Twin Spirit reuses the three departure lanes. Marked tanks/DPS must not overlap; unmarked healers can share a marked player’s hit.",
+            "detail": "The first charges run from the middle to the edge. Then Twin Spirit comes back along those lanes and straight on across the whole platform, so the side opposite each lane is hit too. Marked tanks/DPS must not overlap; unmarked healers can share a marked player’s hit.",
             "cues": ["lane", "spread"],
+            "castActionIds": [7689, 7250, 7251, 7769],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "pocket-guide", "xivjpraids"]
+            },
+            "glance": {
+              "see": "Three lanes run out from the middle.",
+              "do": "Get off the lanes and spread out.",
+              "say": "The charges come back across the whole platform, so the far side of each lane is hit too. At that moment a big circle goes off on every tank and DPS.",
+              "roles": {
+                "healer": {
+                  "do": "Share one marked player's circle.",
+                  "say": "You have no circle and there is no free floor left, so stand in just one. The charges come back across the whole platform."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [7769],
+                  "see": "Zurvan casts Flaming Halberd for ten seconds.",
+                  "do": "Kill him now.",
+                  "say": "Time is up. When this cast ends, the whole party dies."
+                }
+              ]
             }
           },
           {
@@ -83,6 +137,7 @@
             "see": "Southern Cross casts; later read Biting Halberd, Tail End, or Ciclicle",
             "detail": "The main tank rotates opposite the group to keep Metal Cutter away. For the follow-up: get behind Biting Halberd, go to the edge for Tail End, and get close for Ciclicle.",
             "cues": ["cleave", "donut"],
+            "castActionIds": [7260, 7261, 7257, 7258, 7259],
             "castBar": {
               "abilityName": "Southern Cross",
               "sourceIds": ["cgwiki-extreme", "game-data"]
@@ -92,6 +147,69 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "pocket-guide"]
+            },
+            "glance": {
+              "see": "Zurvan casts Southern Cross.",
+              "do": "Stack up, then move when the cast ends.",
+              "say": "Ice lands where each of you stood and goes off a few seconds later. Keep away from the main tank, because a cleave comes right after.",
+              "roles": {
+                "tank": {
+                  "do": "Stay on the other side of the boss.",
+                  "say": "A cleave on the main tank comes right after the ice. Keep it away from the group, and leave your own spot when the cast ends."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [7261],
+                  "see": "The Southern Cross cast has ended.",
+                  "do": "Move away from where you stood.",
+                  "say": "The ice goes off there in a moment, and then leaves a puddle that slows and hurts you."
+                },
+                {
+                  "casts": [7257],
+                  "see": "Zurvan casts Biting Halberd.",
+                  "do": "Get behind him.",
+                  "say": "It hits everything except his back. If you are in a tower, stay until the tower goes off and then run."
+                },
+                {
+                  "casts": [7258],
+                  "see": "Zurvan casts Tail End.",
+                  "do": "Go out to the edge.",
+                  "say": "A big circle around him is hit. Don't touch the fire at the rim. If you are in a tower, stay until it goes off and then run."
+                },
+                {
+                  "casts": [7259],
+                  "see": "Zurvan casts Ciclicle.",
+                  "do": "Get close to him.",
+                  "say": "Only the floor near him is safe. Stay off any ice under him. If you are in a tower, stay until it goes off and then run."
+                }
+              ]
+            }
+          },
+          {
+            "id": "zurvan-wave-cannon-alone",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wave Cannon on one player",
+            "command": "Marked: go to his side alone. Others: stay out.",
+            "see": "One player gets a blue marker over the head",
+            "detail": "A line ten yalms wide goes from Zurvan through the marked player, without a mark on the floor. It leaves a bleed. The fire and ice tethers are up at the same time, so nobody may go far from their partner. This is not the Wave Cannon after the Demon's Claw, which everybody shares.",
+            "cues": ["lane"],
+            "castActionIds": [7283],
+            "castBar": {
+              "abilityName": "Wave Cannon",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki-extreme"]
+            },
+            "glance": {
+              "see": "One player gets a blue marker.",
+              "do": "Stay away from the marked player.",
+              "say": "A wide line goes through them, unmarked, and leaves a bleed. If it's you, take it alone at Zurvan's side. With a tether, stay near your partner."
             }
           },
           {
@@ -103,19 +221,40 @@
             "see": "An Execrated Wit begins Meracydian Meteor beside a Wile and Wills",
             "detail": "Meteor completing wipes the party. Tanks split the hard-hitting Wills, then kill Wile before the remaining Wills; look away from Meracydian Fear.",
             "cues": ["adds"],
-            "roleNotes": {
-              "tank": "Split the Execrated Wills while the party burns the Wit."
-            },
+            "castActionIds": [7267, 7734],
             "castBar": {
               "abilityName": "Meracydian Meteor",
               "followupAbilityNames": ["Meracydian Fear"],
               "sourceIds": ["cgwiki-extreme"]
+            },
+            "roleNotes": {
+              "tank": "Split the Execrated Wills while the party burns the Wit."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "pocket-guide", "xivjpraids"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "An Execrated Wit casts Meracydian Meteor.",
+              "do": "Kill the Wit first.",
+              "say": "You have 20 seconds. If the cast ends, the whole party dies. Then kill the Wile, and the Wills after it.",
+              "roles": {
+                "tank": {
+                  "do": "Take the Wills.",
+                  "say": "They hit very hard. When there are two, take one each, while the others kill the Wit before its Meteor."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [7734],
+                  "see": "An Execrated Wile casts Meracydian Fear.",
+                  "do": "Look away from the Wile.",
+                  "say": "If you face it when the cast ends, you run around in fear and can run into the fire at the rim."
+                }
+              ]
             }
           },
           {
@@ -132,6 +271,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "pocket-guide"]
+            },
+            "glance": {
+              "see": "One healer has a stack marker, the other a red one.",
+              "do": "Stack up on the stack marker.",
+              "say": "The player with the red marker stays well away, or both hits land on the group. Keep out of the fire on the floor.",
+              "roles": {
+                "healer": {
+                  "do": "Red marker means stay away.",
+                  "say": "With the red one, keep clear of everybody and of the fire puddles. With the stack marker, go to the group in the middle."
+                }
+              }
             }
           },
           {
@@ -143,6 +293,7 @@
             "see": "The main tank is stunned and knocked back, then a line stack targets them",
             "detail": "Main tank stands so the unresistable knockback cannot send them out. Off-tank takes the front of Wave Cannon; the party shares the middle of the line.",
             "cues": ["knockback", "line-stack"],
+            "castActionIds": [7281, 7282],
             "roleNotes": {
               "tank": "Main tank aims the knockback inward; off-tank stands nearest Zurvan for Wave Cannon."
             },
@@ -151,6 +302,32 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki-extreme", "pocket-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Zurvan casts the Demon's Claw at the main tank.",
+              "do": "Get ready to share a line.",
+              "say": "The tank is thrown far back and stunned. Then a line goes off at them, and the party shares it.",
+              "roles": {
+                "tank": {
+                  "do": "Put the middle of the arena behind you.",
+                  "say": "It throws the main tank 17 yalms, and nothing stops it. The fire at the rim kills. If Zurvan is in the middle, stand right on him."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [7282],
+                  "see": "A wide line points at the stunned tank.",
+                  "do": "Stand in the line, before the tank.",
+                  "say": "The whole party shares it. The main tank is stunned and takes extra damage, so the others stand between them and Zurvan.",
+                  "roles": {
+                    "tank": {
+                      "do": "Off-tank, stand closest to Zurvan.",
+                      "say": "The first one in the line takes the most. The main tank is stunned and can't move."
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -168,23 +345,42 @@
       {
         "id": "cgwiki-extreme",
         "title": "Containment Bay Z1T9 (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Containment_Bay_Z1T9_%28Extreme%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Containment_Bay_Z1T9_%28Extreme%29?oldid=1536721",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1536721"
       },
       {
         "id": "pocket-guide",
         "title": "Containment Bay Z1T9 (Extreme)",
         "url": "https://ffxiv.guide/hw/zurvan-extreme",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "xivjpraids",
         "title": "Zurvan EX",
         "url": "https://xivjpraids.com/3.0_heavensward/extreme_trials/zurvan/",
         "kind": "community",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Containment Bay Z1T9 (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Extreme/Ex7Zurvan/Ex7Zurvan.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Containment Bay Z1T9 (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/trial/zurvan-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

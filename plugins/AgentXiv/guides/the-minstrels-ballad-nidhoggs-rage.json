@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss",
@@ -47,6 +48,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game-data", "cgwiki"]
+            },
+            "glance": {
+              "see": "The duty is The Minstrel's Ballad: Nidhogg's Rage.",
+              "do": "Use a plan for the Extreme version.",
+              "say": "The story trial against Nidhogg is another fight. Agree on who takes which tower and which add before you pull."
             }
           },
           {
@@ -62,6 +68,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "You run this unsynced.",
+              "do": "Don't wait for every mechanic.",
+              "say": "With high damage you skip parts of this fight. These cards are for a fight at the real level."
             }
           }
         ]
@@ -91,8 +102,9 @@
             "see": "Four Darkdragon Dive towers appear as High Jump marks players",
             "detail": "Every tower needs a player. Put High Jump puddles at the perimeter, then return through your assigned path for the following Geirskogul, Soul Tether, and Super Jump sequence. Healers should be near a tank for the first tower set.",
             "cues": ["spread", "proximity"],
+            "castActionIds": [6064, 6066, 6106],
             "roleNotes": {
-              "tank": "Take Soul Tethers from healers and be available for a tower.",
+              "tank": "Stand in your own tower first. After the towers, take a Soul Tether from a healer.",
               "healer": "Place High Jump at the edge, then stay near a tank for towers."
             },
             "trust": {
@@ -100,6 +112,41 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Four towers appear and both healers get a marker.",
+              "do": "Stand in your tower.",
+              "say": "An empty tower hits everybody hard and can end the fight. With a jump marker, stay out of the towers and leave its puddle at the edge.",
+              "roles": {
+                "healer": {
+                  "do": "Take your marker to the edge.",
+                  "say": "Stay out of the towers and near a tank, because you get a purple tether next and the tank has to take it off you."
+                },
+                "tank": {
+                  "do": "Stand in your own tower first.",
+                  "say": "An empty one can end the fight. Then take the purple tether off a healer: step in between and carry it away, because it blows up in a circle."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [6066],
+                  "see": "Geirskogul is cast from the puddles.",
+                  "do": "Get out of the lines.",
+                  "say": "Lines go out from Nidhogg and every puddle at somebody. New jump markers still go to the edge of the arena.",
+                  "roles": {
+                    "tank": {
+                      "do": "Take the tether, stay out of the lines.",
+                      "say": "If a purple tether is on a healer, step in between and carry it away from the others. It blows up in a circle."
+                    }
+                  }
+                },
+                {
+                  "casts": [6106],
+                  "see": "Super Jump is aimed at one of the puddles.",
+                  "do": "Run to the far side of the arena.",
+                  "say": "The closer you are to where he lands, the more it hurts. Get out of the Geirskogul lines first, because those hit earlier."
+                }
+              ]
             }
           },
           {
@@ -107,18 +154,30 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Shadow adds",
-            "command": "Tank the side adds apart; kill every add before Chorus.",
+            "command": "Tank the side adds apart; kill all three before Mortal Chorus.",
             "see": "Shadow Brobinyak, Shadow Falak, and Shadow Dragon appear",
-            "detail": "This is a kill check: Final Chorus wipes if an add remains. Tanks keep Brobinyak and Falak separate and face them away; the untankable Shadow Dragon is avoided while the tanked adds die. Prioritize Brobinyak, then Falak, then the dragon if your group uses the established kill order.",
+            "detail": "This is a kill check: an add that still lives when Nidhogg casts Mortal Chorus means a wipe, and Final Chorus follows 20 seconds later. Tanks keep Brobinyak and Falak separate and face them away; the untankable Shadow Dragon is avoided while the tanked adds die. Kill Brobinyak, then Falak, then the dragon. When Brobinyak is dead, the tanks swap on Falak, because a hit at three stacks of its Magic Vulnerability Up kills. At about 60% health the dragon roars and gives everybody Vulnerability Up, and from then on its claw and fireball kill.",
             "cues": ["adds"],
             "roleNotes": {
-              "tank": "Take one side add each, keep them apart, and face their attacks away."
+              "tank": "Take one side add each, keep them apart, and face their attacks away. Swap on Falak when Brobinyak is dead, before anybody has three stacks."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "aspects"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three shadow dragons appear.",
+              "do": "Kill Brobinyak, Falak, then the Dragon.",
+              "say": "If one still lives at Nidhogg's Mortal Chorus, everybody dies. Keep out of the Shadow Dragon's claw and fireballs. After it roars, they kill you.",
+              "roles": {
+                "tank": {
+                  "do": "Take one each, apart and turned away.",
+                  "say": "Brobinyak is west, Falak east. When Brobinyak is dead, swap on Falak. With 3 stacks of its debuff, the next big hit kills the tank."
+                }
+              }
             }
           },
           {
@@ -130,11 +189,32 @@
             "see": "Blue Fang and red Claw tethers assign the party",
             "detail": "Damage to a Fangbound player heals the Fang. The Claw cannot be damaged normally; its tethered players destroy it by deliberately taking their assigned orb damage. Keep the two jobs distinct before Eye of the Tyrant resolves.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [6077, 6061],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "aspects"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A blue Fang and a red Claw tether to you.",
+              "do": "Red pops orbs, blue stays out.",
+              "say": "Damage on a red player hurts the Claw, damage on a blue one heals the Fang. Hit the Fang. Both must be gone before their long cast ends, or everybody dies.",
+              "roles": {
+                "tank": {
+                  "do": "Swap when the boss tank is blue.",
+                  "say": "Every hit on a tank with the blue tether heals the Fang. Swap again each time the tethers change."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [6061],
+                  "see": "Eye of the Tyrant marks a blue player.",
+                  "do": "Red tether, stack on the marker.",
+                  "say": "The marked player moves away from the Fang. The other two blue ones stay out, because every hit on them heals the Fang."
+                }
+              ]
             }
           },
           {
@@ -146,11 +226,25 @@
             "see": "Nidhogg appears at an arena edge and Roar markers appear",
             "detail": "His dive covers half the arena. Clear its path first, then separate for the orange sky circles and avoid the floor circles; standing in a floor circle inflicts Hysteria. Do not use a fixed clock spot—the visible entry edge is the cue.",
             "cues": ["lane", "spread"],
+            "castActionIds": [6039, 6042],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "clees"]
+            },
+            "glance": {
+              "see": "Nidhogg is gone and shows up at the edge.",
+              "do": "Get out of his lane, then spread out.",
+              "say": "His dive hits half the arena and can kill you. Keep apart if you have an orange arrow. In the first phase he dives twice, from another edge.",
+              "cases": [
+                {
+                  "casts": [6042],
+                  "see": "Dark circles open under players.",
+                  "do": "Step out of the circle.",
+                  "say": "It hurts and makes you run around in fear. Look where his next dive or blast hits before you step out."
+                }
+              ]
             }
           },
           {
@@ -162,7 +256,7 @@
             "see": "Nidhogg begins casting Hot Wing or Hot Tail",
             "detail": "The casts can arrive in either order. Hot Wing makes Nidhogg's sides unsafe; Hot Tail makes the head-to-tail line unsafe. Read the cast each time instead of memorizing a fixed sequence, and bait any following floor Roars away from the next safe space.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [6044, 6046],
+            "castActionIds": [6044, 6045, 6046, 6047],
             "castBar": {
               "abilityName": "Hot Wing",
               "alternateAbilityNames": ["Hot Tail"],
@@ -173,6 +267,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "game-data"]
+            },
+            "glance": {
+              "see": "Nidhogg casts Hot Wing or Hot Tail.",
+              "do": "Read the name and move.",
+              "say": "Wing hits both sides, Tail hits the line from his head to his tail. Nothing is drawn on the floor.",
+              "cases": [
+                {
+                  "casts": [6044, 6045],
+                  "see": "Nidhogg casts Hot Wing.",
+                  "do": "Stand under him, or at head or tail.",
+                  "say": "Both of his sides are hit, right out to the walls. Nothing is drawn on the floor."
+                },
+                {
+                  "casts": [6046, 6047],
+                  "see": "Nidhogg casts Hot Tail.",
+                  "do": "Stand at his side.",
+                  "say": "The whole line from his head to his tail is hit, and so is the floor under him. Nothing is drawn on the floor."
+                }
+              ]
             }
           },
           {
@@ -198,6 +311,21 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "clees", "game-data"]
+            },
+            "glance": {
+              "see": "Nidhogg casts Akh Morn on somebody.",
+              "do": "Stack up and stay together.",
+              "say": "It hits four times at first and once more with every cast, up to seven. Don't leave after the first hit.",
+              "roles": {
+                "tank": {
+                  "do": "Stack up, and watch your stacks.",
+                  "say": "Bitter Hate grows on whoever holds the boss, and 8 stacks kill. Swap at 5 or 6. Akh Morn gets one more hit each time, so save something for it."
+                },
+                "healer": {
+                  "do": "Stack up and heal through every hit.",
+                  "say": "It starts with four hits and gets one more with every cast, up to seven. Keep your strongest heals for the later ones."
+                }
+              }
             }
           },
           {
@@ -205,15 +333,21 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Flame Blast patterns",
-            "command": "Read the Hot cast and move after each Flame Blast explodes.",
+            "command": "Read the order of the orbs and stay clear of the next blast.",
             "see": "Flame Blast orb clusters appear with Hot Wing or Hot Tail",
-            "detail": "The patterns alternate. For Wing, resolve Wing, bait floor Roars, move through center after the edge explosions, then spread to corners for sky Roars. For Tail, start at the last-spawn corner, move center after the first blast, then take a safe cardinal after the second while avoiding the aimed Tail and final blast.",
+            "detail": "The patterns alternate. For Wing, resolve Wing, bait floor Roars, move to the center before the outer clusters explode, then spread to the corners before the center cluster does, for the sky Roars. For Tail, start at the last-spawn corner, move center after the first blast, then take a safe cardinal after the second while avoiding the aimed Tail and final blast.",
             "cues": ["sequence", "lane"],
+            "castActionIds": [6075],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "clees", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Orbs drop, and each group will burst in a cross.",
+              "do": "See where the first orbs drop.",
+              "say": "Outside first: wait in the middle, then go to the corners, apart. Middle first: wait in the last corner, go in after the burst, then to a safe side."
             }
           }
         ]
@@ -223,17 +357,17 @@
       {
         "id": "cgwiki",
         "title": "The Minstrel's Ballad: Nidhogg's Rage",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad%3A_Nidhogg%27s_Rage",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Minstrel%27s_Ballad:_Nidhogg%27s_Rage?oldid=1512564",
         "kind": "wiki",
-        "revision": "retrieved-2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1512564",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
         "title": "The Minstrel's Ballad: Nidhogg's Rage Guide — Nidhogg Trial Mechanics",
         "url": "https://eorzeantavern.com/nidhoggs-rage/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "clees",
@@ -257,6 +391,36 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Minstrel's Ballad: Nidhogg's Rage",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Extreme/Ex5Nidhogg/Ex5Nidhogg.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "clees-2",
+        "title": "clees.me: The Minstrel's Ballad: Nidhogg's Rage",
+        "url": "https://web.archive.org/web/2024/https://clees.me/guides/nidhogg-ex/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameranbu",
+        "title": "gameranbu.jp: The Minstrel's Ballad: Nidhogg's Rage",
+        "url": "https://gameranbu.jp/ff14/e191489953176a602d43",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "xivjpraids",
+        "title": "xivjpraids.com: The Minstrel's Ballad: Nidhogg's Rage",
+        "url": "https://xivjpraids.com/3.0_heavensward/extreme_trials/nidhogg/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

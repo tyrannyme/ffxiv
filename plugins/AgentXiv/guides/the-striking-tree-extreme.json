@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -58,6 +59,48 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "ffxivguild", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Lightning orbs lie on the ground.",
+              "do": "Leave three orbs for the off-tank.",
+              "say": "The next hit on the tank kills without Surge Protection, and three orbs give it. It has no cast bar and hits around the tank, so keep away from them.",
+              "roles": {
+                "tank": {
+                  "do": "Off-tank: take 3 orbs, then Provoke.",
+                  "say": "Shock Strike has no cast bar and kills you without Surge Protection. Swap again before yours runs out. A fourth orb only cuts your healing."
+                },
+                "healer": {
+                  "do": "Leave the orbs, heal the active tank.",
+                  "say": "The big hit on the tank has no cast bar. A tank who took more than three orbs gets less healing from you."
+                }
+              }
+            }
+          },
+          {
+            "id": "thunderstorm-out-of-the-water",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Thunderstorm",
+            "command": "Leave the water and the ground circles, and spread out.",
+            "see": "Circles appear on players and on the ground",
+            "detail": "The water electrifies together with the hit, so everyone belongs on the raised floor around Ramuh, with the circles apart. If somebody is held by Chaos, exactly one player with a circle brings it to them. The ground circles hit too, and leave Lightning Orbs.",
+            "cues": ["spread"],
+            "castActionIds": [2286, 2287, 2288],
+            "castBar": {
+              "abilityName": "Thunderstorm",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki", "ffxivinfo", "ffxivguild"]
+            },
+            "glance": {
+              "see": "Circles appear on players and on the ground.",
+              "do": "Out of the water, out of every circle.",
+              "say": "The water gets electrified too. Stay on the raised floor, with your circle off the others. Someone stunned? Just one of you puts a circle on them."
             }
           },
           {
@@ -79,6 +122,27 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "ffxivguild"]
+            },
+            "castActionIds": [2290, 2285],
+            "glance": {
+              "deadly": true,
+              "see": "Two players get a crosshair, then can’t move.",
+              "do": "Put one Thunderstorm circle on them.",
+              "say": "Otherwise they walk to Ramuh and his next hit kills them. One circle frees them, two on top of each other can kill them.",
+              "cases": [
+                {
+                  "casts": [2290],
+                  "see": "Two players get a crosshair.",
+                  "do": "Marked? Go to your agreed spot.",
+                  "say": "You can’t move in a moment. One friend with a Thunderstorm circle has to stand on you, or you walk to Ramuh and die. Not two: that can kill."
+                },
+                {
+                  "casts": [2285],
+                  "see": "Ramuh casts Thunderspark.",
+                  "do": "Step away from Ramuh.",
+                  "say": "It hits everyone close around him, and kills whoever is walking to him in a daze. Free them with a Thunderstorm circle before that."
+                }
+              ]
             }
           },
           {
@@ -99,6 +163,27 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "ffxivguild"]
+            },
+            "castActionIds": [2289],
+            "glance": {
+              "deadly": true,
+              "see": "Six Grey Arbiters appear around the arena.",
+              "do": "Kill all six.",
+              "say": "If even one is alive when Ramuh casts Judgment Bolt, everyone dies. Stunned friends still need a Thunderstorm circle in the meantime.",
+              "roles": {
+                "tank": {
+                  "do": "Keep Ramuh away from the others.",
+                  "say": "You still need Surge Protection, and his hit on you reaches everyone near you. Watch where the party goes to kill the six."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [2289],
+                  "see": "Ramuh casts Judgment Bolt.",
+                  "do": "Heal up, big hit on everyone.",
+                  "say": "You live through it if all six Arbiters are dead. If one is still alive, it kills everyone."
+                }
+              ]
             }
           },
           {
@@ -110,6 +195,7 @@
             "see": "A lightning tether links two non-main-tank players",
             "detail": "Actions damage the tethered players and the damage escalates. Have only one of them collect three orbs to gain Surge Protection, break the tether, and clear both debuffs. Keep enough orbs reserved for the next tank swap.",
             "cues": ["sequence"],
+            "castActionIds": [2291],
             "roleNotes": {
               "healer": "Avoid routine casts while tethered; use only emergency healing until the break.",
               "tank": "If tethered while off-tank, resolve it without consuming the next active tank's three-orb set."
@@ -119,6 +205,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "ffxivguild"]
+            },
+            "glance": {
+              "see": "Lightning ties two players together.",
+              "do": "One of the two takes three orbs.",
+              "say": "Until then both stop attacking, because every action hurts you. Only one takes the orbs, or there aren’t enough left for the tanks.",
+              "roles": {
+                "healer": {
+                  "do": "Tied? Only heal in an emergency.",
+                  "say": "Every action hurts you until one of the two has taken three orbs. If you aren’t tied, heal both, they keep losing health."
+                }
+              }
             }
           }
         ]
@@ -128,9 +225,10 @@
       {
         "id": "cgwiki",
         "title": "The Striking Tree (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Striking_Tree_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Striking_Tree_%28Extreme%29?oldid=1439440",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1439440"
       },
       {
         "id": "ffxivinfo",
@@ -138,14 +236,14 @@
         "url": "https://www.ffxivinfo.com/trials/ramuh-extreme",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxivguild",
         "title": "FFXIV Ramuh Extreme Mode (The Striking Tree)",
         "url": "https://ffxivguild.com/ffxiv-ramuh-ex-extreme-mode-the-striking-tree/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -154,6 +252,15 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: The Striking Tree (Extreme)",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/RealmReborn/Extreme/Ex5Ramuh/Ex5Ramuh.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

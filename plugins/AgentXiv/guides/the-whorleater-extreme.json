@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -47,13 +48,28 @@
             "mechanicName": "Spinning Dive → Body Slam",
             "command": "Clear the dive lane, then stand far from Leviathan.",
             "see": "A water spout marks Leviathan's approach from an edge",
-            "detail": "The spout tells you which path the dive will cross; move clear, then reset for the following tilt on the side farthest from Leviathan. After the first Tidal Wave, the railings are gone, so either knockback can throw you overboard.",
+            "detail": "The spout tells you which path the dive will cross; move clear, then reset for the following tilt on the side farthest from Leviathan. After the first Tidal Wave, the railings are gone, so either knockback can throw you overboard. The big circles before a dive slow you down for a long time. Once the Gyre Spumes are dead and the Elemental Converter is ready, the next dive is followed by Tidal Wave, so use it right after that dive.",
             "cues": ["lane", "knockback"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "lodestone-guide"]
+            },
+            "castActionIds": [2095],
+            "glance": {
+              "deadly": true,
+              "see": "Water splashes up at one side of the ship.",
+              "do": "Get out of the path in front of it.",
+              "say": "He dives straight across from there, often twice. Then he slams the ship and you slide towards him, so stand at the end far away from him.",
+              "cases": [
+                {
+                  "casts": [2095],
+                  "see": "Big circles appear, and Leviathan dives next.",
+                  "do": "Leave the circle, look for the splash.",
+                  "say": "He dives straight across from the splash. Is the Converter ready? Use it right after the dive, because Tidal Wave comes next and kills everyone."
+                }
+              ]
             }
           },
           {
@@ -61,15 +77,21 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Gyre Spumes → Converter → Tidal Wave",
-            "command": "Kill Gyre Spumes; activate the Converter after the dive.",
+            "command": "Kill Gyre Spumes. Converter ready? Use it after the next dive.",
             "see": "Four yellow Gyre Spumes appear and Leviathan dives north or south",
-            "detail": "Gyre Spumes drain the Elemental Converter, so kill them with time for it to recharge. After the north/south Spinning Dive, use the Converter's shield before Tidal Wave; missing its activation wipes the party. The first use also removes the railings.",
+            "detail": "Gyre Spumes drain the Elemental Converter, so kill them with time for it to recharge, but not all four at the same moment: each one hits everyone when it dies. If they die slowly, ordinary dives and a slam come first. Once the Converter is ready, wait for the next Spinning Dive, from the north or south, then use the Converter's shield before Tidal Wave; missing its activation wipes the party. The first Tidal Wave also takes the railings, and a slam always follows it.",
             "cues": ["adds", "raidwide"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "lodestone-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four yellow orbs appear.",
+              "do": "Kill the orbs, then use the Converter.",
+              "say": "Each orb hits everyone when it dies, so not all at once. Converter ready? Use it after the next dive, or Tidal Wave kills everyone. Then he slams the ship."
             }
           },
           {
@@ -86,6 +108,27 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "lodestone-guide"]
+            },
+            "castActionIds": [1866, 1865],
+            "glance": {
+              "deadly": true,
+              "see": "A Wavetooth Sahagin climbs on board.",
+              "do": "Stun it and kill it first.",
+              "say": "It takes away control of your character, and without the railings you can run right off the ship. Its puddles do the same.",
+              "cases": [
+                {
+                  "casts": [1866],
+                  "see": "The Wavetooth Sahagin casts Dreadwash.",
+                  "do": "Stun it.",
+                  "say": "If the cast finishes, you all lose control for a few seconds and can run off the ship."
+                },
+                {
+                  "casts": [1865],
+                  "see": "A circle appears on the floor.",
+                  "do": "Get out of the circle.",
+                  "say": "It leaves a puddle. Step in it and you lose control, and you can run right off the ship. Stun the Sahagin and kill it."
+                }
+              ]
             }
           },
           {
@@ -108,6 +151,33 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "His head is on one side, his tail on the other.",
+              "do": "Physical ranged: tail. Magic: head.",
+              "say": "The head throws arrows and bullets back at you, the tail throws magic back.",
+              "roles": {
+                "tank": {
+                  "do": "Take one end each.",
+                  "say": "Head: stand away from the others, his line hits hard. Tail: every heal on you puts a stack on the healer, so use your cooldowns."
+                },
+                "healer": {
+                  "do": "Only one of you heals the tail tank.",
+                  "say": "Every heal on them gives you a stack of Briny Veil, and at 16 you can’t act at all. Swap before that. Your attacks belong on the head."
+                },
+                "melee": {
+                  "do": "Hit the tail.",
+                  "say": "You can stand behind him there, and you share the hit that the tail’s tank would take alone."
+                },
+                "ranged": {
+                  "do": "Hit the tail.",
+                  "say": "The head throws your damage back at you."
+                },
+                "caster": {
+                  "do": "Hit the head.",
+                  "say": "The tail throws your damage back at you."
+                }
+              }
             }
           },
           {
@@ -127,6 +197,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "lodestone-guide"]
+            },
+            "glance": {
+              "see": "Four blue orbs appear in the middle.",
+              "do": "Leave the orbs to the tanks.",
+              "say": "They blow up after about 35 seconds, and it hurts more the closer you are. A dive and a slam come before that, so keep watching for the splash.",
+              "roles": {
+                "tank": {
+                  "do": "Hit them and take them to a corner.",
+                  "say": "They follow whoever hits them first. Stay away from the other tank and the party, and use a strong cooldown before they blow up."
+                }
+              }
             }
           }
         ]
@@ -136,10 +217,10 @@
       {
         "id": "cgwiki",
         "title": "The Whorleater (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Whorleater_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Whorleater_%28Extreme%29?oldid=1498189",
         "kind": "wiki",
-        "revision": "retrieved-2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1498189",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
@@ -147,7 +228,7 @@
         "url": "https://www.ffxivinfo.com/trials/leviathan-extreme",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "lodestone-guide",
@@ -155,7 +236,7 @@
         "url": "https://na.finalfantasyxiv.com/lodestone/character/41205131/blog/5298901/",
         "kind": "community",
         "author": "Peregrine Waster",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -164,6 +245,22 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Whorleater (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/trial/levi-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxivguild",
+        "title": "ffxivguild.com: The Whorleater (Extreme)",
+        "url": "https://ffxivguild.com/?p=6708",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
