@@ -21,6 +21,7 @@
     "variant": "synced-extreme",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -79,6 +80,32 @@
         },
         "cards": [
           {
+            "id": "spikesicle-lines-and-ice-bombs",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Spikesicle",
+            "command": "Start inside the curve of the second line, then cross.",
+            "see": "Ten lines show on the floor one after another, at the start and again in the ice phase",
+            "detail": "Icicles fly down the lines in the order they showed up. Each one leaves an ice bomb that blows up in a 13-yalm circle, also in that order. Start at the side edge that the second line curves around, and cross the middle after the first two icicles. A hit makes you deal less damage and take more. In the ice phase an avalanche hits half the arena while it goes on.",
+            "cues": ["lane", "sequence"],
+            "castActionIds": [36850],
+            "castBar": {
+              "abilityName": "Spikesicle",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "wtfdig"]
+            },
+            "glance": {
+              "see": "Curved lines show on the floor, one after another.",
+              "do": "Stand inside the second line's curve.",
+              "say": "Ten icicles fly in that order, and each leaves a bomb with a big blast. After two icicles, cross the middle. On snow an avalanche comes too."
+            }
+          },
+          {
             "id": "mountain-fire-tank-towers",
             "type": "lead",
             "placement": "lead",
@@ -101,6 +128,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A tower appears in front of Valigarmanda.",
+              "do": "Hide right behind the tank in the tower.",
+              "say": "Fire covers everything but a thin wedge behind that tank. It happens six times, and the boss can move after each one.",
+              "roles": {
+                "tank": {
+                  "do": "Take turns in the tower.",
+                  "say": "Six hard hits, so use a cooldown each time. The last one to stand in it can't take the next one too."
+                }
+              }
             }
           },
           {
@@ -110,8 +149,8 @@
             "mechanicName": "Triscourge",
             "command": "Check your timer; take the phase's required floor state.",
             "see": "Triscourge resolves after Skyruin and elemental debuff icons appear",
-            "detail": "Skyruin changes the floor and Triscourge assigns timed fire, ice, and lightning jobs. Use party-assigned positions: fire resolves stacks or spreads, ice requires movement or levitation as indicated, and lightning requires the opposite levitation state.",
-            "cues": ["sequence", "spread"],
+            "detail": "Triscourge gives everyone timed fire, ice, and lightning jobs. Fire is always a stack with the healers and lightning always a spread. In the fire phase the stack hits three times and leaves burning floor each time, so step on together after every hit. On the tiles everyone in a stack floats, or everyone stands. Ice changes with the floor: keep moving in the fire phase, levitate on the tiles, and in the ice phase the tanks carry it far from the group. On the tiles, lightning has to stay on the ground.",
+            "cues": ["sequence", "spread", "stack"],
             "castActionIds": [36839],
             "castBar": {
               "abilityName": "Triscourge",
@@ -122,6 +161,127 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "Fire, ice and lightning marks appear over people.",
+              "do": "Fire: stack. Lightning: spread.",
+              "say": "On fire, the stack hits three times, so step off the flames, and ice means keep moving. On tiles, stacks all float or all stand, ice floats, lightning stands.",
+              "roles": {
+                "tank": {
+                  "do": "Fire: stack. Lightning: spread.",
+                  "say": "On snow you carry the ice, so go far from everyone. On tiles, stacks all float or all stand, ice floats, lightning stands. On fire, ice means keep moving."
+                }
+              }
+            }
+          },
+          {
+            "id": "volcanic-drop-go-opposite",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Volcanic Drop",
+            "command": "Go to the side away from the erupting volcano.",
+            "see": "In the fire phase, one of the two volcanoes beside the arena erupts",
+            "detail": "It lands on the volcano's side in a 20-yalm circle that reaches past the middle of the arena. Small circles under people's feet follow, so keep stepping out of them.",
+            "cues": ["cleave"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One of the two volcanoes erupts.",
+              "do": "Go all the way to the other side.",
+              "say": "The hit reaches past the middle of the arena. After that, step out of the small circles under your feet."
+            }
+          },
+          {
+            "id": "body-tells-three-attacks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Slithering Strike / Strangling Coil / Susurrant Breath",
+            "command": "Claws: far back. Wind: center. Beak: front corner.",
+            "see": "Valigarmanda raises its claws, circles the arena in wind, or opens a glowing beak",
+            "detail": "There is no cast bar, only the movement. The claws hit the front half, the wind hits everything but the center, and the breath is a cone that leaves the two front corners free. The phase adds something right after: pairs in fire, crossing lines in ice, circles under your feet in lightning. Those lines are stars from five spheres and cover most of the floor: the safe spot is near the front, on the side away from the northernmost sphere.",
+            "cues": ["cleave", "donut"],
+            "castActionIds": [36805, 36806, 36807, 36809, 36810, 36811, 36813, 36814, 36815],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "It raises its claws, circles in wind or opens its beak.",
+              "do": "Claws: back. Wind: center. Beak: corner.",
+              "say": "It has no cast bar, so watch how it moves. On fire, stand with your partner right after. On snow, lines from five ice spheres follow.",
+              "cases": [
+                {
+                  "casts": [36809, 36811],
+                  "see": "It holds its claws over the arena.",
+                  "do": "Go to the back, far away from it.",
+                  "say": "The front half gets hit. In the fire phase, stand with your partner right after."
+                },
+                {
+                  "casts": [36810],
+                  "see": "It holds its claws over the arena.",
+                  "do": "Go to the back, far away from it.",
+                  "say": "Then five spheres shoot lines over most of the floor. Go near the front, to the side away from the northernmost sphere. Mind the avalanche."
+                },
+                {
+                  "casts": [36813, 36815],
+                  "see": "It flies around the arena in strong wind.",
+                  "do": "Go to the center.",
+                  "say": "Everything but the center gets hit. In the fire phase, stand with your partner right after."
+                },
+                {
+                  "casts": [36814],
+                  "see": "It flies around the arena in strong wind.",
+                  "do": "Go to the center.",
+                  "say": "Then five spheres shoot lines over most of the floor. Go near the front, to the side away from the northernmost sphere. Mind the avalanche."
+                },
+                {
+                  "casts": [36805, 36807],
+                  "see": "It opens its beak and the beak glows.",
+                  "do": "Go to a front corner.",
+                  "say": "The breath covers everything but the two corners next to the boss. In the fire phase, stand with your partner right after."
+                },
+                {
+                  "casts": [36806],
+                  "see": "It opens its beak and the beak glows.",
+                  "do": "Go to a front corner.",
+                  "say": "Then five spheres shoot lines over most of the floor. Go near the front, to the side away from the northernmost sphere. Mind the avalanche."
+                }
+              ]
+            }
+          },
+          {
+            "id": "calamitous-cry-beacons",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ruin Foretold → Calamitous Cry",
+            "command": "Kill the three beacons; share the lines, tanks in front.",
+            "see": "Three beacons appear and Ruinous Power starts to fill",
+            "detail": "All three beacons have to die before the gauge reaches 100. Until then, two lines hit again and again: each light party shares one with its healer, and the tank stands in front because the first person takes the most.",
+            "cues": ["adds", "line-stack"],
+            "castActionIds": [38546, 36866],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three beacons appear and a gauge starts to fill.",
+              "do": "Kill the beacons and share the lines.",
+              "say": "They must be dead before the gauge is full. Keep sharing the lines with your half of the group, behind the tank.",
+              "roles": {
+                "tank": {
+                  "do": "Stand in front of your half.",
+                  "say": "Whoever is first in the line takes the hardest hit. Kill the beacons before the gauge is full."
+                }
+              }
             }
           },
           {
@@ -131,7 +291,7 @@
             "mechanicName": "Thunderous Breath",
             "command": "Levitate and take the gap between sphere lines.",
             "see": "Thunderous Breath casts as Arcane Spheres appear in the tile arena",
-            "detail": "The breath requires levitation. In its later form, Arcane Spheres cut lane AoEs across the arena: use a glowing tile in an empty lane while remaining levitated.",
+            "detail": "The breath covers the whole arena, and only levitation avoids it. Arcane Spheres shoot lines through five of the six lanes at the same time: use a glowing tile in the empty lane.",
             "cues": ["lane", "sequence"],
             "castActionIds": [36834],
             "castBar": {
@@ -143,6 +303,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "Spheres line up at the side of the tiles.",
+              "do": "Float on a tile in the empty lane.",
+              "say": "The breath hits everyone on the ground. The spheres shoot down five of the six lanes, so look for the one without a sphere."
             }
           },
           {
@@ -152,7 +317,7 @@
             "mechanicName": "Hail of Feathers → Blighted Bolt",
             "command": "Kill one Feather of Ruin before the blast.",
             "see": "Hail of Feathers summons six feathers around the arena",
-            "detail": "The feathers first resolve proximity damage. Destroy at least one before Blighted Bolt; its remaining explosions leave the next movement and spread checks to resolve around the arena.",
+            "detail": "The feathers hurt less the further away you are when they land. Destroy at least one before Blighted Bolt: every other one blows up in an 8-yalm circle. The same bolt strikes whoever floats, so stand on a plain tile, best where the dead feather was.",
             "cues": ["adds", "proximity"],
             "castActionIds": [36829, 36831],
             "castBar": {
@@ -165,6 +330,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "Six feathers land around the arena, one by one.",
+              "do": "Kill one feather and stand there.",
+              "say": "Stay far from each one as it lands. Then the living ones explode and lightning strikes whoever floats, so stand on the dead one's plain tile.",
+              "cases": [
+                {
+                  "casts": [36831],
+                  "see": "It casts Blighted Bolt.",
+                  "do": "Stand on the dead feather's plain tile.",
+                  "say": "The lightning strikes whoever floats, and every feather still alive explodes. The plain tile where you killed one is safe from both."
+                }
+              ]
             }
           },
           {
@@ -173,8 +351,8 @@
             "placement": "support",
             "mechanicName": "Ruinfall",
             "command": "Tanks share center; stand north before the knockback.",
-            "see": "Ruinfall casts, two center towers form, and south circles appear",
-            "detail": "Both tanks mitigate and share the center tower while the party stays clear. A frontal knockback follows; position north so it cannot send you into the south-edge AoEs. Knockback immunity is valid.",
+            "see": "Ruinfall casts, a shared tower forms in the center, and south circles appear",
+            "detail": "Both tanks mitigate and share the center tower while the party stays clear. A push to the south follows, 25 yalms on a platform 30 deep: start north so it cannot throw you off the edge, then get out of the southern circles, which go off right after. Knockback immunity is valid.",
             "cues": ["tankbuster", "knockback"],
             "castActionIds": [36860],
             "castBar": {
@@ -190,6 +368,66 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A tower in the center, circles in the south.",
+              "do": "Go north before the push.",
+              "say": "It throws you 25 yalms south, off the edge if you start too far back. Then get out of the circles. Arm's Length or Surecast stops the push.",
+              "roles": {
+                "tank": {
+                  "do": "Share the tower, then go north.",
+                  "say": "Both of you take the hit with a cooldown. The push comes about two seconds later. Arm's Length stops it."
+                }
+              }
+            }
+          },
+          {
+            "id": "northern-cross-avalanche",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Northern Cross",
+            "command": "Leave the half the avalanche comes down on.",
+            "see": "In the ice phase, arrows on the snow show where an avalanche comes from",
+            "detail": "The avalanche hits one diagonal half of the arena. It comes together with other attacks, so find the half that is safe first, then the safe spot for the other attack inside it.",
+            "cues": ["cleave"],
+            "castActionIds": [36827, 36828],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Arrows show an avalanche coming over the snow.",
+              "do": "Go to the half without arrows.",
+              "say": "It buries half the arena, cut from corner to corner. Another attack comes with it, so look for a spot in the safe half that avoids both."
+            }
+          },
+          {
+            "id": "freezing-dust-keep-moving",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Freezing Dust",
+            "command": "Keep moving until Freezing Up is gone.",
+            "see": "Freezing Dust casts in the ice phase",
+            "detail": "When the cast ends, everyone gets Freezing Up for about two seconds. Whoever stands still in that time is frozen in ice, and the others have to break them out.",
+            "cues": ["sequence"],
+            "castActionIds": [36848],
+            "castBar": {
+              "abilityName": "Freezing Dust",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "It casts Freezing Dust.",
+              "do": "Keep moving.",
+              "say": "Don't stop when the cast ends, the cold lasts about two more seconds. Whoever stands still is frozen, and the others have to break the ice."
             }
           },
           {
@@ -214,6 +452,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "game8", "bossmod"]
+            },
+            "glance": {
+              "see": "A mark appears over two people, usually the tanks.",
+              "do": "Stay away from the marked two.",
+              "say": "Each takes a big hit in a circle. Nobody else should be in it.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Move apart and use a cooldown.",
+                  "say": "Each of you takes a big hit in a circle. Keep it off each other and everyone else."
+                }
+              }
             }
           }
         ]
@@ -242,16 +492,41 @@
         "title": "Worqor Lar Dor (Extreme) Trial Guide",
         "url": "https://game8.co/games/Final-Fantasy-XIV/archives/462908",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Ex1 Valigarmanda",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Dawntrail/Extreme/Ex1Valigarmanda",
+        "title": "BossMod: Worqor Lar Dor (Extreme)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Extreme/Ex1Valigarmanda/Ex1Valigarmanda.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Worqor Lar Dor (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/trial/valigarmanda-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Worqor Lar Dor (Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Worqor_Lar_Dor_%28Extreme%29?oldid=1531112",
+        "kind": "wiki",
+        "revision": "oldid 1531112",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "wtfdig",
+        "title": "WTFDIG: Worqor Lar Dor (Extreme)",
+        "url": "https://github.com/mczub/wtfdig/tree/b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "kind": "code",
+        "revision": "b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -57,6 +58,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "hector", "bossmod"]
+            },
+            "glance": {
+              "see": "Arkveld raises one arm.",
+              "do": "Go to the other side, then cross over.",
+              "say": "The slam is followed by a wide blast on that side. Wait for the blast, then cross at once, because the other arm follows four seconds later."
             }
           },
           {
@@ -66,7 +72,7 @@
             "mechanicName": "Wyvern's Siegeflight",
             "command": "Read the cracks; stack with your light party.",
             "see": "Arkveld jumps to the edge and red or white cracks form",
-            "detail": "Red cracks leave the middle safe after the dash; white cracks leave the sides safe and add a rolling middle line. Resolve the paired healer stacks in the safe lane.",
+            "detail": "Red cracks leave the middle safe after the dash; white cracks leave the sides safe. Resolve the paired healer stacks in the safe lane. After the first of two flights, puddles drop under players and a line rolls across the whole arena.",
             "cues": ["lane", "stack"],
             "castActionIds": [43899, 43902, 45097, 45098],
             "trust": {
@@ -74,6 +80,122 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "hector", "bossmod"]
+            },
+            "glance": {
+              "see": "Arkveld jumps to the edge and the floor cracks.",
+              "do": "Off the cracks, then go by the colour.",
+              "say": "He charges along the cracks. Red then hits both sides, white hits the middle, and the floor doesn't show it. Share the healer's marker in your group of four.",
+              "cases": [
+                {
+                  "casts": [43902, 45098],
+                  "see": "The floor cracks red.",
+                  "do": "Off the cracks, then back to the middle.",
+                  "say": "He charges along the cracks, and then both sides blow up. Stack with your healer's group in the strip he charged through, two groups apart."
+                },
+                {
+                  "casts": [43899, 45097],
+                  "see": "The floor cracks white.",
+                  "do": "To the side of the cracks, and stay.",
+                  "say": "He charges along the cracks, and then a wider blast hits the middle. Stack with your healer's group, one group on each side."
+                }
+              ]
+            }
+          },
+          {
+            "id": "rush-three-charges-and-rings",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Rush",
+            "command": "Wait beside the third charge, then step into its circle.",
+            "see": "Lines on the floor show three charges, one after the other",
+            "detail": "The lines are gone before he charges, so remember where the third one ends. Every charge leaves a circle of 8 yalms, and three rings follow it outwards, two seconds apart. The third spot goes off last: step into its circle right after it blew up and stay near the edge, away from the rings of the other two.",
+            "cues": ["lane", "donut", "sequence"],
+            "castActionIds": [43909],
+            "castBar": {
+              "abilityName": "Rush",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "wtfdig"]
+            },
+            "glance": {
+              "see": "Lines on the floor show three charges.",
+              "do": "Wait beside the end of the third line.",
+              "say": "The lines vanish before he charges. Each charge leaves a circle, then rings roll outwards. Step into the third circle once it has blown up."
+            }
+          },
+          {
+            "id": "ouroblade-wild-energy-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wyvern's Ouroblade with Wild Energy",
+            "command": "Opposite the raised arm, and spread out there.",
+            "see": "Arkveld raises one arm in the middle and everyone gets a circle",
+            "detail": "The half of the arena on the side of the raised arm is hit, and all eight circles go off right after. Wild Energy leaves you taking more magic damage, so never stand in two circles.",
+            "cues": ["cleave", "spread"],
+            "castActionIds": [43915, 43917, 45105, 45106, 43932],
+            "castBar": {
+              "abilityName": "Wyvern's Ouroblade",
+              "alternateAbilityNames": ["Wild Energy"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "wtfdig"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Arkveld raises one arm and everyone gets a circle.",
+              "do": "Other half of the arena, spread out.",
+              "say": "He hits the half on the side of the raised arm. Two circles on one person can kill, so never overlap them to fit in.",
+              "cases": [
+                {
+                  "casts": [43932],
+                  "see": "Circles appear around players.",
+                  "do": "Keep your circle away from everyone.",
+                  "say": "It leaves you taking more magic damage, so standing in a second circle can kill you."
+                }
+              ]
+            }
+          },
+          {
+            "id": "steeltail-then-charge-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Steeltail Thrust, then Chainblade Charge",
+            "command": "Get out from behind him, then stack together.",
+            "see": "Arkveld lifts his tail",
+            "detail": "The tail hits a narrow line straight behind him and the floor doesn't show it. Then one player gets a stack marker that everybody shares. After Forged Fury the stack also leaves a large circle, so walk out of it.",
+            "cues": ["lane", "stack"],
+            "castActionIds": [43949, 45109, 43947],
+            "castBar": {
+              "abilityName": "Steeltail Thrust",
+              "alternateAbilityNames": ["Chainblade Charge"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "wtfdig"]
+            },
+            "glance": {
+              "see": "Arkveld lifts his tail.",
+              "do": "Don't stand behind him.",
+              "say": "His tail hits a narrow line straight behind him, and the floor doesn't show it. A stack marker for everyone comes next.",
+              "cases": [
+                {
+                  "casts": [43947],
+                  "see": "One player gets a stack marker.",
+                  "do": "Everyone stack on the marker.",
+                  "say": "The whole party shares this hit. Later in the fight it leaves a large circle on that spot, so walk out right after."
+                }
+              ]
             }
           },
           {
@@ -94,6 +216,57 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "hector", "bossmod"]
+            },
+            "glance": {
+              "see": "Six towers rise, then circles appear under players.",
+              "do": "Drop three circles, then take a tower.",
+              "say": "Keep the circles off the towers. An empty tower hits everyone. The four small ones hold up to two people each, the two big ones are for the tanks.",
+              "roles": {
+                "tank": {
+                  "do": "Drop three circles, then a big tower.",
+                  "say": "One tank for each big tower, with a cooldown up, because it is a tank hit. Keep the circles off the towers."
+                }
+              }
+            }
+          },
+          {
+            "id": "wyverns-vengeance-spikes",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wyvern's Vengeance and the tower spikes",
+            "command": "Keep away from the spikes until they have blown up.",
+            "see": "Circles roll across the arena while the tower spikes are still there",
+            "detail": "A circle that touches a spike blows it up a second later: six yalms around a small one, twelve around a big one, and one blast can set off the next. The first time Wild Energy follows on one role and then on the other.",
+            "cues": ["sequence", "spread"],
+            "castActionIds": [43926, 43952],
+            "castBar": {
+              "abilityName": "Wyvern's Vengeance",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "wtfdig"]
+            },
+            "glance": {
+              "see": "Circles roll across the floor towards the spikes.",
+              "do": "Stay away from the big spikes first.",
+              "say": "Every spike that is touched blows up a second later, and the big ones reach twice as far. Step between the rolling circles once the spikes are gone.",
+              "cases": [
+                {
+                  "casts": [43926],
+                  "see": "Circles roll outwards from the middle.",
+                  "do": "Stay away from the big spikes first.",
+                  "say": "Spikes blow up a second after they are touched, the big ones twice as wide. Then one role gets circles, and after it the other. Keep those apart."
+                },
+                {
+                  "casts": [43952],
+                  "see": "Circles roll in from one side of the arena.",
+                  "do": "Step between them, away from big spikes.",
+                  "say": "Spikes blow up a second after they are touched, the big ones twice as wide, and one can set off the next."
+                }
+              ]
             }
           },
           {
@@ -103,7 +276,7 @@
             "mechanicName": "Clamorous Chase",
             "command": "Take your number to the edge; bait the cleave out.",
             "see": "Everyone receives numbers 1 through 8 as Arkveld winds up",
-            "detail": "The dash resolves in number order, then cleaves toward the forward arm. Use the party's agreed clockwise or counter-clockwise plan, stay spaced from the previous target, and move in only after your dash.",
+            "detail": "He dashes to the players in the order of their numbers, and after each dash he hits the half of the arena on one side of him. The arm he raises decides the way round: either 1 west, 2 south, 3 east and 4 north, or 1 east, 2 south, 3 west and 4 north. Numbers 5 to 8 take the same four spots. The other way round the half that he hits lies over the group. Stay far from the last target, and move in only after your dash.",
             "cues": ["sequence", "cleave"],
             "castActionIds": [43955, 43958],
             "trust": {
@@ -111,6 +284,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "hector", "bossmod"]
+            },
+            "glance": {
+              "see": "Everyone gets a number from 1 to 8.",
+              "do": "To the edge, far from the last number.",
+              "say": "He jumps to each number in turn, then hits the half on one side of him. Be at your spot before your jump, and move in right after it.",
+              "cases": [
+                {
+                  "casts": [43958],
+                  "see": "Arkveld raises an arm and numbers appear.",
+                  "do": "1 west, 2 south, 3 east, 4 north.",
+                  "say": "Numbers 5 to 8 take the same four spots. The other way round he hits the group. Be at the edge before your jump, and move in right after it."
+                },
+                {
+                  "casts": [43955],
+                  "see": "Arkveld raises an arm and numbers appear.",
+                  "do": "1 east, 2 south, 3 west, 4 north.",
+                  "say": "Numbers 5 to 8 take the same four spots. The other way round he hits the group. Be at the edge before your jump, and move in right after it."
+                }
+              ]
             }
           },
           {
@@ -128,6 +320,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["icy-veins", "hector", "bossmod"]
+            },
+            "glance": {
+              "see": "Arkveld jumps to the edge and marks a player.",
+              "do": "Marked: by the big spike, then run over.",
+              "say": "The rest stand on the other side. The beam follows the marked player and blows up spikes. The second one comes with stacks, the third with circles."
             }
           },
           {
@@ -136,7 +333,7 @@
             "placement": "reference",
             "mechanicName": "Wrathful Rattle",
             "command": "Step through the moving lines; watch their return.",
-            "see": "Horizontal and vertical lines begin advancing across the arena",
+            "see": "Two crossed lines, straight or diagonal, begin advancing across the arena",
             "detail": "The lines continue in their shown direction and rebound from the arena edge. Keep moving into cleared space and use a Mega Potion if damage is unsafe.",
             "cues": ["lane", "sequence"],
             "castActionIds": [43943, 43944, 43945, 43946],
@@ -145,6 +342,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "hector", "bossmod"]
+            },
+            "glance": {
+              "see": "Two crossed lines light up and move outwards.",
+              "do": "Step into the strip that was just hit.",
+              "say": "The lines move out to the edge, then come back in through the middle and out again. Near the middle they cross, so you can be hit twice there."
             }
           }
         ]
@@ -166,7 +368,7 @@
         "url": "https://www.icy-veins.com/ffxiv/the-windward-wilds-extreme-trial-guide",
         "kind": "article",
         "author": "Lyra",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hector",
@@ -179,11 +381,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: The Windward Wilds (Extreme)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Dawntrail/Extreme/Ex6GuardianArkveld",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Extreme/Ex6GuardianArkveld/Ex6GuardianArkveld.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -192,6 +394,31 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Windward Wilds (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/trial/arkveld-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "wtfdig",
+        "title": "WTFDIG: The Windward Wilds (Extreme)",
+        "url": "https://github.com/mczub/wtfdig/tree/b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "kind": "code",
+        "revision": "b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "The Windward Wilds (Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Windward_Wilds_%28Extreme%29?oldid=1525695",
+        "kind": "wiki",
+        "revision": "oldid 1525695",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

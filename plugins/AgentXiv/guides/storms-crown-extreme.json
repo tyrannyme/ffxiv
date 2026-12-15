@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -46,10 +47,10 @@
             "placement": "lead",
             "mechanicName": "Savage Barbery → Hair Raid",
             "command": "Read her pose; dodge the first hit, then the sword follow-up.",
-            "see": "She throws her sword, then raises or lowers it; afterward she floats or crouches",
-            "detail": "Raised sword means front-and-back lines: stand to her side away from the sword. Lowered means donut: stay in her hitbox away from it. For Hair Raid, floating means stay in her hitbox for its donut; crouching means go to the wall by the sword for the inward cone. Then resolve the simultaneous spread or healer-light-party stacks.",
+            "see": "She holds her sword raised or lowered before throwing it; afterward she floats or crouches",
+            "detail": "Raised sword means front-and-back lines: stand to her side away from the sword. Lowered means donut: stay in her hitbox away from it. For Hair Raid, floating means stay in her hitbox for its donut; crouching means go to the wall by the sword for the inward cone. About two seconds after that hit, the spread or the healer-light-party stacks go off.",
             "cues": ["donut", "sequence"],
-            "castActionIds": [29796, 29798, 29833, 29835, 30076, 30078],
+            "castActionIds": [29796, 29797, 29798, 30067, 29833, 29835, 30076, 30078],
             "castBar": {
               "abilityName": "Savage Barbery",
               "followupAbilityNames": ["Hair Raid"],
@@ -60,6 +61,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["balance", "icy-veins", "bossmod", "game-data"]
+            },
+            "glance": {
+              "see": "She holds her sword up high or down low.",
+              "do": "Up: go beside her. Low: go inside her.",
+              "say": "Always on the side away from the sword, because it hits a huge circle where it lands. Right after that she floats or crouches.",
+              "cases": [
+                {
+                  "casts": [29833, 29835],
+                  "see": "She holds her sword up high.",
+                  "do": "Go beside her, away from the sword.",
+                  "say": "A wide line hits in front of her and behind her. Then the sword hits a huge circle where it lands."
+                },
+                {
+                  "casts": [29796, 29797, 29798, 30067],
+                  "see": "She holds her sword down low.",
+                  "do": "Get inside her, away from the sword.",
+                  "say": "Everything around her is hit. Then the sword hits a huge circle where it lands."
+                },
+                {
+                  "casts": [30076],
+                  "see": "She crouches down.",
+                  "do": "Run to the wall beside the sword.",
+                  "say": "She jumps to the sword and cuts across the room from there. Two seconds later you spread out or stack on your healer."
+                },
+                {
+                  "casts": [30078],
+                  "see": "She floats in the air.",
+                  "do": "Get inside her.",
+                  "say": "Everything around her is hit. Two seconds later you spread out or stack on your healer."
+                }
+              ]
             }
           },
           {
@@ -84,6 +116,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["balance", "icy-veins", "bossmod", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She casts Void Aero III on the main tank.",
+              "do": "Tanks: swap during the cast.",
+              "say": "It leaves the tank weak to wind, and the next hits can kill that tank. Everyone else stays away from the tank.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Second tank: provoke during the cast.",
+                  "say": "The hit leaves the first tank weak to wind, and the next hits can kill. The first tank needs protection for it."
+                }
+              }
             }
           },
           {
@@ -106,6 +151,53 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["balance", "icy-veins", "bossmod", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You’re tied to a tangle at the side of the room.",
+              "do": "Stay in your circle.",
+              "say": "Leaving it drags you back and hurts badly. After the markers, cones hit north, east, south and west, and two seconds later everyone gets a cone.",
+              "cases": [
+                {
+                  "casts": [29715],
+                  "see": "Big circles appear on some players.",
+                  "do": "Big circle: away from the others.",
+                  "say": "Stay inside your tangle circle, but clear of the cones at north, east, south and west. They hit right after the big circles."
+                },
+                {
+                  "casts": [30120],
+                  "see": "Some players get a marker for two.",
+                  "do": "One unmarked player to each marker.",
+                  "say": "If you’re tied to a circle, reach over without leaving it, because it drags you back. Keep out of other people’s big circles and of cones."
+                },
+                {
+                  "casts": [30080],
+                  "see": "The cast bar says Secret Breeze.",
+                  "do": "Stay between the cones, then step apart.",
+                  "say": "Cones hit north, east, south and west first. Two seconds later everyone gets a cone of their own, and nothing shows on the floor."
+                }
+              ]
+            }
+          },
+          {
+            "id": "barbariccia-brutal-rush",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Brutal Rush → Brutal Gust",
+            "command": "Stand at your spot; step aside as soon as she hits you",
+            "see": "Four players get a tether to her, one after the other",
+            "detail": "She rushes to each tethered player, and two seconds later a line goes off where she came through. The line is fixed once the rush has hit, so step out sideways. It crosses the whole arena, so watch for the lines of the others too.",
+            "cues": ["lane", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A tether ties you to her.",
+              "do": "Step aside as soon as she hits you.",
+              "say": "Two seconds later a line goes off where she came through. It crosses the whole room, so stand apart and watch for the lines of the others too."
             }
           },
           {
@@ -125,6 +217,38 @@
             },
             "roleNotes": {
               "tank": "Both tanks stack and mitigate Boulder Break."
+            },
+            "glance": {
+              "see": "Curved lines of wind spread over the floor.",
+              "do": "Dodge, then all meet in the middle.",
+              "say": "Big circles drop where you stand, so put them all in the middle. Then run out to your own spot, because everyone gets another circle.",
+              "roles": {
+                "tank": {
+                  "do": "Share the hit with the other tank.",
+                  "say": "Boulder Break is for both tanks together. Then meet the others in the middle, and run out again to spread."
+                }
+              }
+            }
+          },
+          {
+            "id": "barbariccia-tornado-chain-upbraid",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tornado Chain → Upbraid",
+            "command": "Out, then in, and stack with one partner",
+            "see": "A circle appears in the middle as four players get a two-player marker",
+            "detail": "The circle hits 11 yalms around the middle, and 2.5 seconds later everything outside of it is hit. The markers go off one to two seconds after that. Every marked player needs one partner without a marker.",
+            "cues": ["donut", "stack", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A circle fills the middle, and four get a mark.",
+              "do": "Out, then in, with one partner.",
+              "say": "The middle is hit first, then everything around it. Right after that each mark needs two players, the marked one and one without."
             }
           },
           {
@@ -134,7 +258,7 @@
             "mechanicName": "Blow Away → Impact → Bold Boulder",
             "command": "Bait together, respect the knockback, then tanks split.",
             "see": "Ground puddles and rushes lead into a center knockback and tank flare markers",
-            "detail": "Move as a group to bait Blow Away while dodging the rushes. For Impact, use knockback prevention or stand close enough not to be sent into the edge. Tanks then separate Bold Boulder from the party while the healer stack resolves.",
+            "detail": "Move as a group to bait Blow Away while dodging the rushes. For Impact, use knockback prevention or stand close enough not to be sent into the edge, but outside the circle in the middle, which is a hit of its own. The first time, tanks then separate Bold Boulder from the party while the healer stack resolves. The second time Impact follows Tornado Chain, and everyone has to spread out right after it.",
             "cues": ["knockback", "tankbuster"],
             "trust": {
               "facts": "corroborated",
@@ -144,6 +268,17 @@
             },
             "roleNotes": {
               "tank": "Take the two Bold Boulder flares apart from the party."
+            },
+            "glance": {
+              "see": "Circles drop under players, again and again.",
+              "do": "Move on together, then get ready to fly.",
+              "say": "Stand close to the circle in the middle, not in it, so you don’t fly to the edge. The first time, stack after it, away from the tanks. The second time, spread.",
+              "roles": {
+                "tank": {
+                  "do": "Take your mark away from everyone.",
+                  "say": "She pushes you, and two seconds later the big hit on you lands. Go away from the party and from the other tank."
+                }
+              }
             }
           },
           {
@@ -166,6 +301,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["balance", "icy-veins", "bossmod", "game-data"]
+            },
+            "glance": {
+              "see": "A mark shows who you’re tied to.",
+              "do": "Stay in your circle, at the diagonal.",
+              "say": "Cones hit north, east, south and west first. Then step apart inside the circle, because everyone gets a cone of their own."
+            }
+          },
+          {
+            "id": "barbariccia-entanglement-upbraid",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Entanglement → Upbraid",
+            "command": "Second time: one unmarked player into each marker",
+            "see": "After the second Entanglement, four players get a two-player marker",
+            "detail": "The second Entanglement brings Upbraid in place of Secret Breeze. Stay inside your circle, and put exactly one unmarked player into every marker. The pair you are tied to is marked together or not at all, so your partner comes from another pair.",
+            "cues": ["stack"],
+            "castActionIds": [30125],
+            "castBar": {
+              "abilityName": "Entanglement",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "The second time, four of you get a mark.",
+              "do": "One unmarked player to each mark.",
+              "say": "Reach over from your own circle, and don’t leave it. Two marked players can’t help each other, so partner up with another pair."
             }
           }
         ]
@@ -177,7 +343,7 @@
         "title": "Storm's Crown (Extreme)",
         "url": "https://www.thebalanceffxiv.com/encounters/extreme/ex4/",
         "kind": "community",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -189,11 +355,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Ex4Barbariccia encounter module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Endwalker/Extreme/Ex4Barbariccia",
+        "title": "BossMod: Storm's Crown (Extreme)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Extreme/Ex4Barbariccia/Ex4Barbariccia.cs",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "game-data",
@@ -202,6 +369,23 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Storm's Crown (Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Storm%27s_Crown_%28Extreme%29?oldid=1490143",
+        "kind": "wiki",
+        "revision": "oldid 1490143",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Storm's Crown (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/trial/barbariccia-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss",
@@ -48,6 +49,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki"]
+            },
+            "glance": {
+              "see": "The party waits before the pull.",
+              "do": "Agree on tiles, partners and tank swaps.",
+              "say": "Later everyone needs a tile of their own, every damage dealer needs a tank or healer as partner, and the three big tank hits need a plan."
             }
           }
         ]
@@ -75,9 +81,11 @@
             "mechanicName": "Multidirectional Divide → Forward/Backward Half",
             "command": "Dodge the cross, then take the sword-safe quarter.",
             "see": "Cross lines erupt as Zoraal Ja readies a glowing sword",
-            "detail": "First leave every marked line. For Forward Half, go in front on the glowing-sword side; for Backward Half, go behind on the unlit-sword side. The later casts use the same visual read.",
+            "detail": "First leave every marked line. For Forward Half, go in front on the glowing-sword side; for Backward Half, go behind on the unlit-sword side. The second time there is no Half: two tethers for the tanks come instead. On the two platforms the safe quarter is on one of them, so you may have to fly across.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [37794, 37755, 37756, 37757, 37758, 39322, 39323, 39324, 39325],
+            "castActionIds": [
+              37794, 37755, 37756, 37757, 37758, 39322, 39323, 39324, 39325, 37759, 39282, 37760
+            ],
             "castBar": {
               "abilityName": "Multidirectional Divide",
               "followupAbilityNames": ["Forward Half", "Backward Half"],
@@ -88,6 +96,44 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A thin cross appears and small lines grow out of it.",
+              "do": "Stand in a gap between the lines.",
+              "say": "The lines blow up much wider. The first and the last time, his Half hits all but one quarter a second later, so pick a gap in that quarter.",
+              "cases": [
+                {
+                  "casts": [37755, 37756],
+                  "see": "The cast bar says Forward Half.",
+                  "do": "Go in front, to the glowing sword side.",
+                  "say": "Stand outside his circle. He jumps ahead and turns around, then hits everything but that quarter. Read the sides before he jumps."
+                },
+                {
+                  "casts": [37757, 37758],
+                  "see": "The cast bar says Backward Half.",
+                  "do": "Go behind, to the side without the glow.",
+                  "say": "Stand outside his circle. He jumps back without turning and hits everything but that quarter."
+                },
+                {
+                  "casts": [39322, 39323],
+                  "see": "Forward Half, while there are two platforms.",
+                  "do": "Platform in front, glowing sword side.",
+                  "say": "Everything but that quarter is hit. If you're on the platform behind him, step into the tornado and let it throw you across."
+                },
+                {
+                  "casts": [39324, 39325],
+                  "see": "Backward Half, while there are two platforms.",
+                  "do": "Platform behind, side without the glow.",
+                  "say": "Everything but that quarter is hit. If you're on the platform in front of him, step into the tornado and let it throw you across."
+                },
+                {
+                  "casts": [37759, 39282, 37760],
+                  "see": "He has jumped and cuts now.",
+                  "do": "Stay in the safe quarter.",
+                  "say": "Forward Half: in front of where he stood, glowing side. Backward Half: behind it, the side without the glow."
+                }
+              ]
             }
           },
           {
@@ -97,7 +143,7 @@
             "mechanicName": "Vollok → Sync",
             "command": "Find a tile safe from both linked platforms.",
             "see": "Sword tiles appear on outer platforms; blue links point inward",
-            "detail": "Sync copies the two linked outer-platform sword patterns onto the central grid. Read both copied patterns, then also respect the following Half Full cleave; do not use the outer bleeding edge as a safe spot.",
+            "detail": "Sync copies the two linked outer-platform sword patterns onto the central grid. Read both copied patterns. The first time Half Full follows, so also be on the unlit-sword side; the second time everyone needs a tile of their own right after. You can fall off this smaller platform. Later, on two platforms, Sync copies one giant sword from each platform to the other.",
             "cues": ["sequence"],
             "castActionIds": [37719, 37721],
             "castBar": {
@@ -109,6 +155,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Swords appear on the tiles of the platforms outside.",
+              "do": "Find a tile that has no sword on both.",
+              "say": "Blue lines link two of those platforms to yours, and their swords hit the same tiles here. The first time he also cuts the side where his sword glows.",
+              "cases": [
+                {
+                  "casts": [37721],
+                  "see": "The cast bar says Sync, platforms get linked.",
+                  "do": "Stand where no linked sword will hit.",
+                  "say": "The swords of a linked platform hit the same places on yours. With a giant sword on each of two platforms, two quarters of yours are hit."
+                }
+              ]
             }
           },
           {
@@ -118,7 +177,7 @@
             "mechanicName": "Forged Track",
             "command": "Read every gateway line; take its remaining safe tile.",
             "see": "Warped swords travel through blue, fire, and wind gateways",
-            "detail": "Blue creates a normal line, fire expands it across three tiles, and wind knocks back one tile. Use knockback immunity for wind only when your party's plan calls for it; spread to your assigned square immediately after.",
+            "detail": "Blue creates a normal line, fire expands it across three tiles, and wind hits its own lane and throws you sideways by more than one tile. Use knockback immunity for wind only when your party's plan calls for it; spread to your assigned square immediately after.",
             "cues": ["lane", "knockback"],
             "castActionIds": [37727],
             "castBar": {
@@ -130,6 +189,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Swords outside line up with blue, fire and wind paths.",
+              "do": "Stand where no sword line will land.",
+              "say": "Blue hits one lane, fire hits three, and wind hits one and throws you sideways more than a tile. Right after, everyone needs their own tile."
             }
           },
           {
@@ -151,6 +215,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A row of rings and a row of orbs move over the swords.",
+              "do": "See which row reaches your sword next.",
+              "say": "Rings hit around a sword, so stand right on it. Orbs hit the sword itself, so stand between swords. The next hit comes every five seconds."
             }
           },
           {
@@ -172,6 +241,65 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A line of stack markers comes down from the north.",
+              "do": "Meet the line one after another.",
+              "say": "It sets off your Projection, a shared hit that makes the next one hurt more. The next player waits until that has run out."
+            }
+          },
+          {
+            "id": "half-full-and-half-circuit",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Half Full and Half Circuit",
+            "command": "Go to his side without the glow. Half Circuit: also in or out.",
+            "see": "One of his swords glows; for Half Circuit more swords stand around him",
+            "detail": "The half of the arena with the glowing sword is hit. Half Circuit adds a circle of 10 yalms if the extra swords are inside his hitbox, or everything farther out than that if they are outside it. It comes in the second Projection of Triumph. In the second Projection of Turmoil, Half Full comes three times while the line moves.",
+            "cues": ["cleave", "donut"],
+            "castActionIds": [37736, 37737, 37739, 37740, 37790, 37791, 37792, 37793],
+            "castBar": {
+              "abilityName": "Half Full",
+              "alternateAbilityNames": ["Half Circuit"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "icy-veins"]
+            },
+            "glance": {
+              "see": "One of his swords glows.",
+              "do": "Go to his side without the glow.",
+              "say": "That half is hit. If more swords stand around him, look at those too: inside his circle means stay out of it, outside it means go in.",
+              "cases": [
+                {
+                  "casts": [37736],
+                  "see": "Half Full, and his right sword glows.",
+                  "do": "Go to his left side.",
+                  "say": "The whole half on his right is hit. Go by his left, not yours. While the line of stack markers moves, this comes three times."
+                },
+                {
+                  "casts": [37737],
+                  "see": "Half Full, and his left sword glows.",
+                  "do": "Go to his right side.",
+                  "say": "The whole half on his left is hit. Go by his right, not yours. While the line of stack markers moves, this comes three times."
+                },
+                {
+                  "casts": [37792],
+                  "see": "Half Circuit, with swords outside his circle.",
+                  "do": "Go in, on the side without the glow.",
+                  "say": "Only the 10 yalms around him are safe, and the glowing side is hit too. The rings and orbs hit two seconds before it and three seconds after."
+                },
+                {
+                  "casts": [37793],
+                  "see": "Half Circuit, with swords inside his circle.",
+                  "do": "Go out, on the side without the glow.",
+                  "say": "10 yalms around him are hit, and the glowing side too. The rings and orbs hit two seconds before it and three seconds after."
+                }
+              ]
             }
           },
           {
@@ -181,7 +309,7 @@
             "mechanicName": "Drum of Vollok",
             "command": "Stack with your partner; aim their knockback safely.",
             "see": "One role group receives two-person enumeration markers",
-            "detail": "The marked player needs one partner. The unmarked partner is knocked away relative to the marker, so choose the side that lands safely and do not use the same tornado twice afterward.",
+            "detail": "The marked player needs one partner. The unmarked partner is knocked away relative to the marker, so choose the side that lands safely on the other platform. Later, never take a second tornado while you still have the wind debuff from the first.",
             "cues": ["stack", "knockback"],
             "castActionIds": [37774],
             "castBar": {
@@ -193,6 +321,63 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Markers for two players appear on half the party.",
+              "do": "Every marker needs one partner.",
+              "say": "The partner is thrown far away from the marked player. Stand so that you land on the other platform."
+            }
+          },
+          {
+            "id": "split-platform-swords-and-tiles",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Vollok and Sync on two platforms",
+            "command": "Take your own tile, clear of the giant swords.",
+            "see": "A giant sword stands on each of the two platforms",
+            "detail": "Each giant sword hits a quarter of its own platform and the same quarter of the other one. At the same time every player's tile is hit, also on both platforms, so nobody can share a tile with somebody on the other side either.",
+            "cues": ["spread"],
+            "castActionIds": [37778],
+            "castBar": {
+              "abilityName": "Vollok",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "A giant sword stands on each of the two platforms.",
+              "do": "Take a tile that nobody else has.",
+              "say": "Each sword hits a quarter of both platforms. Your own tile is hit on both too, so don't use the same one as somebody on the other platform."
+            }
+          },
+          {
+            "id": "aero-iii-fly-to-safe-platform",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Aero III, then Forward or Backward Half",
+            "command": "Fly to the platform that the Half leaves safe.",
+            "see": "A tornado stands on each of the two platforms",
+            "detail": "Forward Half leaves only a spot on the platform in front of him, Backward Half only one on the platform behind him. If you are on the other one, step into the tornado and it throws you across. It gives a wind debuff for about 46 seconds, and a second flight with it kills you.",
+            "cues": ["knockback", "cleave"],
+            "castActionIds": [37776],
+            "castBar": {
+              "abilityName": "Aero III",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A tornado stands on each of the two platforms.",
+              "do": "Wait for his Half, then fly if needed.",
+              "say": "Forward Half: the platform in front of him is safe. Backward Half: the one behind him. Touch the tornado to cross, but never twice in a row."
             }
           },
           {
@@ -214,6 +399,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A wide line runs from him to one player.",
+              "do": "Everyone into the line.",
+              "say": "It hits four times, and each hit hurts more. Stay in until the fourth, and heal between the hits."
             }
           },
           {
@@ -235,6 +426,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A fire chain ties you to another player.",
+              "do": "Run away from your partner.",
+              "say": "The chain hurts until it breaks. If you haven't flown with a tornado yet, take it to the other platform."
             }
           },
           {
@@ -256,6 +452,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Two tethers run from him to players.",
+              "do": "Let the tanks take the tethers.",
+              "say": "Each one is a hard hit in a big circle. Stay away from both tanks while you dodge what else is on the floor.",
+              "roles": {
+                "tank": {
+                  "do": "Take one tether each.",
+                  "say": "It hits hard in a big circle around you. Stand away from the party and from the other tank, with a defensive cooldown."
+                }
+              }
             }
           },
           {
@@ -277,6 +485,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "A marker appears on the tank during Bitter Whirlwind.",
+              "do": "Stay away from the tank.",
+              "say": "It hits the tank three times, each time with a circle that hits anyone close.",
+              "roles": {
+                "tank": {
+                  "do": "Swap after every hit.",
+                  "say": "Each hit makes the next one hurt more. Or one tank takes all three with an invulnerability."
+                }
+              }
             }
           }
         ]
@@ -298,23 +518,48 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2024-07-01",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Everkeep (Extreme)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Everkeep_(Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Everkeep_%28Extreme%29?oldid=1525691",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1525691"
       },
       {
         "id": "bossmod",
         "title": "BossMod: Everkeep (Extreme)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Dawntrail/Extreme/Ex2ZoraalJa",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Extreme/Ex2ZoraalJa/Ex2ZoraalJa.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Everkeep (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/trial/zoraal-ja-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "skycoach",
+        "title": "skycoach.gg: Everkeep (Extreme)",
+        "url": "https://skycoach.gg/blog/final-fantasy-xiv/articles/everkeep-extreme-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "wtfdig",
+        "title": "WTFDIG: Everkeep (Extreme)",
+        "url": "https://github.com/mczub/wtfdig/tree/b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "kind": "code",
+        "revision": "b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "synced-extreme",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -62,6 +63,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "hector", "bossmod"]
+            },
+            "glance": {
+              "see": "Four shapes are stored in circles with diamonds.",
+              "do": "Remember the four safe spots in order.",
+              "say": "Then the circles turn. Start with the one that ends at the bottom and go clockwise. With the fourth hit, stack with your light party or your partner."
             }
           },
           {
@@ -84,6 +90,159 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "hector", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Eight puddles appear, then a hand rises from each.",
+              "do": "Stand next to your hand, aim it outward.",
+              "say": "Each hand hits a line through the player closest to it, and nothing shows on the floor. Two lines at once kill, so stay out of the others."
+            }
+          },
+          {
+            "id": "cold-grip-middle-then-side",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Cold Grip",
+            "command": "Middle first, then to the side without the glowing hand.",
+            "see": "One of Necron's hands glows",
+            "detail": "First both outer lanes are hit, so only the middle is safe. Less than two seconds later the middle and the side of the glowing hand are hit, and only the other side is left.",
+            "cues": ["sequence", "cleave"],
+            "castActionIds": [44553, 44554],
+            "castBar": {
+              "abilityName": "Cold Grip",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "One of Necron's hands glows.",
+              "do": "Middle, then away from the glow.",
+              "say": "Both sides are hit first. Right after that comes the middle with the glowing hand's side, so wait at the edge of the middle and step out.",
+              "cases": [
+                {
+                  "casts": [44553],
+                  "see": "Necron casts Cold Grip, his east hand glows.",
+                  "do": "Middle first, then west.",
+                  "say": "Both sides are hit first, and less than two seconds later the middle and the east. Wait at the west edge of the middle and step out."
+                },
+                {
+                  "casts": [44554],
+                  "see": "Necron casts Cold Grip, his west hand glows.",
+                  "do": "Middle first, then east.",
+                  "say": "Both sides are hit first, and less than two seconds later the middle and the west. Wait at the east edge of the middle and step out."
+                }
+              ]
+            }
+          },
+          {
+            "id": "memento-mori-dark-light-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Memento Mori",
+            "command": "Leave the middle. Tanks go dark, the rest go light.",
+            "see": "One side of Necron glows light, the other dark",
+            "detail": "A line down the middle leaves a puddle. Hands rise from it and hit in lanes: many on the dark side, one on the light side. Everyone also gets a large circle, so there is only room for the two tanks on the dark side. Only during Mass Macabre there are no circles, and then both sides need people for the portals.",
+            "cues": ["lane", "spread"],
+            "castActionIds": [44565, 44566],
+            "castBar": {
+              "abilityName": "Memento Mori",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "One side of Necron glows light, the other dark.",
+              "do": "Off the middle, to the light side.",
+              "say": "Big circles on everyone follow, so spread out, clear of the hand's lane. Only during Mass Macabre there are none: go to the side of your portal, dark or light.",
+              "roles": {
+                "tank": {
+                  "do": "Off the middle, to the dark side.",
+                  "say": "Two safe lanes are left there, one for each tank, and the others need the light side. Only during Mass Macabre, go to the side of your portal."
+                }
+              }
+            }
+          },
+          {
+            "id": "soul-reaping-then-blight",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Soul Reaping, then Twofold or Fourfold Blight",
+            "command": "Remember the stored shape, then stack by the number.",
+            "see": "Necron shows a circle, a ring, the sides or the middle and stores it",
+            "detail": "The stored shape goes off with the Blight and nothing is drawn then. Twofold also sends a shared line at each healer, so stack in light parties. Fourfold sends one at four players of one role, so stack in pairs.",
+            "cues": ["line-stack", "sequence"],
+            "castActionIds": [44556, 44557, 44558],
+            "castBar": {
+              "abilityName": "Soul Reaping",
+              "alternateAbilityNames": ["Twofold Blight", "Fourfold Blight"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "Necron shows a shape on the floor and stores it.",
+              "do": "Remember where it was safe.",
+              "say": "It goes off with his next Blight, and then nothing shows on the floor. The second time other attacks come in between.",
+              "cases": [
+                {
+                  "casts": [44557],
+                  "see": "The cast bar says Twofold Blight.",
+                  "do": "Safe spot, with your healer's group.",
+                  "say": "The stored shape goes off together with a shared line at each healer. Keep the two groups apart."
+                },
+                {
+                  "casts": [44558],
+                  "see": "The cast bar says Fourfold Blight.",
+                  "do": "Safe spot, with your partner.",
+                  "say": "The stored shape goes off together with four shared lines. Two people for each line, and keep the pairs apart."
+                }
+              ]
+            }
+          },
+          {
+            "id": "the-ends-embrace-bait-hand",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "The End's Embrace",
+            "command": "Drop your circle apart, bait its hand, then step out.",
+            "see": "A small circle appears on everyone",
+            "detail": "A hand rises where each circle went off and aims at the closest player. Once it has aimed, it needs three seconds to hit, so step out of its line. In phase two Cold Grip follows at once, so keep the hands off the middle.",
+            "cues": ["spread", "lane"],
+            "castActionIds": [44597, 44567, 44579, 44584],
+            "castBar": {
+              "abilityName": "The End's Embrace",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "icy-veins"]
+            },
+            "glance": {
+              "see": "A small circle appears on everyone.",
+              "do": "Drop it apart, then bait the hand.",
+              "say": "A hand rises where your circle went off and aims at the closest player. Turn it away from the others, then you have three seconds to step out.",
+              "cases": [
+                {
+                  "casts": [44567, 44579, 44584],
+                  "see": "A hand has aimed and casts Choking Grasp.",
+                  "do": "Step out of its line.",
+                  "say": "It doesn't turn anymore, and three seconds later it hits everything in front of it."
+                }
+              ]
             }
           },
           {
@@ -92,7 +251,7 @@
             "placement": "support",
             "mechanicName": "Grand Cross",
             "command": "Fan for baits; the unmarked role soaks towers.",
-            "see": "The arena shrinks; spreads and four towers alternate",
+            "see": "The arena shrinks to a circle; four spreads and four towers come together, twice",
             "detail": "After the first baited AoEs, move to the edge safe from the rotating lasers. Players with the spread markers must stay out of towers because they receive a vulnerability; the other role takes that tower set. For the final proximity hits, use an intercardinal edge.",
             "cues": ["spread", "sequence"],
             "castActionIds": [44568],
@@ -106,6 +265,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "hector", "bossmod"]
+            },
+            "glance": {
+              "see": "The floor shrinks to a small circle.",
+              "do": "Marker: spread out. No marker: tower.",
+              "say": "This happens twice, and the roles swap. Lasers turn in between. For the last big hits go to the edge, diagonal from the middle."
             }
           },
           {
@@ -117,11 +281,92 @@
             "see": "You are sent alone to an abyss with a 50-second Doom",
             "detail": "Each role receives a different hand. DPS must beat its enrage, tanks interrupt Spreading Fear, and healers remove Chilling Fingers' slow when needed. Defeat the add and take the upward pads to return before Doom expires.",
             "cues": ["adds"],
+            "castActionIds": [44585, 44586, 44587, 44589, 44590],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You are alone in the dark with a 50-second Doom.",
+              "do": "Kill the hands, climb to the light.",
+              "say": "Doom kills you if you are still there when it runs out.",
+              "roles": {
+                "tank": {
+                  "do": "Interrupt Spreading Fear, kill the hand.",
+                  "say": "Then take its line hits until it is dead, and climb to the light before Doom runs out."
+                },
+                "healer": {
+                  "do": "Kill the hand, cleanse the slow.",
+                  "say": "Heal yourself through the bleeding. Then climb to the light before Doom runs out."
+                },
+                "melee": {
+                  "do": "First the hand casting Spreading Fear.",
+                  "say": "You have two hands, and that cast kills you if it ends. Then kill the other one and climb to the light before Doom runs out."
+                },
+                "ranged": {
+                  "do": "First the hand casting Spreading Fear.",
+                  "say": "You have two hands, and that cast kills you if it ends. Then kill the other one and climb to the light before Doom runs out."
+                },
+                "caster": {
+                  "do": "First the hand casting Spreading Fear.",
+                  "say": "You have two hands, and that cast kills you if it ends. Then kill the other one and climb to the light before Doom runs out."
+                }
+              }
+            }
+          },
+          {
+            "id": "specter-of-death-safe-row",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Specter of Death",
+            "command": "Stand in the row that has no specter.",
+            "see": "Specters appear at the left and right edge of the arena",
+            "detail": "Each one hits its whole row from edge to edge. Whoever is hit goes back to the abyss. The first time everyone also gets a small circle, so spread out along the safe row. Later specters come together with the planets of Circle of Lives.",
+            "cues": ["lane"],
+            "castActionIds": [44606],
+            "castBar": {
+              "abilityName": "Specter of Death",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "Specters appear at the left and right edge.",
+              "do": "Stand in the row without a specter.",
+              "say": "It drags you back into the abyss. The first time, spread out along the row. If planets pulse too, stay in the planet's spot, on the side clear of the specter."
+            }
+          },
+          {
+            "id": "circle-of-lives-follow-planets",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Circle of Lives",
+            "command": "Stand right inside the planet that goes off next.",
+            "see": "Small planets appear and start to pulse one after another",
+            "detail": "Each planet hits the whole arena except for a small spot right around it. The next one goes off five seconds later, so run from planet to planet in order. The first time a specter hits one row between the second and the third planet: if it covers the third one, let it hit first. The second time specters hit together with the second and the fourth planet, so stay in the spot, on the side away from the specter's row.",
+            "cues": ["donut", "sequence"],
+            "castActionIds": [44599, 44600],
+            "castBar": {
+              "abilityName": "Circle of Lives",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "Small planets pulse, one after another.",
+              "do": "Stand right on the planet that is next.",
+              "say": "The next follows five seconds later. First time: if a specter covers your spot, let it hit first. Second time: both hit at once, so lean away from the specter."
             }
           },
           {
@@ -131,7 +376,7 @@
             "mechanicName": "Mass Macabre",
             "command": "Fill each portal with its displayed player count.",
             "see": "Floor portals show two, three, or four circles",
-            "detail": "A portal clears only when exactly its shown number occupies it. Clearing one gives a brief magic vulnerability, so leave it before taking another portal; coordinate the two-person, three-person, and four-person sets.",
+            "detail": "A portal clears only when exactly its shown number occupies it. The two four-person portals come first: fill them before Memento Mori covers the middle. Clearing one gives a magic vulnerability, so wait until it is gone before taking another portal.",
             "cues": ["sequence"],
             "castActionIds": [44595],
             "castBar": {
@@ -143,6 +388,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "hector", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Portals on the floor show two, three or four circles.",
+              "do": "As many people in it as it shows.",
+              "say": "The two for four come first, before a line covers the middle. Each portal makes magic hurt you more for a moment, so wait until that is gone for the next one."
             }
           },
           {
@@ -168,6 +419,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "bossmod"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Necron casts Blue Shockwave at the tank.",
+              "do": "Stay away from both tanks.",
+              "say": "Two wide cones hit the tank, four seconds apart. Anyone standing inside dies.",
+              "roles": {
+                "tank": {
+                  "do": "Turn him away, swap after the first.",
+                  "say": "The second hit comes four seconds later and hurts far more if you took the first. One tank can also take both with an invulnerability."
+                },
+                "healer": {
+                  "do": "Heal the tank through two hits.",
+                  "say": "They come four seconds apart, on two tanks if they swap. Stay out of both cones."
+                }
+              }
             }
           }
         ]
@@ -192,11 +459,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod Ex5Necron encounter module",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/master/BossMod/Modules/Dawntrail/Extreme/Ex5Necron",
+        "title": "BossMod: The Minstrel's Ballad: Necron's Embrace",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Extreme/Ex5Necron/Ex5Necron.cs",
         "kind": "code",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "author": "BossMod contributors"
       },
       {
         "id": "icy-veins",
@@ -205,7 +473,7 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2025-08-11",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hector",
@@ -215,6 +483,23 @@
         "author": "Hector Hectorson",
         "revision": "2025-08-08",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Minstrel's Ballad: Necron's Embrace",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/trial/necron-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "wtfdig",
+        "title": "WTFDIG: The Minstrel's Ballad: Necron's Embrace",
+        "url": "https://github.com/mczub/wtfdig/tree/b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "kind": "code",
+        "revision": "b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

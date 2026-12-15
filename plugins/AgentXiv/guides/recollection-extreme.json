@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -83,17 +84,20 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Roseblood Bloom",
-            "command": "Use your assigned safe tile; never cross the center puddle.",
+            "command": "Read the rose tiles first; never cross the center puddle.",
             "see": "Roseblood Bloom divides the arena into inner and outer rose tiles",
-            "detail": "A mechanic touching a rose tile also resolves across that tile and its adjacent rose tiles. Read the tile pattern before placing a spread, stack, tower, or rosebud; the central bleed puddle is never a route between tiles.",
+            "detail": "A mechanic touching a rose tile also resolves across that tile and its connected rose tiles. Read the tile pattern before placing a spread, stack, tower, or rosebud. Stay off rose tiles, except to soak a tower or to share the stack in the 4th Bloom; the central bleed puddle is never a route between tiles. In the 5th Bloom two pairs of thorn lines come on top of the rings and cones: each pair fills half the arena, three seconds apart.",
             "cues": ["sequence", "spread"],
-            "castActionIds": [43193, 43540, 43541, 43542, 43543, 43544],
+            "castActionIds": [43193, 43540, 43541, 43542, 43543, 43544, 43206, 43210],
             "castBar": {
               "abilityName": "Roseblood Bloom",
               "alternateAbilityNames": [
                 "Roseblood: 2nd Bloom",
                 "Roseblood: 3rd Bloom",
-                "Roseblood: 4th Bloom"
+                "Roseblood: 4th Bloom",
+                "Roseblood: 5th Bloom",
+                "Roseblood: 6th Bloom",
+                "Valorous Ascension"
               ],
               "sourceIds": ["icy-veins", "bossmod", "game-data"]
             },
@@ -102,6 +106,50 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "hector", "bossmod", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Some of the tiles turn into rose tiles.",
+              "do": "Stay off the rose tiles.",
+              "say": "Whatever touches a rose tile hits the whole tile and every rose tile connected to it. The puddle in the middle makes you bleed.",
+              "cases": [
+                {
+                  "casts": [43193],
+                  "see": "The first Bloom puts roses on some tiles.",
+                  "do": "Stay off the rose tiles.",
+                  "say": "Three cones turn step by step, then everyone gets a circle. Keep yours off the rose tiles, because each one it touches blows up whole."
+                },
+                {
+                  "casts": [43540],
+                  "see": "The second Bloom puts roses on some tiles.",
+                  "do": "Stay off the rose tiles.",
+                  "say": "Rings and cones come next, one after the other. Every rose tile that they touch blows up whole."
+                },
+                {
+                  "casts": [43541],
+                  "see": "The third Bloom puts roses on some tiles.",
+                  "do": "Watch who gets the rosebuds.",
+                  "say": "One role gets rosebuds and needs empty tiles. The other role stands in the four towers, and there the rose tile is the tower."
+                },
+                {
+                  "casts": [43542],
+                  "see": "The fourth Bloom puts roses on some tiles.",
+                  "do": "Rosebuds one side, circles the other.",
+                  "say": "Rosebuds go where the tiles are empty. A circle that touches their rose tiles kills them, so take it to the other side."
+                },
+                {
+                  "casts": [43543, 43206, 43210],
+                  "see": "The fifth Bloom. Thorns at the edge point inwards.",
+                  "do": "Start in the half the first lines miss.",
+                  "say": "Two thorn lines fill half the arena. Then cross over, because two more come three seconds later. Rings and cones go off at the same time."
+                },
+                {
+                  "casts": [43544],
+                  "see": "The sixth Bloom puts roses on some tiles.",
+                  "do": "Watch who gets the rosebuds.",
+                  "say": "One role gets rosebuds and needs empty tiles, the other takes the four towers. Two pairs of wide cones come before the towers go off."
+                }
+              ]
             }
           },
           {
@@ -109,13 +157,14 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Shock",
-            "command": "Place your circle or donut alone, then soak a tower.",
+            "command": "Ring: stay put, in a tower if there is one. Circle: leave.",
             "see": "Four players receive circle countdowns and four receive donut countdowns",
-            "detail": "Each resolving puddle keeps pulsing and a second hit is lethal. Spread the initial markers without overlapping, then assign one player to each intercardinal tower.",
+            "detail": "The marks keep hitting the same place for about five seconds, and a second hit is lethal. The four ring players place theirs on the intercardinal towers and stay in the small safe middle, which soaks the tower. The four circle players spread between them and step out. Later a shade does it again without towers: one role gets the rings, and the other four share two stack markers, clear of the rings.",
             "cues": ["spread", "sequence"],
-            "castActionIds": [43169, 43226],
+            "castActionIds": [43169, 43226, 43217],
             "castBar": {
               "abilityName": "Shock",
+              "alternateAbilityNames": ["Alexandrian Banish II"],
               "sourceIds": ["icy-veins", "hector", "bossmod", "game-data"]
             },
             "trust": {
@@ -123,6 +172,59 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "hector", "bossmod", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A circle or a ring counts down on you.",
+              "do": "Ring: stand still. Circle: move out.",
+              "say": "They hit the same spot for five seconds, and a ring is safe only in its middle. First time: rings in the towers. Second time: no ring means share a stack.",
+              "cases": [
+                {
+                  "casts": [43226],
+                  "see": "Four towers appear.",
+                  "do": "Ring: into a tower. Circle: move out.",
+                  "say": "The ring holds you in its small safe middle, so you must be in the tower before it starts. Circles go between the towers, and then you step out."
+                },
+                {
+                  "casts": [43217],
+                  "see": "Two of the players without a ring get a stack.",
+                  "do": "No ring? Share a stack, two in each.",
+                  "say": "Keep the stacks clear of the rings. With a ring, stand still in its middle until it stops. The close and far waves come right after."
+                }
+              ]
+            }
+          },
+          {
+            "id": "specter-of-the-lost-tank-tethers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Specter of the Lost",
+            "command": "Tanks take both tethers and aim the cones away.",
+            "see": "Tethers run from Zelenia to two random players",
+            "detail": "Each tether becomes a wide cone that is a tank hit. Tanks pick them up before the cast ends and stand so that neither cone touches the party or the other tank.",
+            "cues": ["tankbuster", "cleave"],
+            "castActionIds": [43167],
+            "castBar": {
+              "abilityName": "Specter of the Lost",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Two tethers run from her to random players.",
+              "do": "Let the tanks take the tethers.",
+              "say": "Each one ends in a wide cone, and that hit is meant for a tank. Stay away from where the tanks stand.",
+              "roles": {
+                "tank": {
+                  "do": "Take one tether each.",
+                  "say": "It is a hard hit in a wide cone. Stand so that yours hits neither the party nor the other tank."
+                }
+              }
             }
           },
           {
@@ -144,6 +246,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "hector", "bossmod", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four adds appear and shades tie lines to players.",
+              "do": "Kill the adds and soak the towers.",
+              "say": "Every tower needs three players. Are you tied to a shade? Stay out of the towers and turn its sword side away from the others."
             }
           },
           {
@@ -151,9 +259,9 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Escelons' Fall",
-            "command": "Take the shown close/far bait; rotate after each wave.",
+            "command": "Take every second wave; swap only when the kind repeats.",
             "see": "Witch Hunt markers show a close or far sequence before cone slashes",
-            "detail": "Each marker selects the four closest or four furthest players for a four-hit conal sequence. The hit applies a physical vulnerability, so the assigned four must rotate out before the next wave rather than taking consecutive sets.",
+            "detail": "Each wave cuts the four closest or the four furthest players, and the cut lowers their slashing resistance for longer than the three seconds until the next wave. So one half of the group takes waves one and three, the other two and four. If the first two marks are the same, change places after the first and the third wave. If they differ, change places only after the second.",
             "cues": ["sequence", "cleave"],
             "castActionIds": [43181, 43183],
             "castBar": {
@@ -165,6 +273,183 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["icy-veins", "hector", "bossmod", "game-data"]
+            },
+            "glance": {
+              "see": "Diamonds above her: together is close, apart is far.",
+              "do": "Take every second wave, never two.",
+              "say": "Is the next wave the same kind? Swap close and far. Is it the other kind? Stay where you are. A second cut within five seconds hurts far more."
+            }
+          },
+          {
+            "id": "stock-break-four-hit-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Stock Break",
+            "command": "Everyone stack, and stay for all four hits.",
+            "see": "One player gets a stack marker right after the close and far waves",
+            "detail": "The whole group shares it and it hits four times in a row, so leaving after the first hit puts the rest on fewer people. It comes after every Escelons' Fall, and three times in a row at the very end.",
+            "cues": ["stack", "sequence"],
+            "castActionIds": [43221],
+            "castBar": {
+              "abilityName": "Stock Break",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Everyone stack, and stay in.",
+              "say": "It hits four times in a row, so don't leave after the first one. At the very end of the fight it comes three times back to back."
+            }
+          },
+          {
+            "id": "thunder-rings-and-cones",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Thunder Slash and Alexandrian Thunder IV",
+            "command": "Follow the order of the two rings, off the rose tiles.",
+            "see": "Rings of roses form around Zelenia, one after the other",
+            "detail": "The inner ring means that the inner tiles are hit, the outer ring means the outer tiles. They go off three seconds apart in the order they appeared, while pairs of cones go off around her. Every rose tile that is touched blows up whole.",
+            "cues": ["donut", "cleave", "sequence"],
+            "castActionIds": [43448, 43449, 43450, 43451],
+            "castBar": {
+              "abilityName": "Thunder Slash",
+              "alternateAbilityNames": ["Alexandrian Thunder IV"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Rings of roses form around her, one after another.",
+              "do": "Start where the second ring is.",
+              "say": "The first ring blows up first, the other three seconds later, so change over in between. Keep off the rose tiles and out of the cones.",
+              "cases": [
+                {
+                  "casts": [43450],
+                  "see": "The ring of roses close to her goes off.",
+                  "do": "Get to the outer tiles.",
+                  "say": "This one hits all the inner tiles. Keep off the rose tiles and out of the cones."
+                },
+                {
+                  "casts": [43451],
+                  "see": "The outer ring of roses goes off.",
+                  "do": "Get to the inner tiles.",
+                  "say": "This one hits all the outer tiles. Keep off the rose tiles, out of the cones and out of the puddle in the middle."
+                }
+              ]
+            }
+          },
+          {
+            "id": "emblazon-rosebuds-and-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Emblazon",
+            "command": "Put your rosebud on an empty tile of your own.",
+            "see": "Rosebud markers appear on four players of one role",
+            "detail": "The tile under the rosebud turns into a rose tile after about seven seconds. On a tile that is one already it kills, and nobody else may stand there. In the 3rd and 6th Bloom the other role takes one tower each. A tower fills every rose tile connected to it, so a new rose tile must never join two towers.",
+            "cues": ["spread", "sequence"],
+            "castActionIds": [43195],
+            "castBar": {
+              "abilityName": "Emblazon",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Rosebuds appear above four players of one role.",
+              "do": "Rosebud: take an empty tile alone.",
+              "say": "Your tile becomes a rose tile, and on one that is already there you die. It must never join two towers. No rosebud? Take one tower if there are any."
+            }
+          },
+          {
+            "id": "encircling-thorns-then-rose-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Encircling Thorns and Alexandrian Banish III",
+            "command": "Break your vine, then share the stack on rose tiles.",
+            "see": "Vines tie each tank and healer to a damage dealer",
+            "detail": "Start together, then run about 20 yalms apart to break the vine. Right after, a heavy stack hits a player and every rose tile connected to that spot. Everyone who stands on those tiles shares it, so all eight end on the connected rose tiles.",
+            "cues": ["stack", "sequence"],
+            "castActionIds": [43203, 43240],
+            "castBar": {
+              "abilityName": "Encircling Thorns",
+              "alternateAbilityNames": ["Alexandrian Banish III"],
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Vines tie tanks and healers to damage dealers.",
+              "do": "Break your vine, then onto the roses.",
+              "say": "Run far apart until the vine snaps. The stack that follows is shared over the connected rose tiles, so this time everyone has to stand on them."
+            }
+          },
+          {
+            "id": "power-break-sword-side",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Power Break",
+            "command": "Go to the side where the shade has no sword.",
+            "see": "A shade at the edge raises its sword to one side",
+            "detail": "The shade cuts the half of the arena on the side of its sword, and nothing is drawn on the floor. One comes right before the first wave of the third Escelons' Fall and another right after the fourth, on the same side or the other one.",
+            "cues": ["cleave"],
+            "castActionIds": [43184, 43185],
+            "castBar": {
+              "abilityName": "Power Break",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A shade at the edge raises its sword to one side.",
+              "do": "Go to the side without the sword.",
+              "say": "It cuts half the arena and nothing shows on the floor. One comes before the close and far waves, another right after them."
+            }
+          },
+          {
+            "id": "holy-hazard-cones-and-towers",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Holy Hazard",
+            "command": "Dodge two pairs of cones; be in your tower for the second.",
+            "see": "In the 6th Bloom she casts Holy Hazard while four towers stand on rose tiles",
+            "detail": "Two wide cones hit opposite sides, and three seconds later two more. The second pair goes off at the same moment as the towers, so whoever takes a tower that the second pair covers has to stand outside the cone on a rose tile connected to it. A rosebud next to that tower makes such a tile. It must never connect two towers.",
+            "cues": ["cleave", "sequence"],
+            "castActionIds": [43231, 43233, 43234],
+            "castBar": {
+              "abilityName": "Holy Hazard",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki", "wtfdig"]
+            },
+            "glance": {
+              "see": "She casts Holy Hazard in the sixth Bloom.",
+              "do": "Dodge two cones, then take your tower.",
+              "say": "Two more cones come three seconds later, together with the towers. Is your tower in a cone? Stand on a connected rose tile outside of it."
             }
           }
         ]
@@ -178,7 +463,7 @@
         "kind": "article",
         "author": "Lyra",
         "revision": "2025-03-30",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hector",
@@ -191,12 +476,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Recollection (Extreme) modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/Dawntrail/Extreme/Ex4Zelenia",
+        "title": "BossMod: Recollection (Extreme)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Extreme/Ex4Zelenia/Ex4Zelenia.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -206,6 +491,31 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Recollection (Extreme)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Recollection_%28Extreme%29?oldid=1525689",
+        "kind": "wiki",
+        "revision": "oldid 1525689",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Recollection (Extreme)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/trial/zelenia-ex.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "wtfdig",
+        "title": "WTFDIG: Recollection (Extreme)",
+        "url": "https://github.com/mczub/wtfdig/tree/b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "kind": "code",
+        "revision": "b857cb672fa62803f1ca5bba7b58986b34a387d6",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
