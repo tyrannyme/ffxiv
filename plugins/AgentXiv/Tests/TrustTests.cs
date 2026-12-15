@@ -13,7 +13,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
-using AgentXiv.Game.Navigation;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
 using Xunit;
@@ -64,11 +63,6 @@ public sealed class TrustTests : IDisposable
     [Fact]
     public async Task Paths_and_commands_go_nowhere()
     {
-        // The recorder sees what reaches another plugin.
-        await RunAsync(tools.Single(tool => tool.Name == "ingame_travel"), new JsonObject { ["kind"] = "market_board" });
-        Assert.Contains(calls, call => call.Arguments.Contains("mb"));
-        calls.Clear();
-
         var before = Files();
         foreach (var tool in tools)
         {
@@ -80,6 +74,8 @@ public sealed class TrustTests : IDisposable
         }
 
         Assert.NotEmpty(calls);
+        // Other plugins can move the player, so nothing talks to them.
+        Assert.DoesNotContain(calls, call => call.Call.Contains("Ipc", StringComparison.Ordinal) || call.Call.EndsWith("InstalledPlugins", StringComparison.Ordinal));
         Assert.Empty(sites.Asked);
         var leaked = calls.Where(call => !call.Call.StartsWith(nameof(IPluginLog), StringComparison.Ordinal)
             && call.Arguments.OfType<string>().Any(text => Hostile.Any(hostile => text.Contains(hostile, StringComparison.OrdinalIgnoreCase))));
@@ -106,14 +102,6 @@ public sealed class TrustTests : IDisposable
             ["https://www.garlandtools.org/db/doc/item/en/3/101.json", "https://universalis.app/api/v2/North-America/101?listings=8&entries=5"],
             sites.Asked);
     }
-
-    [Theory]
-    [InlineData("phantom village", "Phantom Village")]
-    [InlineData("Limsa", "Limsa Lominsa")]
-    [InlineData("Limsa Lominsa; /xlkill", null)]
-    [InlineData("", null)]
-    public void Lifestream_gets_the_games_own_name(string asked, string? expected) =>
-        Assert.Equal(expected, TravelNames.Find(["Limsa Lominsa Lower Decks", "Phantom Village", "Limsa Lominsa"], asked));
 
     private string[] Files() => [.. folder.EnumerateFileSystemInfos("*", SearchOption.AllDirectories).Select(file => file.FullName).Order(StringComparer.Ordinal)];
 
@@ -182,7 +170,7 @@ public sealed class TrustTests : IDisposable
                 case "get_IsLoaded" or "get_IsLoggedIn":
                     return true;
                 case "get_InternalName":
-                    return "Lifestream";
+                    return "OtherMod";
                 case "get_InstalledPlugins":
                     return new[] { (IExposedPlugin)Create(typeof(IExposedPlugin), test) };
                 case "RunOnFrameworkThread":

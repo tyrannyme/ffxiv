@@ -13,7 +13,7 @@ namespace AgentXiv.Game;
 public sealed record ItemMatch(uint Id, string Name, uint Icon, string Category, uint ItemLevel, byte EquipLevel, bool CanTrade);
 
 /// <summary>What the game calls things. Markets are the worlds, data centers and regions with a market board to compare.</summary>
-public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets);
+public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<Zone>? Zones = null);
 
 /// <summary>Reads the player's own copy of the game: its tables and its pictures.</summary>
 public sealed class GameFiles(GameData data, GameNames? madeUp = null)
@@ -54,6 +54,8 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
     }
 
     /// <summary>The item with exactly this name or number.</summary>
+    public Zones Zones { get; } = new(() => data, madeUp is null ? null : madeUp.Zones ?? []);
+
     public ItemMatch? FindItem(string nameOrId) =>
         uint.TryParse(nameOrId, NumberStyles.None, CultureInfo.InvariantCulture, out var id)
             ? FindItem(id)

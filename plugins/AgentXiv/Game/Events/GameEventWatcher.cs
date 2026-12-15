@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using AgentXiv.Game.State;
-using AgentXiv.Game.Navigation;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Game.ClientState.Conditions;
@@ -37,12 +36,8 @@ public sealed class GameEventWatcher : IDisposable
 
     private static readonly TimeSpan SlowPollInterval = TimeSpan.FromMilliseconds(500);
 
-    /// <summary>How long an announced trip may wait for Lifestream to start moving.</summary>
-    private static readonly TimeSpan TravelStartTimeout = TimeSpan.FromSeconds(15);
-
     private readonly GameEventLog log;
     private readonly GameStateService gameState;
-    private readonly LifestreamClient? life;
     private readonly IClientState clientState;
     private readonly IDataManager dataManager;
     private readonly IObjectTable objectTable;
@@ -69,10 +64,6 @@ public sealed class GameEventWatcher : IDisposable
     private byte lastWeatherId = 255;
     private uint lastMinionId;
     private uint lastPetEntityId;
-    private bool lastLifeBusy;
-    private bool travelPending;
-    private DateTimeOffset travelPendingUntil;
-    private string? pendingTravelSummary;
     private DateTimeOffset suppressEquipmentUntil;
     private DateTimeOffset letterComposeUntil;
     private uint lastMailItemId;
@@ -98,7 +89,6 @@ public sealed class GameEventWatcher : IDisposable
     public GameEventWatcher(
         GameEventLog log,
         GameStateService gameState,
-        LifestreamClient? life,
         IClientState clientState,
         IDataManager dataManager,
         IObjectTable objectTable,
@@ -116,7 +106,6 @@ public sealed class GameEventWatcher : IDisposable
     {
         this.log = log;
         this.gameState = gameState;
-        this.life = life;
         this.clientState = clientState;
         this.dataManager = dataManager;
         this.objectTable = objectTable;
@@ -175,15 +164,6 @@ public sealed class GameEventWatcher : IDisposable
         framework.Update -= OnFrameworkUpdate;
         // The (event, handler) overload only removes listeners that were registered without addon names.
         addonLifecycle.UnregisterListener(addonHandler, addonFinalizeHandler);
-    }
-
-    /// <summary>Logs a trip that Agent XIV started. The matching finish is logged when Lifestream goes idle.</summary>
-    public void NoteTravelStart(string summary, IReadOnlyDictionary<string, string>? facts = null)
-    {
-        travelPending = true;
-        travelPendingUntil = DateTimeOffset.UtcNow + TravelStartTimeout;
-        pendingTravelSummary = summary;
-        log.Append(GameEventKinds.TravelStart, summary, facts);
     }
 
     /// <summary>Stops logging single pieces of gear for a while, for changes that replace a whole set.</summary>
@@ -724,7 +704,6 @@ public sealed class GameEventWatcher : IDisposable
             if (now < nextSlowPoll)
                 return;
             nextSlowPoll = now + SlowPollInterval;
-            PollTravel();
             PollQuests();
         }
         catch (Exception ex)
@@ -741,7 +720,6 @@ public sealed class GameEventWatcher : IDisposable
         lastWeatherId = ReadWeatherId();
         lastMinionId = ReadMinionId();
         lastPetEntityId = buddyList.PetBuddy?.EntityId ?? 0;
-        lastLifeBusy = life?.IsPluginLoaded == true && life.IsBusy;
         lastQuestSeq = SnapshotQuestSeq();
     }
 
@@ -851,41 +829,6 @@ public sealed class GameEventWatcher : IDisposable
                     });
             }
         }
-    }
-
-    private void PollTravel()
-    {
-        if (life is null || !life.IsPluginLoaded)
-            return;
-        var busy = life.IsBusy;
-        if (busy && !lastLifeBusy && !travelPending)
-        {
-            // Started by the player or another plugin.
-            log.Append(GameEventKinds.TravelStart, "Lifestream became busy (travel started).");
-            travelPending = true;
-            pendingTravelSummary = "Lifestream travel";
-        }
-
-        if (!busy && lastLifeBusy && travelPending)
-        {
-            log.Append(
-                GameEventKinds.TravelFinish,
-                pendingTravelSummary is null
-                    ? "Travel finished (Lifestream idle)."
-                    : $"Travel finished: {pendingTravelSummary}",
-                null);
-            travelPending = false;
-            pendingTravelSummary = null;
-        }
-
-        // Lifestream refused the trip, or it was over between two polls.
-        if (!busy && !lastLifeBusy && travelPending && DateTimeOffset.UtcNow > travelPendingUntil)
-        {
-            travelPending = false;
-            pendingTravelSummary = null;
-        }
-
-        lastLifeBusy = busy;
     }
 
     private void PollQuests()

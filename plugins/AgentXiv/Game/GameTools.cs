@@ -5,7 +5,7 @@ using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
-using AgentXiv.Game.Navigation;
+using AgentXiv.Game.Actions;
 using AgentXiv.Game.State;
 using static AgentXiv.ChatGpt.Schema;
 
@@ -19,23 +19,21 @@ internal sealed class GameTools(LiveGame game)
     public IReadOnlyList<Tool> Create() =>
     [
         Read("ingame_get_situation",
-            "Live snapshot: zone, player status, navigation (pathing or stuck) and current target. " +
-            "Call it first when the player may be talking about something they see in the game. Does not move the character.",
+            "Live snapshot: zone, player status and current target. " +
+            "Call it first when the player may be talking about something they see in the game.",
             Schema.Object(), FreshnessKeys.Session, _ => (
                 Session: game.State.GetSession(),
                 Player: game.State.GetPlayer(),
                 Party: game.State.GetParty(),
-                Nav: game.Navigation.GetStatus(),
                 Targets: game.State.GetTargets()),
             now =>
             {
                 var session = AgentFormat.Session(now.Session);
                 var player = AgentFormat.Player(now.Player);
-                var nav = AgentFormat.NavStatus(now.Nav);
                 var targets = AgentFormat.Targets(now.Targets);
                 var party = now.Party.Length > 0 ? $"\nParty size {now.Party.Length}." : "";
-                return ($"{session.Text}\n{player.Text}{party}\n{nav.Text}\n{targets.Text}",
-                    new { session = session.Facts, player = player.Facts, nav = nav.Facts, targets = targets.Facts });
+                return ($"{session.Text}\n{player.Text}{party}\n{targets.Text}",
+                    new { session = session.Facts, player = player.Facts, targets = targets.Facts });
             }),
 
         Read("ingame_get_player",
@@ -83,7 +81,7 @@ internal sealed class GameTools(LiveGame game)
             Schema.Object(), FreshnessKeys.Equipment, _ => game.State.GetEquipment(), AgentFormat.Equipment),
 
         Read("ingame_get_aetherytes",
-            "Unlocked aetherytes with their IDs and teleport costs. For normal travel use ingame_travel with kind=place and a name instead.",
+            "The aetherytes the player can teleport to, with what each costs.",
             Schema.Object(Text("nameContains", "Part of an aetheryte or zone name.")),
             FreshnessKeys.Aetherytes, arguments => game.State.GetAetherytes(arguments.Text("nameContains")), AgentFormat.Aetherytes),
 
@@ -114,86 +112,33 @@ internal sealed class GameTools(LiveGame game)
             "The gear of the last character the player examined, with exact glamours and dyes. Empty until they examine somebody. Does not examine for them.",
             Schema.Object(), FreshnessKeys.Examine, _ => game.State.GetExamine(), AgentFormat.Examine),
 
-        Act("ingame_navigate",
-            "Walks, using the vnavmesh plugin. Prefer action=approach with the name of an NPC or object: it stops in front of them instead of in their stall. " +
-            "action=status says whether the character is moving or stuck. Starting a walk is not arriving.",
-            Schema.Object(
-                Choice("action", null, "approach", "move", "to_flag", "stop", "status").Required(),
-                Text("name", "For approach: the shown name, such as Summoning Bell."),
-                Number("x", "For move."), Number("y", "For move."), Number("z", "For move."),
-                Number("range", "For approach and move: how far away to stop. 2.75 for approach when left out."),
-                Flag("fly", "For to_flag: fly when mounted and allowed.")),
-            FreshnessKeys.Nav,
-            arguments => arguments.Need("action") switch
-            {
-                "approach" => Done(game.Navigation.ApproachByName(
-                    arguments.Need("name"), Math.Clamp((float?)arguments.Number("range") ?? NavigationService.DefaultApproachRange, 0.5f, 8f))),
-                "move" => Done(game.Navigation.MoveTo(
-                    arguments.NeedNumber("x"), arguments.NeedNumber("y"), arguments.NeedNumber("z"),
-                    range: arguments.Number("range") is { } range ? Math.Clamp((float)range, 0.5f, 15f) : null)),
-                "to_flag" => Done(game.Navigation.MoveToMapFlag(arguments.Flag("fly"))),
-                "stop" => Done(game.Navigation.Stop()),
-                "status" => AgentFormat.NavStatus(game.Navigation.GetStatus()),
-                var action => throw Unknown(action),
-            }),
-
-        Act("ingame_travel",
-            "Travels, using the Lifestream plugin. kind=place with a name goes to any aetheryte or aethernet stop, such as Phantom Village. " +
-            "Housing: home is the player's private estate; shared_estate is a Shared Estate, so \"our house\" with a partner; fc is the Free Company estate. " +
-            "Never use fc for a shared estate. An address reaches the plot only: enter with ingame_interact. " +
-            "After arriving, use ingame_navigate for the last steps.",
-            Schema.Object(
-                Choice("kind", null, "place", "aetheryte", "world", "home", "shared_estate", "fc", "apartment", "address",
-                    "market_board", "island_sanctuary", "firmament", "occult_crescent").Required(),
-                Text("name", "For place and world: its name in the game."),
-                Integer("aetheryteId", "For aetheryte: an ID from ingame_get_aetherytes. Never make one up."),
-                Integer("subIndex", "For aetheryte."),
-                Choice("city", "For address.", "Goblet", "Mist", "Lavender Beds", "Empyreum", "Shirogane"),
-                Integer("ward", "For address."), Integer("plot", "For address."), Text("world", "For address, when it is on another world.")),
-            FreshnessKeys.Travel,
-            arguments => Done(arguments.Need("kind") switch
-            {
-                "place" => game.Navigation.TravelToPlace(arguments.Need("name")),
-                "aetheryte" => game.Navigation.TeleportAetheryte(arguments.NeedId("aetheryteId"), (byte)arguments.Integer("subIndex", 0, 0, 255)),
-                "world" => game.Navigation.ChangeWorld(arguments.Need("name")),
-                "home" => game.Navigation.TeleportHome(),
-                "shared_estate" => game.Navigation.TravelToSharedEstate(),
-                "fc" => game.Navigation.TeleportFc(),
-                "apartment" => game.Navigation.TeleportApartment(),
-                "address" => game.Navigation.TravelToAddress(
-                    arguments.Text("world"), arguments.Need("city"), arguments.Integer("ward", 0, 0, 30), arguments.Integer("plot", 0, 0, 60)),
-                "market_board" => game.Navigation.TravelToMarketBoard(),
-                "island_sanctuary" => game.Navigation.TravelToIsland(),
-                "firmament" => game.Navigation.TravelToFirmament(),
-                "occult_crescent" => game.Navigation.TravelToOccultCrescent(),
-                var kind => throw Unknown(kind),
-            })),
-
         Act("ingame_interact",
-            "Talks to an NPC or uses an object near the player, by name or entityId, or goes through a house entrance. " +
-            "confirm_yes answers an open yes/no question. Walk there first with ingame_navigate.",
+            "Talks to an NPC or uses an object near the player, by name or entityId. They have to stand next to it already. " +
+            "confirm_yes answers an open yes/no question.",
             Schema.Object(
-                Choice("mode", null, "name", "entityId", "entrance", "confirm_yes").Required(), Text("name"), Integer("entityId")),
-            FreshnessKeys.Nav,
+                Choice("mode", null, "name", "entityId", "confirm_yes").Required(), Text("name"), Integer("entityId")),
+            FreshnessKeys.Actions,
             arguments => Done(arguments.Need("mode") switch
             {
-                "name" => game.Navigation.InteractByName(arguments.Need("name")),
-                "entityId" => game.Navigation.Interact(arguments.NeedId("entityId")),
-                "entrance" => game.Navigation.EnterHouse(),
-                "confirm_yes" => game.Navigation.ConfirmYes(),
+                "name" => game.Interact.InteractByName(arguments.Need("name")),
+                "entityId" => game.Interact.Interact(arguments.NeedId("entityId")),
+                "confirm_yes" => game.Interact.ConfirmYes(),
                 var mode => throw Unknown(mode),
             })),
 
         Act("ingame_map_flag",
-            "Reads, places or removes the red flag on the map. set takes a position in the world, and set_here uses the player's. Walk to it with ingame_navigate action=to_flag.",
+            "Reads, places or removes the red flag on the player's map, and names the nearest aetheryte. set takes any zone with the coordinates the map shows, such as X 10.2, Y 11.3. set_position takes a position in the world from another tool, in the zone the player is in. set_here uses the player's own.",
             Schema.Object(
-                Choice("action", null, "get", "set", "set_here", "clear").Required(),
-                Number("x"), Number("y"), Number("z"), Flag("openMap", "Also open the map.")),
-            FreshnessKeys.Nav,
+                Choice("action", null, "get", "set", "set_position", "set_here", "clear").Required(),
+                Text("zone", "For set: the zone's name."),
+                Number("x"), Number("y"), Number("z", "For set_position."), Flag("openMap", "Also open the map.")),
+            FreshnessKeys.Actions,
             arguments => arguments.Need("action") switch
             {
                 "get" => AgentFormat.MapFlag(game.Actions.GetMapFlag()),
-                "set" => Done(game.Actions.SetMapFlag(
+                "set" => Done(game.Actions.SetMapFlagAt(
+                    arguments.Need("zone"), arguments.NeedNumber("x"), arguments.NeedNumber("y"), arguments.Flag("openMap"))),
+                "set_position" => Done(game.Actions.SetMapFlag(
                     arguments.NeedNumber("x"), arguments.NeedNumber("y"), arguments.NeedNumber("z"), arguments.Flag("openMap"))),
                 "set_here" => Done(game.Actions.SetMapFlagHere(arguments.Flag("openMap"))),
                 "clear" => Done(game.Actions.ClearMapFlag()),
@@ -318,11 +263,11 @@ internal sealed class GameTools(LiveGame game)
             FreshnessKeys.Chat, arguments => game.State.GetChat(arguments.Integer("limit", 40, 1, 100), arguments.Text("type")), AgentFormat.Chat),
 
         Read("ingame_get_events",
-            "A log of what happened: zones, currency, emotes, quests, duties, travel, weather, mail, trades and market purchases. It survives a restart.",
+            "A log of what happened: zones, currency, emotes, quests, duties, weather, mail, trades and market purchases. It survives a restart.",
             Schema.Object(
                 Integer("limit", "40 when left out, 200 at most."),
                 Integer("since", "Only events after this ID, from lastId of an earlier answer."),
-                Text("kinds", "Separated by commas, such as zone_change,emote,market_buy,currency_out,quest_complete,travel_start,duty_start."),
+                Text("kinds", "Separated by commas, such as zone_change,emote,market_buy,currency_out,quest_complete,duty_start."),
                 Text("q", "Part of the text.")),
             FreshnessKeys.Events,
             arguments => game.Events.Query(
@@ -358,7 +303,7 @@ internal sealed class GameTools(LiveGame game)
     private Tool Act(string name, string description, JsonObject parameters, string source, Func<JsonObject, (string Text, object? Facts)> act) =>
         Read(name, description, parameters, source, act, result => result);
 
-    private static (string, object?) Done(NavActionResult result) => AgentFormat.NavAction(result);
+    private static (string, object?) Done(ActionResult result) => (result.Text, new { ok = result.Ok });
 
     private static ArgumentException Unknown(string value) => new($"\"{value}\" is not one of the choices.");
 }

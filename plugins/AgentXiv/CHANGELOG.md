@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Agent XIV no longer walks, teleports or travels for you. It tells you where to go and which aetheryte is nearest, and can put a flag on your map in any zone. It no longer uses vnavmesh or Lifestream.
+- A new icon.
+
 ## 0.1.1
 
 - Ask how to get an item and where: crafts, shops, quests, duties and drops, with a link to the source.

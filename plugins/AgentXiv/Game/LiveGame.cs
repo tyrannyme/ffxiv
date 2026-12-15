@@ -8,7 +8,6 @@ using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game.Actions;
 using AgentXiv.Game.Events;
-using AgentXiv.Game.Navigation;
 using AgentXiv.Game.State;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
@@ -67,12 +66,11 @@ public sealed class LiveGame : ILiveGame, IDisposable
             clientState, playerState, data, objects, condition, targets, party, buddies, duty, fates, inventory, aetherytes, unlocks, chat, gui, addons, log);
         Events = new GameEventLog(
             pluginInterface.ConfigDirectory.FullName, log, onAppend: () => State.Freshness.MarkRevalidated(FreshnessKeys.Events, "game_event"));
-        var vnavmesh = new VnavmeshClient(pluginInterface, log);
-        var lifestream = new LifestreamClient(pluginInterface, log);
         Watcher = new GameEventWatcher(
-            Events, State, lifestream, clientState, data, objects, condition, targets, buddies, duty, inventory, marketBoard, chat, toasts, framework, addons, log);
-        Navigation = new NavigationService(vnavmesh, lifestream, new TravelNames(data), State, objects, targets, gui, framework, log, Watcher);
-        Actions = new PlayerActionService(State, vnavmesh, objects, targets, data, clientState, unlocks, log, Watcher);
+            Events, State, clientState, data, objects, condition, targets, buddies, duty, inventory, marketBoard, chat, toasts, framework, addons, log);
+        Interact = new InteractService(State, objects, targets, gui, log);
+        Zones = new Zones(() => data.GameData);
+        Actions = new PlayerActionService(State, Zones, objects, targets, data, clientState, unlocks, log, Watcher);
         Quests = new QuestService(data, log);
         Camera = new Camera(textures, readback, framework);
         Tools = new GameTools(this).Create();
@@ -83,7 +81,8 @@ public sealed class LiveGame : ILiveGame, IDisposable
     internal GameStateService State { get; }
     internal GameEventLog Events { get; }
     internal GameEventWatcher Watcher { get; }
-    internal NavigationService Navigation { get; }
+    internal InteractService Interact { get; }
+    internal Zones Zones { get; }
     internal PlayerActionService Actions { get; }
     internal QuestService Quests { get; }
     internal Camera Camera { get; }
@@ -93,7 +92,6 @@ public sealed class LiveGame : ILiveGame, IDisposable
     {
         disposed = true;
         Camera.Dispose();
-        Navigation.Dispose();
         Watcher.Dispose();
         Events.Dispose();
         State.Dispose();

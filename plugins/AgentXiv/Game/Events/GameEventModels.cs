@@ -18,8 +18,6 @@ public static class GameEventKinds
     public const string DutyStart = "duty_start";
     public const string DutyComplete = "duty_complete";
     public const string MinionChange = "minion_change";
-    public const string TravelStart = "travel_start";
-    public const string TravelFinish = "travel_finish";
     public const string Countdown = "countdown";
     public const string PetSummon = "pet_summon";
     public const string WeatherChange = "weather_change";
