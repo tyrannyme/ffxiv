@@ -1,0 +1,54 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: #111318;
+  color: #e8e9ec;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  margin: 0;
+}
+
+main {
+  margin: 0 auto;
+  max-width: 600px;
+  padding: 32px 16px;
+}
+
+main > img {
+  aspect-ratio: 376 / 120;
+  border-radius: 8px;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: grid;
+}
+
+button,
+input,
+select {
+  border: 1px solid #555b66;
+  border-radius: 8px;
+  font: inherit;
+  padding: 8px 14px;
+}
+
+#log {
+  list-style: none;
+  overflow-wrap: anywhere;
+  padding: 0;
+}
+
+#log img {
+  vertical-align: middle;
+}

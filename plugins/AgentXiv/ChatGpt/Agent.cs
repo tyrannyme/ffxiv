@@ -1,0 +1,286 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace AgentXiv.ChatGpt;
+
+/// <summary>Something the model can call. <see cref="Parameters"/> is a JSON schema.</summary>
+public sealed record Tool(
+    string Group,
+    string Name,
+    string Description,
+    JsonObject Parameters,
+    Func<JsonObject, CancellationToken, Task<string>> Run);
+
+/// <summary>What happens while the model answers, in order.</summary>
+public abstract record AgentEvent
+{
+    public sealed record Text(string Delta) : AgentEvent;
+    public sealed record ToolStarted(string CallId, string Name, string Arguments) : AgentEvent;
+    public sealed record ToolFinished(string CallId, string Output, bool Failed) : AgentEvent;
+}
+
+/// <summary>
+/// Answers one message: asks the model, runs the tools it calls and asks again until it is done.
+/// OpenAI keeps nothing, so every request carries the whole conversation.
+/// https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations
+/// </summary>
+public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoints, IReadOnlyList<Tool> tools)
+{
+    private const int MaxSteps = 50;
+    private const int MaxRetries = 2;
+
+    private static readonly Dictionary<string, string> GroupDescriptions = new()
+    {
+        ["game"] = "Looks things up in the player's own copy of Final Fantasy XIV.",
+    };
+
+    /// <summary>Waits before another try. Tests replace it.</summary>
+    public Func<int, CancellationToken, Task> Wait { get; init; } =
+        (attempt, ct) => Task.Delay(TimeSpan.FromSeconds(2 * (attempt + 1)), ct);
+
+    /// <summary>The models this account can use, in OpenAI's order.</summary>
+    public async Task<IReadOnlyList<(string Id, string Name)>> GetModelsAsync(CancellationToken ct)
+    {
+        using var response = await SendAsync(() => new HttpRequestMessage(HttpMethod.Get, $"{endpoints.Api}/models"), ct).ConfigureAwait(false);
+        var body = JsonNode.Parse(await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false));
+        return [.. (body?["models"] as JsonArray ?? [])
+            .OfType<JsonObject>()
+            .Where(model => (string?)model["visibility"] == "list" && model["slug"] is not null)
+            .Select(model => ((string)model["slug"]!, (string?)model["display_name"] ?? (string)model["slug"]!))];
+    }
+
+    /// <param name="conversation">
+    /// The conversation so far, ending with the player's message. The model's answers and the results of
+    /// its tools are added to it.
+    /// </param>
+    public async IAsyncEnumerable<AgentEvent> RunAsync(
+        string model, string instructions, JsonArray conversation, [EnumeratorCancellation] CancellationToken ct)
+    {
+        for (var step = 0; step < MaxSteps; step++)
+        {
+            var calls = new List<JsonObject>();
+            var output = new List<JsonObject>();
+            await foreach (var message in StreamAsync(CreateBody(model, instructions, conversation), ct).ConfigureAwait(false))
+            {
+                switch ((string?)message["type"])
+                {
+                    case "response.output_text.delta":
+                        yield return new AgentEvent.Text((string?)message["delta"] ?? "");
+                        break;
+                    case "response.output_item.done" when message["item"] is JsonObject item:
+                        output.Add((JsonObject)item.DeepClone());
+                        if ((string?)item["type"] == "function_call")
+                            calls.Add(item);
+                        break;
+                }
+            }
+
+            // Kept only once the answer is complete: a call without its result would be refused next time.
+            foreach (var item in output)
+                conversation.Add(item);
+            if (calls.Count == 0)
+                yield break;
+
+            foreach (var call in calls)
+            {
+                var id = (string)call["call_id"]!;
+                var arguments = (string?)call["arguments"] ?? "{}";
+                yield return new AgentEvent.ToolStarted(id, (string)call["name"]!, arguments);
+                var (result, failed) = await CallAsync(call, arguments, ct).ConfigureAwait(false);
+                conversation.Add(new JsonObject { ["type"] = "function_call_output", ["call_id"] = id, ["output"] = result });
+                yield return new AgentEvent.ToolFinished(id, result, failed);
+            }
+        }
+
+        throw new PlanException(PlanProblem.Failed, "too_many_steps");
+    }
+
+    private async Task<(string Output, bool Failed)> CallAsync(JsonObject call, string arguments, CancellationToken ct)
+    {
+        var tool = tools.FirstOrDefault(tool => tool.Name == (string?)call["name"] && tool.Group == ((string?)call["namespace"] ?? tool.Group));
+        if (tool is null)
+            return ("There is no such tool.", true);
+        try
+        {
+            var parsed = JsonNode.Parse(arguments) as JsonObject ?? [];
+            return (await tool.Run(parsed, ct).ConfigureAwait(false), false);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception error)
+        {
+            // The model reads this and can try something else.
+            return ($"The tool failed: {error.Message}", true);
+        }
+    }
+
+    private JsonObject CreateBody(string model, string instructions, JsonArray conversation) => new()
+    {
+        ["model"] = model,
+        ["instructions"] = instructions,
+        ["input"] = conversation.DeepClone(),
+        // This route only takes functions inside a namespace.
+        ["tools"] = new JsonArray([.. tools.GroupBy(tool => tool.Group).Select(group => new JsonObject
+        {
+            ["type"] = "namespace",
+            ["name"] = group.Key,
+            ["description"] = GroupDescriptions.GetValueOrDefault(group.Key, group.Key),
+            ["tools"] = new JsonArray([.. group.Select(tool => new JsonObject
+            {
+                ["type"] = "function",
+                ["name"] = tool.Name,
+                ["description"] = tool.Description,
+                ["parameters"] = tool.Parameters.DeepClone(),
+            })]),
+        })]),
+        // Nothing is stored, so the model's reasoning comes back to us, encrypted, for the next request.
+        ["include"] = new JsonArray("reasoning.encrypted_content"),
+        ["store"] = false,
+        ["stream"] = true,
+    };
+
+    private async IAsyncEnumerable<JsonObject> StreamAsync(JsonObject body, [EnumeratorCancellation] CancellationToken ct)
+    {
+        var json = body.ToJsonString();
+        using var response = await SendAsync(
+            () => new HttpRequestMessage(HttpMethod.Post, $"{endpoints.Api}/responses")
+            {
+                Content = new StringContent(json, Encoding.UTF8, "application/json"),
+            },
+            ct).ConfigureAwait(false);
+        var requestId = RequestId(response);
+
+        await using var events = ReadEventsAsync(response, ct).GetAsyncEnumerator(ct);
+        while (true)
+        {
+            try
+            {
+                if (!await events.MoveNextAsync().ConfigureAwait(false))
+                    break;
+            }
+            catch (Exception error) when (PlanException.IsConnectionProblem(error, ct))
+            {
+                throw new PlanException(PlanProblem.NoConnection, "stream_interrupted", error) { RequestId = requestId };
+            }
+
+            var message = events.Current;
+            switch ((string?)message["type"])
+            {
+                case "response.completed":
+                    yield break;
+                case "response.failed":
+                    throw Problem(message["response"]?["error"]);
+                case "error":
+                    throw Problem(message["error"] ?? message);
+                case "response.incomplete":
+                    throw new PlanException(PlanProblem.Failed, (string?)message["response"]?["incomplete_details"]?["reason"] ?? "incomplete") { RequestId = requestId };
+                default:
+                    yield return message;
+                    break;
+            }
+        }
+
+        // Only response.completed means that the answer is whole.
+        throw new PlanException(PlanProblem.NoConnection, "stream_interrupted") { RequestId = requestId };
+
+        PlanException Problem(JsonNode? error)
+        {
+            var code = (error as JsonObject)?["code"]?.ToString();
+            return new PlanException(PlanException.FromCode(code, 200), code) { RequestId = requestId };
+        }
+    }
+
+    /// <summary>Sends with the player's token. Renews it once if it is refused, and waits out short outages.</summary>
+    private async Task<HttpResponseMessage> SendAsync(Func<HttpRequestMessage> create, CancellationToken ct)
+    {
+        string? rejected = null;
+        for (var attempt = 0; ; attempt++)
+        {
+            var token = await signIn.GetAccessTokenAsync(ct, rejected).ConfigureAwait(false);
+            PlanException problem;
+            try
+            {
+                using var request = create();
+                request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
+                if (response.IsSuccessStatusCode)
+                    return response;
+
+                using (response)
+                {
+                    var code = await ReadErrorCodeAsync(response, ct).ConfigureAwait(false);
+                    if (response.StatusCode == HttpStatusCode.Unauthorized && rejected is null)
+                    {
+                        rejected = token;
+                        attempt--;
+                        continue;
+                    }
+
+                    var kind = response.StatusCode == HttpStatusCode.Unauthorized
+                        ? PlanProblem.SignedOut
+                        : PlanException.FromCode(code, (int)response.StatusCode);
+                    problem = new PlanException(kind, code ?? $"http_{(int)response.StatusCode}") { RequestId = RequestId(response) };
+                }
+            }
+            catch (Exception error) when (PlanException.IsConnectionProblem(error, ct))
+            {
+                problem = new PlanException(PlanProblem.NoConnection, null, error);
+            }
+
+            if (problem.Problem is not (PlanProblem.Unavailable or PlanProblem.NoConnection) || attempt >= MaxRetries)
+                throw problem;
+            await Wait(attempt, ct).ConfigureAwait(false);
+        }
+    }
+
+    private static string? RequestId(HttpResponseMessage response) =>
+        response.Headers.TryGetValues("x-request-id", out var values) ? values.FirstOrDefault() : null;
+
+    private static async Task<string?> ReadErrorCodeAsync(HttpResponseMessage response, CancellationToken ct)
+    {
+        try
+        {
+            // Some refusals are {"detail": "…"} and have no code.
+            var body = JsonNode.Parse(await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false)) as JsonObject;
+            return (body?["error"] as JsonObject)?["code"]?.ToString();
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    private static async IAsyncEnumerable<JsonObject> ReadEventsAsync(HttpResponseMessage response, [EnumeratorCancellation] CancellationToken ct)
+    {
+        using var reader = new System.IO.StreamReader(await response.Content.ReadAsStreamAsync(ct).ConfigureAwait(false), Encoding.UTF8);
+        var data = new StringBuilder();
+        while (await reader.ReadLineAsync(ct).ConfigureAwait(false) is { } line)
+        {
+            if (line.StartsWith("data:", StringComparison.Ordinal))
+            {
+                if (data.Length > 0)
+                    data.Append('\n');
+                data.Append(line.AsSpan(5).TrimStart(' '));
+            }
+            else if (line.Length == 0 && data.Length > 0)
+            {
+                var text = data.ToString();
+                data.Clear();
+                if (text != "[DONE]" && JsonNode.Parse(text) is JsonObject message)
+                    yield return message;
+            }
+        }
+    }
+}

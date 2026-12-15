@@ -45,3 +45,4 @@ jobs:
           unzip -q "$RUNNER_TEMP/dalamud.zip" -d "$RUNNER_TEMP/dalamud"
           echo "DALAMUD_HOME=$RUNNER_TEMP/dalamud" >> "$GITHUB_ENV"
       - run: dotnet build plugins/plugins.slnx -p:RestoreLockedMode=true
+      - run: dotnet test plugins/AgentXiv/Tests/AgentXiv.Tests.csproj -p:RestoreLockedMode=true

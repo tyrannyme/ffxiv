@@ -5,6 +5,15 @@
   <Project Path="AgentBridge/AgentBridge.csproj">
     <Platform Project="x64" />
   </Project>
+  <Project Path="AgentXiv/AgentXiv.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="AgentXiv/DevHost/AgentXiv.DevHost.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="AgentXiv/Tests/AgentXiv.Tests.csproj">
+    <Platform Project="x64" />
+  </Project>
   <Project Path="XivNtfy/XivNtfy.csproj">
     <Platform Project="x64" />
   </Project>

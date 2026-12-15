@@ -1,0 +1,8 @@
+{
+  "Author": "Tyranny",
+  "Name": "Agent XIV",
+  "Punchline": "An AI companion that knows your game, using your own ChatGPT plan.",
+  "Description": "Opens a chat in your browser that can look up items, read what is happening in your game and guide you through duties. It runs on your own PC and uses your ChatGPT Plus or Pro plan.\n\nCommands:\n/agentxiv - open Agent XIV in your browser",
+  "ApplicableVersion": "any",
+  "Tags": ["agent", "ai", "chat", "guide", "raid"]
+}
