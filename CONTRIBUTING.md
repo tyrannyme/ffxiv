@@ -14,9 +14,47 @@ Open an issue before you write a new feature or a new mod. Out of scope: parsing
 
 ## Setup
 
-For the plugins, install [XIVLauncher](https://goatcorp.github.io) and start the game once with Dalamud, so its libraries are on your PC. Add the [.NET 10 SDK](https://dotnet.microsoft.com/download). The [README](README.md#install-a-plugin) shows how to load a build in the game.
+For the plugins, install [XIVLauncher](https://goatcorp.github.io) and start the game once with Dalamud, so its libraries are on your PC. Add the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 For Agent XIV, install [Node.js 24](https://nodejs.org) and [pnpm](https://pnpm.io/installation), then run `pnpm install`.
+
+| Where | What's there |
+| --- | --- |
+| [`plugins/`](plugins) | One folder per Dalamud plugin, in C#. `plugins.slnx` builds them all. |
+| [`apps/`](apps) | One folder per app, in TypeScript. They share one pnpm workspace. |
+| [`docs/research/`](docs/research) | Notes on Dalamud, game events and where to get game data. |
+| [`scripts/`](scripts) | Download other plugins' source and the Dalamud API docs to read next to your own code. |
+
+[Agent Bridge](plugins/AgentBridge) is only for people who write programs: it lets them read the game and act in it over HTTP. The Agent XIV app still needs it, and the Agent XIV plugin doesn't.
+
+## Build and load a plugin
+
+```sh
+git clone https://github.com/tyrannyme/ffxiv.git
+cd ffxiv
+dotnet build plugins/XivNtfy/XivNtfy.csproj
+```
+
+Then, in the game:
+
+1. Open `/xlsettings` → **Experimental** → **Dev Plugin Locations**, and add the full path of `plugins/XivNtfy/bin/Debug/XivNtfy.dll`.
+2. Open `/xlplugins` → **Dev Tools** → **Installed Dev Plugins**, and turn it on.
+
+Agent Bridge works the same way with `AgentBridge` in both paths. On Linux the game sees your files under `Z:\`, such as `Z:\home\you\ffxiv\plugins\…`.
+
+To update, run `git pull` and build again.
+
+## Run Agent XIV
+
+Agent XIV is still an app next to the game. It's becoming a single plugin, in [`plugins/AgentXiv`](plugins/AgentXiv). The app needs a ChatGPT subscription signed in through the [Codex CLI](https://github.com/openai/codex).
+
+```sh
+pnpm install
+pnpm sync   # downloads game data and pictures, about 700 MB
+pnpm app    # opens on http://127.0.0.1:7414
+```
+
+[Its README](apps/agent-xiv) explains what works without the download and without the game.
 
 ## Checks
 
@@ -40,8 +78,8 @@ Nothing here can test a plugin inside the game, so do that yourself and say in t
 2. Copy `XivNtfy.csproj` and `XivNtfy.json` from [XIV ntfy](plugins/XivNtfy), rename both to match the folder, and change the texts. Keep the name once people use it: Dalamud stores settings under it.
 3. Add a 512×512 `images/icon.png`.
 4. Add the project to [`plugins/plugins.slnx`](plugins/plugins.slnx).
-5. Write a short `README.md` that says what it does, how to set it up and what it can't do.
-6. Add a row to the table in the [main README](README.md).
+5. Write a short `README.md` for players: what it does, how to set it up and what it can't do. Technical details go in a file of their own.
+6. Add a short section to the [main README](README.md) that says what it does for a player.
 
 [SamplePlugin](https://github.com/goatcorp/SamplePlugin) shows what the code of a plugin looks like. Our [Dalamud notes](docs/research/dalamud.md) list the services you'll want.
 

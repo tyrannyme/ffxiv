@@ -1,85 +1,54 @@
 <p align="center"><img alt="XIV ntfy: your game, on your phone" src="banner.png" /></p>
 
-<p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Dalamud-API_15-eeeeee.svg?logo=lu:Puzzle&amp;variant=secondary&amp;mode=dark" /><img alt="Dalamud API 15" src="https://shieldcn.dev/badge/Dalamud-API_15-eeeeee.svg?logo=lu:Puzzle&amp;variant=secondary&amp;mode=light" /></picture>
-  <a href="https://ntfy.sh"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Delivers_via-ntfy-eeeeee.svg?logo=lu:Bell&amp;variant=secondary&amp;mode=dark" /><img alt="Delivers via ntfy" src="https://shieldcn.dev/badge/Delivers_via-ntfy-eeeeee.svg?logo=lu:Bell&amp;variant=secondary&amp;mode=light" /></picture></a>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/ntfy_server-2.16%2B_for_live_alerts-eeeeee.svg?logo=lu:Server&amp;variant=secondary&amp;mode=dark" /><img alt="ntfy server 2.16+ for live alerts" src="https://shieldcn.dev/badge/ntfy_server-2.16%2B_for_live_alerts-eeeeee.svg?logo=lu:Server&amp;variant=secondary&amp;mode=light" /></picture>
-</p>
+# XIV ntfy
 
-Dalamud plugin that sends a phone notification through [ntfy](https://ntfy.sh) when the game needs you, and lets you answer from the phone.
+Get a notification on your phone when Final Fantasy XIV needs you, and answer it from the phone.
 
-- **Live alerts.** A duty pop notification disappears once you accept it at the PC or it times out, and repeats at urgent priority until then.
-- **Phone buttons.** Answer ready checks and party invites with Yes/No, or send a quick reply such as "/p On my way!" or "/r Back in 10".
-- **Away-from-keyboard events.** Lost connections, AFK warnings, retainers back, Party Finder full, market sales, inventory full.
-- **Icons and duty art.** Each rule has an icon (65 bundled gold icons, any game icon by number, or an image URL), and duty pops show the duty's banner.
-- **Desktop notifications.** The same alerts can also pop up on the PC (Linux; macOS and Windows untested).
-- **No IDs to look up.** The Live feed tab shows everything the plugin can see. Do the thing in game and press **Notify me**.
+## What it tells you
 
-It never accepts a duty for you. Being pulled into a duty while you're away isn't fair to the party.
+- A duty pops. The notification repeats a few times and clears itself once you deal with it at your PC.
+- A ready check, party invite, trade or meld request.
+- Someone sends you a tell.
+- You lost connection, or you're about to be kicked for being away.
+- Your retainers are back, something sold on the market board, your party filled up, or your bags are full.
 
-## Setup
+You only hear from it while the game is in the background, and most notifications stay quiet inside a duty. You can change both.
 
-1. Install the ntfy app on your phone.
-2. Build and load the plugin (below), then run `/ntfy`.
-3. Set **Server**, **Topic**, and (for a protected server) **Access token**, then subscribe to the topic in the ntfy app. Don't subscribe to the `-reply` topic; that one carries button presses back to the game.
-4. Optional but recommended for phone buttons: create a **Button token** that can only publish to `<topic>-reply`. On the official ntfy server that is a user with `ntfy access <button-user> <topic>-reply write-only` plus `ntfy token add <button-user>`; servers with topic-scoped tokens can issue one directly.
-5. Press **Send test notification**, then **Test phone button**. Pressing the button on the phone should print a line in game chat.
+## Set it up
 
-By default, rules only fire while the game window is in the background.
+1. [Install the mod](../../README.md#install).
+2. Install the free ntfy app on your phone, for [Android](https://play.google.com/store/apps/details?id=io.heckel.ntfy) or [iPhone](https://apps.apple.com/us/app/ntfy/id1625396347).
+3. In the game, type `/ntfy`. Under **Topic** there's a long name that starts with `xiv-`. That's your private channel.
+4. In the ntfy app, tap **+** and enter exactly that name.
+5. Back in the game, press **Send test notification**. Your phone should buzz.
+6. Press **Test phone button**, then press the button on your phone. A line in the game's chat tells you it worked.
 
-## Rules
+Keep the topic name to yourself. Anyone who knows it can read your notifications.
 
-Each rule has a trigger, a match, and an ntfy priority (5 breaks through Do Not Disturb). A rule fires at most once every 5 seconds.
+## Buttons on your phone
 
-| Trigger       | Match                                                                                                                                                                          |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Game event    | Duty pop, disconnect (lost connection), logout (logging out, returning to title or closing the game), login (useful after a login queue), retainers back, duty complete, wipe. |
-| Log message   | Comma-separated row ids from the `LogMessage` sheet. These work in every client language.                                                                                      |
-| Chat          | A regex over `Sender: message`, plus optional channel names (`TellIncoming`, `FreeCompany`, …).                                                                                |
-| Window        | Comma-separated window (addon) names.                                                                                                                                          |
-| Yes/No prompt | A regex over the prompt text. The notification gets **Yes** and **No** buttons.                                                                                                |
+Ready checks and party invites come with **Yes** and **No**. Other notifications can have quick replies, such as "On my way!" to your party or "Back in 10" to the friend who sent you a tell. You can write your own under **Reply buttons**.
 
-Optional per rule:
+A button works once, for 15 minutes, and only for the question it came with. Yes and No need the game in English.
 
-- **Not in duties:** stay quiet inside a duty, raid, trial or dungeon, so ready checks and the like don't buzz the phone on every raid pull. On by default, except for duty pops, disconnects, duty complete, wipes and the AFK and duty inactivity warnings.
-- **Dismiss when closed:** a window whose closing means you handled it. The phone notification clears itself then. Prompt and Window rules watch their own window.
-- **Repeat every:** re-alert at urgent priority until that window closes, at most three times.
-- **Icon:** pick a bundled icon, type a game icon number (fetched from XIVAPI), or paste an image URL. Bundled icons are uploaded once to `<topic>-icons` on your server and reused until the server expires them, so your token needs write access to that topic.
-- **Reply buttons:** chat commands offered as buttons, one per line. ntfy allows three buttons per notification; prompts use two for Yes and No. `/r text` is rewritten to `/tell Name@World text` for the player who sent that message, so a later tell from someone else can't redirect it; without a known sender the button is left out.
+## Choose what you hear about
 
-On an English client, ready checks and party invites are Yes/No prompt rules with buttons. Other client languages get language-independent log message rules without Yes/No buttons.
+Open `/ntfy` to turn each notification on or off, pick its icon, or make it louder. Priority 5 can get through Do Not Disturb.
 
-The defaults cover duty pops, ready checks, party invites, trade and meld requests, tells, lost connections, logins, AFK warnings, retainers, Party Finder, duty completion, market sales and a full inventory. **Add missing default rules** restores any you deleted.
+Missing something? Open **Live feed**, do the thing in the game, and press **Notify me** next to it.
 
-## Desktop notifications
+To send yourself a message, type `/ntfy` and some text. It works in macros too, so a long craft can tell you when it's done.
 
-Turn on **Desktop notifications on this PC** to show every notification on the computer running the game as well. They follow the same rules as the phone; buttons stay on the phone.
+## Questions
 
-| Client                    | How                                       | Behavior                                                                                                                                                           | Status   |
-| ------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
-| Linux (XIVLauncher, Wine) | `notify-send` (libnotify), `gdbus` (GLib) | Priority 5 is a critical notification that stays up; repeats replace it in place; dismissed when you deal with it in game.                                         | Tested   |
-| macOS (XIV on Mac, Wine)  | `osascript`                               | First alert only: AppleScript can't update or dismiss a notification. Shown under Script Editor's name; macOS asks for permission once. Priority 4+ plays a sound. | Untested |
-| Windows                   | Tray icon notification                    | One at a time; a new one replaces the current one, and it's dismissed when you deal with it in game. A tray icon appears with the first notification.              | Untested |
+**Can it accept a duty for me?** No. Getting pulled into a duty while you're away isn't fair to your party.
 
-## How phone buttons stay safe
+**Does it cost anything?** No. The mod, the ntfy app and the public ntfy server are free.
 
-Each button carries a random one-time code, and the plugin keeps the action that code stands for. Publishing to the reply topic can only trigger a button you were actually sent, once, within 15 minutes. Yes/No only answers the prompt if it still shows the same text, so a stale button can't answer a different question.
+**Who can read my notifications?** They travel through the ntfy server, and anyone with your topic name can read them there. Turn off **Include player names and chat text** to send only what happened, without names or messages.
 
-The button request carries a token so the phone can post to the reply topic, and that token is stored with the notification on your ntfy server. Anyone who can read your topic can see it. Use a **Button token** that can only publish to the reply topic, and an `https://` server; the settings warn otherwise.
+**Can I see them on my PC too?** Yes, turn on **Desktop notifications on this PC**. It's tested on Linux, but not yet on Windows or Mac.
 
-A button press that fails (say, Yes before the prompt can accept it) brings the notification back with its buttons. A quick reply stops the repeats but keeps watching, so the notification still clears when you deal with it at the PC.
+**My phone stays silent.** Check that the topic in the app is exactly the one in `/ntfy`, and that the game isn't the window in front.
 
-## Sending from macros and plugins
-
-- `/ntfy <message>` sends a notification. It works inside macros and ignores the background-only setting.
-- Other plugins can call the IPC action `XivNtfy.Send` with `(string title, string message, int priority)`.
-
-## Build
-
-You need XIVLauncher with Dalamud, started at least once, and the [.NET 10 SDK](https://dotnet.microsoft.com/download). From the repository root:
-
-```sh
-dotnet build plugins/XivNtfy/XivNtfy.csproj
-```
-
-In the game, open `/xlsettings` → **Experimental** → **Dev Plugin Locations** and add the full path of `plugins/XivNtfy/bin/x64/Debug/XivNtfy.dll`. Then enable **XIV ntfy** in `/xlplugins` → **Dev Tools**.
+Want your own rules or your own ntfy server? [ADVANCED.md](ADVANCED.md) has the details. Something broken? [Tell us what happened](https://github.com/tyrannyme/ffxiv/issues/new).
