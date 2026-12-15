@@ -111,7 +111,7 @@ Players get only what CI built.
 
 Each duty has a file in [`plugins/AgentXiv/guides`](plugins/AgentXiv/guides). Copy the shape of one that is there, write in your own words, and list your sources in it. The tests check that the plugin can read it.
 
-Names and IDs have to be the game's own. To check them all, build `plugins/AgentXiv/DevHost` and run it with `guides <sqpack folder> plugins/AgentXiv/guides`, on Windows or in Wine.
+Names and IDs have to be the game's own. To check them all, build `plugins/AgentXiv/DevHost` and run it with `guides <sqpack folder> plugins/AgentXiv/guides`. The same program searches the game's sheets with `find`, which answers most questions about a fact.
 
 ## Pull requests
 
