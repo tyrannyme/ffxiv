@@ -17,6 +17,7 @@ internal static class GuideCheck
         var enemies = data.GetExcelSheet<BNpcName>()!;
         var actionNames = actions.Select(action => Simplify(action.Name.ExtractText())).ToHashSet();
         var found = 0;
+        var covered = new HashSet<uint>();
 
         foreach (var file in Directory.EnumerateFiles(folder, "*.json").Order(StringComparer.Ordinal))
         {
@@ -29,6 +30,7 @@ internal static class GuideCheck
                 continue;
             }
 
+            covered.Add(real.RowId);
             Compare("duty name", (string?)duty["name"], real.Name.ExtractText());
             Compare("duty level", $"{duty["level"]}", $"{real.ClassJobLevelRequired}");
             if (duty["itemLevel"] is { } itemLevel)
@@ -94,6 +96,9 @@ internal static class GuideCheck
             }
         }
 
+        // 2 to 5 are dungeons, guildhests, trials and raids, 28 ultimates, 30 variant and criterion dungeons, and 37 chaotic raids.
+        foreach (var duty in duties.Where(duty => duty.ContentType.RowId is 2 or 4 or 5 or 28 or 30 or 37 && duty.Name.ByteLength > 0 && !covered.Contains(duty.RowId)))
+            Console.WriteLine($"no guide\t{duty.RowId}\t{duty.Name.ExtractText()}, {duty.ContentType.Value.Name.ExtractText()} {duty.ClassJobLevelRequired}");
         Console.WriteLine($"{found} differences");
         return found == 0 ? 0 : 1;
     }

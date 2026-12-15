@@ -56,4 +56,4 @@ Anything else that acts inside the game is decided case by case by the project's
 
 Check facts in the source, not in notes: the game's files, the code of Dalamud and FFXIVClientStructs, and [dalamud.dev](https://dalamud.dev/). `scripts/prepare-reference-repos.sh` clones those and other plugins into `.repos/` to read. Don't edit, build or run anything in there.
 
-After a game patch, compare the raid guides with the game's files: build `plugins/AgentXiv/DevHost` and run it with `guides <sqpack folder> plugins/AgentXiv/guides`. It runs on Windows or in Wine.
+After a game patch, follow [the skill that updates the game facts](.claude/skills/update-xiv-facts/SKILL.md).
