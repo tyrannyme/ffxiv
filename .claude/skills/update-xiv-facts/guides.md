@@ -14,6 +14,14 @@ In December 2026 the first 20 guides were checked this way. 43 of 115 cards were
 - **One guide's habit told as a rule.** Where a party stands by agreement isn't what the fight demands.
 - **What kills is missing.** The guide is true, and its reader dies to what it left out.
 
+And this is what a second checker still found after the first one:
+
+- **The same cast in another situation.** Raid Mode shows a card when a cast with its ID or its name starts. Look up every time the timeline has that cast, and every other cast with that name. When the advice is wrong there, the card needs `cases`.
+- **How far a knockback goes.** The right direction doesn't help when you fly off the far end. Say whether to start close or far away.
+- **Circles that leave a vulnerability.** Two of those on one player kill. Plain ones don't.
+- **"It kills you" without proof.** A source says so, or it's a fall, Doom or a wipe. Otherwise it hurts.
+- **Too late.** The order to move belongs before the hit it's about, not after.
+
 ## What to have open
 
 `node .claude/skills/update-xiv-facts/guide-proof.mjs` puts it together for each duty: the files of BossMod and cactbot, every cast with its time, shape and size from the game, the casts in the guide that this code doesn't know, and the wiki's text. Read one more written guide that doesn't copy the wiki, see [sources.md](sources.md), and what the patch notes say about the duty.
