@@ -1,0 +1,18 @@
+packages:
+  - apps/*
+minimumReleaseAgeExclude:
+  - "@ai-sdk/*"
+  - "@next/*"
+  - "@rolldown/*"
+  - "@shadcn/*"
+  - "@vercel/*"
+  - "@workflow/*"
+  - ai
+  - experimental-ai-sdk-code-mode
+  - eve
+  - nitro
+  - next
+  - rolldown
+  - workflow
+allowBuilds:
+  sharp: false

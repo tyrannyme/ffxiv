@@ -1,0 +1,8 @@
+{
+  "Author": "Tyranny",
+  "Name": "XIV ntfy",
+  "Punchline": "Your game, on your phone.",
+  "Description": "Push notifications through ntfy when the game needs you: duty pops, ready checks, invites, tells, disconnects, retainers, Party Finder, market sales and more. Answer Yes/No prompts and send quick replies from your phone. Add your own rules from a live feed of game events.\n\nCommands:\n/ntfy — open settings\n/ntfy <message> — send a notification (handy in macros)",
+  "ApplicableVersion": "any",
+  "Tags": ["notification", "ntfy", "push", "utility"]
+}

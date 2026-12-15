@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "social:new-adventurer",
+      "assetId": "game:61523",
+      "kind": "social",
+      "name": "New Adventurer",
+      "aliases": ["sprout", "new player", "newbie"],
+      "source": { "sheet": "OnlineStatus", "rowId": 32, "iconId": 61523 }
+    },
+    {
+      "id": "social:returner",
+      "assetId": "game:61547",
+      "kind": "social",
+      "name": "Returner",
+      "aliases": ["returning player", "flower"],
+      "source": { "sheet": "OnlineStatus", "rowId": 31, "iconId": 61547 }
+    },
+    {
+      "id": "social:mentor",
+      "assetId": "game:61540",
+      "kind": "social",
+      "name": "Mentor",
+      "aliases": ["crown", "mentor crown"],
+      "source": { "sheet": "OnlineStatus", "rowId": 27, "iconId": 61540 }
+    },
+    {
+      "id": "social:battle-mentor",
+      "assetId": "game:61542",
+      "kind": "social",
+      "name": "Battle Mentor",
+      "aliases": ["pve mentor", "battle crown"],
+      "source": { "sheet": "OnlineStatus", "rowId": 11, "iconId": 61542 }
+    },
+    {
+      "id": "social:trade-mentor",
+      "assetId": "game:61543",
+      "kind": "social",
+      "name": "Trade Mentor",
+      "aliases": ["crafting mentor", "gathering mentor", "trade crown"],
+      "source": { "sheet": "OnlineStatus", "rowId": 29, "iconId": 61543 }
+    },
+    {
+      "id": "social:pvp-mentor",
+      "assetId": "game:61544",
+      "kind": "social",
+      "name": "PvP Mentor",
+      "aliases": ["pvp crown"],
+      "source": { "sheet": "OnlineStatus", "rowId": 30, "iconId": 61544 }
+    },
+    {
+      "id": "social:role-playing",
+      "assetId": "game:61545",
+      "kind": "social",
+      "name": "Role-playing",
+      "aliases": ["rp", "roleplay", "role player"],
+      "source": { "sheet": "OnlineStatus", "rowId": 22, "iconId": 61545 }
+    },
+    {
+      "id": "social:away-from-keyboard",
+      "assetId": "game:61511",
+      "kind": "social",
+      "name": "Away from Keyboard",
+      "aliases": ["afk", "away"],
+      "source": { "sheet": "OnlineStatus", "rowId": 17, "iconId": 61511 }
+    },
+    {
+      "id": "social:looking-for-party",
+      "assetId": "game:61515",
+      "kind": "social",
+      "name": "Looking for Party",
+      "aliases": ["lfp", "looking for group", "lfg"],
+      "source": { "sheet": "OnlineStatus", "rowId": 23, "iconId": 61515 }
+    },
+    {
+      "id": "social:recruiting-party-members",
+      "assetId": "game:61536",
+      "kind": "social",
+      "name": "Recruiting Party Members",
+      "aliases": ["party finder", "recruiting", "pf"],
+      "source": { "sheet": "OnlineStatus", "rowId": 26, "iconId": 61536 }
+    },
+    {
+      "id": "social:party-leader",
+      "assetId": "game:61521",
+      "kind": "social",
+      "name": "Party Leader",
+      "aliases": ["party lead", "leader"],
+      "source": { "sheet": "OnlineStatus", "rowId": 36, "iconId": 61521 }
+    },
+    {
+      "id": "social:party-member",
+      "assetId": "game:61522",
+      "kind": "social",
+      "name": "Party Member",
+      "aliases": ["party", "group member"],
+      "source": { "sheet": "OnlineStatus", "rowId": 37, "iconId": 61522 }
+    },
+    {
+      "id": "social:another-world",
+      "assetId": "game:61535",
+      "kind": "social",
+      "name": "Another World",
+      "aliases": ["world", "world visit", "cross-world", "traveler"],
+      "source": { "sheet": "OnlineStatus", "rowId": 40, "iconId": 61535 }
+    },
+    {
+      "id": "social:in-duty",
+      "assetId": "game:61510",
+      "kind": "social",
+      "name": "In Duty",
+      "aliases": ["inside duty", "instance"],
+      "source": { "sheet": "OnlineStatus", "rowId": 43, "iconId": 61510 }
+    },
+    {
+      "id": "social:busy",
+      "assetId": "game:61509",
+      "kind": "social",
+      "name": "Busy",
+      "aliases": ["do not disturb", "dnd"],
+      "source": { "sheet": "OnlineStatus", "rowId": 12, "iconId": 61509 }
+    },
+    {
+      "id": "social:viewing-cutscene",
+      "assetId": "game:61508",
+      "kind": "social",
+      "name": "Viewing Cutscene",
+      "aliases": ["cutscene", "watching cutscene"],
+      "source": { "sheet": "OnlineStatus", "rowId": 15, "iconId": 61508 }
+    },
+    {
+      "id": "social:looking-to-meld",
+      "assetId": "game:61514",
+      "kind": "social",
+      "name": "Looking to Meld Materia",
+      "aliases": ["materia melding", "meld request", "meld"],
+      "source": { "sheet": "OnlineStatus", "rowId": 21, "iconId": 61514 }
+    },
+
+    {
+      "id": "currency:gil",
+      "assetId": "game:65002",
+      "kind": "currency",
+      "name": "Gil",
+      "aliases": ["money", "coin", "market price", "price"],
+      "source": { "sheet": "Item", "rowId": 1, "iconId": 65002 }
+    },
+    {
+      "id": "currency:storm-seal",
+      "assetId": "game:65004",
+      "kind": "currency",
+      "name": "Storm Seal",
+      "aliases": ["storm seals", "maelstrom seal", "grand company seal"],
+      "source": { "sheet": "Item", "rowId": 20, "iconId": 65004 }
+    },
+    {
+      "id": "currency:serpent-seal",
+      "assetId": "game:65005",
+      "kind": "currency",
+      "name": "Serpent Seal",
+      "aliases": ["serpent seals", "twin adder seal", "grand company seal"],
+      "source": { "sheet": "Item", "rowId": 21, "iconId": 65005 }
+    },
+    {
+      "id": "currency:flame-seal",
+      "assetId": "game:65006",
+      "kind": "currency",
+      "name": "Flame Seal",
+      "aliases": ["flame seals", "immortal flames seal", "grand company seal"],
+      "source": { "sheet": "Item", "rowId": 22, "iconId": 65006 }
+    },
+    {
+      "id": "currency:wolf-mark",
+      "assetId": "game:65014",
+      "kind": "currency",
+      "name": "Wolf Mark",
+      "aliases": ["wolf marks", "pvp currency"],
+      "source": { "sheet": "Item", "rowId": 25, "iconId": 65014 }
+    },
+    {
+      "id": "currency:allied-seal",
+      "assetId": "game:65024",
+      "kind": "currency",
+      "name": "Allied Seal",
+      "aliases": ["allied seals", "hunt currency"],
+      "source": { "sheet": "Item", "rowId": 27, "iconId": 65024 }
+    },
+    {
+      "id": "currency:poetics",
+      "assetId": "game:65023",
+      "kind": "currency",
+      "name": "Allagan Tomestone of Poetics",
+      "aliases": ["poetics", "poetic tomestone", "tomestone"],
+      "source": { "sheet": "Item", "rowId": 28, "iconId": 65023 }
+    },
+    {
+      "id": "currency:mgp",
+      "assetId": "game:65025",
+      "kind": "currency",
+      "name": "MGP",
+      "aliases": ["manderville gold saucer points", "gold saucer currency"],
+      "source": { "sheet": "Item", "rowId": 29, "iconId": 65025 }
+    },
+    {
+      "id": "currency:heliometry",
+      "assetId": "game:65108",
+      "kind": "currency",
+      "name": "Allagan Tomestone of Heliometry",
+      "aliases": ["heliometry", "heliometry tomestone", "tomestone"],
+      "source": { "sheet": "Item", "rowId": 47, "iconId": 65108 }
+    },
+    {
+      "id": "currency:mathematics",
+      "assetId": "game:65122",
+      "kind": "currency",
+      "name": "Allagan Tomestone of Mathematics",
+      "aliases": ["mathematics", "mathematics tomestone", "tomestone"],
+      "source": { "sheet": "Item", "rowId": 48, "iconId": 65122 }
+    },
+    {
+      "id": "currency:mnemonics",
+      "assetId": "game:65137",
+      "kind": "currency",
+      "name": "Allagan Tomestone of Mnemonics",
+      "aliases": ["mnemonics", "mnemonics tomestone", "tomestone"],
+      "source": { "sheet": "Item", "rowId": 49, "iconId": 65137 }
+    },
+    {
+      "id": "currency:centurio-seal",
+      "assetId": "game:65034",
+      "kind": "currency",
+      "name": "Centurio Seal",
+      "aliases": ["centurio seals", "hunt currency"],
+      "source": { "sheet": "Item", "rowId": 10307, "iconId": 65034 }
+    },
+    {
+      "id": "currency:venture",
+      "assetId": "game:65049",
+      "kind": "currency",
+      "name": "Venture",
+      "aliases": ["ventures", "retainer currency", "venture token"],
+      "source": { "sheet": "Item", "rowId": 21072, "iconId": 65049 }
+    },
+    {
+      "id": "currency:sack-of-nuts",
+      "assetId": "game:65068",
+      "kind": "currency",
+      "name": "Sack of Nuts",
+      "aliases": ["nuts", "hunt currency"],
+      "source": { "sheet": "Item", "rowId": 26533, "iconId": 65068 }
+    },
+    {
+      "id": "currency:bicolor-gemstone",
+      "assetId": "game:65071",
+      "kind": "currency",
+      "name": "Bicolor Gemstone",
+      "aliases": ["bicolor gemstones", "gemstone", "gemstones", "fate currency"],
+      "source": { "sheet": "Item", "rowId": 26807, "iconId": 65071 }
+    },
+    {
+      "id": "currency:trophy-crystal",
+      "assetId": "game:65090",
+      "kind": "currency",
+      "name": "Trophy Crystal",
+      "aliases": ["trophy crystals", "pvp currency", "crystalline conflict currency"],
+      "source": { "sheet": "Item", "rowId": 36656, "iconId": 65090 }
+    },
+    {
+      "id": "currency:white-crafters-scrip",
+      "assetId": "game:65070",
+      "kind": "currency",
+      "name": "White Crafters' Scrip",
+      "aliases": ["white crafting scrip", "crafter scrip"],
+      "source": { "sheet": "Item", "rowId": 25199, "iconId": 65070 }
+    },
+    {
+      "id": "currency:white-gatherers-scrip",
+      "assetId": "game:65069",
+      "kind": "currency",
+      "name": "White Gatherers' Scrip",
+      "aliases": ["white gathering scrip", "gatherer scrip"],
+      "source": { "sheet": "Item", "rowId": 25200, "iconId": 65069 }
+    },
+    {
+      "id": "currency:skybuilders-scrip",
+      "assetId": "game:65073",
+      "kind": "currency",
+      "name": "Skybuilders' Scrip",
+      "aliases": ["skybuilders scrip", "ishgard restoration currency"],
+      "source": { "sheet": "Item", "rowId": 28063, "iconId": 65073 }
+    },
+    {
+      "id": "currency:faux-leaf",
+      "assetId": "game:65078",
+      "kind": "currency",
+      "name": "Faux Leaf",
+      "aliases": ["faux leaves", "unreal trial currency", "faux hollows"],
+      "source": { "sheet": "Item", "rowId": 30341, "iconId": 65078 }
+    },
+    {
+      "id": "currency:purple-crafters-scrip",
+      "assetId": "game:65088",
+      "kind": "currency",
+      "name": "Purple Crafters' Scrip",
+      "aliases": ["purple crafting scrip", "crafter scrip"],
+      "source": { "sheet": "Item", "rowId": 33913, "iconId": 65088 }
+    },
+    {
+      "id": "currency:purple-gatherers-scrip",
+      "assetId": "game:65087",
+      "kind": "currency",
+      "name": "Purple Gatherers' Scrip",
+      "aliases": ["purple gathering scrip", "gatherer scrip"],
+      "source": { "sheet": "Item", "rowId": 33914, "iconId": 65087 }
+    },
+    {
+      "id": "currency:seafarers-cowrie",
+      "assetId": "game:65096",
+      "kind": "currency",
+      "name": "Seafarer's Cowrie",
+      "aliases": ["seafarers cowrie", "seafarers cowries", "island currency"],
+      "source": { "sheet": "Item", "rowId": 37549, "iconId": 65096 }
+    },
+    {
+      "id": "currency:islanders-cowrie",
+      "assetId": "game:65097",
+      "kind": "currency",
+      "name": "Islander's Cowrie",
+      "aliases": ["islanders cowrie", "islanders cowries", "island currency"],
+      "source": { "sheet": "Item", "rowId": 37550, "iconId": 65097 }
+    },
+    {
+      "id": "currency:orange-crafters-scrip",
+      "assetId": "game:65110",
+      "kind": "currency",
+      "name": "Orange Crafters' Scrip",
+      "aliases": ["orange crafting scrip", "crafter scrip"],
+      "source": { "sheet": "Item", "rowId": 41784, "iconId": 65110 }
+    },
+    {
+      "id": "currency:orange-gatherers-scrip",
+      "assetId": "game:65109",
+      "kind": "currency",
+      "name": "Orange Gatherers' Scrip",
+      "aliases": ["orange gathering scrip", "gatherer scrip"],
+      "source": { "sheet": "Item", "rowId": 41785, "iconId": 65109 }
+    },
+
+    {
+      "id": "content:duty-roulette",
+      "assetId": "game:61807",
+      "kind": "content",
+      "name": "Duty Roulette",
+      "aliases": ["roulette", "daily roulette"],
+      "source": { "sheet": "ContentType", "rowId": 1, "iconId": 61807 }
+    },
+    {
+      "id": "content:dungeons",
+      "assetId": "game:61801",
+      "kind": "content",
+      "name": "Dungeons",
+      "aliases": ["dungeon", "duty", "instance"],
+      "source": { "sheet": "ContentType", "rowId": 2, "iconId": 61801 }
+    },
+    {
+      "id": "content:trials",
+      "assetId": "game:61804",
+      "kind": "content",
+      "name": "Trials",
+      "aliases": ["trial", "boss duty"],
+      "source": { "sheet": "ContentType", "rowId": 4, "iconId": 61804 }
+    },
+    {
+      "id": "content:raids",
+      "assetId": "game:61802",
+      "kind": "content",
+      "name": "Raids",
+      "aliases": ["raid", "normal raid", "alliance raid"],
+      "source": { "sheet": "ContentType", "rowId": 5, "iconId": 61802 }
+    },
+    {
+      "id": "content:pvp",
+      "assetId": "game:61806",
+      "kind": "content",
+      "name": "PvP",
+      "aliases": ["player versus player", "frontline", "crystalline conflict"],
+      "source": { "sheet": "ContentType", "rowId": 6, "iconId": 61806 }
+    },
+    {
+      "id": "content:quest-battles",
+      "assetId": "game:61805",
+      "kind": "content",
+      "name": "Quest Battles",
+      "aliases": ["quest battle", "solo duty", "instanced quest"],
+      "source": { "sheet": "ContentType", "rowId": 7, "iconId": 61805 }
+    },
+    {
+      "id": "content:fates",
+      "assetId": "game:61809",
+      "kind": "content",
+      "name": "FATEs",
+      "aliases": ["fate", "full active time event"],
+      "source": { "sheet": "ContentType", "rowId": 8, "iconId": 61809 }
+    },
+    {
+      "id": "content:treasure-hunt",
+      "assetId": "game:61808",
+      "kind": "content",
+      "name": "Treasure Hunt",
+      "aliases": ["treasure map", "maps", "map party"],
+      "source": { "sheet": "ContentType", "rowId": 9, "iconId": 61808 }
+    },
+    {
+      "id": "content:gold-saucer",
+      "assetId": "game:61820",
+      "kind": "content",
+      "name": "Gold Saucer",
+      "aliases": ["manderville gold saucer", "saucer"],
+      "source": { "sheet": "ContentType", "rowId": 19, "iconId": 61820 }
+    },
+    {
+      "id": "content:deep-dungeons",
+      "assetId": "game:61824",
+      "kind": "content",
+      "name": "Deep Dungeons",
+      "aliases": ["deep dungeon", "palace of the dead", "heaven on high", "eureka orthos"],
+      "source": { "sheet": "ContentType", "rowId": 21, "iconId": 61824 }
+    },
+    {
+      "id": "content:custom-deliveries",
+      "assetId": "game:61827",
+      "kind": "content",
+      "name": "Custom Deliveries",
+      "aliases": ["custom delivery", "weekly delivery"],
+      "source": { "sheet": "ContentType", "rowId": 25, "iconId": 61827 }
+    },
+    {
+      "id": "content:eureka",
+      "assetId": "game:61833",
+      "kind": "content",
+      "name": "Eureka",
+      "aliases": ["field operation", "foray"],
+      "source": { "sheet": "ContentType", "rowId": 26, "iconId": 61833 }
+    },
+    {
+      "id": "content:ultimate-raids",
+      "assetId": "game:61832",
+      "kind": "content",
+      "name": "Ultimate Raids",
+      "aliases": ["ultimate", "ultimate raid", "high-end duty"],
+      "source": { "sheet": "ContentType", "rowId": 28, "iconId": 61832 }
+    },
+    {
+      "id": "content:the-hunt",
+      "assetId": "game:61819",
+      "kind": "content",
+      "name": "The Hunt",
+      "aliases": ["hunt", "hunt marks", "a rank", "s rank"],
+      "source": { "sheet": "ContentType", "rowId": 33, "iconId": 61819 }
+    },
+    {
+      "id": "content:island-sanctuary",
+      "assetId": "game:61847",
+      "kind": "content",
+      "name": "Island Sanctuary",
+      "aliases": ["island", "sanctuary"],
+      "source": { "sheet": "ContentType", "rowId": 36, "iconId": 61847 }
+    },
+    {
+      "id": "content:occult-crescent",
+      "assetId": "game:61851",
+      "kind": "content",
+      "name": "Occult Crescent",
+      "aliases": ["crescent", "field operation", "foray"],
+      "source": { "sheet": "ContentType", "rowId": 38, "iconId": 61851 }
+    },
+    {
+      "id": "content:retainer-ventures",
+      "assetId": "game:61818",
+      "kind": "content",
+      "name": "Retainer Ventures",
+      "aliases": ["retainer venture", "venture"],
+      "source": { "sheet": "ContentType", "rowId": 18, "iconId": 61818 }
+    },
+    {
+      "id": "content:variant-criterion",
+      "assetId": "game:61846",
+      "kind": "content",
+      "name": "V&C Dungeon Finder",
+      "aliases": ["variant dungeon", "criterion dungeon", "variant and criterion"],
+      "source": { "sheet": "ContentType", "rowId": 30, "iconId": 61846 }
+    },
+    {
+      "id": "content:chaotic-alliance-raid",
+      "assetId": "game:61850",
+      "kind": "content",
+      "name": "Chaotic Alliance Raid",
+      "aliases": ["chaotic", "chaotic raid", "alliance raid"],
+      "source": { "sheet": "ContentType", "rowId": 37, "iconId": 61850 }
+    },
+
+    {
+      "id": "travel:aetheryte",
+      "assetId": "game:60453",
+      "kind": "travel",
+      "name": "Aetheryte",
+      "aliases": ["teleport", "world travel", "travel", "crystal"],
+      "source": { "sheet": "MapSymbol", "rowId": 1, "iconId": 60453 }
+    },
+    {
+      "id": "travel:aethernet-shard",
+      "assetId": "game:60430",
+      "kind": "travel",
+      "name": "Aethernet Shard",
+      "aliases": ["aethernet", "city teleport", "shard", "travel"],
+      "source": { "sheet": "MapSymbol", "rowId": 2, "iconId": 60430 }
+    },
+    {
+      "id": "travel:summoning-bell",
+      "assetId": "game:60425",
+      "kind": "travel",
+      "name": "Summoning Bell",
+      "aliases": ["retainer bell", "bell", "retainer access"],
+      "source": { "sheet": "MapSymbol", "rowId": 6, "iconId": 60425 }
+    },
+    {
+      "id": "travel:retainer-vocate",
+      "assetId": "game:60426",
+      "kind": "travel",
+      "name": "Retainer Vocate",
+      "aliases": ["retainer", "hire retainer"],
+      "source": { "sheet": "MapSymbol", "rowId": 7, "iconId": 60426 }
+    },
+    {
+      "id": "travel:ferry-docks",
+      "assetId": "game:60456",
+      "kind": "travel",
+      "name": "Ferry Docks",
+      "aliases": ["ferry", "boat", "docks"],
+      "source": { "sheet": "MapSymbol", "rowId": 15, "iconId": 60456 }
+    },
+    {
+      "id": "travel:inn",
+      "assetId": "game:60436",
+      "kind": "travel",
+      "name": "Inn",
+      "aliases": ["inn room", "innkeeper", "lodging"],
+      "source": { "sheet": "MapSymbol", "rowId": 19, "iconId": 60436 }
+    },
+    {
+      "id": "travel:market-board",
+      "assetId": "game:60570",
+      "kind": "travel",
+      "name": "Market Board",
+      "aliases": ["marketboard", "market", "auction house"],
+      "source": { "sheet": "MapSymbol", "rowId": 53, "iconId": 60570 }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+# name	path	url
+# --- Framework / docs (API surface + guides) ---
+Dalamud	.repos/Dalamud	https://github.com/goatcorp/Dalamud.git
+dalamud-docs	.repos/dalamud-docs	https://github.com/goatcorp/dalamud-docs.git
+SamplePlugin	.repos/SamplePlugin	https://github.com/goatcorp/SamplePlugin.git
+FFXIVClientStructs	.repos/FFXIVClientStructs	https://github.com/aers/FFXIVClientStructs.git
+# Current game-sheet CSV mirror used by Raid Mode guide authoring tools.
+ffxiv-datamining	.repos/ffxiv-datamining	https://github.com/xivapi/ffxiv-datamining.git
+# Top 50 mainline Dalamud plugins by PluginMaster DownloadCount (2026-08-07)
+# Source: https://kamori.goats.dev/Plugin/PluginMaster
+SimpleTweaksPlugin	.repos/SimpleTweaksPlugin	https://github.com/Caraxi/SimpleTweaksPlugin.git
+GatherBuddy	.repos/GatherBuddy	https://github.com/Ottermandias/GatherBuddy.git
+InventoryTools	.repos/InventoryTools	https://github.com/Critical-Impact/InventoryTools.git
+Honorific	.repos/Honorific	https://github.com/Caraxi/Honorific.git
+MarketBoardPlugin	.repos/MarketBoardPlugin	https://github.com/fmauNeko/MarketBoardPlugin.git
+Craftimizer	.repos/Craftimizer	https://github.com/WorkingRobot/Craftimizer.git
+PriceInsight	.repos/PriceInsight	https://github.com/kouzukii/ffxiv-priceinsight.git
+SonarPlugin	.repos/SonarPlugin	https://github.com/FFXIV-Sonar/SonarDistrib.git
+PetRenamer	.repos/PetRenamer	https://github.com/Glyceri/FFXIVPetRenamer.git
+DailyDuty	.repos/DailyDuty	https://github.com/MidoriKami/DailyDuty.git
+orchestrion	.repos/orchestrion	https://github.com/perchbirdd/OrchestrionPlugin.git
+PingPlugin	.repos/PingPlugin	https://github.com/karashiiro/PingPlugin.git
+EurekaTrackerAutoPopper	.repos/EurekaTrackerAutoPopper	https://github.com/Infiziert90/EurekaTrackerAutoPopper.git
+WondrousTailsSolver	.repos/WondrousTailsSolver	https://github.com/MidoriKami/WondrousTailsSolver.git
+MiniCactpotSolver	.repos/MiniCactpotSolver	https://github.com/Etheirys/EzMiniCactpot.git
+PeepingTom	.repos/PeepingTom	https://github.com/Caraxi/PeepingTom.git
+ChatBubbles	.repos/ChatBubbles	https://github.com/Haplo064/ChatBubbles.git
+Globetrotter	.repos/Globetrotter	https://github.com/chirpxiv/Globetrotter.git
+VanillaPlus	.repos/VanillaPlus	https://github.com/MidoriKami/VanillaPlus.git
+CharacterPanelRefined	.repos/CharacterPanelRefined	https://github.com/Kouzukii/ffxiv-characterstatus-refined.git
+TriadBuddy	.repos/TriadBuddy	https://github.com/MgAl2O4/FFTriadBuddyDalamud.git
+ItemVendorLocation	.repos/ItemVendorLocation	https://github.com/electr0sheep/ItemVendorLocation.git
+EngageTimer	.repos/EngageTimer	https://github.com/xorus/EngageTimer.git
+DeepDungeonDex	.repos/DeepDungeonDex	https://github.com/wolfcomp/MonsterDex.git
+PennyPincher	.repos/PennyPincher	https://github.com/tesu/PennyPincher.git
+VFXEditor	.repos/VFXEditor	https://github.com/0ceal0t/Dalamud-VFXEditor.git
+NoTankYou	.repos/NoTankYou	https://github.com/MidoriKami/NoTankYou.git
+Umbra	.repos/Umbra	https://github.com/una-xiv/umbra.git
+ChatTwo	.repos/ChatTwo	https://github.com/Infiziert90/ChatTwo.git
+DeathRecap	.repos/DeathRecap	https://github.com/Kouzukii/ffxiv-deathrecap.git
+SubmarineTracker	.repos/SubmarineTracker	https://github.com/Infiziert90/SubmarineTracker.git
+JobBars	.repos/JobBars	https://github.com/0ceal0t/JobBars.git
+Glamaholic	.repos/Glamaholic	https://github.com/caitlyn-gg/Glamaholic.git
+XIVCombo	.repos/XIVCombo	https://github.com/MKhayle/XivComboPlugin.git
+WaymarkPresetPlugin	.repos/WaymarkPresetPlugin	https://github.com/sourpuh/WaymarkPresetPlugin.git
+MiniMappingway	.repos/MiniMappingway	https://github.com/GemPlugins/MiniMappingway.git
+Dalamud.RichPresence	.repos/Dalamud.RichPresence	https://github.com/Bronya-Rand/Dalamud.RichPresence.git
+FPSPlugin	.repos/FPSPlugin	https://github.com/Caraxi/FPSPlugin.git
+PixelPerfect	.repos/PixelPerfect	https://github.com/Haplo064/PixelPerfect.git
+Visibility	.repos/Visibility	https://github.com/SheepGoMeh/VisibilityPlugin.git
+ItemSearchPlugin	.repos/ItemSearchPlugin	https://github.com/Caraxi/ItemSearchPlugin.git
+Hunty	.repos/Hunty	https://github.com/Infiziert90/Hunty.git
+DamageInfoPlugin	.repos/DamageInfoPlugin	https://github.com/perchbirdd/DamageInfoPlugin.git
+DelvUI	.repos/DelvUI	https://github.com/delvui/delvui.git
+BlueMageHelper	.repos/BlueMageHelper	https://github.com/harbingerftw/BlueMageHelper.git
+HuntHelper	.repos/HuntHelper	https://github.com/img02/HuntHelper.git
+TeleporterPlugin	.repos/TeleporterPlugin	https://github.com/pohky/TeleporterPlugin.git
+HuntBuddy	.repos/HuntBuddy	https://github.com/SheepGoMeh/HuntBuddy.git
+BigPlayerDebuffs	.repos/BigPlayerDebuffs	https://github.com/rgd87/BigPlayerDebuffs.git
+Accountant	.repos/Accountant	https://github.com/Ottermandias/Accountant.git
+# Custom-repo references (not aiming for D17). Download counts from
+# puni.sh / pluginmaster JSON where available (2026-08-07 snapshot).
+# --- Sea of Stars / modding ecosystem ---
+Penumbra	.repos/Penumbra	https://github.com/xivdev/Penumbra.git
+Glamourer	.repos/Glamourer	https://github.com/Ottermandias/Glamourer.git
+SimpleHeels	.repos/SimpleHeels	https://github.com/Caraxi/SimpleHeels.git
+CustomizePlus	.repos/CustomizePlus	https://github.com/Aether-Tools/CustomizePlus.git
+Ktisis	.repos/Ktisis	https://github.com/ktisis-tools/Ktisis.git
+Brio	.repos/Brio	https://github.com/Etheirys/Brio.git
+Moodles	.repos/Moodles	https://github.com/kawaii/Moodles.git
+DynamicBridge	.repos/DynamicBridge	https://github.com/Limiana/DynamicBridgeStandalone.git
+# --- Puni.sh studio (highest reported custom downloads) ---
+Artisan	.repos/Artisan	https://github.com/PunishXIV/Artisan.git
+AutoRetainer	.repos/AutoRetainer	https://github.com/PunishXIV/AutoRetainer.git
+AutoHook	.repos/AutoHook	https://github.com/PunishXIV/AutoHook.git
+Splatoon	.repos/Splatoon	https://github.com/PunishXIV/Splatoon.git
+Questionable	.repos/Questionable	https://github.com/PunishXIV/Questionable.git
+PandorasBox	.repos/PandorasBox	https://github.com/PunishXIV/PandorasBox.git
+YesAlready	.repos/YesAlready	https://github.com/PunishXIV/YesAlready.git
+WrathCombo	.repos/WrathCombo	https://github.com/PunishXIV/WrathCombo.git
+Saucy	.repos/Saucy	https://github.com/PunishXIV/Saucy.git
+Avarice	.repos/Avarice	https://github.com/PunishXIV/Avarice.git
+PalacePal	.repos/PalacePal	https://github.com/PunishXIV/PalacePal.git
+LazyLoot	.repos/LazyLoot	https://github.com/PunishXIV/LazyLoot.git
+# --- Other high-download custom repos ---
+BossMod	.repos/BossMod	https://github.com/awgil/ffxiv_bossmod.git
+AutoDuty	.repos/AutoDuty	https://github.com/erdelf/AutoDuty.git
+ffxiv_navmesh	.repos/ffxiv_navmesh	https://github.com/awgil/ffxiv_navmesh.git
+visland	.repos/visland	https://github.com/awgil/ffxiv_visland.git
+ICE	.repos/ICE	https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration.git
+ChilledLeves	.repos/ChilledLeves	https://github.com/LeontopodiumNivale14/ChilledLeves.git
+Automaton	.repos/Automaton	https://github.com/Jaksuhn/Automaton.git
+SomethingNeedDoing	.repos/SomethingNeedDoing	https://github.com/Jaksuhn/SomethingNeedDoing.git
+BundleOfTweaks	.repos/BundleOfTweaks	https://github.com/Jaksuhn/ffxiv-bundleoftweaks.git
+Lifestream	.repos/Lifestream	https://github.com/NightmareXIV/Lifestream.git
+TextAdvance	.repos/TextAdvance	https://github.com/NightmareXIV/TextAdvance.git
+AntiAfkKick	.repos/AntiAfkKick	https://github.com/NightmareXIV/AntiAfkKick.git
+NoClippy	.repos/NoClippy	https://github.com/UnknownX7/NoClippy.git
+Cammy	.repos/Cammy	https://github.com/UnknownX7/Cammy.git
+ReAction	.repos/ReAction	https://github.com/UnknownX7/ReAction.git

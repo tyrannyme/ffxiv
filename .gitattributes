@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+
+# Written by scripts, so not worth reading in a diff.
+pnpm-lock.yaml linguist-generated
+**/packages.lock.json linguist-generated
+apps/agent-xiv/lib/raid-mode/generated/** linguist-generated
+apps/agent-xiv/lib/raid-mode/guides.ts linguist-generated

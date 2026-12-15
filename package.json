@@ -1,0 +1,36 @@
+{
+  "name": "ffxiv",
+  "private": true,
+  "description": "Final Fantasy XIV mods and tools: Dalamud plugins and a local companion app.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "app": "pnpm --filter agent-xiv dev",
+    "sync": "pnpm --filter agent-xiv sync",
+    "build": "pnpm build:app && pnpm build:plugins",
+    "build:app": "pnpm --filter agent-xiv build",
+    "build:plugins": "dotnet build plugins/plugins.slnx",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint --type-aware --deny-warnings",
+    "lint:fix": "oxlint --type-aware --fix",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.61.0",
+    "oxlint": "^1.76.0",
+    "oxlint-tsgolint": "^7.0.2001"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.15.1",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

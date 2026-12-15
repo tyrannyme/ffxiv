@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+.next/
+.output/
+bin/
+obj/
+*.tsbuildinfo
+next-env.d.ts
+*.user
+*.suo
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Agent XIV: chats, sessions and caches
+.eve/
+
+# Agent XIV: game data, icons and pictures (pnpm sync)
+apps/agent-xiv/data/
+apps/agent-xiv/public/icons/ffxiv/
+apps/agent-xiv/public/icons/raid/
+apps/agent-xiv/public/images/
+
+# Reference checkouts (scripts/prepare-reference-repos.sh)
+.repos/

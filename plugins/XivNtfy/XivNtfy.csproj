@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <Description>Push game events to your phone with ntfy.</Description>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Dalamud loads the installer icon from images/icon.png next to the DLL. -->
+    <None Include="images\icon.png" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Notification icons, uploaded to the ntfy server on first use. -->
+    <None Include="images\notify\*.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
