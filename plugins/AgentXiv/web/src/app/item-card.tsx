@@ -4,6 +4,7 @@ import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { GamePicture } from "@/raid/game-picture";
 import { FlagButton } from "./flag-button";
+import { usePlaceOnCard } from "./place-link";
 import { type Place, PlaceMap } from "./place-map";
 import { TeleportButton } from "./teleport-button";
 
@@ -65,8 +66,9 @@ export function ItemCard({ children, id }: Readonly<{ children: ReactNode; id: s
     };
   }, [id]);
 
-  if (item?.problem) return <strong>{children}</strong>;
   const [way, ...rest] = item?.ways ?? [];
+  usePlaceOnCard(way?.place);
+  if (item?.problem) return <strong>{children}</strong>;
   // One of each kind says enough.
   const others = rest
     .filter((one) => one.how !== way?.how && rest.find((other) => other.how === one.how) === one)
@@ -104,7 +106,7 @@ export function ItemCard({ children, id }: Readonly<{ children: ReactNode; id: s
               <span
                 className={cn("grid gap-4", place?.picture && "sm:grid-cols-[minmax(0,1fr)_16rem]")}
               >
-                <span className="flex min-w-0 flex-col justify-center gap-2.5">
+                <span className="flex min-w-0 flex-col gap-2.5">
                   <Costs costs={way.costs ?? []} isWide={!place} />
                   <span className="block text-sm text-pretty text-muted-foreground">
                     {way.gives ? `For ${number.format(way.gives)} of them. ` : null}

@@ -225,16 +225,112 @@
     opacity: 0.85;
   }
 }
-.place-pin {
+/* The spot itself, until the pin stands on it. */
+.place-spot {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 50% 50% 50% 0;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: -0.4375rem 0 0 -0.4375rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
   background: var(--role);
-  box-shadow: 0 0 0 3px #fff;
-  transform: translate(-50%, -120%) rotate(-45deg);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+  transition: transform 160ms ease-out;
+}
+.place-spot-set {
+  transform: scale(0.45);
+}
+
+.map-pin {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.map-pin-set {
+  animation: pin-drop 280ms cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.map-pin-set path {
+  fill: currentColor;
+}
+.map-pin-set circle {
+  fill: var(--pin-hole, var(--background));
+  stroke: none;
+}
+.place-pin.map-pin-set {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2rem;
+  height: 2rem;
+  margin: -1.9rem 0 0 -1rem;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5));
+  color: var(--role);
+  --pin-hole: #fff;
+  stroke: #fff;
+  stroke-width: 1;
+}
+@keyframes pin-drop {
+  from {
+    transform: translateY(-0.6em);
+    opacity: 0;
+  }
+}
+
+/* A place in a sentence. The pin hangs in the space before the words, so it never stands alone at the end of a line. */
+.place-link {
+  position: relative;
+  padding-left: 1.2em;
+  color: var(--brand-highlight);
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  text-decoration: underline transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 120ms;
+}
+.place-link > .map-pin {
+  position: absolute;
+  top: 0.12em;
+  left: 0.05em;
+}
+.place-link:is(:hover, :focus-visible, [data-popup-open]) {
+  text-decoration-color: currentColor;
+}
+.place-link:focus-visible {
+  border-radius: 0.25rem;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.place-link:active > .map-pin {
+  transform: translateY(-0.15em);
+}
+.place-tip {
+  display: block;
+  max-width: none;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  background: var(--popover);
+  padding: 0.25rem;
+  color: var(--popover-foreground);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  text-align: left;
+}
+.place-tip > :last-child:not([role]) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-pin-set {
+    animation: none;
+  }
+  .place-spot {
+    transition: none;
+  }
 }
 
 /* Answers are read, not filed: a table has lines between its rows and no boxes around it, and code has one frame. */

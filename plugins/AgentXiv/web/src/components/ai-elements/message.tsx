@@ -7,9 +7,12 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import type { ComponentProps, HTMLAttributes, ReactElement } from "react";
 import { createContext, memo, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { ItemCard, readItem } from "@/app/item-card";
+import { PlaceLink } from "@/app/place-link";
 import { readTeleport, TeleportButton } from "@/app/teleport-button";
+import { useZones } from "@/app/use-zones";
+import { linkPlaces, readFlag, repairFlagLinks } from "@/lib/places";
 import { MessagePicture } from "./message-picture";
-import { Streamdown } from "streamdown";
+import { defaultRehypePlugins, Streamdown } from "streamdown";
 
 export type MessageProps = HTMLAttributes<HTMLDivElement> & {
   from: "user" | "assistant";
@@ -271,6 +274,8 @@ const streamdownPlugins = { cjk };
 const streamdownComponents = { a: MessageLink, img: MessagePicture };
 
 function MessageLink({ children, href }: ComponentProps<"a">) {
+  const spot = readFlag(href, useZones());
+  if (spot) return spot === "unknown" ? children : <PlaceLink spot={spot}>{children}</PlaceLink>;
   const aetheryte = readTeleport(href);
   if (aetheryte) return <TeleportButton id={aetheryte}>{children}</TeleportButton>;
   const item = readItem(href);
@@ -288,16 +293,30 @@ function MessageLink({ children, href }: ComponentProps<"a">) {
 }
 
 export const MessageResponse = memo(
-  ({ className, ...props }: MessageResponseProps) => (
-    <Streamdown
-      className={cn("size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0", className)}
-      components={streamdownComponents}
-      controls={{ table: false }}
-      linkSafety={{ enabled: false }}
-      plugins={streamdownPlugins}
-      {...props}
-    />
-  ),
+  ({ children, className, ...props }: MessageResponseProps) => {
+    const zones = useZones();
+    const rehypePlugins = useMemo<MessageResponseProps["rehypePlugins"]>(
+      () =>
+        [
+          ...Object.values(defaultRehypePlugins),
+          ...(zones ? [[linkPlaces, { zones }] as const] : []),
+        ] as never,
+      [zones],
+    );
+    return (
+      <Streamdown
+        className={cn("size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0", className)}
+        components={streamdownComponents}
+        controls={{ table: false }}
+        linkSafety={{ enabled: false }}
+        plugins={streamdownPlugins}
+        rehypePlugins={rehypePlugins}
+        {...props}
+      >
+        {children && repairFlagLinks(children)}
+      </Streamdown>
+    );
+  },
   (prevProps, nextProps) =>
     prevProps.children === nextProps.children && nextProps.isAnimating === prevProps.isAnimating,
 );

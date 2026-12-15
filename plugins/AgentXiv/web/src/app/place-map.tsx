@@ -1,8 +1,9 @@
+import type { Spot } from "@/lib/places";
+import { cn } from "@/lib/utils";
+import { MapPin } from "./map-pin";
+
 /** Somewhere in the game. `picture` is the zone's map, which is `size` coordinates wide. */
-export type Place = {
-  zone: string;
-  x: number;
-  y: number;
+export type Place = Spot & {
   picture?: string;
   size?: number;
   /** The nearest one, by its number. */
@@ -13,7 +14,11 @@ export type Place = {
 const WIDTH = 1280;
 
 /** A piece of the game's own map with the spot in the middle. */
-export function PlaceMap({ className, place }: Readonly<{ className?: string; place: Place }>) {
+export function PlaceMap({
+  className,
+  isSet = true,
+  place,
+}: Readonly<{ className?: string; isSet?: boolean; place: Place }>) {
   if (!place.picture || !place.size) return null;
   const at = (spot: number) => Math.round(((spot - 1) / (place.size ?? 1)) * WIDTH);
   return (
@@ -29,7 +34,8 @@ export function PlaceMap({ className, place }: Readonly<{ className?: string; pl
         src={place.picture}
         style={{ height: WIDTH, marginLeft: -at(place.x), marginTop: -at(place.y), width: WIDTH }}
       />
-      <span className="place-pin" />
+      <span className={cn("place-spot", isSet && "place-spot-set")} />
+      {isSet ? <MapPin className="place-pin" isSet /> : null}
     </span>
   );
 }

@@ -17,8 +17,10 @@ import { Marker, MarkerContent } from "@/components/ui/marker";
 import { Message, MessageContent, MessageFooter } from "@/components/ui/message";
 import type { FilePart, Message as ChatMessage, MessagePart, Source, ToolPart } from "@/lib/api";
 import { finishedLength, useFinishedText } from "@/lib/finished-text";
+import { removeAppLinks } from "@/lib/places";
 import { cn } from "@/lib/utils";
 import { AgentTurnActivity, AgentWorkingIndicator } from "./agent-turn-activity";
+import { PlacesInAnswer } from "./place-link";
 
 export const AgentMessage = memo(function AgentMessage({
   canRegenerate,
@@ -180,9 +182,7 @@ function CopyMessageAction({ text }: Readonly<{ text: string }>) {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(
-        text.replace(/\[([^\]]+)\]\(\/(?:teleport|item)\/\d+\)/gu, "$1"),
-      );
+      await navigator.clipboard.writeText(removeAppLinks(text));
       setCopied(true);
     } catch {
       toast.error("Couldn’t copy this message.");
@@ -280,9 +280,11 @@ function Answer({
   return (
     <Bubble align="start" className="w-full" variant="ghost">
       <BubbleContent className={cn("w-full", fades && "answer-pieces")}>
-        <MessageResponse mode={mode} parseIncompleteMarkdown={false}>
-          {shown}
-        </MessageResponse>
+        <PlacesInAnswer>
+          <MessageResponse mode={mode} parseIncompleteMarkdown={false}>
+            {shown}
+          </MessageResponse>
+        </PlacesInAnswer>
       </BubbleContent>
     </Bubble>
   );
@@ -388,6 +390,7 @@ const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: stri
   search_items: ["Looking up items", "Looked up items"],
   get_catch_times: ["Finding out when to catch it", "Found out when to catch it"],
   get_schedule: ["Checking the clock", "Checked the clock"],
+  find_upgrade: ["Looking for better gear", "Looked for better gear"],
   get_item_sources: ["Finding out how to get it", "Found out how to get it"],
   get_raid_guide: ["Reading the raid guide", "Read the raid guide"],
   get_market_prices: ["Checking market prices", "Checked market prices"],
