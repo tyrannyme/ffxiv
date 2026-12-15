@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -50,6 +51,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8-jp", "beginner-jp"]
+            },
+            "glance": {
+              "see": "A big iron ball hangs over the path and drops.",
+              "do": "Fight under it, but step out in time.",
+              "say": "Whoever it hits takes more damage for a while, the enemies and you. Let it fall on them, not on you.",
+              "roles": {
+                "tank": {
+                  "do": "Hold the pack under the ball.",
+                  "say": "It makes the enemies take more damage. Just stay out of the landing spot yourself."
+                }
+              }
             }
           }
         ]
@@ -80,7 +92,7 @@
             "see": "The arena tints blue and the long cast begins",
             "detail": "Save the Mammet Activator for this cast. The aura takes a moment to grant Manawall, so stay inside until you receive the protection; activating the lever early can leave it unavailable when needed.",
             "cues": ["raidwide"],
-            "castActionIds": [2075],
+            "castActionIds": [2075, 2074],
             "castBar": {
               "abilityName": "1000-tonze Swing",
               "sourceIds": ["xivapi-actions", "cgwiki", "game8-jp"]
@@ -90,6 +102,55 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["xivapi-actions", "cgwiki", "game8-jp", "beginner-jp", "eorzea-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The floor changes color, and a very long cast begins.",
+              "do": "Pull the lever, then into the blue.",
+              "say": "The small robot stops and makes a blue circle. Stay in it until you have the shield. Without it, the swing can wipe you all.",
+              "cases": [
+                {
+                  "casts": [2074],
+                  "see": "The small robot stops with a blue circle around it.",
+                  "do": "Get into the blue circle and stay.",
+                  "say": "You only get the shield if you stand in it when its cast ends. That shield stops the big swing."
+                }
+              ]
+            }
+          },
+          {
+            "id": "pyracmon-100-tonze-swing",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "100-tonze Swing",
+            "command": "Run away from him; for Eye of the Beholder go close.",
+            "see": "Pyracmon pulls you in and swings his mace",
+            "detail": "The swing hits about 12 yalms around him. Eye of the Beholder is the opposite: it hits a wide ring in front of him and to his sides, so right next to him is safe. Nothing marks either of them on the floor.",
+            "cues": ["sequence", "donut"],
+            "castActionIds": [2080, 2081],
+            "castBar": {
+              "abilityName": "100-tonze Swing",
+              "sourceIds": ["bossmod"],
+              "alternateAbilityNames": ["Eye of the Beholder"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Pyracmon casts 100-tonze Swing.",
+              "do": "Run away from him.",
+              "say": "It hits about 12 yalms around him, and nothing marks it on the floor. He often pulls you in right before it.",
+              "cases": [
+                {
+                  "casts": [2081],
+                  "see": "Pyracmon casts Eye of the Beholder.",
+                  "do": "Go right up to him.",
+                  "say": "He burns a wide ring in front and to the sides, and it's very fast. Close to him or behind him is safe."
+                }
+              ]
             }
           }
         ]
@@ -130,6 +191,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["xivapi-actions", "cgwiki", "game8-jp", "beginner-jp", "eorzea-tavern"]
+            },
+            "glance": {
+              "see": "Catoblepas casts Demon Eye.",
+              "do": "Use your orb.",
+              "say": "One orb each, so pick yours before the fight. Looking away doesn't help: without the orb you turn to stone and take more damage."
             }
           },
           {
@@ -146,6 +212,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "game8-jp", "beginner-jp", "eorzea-tavern"]
+            },
+            "glance": {
+              "see": "The eye on Catoblepas can be targeted.",
+              "do": "Attack the eye until it breaks.",
+              "say": "While it lives, he keeps roaring. Every roar hits everyone and makes you take more damage from the next."
             }
           }
         ]
@@ -179,9 +250,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Standstill → Thal's Fury",
-            "command": "Free players: click each scepter, then flee.",
+            "command": "Free players: click Thal's Scepter, then flee.",
             "see": "Players are chained and Thal's Scepter appears",
-            "detail": "Follow each chain and interact with its scepter to release the bound player before Thal's Fury resolves, then leave the large circle. Focus Mumuepo first to stop the mechanic from repeating.",
+            "detail": "Follow the chain to the scepter at the edge and interact with it to free the bound players before Thal's Fury resolves, then leave the large circle. Focus Mumuepo first to stop the mechanic from repeating.",
             "cues": ["sequence", "proximity"],
             "castActionIds": [2127, 2128],
             "castBar": {
@@ -194,6 +265,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["xivapi-actions", "cgwiki", "game8-jp", "beginner-jp", "ffxivinfo"]
+            },
+            "glance": {
+              "see": "Friends are chained, and a big circle fills the floor.",
+              "do": "Click Thal's Scepter, then run out.",
+              "say": "The scepter stands at the end of the chain. It frees them, and then everyone has to get out of the circle. You have about 12 seconds.",
+              "cases": [
+                {
+                  "casts": [2127],
+                  "see": "Mumuepo casts Standstill.",
+                  "do": "Look for Thal's Scepter.",
+                  "say": "He chains players to the floor, and you can't avoid it. Whoever is still free clicks the scepter that appears at the edge."
+                }
+              ]
             }
           },
           {
@@ -210,6 +294,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "beginner-jp", "ffxivinfo", "eorzea-tavern"]
+            },
+            "roleNotes": {
+              "tank": "Keep the next enemies off the orange floor where Silent Moss died: it raises their damage."
+            },
+            "glance": {
+              "see": "Four gladiators attack you.",
+              "do": "Kill Silent Moss first.",
+              "say": "Silent Moss heals the others. Langloisiert chases one random player: if it's you, stay next to the tank instead of running.",
+              "roles": {
+                "tank": {
+                  "do": "Hold them together, healer dies first.",
+                  "say": "The floor turns orange where Silent Moss dies. Keep the next enemies off it, because they hit harder there."
+                }
+              }
             }
           }
         ]
@@ -264,10 +362,10 @@
       {
         "id": "cgwiki",
         "title": "Halatali (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Halatali_(Hard)&oldid=1487919",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Halatali_%28Hard%29?oldid=1487919",
         "kind": "wiki",
         "revision": "oldid 1487919",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game8-jp",
@@ -276,7 +374,7 @@
         "kind": "article",
         "author": "Game8 FF14 Strategy Team",
         "revision": "2025-11-20",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "beginner-jp",
@@ -285,7 +383,7 @@
         "kind": "article",
         "author": "FF14 Beginner Strategy",
         "revision": "retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzea-tavern",
@@ -303,7 +401,33 @@
         "kind": "article",
         "author": "FFXIV Info",
         "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Halatali (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D21HalataliHard",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Halatali (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/halatali_hard.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: Halatali (Hard)",
+        "url": "https://guidestrats.com",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "web archive"
       }
     ]
   }

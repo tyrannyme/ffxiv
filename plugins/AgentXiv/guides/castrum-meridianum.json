@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -62,6 +63,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzea-tavern", "xivapi-actions", "bossmod"]
+            },
+            "glance": {
+              "see": "The Black Eft glows while it casts.",
+              "do": "Get out of its front.",
+              "say": "It fires a long, thin line straight ahead, and nothing marks it on the floor. Step to the side before the cast ends.",
+              "roles": {
+                "tank": {
+                  "do": "Keep it turned away, then step aside.",
+                  "say": "The line goes where it's looking. Nobody else should be there."
+                }
+              }
             }
           },
           {
@@ -86,6 +98,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzea-tavern", "xivapi-actions", "bossmod"]
+            },
+            "glance": {
+              "see": "Soldiers run in from around the arena.",
+              "do": "Kill the soldiers.",
+              "say": "They come in waves, and the later ones bring big colossi. Hit them all together, next to the tank.",
+              "roles": {
+                "tank": {
+                  "do": "Grab every new soldier.",
+                  "say": "Get them before they reach the healer, and hold them together."
+                }
+              }
             }
           },
           {
@@ -109,6 +132,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzea-tavern", "xivapi-actions", "bossmod"]
+            },
+            "glance": {
+              "see": "The Black Eft casts Incendiary Support.",
+              "do": "Three hits on everyone. Heal up.",
+              "say": "They come right after each other, and you can't dodge them. Don't stop healing after the first one."
             }
           }
         ]
@@ -149,6 +177,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzea-tavern", "xivapi-actions", "bossmod"]
+            },
+            "glance": {
+              "see": "A circle around the boss, and a ring outside it.",
+              "do": "Stand in the thin gap between them.",
+              "say": "Close to the boss and the whole outside get hit. The gap is only about 2 yalms wide, right at the edge of the circle."
             }
           },
           {
@@ -171,6 +204,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzea-tavern", "xivapi-actions", "bossmod"]
+            },
+            "glance": {
+              "see": "A flare lights up in one corner.",
+              "do": "Run to the opposite corner.",
+              "say": "It hurts less the farther away you are. Start running while the boss still casts."
             }
           }
         ]
@@ -211,6 +249,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzea-tavern", "xivapi-actions", "bossmod"]
+            },
+            "glance": {
+              "see": "Lines and circles appear, one set after another.",
+              "do": "Wait on set two, then step to set one.",
+              "say": "They go off in the order they appeared. Move onto the first spot as soon as it's gone, and keep following like that."
             }
           },
           {
@@ -232,6 +275,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzea-tavern", "xivapi-actions", "bossmod"]
+            },
+            "glance": {
+              "see": "A circle appears around Livia in the middle.",
+              "do": "Get out, then back to the middle.",
+              "say": "Right after the middle, circles go off all along the edge. Step back in as soon as the first one is gone."
             }
           },
           {
@@ -254,6 +302,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzea-tavern", "xivapi-actions", "bossmod"]
+            },
+            "glance": {
+              "see": "Two or four flares burn at the edge.",
+              "do": "Dodge first, then go to the middle.",
+              "say": "Circles or lines go off before the flares do. Then be far from the flares: the closer you are, the more they hurt.",
+              "cases": [
+                {
+                  "casts": [28789, 29164, 28790],
+                  "see": "Circles cover the middle and most of the edge.",
+                  "do": "Stand in one of the gaps at the edge.",
+                  "say": "There are two gaps, on opposite sides. The flares are there too, so run to the middle as soon as the circles are gone."
+                },
+                {
+                  "casts": [28795, 28797],
+                  "see": "Eight lines shoot out from Livia.",
+                  "do": "Stand between two of the lines.",
+                  "say": "If flares are burning at the edge, run to the middle as soon as the lines are gone."
+                }
+              ]
             }
           },
           {
@@ -265,7 +332,7 @@
             "see": "Livia reaches low health and gains a defense boost",
             "detail": "Artificial Plasma becomes a repeated multi-hit raidwide until Livia dies. Save enough healing and mitigation to cover the sequence while the party finishes her.",
             "cues": ["raidwide"],
-            "castActionIds": [29354, 29352, 29353],
+            "castActionIds": [29354, 29352, 29353, 28033],
             "castBar": {
               "abilityName": "Artificial Boost",
               "followupAbilityNames": ["Artificial Plasma"],
@@ -276,6 +343,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzea-tavern", "xivapi-actions", "bossmod"]
+            },
+            "glance": {
+              "see": "Livia leaps to the middle with little health left.",
+              "do": "Kill her fast.",
+              "say": "She takes less damage now, and hits everyone again and again until she's dead.",
+              "roles": {
+                "healer": {
+                  "do": "Keep healing until she's dead.",
+                  "say": "Each cast hits everyone four times, and she doesn't stop."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [28033],
+                  "see": "Livia casts Artificial Plasma.",
+                  "do": "One hit on everyone. Heal up.",
+                  "say": "You can't dodge it. It's a single hit, so get everyone healthy again before the next attack."
+                }
+              ]
             }
           }
         ]
@@ -309,10 +395,10 @@
       {
         "id": "cgwiki",
         "title": "Castrum Meridianum",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Castrum_Meridianum",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Castrum_Meridianum?oldid=1599306",
         "kind": "wiki",
-        "revision": "oldid 1435561",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599306",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -321,7 +407,7 @@
         "kind": "article",
         "author": "Thonky",
         "revision": "post-patch 6.1 guide",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzea-tavern",
@@ -334,12 +420,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Castrum Meridianum modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D13CastrumMeridianum",
+        "title": "BossMod: Castrum Meridianum",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D14CastrumMeridianum",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

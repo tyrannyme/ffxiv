@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -47,6 +48,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "hornet-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "There are hornets in the jungle packs.",
+              "do": "Kill the hornets first.",
+              "say": "A hornet that lives too long gives its life for Final Sting. That takes most of a tank's health, and two can kill.",
+              "roles": {
+                "tank": {
+                  "do": "Small pulls, and hornets first.",
+                  "say": "Final Sting takes most of your health. With too many at once you can't kill the hornets in time."
+                }
+              }
             }
           }
         ]
@@ -83,6 +96,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "gameskinny", "game-data"]
+            },
+            "glance": {
+              "see": "Sasquatch beats his chest.",
+              "do": "Kill the monkeys, then shake one tree.",
+              "say": "He hits everyone harder and harder until he eats a banana. Monkeys steal it, and every banana makes him stronger: only one."
             }
           }
         ]
@@ -108,6 +126,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gamerescape", "autoduty"]
+            },
+            "glance": {
+              "see": "The way is closed, with stone pedestals next to it.",
+              "do": "Open the chests off the path.",
+              "say": "They are monsters and drop stone tablets. You need three in all, and each one goes into a pedestal."
             }
           }
         ]
@@ -144,6 +167,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "gameskinny", "game-data"]
+            },
+            "glance": {
+              "see": "He's under the floor, and rings pulse from the middle.",
+              "do": "Walk into a bubble now.",
+              "say": "Outside, you get pulled in and take a huge hit. Not before it pulses, or the bubble ends too early. Take one that's still free."
             }
           }
         ]
@@ -180,6 +208,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "gameskinny", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A big green marker hangs over a player.",
+              "do": "Marked? Take it to an empty platform.",
+              "say": "A tornado lands there and its blast reaches about 30 yalms. Leave it at the far edge and come back. The others move away from it."
             }
           },
           {
@@ -189,13 +223,18 @@
             "mechanicName": "Arms and tentacles",
             "command": "Focus tentacles, then finish both arms here",
             "see": "A tentacle appears after four arms have died",
-            "detail": "The duty ends after ten limbs: eight Kraken's Arms and two Tentacles. Tentacles can seize and throw players, so current guides prioritize them when targetable.",
+            "detail": "There are eight Kraken's Arms and two Tentacles. Tentacles can seize and throw players, so current guides prioritize them when targetable.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo"]
+            },
+            "glance": {
+              "see": "A Tentacle comes out of the water.",
+              "do": "Kill the Tentacle first.",
+              "say": "It grabs players and throws them onto another platform. Then go on with the arms on your platform."
             }
           },
           {
@@ -203,10 +242,10 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Clearout",
-            "command": "Move inside the arm's hitbox",
-            "see": "A wide donut telegraph expands around a Kraken's Arm",
-            "detail": "Clearout knocks back anyone caught in the donut and can push them into a waterspout. The space under the arm is safe.",
-            "cues": ["donut", "knockback"],
+            "command": "Get out of the arm's front",
+            "see": "An arm or Tentacle casts Clearout, with no mark on the floor",
+            "detail": "It sweeps a wide area in front of it, about 20 yalms from its middle, so a few steps back aren't enough.",
+            "cues": ["cleave"],
             "castActionIds": [2210, 2218],
             "castBar": {
               "abilityName": "Clearout",
@@ -217,6 +256,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "game-data"]
+            },
+            "glance": {
+              "see": "An arm starts to cast Clearout.",
+              "do": "Get out of its front.",
+              "say": "It sweeps a wide area, about 20 yalms deep, and nothing marks it on the floor. A few steps back aren't enough."
             }
           }
         ]
@@ -226,10 +270,10 @@
       {
         "id": "cgwiki",
         "title": "Hullbreaker Isle",
-        "url": "https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Hullbreaker_Isle&oldid=1488112",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Hullbreaker_Isle?oldid=1488112",
         "kind": "wiki",
         "revision": "oldid 1488112",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "hornet-wiki",
@@ -252,7 +296,7 @@
         "url": "https://www.ffxivinfo.com/dungeons/hullbreaker-isle",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gameskinny",
@@ -261,7 +305,7 @@
         "kind": "article",
         "author": "GabrielKross",
         "revision": "2014-07-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -280,6 +324,47 @@
         "author": "AutoDuty contributors",
         "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Hullbreaker Isle",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D23HullbreakerIsle",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Hullbreaker Isle",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/hullbreaker_isle.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ff14beginnersite",
+        "title": "ff14beginnersite.com: Hullbreaker Isle",
+        "url": "https://ff14beginnersite.com/dungeons-hullbreaker-isle/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Hullbreaker Isle",
+        "url": "https://ffxiv.gamerescape.com",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "web archive 2024"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: Hullbreaker Isle",
+        "url": "https://guidestrats.com",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "web archive"
       }
     ]
   }

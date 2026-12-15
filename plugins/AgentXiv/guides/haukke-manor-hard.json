@@ -51,6 +51,17 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["ff14-beginner", "gamer-escape"]
+            },
+            "glance": {
+              "see": "A long corridor with purple lights in the walls.",
+              "do": "Run to the corner, don't stop.",
+              "say": "More enemies come out of both sides while you run. Fight them at the corner, not in the corridor.",
+              "roles": {
+                "tank": {
+                  "do": "Run, and grab what you can.",
+                  "say": "Hold everything at the corner. It gets to be a big pull, so use your strong defenses there."
+                }
+              }
             }
           }
         ]
@@ -96,6 +107,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ff14-beginner", "ffxiv-info", "ffxiv-game-data"]
+            },
+            "glance": {
+              "see": "The Jester casts Void Blizzard on one of you.",
+              "do": "Interrupt or stun it.",
+              "say": "It slows the player it hits. Move out of the ice on the floor too, because it stays there.",
+              "roles": {
+                "healer": {
+                  "do": "Use Esuna on the slowed player.",
+                  "say": "It comes back all fight long, so keep an eye on who gets slowed."
+                }
+              }
             }
           }
         ]
@@ -122,11 +144,11 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Abyssal Charge",
-            "command": "Take a gap in the six lines, then re-check the grid.",
+            "command": "Take a gap between the lines, then re-check the floor.",
             "see": "Ash moves to the center and begins Abyssal Charge",
-            "detail": "The first radial lines are followed by a grid pattern. Keep clear of persistent spinning blue scythes while changing lanes.",
+            "detail": "The blue lances shoot out from the middle. Prime Guillotine brings wide lanes in changing patterns, so look at the floor again after every set. Keep clear of persistent spinning blue scythes while changing lanes.",
             "cues": ["lane", "sequence"],
-            "castActionIds": [1706],
+            "castActionIds": [1706, 1703, 1705, 1708],
             "castBar": {
               "abilityName": "Abyssal Charge",
               "sourceIds": ["ff14-beginner", "ffxiv-game-data"]
@@ -139,6 +161,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ff14-beginner", "gamer-escape", "ffxiv-game-data"]
+            },
+            "glance": {
+              "see": "Blue lances point out from the middle of the room.",
+              "do": "Stand in a gap between the lines.",
+              "say": "Then look at the floor again, because the next lines come somewhere else. Don't walk into a spinning blue scythe.",
+              "roles": {
+                "healer": {
+                  "do": "Stand in a gap between the lines.",
+                  "say": "When you're safe, use Esuna on whoever is paralysed."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [1705, 1708],
+                  "see": "Wide blue lanes appear on the floor.",
+                  "do": "Stand where the floor is clear.",
+                  "say": "They come in changing patterns, so be ready to move again at once. A spinning scythe can be in your way."
+                }
+              ]
             }
           }
         ]
@@ -169,6 +210,7 @@
             "see": "Adds appear as Halicarnassus reaches 80%, 60%, and 40%",
             "detail": "An absorbed add's remaining HP powers Blood Rain. At 40%, stop on Halicarnassus and burst Lady Amandine—use DPS Limit Break if available—before pushing the boss lower.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [1762, 1720, 1721, 1722],
             "roleNotes": {
               "tank": "If a healthy add is absorbed, Reprisal and Tank Limit Break may salvage Blood Rain.",
               "healer": "Top the party before each Blood Rain; its damage scales with absorbed HP."
@@ -184,6 +226,32 @@
                 "official-forum",
                 "reddit-psa"
               ]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Halicarnassus calls helpers at 80, 60 and 40 percent.",
+              "do": "Stop on the boss, kill the helpers.",
+              "say": "She absorbs them, and the more health they have left, the harder Blood Rain hits. Amandine at 40 percent can wipe you: use limit break.",
+              "roles": {
+                "healer": {
+                  "do": "Everyone healthy before Blood Rain.",
+                  "say": "It hits everyone, and harder the more health the absorbed helper had left."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [1762],
+                  "see": "She casts Fatal Allure on a helper.",
+                  "do": "Last hits on that helper!",
+                  "say": "She absorbs it now. Every bit of health it has left makes the next hit on everyone stronger."
+                },
+                {
+                  "casts": [1720, 1721, 1722],
+                  "see": "She casts Blood Rain.",
+                  "do": "Big hit on everyone. Heal up.",
+                  "say": "The more health the absorbed helper had, the more it hurts. Use any shield you have."
+                }
+              ]
             }
           },
           {
@@ -193,7 +261,7 @@
             "mechanicName": "Beguiling Mist",
             "command": "Spread away from the boss before the charm.",
             "see": "Halicarnassus begins the arena-wide Beguiling Mist cast",
-            "detail": "The charm walks everyone toward the boss. Starting spread reduces overlap from the following Void Fire IV target circle.",
+            "detail": "The charm walks everyone toward the boss. Starting spread reduces overlap from the following Void Fire IV target circle. Kill her before the third one: then she absorbs a player and wipes the group.",
             "cues": ["spread"],
             "castActionIds": [1719, 1717],
             "castBar": {
@@ -206,6 +274,20 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamer-escape", "ff14-beginner", "ffxiv-game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She casts Beguiling Mist.",
+              "do": "Spread out, far from her.",
+              "say": "It makes everyone walk toward her, and a big fire circle follows on one of you. Kill her before the third one, or she wipes you.",
+              "cases": [
+                {
+                  "casts": [1717],
+                  "see": "A big fire circle lands on one of you.",
+                  "do": "Get out of the big circle.",
+                  "say": "It reaches 10 yalms. If the charm still holds you, run as soon as you can move again."
+                }
+              ]
             }
           }
         ]
@@ -224,10 +306,10 @@
       {
         "id": "cgwiki",
         "title": "Haukke Manor (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Haukke_Manor_(Hard)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Haukke_Manor_%28Hard%29?oldid=1487968",
         "kind": "wiki",
-        "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1487968",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
@@ -244,7 +326,7 @@
         "kind": "article",
         "author": "FF14 Beginner Strategy",
         "revision": "2026 page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "ffxiv-info",
@@ -253,7 +335,7 @@
         "kind": "article",
         "author": "Xenor",
         "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "official-forum",
@@ -289,6 +371,47 @@
         "author": "AutoDuty contributors",
         "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Haukke Manor (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D19HaukkeManorHard",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Haukke Manor (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/haukke_manor_hard.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "iggm",
+        "title": "iggm.com: Haukke Manor (Hard)",
+        "url": "https://www.iggm.com/news/ffxiv-haukke-manor-hard-dungeon-guide",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Haukke Manor (Hard)",
+        "url": "https://ffxiv.gamerescape.com",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "web archive 2024"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: Haukke Manor (Hard)",
+        "url": "https://guidestrats.com",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "web archive"
       }
     ]
   }

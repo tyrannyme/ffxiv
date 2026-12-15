@@ -52,6 +52,7 @@
             "see": "A Sniper tethers to a player while spiked bombs land",
             "detail": "Snipers keep shooting their tethered target until killed; another player can intercept the tether. Each landed bomb fires thin lines in four directions, and more bombs overlap later in the fight.",
             "cues": ["adds", "lane"],
+            "castActionIds": [1923],
             "roleNotes": {
               "tank": "Walk through a dangerous tether to take it while the party kills the Sniper."
             },
@@ -60,6 +61,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape", "game8-jp", "beginner-jp"]
+            },
+            "glance": {
+              "see": "Spiked bombs land, and a Sniper ties itself to one of you.",
+              "do": "Don't line up with any bomb.",
+              "say": "Each bomb shoots a thin line to all four sides. Kill the Sniper too: it keeps shooting the tied player until it's dead.",
+              "roles": {
+                "tank": {
+                  "do": "Step through the Sniper's line.",
+                  "say": "The line jumps to you and the Sniper shoots you instead. Stay out of the bombs' lines while you do it."
+                }
+              }
             }
           }
         ]
@@ -88,9 +100,9 @@
             "mechanicName": "Oversurge",
             "command": "Pull onto clean ground; leave every blue puddle.",
             "see": "Oversurge begins while blue ceruleum puddles cover the floor",
-            "detail": "Oversurge detonates any puddle touched by its small boss-centered AoE, and touching puddles can chain the explosion. Glider Bomb Toss circles can also set puddles off, so kill the adds and keep moving the boss onto dry floor.",
+            "detail": "Oversurge hits a small circle around the boss. The puddles blow up too, about 8 yalms wide each, and one sets off the next; a circle that a Glider throws on them is enough. Leave the boss and the blue floor, kill the adds and keep moving the boss onto dry floor.",
             "cues": ["sequence", "adds"],
-            "castActionIds": [2177],
+            "castActionIds": [2177, 1921],
             "castBar": {
               "abilityName": "Oversurge",
               "sourceIds": ["xivapi-action", "cgwiki"]
@@ -103,6 +115,25 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["xivapi-action", "cgwiki", "gamerescape", "game8-jp", "beginner-jp"]
+            },
+            "glance": {
+              "see": "The boss casts Oversurge, with blue puddles around.",
+              "do": "Away from the boss and the blue floor.",
+              "say": "The puddles blow up, and one sets off the next. Kill the Gliders too: their bombs are enough to start it.",
+              "roles": {
+                "tank": {
+                  "do": "Leave his circle and the blue floor.",
+                  "say": "Between casts, drag him onto clean floor, so that everyone has a dry place to stand."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [1921],
+                  "see": "A Glider throws a bomb at a circle on the floor.",
+                  "do": "Out of the circle, off the blue floor.",
+                  "say": "The bomb sets off every puddle it touches, and those set off the next ones. Then kill the Glider."
+                }
+              ]
             }
           }
         ]
@@ -128,6 +159,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["beginner-jp", "lodestone-community"]
+            },
+            "glance": {
+              "see": "You pull the pack before the last boss.",
+              "do": "Be ready for more enemies.",
+              "say": "Gobbie Beaks join after the fight has started, so it gets bigger than it looks."
             }
           }
         ]
@@ -156,13 +192,19 @@
             "mechanicName": "Bomb intermission",
             "command": "Stack mid; spam AoE to push every bomb outward.",
             "see": "The boss laps the edge, adds spawn, then bombs fill the arena",
-            "detail": "Stay off the boss's outer path and kill the Sniper and Glider. When the bomb carpet lands, group near center and hit outward with AoE attacks until there is a wide clean pocket before the bombs explode.",
+            "detail": "Stay off the boss's outer path and kill the Sniper and the Soldier. When the bomb carpet lands, group near center and hit outward with AoE attacks until there is a wide clean pocket before the bombs explode.",
             "cues": ["sequence", "adds"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape", "game8-jp", "beginner-jp"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Bombs fall all over the arena.",
+              "do": "Stand in the middle and hit the bombs.",
+              "say": "Every hit pushes them away from you. They blow up after about 15 seconds and reach 12 yalms, so push them right to the edge."
             }
           },
           {
@@ -179,6 +221,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape", "game8-jp", "beginner-jp"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "One huge bomb lands after the small ones.",
+              "do": "Kill the huge bomb, limit break too.",
+              "say": "You have about 20 seconds, or it wipes everyone. The machine keeps charging through the middle, so step out of its way."
             }
           }
         ]
@@ -197,10 +245,10 @@
       {
         "id": "cgwiki",
         "title": "Brayflox's Longstop (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Brayflox%27s_Longstop_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Brayflox%27s_Longstop_%28Hard%29?oldid=1486074",
         "kind": "wiki",
-        "revision": "retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1486074",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamerescape",
@@ -216,7 +264,7 @@
         "kind": "article",
         "author": "Game8 FFXIV strategy team",
         "revision": "2025-11-20",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "beginner-jp",
@@ -224,7 +272,7 @@
         "url": "https://ff14beginnersite.com/dungeons-brayfloxs-longstop-hard/",
         "kind": "article",
         "author": "FF14 Beginner Strategy Summary",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "lodestone-community",
@@ -249,6 +297,38 @@
         "kind": "game-data",
         "revision": "game version c3f948214b90e498",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Brayflox's Longstop (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D22BrayfloxHard",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxivinfo",
+        "title": "ffxivinfo.com: Brayflox's Longstop (Hard)",
+        "url": "https://www.ffxivinfo.com/?p=2606",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Brayflox's Longstop (Hard)",
+        "url": "https://ffxiv.gamerescape.com",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "web archive 2024"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: Brayflox's Longstop (Hard)",
+        "url": "https://guidestrats.com",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "web archive"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -68,6 +69,12 @@
                 "ffxivinfo",
                 "gameskinny-first"
               ]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A Flambeau appears and floats to the burning track.",
+              "do": "Kill the Flambeau now.",
+              "say": "If it gets to the fire or finishes its cast, it blows up and wipes everyone. A stun buys you a moment."
             }
           }
         ]
@@ -103,6 +110,45 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "gameskinny-second"]
+            },
+            "glance": {
+              "see": "Your attacks barely hurt the golem.",
+              "do": "Carry bombs to the golem.",
+              "say": "One player uses the device, picks up the bomb, sets it down in the golem's path and gets 7 yalms away. The others kill the sprites."
+            }
+          },
+          {
+            "id": "biggy-shattering-cap",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Shattering Cap",
+            "command": "Run far from the big bomb; kill Biggy.",
+            "see": "Biggy smashes the blasting device and a big bomb appears",
+            "detail": "The bomb blows up about 20 yalms around itself after a 4 second cast, but part of the room stays safe. Killing Biggy ends the fight.",
+            "cues": ["adds"],
+            "castActionIds": [1684, 1693],
+            "castBar": {
+              "abilityName": "Self-destruct",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Biggy breaks the device, and a big bomb starts to cast.",
+              "do": "Run far away from the big bomb.",
+              "say": "It reaches about 20 yalms, and the far side of the room stays safe. Kill Biggy and it's over.",
+              "cases": [
+                {
+                  "casts": [1693],
+                  "see": "A small black bomb starts to cast.",
+                  "do": "Step away from the black bomb.",
+                  "say": "It only reaches about 7 yalms, but it goes off after 2 seconds."
+                }
+              ]
             }
           }
         ]
@@ -145,6 +191,12 @@
                 "pocket-guide",
                 "xivapi-actions"
               ]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A message says the abyss worm is searching for fodder.",
+              "do": "Carry one rock onto the sand.",
+              "say": "You have about 20 seconds. Then step away, because the worm comes up at the rock. Not fed, it pulls everyone in and can wipe you."
             }
           },
           {
@@ -170,6 +222,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["xivapi-actions", "pocket-guide", "gamerescape", "sqex-forum"]
+            },
+            "glance": {
+              "see": "Ouranos casts Impact Roar.",
+              "do": "Stun him if you can.",
+              "say": "The roar hits everyone and calls giants that run after random players. After a few stuns he shrugs them off, so kill the giants then.",
+              "roles": {
+                "healer": {
+                  "do": "Get everyone healthy first.",
+                  "say": "If nobody stuns it, the roar hits everyone, and it has killed people who were already hurt."
+                }
+              }
             }
           }
         ]
@@ -212,10 +275,10 @@
       {
         "id": "cgwiki",
         "title": "Copperbell Mines (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Copperbell_Mines_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Copperbell_Mines_%28Hard%29?oldid=1486356",
         "kind": "wiki",
-        "revision": "oldid 1486356; 2026-07-24",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1486356",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamerescape",
@@ -232,7 +295,7 @@
         "kind": "article",
         "author": "Xenor",
         "revision": "retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gameskinny-first",
@@ -274,7 +337,39 @@
         "url": "https://forum.square-enix.com/ffxiv/threads/180485-Copperbell-mines-hard",
         "kind": "community",
         "revision": "2014-07-16 discussion",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Copperbell Mines (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D18CopperbellHard",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ff14beginnersite",
+        "title": "ff14beginnersite.com: Copperbell Mines (Hard)",
+        "url": "https://ff14beginnersite.com/dungeons-copperbell-mines-hard/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Copperbell Mines (Hard)",
+        "url": "https://ffxiv.gamerescape.com",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "web archive 2024"
+      },
+      {
+        "id": "guidestrats",
+        "title": "guidestrats.com: Copperbell Mines (Hard)",
+        "url": "https://guidestrats.com",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "web archive"
       }
     ]
   }
