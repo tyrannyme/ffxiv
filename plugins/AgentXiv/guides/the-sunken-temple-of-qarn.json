@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -54,6 +55,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["qarn-wiki", "qarn-72-practitioner", "bossmod", "xivapi-actions"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A Temple Bee starts to cast Final Sting.",
+              "do": "Kill the bee before anything else.",
+              "say": "Final Sting takes most of one player’s life, usually the tank’s. A stun stops it.",
+              "roles": {
+                "tank": {
+                  "do": "Stun the bee with Low Blow.",
+                  "say": "Final Sting hits you for most of your life. Then kill the bees before the rest of the pack."
+                },
+                "melee": {
+                  "do": "Stun the bee with Leg Sweep.",
+                  "say": "Final Sting takes most of one player’s life. Kill the bees before the rest of the pack."
+                }
+              }
             }
           }
         ]
@@ -98,6 +115,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["qarn-wiki", "qarn-72-practitioner", "bossmod", "xivapi-actions"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Teratotaur goes to the middle and casts Mortal Ray.",
+              "do": "Step on the plate that glows orange.",
+              "say": "It gives you Doom, and you die in 12 seconds. Stand well inside the plate until Doom is gone. A dark plate does nothing.",
+              "roles": {
+                "tank": {
+                  "do": "Stun it, or step on the orange plate.",
+                  "say": "Low Blow stops the cast. If it goes off, you have 12 seconds to stand on the glowing plate before Doom kills you."
+                },
+                "melee": {
+                  "do": "Stun it, or step on the orange plate.",
+                  "say": "Leg Sweep stops the cast. If it goes off, you have 12 seconds to stand on the glowing plate before Doom kills you."
+                }
+              }
             }
           },
           {
@@ -109,7 +142,7 @@
             "see": "The red alert announces that Dung Wespes joined the fight",
             "detail": "Switch off the boss immediately, but cleanse an active Doom first. Stun Final Sting if a Wespe survives long enough to begin casting.",
             "cues": ["adds"],
-            "castActionIds": [919],
+            "castActionIds": [42230, 919],
             "castBar": {
               "abilityName": "Final Sting",
               "sourceIds": ["bossmod", "xivapi-actions"]
@@ -119,6 +152,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["qarn-wiki", "qarn-72-practitioner", "bossmod", "xivapi-actions"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Two bees join the fight, with a red alert.",
+              "do": "Kill both bees right away.",
+              "say": "Each one casts Final Sting, and two of those on one player kill. If you have Doom, step on the orange plate first."
             }
           }
         ]
@@ -154,6 +193,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["qarn-wiki", "qarn-72-practitioner", "bossmod"]
+            },
+            "glance": {
+              "see": "A Soulstone appears on the golem’s chest.",
+              "do": "Break the Soulstone, then hit the boss.",
+              "say": "The boss takes almost no damage while the stone is there. Breaking it stuns him for a while. Do it again each time it’s back."
             }
           }
         ]
@@ -179,6 +223,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["qarn-wiki", "qarn-72-practitioner"]
+            },
+            "glance": {
+              "see": "You reach a big pair of scales.",
+              "do": "Tip the empty scales and kill the adds.",
+              "say": "You don’t need any relics. Three enemies appear, and when they’re dead the way to the boss is open."
             }
           }
         ]
@@ -209,7 +258,7 @@
             "see": "A Mythril Verge pulls you in, binds you, and begins a long line cast",
             "detail": "Attack the Verge holding you until the bind breaks, move out of its line before Verge Pulse finishes, then free any player whose Verge is still alive.",
             "cues": ["adds", "lane"],
-            "castActionIds": [42241],
+            "castActionIds": [42239, 42241],
             "castBar": {
               "abilityName": "Verge Pulse",
               "sourceIds": ["bossmod", "xivapi-actions"]
@@ -219,6 +268,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["qarn-wiki", "qarn-72-practitioner", "bossmod", "xivapi-actions"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A pillar chains you, pulls you in and holds you.",
+              "do": "Kill the pillar that holds you.",
+              "say": "It fires a line through you after 20 seconds, and that can kill you. Once you’re free, leave every line and help the others."
             }
           },
           {
@@ -230,7 +285,7 @@
             "see": "Two or four untethered Mythril Verges appear",
             "detail": "Their repeated Verge Line casts accelerate as Haste stacks and end in party damage if left alive. Switch off the boss and clear them first.",
             "cues": ["adds", "lane"],
-            "castActionIds": [42244],
+            "castActionIds": [42243, 42244],
             "castBar": {
               "abilityName": "Verge Line",
               "sourceIds": ["bossmod", "xivapi-actions"]
@@ -240,6 +295,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["qarn-wiki", "qarn-72-practitioner", "bossmod", "xivapi-actions"]
+            },
+            "glance": {
+              "see": "Two or four pillars appear and nobody is chained.",
+              "do": "Kill the pillars, dodge their lines.",
+              "say": "They shoot faster and faster. Any that are left blow up in the end, and that hits everyone hard."
             }
           }
         ]
@@ -257,11 +317,11 @@
       },
       {
         "id": "qarn-wiki",
-        "title": "The Sunken Temple of Qarn — guide updated for 7.2",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Sunken_Temple_of_Qarn?oldid=1490646",
+        "title": "The Sunken Temple of Qarn",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Sunken_Temple_of_Qarn?oldid=1536669",
         "kind": "wiki",
-        "revision": "oldid 1490646",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1536669",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "qarn-72-practitioner",
@@ -270,16 +330,16 @@
         "kind": "community",
         "author": "BlackmoreKnight and commenters",
         "revision": "2025-03-25",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Sunken Temple of Qarn modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D08Qarn",
+        "title": "BossMod: The Sunken Temple of Qarn",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D08Qarn",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "xivapi-identity",
@@ -296,6 +356,43 @@
         "kind": "game-data",
         "revision": "game version c3f948214b90e498",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Sunken Temple of Qarn",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/the_sunken_temple_of_quarn.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameranbu",
+        "title": "gameranbu.jp: The Sunken Temple of Qarn",
+        "url": "https://gameranbu.jp/ff14/27aeae5d0b5527159b4b",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: The Sunken Temple of Qarn",
+        "url": "https://game8.jp/ff14/306944",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxivinfo",
+        "title": "ffxivinfo.com: The Sunken Temple of Qarn",
+        "url": "https://www.ffxivinfo.com/dungeons/the-sunken-temple-of-qarn",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "fandomspot",
+        "title": "fandomspot.com: The Sunken Temple of Qarn",
+        "url": "https://www.fandomspot.com/ffxiv-sunken-temple-of-qarn-puzzle/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

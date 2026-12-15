@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -50,6 +51,22 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["reddit-healing-2024", "reddit-healing-2023"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A big pack runs after the tank.",
+              "do": "Protect the tank before the pack stops.",
+              "say": "Tanks die fast here, and healers have little to save them with at level 41. If the tank nearly died, pull fewer enemies next time.",
+              "roles": {
+                "tank": {
+                  "do": "Use a defensive skill early.",
+                  "say": "A skill used at low health comes too late. Use it before the whole pack hits you, and pull less if you nearly died."
+                },
+                "healer": {
+                  "do": "Stay near the tank and heal early.",
+                  "say": "The tank’s life drops as soon as the pack stops. Don’t lose sight of the tank around corners."
+                }
+              }
             }
           }
         ]
@@ -90,6 +107,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "xivapi-actions", "bossmod"]
+            },
+            "glance": {
+              "see": "The dragon runs off, turns and casts Swinge.",
+              "do": "Get behind the dragon.",
+              "say": "Its breath covers a huge area in front, and nothing shows it on the floor. If it hits you, you can’t use your skills for 5 seconds."
             }
           }
         ]
@@ -137,6 +159,11 @@
                 "xivapi-actions",
                 "bossmod"
               ]
+            },
+            "glance": {
+              "see": "Whirlwinds form along one edge of the floor.",
+              "do": "Stand where no whirlwind comes next.",
+              "say": "With three, one lane stays free. With four, two go first: wait in front of one that stands still, then step behind one that has passed."
             }
           }
         ]
@@ -177,6 +204,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "icy-veins", "thonky", "xivapi-actions", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The dragon is in the air and part of the floor glows.",
+              "do": "Get off the glowing part of the floor.",
+              "say": "The dragon flies over it, and that can kill healers and damage dealers. After the last one it lands in the middle, so stay out of there."
             }
           },
           {
@@ -194,6 +227,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["patch-6-1", "cgwiki", "icy-veins", "xivapi-actions", "bossmod"]
+            },
+            "glance": {
+              "see": "Every player gets a circle, two times in a row.",
+              "do": "Keep apart and leave each circle.",
+              "say": "It comes after the third time the dragon flies over. The ice doesn’t stay on the floor, so you can go back."
             }
           }
         ]
@@ -244,20 +282,20 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Stone Vigil modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D10StoneVigil",
+        "title": "BossMod: The Stone Vigil",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D10StoneVigil",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "The Stone Vigil",
-        "url": "https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=The_Stone_Vigil&oldid=1490635",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Stone_Vigil?oldid=1599303",
         "kind": "wiki",
-        "revision": "oldid 1490635",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599303",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -266,7 +304,7 @@
         "kind": "article",
         "author": "Hana",
         "revision": "2023-07-24",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -275,7 +313,7 @@
         "kind": "article",
         "author": "Thonky",
         "revision": "2023-10-01",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "reddit-healing-2024",
@@ -284,7 +322,7 @@
         "kind": "community",
         "author": "r/ffxiv contributors",
         "revision": "2024-08-16",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "reddit-healing-2023",
@@ -294,6 +332,22 @@
         "author": "r/ffxiv contributors",
         "revision": "2023-03-18",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Stone Vigil",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/the_stone_vigil.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameranbu",
+        "title": "gameranbu.jp: The Stone Vigil",
+        "url": "https://gameranbu.jp/ff14/45d1aecfb97c4e178174",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

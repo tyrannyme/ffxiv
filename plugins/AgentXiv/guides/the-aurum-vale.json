@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -50,6 +51,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "post-74-field-notes", "post-74-community-run"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A big open room with many packs and a patrol.",
+              "do": "Pull a few and watch out for the patrol.",
+              "say": "It’s easy to get several packs at once here, and that wipes groups. Fight on ground without yellow liquid.",
+              "roles": {
+                "tank": {
+                  "do": "Pull one pack at a time from afar.",
+                  "say": "It’s easy to get several packs at once here, and that wipes groups. Wait until the patrol has walked off."
+                }
+              }
             }
           }
         ]
@@ -89,6 +102,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "post-74-field-notes"]
+            },
+            "glance": {
+              "see": "Gold Lung on you shows a 2.",
+              "do": "Eat a Morbol Fruit.",
+              "say": "It hurts more with every stack, and Esuna doesn’t remove it. A fruit clears it all. You can eat the next one after 20 seconds.",
+              "roles": {
+                "tank": {
+                  "do": "Eat a Morbol Fruit.",
+                  "say": "It hurts more with every stack, and only a fruit clears it. If hits interrupt you, stun the boss and eat then."
+                }
+              }
             }
           }
         ]
@@ -105,9 +129,9 @@
             "placement": "lead",
             "when": "A goldvine begins Bad Breath",
             "severity": "important",
-            "command": "Stun Bad Breath; Sleep loose extras if needed.",
+            "command": "Face the goldvine away; get out of Bad Breath.",
             "see": "The goldvine turns and begins a wide frontal cone",
-            "detail": "Bad Breath applies several disabling debuffs. Face the goldvine away and stop the cast when a stun is available. Sleep or Repose can stabilize an accidental multi-pack pull, but party damage wakes sleeping enemies.",
+            "detail": "Bad Breath applies several disabling debuffs at once. The tank faces the goldvine away from the party, and everyone else stays out of the cone in front of it.",
             "cues": ["cleave", "adds"],
             "castBar": {
               "abilityName": "Bad Breath",
@@ -118,6 +142,17 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "pocket-guide", "post-74-field-notes", "game-data"]
+            },
+            "glance": {
+              "see": "The goldvine casts Bad Breath in front of itself.",
+              "do": "Get out from in front of it.",
+              "say": "It slows, blinds, poisons and paralyses you, all at once. It’s worst when it hits the healer.",
+              "roles": {
+                "tank": {
+                  "do": "Turn it away, then step out of the cone.",
+                  "say": "It slows, blinds, poisons and paralyses everyone in front, all at once. Keep its face away from the others."
+                }
+              }
             }
           }
         ]
@@ -143,15 +178,15 @@
             "id": "coincounter-eye-swing",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "Eye of the Beholder → 100-tonze Swing",
-            "command": "Step inside Eye, then run out for Swing.",
-            "see": "A C-shaped orange AoE, followed by a full circle around Coincounter",
-            "detail": "Current Coincounter attacks have ground telegraphs. Eye is safe close to the boss or directly behind it; the following Swing is the opposite and can kill a non-tank near the boss.",
+            "mechanicName": "Eye of the Beholder / 100-tonze Swing",
+            "command": "Eye: step in close. Swing: run out.",
+            "see": "A C-shaped orange area, or a full circle around Coincounter",
+            "detail": "Current Coincounter attacks have ground telegraphs. Eye is safe close to the boss or directly behind it; 100-tonze Swing is the opposite and can kill a non-tank near the boss.",
             "cues": ["donut", "sequence"],
             "castActionIds": [45747, 45746],
             "castBar": {
               "abilityName": "Eye of the Beholder",
-              "followupAbilityNames": ["100-tonze Swing"],
+              "alternateAbilityNames": ["100-tonze Swing"],
               "sourceIds": ["cgwiki", "post-74-field-notes", "game-data"]
             },
             "roleNotes": {
@@ -163,6 +198,36 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "post-74-field-notes", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "An orange C or a full circle around the cyclops.",
+              "do": "C: step in close. Full circle: run out.",
+              "say": "They’re opposites. The full circle hits extremely hard. A stun stops either of them.",
+              "cases": [
+                {
+                  "casts": [45747],
+                  "see": "A big orange C opens around him.",
+                  "do": "Step in close to him.",
+                  "say": "Right next to him and straight behind him are safe. The rest of the circle gets hit by lightning."
+                },
+                {
+                  "casts": [45746],
+                  "see": "An orange circle appears all around him.",
+                  "do": "Run out of the circle.",
+                  "say": "This one hits extremely hard, and everybody near him gets it. A stun stops it.",
+                  "roles": {
+                    "tank": {
+                      "do": "Stun it, or run out of the circle.",
+                      "say": "This one hits extremely hard, and everybody near him gets it. Low Blow stops it."
+                    },
+                    "melee": {
+                      "do": "Stun it, or run out of the circle.",
+                      "say": "This one hits extremely hard, and everybody near him gets it. Leg Sweep stops it."
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -203,6 +268,45 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "post-74-field-notes", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Five fruits grow on the floor.",
+              "do": "Kill all five fruits.",
+              "say": "You have 15 seconds before they hatch. What hatches puts more Burrs on you with every hit, and that can wipe the group."
+            }
+          },
+          {
+            "id": "mistress-bad-breath",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Bad Breath",
+            "command": "Get out of the cone in front of the boss.",
+            "see": "Miser’s Mistress casts Bad Breath and a wide cone appears in front of her",
+            "detail": "Anyone hit gets paralysis, silence, poison, blind, slow and more at once. A healer who is hit can’t cast, which can wipe the group; a Morbol Fruit clears all of it.",
+            "cues": ["cleave"],
+            "castActionIds": [45996],
+            "castBar": {
+              "abilityName": "Bad Breath",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A wide cone appears in front of the boss.",
+              "do": "Get out from in front of the boss.",
+              "say": "It silences, blinds, poisons and paralyses you at once. A silenced healer can’t heal. If you’re hit, eat a fruit right away.",
+              "roles": {
+                "tank": {
+                  "do": "Step out, and keep her turned away.",
+                  "say": "It silences, blinds, poisons and paralyses everyone in front. If you’re hit, eat a fruit right away."
+                }
+              }
             }
           },
           {
@@ -219,6 +323,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern", "post-74-field-notes"]
+            },
+            "glance": {
+              "see": "Burrs on you shows a 2 or a 3.",
+              "do": "Eat a Morbol Fruit.",
+              "say": "Burrs hurts more with every stack, and only a fruit clears it. It clears Bad Breath too. You can eat the next one after 20 seconds."
             }
           }
         ]
@@ -246,10 +355,10 @@
       {
         "id": "cgwiki",
         "title": "The Aurum Vale",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Aurum_Vale",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Aurum_Vale?oldid=1490314",
         "kind": "wiki",
-        "revision": "current post-7.4 page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1490314",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -258,7 +367,7 @@
         "kind": "article",
         "author": "Eorzean Tavern",
         "revision": "2026 guide retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "post-74-field-notes",
@@ -267,7 +376,7 @@
         "kind": "community",
         "author": "BlackmoreKnight and commenters",
         "revision": "Patch 7.4 field test and follow-up corrections",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "post-74-community-run",
@@ -284,7 +393,7 @@
         "kind": "article",
         "author": "Akurosia Kamo",
         "revision": "2025-09-12; used only for unchanged goldvine ability mapping",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -293,6 +402,45 @@
         "kind": "game-data",
         "revision": "game c3f948214b90e498; datamining 76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Aurum Vale",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D12AurumVale",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Aurum Vale",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/aurum_vale.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "reddit",
+        "title": "reddit.com: The Aurum Vale",
+        "url": "https://www.reddit.com/r/ffxiv/comments/1pqz0be/",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: The Aurum Vale",
+        "url": "https://game8.jp/ff14/296535",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameranbu",
+        "title": "gameranbu.jp: The Aurum Vale",
+        "url": "https://gameranbu.jp/ff14/416231f7b230b9015bbd",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -50,6 +51,22 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "post-74-field-notes", "current-pull-discussion"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "No walls between you and the first boss.",
+              "do": "Stop after a pack or two.",
+              "say": "You can pull about six packs at once, and the purple light that used to protect you is gone. Only do it if the whole group is ready.",
+              "roles": {
+                "tank": {
+                  "do": "Pull a pack or two, not all six.",
+                  "say": "The purple light that used to protect you is gone. If you pull more, use your defensive skills from the start."
+                },
+                "healer": {
+                  "do": "Keep healing the tank on big pulls.",
+                  "say": "The purple light that used to cut the damage is gone, so the tank loses a lot of life the whole time."
+                }
+              }
             }
           },
           {
@@ -71,6 +88,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["pocket-guide", "current-pull-discussion", "game-data"]
+            },
+            "glance": {
+              "job": "healer",
+              "see": "The tank gets Physical Vulnerability Up.",
+              "do": "Use Esuna on the tank right away.",
+              "say": "Every hit hurts the tank much more while it’s there. In a big pull that can kill in a moment.",
+              "roles": {
+                "tank": {
+                  "do": "Use a defensive skill until it’s gone.",
+                  "say": "Every hit hurts you much more while you have it. The healer can take it off with Esuna."
+                }
+              }
             }
           }
         ]
@@ -111,6 +140,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "post-74-field-notes", "game-data"]
+            },
+            "glance": {
+              "see": "Circles fill the edge of the floor.",
+              "do": "Start in the middle, then step out.",
+              "say": "The outer circles go off in two sets and the middle goes last. Step to a spot where the first set has just gone off."
             }
           }
         ]
@@ -154,6 +188,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "post-74-field-notes", "game-data"]
+            },
+            "glance": {
+              "see": "Four circles appear, thrown from a ledge above.",
+              "do": "Get out of the circles.",
+              "say": "You can’t attack the monsters on the ledge. After the circles they hit everyone once without a cast, so heal up."
             }
           }
         ]
@@ -190,6 +229,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "post-74-field-notes", "game-data"]
+            },
+            "glance": {
+              "see": "A purple beam links Batraal to a crystal.",
+              "do": "Break the crystal with the beam.",
+              "say": "Nothing hurts Batraal while the beam is there. He keeps firing lines at you, so watch for those on the way."
             }
           },
           {
@@ -211,6 +255,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "post-74-field-notes", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A player is marked and Batraal casts Desolation.",
+              "do": "Step sideways out of the line.",
+              "say": "The line kills most players in one hit. If you’re the marked one, don’t stand where it goes through the others."
             }
           }
         ]
@@ -238,10 +288,10 @@
       {
         "id": "cgwiki",
         "title": "Dzemael Darkhold",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Dzemael_Darkhold",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Dzemael_Darkhold?oldid=1496621",
         "kind": "wiki",
-        "revision": "current post-7.4 page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1496621",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "post-74-field-notes",
@@ -250,7 +300,7 @@
         "kind": "community",
         "author": "BlackmoreKnight",
         "revision": "2025-12-16 post-7.4 field test",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "current-pull-discussion",
@@ -258,7 +308,7 @@
         "url": "https://www.reddit.com/r/TalesFromDF/comments/1r7b6dn/im_sorry_that_i_cant_split_packs/",
         "kind": "community",
         "revision": "post-7.4 discussion retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "pocket-guide",
@@ -266,7 +316,7 @@
         "url": "https://ffxivguide.akurosia.org/arr/dzemael-darkhold.html",
         "kind": "game-data",
         "revision": "current Dawntrail data retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -285,6 +335,22 @@
         "author": "AutoDuty contributors",
         "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Dzemael Darkhold",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D11DzemaelDarkhold",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameranbu",
+        "title": "gameranbu.jp: Dzemael Darkhold",
+        "url": "https://gameranbu.jp/ff14/345c8dee0902ecfebe09",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

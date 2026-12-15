@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -49,29 +50,45 @@
             "mechanicName": "Yggr",
             "command": "Marked player: hide behind an intact statue.",
             "see": "A red marker appears above one player",
-            "detail": "The following tether is lethal without cover. Keep Anchag and all ground attacks away from the statues so one remains usable; a damaged statue will not protect the marked player.",
+            "detail": "The following tether is lethal without cover. Keep Anchag and all ground attacks away from the statues so one remains usable; pick an undamaged one, because a damaged statue may not hold.",
             "cues": ["sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "gameskinny"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A red marker appears over a player.",
+              "do": "Marked? Run behind a whole statue.",
+              "say": "The boss links to you and hits several times, and all of those together kill. The statue takes them for you. Pick one that isn’t damaged."
             }
           },
           {
             "id": "anchag-valfodyr-statues",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Valfodyr",
+            "mechanicName": "Valfodr",
             "command": "Bait the charge clear of every statue.",
             "see": "A long rectangular charge telegraph follows a player",
             "detail": "Do not run the charge through the group or a statue: it can destroy the cover needed for Yggr. The targeted player can reduce its travel by moving closer to Anchag.",
             "cues": ["lane"],
+            "castActionIds": [3167],
+            "castBar": {
+              "abilityName": "Valfodr",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "ffxivinfo", "gameskinny"]
+            },
+            "glance": {
+              "see": "A long line points at a player and follows them.",
+              "do": "Keep the line off the statues.",
+              "say": "The charge breaks statues, and you need them. If it points at you, go close to the boss, that hurts less. If not, get out of the line."
             }
           }
         ]
@@ -101,11 +118,21 @@
             "see": "Boogyman vanishes and a Luminescence orb is present",
             "detail": "Standing in the orb's defeated location grants Irradiance. When that buff expires near the invisible boss, its burst reveals and knocks him back. At the split, divide the light buffs to reveal both copies.",
             "cues": ["sequence", "adds"],
+            "castActionIds": [3171],
+            "castBar": {
+              "abilityName": "Invisible",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "Boogyman turns invisible and an orb of light floats around.",
+              "do": "Kill the orb, stand in its light.",
+              "say": "Then go right next to the boss. After 6 seconds the light bursts from you and shows him again. If there are two of him, split up."
             }
           },
           {
@@ -117,11 +144,21 @@
             "see": "Bloodmoon adds rise; one is a Bloodmoon Martyr",
             "detail": "The later add set includes the Martyr, which uses Spontaneous Combustion. Clear it promptly, then finish the Sacrifices before returning to the boss.",
             "cues": ["adds"],
+            "castActionIds": [3179],
+            "castBar": {
+              "abilityName": "Spontaneous Combustion",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "gamerescape"]
+            },
+            "glance": {
+              "see": "Corpses get up, and one is a Bloodmoon Martyr.",
+              "do": "Kill the Martyr first.",
+              "say": "It blows up after 15 seconds, hits the whole room and leaves everyone bleeding. Kill the others after it."
             }
           }
         ]
@@ -149,29 +186,51 @@
             "mechanicName": "Wild Card",
             "command": "Kill every tethered add before the circle fills.",
             "see": "Wicked Jesters appear tethered to an invulnerable Ferdiad",
-            "detail": "The expanding arena attack resolves when the last add dies; lingering tethered adds make its damage overwhelming. In the later set, kill Troubadour first because its tether strengthens Ferdiad.",
+            "detail": "The circle keeps growing while the tethered adds live, and the cast ends at its own time; a full-size hit usually wipes the party. Later a single Troubadour is tethered while two players are stuck in slimes, so free them if their damage is needed to kill it in time.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [3183],
+            "castBar": {
+              "abilityName": "Wild Card",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxivinfo", "gameskinny", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Adds are linked to Ferdiad and a circle grows around him.",
+              "do": "Kill every add that’s linked to him.",
+              "say": "You can’t hurt him until they’re dead. If the circle grows too big, it wipes the group. Stay out of it when the cast ends."
             }
           },
           {
             "id": "ferdiad-jesters-reep",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Jester's Reep",
+            "mechanicName": "Jester's Reap",
             "command": "Free the trapped player, then leave the cone.",
             "see": "A Suppuration traps a player as Ferdiad readies a frontal cone",
-            "detail": "Kill the Suppuration quickly so its target can move out. Later traps are tougher and add Vulnerability Up, making a missed cone more dangerous.",
+            "detail": "Kill the slime quickly so its target can move out; the cast takes 9 seconds. A player in a Suppuration can hit it too, but later a Cankerous Gobbet holds its target completely, and only the others can break it.",
             "cues": ["cleave", "adds"],
+            "castActionIds": [3186],
+            "castBar": {
+              "abilityName": "Jester's Reap",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxivinfo", "gameskinny", "nyacchi"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A slime traps a player and a wide cone appears.",
+              "do": "Break the slime, then leave the cone.",
+              "say": "The trapped player can’t move until the slime is dead, and the cone can kill in one hit. You have 9 seconds."
             }
           }
         ]
@@ -197,9 +256,10 @@
       {
         "id": "cgwiki",
         "title": "Amdapor Keep (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Amdapor_Keep_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Amdapor_Keep_%28Hard%29?oldid=1586613",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1586613"
       },
       {
         "id": "ffxivinfo",
@@ -207,7 +267,7 @@
         "url": "https://www.ffxivinfo.com/dungeons/amdapor-keep-hard",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gameskinny",
@@ -216,14 +276,14 @@
         "kind": "article",
         "author": "GabrielKross",
         "revision": "2015-01-21",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamerescape",
         "title": "Amdapor Keep (Hard)",
         "url": "https://ffxiv.gamerescape.com/wiki/Amdapor_Keep_(Hard)",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "nyacchi",
@@ -241,12 +301,35 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Boogyman visibility mechanic",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D31AmdaporKeepHard/D312Boogyman.cs",
+        "title": "BossMod: Amdapor Keep (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D31AmdaporKeepHard",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Amdapor Keep (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/amdapor_keep_hard.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "game8",
+        "title": "game8.jp: Amdapor Keep (Hard)",
+        "url": "https://game8.jp/ff14/328322",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameranbu",
+        "title": "gameranbu.jp: Amdapor Keep (Hard)",
+        "url": "https://gameranbu.jp/ff14/2b68b164fe6b7e02bd9f",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

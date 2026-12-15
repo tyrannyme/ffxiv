@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -50,6 +51,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["game8-jp", "pocket-guide", "xivapi-actions"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A bomb stops and casts Self-destruct.",
+              "do": "Get away from the bomb.",
+              "say": "It blows up after 3 seconds and can kill you. Running is safer than trying to kill it first."
             }
           },
           {
@@ -67,6 +74,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["patch-7-3", "current-changes", "cgwiki"]
+            },
+            "glance": {
+              "see": "Three packs stand around a round sand room.",
+              "do": "Kill any two of the three packs.",
+              "say": "Then the Shifting Sands appear and take you on. You can leave the third pack alone."
             }
           }
         ]
@@ -102,6 +114,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["current-changes", "cgwiki", "game8-jp"]
+            },
+            "glance": {
+              "see": "A big add is linked to the Princess.",
+              "do": "Attack the linked add first.",
+              "say": "While the Marshal is linked to her, the Princess takes less damage. The smaller adds can wait.",
+              "roles": {
+                "tank": {
+                  "do": "Attack the linked add first.",
+                  "say": "While it’s linked to the Princess, she takes less damage. Pick up the smaller adds when they go for the healer."
+                }
+              }
             }
           }
         ]
@@ -137,6 +160,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["current-changes", "game8-jp", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "The worm goes under the sand.",
+              "do": "Run from the sand trail or the middle.",
+              "say": "It comes up where the trail ends. If it pulls everyone to the middle instead, it comes up there 3 seconds later. Run out at once."
             }
           },
           {
@@ -155,6 +183,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["current-changes", "game8-jp", "cgwiki"]
+            },
+            "glance": {
+              "job": "healer",
+              "see": "Somebody gets a debuff called Sludge.",
+              "do": "Use Esuna on the player with Sludge.",
+              "say": "Sludge keeps hurting that player, and it hurts a lot at this level. Esuna takes it off."
             }
           }
         ]
@@ -185,7 +219,7 @@
             "see": "The cast name, or the matching eye-color message",
             "detail": "The Ram's Voice is a point-blank ice AoE. The Dragon's Voice is a lightning donut with its safe area under the boss. Neither shows an orange floor telegraph, so move during the cast rather than waiting for the hit.",
             "cues": ["donut", "proximity"],
-            "castActionIds": [1104, 1442],
+            "castActionIds": [44237, 44238],
             "castBar": {
               "abilityName": "The Ram's Voice",
               "alternateAbilityNames": ["The Dragon's Voice"],
@@ -203,6 +237,25 @@
                 "game8-jp",
                 "sqex-forum"
               ]
+            },
+            "glance": {
+              "see": "Its eyes glow blue or violet.",
+              "do": "Blue: run away. Violet: run in close.",
+              "say": "The Ram’s Voice hits near the boss. The Dragon’s Voice hits everything except right around the boss. Nothing is drawn on the floor.",
+              "cases": [
+                {
+                  "casts": [44237],
+                  "see": "Its eyes glow blue: The Ram’s Voice.",
+                  "do": "Run away from the boss.",
+                  "say": "Ice hits everyone near the boss, and nothing is drawn on the floor. Go during the cast, not after it."
+                },
+                {
+                  "casts": [44238],
+                  "see": "Its eyes glow violet: The Dragon’s Voice.",
+                  "do": "Run in under the boss.",
+                  "say": "Lightning hits everything except the spot right around the boss. Nothing is drawn on the floor."
+                }
+              ]
             }
           },
           {
@@ -214,12 +267,17 @@
             "see": "Chimera recenters, then an orange marker and purple orb pick a player",
             "detail": "Do not let the orb touch you or the party. It explodes in a point-blank AoE and can inflict Paralysis.",
             "cues": ["spread", "adds"],
-            "castActionIds": [1107],
+            "castActionIds": [44239],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["patch-7-3", "current-changes", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "A player gets an orange marker and a purple orb appears.",
+              "do": "Marked? Run away from the orb.",
+              "say": "It chases the marked player and bursts after about 10 seconds. The burst hurts and paralyses, so nobody should touch it or stay near it."
             }
           }
         ]
@@ -270,12 +328,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Cutter's Cry modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D09Cutter",
+        "title": "BossMod: Cutter's Cry",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D09Cutter",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "current-changes",
@@ -284,15 +342,15 @@
         "kind": "community",
         "author": "BlackmoreKnight",
         "revision": "2025-08-05 post-patch observation",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Cutter's Cry",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Cutter%27s_Cry",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Cutter%27s_Cry?oldid=1486464",
         "kind": "wiki",
-        "revision": "retrieved 2026-08-09; includes Patch 7.3 history",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1486464",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "game8-jp",
@@ -301,7 +359,7 @@
         "kind": "article",
         "author": "Game8 FF14 Strategy Team",
         "revision": "2025-11-20",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "pocket-guide",
@@ -318,6 +376,15 @@
         "kind": "community",
         "revision": "2020-04-14 practitioner discussion",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Cutter's Cry",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/cutters_cry.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
