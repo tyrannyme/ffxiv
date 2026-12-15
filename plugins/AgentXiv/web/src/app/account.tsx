@@ -69,9 +69,15 @@ export function SignInCard({ account }: Readonly<{ account: Account }>) {
             {account.signedIn ? "This account can’t chat here" : "Use your ChatGPT plan"}
           </h2>
           <p className="max-w-prose text-pretty text-muted-foreground">
-            {account.signedIn
-              ? `ChatGPT didn’t let Agent XIV use the plan of ${account.email ?? "this account"}. Chatting needs Plus or Pro.`
-              : "Agent XIV answers with the usage included in your ChatGPT Plus or Pro plan. There is nothing else to pay."}
+            {account.signedIn ? (
+              <>
+                ChatGPT didn’t let Agent XIV use the plan of{" "}
+                {account.email ? <EmailButton email={account.email} /> : "this account"}. Chatting
+                needs Plus or Pro.
+              </>
+            ) : (
+              "Agent XIV answers with the usage included in your ChatGPT Plus or Pro plan. There is nothing else to pay."
+            )}
           </p>
         </div>
         {problem ? (
@@ -82,6 +88,43 @@ export function SignInCard({ account }: Readonly<{ account: Account }>) {
         <ContinueWithChatGpt />
       </div>
     </div>
+  );
+}
+
+/** Looks like an address, and says nothing about the real one, not even how long it is. */
+const BLURRED_EMAIL = (
+  <span aria-hidden="true" className="blur-[5px] select-none">
+    player@example.com
+  </span>
+);
+
+/** Whose account it is, hidden until a press: the player may be streaming. It hides again with what it stands in. */
+function useHiddenEmail(email: string) {
+  const [isShown, setIsShown] = useState(false);
+  return {
+    "aria-label": isShown ? `${email}, hide` : "Email hidden, show",
+    children: isShown ? email : BLURRED_EMAIL,
+    onClick: () => setIsShown(!isShown),
+  };
+}
+
+function EmailButton({ email }: Readonly<{ email: string }>) {
+  return (
+    <button
+      {...useHiddenEmail(email)}
+      className="rounded-sm wrap-anywhere text-foreground outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+      type="button"
+    />
+  );
+}
+
+/** The menu's arrow keys only reach its items, so there it is one. */
+function EmailMenuItem({ email }: Readonly<{ email: string }>) {
+  const { children, ...props } = useHiddenEmail(email);
+  return (
+    <DropdownMenuItem {...props} className="text-muted-foreground" closeOnClick={false}>
+      <span className="min-w-0 truncate">{children}</span>
+    </DropdownMenuItem>
   );
 }
 
@@ -136,8 +179,8 @@ export function AccountMenu({ account }: Readonly<{ account?: Account }>) {
               <OpenAiProviderIcon className="size-4" />
               {account.canUsePlan ? "Using ChatGPT plan" : "Signed in with ChatGPT"}
             </span>
-            <span className="mt-0.5 block truncate font-normal">{account.email}</span>
           </DropdownMenuLabel>
+          {account.email ? <EmailMenuItem email={account.email} /> : null}
           <DropdownMenuItem onClick={() => navigate("/?settings")}>
             <SettingsIcon aria-hidden="true" />
             Settings
@@ -196,6 +239,7 @@ export function PlanNotice() {
 /** The plugin installer's settings button opens this. */
 export function Settings({ account }: Readonly<{ account?: Account }>) {
   const search = useSearch();
+  const usageRef = useRef<HTMLAnchorElement>(null);
   return (
     <Dialog
       onOpenChange={(open) => {
@@ -203,7 +247,8 @@ export function Settings({ account }: Readonly<{ account?: Account }>) {
       }}
       open={search.has("settings")}
     >
-      <DialogContent>
+      {/* Not the email, where the first press on a key would show it. */}
+      <DialogContent initialFocus={usageRef}>
         <DialogHeader>
           <DialogTitle>Settings</DialogTitle>
           <DialogDescription>
@@ -224,16 +269,27 @@ export function Settings({ account }: Readonly<{ account?: Account }>) {
               ChatGPT
             </h3>
             <p className="text-sm text-pretty text-muted-foreground">
-              {account?.signedIn
-                ? `Signed in${account.email ? ` as ${account.email}` : ""}. Answers count towards this account’s plan.`
-                : "Sign in to chat with your ChatGPT Plus or Pro plan. Raid guides work without it."}
+              {account?.signedIn ? (
+                <>
+                  Signed in
+                  {account.email ? (
+                    <>
+                      {" "}
+                      as <EmailButton email={account.email} />
+                    </>
+                  ) : null}
+                  . Answers count towards this account’s plan.
+                </>
+              ) : (
+                "Sign in to chat with your ChatGPT Plus or Pro plan. Raid guides work without it."
+              )}
             </p>
           </div>
           {account?.signedIn ? (
             <div className="flex flex-wrap gap-2">
               <Button
                 nativeButton={false}
-                render={<a href={USAGE_URL} rel="noreferrer" target="_blank" />}
+                render={<a href={USAGE_URL} ref={usageRef} rel="noreferrer" target="_blank" />}
                 size="sm"
                 variant="outline"
               >

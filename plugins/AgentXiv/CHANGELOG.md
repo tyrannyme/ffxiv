@@ -26,6 +26,7 @@
 - It sees the stats you put on your relic weapon, so it knows when your gear is already the best.
 - A beastmaster's average item level counts the shield.
 - For a duty without a guide, the AI can write one from pages on the web. It says what it found on one page only.
+- Your email address is blurred everywhere in the app. Press it to see it.
 - Ask about maintenance, events and patch news. It reads the Lodestone as it is now.
 - The pages an answer is based on are listed below it.
 
