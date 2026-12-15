@@ -23,6 +23,13 @@ using Action = Lumina.Excel.Sheets.Action;
 // DevHost find <sqpack folder> <sheet> <pattern>                        the rows of a game sheet that match, or of "all"
 // DevHost ask <sqpack folder> <tool> <json>                             one tool's answer: get_catch_times '{"item":"Coelacanth"}'
 
+// A typo ends with its message. An unhandled exception would leave a crash dump, and some desktops show a window for it.
+AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+{
+    Console.Error.WriteLine((e.ExceptionObject as Exception)?.Message);
+    Environment.Exit(1);
+};
+
 if (args is not [var mode, var sqpack, ..])
 {
     Console.Error.WriteLine("Usage: serve <sqpack folder> <data folder> [--fake] [--no-game] [--port n] [--duty n] [--world name] [--job ROG] [--bags FourTabs] | check <sqpack folder> [picture folder] | guides <sqpack folder> <guides folder> | find <sqpack folder> <sheet> <pattern> | ask <sqpack folder> <tool> <json>");
