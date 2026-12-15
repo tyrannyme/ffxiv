@@ -4,7 +4,7 @@
 
 An AI companion for Final Fantasy XIV. It opens in your browser, next to the game, and uses your own ChatGPT Plus or Pro plan.
 
-This is an early version. Raid guides, best-in-slot gear and a welcome tour are still to come.
+This is an early version. A welcome tour is still to come.
 
 [Install it](../../README.md#install), then type `/agentxiv` in the game and sign in with ChatGPT.
 
@@ -13,6 +13,8 @@ This is an early version. Raid guides, best-in-slot gear and a welcome tour are 
 - "How do I get a striking dummy for my house?"
 - "I have half an hour. What should I do?"
 - "When can I catch the Ruby Dragon?"
+- "What's the best gear for my job?"
+- "What kills people in this dungeon?"
 - "What's in my bags that I can sell?"
 - "Where did that player get their outfit?"
 - "Take a picture of my game without the interface."
