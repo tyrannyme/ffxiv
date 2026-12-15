@@ -10,12 +10,13 @@ using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.DevHost;
 using AgentXiv.Game;
+using AgentXiv.Game.Inventory;
 using AgentXiv.Server;
 using Lumina;
 using Lumina.Excel.Sheets;
 using Action = Lumina.Excel.Sheets.Action;
 
-// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16] [--world Name] [--job WAR] [--level 100] [--gear file] [--at Zone/x/y] [--has 33477,43116]   the whole app with a made-up game
+// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16] [--world Name] [--job WAR] [--level 100] [--gear file] [--at Zone/x/y] [--has 33477,43116] [--bags FourTabs]   the whole app with a made-up game
 // DevHost check <sqpack folder> [picture folder]                        what the game files give, and how fast
 // DevHost guides <sqpack folder> <guides folder>                         what in the raid guides isn't what the game's files say
 // DevHost find <sqpack folder> <sheet> <pattern>                        the rows of a game sheet that match, or of "all"
@@ -23,12 +24,13 @@ using Action = Lumina.Excel.Sheets.Action;
 
 if (args is not [var mode, var sqpack, ..])
 {
-    Console.Error.WriteLine("Usage: serve <sqpack folder> <data folder> [--fake] [--no-game] [--port n] [--duty n] [--world name] | check <sqpack folder> [picture folder] | guides <sqpack folder> <guides folder> | find <sqpack folder> <sheet> <pattern> | ask <sqpack folder> <tool> <json>");
+    Console.Error.WriteLine("Usage: serve <sqpack folder> <data folder> [--fake] [--no-game] [--port n] [--duty n] [--world name] [--job ROG] [--bags FourTabs] | check <sqpack folder> [picture folder] | guides <sqpack folder> <guides folder> | find <sqpack folder> <sheet> <pattern> | ask <sqpack folder> <tool> <json>");
     return 1;
 }
 
 using var data = new GameData(sqpack, new LuminaOptions { PanicOnSheetChecksumMismatch = false });
 var files = new GameFiles(data);
+var kinds = new ItemKinds(() => data);
 
 if (mode == "check")
 {
@@ -45,7 +47,7 @@ if (mode == "find")
 if (mode == "ask")
 {
     using var sites = new HttpClient();
-    var character = new FakeGame(files);
+    var character = new FakeGame(files, bags: MakeBags());
     var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new PlayerClock(), character).Single(one => one.Name == args[2]);
     Console.WriteLine((await tool.Run(JsonNode.Parse(args[3])!.AsObject(), CancellationToken.None)).Text);
     return 0;
@@ -61,7 +63,7 @@ using var app = new App(new AppOptions
     Files = files,
     Game = args.Contains("--no-game") ? null : new FakeGame(files, (uint)ReadNumber("--duty", 0), ReadText("--world") ?? "Exampleworld",
         ReadText("--gear") is { } gear ? File.ReadAllText(gear) : null, ReadText("--job") ?? "WAR", (int)ReadNumber("--level", 100), ReadText("--at") ?? "Tuliyollal/13.9/13.4",
-        ReadText("--has")?.Split(',').Select(uint.Parse).ToArray()),
+            ReadText("--has")?.Split(',').Select(uint.Parse).ToArray(), MakeBags()),
     OnError = (message, error) => Console.Error.WriteLine($"{message}: {error}"),
     Port = port,
     OpenAi = fake?.Endpoints ?? new OpenAiEndpoints(),
@@ -71,6 +73,9 @@ await Task.Delay(Timeout.Infinite);
 return 0;
 
 string? ReadText(string option) => Array.IndexOf(args, option) is >= 0 and var at ? args[at + 1] : null;
+
+// Only these jobs have made-up bags.
+MadeUpBags? MakeBags() => (ReadText("--job") ?? "WAR") is "WAR" or "ROG" or "NIN" ? MadeUpBags.Create(files, kinds, ReadText("--job") ?? "WAR", Enum.Parse<BagLayout>(ReadText("--bags") ?? nameof(BagLayout.AllAtOnce))) : null;
 
 int ReadNumber(string option, int otherwise) => ReadText(option) is { } number ? int.Parse(number) : otherwise;
 

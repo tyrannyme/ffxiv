@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
+using AgentXiv.Game.Inventory;
 
 namespace AgentXiv.Game;
 
@@ -11,6 +12,9 @@ public interface ILiveGame
 {
     /// <summary>What the agent can read and do in the game.</summary>
     IReadOnlyList<Tool> Tools { get; }
+
+    /// <summary>Moves what the character carries, and puts it back. Null when there are no bags.</summary>
+    Organizer? Organizer { get; }
 
     /// <summary>The session, player, duty, targets and weather of one frame, or null when no character is in the world.</summary>
     Task<JsonObject?> GetRaidModeAsync(CancellationToken ct);

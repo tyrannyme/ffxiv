@@ -60,14 +60,6 @@ internal sealed class GameTools(LiveGame game)
                 arguments.Flag("playersOnly")),
             AgentFormat.Nearby),
 
-        Read("ingame_get_inventory",
-            "What is in the player's bags and related storage. Use it for \"how many X do I have?\", potions, materials and gear in bags. " +
-            "The facts of an Eternity Ring hold the partner's Content ID. For gil, seals, tomestones, MGP or crystals use ingame_get_currency.",
-            Schema.Object(Text("nameContains", "Part of an item name, such as potion or tincture.")),
-            FreshnessKeys.Inventory,
-            arguments => game.State.FilterInventory(game.State.GetInventory(), arguments.Text("nameContains")),
-            AgentFormat.Inventory),
-
         Read("ingame_get_currency",
             "Gil, Grand Company seals, Allied Seals, Wolf Marks, tomestones with their weekly cap and reset, MGP and crystals.",
             Schema.Object(Text("nameContains", "Part of a name, such as seal, Poetics or Fire Crystal.")),

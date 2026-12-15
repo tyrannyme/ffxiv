@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game.Actions;
 using AgentXiv.Game.Events;
+using AgentXiv.Game.Inventory;
 using AgentXiv.Game.State;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
@@ -61,6 +62,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
         IAddonLifecycle addons,
         ITextureProvider textures,
         ITextureReadbackProvider readback,
+        IGameConfig config,
         IPluginLog log)
     {
         this.framework = framework;
@@ -80,10 +82,14 @@ public sealed class LiveGame : ILiveGame, IDisposable
         Actions = new PlayerActionService(State, Zones, objects, targets, data, clientState, condition, unlocks, log, Watcher);
         Quests = new QuestService(data, log);
         Camera = new Camera(textures, readback, framework);
+        var kinds = new ItemKinds(() => data.GameData);
+        Organizer = new Organizer(new LiveBags(this, kinds, playerState, condition, config, data), new ItemNotes(pluginInterface.ConfigDirectory.FullName));
         Tools = new GameTools(this).Create();
     }
 
     public IReadOnlyList<Tool> Tools { get; }
+
+    public Organizer? Organizer { get; }
 
     internal GameStateService State { get; }
     internal GameEventLog Events { get; }

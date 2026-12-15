@@ -30,6 +30,9 @@
 - Ask for a better weapon or any other piece of gear: it finds the next one for your job and level that you can pay for now, in a few seconds.
 - It sees the stats you put on your relic weapon, so it knows when your gear is already the best.
 - A beastmaster's average item level counts the shield.
+- Ask it to organize your inventory in your own words, such as "put the raid stuff in the corner". It only moves things, and one button puts them back.
+- Ask it to make room in your armoury chest, or to store the weapons you don't need. Tell it which ultimates you do, and it keeps what those and your other jobs need, says why, and asks before anything leaves. It remembers what you say about your items.
+- Started a new job? Ask it to put on the best gear you have.
 - It no longer talks to people in the game or presses Yes for you. It still targets, emotes and changes your gear set when you ask, but never targets in a fight, or changes gear in a fight or a duty. Emotes don't write a line in the chat, and a gear set with a missing piece stays off.
 - For a duty without a guide, the AI can write one from pages on the web. It says what it found on one page only.
 - Your email address is blurred everywhere in the app. Press it to see it.

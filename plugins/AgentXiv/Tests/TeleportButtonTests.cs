@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
+using AgentXiv.Game.Inventory;
 using AgentXiv.Server;
 using Xunit;
 
@@ -112,6 +113,8 @@ public sealed class TeleportButtonTests : IDisposable
         public List<(uint Aetheryte, bool Go)> Asked { get; } = [];
 
         public IReadOnlyList<Tool> Tools => [];
+
+        public Organizer? Organizer => null;
 
         public Task<JsonObject?> TeleportAsync(uint aetheryte, bool go, CancellationToken ct)
         {

@@ -44,7 +44,9 @@ Agent XIV knows things and shows things. It doesn't play for you, because a game
 - putting a flag on the map
 - a button that teleports to an aetheryte, which only the player can press
 - Raid Mode, in the browser: what a cast does and what the guide says about it
-- organizing the inventory
+- organizing the inventory when the player asks: moving items between the bags, the armoury chest and the saddlebags, and nothing else. What is worn stays on. Gear that may be needed leaves the armoury chest only after the player named it or said yes to the plan. No discarding, using, selling, desynthesizing, repairing, glamour or materia, and no retainers or company chest
+- putting on gear when the player asks, also instead of what they wear. Never by itself, in combat or in a duty, and it never changes a gear set
+- remembering what the player says about their items, in a file on their computer
 - targeting someone when the player asks, but never in combat
 - playing an emote when the player asks, without the line it writes in the chat
 - switching to one of the player's gear sets when they ask, but never in combat or in a duty, and not when a piece of it is missing

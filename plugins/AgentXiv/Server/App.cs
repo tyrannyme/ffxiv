@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Chats;
 using AgentXiv.Game;
+using AgentXiv.Game.Inventory;
 
 namespace AgentXiv.Server;
 
@@ -256,6 +257,26 @@ public sealed class App : IDisposable
             }
 
             await response.JsonAsync(200, place ?? new JsonObject { ["problem"] = "Your game isn't ready for this." }).ConfigureAwait(false);
+            return;
+        }
+
+        if (request.Path.Split('/') is ["", "api", "inventory", "changes", var changeId, .. var rest]
+            && (request.Method, rest) is ("GET", []) or ("POST", ["back"]))
+        {
+            // As with teleporting, only the player's button on our own page can put something back here.
+            JsonObject? card;
+            try
+            {
+                card = options.Game?.Organizer is not { } organizer ? null
+                    : request.Method == "GET" ? await ChangeCard.DescribeAsync(organizer, changeId, ct).ConfigureAwait(false)
+                    : await ChangeCard.PutBackAsync(organizer, changeId, ct).ConfigureAwait(false);
+            }
+            catch (TimeoutException)
+            {
+                card = null;
+            }
+
+            await response.JsonAsync(200, card ?? new JsonObject { ["problem"] = "Your game isn't ready for this." }).ConfigureAwait(false);
             return;
         }
 

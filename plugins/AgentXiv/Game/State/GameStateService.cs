@@ -1019,26 +1019,6 @@ public sealed class GameStateService : IDisposable
         return candidate;
     }
 
-    /// <summary>Filter inventory items by case-insensitive name substring (server-side).</summary>
-    public InventorySnapshot FilterInventory(InventorySnapshot inv, string? nameContains)
-    {
-        if (string.IsNullOrWhiteSpace(nameContains))
-            return inv;
-
-        var needle = nameContains.Trim();
-        var matched = inv.Items
-            .Where(i =>
-                (i.ItemName?.Contains(needle, StringComparison.OrdinalIgnoreCase) ?? false)
-                || i.BaseItemId.ToString().Equals(needle, StringComparison.OrdinalIgnoreCase)
-                || i.ItemId.ToString().Equals(needle, StringComparison.OrdinalIgnoreCase))
-            .ToList();
-
-        var containers = matched.Select(i => i.ContainerType).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-        var freshness = inv.ContainerFreshness
-            .Where(c => containers.Contains(c.Container, StringComparer.OrdinalIgnoreCase))
-            .ToList();
-        return new InventorySnapshot(containers, matched.Count, matched, freshness);
-    }
 
     /// <summary>
     /// Currently equipped gear from the always-resident EquippedItems container:

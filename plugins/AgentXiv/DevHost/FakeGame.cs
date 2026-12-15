@@ -9,6 +9,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
+using AgentXiv.Game.Inventory;
 
 namespace AgentXiv.DevHost;
 
@@ -20,7 +21,10 @@ namespace AgentXiv.DevHost;
 /// <param name="has">Gear in their bags, by its number.</param>
 /// <param name="at">Where they stand, as zone/x/y.</param>
 /// <param name="world">Where the character is. A real world makes prices and times work.</param>
-public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exampleworld", string? gear = null, string job = "WAR", int level = 100, string at = "Tuliyollal/13.9/13.4", IReadOnlyList<uint>? has = null) : ILiveGame
+/// <param name="bags">What the character carries.</param>
+public sealed class FakeGame(
+    GameFiles files, uint duty = 0, string world = "Exampleworld", string? gear = null, string job = "WAR", int level = 100, string at = "Tuliyollal/13.9/13.4",
+    IReadOnlyList<uint>? has = null, MadeUpBags? bags = null) : ILiveGame
 {
     private static readonly string[] SlotNames = ["Main Hand", "Off Hand", "Head", "Body", "Hands", "", "Legs", "Feet", "Ears", "Neck", "Wrists", "Right Ring", "Left Ring"];
 
@@ -44,22 +48,24 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
     private readonly Stopwatch run = Stopwatch.StartNew();
     private readonly string runId = Guid.NewGuid().ToString();
 
-    public IReadOnlyList<Tool> Tools { get; } =
+    public IReadOnlyList<Tool> Tools => Canned();
+
+    public Organizer? Organizer { get; } = bags is null ? null : new Organizer(bags);
+
+    private Tool[] Canned() =>
     [
         Canned("ingame_get_situation", "Live snapshot: zone, player status and current target. Call it first when the player may be talking about something they see in the game.",
             Schema.Object(), $"In Tuliyollal, map 856. Client is idle.\nMossy Quill ({job} {level}) on {world}. HP 250000/250000, MP 10000/10000.\nNo target."),
         Canned("ingame_get_player", "The player's character: name, job, HP and MP, position, Free Company, minion and statuses.",
             Schema.Object(), $"Mossy Quill ({job} {level}) on {world}. HP 250000/250000, MP 10000/10000. Statuses: Well Fed."),
         Canned("ingame_get_equipment", "The gear the player wears now: each slot's item, item level, materia and condition, and the average item level.",
-            Schema.Object(), gear ?? Gear),
+            Schema.Object(), Worn),
         Canned("ingame_get_aetherytes", "The aetherytes the player can teleport to, with what each costs.",
             Schema.Object(Schema.Text("nameContains", "Part of an aetheryte or zone name.")),
             "Unlocked aetherytes (teleport address · name @ territory):\n• /teleport/8 Limsa Lominsa Lower Decks (400 gil)\n• /teleport/216 Tuliyollal (400 gil)\n• /teleport/217 Solution Nine (400 gil)"),
         Canned("ingame_get_currency", "Gil, Grand Company seals, tomestones with their weekly cap and reset, MGP and crystals.",
             Schema.Object(Schema.Text("nameContains", "Part of a name, such as seal or Poetics.")),
             "Gil 1842300. Storm Seals 41200/90000. Allagan Tomestone of Poetics 1480/2000. MGP 35210. This week's limited tomestone 120/450."),
-        Canned("ingame_get_inventory", "What is in the player's bags and related storage.",
-            Schema.Object(Schema.Text("nameContains", "Part of an item name.")), "112 of 140 slots used. Matching items: none."),
         Canned("ingame_quest", "The player's journal, their place in the main story (msq), quests by name (search), one quest (get), and what still blocks a quest (gate).",
             Schema.Object(Schema.Choice("action", null, "journal", "msq", "search", "get", "gate").Required(), Schema.Text("q"), Schema.Integer("id")),
             "Main story: Dawntrail complete up to patch 7.1. Journal: 4 quests, none of them main story. Stormblood complete, all of its aether currents found, flying unlocked in every zone there."),
@@ -69,6 +75,9 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
         new Tool("game", "ingame_screenshot", "Takes a picture of the game.", Schema.Object(), (_, _) => Task.FromResult(
             new ToolResult("""{"text":"A picture of the game, 1024×576.","source":"screenshot"}""", files.GetDutyPicture(1), "image/png"))),
     ];
+
+    private string Worn => gear ?? (bags is null ? Gear : string.Join("\n", bags.Now.Stacks.Where(stack => stack.Key.Place == Place.Worn).OrderBy(stack => stack.Key.Index)
+        .Select(stack => $"• {SlotNames.ElementAtOrDefault(stack.Key.Index) ?? "Soul Crystal"}: {stack.Value} (i{stack.Value.Kind.ItemLevel}) · cond {stack.Value.Condition}%")));
 
     private static Tool Canned(string name, string description, JsonObject parameters, string text) => new("game", name, description, parameters,
         (_, _) => Task.FromResult<ToolResult>(new JsonObject { ["text"] = text, ["source"] = name, ["freshness"] = "live · last revalidated just now" }.ToJsonString()));
@@ -123,7 +132,7 @@ public sealed class FakeGame(GameFiles files, uint duty = 0, string world = "Exa
 
     public Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct)
     {
-        var worn = Regex.Matches(gear ?? Gear, @"• (?<slot>[\w ]+): (?<name>.+?) \(i(?<level>\d+)\)(?:.*? · stats the player chose: (?<stats>[^·\r\n]+))?(?:.*? · melds: (?<materia>[^·\r\n]+))?")
+        var worn = Regex.Matches(Worn, @"• (?<slot>[\w ]+): (?<name>.+?) \(i(?<level>\d+)\)(?:.*? · stats the player chose: (?<stats>[^·\r\n]+))?(?:.*? · melds: (?<materia>[^·\r\n]+))?")
             .Select(one => new WornItem(
                 Array.IndexOf(SlotNames, one.Groups["slot"].Value), one.Groups["name"].Value, int.Parse(one.Groups["level"].Value, CultureInfo.InvariantCulture),
                 one.Groups["stats"] is { Success: true } stats ? stats.Value.Trim() : null, one.Groups["materia"] is { Success: true } materia ? materia.Value.Trim() : null));

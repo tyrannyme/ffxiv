@@ -16,6 +16,8 @@ This is an early version. A welcome tour is still to come.
 - "What's the best gear for my job?"
 - "What kills people in this dungeon?"
 - "What's in my bags that I can sell?"
+- "Organize my inventory, and put the raid stuff in the corner."
+- "Store all the weapons I don't need in my saddlebag. I'm only doing one ultimate right now."
 - "Where did that player get their outfit?"
 - "Take a picture of my game without the interface."
 - "Put a flag on the map where I'm standing."
@@ -25,6 +27,8 @@ It looks at your game when that helps, and looks things up instead of guessing.
 ## What it can do
 
 It can look at your game when you ask: your character, what's around you, the game's chat and pictures of the screen. It can also put a flag on your map, and target, emote or switch to one of your gear sets when you ask. It never picks targets in a fight, changes gear in a fight or a duty, or presses buttons in the game's windows.
+
+It can tidy your bags, armoury chest and saddlebag. It only moves things, shows you a plan before weapons or armour leave the armoury chest, and one button puts everything back. It can't throw away, use, sell, desynthesize or repair anything, and it leaves glamours and materia alone.
 
 It won't play the game for you. It tells you where to go, with a button to teleport to the nearest aetheryte if you press it. The walking, fighting, crafting, buying and chatting are yours.
 
