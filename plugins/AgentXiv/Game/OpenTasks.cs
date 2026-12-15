@@ -23,6 +23,12 @@ public sealed record OpenTasks
     /// <param name="Back">When it is back, or null when it isn't away.</param>
     public sealed record Errand(string Name, DateTimeOffset? Back);
 
+    /// <param name="Mission">When the mission ends or ended, until they collect it. Null without one.</param>
+    /// <param name="Training">The same for the training.</param>
+    public sealed record Squad(DateTimeOffset? Mission, DateTimeOffset? Training);
+
+    public sealed record LotteryEntry(string Plot, uint Number, bool HasResults);
+
     public IReadOnlyList<Roulette>? Roulettes { get; init; }
     public int? AlliedQuests { get; init; }
     public int? Leves { get; init; }
@@ -44,6 +50,18 @@ public sealed record OpenTasks
     /// <summary>Airships and submersibles.</summary>
     public IReadOnlyList<Errand>? Voyages { get; init; }
 
+    /// <summary>Outside the workshop, the voyages are as they were when the player last opened Timers.</summary>
+    public bool IsInWorkshop { get; init; }
+
+    /// <summary>Null when they have no squadron.</summary>
+    public Squad? Squadron { get; init; }
+
+    public bool HasCarnivale { get; init; }
+    public (bool Novice, bool Moderate, bool Advanced)? Carnivale { get; init; }
+
+    /// <summary>Null when they didn't enter, or when that isn't known.</summary>
+    public LotteryEntry? Lottery { get; init; }
+
     private IEnumerable<string>? OpenRoulettes => Roulettes?.Where(roulette => !roulette.IsDone).Select(roulette => roulette.Name);
     private int? TomestonesLeft => Tomestones is { } stones ? stones.Cap - stones.Have : null;
 
@@ -55,6 +73,7 @@ public sealed record OpenTasks
             .. Count(OpenRoulettes?.Count(), "duty roulettes"),
             .. Count(AlliedQuests, "Allied Society quests"),
             .. Count(Retainers?.Count(retainer => retainer.Back <= now), "retainers to send out again"),
+            .. Squadron?.Mission <= now ? ["the squadron is back from its mission"] : Array.Empty<string>(),
         ];
         string[] week = [.. Count(TomestonesLeft, "weekly tomestones"), .. Count(CustomDeliveries, "custom deliveries")];
         return (today.Length, week.Length) switch
@@ -89,6 +108,13 @@ public sealed record OpenTasks
             : Journal is not { } journal ? "a journal that has expired"
             : $"{journal.Seals} of 9 seals{(journal.ClaimableSeals > 0 ? $", {journal.ClaimableSeals} more to place now" : "")}, {journal.SecondChances} second chance points, to hand in before {clock.Describe(journal.Deadline, now)}",
             "can't be read right now");
+        if (HasCarnivale)
+        {
+            Add("Masked Carnivale", Carnivale is not var (novice, moderate, advanced) ? null : (novice, moderate, advanced) is (true, true, true) ? "all three weekly targets done"
+                : $"weekly targets left: {string.Join(", ", new[] { novice ? null : "novice", moderate ? null : "moderate", advanced ? null : "advanced" }.OfType<string>())}",
+                "open Timers once and I'll know");
+        }
+
         Add("Elite hunt bills", DescribeBills(weekly: true), "none unlocked, or not loaded");
         Add("Doman Enclave", Enclave is var (donated, allowance) ? $"{donated} of {allowance} gil donated" : null, "not unlocked, or visit the enclave once and I'll know");
         Add("Challenge Log", Challenges is { } entries ? $"{entries.Count} entries open{(withChallenges && entries.Count > 0 ? $": {string.Join(", ", entries)}" : "")}" : null, "open the Challenge Log once and I'll know");
@@ -96,9 +122,17 @@ public sealed record OpenTasks
         text.AppendLine("Any time:");
         Add("Levequests", Leves is { } leves ? $"{leves} of 100 allowances, {(leves >= 100 ? "full" : $"3 more {clock.Describe(FixedTimes.Leves.NextAfter(now), now)}")}" : null, "can't be read right now");
         Add("Retainer ventures", DescribeErrands(Retainers), "use a summoning bell once and I'll know");
-        Add("Company voyages", DescribeErrands(Voyages), "only visible inside the Free Company's workshop");
+        Add("Company voyages", DescribeErrands(Voyages) is { } voyages ? $"{voyages}{(IsInWorkshop || Voyages!.Count == 0 ? "" : ", unless somebody sent them out again since they last opened Timers")}" : null,
+            "open the Estate side of Timers once and I'll know");
+        if (Squadron is { } squad)
+            Add("Adventurer squadron", $"{DescribeWork("mission", squad.Mission)}; {DescribeWork("training", squad.Training)}", "");
+        if (Lottery is { } entry)
+        {
+            Add("Housing lottery", $"entered for {entry.Plot}, with number {entry.Number}. {(entry.HasResults
+                ? "The results are out, so they can look at the placard there" : "No results yet")}, as of when they last opened Timers", "");
+        }
 
-        unknown.Add("weekly raid loot, Mini and Jumbo Cactpot tickets and Fashion Report tries: no reliable reading, so ask them or let them look in the game");
+        unknown.Add("weekly raid loot, Mini and Jumbo Cactpot tickets, Grand Company supply missions and Fashion Report tries: no reliable reading, so ask them or let them look in the game");
         text.AppendLine("Not known, so never guess these:");
         foreach (var line in unknown)
             text.AppendLine($"- {line}");
@@ -111,6 +145,9 @@ public sealed record OpenTasks
             else
                 unknown.Add($"{name}: {otherwise}");
         }
+
+        string DescribeWork(string work, DateTimeOffset? end) =>
+            end is not { } done ? $"no {work} under way" : done <= now ? $"{work} complete, so there are results to collect" : $"{work} until {clock.Describe(done, now)}";
 
         string? DescribeErrands(IReadOnlyList<Errand>? errands) => errands is null ? null : errands.Count == 0 ? "none" : string.Join("; ", errands.Select(errand =>
             $"{errand.Name} {(errand.Back is not { } back ? "isn't away" : back <= now ? "is back" : $"is back {clock.Describe(back, now)}")}"));

@@ -265,6 +265,35 @@ public sealed class TimeToolTests
     }
 
     [Fact]
+    public void Says_what_waits_to_be_collected_and_how_old_that_is()
+    {
+        var now = Utc(12, 15, 12);
+        var tasks = new OpenTasks
+        {
+            Squadron = new(now.AddHours(-1), now.AddHours(1)),
+            HasCarnivale = true,
+            Carnivale = (true, false, false),
+            Voyages = [new("submersible 1", now.AddHours(-1)), new("submersible 2", now.AddHours(3))],
+            Lottery = new("plot 5, ward 2, Moon Harbor", 12, HasResults: true),
+        };
+        Assert.Equal("Left today: the squadron is back from its mission.", tasks.Summarize(now));
+        var answer = tasks.Describe(Clock(0), now, withChallenges: false).WithoutTimeLinks();
+        foreach (var line in new[]
+        {
+            "mission complete, so there are results to collect; training until today 13:00", "weekly targets left: moderate, advanced",
+            "submersible 1 is back; submersible 2 is back today 15:00, in 3 h, unless somebody sent them out again since they last opened Timers",
+            "entered for plot 5, ward 2, Moon Harbor, with number 12. The results are out",
+        })
+            Assert.Contains(line, answer, StringComparison.Ordinal);
+
+        // Without a squadron or an entry, there is nothing to say about them, and nothing to look up.
+        var none = new OpenTasks().Describe(Clock(0), now, withChallenges: false);
+        foreach (var name in new[] { "squadron", "Carnivale", "lottery" })
+            Assert.DoesNotContain(name, none, StringComparison.Ordinal);
+        Assert.Contains("Masked Carnivale: open Timers once", new OpenTasks { HasCarnivale = true }.Describe(Clock(0), now, withChallenges: false), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void The_note_has_Eorzea_and_only_forecasts_when_the_weather_is_the_expected_one()
     {
         var state = new JsonObject

@@ -122,6 +122,10 @@ public sealed class FakeGame(
         // Not the Challenge Log: the player hasn't opened it since they logged in.
         Enclave = (12000, 40000),
         Retainers = [new("Pebble", DateTimeOffset.UtcNow.AddMinutes(-20)), new("Thimble", DateTimeOffset.UtcNow.AddMinutes(25))],
+        Voyages = [new("submersible 1", DateTimeOffset.UtcNow.AddHours(-1)), new("submersible 2", DateTimeOffset.UtcNow.AddHours(7))],
+        Squadron = new(DateTimeOffset.UtcNow.AddHours(-2), null),
+        HasCarnivale = true,
+        Carnivale = (true, false, false),
     });
 
     /// <summary>The character has cleared half of the duties.</summary>

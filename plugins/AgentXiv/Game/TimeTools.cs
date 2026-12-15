@@ -40,7 +40,7 @@ public sealed class TimeTools(GameFiles files, PlayerClock clock, ILiveGame? gam
             "game",
             "ingame_get_open_tasks",
             "What the player has left today and this week: duty roulettes, Allied Society quests, hunt bills, treasure map, tomestones, custom deliveries, Wondrous Tails, Doman Enclave, "
-                + "Challenge Log, levequests, retainers and company voyages. Reads the game as it is now, and says what it can't know.",
+                + "Challenge Log, Masked Carnivale, levequests, retainers, squadron, company voyages and the player's housing lottery entry. Reads the game as it is now, and says what it can't know.",
             Schema.Object(Schema.Flag("challengeLog", "Also name the open entries of the Challenge Log.")),
             async (arguments, ct) => game is null || await game.GetOpenTasksAsync(ct).ConfigureAwait(false) is not { } tasks
                 ? LiveGame.NoCharacter

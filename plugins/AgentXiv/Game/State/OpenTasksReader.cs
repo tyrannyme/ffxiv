@@ -14,7 +14,7 @@ namespace AgentXiv.Game.State;
 /// Reads what the player has left today and this week. It only looks: the game asks the server for some of this when
 /// the player opens a window, and nothing here does that for them. Must be used on the framework thread.
 /// </summary>
-internal sealed unsafe class OpenTasksReader(IPlayerState player, IDataManager data, IPluginLog log)
+internal sealed unsafe class OpenTasksReader(IPlayerState player, IDataManager data, TimersReader timers, IPluginLog log)
 {
     public OpenTasks Read() => new()
     {
@@ -30,8 +30,27 @@ internal sealed unsafe class OpenTasksReader(IPlayerState player, IDataManager d
         Enclave = Try<(int, int)?>(() => DomanEnclaveManager.Instance() is var enclave && enclave->IsLoaded && enclave->State.Allowance > 0 ? (enclave->State.Donated, enclave->State.Allowance) : null),
         Challenges = Try(ReadChallenges),
         Retainers = Try(ReadRetainers),
-        Voyages = Try(ReadVoyages),
+        Voyages = Try(() => (IReadOnlyList<OpenTasks.Errand>?)ReadVoyages() ?? timers.ReadVoyages()),
+        IsInWorkshop = Try(() => HousingManager.Instance()->WorkshopTerritory is not null),
+        Squadron = Try(ReadSquadron),
+        HasCarnivale = Try(() => QuestManager.IsQuestComplete(CarnivaleQuest)),
+        Carnivale = Try(timers.ReadCarnivale),
+        Lottery = Try(timers.ReadLottery),
     };
+
+    // What the Timers window asks before it shows the line. One quest for each Grand Company.
+    private static readonly ushort[] SquadronQuests = [2389, 2390, 2391];
+    private const ushort CarnivaleQuest = 3198;
+
+    private static OpenTasks.Squad? ReadSquadron()
+    {
+        if (!SquadronQuests.Any(quest => QuestManager.IsQuestComplete(quest)))
+            return null;
+        var state = PlayerState.Instance();
+        return new(
+            state->ActiveGcArmyExpedition == 0 ? null : ToTime(state->SquadronMissionCompletionTimestamp),
+            state->ActiveGcArmyTraining == 0 ? null : ToTime(state->SquadronTrainingCompletionTimestamp));
+    }
 
     private static bool HasAlliedSociety(QuestManager* quests)
     {

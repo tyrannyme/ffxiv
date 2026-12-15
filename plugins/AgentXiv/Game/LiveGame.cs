@@ -35,6 +35,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     private readonly IClientState clientState;
     private readonly IPlayerState playerState;
     private readonly RunRecorder? recorder;
+    private readonly TimersReader timers;
     private readonly OpenTasksReader openTasks;
     private readonly TeleportService teleport;
     private readonly LiveBags bags;
@@ -64,13 +65,15 @@ public sealed class LiveGame : ILiveGame, IDisposable
         ITextureProvider textures,
         ITextureReadbackProvider readback,
         IGameConfig config,
+        ISigScanner scanner,
         IPluginLog log)
     {
         this.framework = framework;
         this.clientState = clientState;
         this.playerState = playerState;
         teleport = new TeleportService(aetherytes, condition, data);
-        openTasks = new OpenTasksReader(playerState, data, log);
+        timers = new TimersReader(clientState, data, scanner, log);
+        openTasks = new OpenTasksReader(playerState, data, timers, log);
         State = new GameStateService(
             clientState, playerState, data, objects, condition, targets, party, buddies, duty, fates, inventory, aetherytes, unlocks, chat, gui, addons, log);
         Events = new GameEventLog(
@@ -105,6 +108,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     public void Dispose()
     {
         disposed = true;
+        timers.Dispose();
         recorder?.Dispose();
         Camera.Dispose();
         Watcher.Dispose();
