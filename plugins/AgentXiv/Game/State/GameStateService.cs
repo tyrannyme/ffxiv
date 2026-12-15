@@ -1040,10 +1040,6 @@ public sealed class GameStateService : IDisposable
         return new InventorySnapshot(containers, matched.Count, matched, freshness);
     }
 
-    /// <summary>Main hand categories that leave the off hand free for a shield or a second tool.</summary>
-    private static readonly uint[] OffhandCapableUICategories =
-        [2, 6, 8, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32];
-
     /// <summary>
     /// Currently equipped gear from the always-resident EquippedItems container:
     /// per-slot item, ilvl, HQ, glamour, dyes, materia, condition/spiritbond, avg item level.
@@ -1189,9 +1185,9 @@ public sealed class GameStateService : IDisposable
             if (!itemSheet.TryGetRow(item.Value.BaseItemId, out var row))
                 continue;
 
-            var uiCategory = row.ItemUICategory.IsValid ? row.ItemUICategory.RowId : 0u;
             var ilvl = row.LevelItem.IsValid ? row.LevelItem.RowId : 0u;
-            if (i == 0 && !OffhandCapableUICategories.Contains(uiCategory))
+            // Slot category 1 is a main hand that leaves room for a shield or a second tool. Other weapons count twice.
+            if (i == 0 && row.EquipSlotCategory.RowId != 1)
             {
                 sum += ilvl;
                 i++; // skip the off hand
