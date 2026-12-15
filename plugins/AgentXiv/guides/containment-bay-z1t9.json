@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -51,11 +52,21 @@
             "see": "Infinite Fire or Infinite Ice is assigned, then red and white meteors descend",
             "detail": "Stand in a meteor of your assigned color. An empty meteor or the wrong color gives the party Vulnerability Up; only the assigned player needs to soak it.",
             "cues": ["spread", "sequence"],
+            "castActionIds": [7776],
+            "castBar": {
+              "abilityName": "Broken Seal",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki"]
+            },
+            "glance": {
+              "see": "You have Infinite Fire or Ice, and marks appear.",
+              "do": "Fire into red, ice into white.",
+              "say": "A meteor lands on every mark. If one stays empty or has the wrong colour on it, the whole group takes more damage afterwards."
             }
           },
           {
@@ -72,6 +83,70 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "fandom"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A quarter of the platform starts to break.",
+              "do": "Get off that quarter.",
+              "say": "Whoever is still on it dies. East goes first, then north, then west. The last one drops you all to the next floor, and that’s fine.",
+              "roles": {
+                "tank": {
+                  "do": "Off that quarter. Face him away.",
+                  "say": "East goes first, then north, then west. Whoever is still on a falling quarter dies. He hits everything in front of him."
+                }
+              }
+            }
+          },
+          {
+            "id": "zurvan-soar-spread-then-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Soar",
+            "command": "Red marker: away from everyone. Then stack.",
+            "see": "He casts Soar and jumps away, and lines cross the floor",
+            "detail": "Lines go off from him and then from copies of him at the edge. Two players get a red marker whose circle of 12 yalms follows them and leaves fire behind, so they go apart. Five seconds later Demonic Dive hits one player, and everyone shares it.",
+            "cues": ["lane", "spread", "stack", "sequence"],
+            "castActionIds": [7689, 7714, 7715],
+            "castBar": {
+              "abilityName": "Soar",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "He casts Soar, jumps away and lines cross the floor.",
+              "do": "Red marker? Go away from everyone.",
+              "say": "Stay out of the lines. Two players have big circles that follow them and leave fire. Right after them, stack on the player with the stack marker."
+            }
+          },
+          {
+            "id": "zurvan-wave-cannon-sidestep",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Wave Cannon",
+            "command": "Step out of the line in front of him.",
+            "see": "He turns to a random player and casts Wave Cannon",
+            "detail": "The beam is 10 yalms wide and crosses the whole floor. Nothing on the ground shows it.",
+            "cues": ["lane"],
+            "castActionIds": [7741],
+            "castBar": {
+              "abilityName": "Wave Cannon",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "He turns to a player and casts Wave Cannon.",
+              "do": "Step to the side, out of his line.",
+              "say": "The beam goes straight ahead, 10 yalms wide, across the whole floor. No mark on the floor shows it."
             }
           },
           {
@@ -79,15 +154,52 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Ice puddle attacks",
-            "command": "For Halberd, get behind · for Ciclicle, get close",
-            "see": "Zurvan leaves ice beneath himself, then readies Biting Halberd or Ciclicle",
-            "detail": "Biting Halberd is the broad frontal cone; Ciclicle is the donut. After Southern Cross circles land, move close for Ciclicle, then move to the edge for the following Tail End.",
+            "command": "Halberd: get behind · Ciclicle: close · Tail End: far",
+            "see": "Zurvan leaves ice beneath himself, then readies Biting Halberd, Ciclicle or Tail End",
+            "detail": "Biting Halberd hits everything except the quarter behind him. Ciclicle hits everything except 10 yalms around him; stay out of the ice right under him. Tail End hits 15 yalms around him. One of them follows after the Southern Cross circles, so read the cast bar each time.",
             "cues": ["cleave", "donut"],
+            "castActionIds": [7721, 7723, 7722, 7724, 7725],
+            "castBar": {
+              "abilityName": "Biting Halberd",
+              "alternateAbilityNames": ["Ciclicle", "Tail End", "Southern Cross"],
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "fandom"]
+            },
+            "glance": {
+              "see": "Ice lies under him and he starts a cast.",
+              "do": "Halberd: behind. Ciclicle: close.",
+              "say": "Biting Halberd hits all but the part behind him. Ciclicle is safe only close to him, next to the ice. For Tail End run to the edge.",
+              "cases": [
+                {
+                  "casts": [7721],
+                  "see": "He casts Biting Halberd.",
+                  "do": "Get behind him.",
+                  "say": "He hits everything in front and to both sides. Only the part right behind him is safe."
+                },
+                {
+                  "casts": [7723],
+                  "see": "He casts Ciclicle.",
+                  "do": "Get close to him, next to the ice.",
+                  "say": "Everything farther than 10 yalms from him gets hit. The ice right under him hurts and slows you."
+                },
+                {
+                  "casts": [7722],
+                  "see": "He casts Tail End.",
+                  "do": "Run to the edge.",
+                  "say": "He hits 15 yalms around him."
+                },
+                {
+                  "casts": [7724, 7725],
+                  "see": "He casts Southern Cross.",
+                  "do": "Stand together, then leave the circles.",
+                  "say": "The circles land where you stand and leave ice. If they all lie in one place, you have more room for the attack right after."
+                }
+              ]
             }
           },
           {
@@ -99,6 +211,11 @@
             "see": "The add waves include the caster Execrated Wit and Execrated Wills",
             "detail": "Burn the Wit before its meteor resolves. Tanks pick up the Wills while the party finishes the priority add, then clear the remaining wave.",
             "cues": ["adds"],
+            "castActionIds": [7731],
+            "castBar": {
+              "abilityName": "Meracydian Meteor",
+              "sourceIds": ["bossmod"]
+            },
             "roleNotes": {
               "tank": "Pick up Execrated Wills so the party can burn the Wit."
             },
@@ -107,6 +224,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki"]
+            },
+            "glance": {
+              "see": "A caster and two Wills appear in the add waves.",
+              "do": "Kill the caster, Execrated Wit, first.",
+              "say": "Its meteor takes 20 seconds to cast and hits everyone hard. Then kill the rest.",
+              "roles": {
+                "tank": {
+                  "do": "Pick up the two Wills.",
+                  "say": "The others kill the caster. Its meteor takes 20 seconds to cast and hits everyone hard."
+                }
+              }
             }
           }
         ]
@@ -133,9 +261,10 @@
       {
         "id": "cgwiki",
         "title": "Containment Bay Z1T9",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Containment_Bay_Z1T9",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Containment_Bay_Z1T9?oldid=1435701",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1435701"
       },
       {
         "id": "fandom",
@@ -143,6 +272,29 @@
         "url": "https://finalfantasy.fandom.com/wiki/Containment_Bay_Z1T9",
         "kind": "wiki",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Containment Bay Z1T9",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Trial/T07Zurvan/T07Zurvan.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "gameranbu",
+        "title": "gameranbu.jp: Containment Bay Z1T9",
+        "url": "https://gameranbu.jp/ff14/7e995f7adad8da274ab5",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Containment Bay Z1T9",
+        "url": "https://ffxiv.gamerescape.com/wiki/Containment_Bay_Z1T9",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

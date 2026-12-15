@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -47,10 +48,11 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Quasar",
-            "command": "Move to the lighter side before the platform tilts",
-            "see": "Quasar casts as orange and blue meteors tether to both scales",
-            "detail": "Orange weighs 1 and blue weighs 3. The platform slides toward the heavier scale, so use the opposite side and leave room before the edge.",
+            "command": "Go to the side with fewer tethers, right to its edge.",
+            "see": "Quasar is cast and tethers run from Sophia to the scales in the east and west",
+            "detail": "Every tether drops one meteor on that side’s scale, and the platform tilts towards the side with more. You slide 19 yalms with a difference of one, 25 with more, and the rails are gone: start near the edge of the side with fewer. A Quasar without tethers puts big markers under players instead. They hurt less the farther away you are.",
             "cues": ["knockback", "sequence"],
+            "castActionIds": [6510, 6511, 6792],
             "castBar": {
               "abilityName": "Quasar",
               "sourceIds": ["gameranbu", "bossmod-unreal", "action-data"]
@@ -60,6 +62,26 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["final-fantasy-insider", "gameranbu", "bossmod-unreal"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "She casts Quasar.",
+              "do": "Tethers? Go where there are fewer.",
+              "say": "The platform tips to the side with more of them, and you slide 19 to 25 yalms. Start at the far edge, or you fall. Markers under players? Run away from those.",
+              "cases": [
+                {
+                  "casts": [6511],
+                  "see": "Meteors drop on the scales, east and west.",
+                  "do": "To the side with fewer meteors.",
+                  "say": "The platform tips to the side with more, and you slide 19 to 25 yalms. Start right at the edge of the lighter side, or you slide off."
+                },
+                {
+                  "casts": [6792],
+                  "see": "Big markers appear under some players.",
+                  "do": "Run far away from the markers.",
+                  "say": "They hurt a lot up close and less the farther away you are."
+                }
+              ]
             }
           },
           {
@@ -76,6 +98,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["gameranbu", "bossmod-unreal"]
+            },
+            "glance": {
+              "see": "Four players get a black or a white ring.",
+              "do": "Pair up, one black with one white.",
+              "say": "Stand close to one player of the other colour and away from the other pair. Alone or with your own colour you get a lot of damage and a debuff."
             }
           },
           {
@@ -85,13 +112,49 @@
             "mechanicName": "Light Dew",
             "command": "Find the daughter and move out of her beam lane",
             "see": "Sophia's lower face disappears, then appears at an arena edge",
-            "detail": "The daughter's straight beam covers a broad lane and can overlap the later scale movement. Keep the camera wide enough to find her.",
+            "detail": "The daughter's straight beam covers a broad lane of 18 yalms and can overlap the later scale movement. Nothing on the floor shows it, and the cast takes only a second. Keep the camera wide enough to find her.",
             "cues": ["lane"],
+            "castActionIds": [6530],
+            "castBar": {
+              "abilityName": "Light Dew",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["final-fantasy-insider", "gameranbu", "bossmod-unreal"]
+            },
+            "glance": {
+              "see": "Sophia’s lower face disappears.",
+              "do": "Find the face and leave its line.",
+              "say": "It fires straight across the platform about five seconds later, 18 yalms wide. No mark on the floor shows it, so turn your camera."
+            }
+          },
+          {
+            "id": "sophia-onrush-half-the-platform",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Onrush",
+            "command": "Go to the half she is not facing.",
+            "see": "Sophia disappears and comes back at the east or west edge",
+            "detail": "About three seconds after she appears she dashes straight across, 16 yalms wide, which is half of the platform. The cast takes only a second and nothing on the floor shows it.",
+            "cues": ["lane"],
+            "castActionIds": [6533],
+            "castBar": {
+              "abilityName": "Onrush",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "She vanishes and comes back at the east or west edge.",
+              "do": "Get out of her line, to the other half.",
+              "say": "She dashes across half of the platform about three seconds later. No mark on the floor shows it."
             }
           },
           {
@@ -101,13 +164,56 @@
             "mechanicName": "Demiurges",
             "command": "Kill the healer, then lancer, then paladin",
             "see": "Cloudy Heavens makes Sophia untargetable and the three Demiurges appear",
-            "detail": "The healer's healing and confusion are the immediate priority; keep the lancer's ice puddle to an edge before finishing the paladin.",
+            "detail": "The healer's healing and confusion are the immediate priority; keep the lancer's ice puddle to an edge before finishing the paladin. Everyone gets Eternal Doom: it goes away only when all three are dead, and the party is lost if it runs out first. Whoever dies with it attacks their own group.",
             "cues": ["adds"],
+            "castActionIds": [6528],
+            "castBar": {
+              "abilityName": "Cloudy Heavens",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["final-fantasy-insider", "bossmod-unreal"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three Demiurges appear and everyone gets Eternal Doom.",
+              "do": "Healer first, then lancer, then paladin.",
+              "say": "All three have to die before Eternal Doom runs out, or the party is lost. Whoever dies with it attacks the rest of you.",
+              "roles": {
+                "tank": {
+                  "do": "Pick them up. Lancer to the edge.",
+                  "say": "The lancer leaves an ice puddle where it stands, and it stays for the next phase. The group kills the healer first, then the lancer, then the paladin."
+                }
+              }
+            }
+          },
+          {
+            "id": "sophia-divine-spark-look-away",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Divine Spark",
+            "command": "Turn away from the healer Demiurge.",
+            "see": "The Second Demiurge casts Divine Spark",
+            "detail": "Whoever looks at it when the cast ends is confused and loses control. The same Demiurge comes back when Sophia has about 15% health left.",
+            "cues": ["sequence"],
+            "castActionIds": [6521],
+            "castBar": {
+              "abilityName": "Divine Spark",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "The healer Demiurge casts Divine Spark.",
+              "do": "Look away from it.",
+              "say": "If you face it when the cast ends, you are confused and lose control. It comes back near the end of the fight."
             }
           }
         ]
@@ -135,7 +241,7 @@
         "title": "Sophia (Normal) strategy and timeline",
         "url": "https://gameranbu.jp/ff14/e0cfb9fa73ca0c785966",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "final-fantasy-insider",
@@ -152,6 +258,30 @@
         "kind": "code",
         "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Containment Bay P1T6",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Trial/T06Sophia/T06Sophia.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "Containment Bay P1T6",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Containment_Bay_P1T6?oldid=1435695",
+        "kind": "wiki",
+        "revision": "oldid 1435695",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Containment Bay P1T6",
+        "url": "https://ffxiv.gamerescape.com/wiki/Containment_Bay_P1T6",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

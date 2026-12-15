@@ -46,19 +46,46 @@
             "id": "judgement-tank-limit-break",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "Judgement",
-            "command": "Use Tank Limit Break 3 before Judgement resolves.",
-            "see": "The final add wave is dying and Judgement begins",
-            "detail": "The add phase ends in an unavoidable party-wide judgement. Tank LB3 is mandatory; without it, the party wipes. In the last wave, kill one or two General's Wings first to reduce their repeated Almost Holy damage.",
+            "mechanicName": "Divine Judgment",
+            "command": "Tank: use the limit break late in the countdown.",
+            "see": "The adds are gone and Alexander counts down from 10 seconds",
+            "detail": "The add phase ends in an unavoidable party-wide judgment. The tank limit break is mandatory; without it, the party wipes. Press it with about 5 to 3 seconds left: later is too late, and much earlier it can run out before the hit. In the last wave, kill one or two General's Wings first to reduce their repeated Almost Holy damage.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [6893],
             "roleNotes": {
-              "tank": "Reserve LB3 for Judgement; do not spend the party limit break earlier."
+              "tank": "Keep the limit break for this hit; do not let the party spend it earlier."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He counts down from 10 seconds.",
+              "do": "Tank: limit break at 5 to 3 seconds.",
+              "say": "Without the tank limit break this kills everyone. Too early and it runs out before the hit. Nobody else may spend it before this.",
+              "roles": {
+                "tank": {
+                  "do": "Limit break with 5 to 3 seconds left.",
+                  "say": "Without your limit break everyone dies. Too early and it runs out before the hit, too late and it does nothing."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [6893],
+                  "see": "General's Wings cast Almost Holy.",
+                  "do": "Kill the wings one at a time.",
+                  "say": "Every wing hits the whole group, again and again. One or two fewer make it bearable. Save the limit break for the tank, the big hit comes next.",
+                  "roles": {
+                    "tank": {
+                      "do": "Kill a wing. Keep the limit break.",
+                      "say": "After the wings comes a countdown to a hit that only your limit break stops. Use it with 5 to 3 seconds left."
+                    }
+                  }
+                }
+              ]
             }
           },
           {
@@ -70,11 +97,22 @@
             "see": "A stack marker and two green personal markers appear before time stops",
             "detail": "Time freezes you before the assignments resolve. Be stacked for Plaint of Solidarity, but keep the two Plaint of Severity targets away from that stack; overlap kills players. When time resumes, immediately clear Alexander's newly aimed Sacrament.",
             "cues": ["stack", "spread"],
+            "castActionIds": [6896],
+            "castBar": {
+              "abilityName": "Temporal Stasis",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A stack marker, and green markers on two players.",
+              "do": "Stack. Green marker? Stay away.",
+              "say": "Time stops and you can’t move. A green one in the stack kills people. When time runs again, get out of the wide cross he aims."
             }
           },
           {
@@ -86,11 +124,73 @@
             "see": "Four adds leave Alexander for four outer portals",
             "detail": "One player follows each add into its portal. After your add dies, help a neighbor; any surviving add when the check ends wipes the raid.",
             "cues": ["adds"],
+            "castActionIds": [6659],
+            "castBar": {
+              "abilityName": "Timegate",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "Four adds run from him to four portals.",
+              "do": "Follow one add in and kill it fast.",
+              "say": "One player for each portal. When your add is dead, go and help next door."
+            }
+          },
+          {
+            "id": "incinerating-heat-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Incinerating Heat",
+            "command": "Stack on the marked player.",
+            "see": "One player gets a stack marker while he casts",
+            "detail": "The damage is shared by everyone in a 5-yalm circle around the marked player. It comes after Timegate.",
+            "cues": ["stack"],
+            "castActionIds": [6899],
+            "castBar": {
+              "abilityName": "Incinerating Heat",
+              "sourceIds": ["cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stack on the marked player.",
+              "say": "The hit is shared by everyone who stands together. Alone it hurts that one player a lot."
+            }
+          },
+          {
+            "id": "communion-puddles-to-the-edge",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Communion",
+            "command": "Red laser on you: drop your puddles at the edge.",
+            "see": "A huge Alexander appears in the north and red lasers tie to some players",
+            "detail": "Each tied player drops four white puddles one after the other, and they hurt whoever stands in them. Lay them along the edge, so that the middle stays free. It can come right before or after Temporal Stasis.",
+            "cues": ["sequence"],
+            "castActionIds": [6666],
+            "castBar": {
+              "abilityName": "Summon Alexander",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A huge Alexander appears and aims red lasers.",
+              "do": "Laser on you? Run along the edge.",
+              "say": "You drop four puddles in a row where you walk, and they hurt whoever steps in. At the edge they are in nobody’s way."
             }
           },
           {
@@ -98,15 +198,25 @@
             "type": "mechanic",
             "placement": "reference",
             "mechanicName": "Sacrament",
-            "command": "Step to a diagonal just outside his hitbox.",
+            "command": "Step to a diagonal, a few steps outside his hitbox.",
             "see": "Wide cross-shaped lines fire from Alexander's front, back, and sides",
-            "detail": "The cross leaves the four diagonals near Alexander safe. A hit applies Damage Down and Vulnerability Up, which makes later overlap damage much more dangerous.",
+            "detail": "The cross leaves the four diagonals near Alexander safe, but the beams are wider than he is, so right against him you still get hit. A hit applies Damage Down and Vulnerability Up, which makes later overlap damage much more dangerous.",
             "cues": ["lane"],
+            "castActionIds": [6885],
+            "castBar": {
+              "abilityName": "Sacrament",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "He casts Sacrament.",
+              "do": "Stand diagonally, a few steps from him.",
+              "say": "Wide beams shoot out of his front, back and both sides. Right against him you still get hit. If black circles lie there too, they go off first."
             }
           }
         ]
@@ -116,10 +226,10 @@
       {
         "id": "cgwiki",
         "title": "Alexander - The Soul of the Creator",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Soul_of_the_Creator",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Soul_of_the_Creator?oldid=1338767",
         "kind": "wiki",
         "revision": "oldid 1338767",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -136,6 +246,38 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod Reborn: Alexander - The Soul of the Creator",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid/A12NAlexanderPrime/A12NAlexanderPrime.cs",
+        "kind": "code",
+        "author": "BossMod Reborn contributors",
+        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Alexander - The Soul of the Creator",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/03-hw/raid/a12n.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Alexander - The Soul of the Creator",
+        "url": "https://ffxiv.gamerescape.com/wiki/Alexander_-_The_Soul_of_the_Creator",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "blue-academy-pages",
+        "title": "blue-academy.pages.dev: Alexander - The Soul of the Creator",
+        "url": "https://blue-academy.pages.dev/savage-guides/alexander/a12s",
+        "kind": "article",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

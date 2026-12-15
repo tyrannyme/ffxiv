@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -48,13 +49,50 @@
             "mechanicName": "Cetacean Rage",
             "command": "Use the Field Generator as Bismarck dives.",
             "see": "Bismarck dips beneath the island before ramming it",
-            "detail": "A player must activate the central Magitek Field Generator just before the ram. Missing it, or using it too early, removes much more Island Integrity; the party wipes when the island fails.",
+            "detail": "A player must activate the central Magitek Field Generator just before the ram. Missing it, or using it too early, removes much more Island Integrity; the party wipes when the island fails. Breach Blast destroys the generator, so after that nothing softens the ram and only speed helps.",
             "cues": ["raidwide"],
+            "castActionIds": [4918],
+            "castBar": {
+              "abilityName": "Cetacean Rage",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "gamer-escape", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He dives below the island and casts Cetacean Rage.",
+              "do": "Use the generator in the middle.",
+              "say": "He rams the island. Without the shield it loses far more health, and you all lose when it breaks. Later the generator is gone, then just heal and hurry."
+            }
+          },
+          {
+            "id": "howling-wing-off-the-island",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Howling Wing",
+            "command": "Get out of the line.",
+            "see": "A Lan'maii Vundu aims a line across the island",
+            "detail": "The line is 30 yalms long and 6 wide, and it throws back whoever it hits. The island has no wall, so you can fall off.",
+            "cues": ["lane", "knockback"],
+            "castActionIds": [4928],
+            "castBar": {
+              "abilityName": "Howling Wing",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "consolegameswiki"]
+            },
+            "glance": {
+              "see": "One of the adds aims a line across the island.",
+              "do": "Get out of the line.",
+              "say": "It throws you back, and the island has no wall. You can fall off."
             }
           },
           {
@@ -71,6 +109,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "gamer-escape", "thonky"]
+            },
+            "glance": {
+              "see": "A message says the Dragonkillers are ready.",
+              "do": "Fire both, then jump on his back.",
+              "say": "One harpoon north, one south. If both aren’t fired soon, they switch off again. You can only hurt his shell while you stand on him."
             }
           },
           {
@@ -91,6 +134,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "gamer-escape", "thonky"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A blue and a green Sanuwa appear.",
+              "do": "Kill both before Bismarck comes back.",
+              "say": "If one still lives when Breach Blast hits, it usually wipes the party. Close together they get a shield. Stay out of the tornadoes.",
+              "roles": {
+                "tank": {
+                  "do": "Take one each and keep them far apart.",
+                  "say": "Close together they take much less damage. Turn them away from the group, they hit everything in front of them."
+                }
+              }
             }
           },
           {
@@ -107,6 +162,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["consolegameswiki", "thonky"]
+            },
+            "glance": {
+              "see": "Bubbles appear and the weather changes.",
+              "do": "Kill them in rain, not in thunder.",
+              "say": "In thunder the bubbles take the big lightning for you. Kill one, and a player gets it. Don’t stand together in thunder."
             }
           }
         ]
@@ -124,17 +184,17 @@
       {
         "id": "consolegameswiki",
         "title": "The Limitless Blue (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Limitless_Blue_(Hard)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Limitless_Blue_%28Hard%29?oldid=1599606",
         "kind": "wiki",
-        "revision": "oldid 1439347",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599606",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
         "title": "The Limitless Blue (Hard)",
         "url": "https://ffxiv.gamerescape.com/wiki/The_Limitless_Blue_(Hard)",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -142,7 +202,16 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-limitless-blue-hard",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Limitless Blue (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Trial/T02Bismarck.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }

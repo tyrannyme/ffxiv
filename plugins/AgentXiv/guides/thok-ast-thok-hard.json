@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-15",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -42,6 +43,52 @@
         },
         "cards": [
           {
+            "id": "ravana-prelude-out-lines-middle",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Prelude to Slaughter",
+            "command": "Far away first, then between the lines, then the middle.",
+            "see": "A very long cast with nothing on the floor",
+            "detail": "When the 15 seconds end, he hits 15 yalms around him. Then lines of fire cross the floor, and after them everything except a small circle in the middle. Go there as soon as the lines are gone.",
+            "cues": ["donut", "sequence"],
+            "castActionIds": [3719, 3720, 3722, 5059, 5066],
+            "castBar": {
+              "abilityName": "Prelude to Slaughter",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "He starts the long cast of Prelude to Slaughter.",
+              "do": "Get far away from him.",
+              "say": "At the end he hits 15 yalms around him. Then dodge the fire lines and go to the middle of the platform, because everything outside it gets hit.",
+              "cases": [
+                {
+                  "casts": [3719],
+                  "see": "He starts the long cast of Prelude to Slaughter.",
+                  "do": "Get at least 15 yalms away from him.",
+                  "say": "Nothing on the floor shows it. It hits at the very end of the cast. Lines of fire come next."
+                },
+                {
+                  "casts": [3720],
+                  "see": "He is gone and fire lines cross the floor.",
+                  "do": "Stand between the lines.",
+                  "say": "Pick a gap close to the middle. When the lines have gone off, everything except the middle gets hit."
+                },
+                {
+                  "casts": [3722, 5059, 5066],
+                  "see": "The floor lights up all around the middle.",
+                  "do": "Go to the middle of the platform.",
+                  "say": "Only a small circle of 6 yalms in the middle is safe."
+                }
+              ]
+            }
+          },
+          {
             "id": "ravana-gana-kill-before-falling-laughter",
             "type": "lead",
             "placement": "lead",
@@ -50,6 +97,7 @@
             "see": "Moon Ganas and Spirit Ganas spawn around Ravana",
             "detail": "A Gana that finishes Falling Laughter leaves a sword. Each sword adds another Laughing Moon hit before Chandrahas, and several swords can wipe the party.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [3730],
             "castBar": {
               "abilityName": "Falling Laughter",
               "sourceIds": ["cgwiki", "thonky", "eorzean-tavern"]
@@ -59,6 +107,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Moon Ganas and Spirit Ganas land on the platform.",
+              "do": "Kill Moon Ganas first, then Spirits.",
+              "say": "Every Gana that finishes Falling Laughter leaves a sword. Each sword is one more hit on everyone in his big attack, and about three can wipe you."
             }
           },
           {
@@ -66,10 +120,11 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Slaughter",
-            "command": "Take purple circles to separate corners after the cross.",
-            "see": "Slaughter's cross-shaped fire appears and two players gain large purple circles",
-            "detail": "Wait for the cross to resolve, then use its brief gap to separate the circles. Keep everyone else out of both circles and off the lingering fire.",
+            "command": "Get behind him, then into a free quarter. Purple: alone.",
+            "see": "Slaughter with a very long cast, then a cross of fire and large purple circles on two players",
+            "detail": "At the end of the long cast he hits everything except the quarter right behind him, and throws you back. Then a cross of fire splits the floor into four parts and burns for a while. The two players with a purple circle of 12 yalms each take a part of their own, and everyone else stands in one without a circle.",
             "cues": ["spread", "sequence"],
+            "castActionIds": [3723, 3724, 3725, 5052],
             "castBar": {
               "abilityName": "Slaughter",
               "sourceIds": ["cgwiki", "ffxiv-pocket-guide", "thonky"]
@@ -79,6 +134,71 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxiv-pocket-guide", "thonky"]
+            },
+            "glance": {
+              "see": "He starts the long cast of Slaughter.",
+              "do": "Get right behind him.",
+              "say": "He hits everything except the part behind him. After that comes a cross of fire, and two players get big purple circles.",
+              "cases": [
+                {
+                  "casts": [3723],
+                  "see": "He starts the long cast of Slaughter.",
+                  "do": "Get right behind him.",
+                  "say": "At the end he hits everything in front and to the sides, and throws you back. Behind him is the only safe part."
+                },
+                {
+                  "casts": [3724, 3725, 5052],
+                  "see": "A cross of fire splits the floor in four.",
+                  "do": "Into a free quarter, off the cross.",
+                  "say": "Two players have big purple circles that go off next. Each of them takes a quarter alone, the rest of you share one without a circle. The cross keeps burning."
+                }
+              ]
+            }
+          },
+          {
+            "id": "ravana-swift-slaughter-swords",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Swift Slaughter",
+            "command": "Swords over you: to the edge, alone. Then in, then out.",
+            "see": "Four players get one to four swords over their heads",
+            "detail": "He charges from the middle to the marked players in the order of their swords and hits everyone in between. Then everything except the middle gets hit, and right after that 15 yalms around the middle. Stay away from the gaps in the wall meanwhile.",
+            "cues": ["lane", "spread", "donut", "sequence"],
+            "castActionIds": [3741, 4769, 4770],
+            "castBar": {
+              "abilityName": "Swift Slaughter",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Four players get one to four swords over them.",
+              "do": "Swords? Go to the edge, alone.",
+              "say": "He charges from the middle to each of them in order. Keep out of those lines. Then go to the middle, and then out to the edge.",
+              "cases": [
+                {
+                  "casts": [3741],
+                  "see": "Four players get one to four swords over them.",
+                  "do": "Swords? Go to the edge, alone.",
+                  "say": "He charges from the middle to each of them, one sword first. Nobody else stands in those lines. After the fourth, everyone goes to the middle."
+                },
+                {
+                  "casts": [4769],
+                  "see": "The outer part of the platform lights up.",
+                  "do": "Go to the middle.",
+                  "say": "Only the middle is safe. Right after this the middle gets hit, so be ready to run out."
+                },
+                {
+                  "casts": [4770],
+                  "see": "A big circle fills the middle.",
+                  "do": "Run to the edge, in front of a wall.",
+                  "say": "It reaches 15 of the 20 yalms. Don’t stand at a gap in the wall, you can fall off there."
+                }
+              ]
             }
           },
           {
@@ -90,6 +210,7 @@
             "see": "Ravana casts Pillars of Heaven after gaps open in the outer wall",
             "detail": "The raidwide knockback can throw you from the platform through a broken section. A remaining fence stops the push; being farther from Ravana also reduces the hit.",
             "cues": ["knockback", "raidwide"],
+            "castActionIds": [3738],
             "castBar": {
               "abilityName": "Pillars of Heaven",
               "sourceIds": ["ffxiv-pocket-guide", "thonky", "eorzean-tavern"]
@@ -99,6 +220,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["ffxiv-pocket-guide", "thonky", "eorzean-tavern"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "He casts Pillars of Heaven.",
+              "do": "Back to a piece of wall that stands.",
+              "say": "It throws you 20 yalms, so you always reach the edge. Where the wall is gone, you fall. Stand close to the wall, it hurts less the farther you are from him."
             }
           },
           {
@@ -106,10 +233,10 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Surpanakha",
-            "command": "Marked player, bait the repeated lines away from the party.",
+            "command": "Marked: face him alone. Everyone else: behind him.",
             "see": "A red target marker appears over a player",
-            "detail": "Ravana repeatedly sends linear attacks at the marked player, often the off-tank. Keep the line clear of the party and mitigate the repeated damage.",
-            "cues": ["lane", "tankbuster"],
+            "detail": "Ravana repeatedly hits a very wide cone, 40 yalms long, towards the marked player, often the off-tank: first three times, later about ten. Keep the party on his other side and mitigate the repeated damage.",
+            "cues": ["cleave", "tankbuster"],
             "roleNotes": {
               "tank": "The off-tank is commonly marked; move away before the repeated hits begin and use mitigation."
             },
@@ -118,6 +245,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "eorzean-tavern"]
+            },
+            "glance": {
+              "see": "A red marker appears over one player.",
+              "do": "Not marked? Get behind him.",
+              "say": "He hits a very wide cone towards the marked player, three times and later about ten. It’s usually the off-tank.",
+              "roles": {
+                "tank": {
+                  "do": "Marked? Take him away from the group.",
+                  "say": "He hits a very wide cone towards you, three times and later about ten. Keep everyone else behind him and use your defences."
+                }
+              }
             }
           }
         ]
@@ -135,23 +273,24 @@
       {
         "id": "cgwiki",
         "title": "Thok ast Thok (Hard)",
-        "url": "https://consolegameswiki.com/wiki/Thok_ast_Thok_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Thok_ast_Thok_%28Hard%29?oldid=1599604",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "oldid 1599604"
       },
       {
         "id": "ffxiv-pocket-guide",
         "title": "Thok ast Thok (Hard)",
         "url": "https://ffxiv.guide/hw/ravana",
         "kind": "community",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "thonky",
         "title": "Thok ast Thok (Hard) - Trial Guide",
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/thok-ast-thok-hard",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -159,6 +298,22 @@
         "url": "https://eorzeantavern.com/thok-ast-thok-hard/",
         "kind": "article",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Thok ast Thok (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Trial/T01Ravana.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-gamerescape",
+        "title": "ffxiv.gamerescape.com: Thok ast Thok (Hard)",
+        "url": "https://ffxiv.gamerescape.com/wiki/Thok_ast_Thok_(Hard)",
+        "kind": "wiki",
+        "retrievedAt": "2026-12-15T00:00:00.000Z"
       }
     ]
   }
