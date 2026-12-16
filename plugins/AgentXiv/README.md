@@ -17,6 +17,7 @@ This is an early version. A welcome tour is still to come.
 - "What can I craft to make some gil?"
 - "What did I do last night?"
 - "How do I unlock Rabanastre?"
+- "Would any of these parties take me?"
 - "What kills people in this dungeon?"
 - "What's in my bags that I can sell?"
 - "Organize my inventory, and put the raid stuff in the corner."

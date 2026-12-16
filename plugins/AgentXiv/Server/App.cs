@@ -14,6 +14,7 @@ using AgentXiv.Chats;
 using AgentXiv.Game;
 using AgentXiv.Game.Diary;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Parties;
 using AgentXiv.Game.Unlocks;
 
 namespace AgentXiv.Server;
@@ -78,6 +79,7 @@ public sealed class App : IDisposable
     private readonly CraftTools crafts;
     private readonly DiaryBook diary;
     private readonly UnlockTools unlocks;
+    private readonly PartyCards parties;
     private readonly PlayerClock clock = new();
     private readonly AgentName name;
     private readonly Moment moment;
@@ -96,6 +98,7 @@ public sealed class App : IDisposable
         crafts = new CraftTools(options.Files, http, cards, options.Game);
         diary = new DiaryBook(options.Files, new DiaryStore(options.DataFolder), clock);
         unlocks = new UnlockTools(options.Files, options.Game);
+        parties = new PartyCards(options.Files, options.Game);
         name = new AgentName(options.DataFolder);
         signIn = new SignIn(http, store, options.OpenAi);
         agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, crafts, diary, unlocks, clock, options.Game, name));
@@ -250,6 +253,12 @@ public sealed class App : IDisposable
             && kind is "duty" or "job" or "quest" && uint.TryParse(what, NumberStyles.None, CultureInfo.InvariantCulture, out var opened))
         {
             await response.JsonAsync(200, await unlocks.DescribeAsync(Enum.Parse<UnlockKind>(kind, ignoreCase: true), opened, ct).ConfigureAwait(false)).ConfigureAwait(false);
+            return;
+        }
+
+        if (request.Method == "GET" && request.Path.Split('/') is ["", "api", "parties", var full] && uint.TryParse(full, NumberStyles.None, CultureInfo.InvariantCulture, out var run))
+        {
+            await response.JsonAsync(200, await parties.DescribeAsync(run, ct).ConfigureAwait(false)).ConfigureAwait(false);
             return;
         }
 

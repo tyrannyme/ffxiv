@@ -6,6 +6,7 @@ import { CraftCard } from "@/app/craft-card";
 import { DiaryCard } from "@/app/diary-card";
 import { ItemCard } from "@/app/item-card";
 import { ItemName } from "@/app/item-name";
+import { PartiesCard } from "@/app/parties-card";
 import { PlaceLink } from "@/app/place-link";
 import { readTeleport, TeleportButton } from "@/app/teleport-button";
 import { TimeLeft } from "@/app/time-left";
@@ -13,6 +14,7 @@ import { UnlockCard } from "@/app/unlock-card";
 import { useItems, useZones } from "@/app/use-game-names";
 import { readDiary } from "@/lib/diary";
 import { linkItems, readCraft, readItem } from "@/lib/items";
+import { readParties } from "@/lib/parties";
 import { linkPlaces, readFlag, repairFlagLinks } from "@/lib/places";
 import { readTime } from "@/lib/time-left";
 import { readUnlock } from "@/lib/unlock";
@@ -46,6 +48,15 @@ function MessageLink({ children, href }: ComponentProps<"a">) {
       <UnlockCard key={href} id={unlock.id} kind={unlock.kind}>
         {children}
       </UnlockCard>
+    );
+  const parties = readParties(href);
+  if (parties)
+    return parties.isInline ? (
+      children
+    ) : (
+      <PartiesCard key={href} id={parties.id}>
+        {children}
+      </PartiesCard>
     );
   const day = readDiary(href);
   if (day) return day.isInline ? children : <DiaryCard id={day.id}>{children}</DiaryCard>;

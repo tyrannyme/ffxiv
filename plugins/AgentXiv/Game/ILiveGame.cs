@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Parties;
 using AgentXiv.Game.Unlocks;
 
 namespace AgentXiv.Game;
@@ -37,6 +38,10 @@ public interface ILiveGame
 
     /// <summary>How far the player is with these quests and duties, by ContentFinderCondition number. Null when no character is in the world.</summary>
     Task<Journey?> GetJourneyAsync(IReadOnlyList<uint> quests, IReadOnlyList<uint> duties, CancellationToken ct);
+
+    /// <summary>The parties for a duty that the player saw in Party Finder. Null when no character is in the world.</summary>
+    /// <param name="duty">Its ContentFinderCondition number.</param>
+    Task<PartySearch?> GetPartiesAsync(uint duty, CancellationToken ct);
 
     /// <summary>Puts the flag on the map where the player pressed for it, and shows the map. Answers with a problem, or null when it's there.</summary>
     Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct);

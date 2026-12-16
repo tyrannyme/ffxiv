@@ -11,10 +11,12 @@ using AgentXiv.Game.Actions;
 using AgentXiv.Game.Diary;
 using AgentXiv.Game.Events;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Parties;
 using AgentXiv.Game.State;
 using AgentXiv.Game.Unlocks;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
+using Lumina.Excel.Sheets;
 
 namespace AgentXiv.Game;
 
@@ -36,6 +38,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     private readonly IFramework framework;
     private readonly IClientState clientState;
     private readonly IPlayerState playerState;
+    private readonly IDataManager data;
     private readonly RunRecorder? recorder;
     private readonly DiaryKeeper diary;
     private readonly TimersReader timers;
@@ -77,6 +80,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
         this.framework = framework;
         this.clientState = clientState;
         this.playerState = playerState;
+        this.data = data;
         teleport = new TeleportService(aetherytes, condition, data);
         timers = new TimersReader(clientState, data, scanner, log);
         openTasks = new OpenTasksReader(playerState, data, timers, log);
@@ -259,6 +263,14 @@ public sealed class LiveGame : ILiveGame, IDisposable
 
     public Task<Journey?> GetJourneyAsync(IReadOnlyList<uint> quests, IReadOnlyList<uint> duties, CancellationToken ct) =>
         RunAsync(() => playerState.IsLoaded ? journey.Read(quests, State.GetDutyUnlocks(duties), State.GetPlayer(), State.GetEquipment().AverageItemLevel) : null, ct);
+
+    public Task<PartySearch?> GetPartiesAsync(uint duty, CancellationToken ct) => RunAsync(
+        () => playerState.IsLoaded ? new PartySearch([.. PartyFinder.Read(DateTimeOffset.UtcNow).Where(party => party.DutyId == duty)], ReadSeeker()) : null, ct);
+
+    /// <summary>On the framework thread.</summary>
+    internal PartySeeker ReadSeeker() => new(
+        data.GetExcelSheet<ClassJob>().GetRowOrDefault(State.GetPlayer().ClassJob.Id)?.Abbreviation.ToString() ?? "", State.GetEquipment().AverageItemLevel,
+        State.GetDutyUnlocks(PartyFinder.Read(DateTimeOffset.UtcNow).Select(party => party.DutyId)).Where(duty => duty.Completed is true).Select(duty => duty.ContentFinderConditionId).ToHashSet());
 
     public async Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct)
     {

@@ -1,15 +1,14 @@
 import { CheckIcon, ChevronRightIcon } from "lucide-react";
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 
-import { api } from "@/lib/api";
-import { describeStep, describeUnlock, rowsOf, type Unlock, type UnlockStep } from "@/lib/unlock";
+import { describeStep, describeUnlock, rowsOf, type UnlockStep } from "@/lib/unlock";
 import { cn } from "@/lib/utils";
 import { GamePicture } from "@/raid/game-picture";
 import { FlagButton } from "./flag-button";
 import { usePlaceOnCard } from "./place-link";
 import { TeleportButton } from "./teleport-button";
+import { useLiveCard } from "./use-live-card";
 
-const LOOK_MS = 15_000;
 const row = "flex w-full items-center gap-3 px-4 py-2.5 text-left leading-tight";
 const press =
   "outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
@@ -22,40 +21,7 @@ export function UnlockCard({
   kind,
   id,
 }: Readonly<{ children: ReactNode; kind: string; id: string }>) {
-  const [unlock, setUnlock] = useState<Unlock>();
-  const [problem, setProblem] = useState<string>();
-  const card = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    let latest = 0;
-    let isInView = false;
-    const look = async () => {
-      const request = ++latest;
-      const answer = await api<Unlock | { problem: string }>(
-        "GET",
-        `/api/unlock/${kind}/${id}`,
-      ).catch((error: Error) => ({ problem: error.message }));
-      if (request !== latest) return;
-      setProblem("problem" in answer ? answer.problem : undefined);
-      if (!("problem" in answer)) setUnlock(answer);
-    };
-    const update = () => void look();
-    update();
-    const observer = new IntersectionObserver(([entry]) => {
-      isInView = entry?.isIntersecting ?? false;
-    });
-    if (card.current) observer.observe(card.current);
-    const interval = window.setInterval(() => {
-      if (isInView && document.visibilityState === "visible") update();
-    }, LOOK_MS);
-    window.addEventListener("focus", update);
-    return () => {
-      latest++;
-      observer.disconnect();
-      window.clearInterval(interval);
-      window.removeEventListener("focus", update);
-    };
-  }, [kind, id]);
+  const { card, data: unlock, problem } = useLiveCard("unlock", `${kind}/${id}`);
 
   return (
     <span

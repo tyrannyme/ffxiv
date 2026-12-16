@@ -11,6 +11,8 @@ using AgentXiv.ChatGpt;
 using AgentXiv.Game;
 using AgentXiv.Game.Actions;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Parties;
+using AgentXiv.Game.State;
 using AgentXiv.Game.Unlocks;
 
 namespace AgentXiv.DevHost;
@@ -78,6 +80,13 @@ public sealed class FakeGame(
         Canned("ingame_gearset", "Lists the player's gearsets, or switches to one by index or name. Not in combat or in a duty, and not when a piece is missing.",
             Schema.Object(Schema.Choice("action", null, "list", "equip").Required(), Schema.Text("q", "Part of a name."), Schema.Integer("index"), Schema.Text("name")),
             fight ? GearChange.InCombat : "1 gearset: #0 Raid WAR i710 (active)."),
+        new Tool("game", "ingame_get_party_finder", "The parties in Party Finder, and which ones take the player. For one duty, end with a link to its `card` on a line of its own.",
+            Schema.Object(Schema.Text("duty", "Part of the duty's name or of the description."), Schema.Text("job", "Three letters, such as WAR."), Schema.Integer("limit")),
+            (arguments, _) =>
+            {
+                var (text, facts) = PartyFinder.Describe(ListParties(1031), arguments.Text("duty"), arguments.Text("job"), arguments.Integer("limit", 15, 1, 50), Seeker);
+                return Task.FromResult<ToolResult>(new JsonObject { ["text"] = text, ["source"] = "party-finder", ["facts"] = System.Text.Json.JsonSerializer.SerializeToNode(facts) }.ToJsonString());
+            }),
         Canned("ingame_unlocks", "The mounts, minions, emotes or duties this character has.",
             Schema.Object(Schema.Choice("kind", null, "mount", "minion", "fashion", "orchestrion", "title", "emote", "duty").Required(), Schema.Text("q"), Schema.Flag("unlockedOnly")),
             "No match among what this character has."),
@@ -192,6 +201,29 @@ public sealed class FakeGame(
             done, new Dictionary<uint, byte>(), Enumerable.Range(1, 43).ToDictionary(id => (uint)id, id => id == mine ? level : id % 5 * level / 5), mine, level == 100 ? 780 : level, 1,
             duties.Where(id => files.Unlocks.FindDuty(id) is { } duty && duty.Quests.Any(done.Contains)).ToHashSet(),
             duties.Where(id => files.Unlocks.FindDuty(id) is { } duty && duty.Quests.Any(done.Contains)).ToHashSet(), null));
+    }
+
+    private PartySeeker Seeker => new(job, 780, new HashSet<uint>());
+
+    /// <summary>They looked at Party Finder two minutes ago, and there were parties for everything.</summary>
+    public Task<PartySearch?> GetPartiesAsync(uint duty, CancellationToken ct) => Task.FromResult<PartySearch?>(new(ListParties(duty), Seeker));
+
+    private PartyListing[] ListParties(uint duty)
+    {
+        string[] tanks = ["PLD", "WAR", "DRK", "GNB"], healers = ["WHM", "SCH", "AST", "SGE"], others = ["DRG", "NIN", "SAM", "BRD", "MCH", "BLM", "PCT"];
+        var now = DateTimeOffset.UtcNow;
+        return
+        [
+            List(1, "Pebble", "P2 prog, know P1, chill, no blame", 0, ["PLD", "WHM", "SCH", "DRG", "NIN", "BRD"], [tanks, others], "Practice"),
+            List(2, "Thimble", "Farm 1 chest, BYO food", 0, ["GNB", "AST", "SGE", "SAM", "MCH", "BLM", "PCT"], [tanks], "Loot", "OnePlayerPerJob"),
+            List(3, "Button", "", 770, ["WAR", "WHM"], [tanks, healers, others, others, others, others], "DutyCompletion", "BeginnersWelcome"),
+            List(4, "Marble", "healers pls", 0, ["PLD", "WAR", "DRG", "NIN", "BRD", "PCT"], [healers, healers]),
+            List(5, "Acorn", "a2c last spot", 0, ["PLD", "GNB", "AST", "SGE", "SAM", "MCH", "BLM"], [others], "DutyCompletion"),
+            List(6, "Ribbon", "speed", 785, ["DRK", "WHM", "SCH", "DRG", "NIN", "BRD", "PCT"], [tanks], "Loot"),
+        ];
+
+        PartyListing List(ulong id, string host, string words, int itemLevel, string[] joined, string[][] open, params string[] notes) => new(
+            id, now.AddMinutes(-2), now.AddMinutes(11 + 7 * (long)id), host, "Exampleworld", files.Unlocks.FindDuty(duty)?.Name ?? "", words, itemLevel, joined.Length, joined.Length + open.Length, joined, open, notes, duty);
     }
 
     public Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct) => Task.FromResult(
