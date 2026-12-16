@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game.Actions;
+using AgentXiv.Game.Diary;
 using AgentXiv.Game.Events;
 using AgentXiv.Game.Inventory;
 using AgentXiv.Game.State;
@@ -35,6 +36,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     private readonly IClientState clientState;
     private readonly IPlayerState playerState;
     private readonly RunRecorder? recorder;
+    private readonly DiaryKeeper diary;
     private readonly TimersReader timers;
     private readonly OpenTasksReader openTasks;
     private readonly WorkshopReader workshop;
@@ -85,6 +87,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
             pluginInterface.ConfigDirectory.FullName, log, onAppend: () => State.Freshness.MarkRevalidated(FreshnessKeys.Events, "game_event"));
         Watcher = new GameEventWatcher(
             Events, State, clientState, data, objects, condition, targets, buddies, duty, inventory, marketBoard, chat, toasts, framework, addons, log);
+        diary = new DiaryKeeper(new DiaryStore(pluginInterface.ConfigDirectory.FullName), State, Watcher, clientState, playerState, data, condition, targets, duty, unlocks, framework, log);
         if (Variant.IsDev)
             recorder = new RunRecorder(System.IO.Path.Combine(pluginInterface.ConfigDirectory.FullName, "raid-runs"), State, framework, log);
         Zones = new Zones(() => data.GameData);
@@ -116,6 +119,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
         disposed = true;
         timers.Dispose();
         recorder?.Dispose();
+        diary.Dispose();
         Camera.Dispose();
         Watcher.Dispose();
         Events.Dispose();

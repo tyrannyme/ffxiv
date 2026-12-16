@@ -11,13 +11,14 @@ using AgentXiv.Chats;
 using AgentXiv.ChatGpt;
 using AgentXiv.DevHost;
 using AgentXiv.Game;
+using AgentXiv.Game.Diary;
 using AgentXiv.Game.Inventory;
 using AgentXiv.Server;
 using Lumina;
 using Lumina.Excel.Sheets;
 using Action = Lumina.Excel.Sheets.Action;
 
-// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16] [--world Name] [--job WAR] [--level 100] [--gear file] [--at Zone/x/y] [--has 33477,43116] [--bags FourTabs] [--full] [--fight]   the whole app with a made-up game
+// DevHost serve <sqpack folder> <data folder> [--fake] [--no-game] [--port 7414] [--duty 16] [--world Name] [--job WAR] [--level 100] [--gear file] [--at Zone/x/y] [--has 33477,43116] [--bags FourTabs] [--full] [--fight] [--diary]   the whole app with a made-up game
 // DevHost check <sqpack folder> [picture folder]                        what the game files give, and how fast
 // DevHost guides <sqpack folder> <guides folder>                         what in the raid guides isn't what the game's files say
 // DevHost find <sqpack folder> <sheet> <pattern>                        the rows of a game sheet that match, or of "all"
@@ -55,12 +56,18 @@ if (mode == "find")
 if (mode == "ask")
 {
     using var sites = new HttpClient();
+    var folder = Directory.CreateTempSubdirectory("agent-xiv-");
+    var diary = new DiaryStore(folder.FullName);
+    MadeUpDiary.Write(diary);
     var character = new FakeGame(files, world: ReadText("--world") ?? "Exampleworld", bags: MakeBags());
-    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new CraftTools(files, sites, new ItemCards(files, sites, character), character), new PlayerClock(), character, new AgentName()).Single(one => one.Name == args[2]);
+    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new CraftTools(files, sites, new ItemCards(files, sites, character), character), new DiaryBook(files, diary, new PlayerClock()), new PlayerClock(), character, new AgentName()).Single(one => one.Name == args[2]);
     Console.WriteLine((await tool.Run(JsonNode.Parse(args[3])!.AsObject(), CancellationToken.None)).Text);
+    folder.Delete(recursive: true);
     return 0;
 }
 
+if (args.Contains("--diary"))
+    MadeUpDiary.Write(new DiaryStore(args[2]));
 using var fake = args.Contains("--fake") ? new FakeOpenAi() : null;
 var port = ReadNumber("--port", AppOptions.DefaultPort);
 using var app = new App(new AppOptions

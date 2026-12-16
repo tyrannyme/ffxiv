@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Chats;
 using AgentXiv.Game;
+using AgentXiv.Game.Diary;
 using AgentXiv.Game.Inventory;
 
 namespace AgentXiv.Server;
@@ -74,6 +75,7 @@ public sealed class App : IDisposable
     private readonly RaidGuides guides;
     private readonly ItemCards cards;
     private readonly CraftTools crafts;
+    private readonly DiaryBook diary;
     private readonly PlayerClock clock = new();
     private readonly AgentName name;
     private readonly Moment moment;
@@ -90,9 +92,10 @@ public sealed class App : IDisposable
         guides = new RaidGuides(options.Files.FightNames, Path.Combine(options.DataFolder, "guides"));
         cards = new ItemCards(options.Files, http, options.Game);
         crafts = new CraftTools(options.Files, http, cards, options.Game);
+        diary = new DiaryBook(options.Files, new DiaryStore(options.DataFolder), clock);
         name = new AgentName(options.DataFolder);
         signIn = new SignIn(http, store, options.OpenAi);
-        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, crafts, clock, options.Game, name));
+        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, crafts, diary, clock, options.Game, name));
         portraits = new Portraits(http, Path.Combine(options.DataFolder, "portraits"));
         moment = new Moment(clock, options.Files, options.Game, name);
         chatStore = new ChatStore(options.DataFolder);
@@ -232,6 +235,12 @@ public sealed class App : IDisposable
 
             HashSet<uint> ReadIds(string list) => [.. (request.Query.GetValueOrDefault(list) ?? "").Split(',')
                 .Select(id => uint.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out var found) ? found : 0).Where(id => id > 0)];
+        }
+
+        if (request.Method == "GET" && request.Path.Split('/') is ["", "api", "diary", var page] && long.TryParse(page, NumberStyles.None, CultureInfo.InvariantCulture, out var session))
+        {
+            await response.JsonAsync(200, diary.Describe(session, DateTimeOffset.UtcNow)).ConfigureAwait(false);
+            return;
         }
 
         // The page makes every place with coordinates a link, also one that the AI wrote as plain words.

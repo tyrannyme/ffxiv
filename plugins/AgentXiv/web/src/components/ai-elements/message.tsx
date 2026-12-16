@@ -3,12 +3,14 @@ import { type ComponentProps, memo, useMemo } from "react";
 import { defaultRehypePlugins, Streamdown } from "streamdown";
 
 import { CraftCard } from "@/app/craft-card";
+import { DiaryCard } from "@/app/diary-card";
 import { ItemCard } from "@/app/item-card";
 import { ItemName } from "@/app/item-name";
 import { PlaceLink } from "@/app/place-link";
 import { readTeleport, TeleportButton } from "@/app/teleport-button";
 import { TimeLeft } from "@/app/time-left";
 import { useItems, useZones } from "@/app/use-game-names";
+import { readDiary } from "@/lib/diary";
 import { linkItems, readCraft, readItem } from "@/lib/items";
 import { linkPlaces, readFlag, repairFlagLinks } from "@/lib/places";
 import { readTime } from "@/lib/time-left";
@@ -34,6 +36,8 @@ function MessageLink({ children, href }: ComponentProps<"a">) {
         {children}
       </CraftCard>
     );
+  const day = readDiary(href);
+  if (day) return day.isInline ? children : <DiaryCard id={day.id}>{children}</DiaryCard>;
   const item = readItem(href);
   if (item?.isInline) return <ItemName id={item.id}>{children}</ItemName>;
   if (item) return <ItemCard id={item.id}>{children}</ItemCard>;

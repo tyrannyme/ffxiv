@@ -145,6 +145,9 @@ public sealed class GameEventWatcher : IDisposable
             addonFinalizeHandler);
     }
 
+    /// <summary>The number of a quest that the player just finished.</summary>
+    public event Action<uint>? QuestCompleted;
+
     public void Dispose()
     {
         if (disposed)
@@ -884,6 +887,7 @@ public sealed class GameEventWatcher : IDisposable
                         ["questId"] = qid.ToString(),
                         ["name"] = name,
                     });
+                QuestCompleted?.Invoke(qid | 0x10000u);
             }
         }
 

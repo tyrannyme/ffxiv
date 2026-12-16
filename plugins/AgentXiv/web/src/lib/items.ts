@@ -1,3 +1,4 @@
+import { readDiary } from "./diary";
 import { linkPhrases, type Node, type Phrase } from "./link-phrases";
 
 /** From `/api/items`: the number, the icon, the item level when it is worn, its place in `kinds`, and whether something else has its name. */
@@ -120,7 +121,10 @@ function markInline(node: Node) {
     const item = child.tagName === "a" ? readItem(href) : undefined;
     const craft = child.tagName === "a" ? readCraft(href) : undefined;
     const id = item?.id ?? craft?.id;
+    const day = child.tagName === "a" ? readDiary(href) : undefined;
     if (id && !isAlone) child.properties = { ...child.properties, href: `/item/${id}/inline` };
+    else if (day && !isAlone)
+      child.properties = { ...child.properties, href: `/diary/${day.id}/inline` };
     else markInline(child);
   }
 }

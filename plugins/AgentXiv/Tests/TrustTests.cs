@@ -15,6 +15,7 @@ using System.Threading.Tasks;
 using AgentXiv.Chats;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
+using AgentXiv.Game.Diary;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
 using Xunit;
@@ -51,7 +52,7 @@ public sealed class TrustTests : IDisposable
         var constructor = typeof(LiveGame).GetConstructors().Single();
         game = (LiveGame)constructor.Invoke([.. constructor.GetParameters().Select(service => Recorder.Create(service.ParameterType, this))]);
         var web = new HttpClient(sites);
-        tools = AgentTools.Create(MadeUpGame.Files, new RaidGuides(MadeUpGame.Files.FightNames, Path.Combine(folder.FullName, "guides")), web, new ItemCards(MadeUpGame.Files, web, game), new CraftTools(MadeUpGame.Files, web, new ItemCards(MadeUpGame.Files, web, game), game), new PlayerClock(), game, new AgentName());
+        tools = AgentTools.Create(MadeUpGame.Files, new RaidGuides(MadeUpGame.Files.FightNames, Path.Combine(folder.FullName, "guides")), web, new ItemCards(MadeUpGame.Files, web, game), new CraftTools(MadeUpGame.Files, web, new ItemCards(MadeUpGame.Files, web, game), game), new DiaryBook(MadeUpGame.Files, new DiaryStore(Path.Combine(folder.FullName, "diary")), new PlayerClock()), new PlayerClock(), game, new AgentName());
     }
 
     public void Dispose()

@@ -83,7 +83,7 @@ public sealed class PlayerClock
         return $"{day} [{DescribeTime(time)}](/time/{time.ToUnixTimeSeconds()}), in {DescribeSpan(time - now)}";
     }
 
-    private string DescribeTime(DateTimeOffset time) =>
+    public string DescribeTime(DateTimeOffset time) =>
         ToLocal(time).ToString(zone.HasAmPm ? "h:mm tt" : "HH:mm", CultureInfo.InvariantCulture);
 
     private static string DescribeSpan(TimeSpan span)

@@ -20,6 +20,7 @@ The AI writes words and links. The page makes the rest of them, from the game's 
 | `/item/<number>` on a line of its own | A card with what it costs, where it is and what you wear now |
 | `/craft/<number>` or `/craft/<number>/<amount>` on a line of its own | A card with what is still missing to make it, and whether to buy, gather or craft each part |
 | A place with coordinates, or `/flag/…` | The game's flag. Pointing shows the map, pressing puts the flag on it |
+| `/diary/<number>` on a line of its own | One time the player played: duties, levels, quests and what is new, with the time of each |
 | `/teleport/<number>` | A button with the price |
 | `/time/<seconds>` | The time on the player's clock, and how long until then |
 | A tool's `facts.plan` | What would move, as icons. Lit moves, dim stays |

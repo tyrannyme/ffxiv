@@ -15,6 +15,7 @@ This is an early version. A welcome tour is still to come.
 - "When can I catch the Ruby Dragon?"
 - "What's the best gear for my job?"
 - "What can I craft to make some gil?"
+- "What did I do last night?"
 - "What kills people in this dungeon?"
 - "What's in my bags that I can sell?"
 - "Organize my inventory, and put the raid stuff in the corner."
@@ -38,7 +39,7 @@ It won't play the game for you. It tells you where to go, with a button to telep
 
 ## Where your chats go
 
-Your chats are saved on your own computer. We don't run a server and never see them. What you ask, and what it sees in your game to answer you, goes to OpenAI.
+Your chats and your diary are saved on your own computer. We don't run a server and never see them. What you ask, and what it sees in your game to answer you, goes to OpenAI.
 
 ## Something broken?
 

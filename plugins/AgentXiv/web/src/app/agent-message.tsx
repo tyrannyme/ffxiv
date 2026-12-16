@@ -374,6 +374,7 @@ const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: stri
   ingame_target: ["Changing your target", "Changed your target"],
   ingame_unlocks: ["Checking your unlocks", "Checked your unlocks"],
   plan_craft: ["Planning the craft", "Planned the craft"],
+  read_diary: ["Reading your diary", "Read your diary"],
   set_my_name: ["Learning its new name", "Got a name from you"],
   search_items: ["Looking up items", "Looked up items"],
   get_catch_times: ["Finding out when to catch it", "Found out when to catch it"],
