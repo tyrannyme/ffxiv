@@ -124,6 +124,8 @@ public sealed class TeleportButtonTests : IDisposable
 
         public Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct) => Task.FromResult<Belongings?>(null);
 
+        public Task<Workshop?> GetWorkshopAsync(CancellationToken ct) => Task.FromResult<Workshop?>(null);
+
         public Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct)
         {
             Asked.Add((0, true));

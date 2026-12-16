@@ -84,5 +84,7 @@ void test("puts three or more that follow each other in a row", () => {
 void test("makes a card only of a link with a line of its own", () => {
   assert.equal(shown(link("/item/2", "Moon Axe")), "<Moon Axe>");
   assert.equal(shown(words("Get "), link("/item/2", "Moon Axe")), "Get [Moon Axe]");
+  assert.equal(shown(link("/craft/2/3", "Moon Axe")), "<Moon Axe>");
+  assert.equal(shown(words("Make "), link("/craft/2/3", "Moon Axe")), "Make [Moon Axe]");
   assert.equal(shown(element("strong", words("Moon Axe"))), "[Moon Axe]");
 });

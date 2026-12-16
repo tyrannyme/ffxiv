@@ -27,6 +27,8 @@
 - Ask about the weather in any zone, gathering nodes that come and go, the next ocean fishing boats, and when a fish bites.
 - It sees what you have left today and this week, such as roulettes, custom deliveries and Wondrous Tails, and when your retainers, your squadron and your company's submersibles are back. So ask it what to do in the next half hour.
 - Ask for the best gear for your job, with materia and food, for the current patch or for an ultimate. It says what of it you already have and where, also in your saddlebag once you have opened it.
+- Ask what you can craft, or what you still need for something. A card lists every part you're missing, whether it's cheaper to buy it or make it yourself on your world, and what the finished item sells for. It counts your bags, and your saddlebag once you have opened it.
+- It can read the Party Finder listings.
 - Times in an answer count down, and stay right when you read them later.
 - Places in an answer have the game's red flag. Point at one to see it on a map, and press it to put your flag there.
 - An item you should get comes as a card: its picture, what you wear now, what it costs, how much of that you have, who has it and where on the map. One button puts a flag there. If you're already there, it says so.

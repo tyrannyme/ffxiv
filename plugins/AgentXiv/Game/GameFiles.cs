@@ -22,7 +22,7 @@ public sealed record JobMatch(uint Id, string Short, string Name, string Role);
 public sealed record GearMatch(IReadOnlyList<int> Slots, IReadOnlySet<uint> Jobs);
 
 /// <summary>What the game calls things. Markets are the worlds, data centers and regions with a market board to compare.</summary>
-public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null, IReadOnlyDictionary<uint, GearMatch>? Gear = null, IReadOnlyDictionary<uint, int>? Syncs = null);
+public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null, IReadOnlyDictionary<uint, GearMatch>? Gear = null, IReadOnlyDictionary<uint, int>? Syncs = null, Recipes? Recipes = null);
 
 /// <summary>Reads the player's own copy of the game: its tables and its pictures.</summary>
 public sealed class GameFiles(GameData data, GameNames? madeUp = null)
@@ -69,6 +69,11 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
 
     /// <summary>What has to do with time.</summary>
     public Almanac Almanac => almanac.Value;
+
+    private readonly Lazy<Recipes> recipes = new(() => madeUp is not null ? madeUp.Recipes ?? new([], new HashSet<uint>()) : Recipes.Read(data));
+
+    /// <summary>What can be crafted, and from what.</summary>
+    public Recipes Recipes => recipes.Value;
 
     /// <summary>The region of a world, by its number in the game.</summary>
     public (uint Id, string Name)? FindRegion(string world)

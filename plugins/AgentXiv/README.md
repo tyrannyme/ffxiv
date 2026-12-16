@@ -14,6 +14,7 @@ This is an early version. A welcome tour is still to come.
 - "I have half an hour. What should I do?"
 - "When can I catch the Ruby Dragon?"
 - "What's the best gear for my job?"
+- "What can I craft to make some gil?"
 - "What kills people in this dungeon?"
 - "What's in my bags that I can sell?"
 - "Organize my inventory, and put the raid stuff in the corner."

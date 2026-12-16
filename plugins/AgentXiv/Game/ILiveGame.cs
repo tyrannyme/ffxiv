@@ -31,6 +31,9 @@ public interface ILiveGame
     /// <summary>The player's job and gear, and how many they have of these items. Null when no character is in the world.</summary>
     Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct);
 
+    /// <summary>What the player can craft with, or null when no character is in the world.</summary>
+    Task<Workshop?> GetWorkshopAsync(CancellationToken ct);
+
     /// <summary>Puts the flag on the map where the player pressed for it, and shows the map. Answers with a problem, or null when it's there.</summary>
     Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct);
 

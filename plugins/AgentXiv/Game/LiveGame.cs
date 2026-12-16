@@ -37,6 +37,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     private readonly RunRecorder? recorder;
     private readonly TimersReader timers;
     private readonly OpenTasksReader openTasks;
+    private readonly WorkshopReader workshop;
     private readonly TeleportService teleport;
     private readonly LiveBags bags;
     private volatile bool disposed;
@@ -75,6 +76,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
         teleport = new TeleportService(aetherytes, condition, data);
         timers = new TimersReader(clientState, data, scanner, log);
         openTasks = new OpenTasksReader(playerState, data, timers, log);
+        workshop = new WorkshopReader(playerState, unlocks, data);
         State = new GameStateService(
             clientState, playerState, data, objects, condition, targets, party, buddies, duty, fates, inventory, aetherytes, unlocks, chat, gui, addons, log);
         PartyFinder = new PartyFinder(partyFinder, data, log, () => State.Freshness.MarkRevalidated(FreshnessKeys.PartyFinder, "listing"));
@@ -244,6 +246,9 @@ public sealed class LiveGame : ILiveGame, IDisposable
                 player.Position is { } at ? new Standing(clientState.TerritoryType, clientState.MapId, at.X, at.Z) : null);
         },
         ct);
+
+    public Task<Workshop?> GetWorkshopAsync(CancellationToken ct) =>
+        RunAsync(() => playerState.IsLoaded ? workshop.Read(State.GetPlayer().CurrentWorld.Name) : null, ct);
 
     public async Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct)
     {

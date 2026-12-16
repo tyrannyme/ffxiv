@@ -86,6 +86,12 @@ export function readItem(href: string | undefined) {
   return id ? { id, isInline: inline !== undefined } : undefined;
 }
 
+/** The recipe that an address in an answer stands for, and how many the player wants. */
+export function readCraft(href: string | undefined) {
+  const [, id, amount = "1"] = /^\/craft\/(\d+)(?:\/(\d{1,3}))?$/u.exec(href ?? "") ?? [];
+  return id ? { amount: Math.max(1, Number(amount)), id } : undefined;
+}
+
 const isText = (node: Node) => node.type === "text";
 const isInline = (node: Node) =>
   node.tagName === "a" && readItem(node.properties?.href as string)?.isInline === true;
@@ -112,7 +118,9 @@ function markInline(node: Node) {
   for (const child of node.children ?? []) {
     const href = child.properties?.href as string | undefined;
     const item = child.tagName === "a" ? readItem(href) : undefined;
-    if (item && !isAlone) child.properties = { ...child.properties, href: `${href}/inline` };
+    const craft = child.tagName === "a" ? readCraft(href) : undefined;
+    const id = item?.id ?? craft?.id;
+    if (id && !isAlone) child.properties = { ...child.properties, href: `/item/${id}/inline` };
     else markInline(child);
   }
 }

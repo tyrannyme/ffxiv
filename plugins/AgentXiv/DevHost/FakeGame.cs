@@ -170,6 +170,18 @@ public sealed class FakeGame(
         long Count(uint item) => item switch { 1 => 1_842_300, 28 => 1480, _ when has?.Contains(item) is true => 1, _ => files.FindGear(item) is null ? item % 50 : 0 };
     }
 
+    /// <summary>A crafter who is good at everything but weaving, with some of everything.</summary>
+    public Task<Workshop?> GetWorkshopAsync(CancellationToken ct)
+    {
+        var parts = files.Recipes.All.SelectMany(recipe => recipe.Parts).Select(part => part.Item).Distinct().ToArray();
+        return Task.FromResult<Workshop?>(new(
+            world,
+            parts.ToDictionary(item => item, item => (long)(item < 20 ? 20 + (item * 13 % 80) : item * 7 % 11 % 5)),
+            parts.Where(item => item % 9 == 0).ToDictionary(item => item, _ => 2L),
+            Enumerable.Range(8, 11).ToDictionary(id => (uint)id, id => id switch { 13 => 84, 17 => 92, 18 => 0, _ => 100 }),
+            new HashSet<uint>()) { Gil = 1_842_300 });
+    }
+
     public Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct) => Task.FromResult(
         files.Zones.Find(zone) is not { } place ? "The game has no zone with that name." : x >= 1 && y >= 1 && x <= place.Size && y <= place.Size ? null : "That is not on the map.");
 

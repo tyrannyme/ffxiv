@@ -2,13 +2,14 @@ import { cjk } from "@streamdown/cjk";
 import { type ComponentProps, memo, useMemo } from "react";
 import { defaultRehypePlugins, Streamdown } from "streamdown";
 
+import { CraftCard } from "@/app/craft-card";
 import { ItemCard } from "@/app/item-card";
 import { ItemName } from "@/app/item-name";
 import { PlaceLink } from "@/app/place-link";
 import { readTeleport, TeleportButton } from "@/app/teleport-button";
 import { TimeLeft } from "@/app/time-left";
 import { useItems, useZones } from "@/app/use-game-names";
-import { linkItems, readItem } from "@/lib/items";
+import { linkItems, readCraft, readItem } from "@/lib/items";
 import { linkPlaces, readFlag, repairFlagLinks } from "@/lib/places";
 import { readTime } from "@/lib/time-left";
 import { cn } from "@/lib/utils";
@@ -26,6 +27,13 @@ function MessageLink({ children, href }: ComponentProps<"a">) {
   if (aetheryte) return <TeleportButton id={aetheryte}>{children}</TeleportButton>;
   const moment = readTime(href);
   if (moment) return <TimeLeft moment={moment}>{children}</TimeLeft>;
+  const craft = readCraft(href);
+  if (craft)
+    return (
+      <CraftCard amount={craft.amount} id={craft.id}>
+        {children}
+      </CraftCard>
+    );
   const item = readItem(href);
   if (item?.isInline) return <ItemName id={item.id}>{children}</ItemName>;
   if (item) return <ItemCard id={item.id}>{children}</ItemCard>;

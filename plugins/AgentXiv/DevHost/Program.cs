@@ -55,8 +55,8 @@ if (mode == "find")
 if (mode == "ask")
 {
     using var sites = new HttpClient();
-    var character = new FakeGame(files, bags: MakeBags());
-    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new PlayerClock(), character, new AgentName()).Single(one => one.Name == args[2]);
+    var character = new FakeGame(files, world: ReadText("--world") ?? "Exampleworld", bags: MakeBags());
+    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new CraftTools(files, sites, new ItemCards(files, sites, character), character), new PlayerClock(), character, new AgentName()).Single(one => one.Name == args[2]);
     Console.WriteLine((await tool.Run(JsonNode.Parse(args[3])!.AsObject(), CancellationToken.None)).Text);
     return 0;
 }

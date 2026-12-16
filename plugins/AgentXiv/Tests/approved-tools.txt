@@ -3,6 +3,7 @@
 # Nothing here teleports the player. An answer can have a button for it, and only the player can press that.
 # OpenAI's own web_search runs on OpenAI's side.
 ask_question(question, choices)
+find_crafts(job, query, best)
 find_upgrade(slot)
 get_best_in_slot(job, ultimate)
 get_catch_times(item)
@@ -44,6 +45,7 @@ ingame_screenshot(hideHud)
 ingame_social(kind, name, contentId)
 ingame_target(action, entityId, name, slot)
 ingame_unlocks(kind, q, limit, unlockedOnly)
+plan_craft(item, amount)
 save_raid_guide(duty, sections)
 search_items(query)
 search_skills(query)

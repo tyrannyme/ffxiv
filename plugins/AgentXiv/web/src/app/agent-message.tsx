@@ -338,6 +338,7 @@ const readId = (value: unknown) => (typeof value === "string" ? value : undefine
 
 /** What a tool is doing, and what it has done. */
 const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: string]>> = {
+  find_crafts: ["Looking for something to craft", "Looked for something to craft"],
   ingame_achievement: ["Checking achievements", "Checked achievements"],
   ingame_equip_items: ["Putting gear on", "Put gear on"],
   ingame_emote: ["Using an emote", "Emotes"],
@@ -372,6 +373,7 @@ const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: stri
   ingame_social: ["Checking your friends", "Checked your friends"],
   ingame_target: ["Changing your target", "Changed your target"],
   ingame_unlocks: ["Checking your unlocks", "Checked your unlocks"],
+  plan_craft: ["Planning the craft", "Planned the craft"],
   set_my_name: ["Learning its new name", "Got a name from you"],
   search_items: ["Looking up items", "Looked up items"],
   get_catch_times: ["Finding out when to catch it", "Found out when to catch it"],
