@@ -15,6 +15,7 @@ using AgentXiv.Game;
 using AgentXiv.Game.Diary;
 using AgentXiv.Game.Inventory;
 using AgentXiv.Game.Parties;
+using AgentXiv.Game.Story;
 using AgentXiv.Game.Unlocks;
 
 namespace AgentXiv.Server;
@@ -79,6 +80,7 @@ public sealed class App : IDisposable
     private readonly CraftTools crafts;
     private readonly DiaryBook diary;
     private readonly UnlockTools unlocks;
+    private readonly StoryTools story;
     private readonly PartyCards parties;
     private readonly PlayerClock clock = new();
     private readonly AgentName name;
@@ -98,10 +100,11 @@ public sealed class App : IDisposable
         crafts = new CraftTools(options.Files, http, cards, options.Game);
         diary = new DiaryBook(options.Files, new DiaryStore(options.DataFolder), clock);
         unlocks = new UnlockTools(options.Files, options.Game);
+        story = new StoryTools(options.Files, options.Game);
         parties = new PartyCards(options.Files, options.Game);
         name = new AgentName(options.DataFolder);
         signIn = new SignIn(http, store, options.OpenAi);
-        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, crafts, diary, unlocks, clock, options.Game, name));
+        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, crafts, diary, unlocks, story, clock, options.Game, name));
         portraits = new Portraits(http, Path.Combine(options.DataFolder, "portraits"));
         moment = new Moment(clock, options.Files, options.Game, name);
         chatStore = new ChatStore(options.DataFolder);
@@ -239,8 +242,7 @@ public sealed class App : IDisposable
             await response.JsonAsync(200, await crafts.DescribeAsync(recipe, amount, ReadIds("craft"), ReadIds("buy"), ct).ConfigureAwait(false)).ConfigureAwait(false);
             return;
 
-            HashSet<uint> ReadIds(string list) => [.. (request.Query.GetValueOrDefault(list) ?? "").Split(',')
-                .Select(id => uint.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out var found) ? found : 0).Where(id => id > 0)];
+            HashSet<uint> ReadIds(string list) => [.. ReadNumbers(request.Query.GetValueOrDefault(list) ?? "")];
         }
 
         if (request.Method == "GET" && request.Path.Split('/') is ["", "api", "diary", var page] && long.TryParse(page, NumberStyles.None, CultureInfo.InvariantCulture, out var session))
@@ -253,6 +255,12 @@ public sealed class App : IDisposable
             && kind is "duty" or "job" or "quest" && uint.TryParse(what, NumberStyles.None, CultureInfo.InvariantCulture, out var opened))
         {
             await response.JsonAsync(200, await unlocks.DescribeAsync(Enum.Parse<UnlockKind>(kind, ignoreCase: true), opened, ct).ConfigureAwait(false)).ConfigureAwait(false);
+            return;
+        }
+
+        if (request.Method == "GET" && request.Path.Split('/') is ["", "api", "story", var told])
+        {
+            await response.JsonAsync(200, await story.DescribeAsync([.. ReadNumbers(told)], ct).ConfigureAwait(false)).ConfigureAwait(false);
             return;
         }
 
@@ -538,6 +546,9 @@ public sealed class App : IDisposable
     /// Files arrive as data URLs: data:image/png;base64,…
     /// A message that waits can also keep a file it has, by its address here. The chat knows which those are.
     /// </summary>
+    private static IEnumerable<uint> ReadNumbers(string list) =>
+        list.Split(',').Select(id => uint.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out var found) ? found : 0).Where(id => id > 0);
+
     private static Upload ReadUpload(JsonObject file)
     {
         var url = (string?)file["url"] ?? "";

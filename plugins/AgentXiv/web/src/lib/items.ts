@@ -1,6 +1,7 @@
 import { readDiary } from "./diary";
 import { linkPhrases, type Node, type Phrase } from "./link-phrases";
 import { readParties } from "./parties";
+import { gatherStory, readStory } from "./story";
 import { readUnlock } from "./unlock";
 
 /** From `/api/items`: the number, the icon, the item level when it is worn, its place in `kinds`, and whether something else has its name. */
@@ -118,7 +119,16 @@ export function linkItems({ items }: { items?: Items }) {
 /** Only a link that the AI put on a line of its own becomes a card. */
 function markInline(node: Node) {
   const isAlone = node.tagName === "p" && node.children?.filter(hasContent).length === 1;
+  node.children = node.children?.map((child) => gatherStory(child) ?? child);
   for (const child of node.children ?? []) {
+    // In the middle of a sentence an event is only its words.
+    if (
+      child.tagName === "a" &&
+      node.tagName &&
+      readStory(child.properties?.href as string) &&
+      child.children?.[0]?.tagName !== "span"
+    )
+      Object.assign(child, { tagName: "span", properties: {} });
     const href = child.properties?.href as string | undefined;
     const item = child.tagName === "a" ? readItem(href) : undefined;
     const craft = child.tagName === "a" ? readCraft(href) : undefined;

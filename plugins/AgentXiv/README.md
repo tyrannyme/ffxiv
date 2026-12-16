@@ -18,6 +18,7 @@ This is an early version. A welcome tour is still to come.
 - "What did I do last night?"
 - "How do I unlock Rabanastre?"
 - "Would any of these parties take me?"
+- "Where was I in the story?"
 - "What kills people in this dungeon?"
 - "What's in my bags that I can sell?"
 - "Organize my inventory, and put the raid stuff in the corner."

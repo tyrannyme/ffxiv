@@ -13,6 +13,7 @@ using AgentXiv.DevHost;
 using AgentXiv.Game;
 using AgentXiv.Game.Diary;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Story;
 using AgentXiv.Game.Unlocks;
 using AgentXiv.Server;
 using Lumina;
@@ -61,7 +62,7 @@ if (mode == "ask")
     var diary = new DiaryStore(folder.FullName);
     MadeUpDiary.Write(diary);
     var character = new FakeGame(files, level: ReadNumber("--level", 100), world: ReadText("--world") ?? "Exampleworld", bags: MakeBags());
-    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new CraftTools(files, sites, new ItemCards(files, sites, character), character), new DiaryBook(files, diary, new PlayerClock()), new UnlockTools(files, character), new PlayerClock(), character, new AgentName()).Single(one => one.Name == args[2]);
+    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new CraftTools(files, sites, new ItemCards(files, sites, character), character), new DiaryBook(files, diary, new PlayerClock()), new UnlockTools(files, character), new StoryTools(files, character), new PlayerClock(), character, new AgentName()).Single(one => one.Name == args[2]);
     Console.WriteLine((await tool.Run(JsonNode.Parse(args[3])!.AsObject(), CancellationToken.None)).Text);
     folder.Delete(recursive: true);
     return 0;
@@ -105,6 +106,7 @@ async Task CheckAsync()
 
     await CheckTimesAsync();
     CheckUnlocks();
+    CheckStory();
 
     Pictures("Duty pictures", data.GetExcelSheet<ContentFinderCondition>()!.Where(duty => duty.Image > 0).Select(duty => duty.Image));
     Pictures("Item icons", data.GetExcelSheet<Item>()!.Where(item => !item.Name.IsEmpty).Select(item => (uint)item.Icon), 500);
@@ -184,6 +186,28 @@ void CheckUnlocks()
             Console.WriteLine($"  {duty.Name}: {duty.Person?.Person} {duty.Person?.Zone}, after {(duty.After is { } after ? files.Unlocks.FindDuty(after)!.Name : "nothing known")}");
         else if (!duty.IsKnown)
             Console.WriteLine($"  {duty.Name} ({duty.Kind}): UNKNOWN");
+    }
+}
+
+// Plays the main story from each of its beginnings, and has to get to the end.
+void CheckStory()
+{
+    var quests = files.Story.Quests;
+    Console.WriteLine($"Story: {quests.Count} quests, told by their journal: {quests.Count(quest => files.Story.ReadJournal(quest).Count > 1)}, by nothing: {quests.Count(quest => StoryTools.ReadEnd(files.Story, quest, 900).Length == 0)}");
+    foreach (var first in quests.Select(files.Unlocks.FindQuest).OfType<QuestNode>().Where(quest => !quest.Previous.Any(quests.Contains)))
+    {
+        var finished = new HashSet<uint> { first.Id };
+        while (true)
+        {
+            var line = StoryLine.Create(files.Story, files.Unlocks, new(finished, new Dictionary<uint, byte>(), new Dictionary<uint, int>(), 1, 1, 1, new HashSet<uint>(), new HashSet<uint>(), null));
+            if (line.Past.Count != finished.Count)
+                Console.WriteLine($"  LOST {finished.Count - line.Past.Count} quests at {line.Now?.Name}");
+            if (line.Now is null || !finished.Add(line.Now.Id))
+            {
+                Console.WriteLine($"  {first.Name}: {finished.Count} quests until {line.Past[^1].Name}");
+                break;
+            }
+        }
     }
 }
 

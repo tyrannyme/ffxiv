@@ -4,9 +4,8 @@ import { type ReactNode, useId, useState } from "react";
 import { describeStep, describeUnlock, rowsOf, type UnlockStep } from "@/lib/unlock";
 import { cn } from "@/lib/utils";
 import { GamePicture } from "@/raid/game-picture";
-import { FlagButton } from "./flag-button";
+import { PlaceButtons } from "./place-buttons";
 import { usePlaceOnCard } from "./place-link";
-import { TeleportButton } from "./teleport-button";
 import { useLiveCard } from "./use-live-card";
 
 const row = "flex w-full items-center gap-3 px-4 py-2.5 text-left leading-tight";
@@ -165,10 +164,7 @@ function Step({
               className="flex flex-wrap items-center gap-2 pe-4 pb-3 ps-13 text-sm"
               id={details}
             >
-              {place.near === "here" ? <b>You’re here.</b> : <FlagButton place={place} />}
-              {place.aetheryte && !place.near ? (
-                <TeleportButton id={`${place.aetheryte}`}>Teleport</TeleportButton>
-              ) : null}
+              <PlaceButtons place={place} />
             </span>
           ) : null}
         </>

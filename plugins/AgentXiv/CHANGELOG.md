@@ -31,6 +31,7 @@
 - A diary of what you do: duties and how many tries they took, levels, quests, new mounts and minions, and gil. Ask what you did last night, where you left off, or when you first cleared something. It writes itself while you play, and stays on your computer.
 - Ask how to unlock a duty, a job, an emote or anything else a quest opens. A card lists what is left in order, from your next quest to the person who opens a Savage fight, with a flag and the nearest aetheryte for the first step. It reads what you have done from your game, and doesn't name story quests beyond your next one.
 - Open Party Finder, then ask whether a party would take you. A card puts the best one first, with the free places, the time left and what the short words in it mean, and says why the others don't fit.
+- Come back after a break and ask where you were in the story. A card tells what happened in a few lines, from your own journal, and where it goes on. It never says anything that is still ahead of you.
 - It can read the Party Finder listings.
 - Times in an answer count down, and stay right when you read them later.
 - Places in an answer have the game's red flag. Point at one to see it on a map, and press it to put your flag there.
