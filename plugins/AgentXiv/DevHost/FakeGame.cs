@@ -11,6 +11,7 @@ using AgentXiv.ChatGpt;
 using AgentXiv.Game;
 using AgentXiv.Game.Actions;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Unlocks;
 
 namespace AgentXiv.DevHost;
 
@@ -180,6 +181,17 @@ public sealed class FakeGame(
             parts.Where(item => item % 9 == 0).ToDictionary(item => item, _ => 2L),
             Enumerable.Range(8, 11).ToDictionary(id => (uint)id, id => id switch { 13 => 84, 17 => 92, 18 => 0, _ => 100 }),
             new HashSet<uint>()) { Gil = 1_842_300 });
+    }
+
+    /// <summary>They have finished the story up to their level, and of the other quests only the easier ones.</summary>
+    public Task<Journey?> GetJourneyAsync(IReadOnlyList<uint> quests, IReadOnlyList<uint> duties, CancellationToken ct)
+    {
+        var mine = files.FindJob(job)!.Id;
+        var done = quests.Where(id => files.Unlocks.FindQuest(id) is { } quest && quest.Level < (quest.IsStory ? level : level * 7 / 10) && quest.Jobs?.Name is null).ToHashSet();
+        return Task.FromResult<Journey?>(new(
+            done, new Dictionary<uint, byte>(), Enumerable.Range(1, 43).ToDictionary(id => (uint)id, id => id == mine ? level : id % 5 * level / 5), mine, level == 100 ? 780 : level, 1,
+            duties.Where(id => files.Unlocks.FindDuty(id) is { } duty && duty.Quests.Any(done.Contains)).ToHashSet(),
+            duties.Where(id => files.Unlocks.FindDuty(id) is { } duty && duty.Quests.Any(done.Contains)).ToHashSet(), null));
     }
 
     public Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct) => Task.FromResult(

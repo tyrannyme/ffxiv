@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Unlocks;
 using AgentXiv.Server;
 using Xunit;
 
@@ -125,6 +126,8 @@ public sealed class TeleportButtonTests : IDisposable
         public Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct) => Task.FromResult<Belongings?>(null);
 
         public Task<Workshop?> GetWorkshopAsync(CancellationToken ct) => Task.FromResult<Workshop?>(null);
+
+        public Task<Journey?> GetJourneyAsync(IReadOnlyList<uint> quests, IReadOnlyList<uint> duties, CancellationToken ct) => Task.FromResult<Journey?>(null);
 
         public Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct)
         {

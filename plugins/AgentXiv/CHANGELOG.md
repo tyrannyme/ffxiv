@@ -29,6 +29,7 @@
 - Ask for the best gear for your job, with materia and food, for the current patch or for an ultimate. It says what of it you already have and where, also in your saddlebag once you have opened it.
 - Ask what you can craft, or what you still need for something. A card lists every part you're missing, whether it's cheaper to buy it or make it yourself on your world, and what the finished item sells for. It counts your bags, and your saddlebag once you have opened it.
 - A diary of what you do: duties and how many tries they took, levels, quests, new mounts and minions, and gil. Ask what you did last night, where you left off, or when you first cleared something. It writes itself while you play, and stays on your computer.
+- Ask how to unlock a duty, a job, an emote or anything else a quest opens. A card lists what is left in order, from your next quest to the person who opens a Savage fight, with a flag and the nearest aetheryte for the first step. It reads what you have done from your game, and doesn't name story quests beyond your next one.
 - It can read the Party Finder listings.
 - Times in an answer count down, and stay right when you read them later.
 - Places in an answer have the game's red flag. Point at one to see it on a map, and press it to put your flag there.

@@ -13,6 +13,7 @@ using AgentXiv.DevHost;
 using AgentXiv.Game;
 using AgentXiv.Game.Diary;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Unlocks;
 using AgentXiv.Server;
 using Lumina;
 using Lumina.Excel.Sheets;
@@ -59,8 +60,8 @@ if (mode == "ask")
     var folder = Directory.CreateTempSubdirectory("agent-xiv-");
     var diary = new DiaryStore(folder.FullName);
     MadeUpDiary.Write(diary);
-    var character = new FakeGame(files, world: ReadText("--world") ?? "Exampleworld", bags: MakeBags());
-    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new CraftTools(files, sites, new ItemCards(files, sites, character), character), new DiaryBook(files, diary, new PlayerClock()), new PlayerClock(), character, new AgentName()).Single(one => one.Name == args[2]);
+    var character = new FakeGame(files, level: ReadNumber("--level", 100), world: ReadText("--world") ?? "Exampleworld", bags: MakeBags());
+    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new CraftTools(files, sites, new ItemCards(files, sites, character), character), new DiaryBook(files, diary, new PlayerClock()), new UnlockTools(files, character), new PlayerClock(), character, new AgentName()).Single(one => one.Name == args[2]);
     Console.WriteLine((await tool.Run(JsonNode.Parse(args[3])!.AsObject(), CancellationToken.None)).Text);
     folder.Delete(recursive: true);
     return 0;
@@ -103,6 +104,7 @@ async Task CheckAsync()
         Console.WriteLine($"  {item}");
 
     await CheckTimesAsync();
+    CheckUnlocks();
 
     Pictures("Duty pictures", data.GetExcelSheet<ContentFinderCondition>()!.Where(duty => duty.Image > 0).Select(duty => duty.Image));
     Pictures("Item icons", data.GetExcelSheet<Item>()!.Where(item => !item.Name.IsEmpty).Select(item => (uint)item.Icon), 500);
@@ -168,6 +170,21 @@ async Task CheckTimesAsync()
 
     static string DescribeStops(Voyage voyage) => string.Join(", ", voyage.Stops.Select(stop => $"{stop.Name} {stop.TimeOfDay}"));
     static void Compare(string what, string? found, string published) => Console.WriteLine($"{what}: {found}{(found == published ? "" : $", but {published} was published: WRONG")}");
+}
+
+// What opens the duties in Duty Finder. Those that the files say nothing about are listed, to see what a patch changed.
+void CheckUnlocks()
+{
+    Time("What opens what, first read", () => files.Unlocks.All.Count);
+    var listed = data.GetExcelSheet<ContentFinderCondition>()!.Where(duty => duty.IsInDutyFinder).Select(duty => files.Unlocks.FindDuty(duty.RowId)).OfType<DutyNode>().ToArray();
+    Console.WriteLine($"Duties: {listed.Length}, by a quest {listed.Count(duty => duty.Quests.Count > 0)}, by a person {listed.Count(duty => duty.Person is not null)}, after another {listed.Count(duty => duty.After is not null)}");
+    foreach (var duty in files.Unlocks.All.Where(one => one.Kind == UnlockKind.Duty).Select(one => files.Unlocks.FindDuty(one.Id)!))
+    {
+        if (duty.Person is not null || duty.After is not null)
+            Console.WriteLine($"  {duty.Name}: {duty.Person?.Person} {duty.Person?.Zone}, after {(duty.After is { } after ? files.Unlocks.FindDuty(after)!.Name : "nothing known")}");
+        else if (!duty.IsKnown)
+            Console.WriteLine($"  {duty.Name} ({duty.Kind}): UNKNOWN");
+    }
 }
 
 static void Time(string name, Func<object> action)

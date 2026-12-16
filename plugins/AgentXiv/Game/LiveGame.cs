@@ -12,6 +12,7 @@ using AgentXiv.Game.Diary;
 using AgentXiv.Game.Events;
 using AgentXiv.Game.Inventory;
 using AgentXiv.Game.State;
+using AgentXiv.Game.Unlocks;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
 
@@ -40,6 +41,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     private readonly TimersReader timers;
     private readonly OpenTasksReader openTasks;
     private readonly WorkshopReader workshop;
+    private readonly JourneyReader journey;
     private readonly TeleportService teleport;
     private readonly LiveBags bags;
     private volatile bool disposed;
@@ -79,6 +81,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
         timers = new TimersReader(clientState, data, scanner, log);
         openTasks = new OpenTasksReader(playerState, data, timers, log);
         workshop = new WorkshopReader(playerState, unlocks, data);
+        journey = new JourneyReader(clientState, playerState, data);
         State = new GameStateService(
             clientState, playerState, data, objects, condition, targets, party, buddies, duty, fates, inventory, aetherytes, unlocks, chat, gui, addons, log);
         PartyFinder = new PartyFinder(partyFinder, data, log, () => State.Freshness.MarkRevalidated(FreshnessKeys.PartyFinder, "listing"));
@@ -253,6 +256,9 @@ public sealed class LiveGame : ILiveGame, IDisposable
 
     public Task<Workshop?> GetWorkshopAsync(CancellationToken ct) =>
         RunAsync(() => playerState.IsLoaded ? workshop.Read(State.GetPlayer().CurrentWorld.Name) : null, ct);
+
+    public Task<Journey?> GetJourneyAsync(IReadOnlyList<uint> quests, IReadOnlyList<uint> duties, CancellationToken ct) =>
+        RunAsync(() => playerState.IsLoaded ? journey.Read(quests, State.GetDutyUnlocks(duties), State.GetPlayer(), State.GetEquipment().AverageItemLevel) : null, ct);
 
     public async Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct)
     {

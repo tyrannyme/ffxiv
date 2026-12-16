@@ -171,27 +171,7 @@ public sealed class ItemCards(GameFiles files, HttpClient http, ILiveGame? game)
         {
             if (by is null || (string?)by["zone"] is not { } zone || ItemTools.Number(by["x"]) is not { } x || ItemTools.Number(by["y"]) is not { } y)
                 return null;
-            var map = files.FindMap(zone);
-            var known = files.Zones.Find(zone);
-            return ItemTools.Tidy(new JsonObject
-            {
-                ["zone"] = zone,
-                ["x"] = Math.Round(x, 1),
-                ["y"] = Math.Round(y, 1),
-                ["picture"] = map is null ? null : $"/game/map/{map.Value.Id}.png",
-                ["size"] = map?.Size,
-                ["aetheryte"] = known?.FindAetheryte(x, y)?.Id,
-                ["near"] = known is null ? null : FindNear(known, x, y),
-            });
-        }
-
-        // "here" is close enough to see the person. On another floor of the zone it is another map.
-        string? FindNear(Zone zone, double x, double y)
-        {
-            if (mine?.At is not { } at || at.Zone != zone.Id)
-                return null;
-            var (left, top) = zone.ToMap(at.X, at.Z);
-            return at.Map == zone.MapId && Math.Sqrt(Math.Pow(left - x, 2) + Math.Pow(top - y, 2)) <= 1 ? "here" : "zone";
+            return DescribePlace(files, zone, x, y, mine?.At);
         }
 
         JsonObject[] Costs(JsonNode? list) => [.. ItemTools.List(list).OfType<JsonObject>()
@@ -212,5 +192,31 @@ public sealed class ItemCards(GameFiles files, HttpClient http, ILiveGame? game)
             ItemTools.List(people).OfType<JsonObject>().OrderBy(person => person["aetheryte"] is not null ? 0 : person["x"] is not null ? 1 : 2).FirstOrDefault();
         static JsonObject? Named(string? name) => name is null ? null : new JsonObject { ["name"] = name };
         static string Picture(ItemMatch item) => $"/game/icon/{item.Icon}.png";
+    }
+
+    /// <summary>A spot for a card, with its map and how close the player is.</summary>
+    internal static JsonObject DescribePlace(GameFiles files, string zone, double x, double y, Standing? at)
+    {
+        var map = files.FindMap(zone);
+        var known = files.Zones.Find(zone);
+        return ItemTools.Tidy(new JsonObject
+        {
+            ["zone"] = zone,
+            ["x"] = Math.Round(x, 1),
+            ["y"] = Math.Round(y, 1),
+            ["picture"] = map is null ? null : $"/game/map/{map.Value.Id}.png",
+            ["size"] = map?.Size,
+            ["aetheryte"] = known?.FindAetheryte(x, y)?.Id,
+            ["near"] = known is null ? null : FindNear(known, x, y, at),
+        });
+    }
+
+    /// <summary>"here" is close enough to see the person. On another floor of the zone it is another map.</summary>
+    private static string? FindNear(Zone zone, double x, double y, Standing? at)
+    {
+        if (at is null || at.Zone != zone.Id)
+            return null;
+        var (left, top) = zone.ToMap(at.X, at.Z);
+        return at.Map == zone.MapId && Math.Sqrt(Math.Pow(left - x, 2) + Math.Pow(top - y, 2)) <= 1 ? "here" : "zone";
     }
 }

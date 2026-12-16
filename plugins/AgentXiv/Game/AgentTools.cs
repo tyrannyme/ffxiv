@@ -4,6 +4,7 @@ using AgentXiv.ChatGpt;
 using AgentXiv.Chats;
 using AgentXiv.Game.Diary;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Unlocks;
 
 namespace AgentXiv.Game;
 
@@ -13,8 +14,8 @@ namespace AgentXiv.Game;
 /// </summary>
 public static class AgentTools
 {
-    public static IReadOnlyList<Tool> Create(GameFiles files, RaidGuides guides, HttpClient http, ItemCards cards, CraftTools crafts, DiaryBook diary, PlayerClock clock, ILiveGame? game, AgentName name) =>
-        [.. QuestionTool.Create(), name.CreateTool(), .. files.CreateTools(), .. new ItemTools(files, http).Create(), .. new GearTool(files, http, game).Create(), .. new UpgradeTool(files, http, cards, game).Create(), .. crafts.Create(), diary.CreateTool(), .. new NewsTool(http, clock).Create(),
+    public static IReadOnlyList<Tool> Create(GameFiles files, RaidGuides guides, HttpClient http, ItemCards cards, CraftTools crafts, DiaryBook diary, UnlockTools unlocks, PlayerClock clock, ILiveGame? game, AgentName name) =>
+        [.. QuestionTool.Create(), name.CreateTool(), .. files.CreateTools(), .. new ItemTools(files, http).Create(), .. new GearTool(files, http, game).Create(), .. new UpgradeTool(files, http, cards, game).Create(), .. crafts.Create(), diary.CreateTool(), .. unlocks.Create(), .. new NewsTool(http, clock).Create(),
             .. new TimeTools(files, clock, game).Create(), .. guides.CreateTools(), .. game?.Tools ?? [],
             .. game?.Organizer is { } organizer ? new InventoryTools(organizer, new GearSheets(files, http)).Create() : []];
 }

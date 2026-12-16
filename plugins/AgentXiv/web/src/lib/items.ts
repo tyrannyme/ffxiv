@@ -1,5 +1,6 @@
 import { readDiary } from "./diary";
 import { linkPhrases, type Node, type Phrase } from "./link-phrases";
+import { readUnlock } from "./unlock";
 
 /** From `/api/items`: the number, the icon, the item level when it is worn, its place in `kinds`, and whether something else has its name. */
 export type ItemList = {
@@ -122,9 +123,15 @@ function markInline(node: Node) {
     const craft = child.tagName === "a" ? readCraft(href) : undefined;
     const id = item?.id ?? craft?.id;
     const day = child.tagName === "a" ? readDiary(href) : undefined;
+    const unlock = child.tagName === "a" ? readUnlock(href) : undefined;
     if (id && !isAlone) child.properties = { ...child.properties, href: `/item/${id}/inline` };
     else if (day && !isAlone)
       child.properties = { ...child.properties, href: `/diary/${day.id}/inline` };
+    else if (unlock && !isAlone)
+      child.properties = {
+        ...child.properties,
+        href: `/unlock/${unlock.kind}/${unlock.id}/inline`,
+      };
     else markInline(child);
   }
 }
