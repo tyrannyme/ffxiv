@@ -42,7 +42,7 @@ Square Enix doesn't allow mods or other third-party tools, so using them is at y
 
 [Tell us what happened](https://github.com/tyrannyme/ffxiv/issues/new): which mod, what you were doing in the game, and the error if you saw one. Leave out character names and chat.
 
-Want to change a mod, write one, or connect your own program to the game? Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Want to change a mod or write one? Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 

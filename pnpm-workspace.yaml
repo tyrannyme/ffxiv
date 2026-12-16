@@ -1,20 +1,9 @@
 packages:
-  - apps/*
   - plugins/*/web
 minimumReleaseAgeExclude:
-  - "@ai-sdk/*"
-  - "@next/*"
   - "@rolldown/*"
   - "@shadcn/*"
-  - "@vercel/*"
-  - "@workflow/*"
-  - ai
-  - experimental-ai-sdk-code-mode
-  - eve
-  - nitro
-  - next
   - rolldown
-  - workflow
 allowBuilds:
   esbuild: false
   sharp: false

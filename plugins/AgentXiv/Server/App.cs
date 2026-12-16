@@ -18,7 +18,7 @@ namespace AgentXiv.Server;
 
 public sealed record AppOptions
 {
-    /// <summary>The old app uses this port too, and so does a second copy of the game.</summary>
+    /// <summary>A second copy of the game uses this port too.</summary>
     public const int DefaultPort = Variant.Port;
 
     /// <summary>The folder with index.html.</summary>

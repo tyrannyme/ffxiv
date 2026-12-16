@@ -1,12 +1,8 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "ignorePatterns": [
-    "apps/agent-xiv/lib/raid-mode/generated/raid-assets.json",
     "**/*.md",
     ".repos/**",
-    "apps/agent-xiv/.eve/**",
-    "apps/agent-xiv/.next/**",
-    "apps/agent-xiv/.output/**",
     "plugins/*/web/dist/**",
     "site/dist/**",
     "plugins/**/packages.lock.json",

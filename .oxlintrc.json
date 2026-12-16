@@ -5,22 +5,13 @@
     "perf": "warn",
     "suspicious": "warn"
   },
-  "ignorePatterns": [
-    ".repos/**",
-    "apps/agent-xiv/.eve/**",
-    "apps/agent-xiv/.next/**",
-    "apps/agent-xiv/.output/**",
-    "plugins/*/web/dist/**",
-    "site/dist/**"
-  ],
+  "ignorePatterns": [".repos/**", "plugins/*/web/dist/**", "site/dist/**"],
   "overrides": [
     {
       "files": ["plugins/*/web/**"],
       "rules": {
         "jsx-a11y/anchor-has-content": "off",
-        "jsx-a11y/control-has-associated-label": "off",
-        "nextjs/no-html-link-for-pages": "off",
-        "nextjs/no-img-element": "off"
+        "jsx-a11y/control-has-associated-label": "off"
       }
     },
     {
@@ -30,7 +21,6 @@
         "jsx-a11y/heading-has-content": "off",
         "jsx-a11y/label-has-associated-control": "off",
         "jsx-a11y/no-noninteractive-element-interactions": "off",
-        "nextjs/no-img-element": "off",
         "promise/always-return": "off",
         "typescript/consistent-return": "off",
         "typescript/no-unnecessary-type-assertion": "off",
@@ -44,7 +34,6 @@
     "unicorn",
     "react",
     "react-perf",
-    "nextjs",
     "import",
     "jsx-a11y",
     "promise",
@@ -68,7 +57,6 @@
     "jsx-a11y/media-has-caption": "warn",
     "jsx-a11y/no-noninteractive-element-interactions": "warn",
     "jsx-a11y/prefer-tag-over-role": "off",
-    "nextjs/no-img-element": "warn",
     "oxc/no-map-spread": "off",
     "react-perf/jsx-no-jsx-as-prop": "off",
     "react-perf/jsx-no-new-array-as-prop": "off",
@@ -79,9 +67,6 @@
     "typescript/no-unsafe-type-assertion": "off"
   },
   "settings": {
-    "next": {
-      "rootDir": ["apps/agent-xiv"]
-    },
     "react": {
       "version": "19"
     }

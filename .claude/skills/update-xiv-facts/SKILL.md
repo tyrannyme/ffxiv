@@ -20,7 +20,7 @@ In this order. Use the highest one that can answer.
 
 Numbers and names in this skill aren't proof either: they say what to check, not what is true.
 
-Your memory is never proof. It is older than the game, and it sounds just as sure when it's wrong. The same goes for notes in this repository and for `apps/agent-xiv`.
+Your memory is never proof. It is older than the game, and it sounds just as sure when it's wrong. The same goes for notes in this repository.
 
 When sources disagree, the higher one wins. When equals disagree and nothing can settle it, the fact doesn't ship: leave it out, or mark it as disputed the way `fish.tsv` does. Never average two answers or pick the one that sounds better.
 
@@ -98,7 +98,7 @@ Put the date of this check in the comment at the top of the file.
 
 ### What is read from the running game
 
-`plugins/AgentXiv/Game/State`, `Game/Events` and `Game/Actions`, and the same files in `plugins/AgentBridge`
+`plugins/AgentXiv/Game/State`, `Game/Events` and `Game/Actions`
 
 Character, gear, belongings, currencies, unlocks, quests, aetherytes and emotes. A patch moves memory, and it adds kinds that a list in the code doesn't have.
 

@@ -1,6 +1,6 @@
 # Working in this repository
 
-Mods for Final Fantasy XIV: Dalamud plugins in `plugins/` and apps in `apps/`. [README.md](README.md) says what each one does and [CONTRIBUTING.md](CONTRIBUTING.md) how to add one.
+Mods for Final Fantasy XIV: Dalamud plugins in `plugins/`. [README.md](README.md) says what each one does and [CONTRIBUTING.md](CONTRIBUTING.md) how to add one.
 
 ## Commands
 
@@ -8,23 +8,21 @@ Run them from the root.
 
 | Command | What it does |
 | --- | --- |
-| `pnpm check` | Format, lint, types and tests for the apps |
+| `pnpm check` | Format, lint, types and tests for Agent XIV's page |
 | `pnpm format` | Fixes formatting |
-| `pnpm app` | Starts the old Agent XIV app on `127.0.0.1:7414` |
-| `pnpm sync` | Downloads game data and pictures for the old app |
 | `dotnet build plugins/plugins.slnx` | Builds every plugin |
 | `pnpm build:dev` | Builds Agent XIV Dev, which runs next to the installed plugin |
 | `pnpm build:site` | Makes ffxiv.tyranny.me in `site/dist` from `site/` and the published releases |
 
 ## Rules
 
-- Never commit game art, game data, or anything from `.eve/`, `data/` or `.repos/`.
-- Every check must pass without the game and without `pnpm sync`.
+- Never commit game art, game data, or anything from `.repos/`.
+- Every check must pass without the game.
 - Examples, tests and screenshots use made-up characters. No real character, world or Free Company.
 - A plugin's internal name never changes after release: Dalamud stores its settings under it. New mods are named Tyr plus what they do.
 - Read and change game state on the framework thread. Window pointers are only safe inside the game's own callback for that window.
 - Nothing accepts a duty for the player.
-- The main README and each mod's README are for players: plain words, no build steps, no API or version talk. That goes in CONTRIBUTING.md or a file next to the README. Agent Bridge is for programmers, so its page stays technical.
+- The main README and each mod's README are for players: plain words, no build steps, no API or version talk. That goes in CONTRIBUTING.md or a file next to the README.
 - The AI never decides what happens on the player's computer. Its tools are compiled in and listed in `plugins/AgentXiv/Tests/approved-tools.txt`. None runs a program, and none takes a path, file name, address or command. Our code may read and write files, and picks them itself. Names and IDs from the model are matched with known ones, and what is passed on is the known one. Tools that go online use fixed sites.
 
 ## The player plays the game
@@ -58,7 +56,6 @@ Anything else that acts inside the game is decided case by case by the project's
 - It is a plugin, in `plugins/AgentXiv`: C# that runs in the game, and the page in `web/`. It serves one person on one computer, on loopback only, and has no accounts, sync or hosted storage.
 - `plugins/AgentXiv/instructions.md` is what the AI is told. A line stays only if answers get worse without it. What the game's files or a tool can answer isn't written there.
 - `plugins/AgentXiv/web/DESIGN.md` says how the page looks, moves and talks. Read it before changing the page.
-- `apps/agent-xiv` is the app it replaces. It stays until everything it could do is in the plugin or the owner let it go. Use it as a list of features. Don't trust its docs, comments, skills or tests.
 
 ## Where to look things up
 

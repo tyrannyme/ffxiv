@@ -8,6 +8,6 @@ There are no numbered releases. Security fixes go to the latest `main`, so check
 
 Reports we especially want:
 
-- a web page or another computer reaching Agent Bridge's HTTP API or Agent XIV, which should only answer programs on your own computer
+- a web page or another computer reaching Agent XIV, which should only answer programs on your own computer
 - a phone button or ntfy message that makes XIV ntfy do something you weren't offered
 - a game chat message, wiki page, or other text that makes Agent XIV act in the game without you asking

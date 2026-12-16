@@ -1,14 +1,11 @@
 {
   "name": "ffxiv",
   "private": true,
-  "description": "Final Fantasy XIV mods and tools: Dalamud plugins and a local companion app.",
+  "description": "Final Fantasy XIV mods: Dalamud plugins.",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "app": "pnpm --filter agent-xiv dev",
-    "sync": "pnpm --filter agent-xiv sync",
-    "build": "pnpm build:app && pnpm build:web && pnpm build:plugins",
-    "build:app": "pnpm --filter agent-xiv build",
+    "build": "pnpm build:web && pnpm build:plugins",
     "build:dev": "node scripts/check-duty.mjs && pnpm build:web && dotnet build plugins/AgentXiv/AgentXiv.csproj -p:Dev=true",
     "build:site": "node scripts/build-site.mjs",
     "build:web": "pnpm --filter agent-xiv-web build",

@@ -1,8 +1,0 @@
-{
-  "Author": "Tyranny",
-  "Name": "Agent Bridge",
-  "Punchline": "For programmers: lets programs on your PC read the game and act in it.",
-  "Description": "Runs a small HTTP server on your own PC (127.0.0.1) that local programs can use to read live game state and to act for you.\n\nIt reports your character, target, party, inventory, currency, chat, quests, unlocks, recent events and more, and can take screenshots. It can also target, emote, change gear sets, walk and travel. Walking needs the vnavmesh plugin and travel needs Lifestream.\n\nCommands:\n/agentbridge - open or close the main window\n/ab - short for /agentbridge",
-  "ApplicableVersion": "any",
-  "Tags": ["agent", "ai", "http", "utility"]
-}

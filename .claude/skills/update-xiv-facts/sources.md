@@ -11,7 +11,7 @@ Tried on 2026-12-15, for patch 7.58. "Opens" means with a plain request. Two sou
 | Times in those texts | `<setresettime(17,2)>` is 17:00 in Japan on weekday 2, with Sunday as 0. That is Tuesday, 08:00 UTC |
 | What a tool of Agent XIV answers | `DevHost ask <sqpack folder> <tool> '<json>'` |
 | Which items a patch added | `https://v2.xivapi.com/api/sheet/Item?version=7.58`, compared with the version before |
-| The running game, reading only | Agent XIV Dev or Agent Bridge on this computer |
+| The running game, reading only | Agent XIV Dev on this computer |
 
 Articles on the web repeat each other's mistakes about resets and limits. The game's own texts have nearly all of them.
 
