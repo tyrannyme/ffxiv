@@ -96,6 +96,9 @@ public sealed class FreshnessRegistry
         Register(FreshnessKeys.Events, FreshnessKind.Buffered,
             "Persisted rolling game-event log (SQLite). revalidatedAt = last event appended; survives plugin reload.");
 
+        Register(FreshnessKeys.PartyFinder, FreshnessKind.Buffered,
+            "Party Finder listings of the last 15 minutes. The game sends them while its window is open.");
+
         // Fetched remote storage (UI / network)
         Register(FreshnessKeys.SaddleBag, FreshnessKind.Fetched,
             "Chocobo saddlebag. Open Inventory Buddy / saddlebag UI so the server fills containers; then inventory events revalidate.");
@@ -361,6 +364,7 @@ public static class FreshnessKeys
     public const string Unlocks = "unlocks";
     public const string Chat = "chat";
     public const string Events = "events";
+    public const string PartyFinder = "party-finder";
     public const string Appearance = "appearance";
     public const string Examine = "examine";
     public const string SaddleBag = "saddlebag";

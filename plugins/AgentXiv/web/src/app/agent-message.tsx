@@ -355,6 +355,7 @@ const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: stri
   ingame_get_nearby: ["Looking around you", "Looked around you"],
   ingame_get_open_tasks: ["Checking what you have left", "Checked what you have left"],
   ingame_get_party: ["Looking at your party", "Looked at your party"],
+  ingame_get_party_finder: ["Looking through Party Finder", "Looked through Party Finder"],
   ingame_get_player: ["Looking at your character", "Looked at your character"],
   ingame_get_raid_mode: ["Watching the fight", "Watched the fight"],
   ingame_get_situation: ["Checking where you are", "Checked where you are"],

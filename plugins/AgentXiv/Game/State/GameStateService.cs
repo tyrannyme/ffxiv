@@ -14,7 +14,6 @@ using Dalamud.Game.ClientState.Objects.SubKinds;
 using Dalamud.Game.ClientState.Objects.Types;
 using IGameObject = Dalamud.Game.ClientState.Objects.Types.IGameObject;
 using Dalamud.Game.Config;
-using Dalamud.Game.Gui.PartyFinder.Types;
 using Dalamud.Game.Inventory;
 using Dalamud.Game.Inventory.InventoryEventArgTypes;
 using Dalamud.Game.Network.Structures;
@@ -35,7 +34,7 @@ namespace AgentXiv.Game.State;
 
 /// <summary>
 /// Reads the game state as plain snapshots, for the agent and the interface. Keeps what the game
-/// only announces once: chat, market board and Party Finder listings, and duty progress.
+/// only announces once: chat and duty progress.
 /// All members must be used on the framework thread.
 /// </summary>
 public sealed class GameStateService : IDisposable

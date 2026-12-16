@@ -60,6 +60,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
         IToastGui toasts,
         IMarketBoard marketBoard,
         IGameGui gui,
+        IPartyFinderGui partyFinder,
         IFramework framework,
         IAddonLifecycle addons,
         ITextureProvider textures,
@@ -76,6 +77,8 @@ public sealed class LiveGame : ILiveGame, IDisposable
         openTasks = new OpenTasksReader(playerState, data, timers, log);
         State = new GameStateService(
             clientState, playerState, data, objects, condition, targets, party, buddies, duty, fates, inventory, aetherytes, unlocks, chat, gui, addons, log);
+        PartyFinder = new PartyFinder(partyFinder, data, log, () => State.Freshness.MarkRevalidated(FreshnessKeys.PartyFinder, "listing"));
+        clientState.Logout += OnLogout;
         Events = new GameEventLog(
             pluginInterface.ConfigDirectory.FullName, log, onAppend: () => State.Freshness.MarkRevalidated(FreshnessKeys.Events, "game_event"));
         Watcher = new GameEventWatcher(
@@ -97,6 +100,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     public Organizer? Organizer { get; }
 
     internal GameStateService State { get; }
+    internal PartyFinder PartyFinder { get; }
     internal GameEventLog Events { get; }
     internal GameEventWatcher Watcher { get; }
     internal Zones Zones { get; }
@@ -113,8 +117,13 @@ public sealed class LiveGame : ILiveGame, IDisposable
         Camera.Dispose();
         Watcher.Dispose();
         Events.Dispose();
+        clientState.Logout -= OnLogout;
+        PartyFinder.Dispose();
         State.Dispose();
     }
+
+    /// <summary>The next character may be on another data center.</summary>
+    private void OnLogout(int type, int code) => PartyFinder.Clear();
 
     /// <summary>Answers a tool: the text for the model, and the IDs and numbers for what it does next.</summary>
     internal async Task<ToolResult> AnswerAsync<T>(string source, Func<T> read, Func<T, (string Text, object? Facts)> format, CancellationToken ct)
