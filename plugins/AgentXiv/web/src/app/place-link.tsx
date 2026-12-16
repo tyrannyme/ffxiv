@@ -2,6 +2,7 @@ import {
   createContext,
   type MouseEvent,
   type ReactNode,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -42,16 +43,12 @@ const ShownOnCards = createContext<Shown | undefined>(undefined);
 /** Around one answer, so that a place with a card isn't offered a second time in the words. */
 export function PlacesInAnswer({ children }: Readonly<{ children: ReactNode }>) {
   const [spots, setSpots] = useState<readonly Spot[]>([]);
-  const shown = useMemo<Shown>(
-    () => ({
-      add: (spot) => {
-        setSpots((known) => [...known, spot]);
-        return () => setSpots((known) => known.filter((one) => one !== spot));
-      },
-      spots,
-    }),
-    [spots],
-  );
+  // The same function every time: a card takes its place out and adds it again when this changes.
+  const add = useCallback<Shown["add"]>((spot) => {
+    setSpots((known) => [...known, spot]);
+    return () => setSpots((known) => known.filter((one) => one !== spot));
+  }, []);
+  const shown = useMemo<Shown>(() => ({ add, spots }), [add, spots]);
   return <ShownOnCards value={shown}>{children}</ShownOnCards>;
 }
 
