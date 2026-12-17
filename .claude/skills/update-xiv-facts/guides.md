@@ -41,4 +41,6 @@ A card is confirmed when the game's data or the code of BossMod or cactbot has w
 6. Somebody else checks a sample: a different agent, with the guide and the sources, and without the first one's reasons. A new card goes wrong the same way as an old one.
 7. When every card was compared, set `checkedOn` in the guide to that day, and the day and revision of each source you read. Leave it out when a card couldn't be checked. `reviewState` is for players who did the duty.
 
-Start agents with few guides each, four to six, and no memory of the others. Give them this page, the folder with the proof, and `the-navel-hard.json` as the example. Let them write down, for every card, what proved it.
+Work through the guides yourself, six at a time, and commit after each batch. Write down, for every card, what proved it. `the-navel-hard.json` is the example.
+
+For step 6, start one agent, and wait for it before the next. Give it this page, the guides of the batch and the folder with the proof. Never start several at once unless the owner asks for that. After a patch, take the guides the patch touched, then say how many others are left and let the owner choose.
