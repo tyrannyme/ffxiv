@@ -27,6 +27,8 @@ This is an early version. A welcome tour is still to come.
 - "Store all the weapons I don't need in my saddlebag. I'm only doing one ultimate right now."
 - "Make me look like a haunted librarian, with what I already own."
 - "I want that dwarf mount. Make it a goal."
+- "What am I closest to finishing?"
+- "Tell me when my retainers are back."
 - "Where did that player get their outfit?"
 - "Take a picture of my game without the interface."
 - "Put a flag on the map where I'm standing."
@@ -43,7 +45,9 @@ It can put an outfit together from what you own, and a button shows it on your c
 
 When it suggests a dungeon or a roulette, a button joins the queue and another opens the Duty Finder there. Only you can press them, and when a duty is ready, only you can enter it.
 
-Pin what you want, such as a mount or a rank with a tribe. It stands under your character with how far you are and what you can do for it today.
+Pin what you want, such as a mount or a rank with a tribe. It stands under your character with how far you are and what you can do for it today. Not sure what to go for? Ask what you're closest to finishing.
+
+It can also tell you when something is there: a fish, the weather, a boat, your retainers, or enough of a currency. You hear it in the game while Agent XIV is running, and on your phone too if you use [XIV ntfy](../XivNtfy).
 
 It won't play the game for you. It tells you where to go, with a button to teleport to the nearest aetheryte if you press it. The walking, fighting, crafting, buying and chatting are yours.
 
@@ -51,7 +55,7 @@ It won't play the game for you. It tells you where to go, with a button to telep
 
 ## Where your chats go
 
-Your chats, your diary and your goals are saved on your own computer. We don't run a server and never see them. What you ask, and what it sees in your game to answer you, goes to OpenAI.
+Your chats, your diary, your goals and what you wait for are saved on your own computer. We don't run a server and never see them. What you ask, and what it sees in your game to answer you, goes to OpenAI.
 
 ## Something broken?
 

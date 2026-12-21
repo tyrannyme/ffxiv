@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
 using AgentXiv.Game.Actions;
+using AgentXiv.Game.Closest;
 using AgentXiv.Game.Duties;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
@@ -240,6 +241,12 @@ public sealed class FakeGame(
 
     /// <summary>Trusted with everybody, and they own nothing that anybody asks about.</summary>
     public Task<Standings?> GetStandingsAsync(IReadOnlyList<GameThing> things, CancellationToken ct) => Task.FromResult<Standings?>(new(1, files.Societies.ToDictionary(society => society.Id, _ => (4, 320)), new HashSet<GameThing>()));
+
+    /// <summary>The game says that some are nearly complete, and the server knows how far each is.</summary>
+    public Task<AchievementsNow?> GetAchievementsAsync(IReadOnlyList<uint> asked, CancellationToken ct) => Task.FromResult<AchievementsNow?>(new([1, 303, 1014, 2341], asked.Where(id => id % 2 == 0).ToHashSet()));
+
+    public Task<IReadOnlyDictionary<uint, (long Have, long Need)>> GetAchievementProgressAsync(IReadOnlyList<uint> asked, CancellationToken ct) =>
+        Task.FromResult<IReadOnlyDictionary<uint, (long, long)>>(asked.Where(id => id != 303).ToDictionary(id => id, id => (80 + (long)id % 19, 100L)));
 
     private static readonly HashSet<uint> Taken = [5, 6];
     private (QueuePick Pick, DateTimeOffset Since)? queue;

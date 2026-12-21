@@ -13,7 +13,7 @@ namespace AgentXiv.Game;
 public sealed class TimeTools(GameFiles files, PlayerClock clock, ILiveGame? game)
 {
     /// <summary>The clock only knows the next change to or from summer time, so it would be wrong further ahead.</summary>
-    private static readonly TimeSpan Ahead = TimeSpan.FromDays(60);
+    internal static readonly TimeSpan Ahead = TimeSpan.FromDays(60);
 
     private const int Most = 10;
 
@@ -165,7 +165,7 @@ public sealed class TimeTools(GameFiles files, PlayerClock clock, ILiveGame? gam
     }
 
     /// <summary>The boats of both lines from the one that is boarding on, for one turn of their table.</summary>
-    private static IEnumerable<(DateTimeOffset Leaves, string Line)> FindBoats(Almanac almanac, DateTimeOffset from, Func<string, bool> matches)
+    internal static IEnumerable<(DateTimeOffset Leaves, string Line)> FindBoats(Almanac almanac, DateTimeOffset from, Func<string, bool> matches)
     {
         var boarding = FixedTimes.Boats;
         var first = boarding.OpenUntil(from) is null ? boarding.NextAfter(from) : boarding.NextAfter(from) - boarding.Every;
@@ -184,26 +184,41 @@ public sealed class TimeTools(GameFiles files, PlayerClock clock, ILiveGame? gam
     private static string DescribeVoyage(string line, Voyage voyage) =>
         $"{line} route, {voyage.Route} {voyage.Stops[^1].TimeOfDay}: {string.Join(", then ", voyage.Stops.Select(stop => $"{stop.Name} ({stop.TimeOfDay})"))}";
 
+    /// <summary>The item with this name that is gathered or fished. Null with a problem when there is none, or more than one.</summary>
+    internal static ItemMatch? FindCaught(GameFiles files, string asked, out string problem)
+    {
+        problem = "";
+        if (files.FindItem(asked) is { } exact)
+            return exact;
+        var caught = files.Almanac.Nodes.SelectMany(node => node.Items).Concat(files.Almanac.FishingPlaces.SelectMany(place => place.Fish)).ToHashSet();
+        var matches = files.FindItems(asked, int.MaxValue).Where(match => caught.Contains(match.Id)).Take(Most).ToArray();
+        if (matches.Length == 1)
+            return matches[0];
+        problem = matches.Length == 0 ? $"Nothing that is gathered or fished is called \"{asked}\". search_items finds the right name."
+            : $"Several match, so ask for one of them: {string.Join(", ", matches.Select(match => match.Name))}.";
+        return null;
+    }
+
+    /// <summary>The spot that is known best for a fish. Some facts only hold for one place, so that comes first.</summary>
+    internal static FishingPlace? FindSpot(Almanac almanac, uint fish)
+    {
+        var needs = almanac.Fish.GetValueOrDefault(fish);
+        var places = almanac.FishingPlaces.Where(place => place.Fish.Contains(fish)).ToArray();
+        return places.FirstOrDefault(place => place.Id == needs?.Spot) ?? places.FirstOrDefault();
+    }
+
+    /// <summary>Where the ocean fishing boats stop to catch it. Empty for every other fish.</summary>
+    internal static IReadOnlySet<string> FindStops(Almanac almanac, uint fish)
+    {
+        var places = almanac.FishingPlaces.Where(place => place.Fish.Contains(fish)).Select(place => place.Id).ToHashSet();
+        return almanac.Voyages.SelectMany(pair => pair.Indigo.Stops.Concat(pair.Ruby.Stops)).Where(stop => stop.Places.Any(places.Contains)).Select(stop => stop.Name).ToHashSet();
+    }
+
     internal string DescribeCatch(string asked, DateTimeOffset now)
     {
         var almanac = files.Almanac;
-        ItemMatch item;
-        if (files.FindItem(asked) is { } exact)
-        {
-            item = exact;
-        }
-        else
-        {
-            var caught = almanac.Nodes.SelectMany(node => node.Items).Concat(almanac.FishingPlaces.SelectMany(place => place.Fish)).ToHashSet();
-            var matches = files.FindItems(asked, int.MaxValue).Where(match => caught.Contains(match.Id)).Take(Most).ToArray();
-            if (matches.Length != 1)
-            {
-                return matches.Length == 0 ? $"Nothing that is gathered or fished is called \"{asked}\". search_items finds the right name."
-                    : $"Several match, so ask for one of them: {string.Join(", ", matches.Select(match => match.Name))}.";
-            }
-
-            item = matches[0];
-        }
+        if (FindCaught(files, asked, out var problem) is not { } item)
+            return problem;
 
         var text = new StringBuilder();
         var nodes = almanac.Nodes.Where(node => node.Items.Contains(item.Id)).OrderBy(node => node.Hours.Count > 0).ThenBy(node => node.Level).ToArray();
@@ -226,8 +241,7 @@ public sealed class TimeTools(GameFiles files, PlayerClock clock, ILiveGame? gam
     private void DescribeFish(StringBuilder text, Almanac almanac, ItemMatch item, FishingPlace[] places, DateTimeOffset now)
     {
         var page = $"https://www.garlandtools.org/db/#item/{item.Id}";
-        var onBoats = almanac.Voyages.SelectMany(pair => pair.Indigo.Stops.Concat(pair.Ruby.Stops))
-            .Where(stop => places.Any(place => stop.Places.Contains(place.Id))).Select(stop => stop.Name).ToHashSet();
+        var onBoats = FindStops(almanac, item.Id);
         if (onBoats.Count > 0)
         {
             text.AppendLine($"{item.Name} is only caught from the ocean fishing boats, at {string.Join(" and ", onBoats)}. The next that stop there:");
@@ -238,8 +252,7 @@ public sealed class TimeTools(GameFiles files, PlayerClock clock, ILiveGame? gam
         }
 
         var needs = almanac.Fish.GetValueOrDefault(item.Id);
-        // Some facts only hold for one place, so that comes first.
-        var best = places.FirstOrDefault(place => place.Id == needs?.Spot) ?? places.FirstOrDefault();
+        var best = FindSpot(almanac, item.Id);
         if (best is not null)
         {
             text.AppendLine($"{item.Name} is {(best.IsSpearfishing ? "speared" : "fished")} at:");

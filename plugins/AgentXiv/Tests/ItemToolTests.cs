@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
 using AgentXiv.Game;
+using AgentXiv.Game.Closest;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Looks;
 using Xunit;
@@ -26,7 +27,8 @@ internal static class MadeUpGame
         Gear: new Dictionary<uint, GearMatch> { [100] = new([11, 12], new HashSet<uint> { 200 }) },
         Syncs: new Dictionary<uint, int> { [539] = 1, [1094] = 0 },
         Dyes: [new Dye(1, "Moon Black", 0x101010, [101]), new Dye(2, "Moon Red", 0xA01020, [])],
-        Societies: [new Society(5, "Moon Rabbits", 7, 3, 101)]));
+        Societies: [new Society(5, "Moon Rabbits", 7, 3, 101)],
+        Achievements: [new AchievementMatch(40, "Hop to It", "Hop 300 times.", 9, 10, 0, "the Hopper")]));
 
     private sealed class Names : IFightNames
     {

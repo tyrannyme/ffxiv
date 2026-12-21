@@ -1,9 +1,11 @@
+import { readClosest } from "./closest";
 import { readDiary } from "./diary";
 import { readDuty } from "./duty";
 import { linkPhrases, type Node, type Phrase } from "./link-phrases";
 import { readGoal } from "./goals";
 import { readOutfit } from "./outfit";
 import { readParties } from "./parties";
+import { readReminder } from "./reminders";
 import { hasContent } from "./gather-list";
 import { gatherStory, readStory } from "./story";
 import { gatherUnlocks, readUnlock, readUnlocks } from "./unlock";
@@ -126,12 +128,14 @@ const isCard = (node: Node) => {
     node.tagName === "a" &&
     [
       readItem,
+      readClosest,
       readCraft,
       readDiary,
       readDuty,
       readGoal,
       readOutfit,
       readParties,
+      readReminder,
       readUnlock,
       readUnlocks,
       readStory,
@@ -194,6 +198,8 @@ function markInline(node: Node) {
     const item = child.tagName === "a" ? readItem(href) : undefined;
     const craft = child.tagName === "a" ? readCraft(href) : undefined;
     const id = item?.id ?? craft?.id;
+    const closest = child.tagName === "a" ? readClosest(href) : undefined;
+    const reminder = child.tagName === "a" ? readReminder(href) : undefined;
     const day = child.tagName === "a" ? readDiary(href) : undefined;
     const duty = child.tagName === "a" ? readDuty(href) : undefined;
     const goal = child.tagName === "a" ? readGoal(href) : undefined;
@@ -207,6 +213,10 @@ function markInline(node: Node) {
       child.properties = { ...child.properties, href: `/duty/${duty.id}/inline` };
     else if (goal && !isAlone)
       child.properties = { ...child.properties, href: `/goal/${goal.id}/inline` };
+    else if (closest && !isAlone)
+      child.properties = { ...child.properties, href: `/closest/${closest.id}/inline` };
+    else if (reminder && !isAlone)
+      child.properties = { ...child.properties, href: `/reminder/${reminder.id}/inline` };
     else if (outfit && !isAlone)
       child.properties = { ...child.properties, href: `/outfit/${outfit.id}/inline` };
     else if (parties && !isAlone)

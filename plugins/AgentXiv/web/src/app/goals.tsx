@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { describeNow, type Goal, type GoalTask } from "@/lib/goals";
 import { cn } from "@/lib/utils";
 import { ItemIcon } from "./item-name";
-import { dropGoal, pinGoal, useFreshGoals, useGoals } from "./use-goals";
+import { dropGoal, type GoalWish, pinGoal, useFreshGoals, useGoals } from "./use-goals";
 
 /** What the player wants, under their character. A row opens to what it takes. */
 export function GoalList() {
@@ -122,7 +122,7 @@ function Task({ task }: Readonly<{ task: GoalTask }>) {
   );
 }
 
-function Bar({ className, percent }: Readonly<{ className?: string; percent: number }>) {
+export function Bar({ className, percent }: Readonly<{ className?: string; percent: number }>) {
   return (
     <span
       aria-hidden="true"
@@ -137,10 +137,7 @@ function Bar({ className, percent }: Readonly<{ className?: string; percent: num
 }
 
 /** On the card of an item or of something to unlock. Gone once it is a goal, which then stands under the character. */
-export function PinGoalButton({
-  name,
-  what,
-}: Readonly<{ name: string; what: Parameters<typeof pinGoal>[0] }>) {
+export function PinGoalButton({ name, what }: Readonly<{ name: string; what: GoalWish }>) {
   const isGoal = useGoals().some((goal) => goal.name === name);
   const [isBusy, setIsBusy] = useState(false);
   return (

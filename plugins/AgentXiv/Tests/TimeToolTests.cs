@@ -11,7 +11,7 @@ namespace AgentXiv.Tests;
 public sealed class TimeToolTests
 {
     /// <summary>The start of a day in Eorzea, and of a month.</summary>
-    private static readonly DateTimeOffset Midnight = DateTimeOffset.FromUnixTimeSeconds(1_767_225_600 / (4200 * 32) * (4200 * 32));
+    internal static readonly DateTimeOffset Midnight = DateTimeOffset.FromUnixTimeSeconds(1_767_225_600 / (4200 * 32) * (4200 * 32));
 
     private static readonly WeatherZone Harbor = new(1, "Moon Harbor", [new(50, 1, "Clear Skies"), new(100, 7, "Rain")], false);
 
@@ -38,10 +38,10 @@ public sealed class TimeToolTests
         }.Select(FishNeeds.Parse).ToDictionary(fish => fish.Id),
         new HashSet<uint> { 104 });
 
-    private static readonly GameFiles Files = new(null!, new GameNames(
+    internal static readonly GameFiles Files = new(null!, new GameNames(
         [.. new[] { "Moon Chair", "Moon Nut", "Moon Plank", "Moon Eel", "Moon Carp", "Moon Squid", "Moon Whale" }
-            .Select((name, index) => new ItemMatch(100 + (uint)index, name, 1, "Other", 1, 0, true))],
-        new Dictionary<uint, string>(), [], [], Made));
+            .Select((name, index) => new ItemMatch(100 + (uint)index, name, 1, "Other", 1, 100, true))],
+        new Dictionary<uint, string>(), [], [new JobMatch(200, "MKN", "Moon Knight", "tank")], Made));
 
     private static readonly TimeTools Tools = new(Files, Clock(0), null);
 

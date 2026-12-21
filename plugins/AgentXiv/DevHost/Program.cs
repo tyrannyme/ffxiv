@@ -11,9 +11,11 @@ using AgentXiv.Chats;
 using AgentXiv.ChatGpt;
 using AgentXiv.DevHost;
 using AgentXiv.Game;
+using AgentXiv.Game.Closest;
 using AgentXiv.Game.Diary;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Reminders;
 using AgentXiv.Game.Story;
 using AgentXiv.Game.Unlocks;
 using AgentXiv.Server;
@@ -63,7 +65,7 @@ if (mode == "ask")
     var diary = new DiaryStore(folder.FullName);
     MadeUpDiary.Write(diary);
     var character = new FakeGame(files, level: ReadNumber("--level", 100), world: ReadText("--world") ?? "Exampleworld", bags: MakeBags());
-    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new CraftTools(files, sites, new ItemCards(files, sites, character), character), new DiaryBook(files, diary, new PlayerClock()), new UnlockTools(files, character), new StoryTools(files, character), new GoalBook(files, new GoalStore(), new UnlockTools(files, character), new ItemCards(files, sites, character), character), new PlayerClock(), character, new AgentName()).Single(one => one.Name == args[2]);
+    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new CraftTools(files, sites, new ItemCards(files, sites, character), character), new DiaryBook(files, diary, new PlayerClock()), new UnlockTools(files, character), new StoryTools(files, character), new GoalBook(files, new GoalStore(), new UnlockTools(files, character), new ItemCards(files, sites, character), character), new ReminderBook(files, new ReminderStore(), new PlayerClock(), character), new ClosestFinder(files, new ItemCards(files, sites, character), character), new PlayerClock(), character, new AgentName()).Single(one => one.Name == args[2]);
     var answer = await tool.Run(JsonNode.Parse(args[3])!.AsObject(), CancellationToken.None);
     Console.WriteLine(answer.Text);
     if (answer.Picture is { } picture && args.Length > 4 && !args[4].StartsWith("--", StringComparison.Ordinal))
@@ -85,6 +87,7 @@ using var app = new App(new AppOptions
     Game = args.Contains("--no-game") ? null : new FakeGame(files, (uint)ReadNumber("--duty", 0), ReadText("--world") ?? "Exampleworld",
         ReadText("--gear") is { } gear ? File.ReadAllText(gear) : null, ReadText("--job") ?? "WAR", (int)ReadNumber("--level", 100), ReadText("--at") ?? "Tuliyollal/13.9/13.4",
             ReadText("--has")?.Split(',').Select(uint.Parse).ToArray(), MakeBags(), args.Contains("--fight"), ReadText("--setting")),
+    OnReminder = reminder => Console.WriteLine($"Told them: {reminder.Told}"),
     OnError = (message, error) => Console.Error.WriteLine($"{message}: {error}"),
     Port = port,
     OpenAi = fake?.Endpoints ?? new OpenAiEndpoints(),

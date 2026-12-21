@@ -51,6 +51,11 @@ public sealed class ForbiddenCallTests
     [Fact]
     public void Only_the_buttons_on_a_duty_reach_the_queue() =>
         Assert.Equal(["AgentXiv.Game.Duties.DutyFinder"], Calls.Where(call => call.Method is "QueueDuties" or "QueueRoulette" or "CancelQueue" or "OpenRegularDuty" or "OpenRouletteDuty").Select(call => call.Caller).Distinct());
+
+    [Fact]
+    public void Only_the_phone_talks_to_another_plugin() => Assert.Equal(
+        ["AgentXiv.Phone"], Calls.Where(call => call.Method.StartsWith("GetIpc", StringComparison.Ordinal)).Select(call => call.Caller).Distinct());
+
     [Fact]
     public void There_is_no_way_around_that() => Assert.Empty(Calls.Where(call =>
         // It finds the place of two fields in the game's code. It can't call what it finds: that would be a calli.

@@ -344,6 +344,7 @@ const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: stri
   find_crafts: ["Looking for something to craft", "Looked for something to craft"],
   ingame_achievement: ["Checking achievements", "Checked achievements"],
   ingame_equip_items: ["Putting gear on", "Put gear on"],
+  ingame_closest: ["Looking for what you’re close to", "Looked for what you’re close to"],
   ingame_emote: ["Using an emote", "Emotes"],
   ingame_find_duties: ["Looking through the Duty Finder", "Looked through the Duty Finder"],
   ingame_gearset: ["Checking gearsets", "Gearsets"],
@@ -392,6 +393,7 @@ const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: stri
   get_item_sources: ["Finding out how to get it", "Found out how to get it"],
   get_raid_guide: ["Reading the raid guide", "Read the raid guide"],
   get_market_prices: ["Checking market prices", "Checked market prices"],
+  tell_me_when: ["Setting a reminder", "Took care of your reminders"],
   web_search: ["Searching the web", "Searched the web"],
 };
 

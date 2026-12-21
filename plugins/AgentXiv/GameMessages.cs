@@ -2,6 +2,8 @@ using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
+using AgentXiv.Game.Reminders;
+using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin.Services;
 using GameFramework = FFXIVClientStructs.FFXIV.Client.System.Framework.Framework;
 
@@ -11,7 +13,7 @@ namespace AgentXiv;
 /// Says things in the game's chat, where only the player sees them. The game is usually full screen, so they can't
 /// see that the browser opened or that something there needs them.
 /// </summary>
-internal sealed class GameMessages(IChatGui chat, IFramework framework, IPluginLog log)
+internal sealed class GameMessages(IChatGui chat, IToastGui toasts, ICondition condition, IFramework framework, Phone phone, IPluginLog log)
 {
     /// <summary>Opens one of our own pages, and says so.</summary>
     public void Open(string address, string what = $"{Variant.Name} is") => Task.Run(() =>
@@ -33,6 +35,16 @@ internal sealed class GameMessages(IChatGui chat, IFramework framework, IPluginL
     {
         if (IsGameInFront())
             chat.PrintError($"{Variant.Name} couldn't finish its answer: {Describe(problem)} {address}");
+    });
+
+    /// <summary>What the player waited for is there. In a duty or a fight only the chat says so, because the other one stands in the middle of the screen.</summary>
+    public void Remind(Reminder reminder) => framework.RunOnFrameworkThread(() =>
+    {
+        chat.Print(reminder.Told!, Variant.Name);
+        if (!condition.Any(ConditionFlag.InCombat, ConditionFlag.BoundByDuty, ConditionFlag.BetweenAreas))
+            toasts.ShowQuest(reminder.Told!, new() { IconId = reminder.Icon, DisplayCheckmark = reminder.Icon == 0, PlaySound = true });
+        if (!IsGameInFront())
+            phone.Send(reminder.Name, reminder.Told!);
     });
 
     internal static string Describe(PlanProblem problem) => problem switch

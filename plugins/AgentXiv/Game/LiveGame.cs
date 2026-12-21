@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game.Actions;
+using AgentXiv.Game.Closest;
 using AgentXiv.Game.Diary;
 using AgentXiv.Game.Duties;
 using AgentXiv.Game.Events;
@@ -53,6 +54,8 @@ public sealed class LiveGame : ILiveGame, IDisposable
     private readonly DutyFinder dutyFinder;
     private readonly Lazy<DutyRoulette[]> roulettes;
     private readonly StandingsReader standings;
+    private readonly AchievementReader achievements = new();
+    private readonly SemaphoreSlim askingServer = new(1);
     private readonly LiveBags bags;
     private readonly ArmoireKeeper armoire;
     private volatile bool disposed;
@@ -149,11 +152,16 @@ public sealed class LiveGame : ILiveGame, IDisposable
         Events.Dispose();
         clientState.Logout -= OnLogout;
         PartyFinder.Dispose();
+        askingServer.Dispose();
         State.Dispose();
     }
 
     /// <summary>The next character may be on another data center.</summary>
-    private void OnLogout(int type, int code) => PartyFinder.Clear();
+    private void OnLogout(int type, int code)
+    {
+        PartyFinder.Clear();
+        achievements.Forget();
+    }
 
     /// <summary>Answers a tool: the text for the model, and the IDs and numbers for what it does next.</summary>
     internal async Task<ToolResult> AnswerAsync<T>(string source, Func<T> read, Func<T, (string Text, object? Facts)> format, CancellationToken ct)
@@ -299,6 +307,40 @@ public sealed class LiveGame : ILiveGame, IDisposable
 
     public Task<Standings?> GetStandingsAsync(IReadOnlyList<GameThing> things, CancellationToken ct) =>
         RunAsync(() => playerState.IsLoaded ? standings.Read(things) : null, ct);
+
+    public Task<AchievementsNow?> GetAchievementsAsync(IReadOnlyList<uint> asked, CancellationToken ct) =>
+        RunAsync(() => playerState.IsLoaded ? achievements.Read(asked) : null, ct);
+
+    public async Task<IReadOnlyDictionary<uint, (long Have, long Need)>> GetAchievementProgressAsync(IReadOnlyList<uint> asked, CancellationToken ct)
+    {
+        var found = new Dictionary<uint, (long, long)>();
+        await askingServer.WaitAsync(ct).ConfigureAwait(false);
+        try
+        {
+            foreach (var id in asked)
+            {
+                var progress = await RunAsync(() => playerState.IsLoaded ? achievements.Find(id) : null, ct).ConfigureAwait(false);
+                if (progress is null && await RunAsync(() => playerState.IsLoaded, ct).ConfigureAwait(false))
+                {
+                    await RunAsync(() => { achievements.Ask(id); return true; }, ct).ConfigureAwait(false);
+                    for (var tries = 0; tries < 15 && progress is null; tries++)
+                    {
+                        await Task.Delay(100, ct).ConfigureAwait(false);
+                        progress = await RunAsync(() => achievements.Find(id), ct).ConfigureAwait(false);
+                    }
+                }
+
+                if (progress is { } known)
+                    found[id] = known;
+            }
+        }
+        finally
+        {
+            askingServer.Release();
+        }
+
+        return found;
+    }
 
     public Task<string?> TryOnAsync(IReadOnlyList<OutfitPiece> pieces, CancellationToken ct) =>
         RunAsync(() => playerState.IsLoaded ? fittingRoom.Show(pieces) : "Log in first, then you can see it on your character.", ct);

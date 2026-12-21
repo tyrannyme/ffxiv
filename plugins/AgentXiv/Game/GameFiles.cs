@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text.Json.Nodes;
 using AgentXiv.ChatGpt;
+using AgentXiv.Game.Closest;
 using AgentXiv.Game.Diary;
 using AgentXiv.Game.Duties;
 using AgentXiv.Game.Goals;
@@ -28,7 +29,7 @@ public sealed record JobMatch(uint Id, string Short, string Name, string Role);
 public sealed record GearMatch(IReadOnlyList<int> Slots, IReadOnlySet<uint> Jobs);
 
 /// <summary>What the game calls things. Markets are the worlds, data centers and regions with a market board to compare.</summary>
-public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null, IReadOnlyDictionary<uint, GearMatch>? Gear = null, IReadOnlyDictionary<uint, int>? Syncs = null, Recipes? Recipes = null, IDiaryNames? Diary = null, IUnlockFiles? Unlocks = null, IStoryFiles? Story = null, IReadOnlyList<Dye>? Dyes = null, IReadOnlyList<Society>? Societies = null, IReadOnlyList<DutyRoulette>? Roulettes = null);
+public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null, IReadOnlyDictionary<uint, GearMatch>? Gear = null, IReadOnlyDictionary<uint, int>? Syncs = null, Recipes? Recipes = null, IDiaryNames? Diary = null, IUnlockFiles? Unlocks = null, IStoryFiles? Story = null, IReadOnlyList<Dye>? Dyes = null, IReadOnlyList<Society>? Societies = null, IReadOnlyList<DutyRoulette>? Roulettes = null, IReadOnlyList<Offer>? Offers = null, IReadOnlyList<AchievementMatch>? Achievements = null);
 
 /// <summary>Reads the player's own copy of the game: its tables and its pictures.</summary>
 public sealed class GameFiles(GameData data, GameNames? madeUp = null)
@@ -93,6 +94,19 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
 
     /// <summary>The roulettes of the Duty Finder, in its order.</summary>
     public IReadOnlyList<DutyRoulette> Roulettes => roulettes.Value;
+
+    private readonly Lazy<Offer[]> offers = new(() => madeUp is not null ? [.. madeUp.Offers ?? []] : Offer.ReadAll(data));
+
+    /// <summary>What can be bought for something, for collectors.</summary>
+    public IReadOnlyList<Offer> Offers => offers.Value;
+
+    private readonly Lazy<Dictionary<uint, AchievementMatch>> achievements = new(() => (madeUp is not null ? madeUp.Achievements ?? [] : AchievementMatch.ReadAll(data)).ToDictionary(one => one.Id));
+
+    public AchievementMatch? FindAchievement(uint id) => achievements.Value.GetValueOrDefault(id);
+
+    /// <summary>The achievement with exactly this name, or the one that gives this title.</summary>
+    public AchievementMatch? FindAchievement(string name) => achievements.Value.Values.FirstOrDefault(one => one.Name.Equals(name.Trim(), StringComparison.OrdinalIgnoreCase))
+        ?? achievements.Value.Values.FirstOrDefault(one => name.Trim().Equals(one.Title, StringComparison.OrdinalIgnoreCase));
 
     private readonly Lazy<Recipes> recipes = new(() => madeUp is not null ? madeUp.Recipes ?? new([], new HashSet<uint>()) : Recipes.Read(data));
 

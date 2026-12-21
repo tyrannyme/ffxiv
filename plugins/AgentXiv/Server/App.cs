@@ -12,12 +12,14 @@ using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Chats;
 using AgentXiv.Game;
+using AgentXiv.Game.Closest;
 using AgentXiv.Game.Diary;
 using AgentXiv.Game.Duties;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
 using AgentXiv.Game.Looks;
 using AgentXiv.Game.Parties;
+using AgentXiv.Game.Reminders;
 using AgentXiv.Game.Story;
 using AgentXiv.Game.Unlocks;
 
@@ -40,6 +42,12 @@ public sealed record AppOptions
 
     /// <summary>Tells the player about an answer that stopped, while they may be looking at the game.</summary>
     public Action<PlanProblem>? OnAnswerFailed { get; init; }
+
+    /// <summary>Says in the game, and on their phone, that what the player waited for is there.</summary>
+    public Action<Reminder>? OnReminder { get; init; }
+
+    /// <summary>Whether something can reach their phone.</summary>
+    public Func<bool>? HasPhone { get; init; }
     public int Port { get; init; } = DefaultPort;
     public OpenAiEndpoints OpenAi { get; init; } = new();
 }
@@ -88,6 +96,9 @@ public sealed class App : IDisposable
     private readonly OutfitCards outfits;
     private readonly DutyCards duties;
     private readonly GoalBook goals;
+    private readonly ReminderBook reminders;
+    private readonly ClosestFinder closest;
+    private readonly CancellationTokenSource closing = new();
     private readonly PlayerClock clock = new();
     private readonly AgentName name;
     private readonly Moment moment;
@@ -111,18 +122,24 @@ public sealed class App : IDisposable
         outfits = new OutfitCards(options.Files, options.Game);
         duties = new DutyCards(options.Files, options.Game);
         goals = new GoalBook(options.Files, new GoalStore(options.DataFolder), unlocks, cards, options.Game);
+        closest = new ClosestFinder(options.Files, cards, options.Game);
+        reminders = new ReminderBook(options.Files, new ReminderStore(options.DataFolder), clock, options.Game, options.HasPhone);
         name = new AgentName(options.DataFolder);
         signIn = new SignIn(http, store, options.OpenAi);
-        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, crafts, diary, unlocks, story, goals, clock, options.Game, name));
+        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, crafts, diary, unlocks, story, goals, reminders, closest, clock, options.Game, name));
         portraits = new Portraits(http, Path.Combine(options.DataFolder, "portraits"));
-        moment = new Moment(clock, options.Files, options.Game, name, goals);
+        moment = new Moment(clock, options.Files, options.Game, name, goals, reminders);
         chatStore = new ChatStore(options.DataFolder);
         chats = new ChatService(
             chatStore, agent, ReadInstructions(), moment.DescribeAsync, async ct => (await store.ReadAsync(ct).ConfigureAwait(false)).ActiveClientId, options.OnError, options.Files.FindOwnIcon);
         name.Changed += custom => chats.Announce(new JsonObject { ["type"] = "name", ["custom"] = custom });
         goals.Changed += () => chats.Announce(new JsonObject { ["type"] = "goals" });
+        reminders.Changed += () => chats.Announce(new JsonObject { ["type"] = "reminders" });
+        reminders.Due += reminder => chats.Announce(new JsonObject { ["type"] = "reminders", ["due"] = reminder.Told });
+        reminders.Due += options.OnReminder;
         chats.AnswerFailed += options.OnAnswerFailed;
         server = Listen(options.Port);
+        _ = Task.Run(WatchRemindersAsync);
     }
 
     public string Address => $"http://127.0.0.1:{server.Port}/";
@@ -131,10 +148,39 @@ public sealed class App : IDisposable
 
     public void Dispose()
     {
+        closing.Cancel();
         server.Dispose();
         chats.Dispose();
         http.Dispose();
         store.Dispose();
+    }
+
+    /// <summary>Looks every few seconds whether something the player waits for is there.</summary>
+    private async Task WatchRemindersAsync()
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(5));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(closing.Token).ConfigureAwait(false))
+            {
+                try
+                {
+                    await reminders.CheckAsync(DateTimeOffset.UtcNow, closing.Token).ConfigureAwait(false);
+                }
+                catch (TimeoutException)
+                {
+                    // The game is loading.
+                }
+                catch (Exception error) when (error is not OperationCanceledException)
+                {
+                    options.OnError("A reminder couldn't be checked", error);
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // The plugin closes.
+        }
     }
 
     private LocalServer Listen(int port)
@@ -363,6 +409,31 @@ public sealed class App : IDisposable
             return;
         }
 
+        if ((request.Method == "GET" && request.Path == "/api/reminders") || (request.Method == "DELETE" && request.Path.StartsWith("/api/reminders/", StringComparison.Ordinal)))
+        {
+            if (request.Method == "DELETE")
+                reminders.Drop(request.Path["/api/reminders/".Length..]);
+            JsonObject waiting;
+            try
+            {
+                waiting = await reminders.DescribeAsync(ct).ConfigureAwait(false);
+            }
+            catch (TimeoutException)
+            {
+                // The page keeps what it has.
+                waiting = [];
+            }
+
+            await response.JsonAsync(200, waiting).ConfigureAwait(false);
+            return;
+        }
+
+        if (request.Method == "GET" && request.Path.Split('/') is ["", "api", "closest", var nearly])
+        {
+            await response.JsonAsync(200, await closest.DescribeAsync(nearly, ct).ConfigureAwait(false)).ConfigureAwait(false);
+            return;
+        }
+
         if (request.Path.Split('/') is ["", "api", "outfit", var clothes, .. var button] && ((request.Method is "GET" or "POST" && button is []) || (request.Method == "POST" && button is ["plate"])))
         {
             // As with teleporting, only the player's buttons on our own page can open the fitting window or put something on a glamour plate.
@@ -458,7 +529,7 @@ public sealed class App : IDisposable
             try
             {
                 if (request.Method == "POST")
-                    await goals.PinAsync((uint?)request.Json()["item"], (string?)request.Json()["unlock"], ct).ConfigureAwait(false);
+                    await goals.PinAsync((uint?)request.Json()["item"], (string?)request.Json()["unlock"], (uint?)request.Json()["achievement"], ct).ConfigureAwait(false);
                 else if (request.Method == "DELETE")
                     await goals.DropAsync(request.Path["/api/goals/".Length..], ct).ConfigureAwait(false);
             }

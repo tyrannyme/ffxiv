@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
+using AgentXiv.Game.Closest;
 using AgentXiv.Game.Duties;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
@@ -49,6 +50,11 @@ internal class QuietGame : ILiveGame
     public virtual Task<string?> OpenDutyFinderAsync(QueuePick pick, CancellationToken ct) => Task.FromResult<string?>("Not now.");
 
     public virtual Task<Standings?> GetStandingsAsync(IReadOnlyList<GameThing> things, CancellationToken ct) => Task.FromResult<Standings?>(null);
+
+    public virtual Task<AchievementsNow?> GetAchievementsAsync(IReadOnlyList<uint> asked, CancellationToken ct) => Task.FromResult<AchievementsNow?>(null);
+
+    public virtual Task<IReadOnlyDictionary<uint, (long Have, long Need)>> GetAchievementProgressAsync(IReadOnlyList<uint> asked, CancellationToken ct) =>
+        Task.FromResult<IReadOnlyDictionary<uint, (long, long)>>(new Dictionary<uint, (long, long)>());
 
     public virtual Task<JsonObject?> GetDutyUnlocksAsync(IReadOnlyList<uint> duties, CancellationToken ct) => Task.FromResult<JsonObject?>(null);
 }

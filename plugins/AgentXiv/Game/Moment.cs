@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.Chats;
 using AgentXiv.Game.Goals;
+using AgentXiv.Game.Reminders;
 
 namespace AgentXiv.Game;
 
@@ -12,7 +13,7 @@ namespace AgentXiv.Game;
 /// What a friend next to the player would know without asking: the time, who they are, where they are and what comes
 /// next. The model gets it with each message, so it needs no tool for that.
 /// </summary>
-public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game, AgentName? name = null, GoalBook? goals = null)
+public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game, AgentName? name = null, GoalBook? goals = null, ReminderBook? reminders = null)
 {
     /// <summary>An answer shouldn't wait for a loading screen.</summary>
     private static readonly TimeSpan GameTimeout = TimeSpan.FromSeconds(1);
@@ -65,6 +66,8 @@ public sealed class Moment(PlayerClock clock, GameFiles files, ILiveGame? game, 
             lines.Add(left);
         if (wishes is not null)
             lines.Add(wishes);
+        if (reminders?.Summarize(now) is { } waiting)
+            lines.Add(waiting);
         if (game?.Organizer?.LastPress is var (at, what) && now - at < NewsAge)
             lines.Add($"{Math.Max(1, (int)(now - at).TotalMinutes)} min ago they {what}");
         lines.Add("What happens next at fixed times:");

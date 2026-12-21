@@ -6,6 +6,7 @@ using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
+using AgentXiv.Game.Closest;
 using AgentXiv.Game.Unlocks;
 
 namespace AgentXiv.Game.Goals;
@@ -36,7 +37,7 @@ public sealed class GoalBook(GameFiles files, GoalStore store, UnlockTools unloc
                 Schema.Choice("action", null, "list", "pin", "drop").Required(),
                 Schema.Text("name", "What they want, as the game calls it: a mount, a minion, an item or a job. Otherwise a few words, such as Trusted with the dwarves."),
                 Schema.List("parts", "To pin: what has to come together, up to four.", Schema.Object(
-                    Schema.Choice("kind", "item counts items and currencies. society is the rank with an Allied Society. level is a job's level. unlock is the quests left to a duty, job or quest.", "item", "society", "level", "unlock").Required(),
+                    Schema.Choice("kind", "item counts items and currencies. society is the rank with an Allied Society. level is a job's level. unlock is the quests left to a duty, job or quest. achievement is one, by its name or title.", "item", "society", "level", "unlock", "achievement").Required(),
                     Schema.Text("name", "The full name of the item, the society, the job, or what is unlocked.").Required(),
                     Schema.Integer("amount", "How many items, the rank from 1 to 8, or the level. The highest rank when left out."))),
                 Schema.List("today", "To pin: which daily and weekly things bring them closer. Only those that really do.",
@@ -88,12 +89,22 @@ public sealed class GoalBook(GameFiles files, GoalStore store, UnlockTools unloc
             case "level":
                 var job = files.FindJob(name) ?? throw new InvalidOperationException($"There is no job called {name}.");
                 return new(GoalKind.Level, job.Id, job.Name, part.Integer("amount", files.HighestLevel, 1, files.HighestLevel), Icon(62_100 + job.Id));
+            case "achievement":
+                return await FindAchievementAsync(files.FindAchievement(name) ?? throw new InvalidOperationException($"There is no achievement or title called {name}."), ct).ConfigureAwait(false);
             default:
                 var plan = await unlocks.PlanAsync(name, ct).ConfigureAwait(false);
                 if ((string?)plan["card"] is not { } address)
                     throw new InvalidOperationException($"{plan["problem"]} {plan["next"]} {plan["closest"]?.ToJsonString()}".Trim());
                 return await FindUnlockAsync(address["/unlock/".Length..], ct).ConfigureAwait(false);
         }
+    }
+
+    private async Task<GoalPart> FindAchievementAsync(AchievementMatch achievement, CancellationToken ct)
+    {
+        if (game is null || (await game.GetAchievementsAsync([achievement.Id], ct).ConfigureAwait(false))?.Complete?.Contains(achievement.Id) == true)
+            throw new InvalidOperationException(game is null ? NotInGame : $"They already have {achievement.Name}.");
+        var need = (await game.GetAchievementProgressAsync([achievement.Id], ct).ConfigureAwait(false)).TryGetValue(achievement.Id, out var progress) ? progress.Need : 1;
+        return new(GoalKind.Achievement, achievement.Id, achievement.Name, need, Icon(achievement.Icon));
     }
 
     /// <param name="what">As in the address of its card: "duty/281".</param>
@@ -112,8 +123,15 @@ public sealed class GoalBook(GameFiles files, GoalStore store, UnlockTools unloc
     private static long CountSteps(JsonObject card) => ItemTools.List(card["steps"]).Sum(step => (long?)step!["count"] ?? 1);
 
     /// <summary>The player pressed the button on a card. An item takes what its best offer costs, or itself.</summary>
-    public async Task PinAsync(uint? item, string? unlock, CancellationToken ct)
+    public async Task PinAsync(uint? item, string? unlock, uint? achievement, CancellationToken ct)
     {
+        if (achievement is { } one)
+        {
+            var match = files.FindAchievement(one) ?? throw new InvalidOperationException("The game has no such achievement.");
+            await PinAsync(match.Name, [await FindAchievementAsync(match, ct).ConfigureAwait(false)], [], match.Text, ct).ConfigureAwait(false);
+            return;
+        }
+
         if (unlock is not null)
         {
             var part = await FindUnlockAsync(unlock, ct).ConfigureAwait(false);
@@ -123,7 +141,10 @@ public sealed class GoalBook(GameFiles files, GoalStore store, UnlockTools unloc
 
         if (item is not { } id || files.FindItem(id) is not { } wanted)
             throw new InvalidOperationException("The game has no such item.");
-        var way = ItemTools.List((await cards.DescribeAsync(id, ct).ConfigureAwait(false))["ways"]).OfType<JsonObject>().FirstOrDefault();
+        var ways = ItemTools.List((await cards.DescribeAsync(id, ct).ConfigureAwait(false))["ways"]).OfType<JsonObject>().ToArray();
+        // Of several prices, the one that they have most of already.
+        var way = ways.Where(one => (string?)one["how"] is "gil" or "exchange" && one["by"] is not null && ItemTools.List(one["costs"]).Count > 0)
+            .MaxBy(one => ItemTools.List(one["costs"]).Average(cost => Math.Min(1, (ItemTools.Number(cost!["have"]) ?? 0) / Math.Max(1, ItemTools.Number(cost["amount"]) ?? 1)))) ?? ways.FirstOrDefault();
         var costs = (string?)way?["how"] is "gil" or "exchange" ? ItemTools.List(way["costs"]).OfType<JsonObject>() : [];
         GoalPart[] parts = [.. costs.Select(cost => files.FindItem((string?)cost["name"] ?? "") is { } price ? new GoalPart(GoalKind.Item, price.Id, price.Name, (long)(ItemTools.Number(cost["amount"]) ?? 1), Icon(price.Icon)) : null).OfType<GoalPart>()];
         var how = ((string?)way?["how"], (string?)way?["by"]) switch
@@ -200,8 +221,10 @@ public sealed class GoalBook(GameFiles files, GoalStore store, UnlockTools unloc
         var tasks = await game.GetOpenTasksAsync(ct).ConfigureAwait(false);
         var parts = goals.SelectMany(goal => goal.Parts).ToArray();
         uint[] items = [.. parts.Where(part => part.Kind == GoalKind.Item).Select(part => part.Id).Distinct()];
-        var have = (await game.GetBelongingsAsync(items, ct).ConfigureAwait(false))?.Have ?? new Dictionary<uint, long>();
-        var stored = items.Length > 0 && game.Organizer is { } organizer ? await organizer.ReadStorageAsync(ct).ConfigureAwait(false) : null;
+        var have = await Holdings.ReadAsync(game, items, ct).ConfigureAwait(false);
+        uint[] achievements = [.. parts.Where(part => part.Kind == GoalKind.Achievement).Select(part => part.Id).Distinct()];
+        var complete = achievements.Length > 0 ? (await game.GetAchievementsAsync(achievements, ct).ConfigureAwait(false))?.Complete : null;
+        var progress = achievements.Length > 0 ? await game.GetAchievementProgressAsync([.. achievements.Where(id => complete?.Contains(id) != true)], ct).ConfigureAwait(false) : null;
         var levels = parts.Any(part => part.Kind == GoalKind.Level) ? (await game.GetJourneyAsync([], [], ct).ConfigureAwait(false))?.Levels : null;
 
         var described = new JsonArray();
@@ -244,7 +267,7 @@ public sealed class GoalBook(GameFiles files, GoalStore store, UnlockTools unloc
             switch (part.Kind)
             {
                 case GoalKind.Item:
-                    var count = have.GetValueOrDefault(part.Id) + (stored?.Places.SelectMany(place => place.Items).Where(item => item.Kind.Id == part.Id).Sum(item => item.Amount) ?? 0);
+                    var count = have(part.Id);
                     return (part, Share(count, part.Need), $"{Math.Min(count, part.Need):N0} of {part.Need:N0}");
                 case GoalKind.Society:
                     var (rank, points) = standings.Societies.GetValueOrDefault(part.Id);
@@ -257,6 +280,9 @@ public sealed class GoalBook(GameFiles files, GoalStore store, UnlockTools unloc
                 case GoalKind.Level:
                     var level = levels?.GetValueOrDefault(part.Id) ?? 0;
                     return (part, Share(level, part.Need), $"Level {level} of {part.Need}");
+                case GoalKind.Achievement:
+                    return complete?.Contains(part.Id) == true ? (part, 1, "Complete")
+                        : progress?.TryGetValue(part.Id, out var at) == true ? (part, Share(at.Have, at.Need), $"{at.Have:N0} of {at.Need:N0}") : (part, 0, "Can’t be read right now");
                 default:
                     var card = await unlocks.DescribeAsync(part.Opens!.Value, part.Id, ct).ConfigureAwait(false);
                     var left = card.ContainsKey("isOpen") ? 0 : CountSteps(card);

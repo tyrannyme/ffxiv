@@ -6,6 +6,7 @@ Players use it beside the game, on a second monitor or after Alt+Tab. They have 
 
 - **Your character's companion.** The character stands on top, and their role gives the app its only color: blue for tanks, green for healers, red for damage, teal for crafters and gatherers. Everything else is neutral, without a yellow cast.
 - **What they want stands below it.** Up to five goals, one line each: how far, and the one thing that helps today. A row opens to the rest. A small target on the card of an item or of something to unlock makes it a goal.
+- **What they wait for stands below that**, soonest first: what it is and how long until then. A row opens to the place and to the button that takes it off. When one comes true, the page says it for a minute. A bell stands where the game has no picture.
 - **The answer comes first.** It stands on the page itself, in full-size text. Only what can be pressed, or what comes from the game, has a box.
 - **The game's own pictures.** Items, jobs, duties and maps come from the player's files while it runs. None of them is in this repository, and nothing is generated.
 - **Few things on screen.** What is rarely needed, such as the model, is small or one press away.
@@ -25,6 +26,8 @@ The AI writes words and links. The page makes the rest of them, from the game's 
 | `/duty/<number>`, `/duty/<number>.<number>` or `/duty/r<number>` for a roulette, with `-PCT` when it is for one job, on a line of its own | What to queue for, what is in the way, and what is on in the Duty Finder's settings. Join the queue joins it, and then the card shows the wait and who is still missing. Commence is only in the game |
 | `/outfit/<pieces and dyes>` on a line of its own | An outfit from head to toe: where each piece is, its dyes, and what is missing. Try it on shows it on the character, Put it on a plate fills the glamour plate that is open and says what is different, Another one asks the AI |
 | `/goal/<id>` on a line of its own | One thing the player wants: how far each part is, and what is left for it today |
+| `/reminder/<id>` on a line of its own | What the player waits for: when that is, and where |
+| `/closest/<numbers>` on a line of its own, with an `a` in front of an achievement's | What the player nearly has. What they can get now stands first, and the rest has a bar. A row opens to who has it and where, and its target makes it a goal |
 | `/parties/<number>` on a line of its own | Parties that fit your job and gear, what their notes mean and why the others don’t fit |
 | A list in which every item starts with `/story/<number>` | One card with those events, and where the story goes on. An event that the player hasn’t reached isn’t shown |
 | A place with coordinates, or `/flag/…` | The game's flag. Pointing shows the map, pressing puts the flag on it |

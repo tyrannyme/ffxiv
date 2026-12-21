@@ -17,7 +17,7 @@ public sealed record Society(uint Id, string Name, uint Icon, int HighestRank, u
 public sealed record SocietyRank(string Name, int Needs);
 
 /// <summary>What the game counts for a goal.</summary>
-public enum GoalKind { Item, Society, Level, Unlock }
+public enum GoalKind { Item, Society, Level, Unlock, Achievement }
 
 /// <param name="Id">The number of the item, the society, the job, or of what the quests open.</param>
 /// <param name="Need">How many items, which rank or level, or how many steps were left on the day it was pinned.</param>

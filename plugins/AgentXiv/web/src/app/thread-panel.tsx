@@ -31,6 +31,7 @@ import { GamePicture } from "@/raid/game-picture";
 import { RAID_ICON } from "@/raid/raid-mode";
 import { CharacterPortrait } from "./character-card";
 import { GoalList } from "./goals";
+import { ReminderList } from "./reminders";
 
 const NOBODY: readonly string[] = [];
 
@@ -108,6 +109,7 @@ export function ThreadPanel({
     <div className="flex min-h-0 w-full flex-1 flex-col gap-2.5 p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
       <CharacterPortrait />
       <GoalList />
+      <ReminderList />
 
       <Button
         className="h-10 w-full shrink-0 justify-start px-3 text-base font-semibold"

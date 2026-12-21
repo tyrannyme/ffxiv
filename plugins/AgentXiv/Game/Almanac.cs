@@ -9,7 +9,7 @@ using Lumina.Excel.Sheets;
 namespace AgentXiv.Game;
 
 /// <param name="Below">It is this weather when the roll is below this number, and not below that of the weather before it.</param>
-public sealed record WeatherChance(int Below, uint Id, string Name);
+public sealed record WeatherChance(int Below, uint Id, string Name, uint Icon = 0);
 
 /// <param name="ChangesWithStory">Until the player is far enough in the story, they can see another weather here.</param>
 public sealed record WeatherZone(uint Territory, string Name, IReadOnlyList<WeatherChance> Chances, bool ChangesWithStory)
@@ -168,7 +168,7 @@ public sealed record Almanac(
         var below = 0;
         return [.. rate.Rate.Zip(rate.Weather)
             .Where(pair => pair.First > 0)
-            .Select(pair => new WeatherChance(below += pair.First, pair.Second.RowId, pair.Second.Value.Name.ExtractText()))];
+            .Select(pair => new WeatherChance(below += pair.First, pair.Second.RowId, pair.Second.Value.Name.ExtractText(), (uint)pair.Second.Value.Icon))];
     }
 
     private static GatheringNode[] ReadNodes(GameData data)

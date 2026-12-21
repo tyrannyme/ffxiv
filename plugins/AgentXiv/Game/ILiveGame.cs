@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
+using AgentXiv.Game.Closest;
 using AgentXiv.Game.Duties;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
@@ -69,6 +70,12 @@ public interface ILiveGame
 
     /// <summary>What only the running game knows about goals. Null when no character is in the world.</summary>
     Task<Standings?> GetStandingsAsync(IReadOnlyList<GameThing> things, CancellationToken ct);
+
+    /// <summary>Which achievements are nearly complete, and which of these are complete. Null when no character is in the world.</summary>
+    Task<AchievementsNow?> GetAchievementsAsync(IReadOnlyList<uint> asked, CancellationToken ct);
+
+    /// <summary>How far these achievements are. The game's server is asked for one after the other, so give only a few. One that it doesn't answer for is missing.</summary>
+    Task<IReadOnlyDictionary<uint, (long Have, long Need)>> GetAchievementProgressAsync(IReadOnlyList<uint> asked, CancellationToken ct);
 
     /// <summary>Whether the character has unlocked and cleared these duties, by ContentFinderCondition number.</summary>
     Task<JsonObject?> GetDutyUnlocksAsync(IReadOnlyList<uint> duties, CancellationToken ct);

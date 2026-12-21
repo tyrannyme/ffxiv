@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { api } from "@/lib/api";
+import type { Closest } from "@/lib/closest";
 import type { Duty } from "@/lib/duty";
 import type { Outfit } from "@/lib/outfit";
 import type { Parties } from "@/lib/parties";
@@ -11,7 +12,14 @@ const LOOK_MS = 15_000;
 /** While something moves in the game and the player watches it here. */
 const WATCH_MS = 3_000;
 
-type Cards = { duty: Duty; outfit: Outfit; parties: Parties; story: Story; unlock: Unlock };
+type Cards = {
+  closest: Closest;
+  duty: Duty;
+  outfit: Outfit;
+  parties: Parties;
+  story: Story;
+  unlock: Unlock;
+};
 
 export function useLiveCard<K extends keyof Cards>(
   kind: K,

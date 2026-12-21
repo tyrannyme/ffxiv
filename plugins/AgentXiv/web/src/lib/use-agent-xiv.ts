@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useReducer, useState } from "react";
+import { toast } from "sonner";
 
 import { refreshGoals } from "@/app/use-goals";
+import { refreshReminders } from "@/app/use-reminders";
 import { changeName, refreshName } from "@/app/use-agent-name";
 import {
   api,
@@ -101,6 +103,7 @@ function applyEvent(live: Live, event: Action): Live {
     case "account":
     case "goals":
     case "name":
+    case "reminders":
       return live;
   }
   return live;
@@ -168,6 +171,10 @@ export function useAgentXiv(chatId: string) {
         const event = JSON.parse(data) as StreamEvent;
         if (event.type === "account") void refreshAccount();
         if (event.type === "goals") void refreshGoals().catch(() => undefined);
+        if (event.type === "reminders") {
+          if (event.due) toast(event.due, { duration: 60_000 });
+          void refreshReminders().catch(() => undefined);
+        }
         if (event.type === "name") changeName({ custom: event.custom });
         dispatch(event);
       });

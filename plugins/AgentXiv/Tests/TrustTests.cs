@@ -15,6 +15,8 @@ using System.Threading.Tasks;
 using AgentXiv.Chats;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
+using AgentXiv.Game.Closest;
+using AgentXiv.Game.Reminders;
 using AgentXiv.Game.Diary;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Story;
@@ -55,7 +57,7 @@ public sealed class TrustTests : IDisposable
         var constructor = typeof(LiveGame).GetConstructors().Single();
         game = (LiveGame)constructor.Invoke([.. constructor.GetParameters().Select(service => Recorder.Create(service.ParameterType, this))]);
         var web = new HttpClient(sites);
-        tools = AgentTools.Create(MadeUpGame.Files, new RaidGuides(MadeUpGame.Files.FightNames, Path.Combine(folder.FullName, "guides")), web, new ItemCards(MadeUpGame.Files, web, game), new CraftTools(MadeUpGame.Files, web, new ItemCards(MadeUpGame.Files, web, game), game), new DiaryBook(MadeUpGame.Files, new DiaryStore(Path.Combine(folder.FullName, "diary")), new PlayerClock()), new UnlockTools(MadeUpGame.Files, game), new StoryTools(MadeUpGame.Files, game), new GoalBook(MadeUpGame.Files, new GoalStore(folder.FullName), new UnlockTools(MadeUpGame.Files, game), new ItemCards(MadeUpGame.Files, web, game), game), new PlayerClock(), game, new AgentName());
+        tools = AgentTools.Create(MadeUpGame.Files, new RaidGuides(MadeUpGame.Files.FightNames, Path.Combine(folder.FullName, "guides")), web, new ItemCards(MadeUpGame.Files, web, game), new CraftTools(MadeUpGame.Files, web, new ItemCards(MadeUpGame.Files, web, game), game), new DiaryBook(MadeUpGame.Files, new DiaryStore(Path.Combine(folder.FullName, "diary")), new PlayerClock()), new UnlockTools(MadeUpGame.Files, game), new StoryTools(MadeUpGame.Files, game), new GoalBook(MadeUpGame.Files, new GoalStore(folder.FullName), new UnlockTools(MadeUpGame.Files, game), new ItemCards(MadeUpGame.Files, web, game), game), new ReminderBook(MadeUpGame.Files, new ReminderStore(folder.FullName), new PlayerClock(), game), new ClosestFinder(MadeUpGame.Files, new ItemCards(MadeUpGame.Files, web, game), game), new PlayerClock(), game, new AgentName());
     }
 
     public void Dispose()

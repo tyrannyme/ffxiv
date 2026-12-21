@@ -128,6 +128,8 @@ export type StreamEvent =
   | { type: "running"; running: string[] }
   | { type: "account" }
   | { type: "goals" }
+  /** `due` is what to say when one came true. */
+  | { type: "reminders"; due?: string }
   /** What the player calls the AI, or null for its normal name. */
   | { type: "name"; custom: string | null };
 

@@ -7,6 +7,7 @@ using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.Game;
+using AgentXiv.Game.Closest;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Unlocks;
 using Xunit;
@@ -67,6 +68,24 @@ public sealed class GoalTests : IDisposable
         Assert.True((bool?)(await ReadAsync(1))["isDone"]);
     }
 
+    [Fact]
+    public async Task Counts_an_achievement_as_the_game_does()
+    {
+        game.Hops = 120;
+        // Its title is as good as its name.
+        await RunAsync("""{"action":"pin","name":"Hop to It","parts":[{"kind":"achievement","name":"The hopper"}]}""");
+        await book.PinAsync(null, null, 40, default);
+        var goal = Assert.Single((await book.DescribeAsync(default))["goals"]!.AsArray())!;
+        Assert.Equal(40, (int)goal["percent"]!);
+        Assert.Equal("120 of 300", (string?)goal["parts"]![0]!["text"]);
+        Assert.Equal("Hop 300 times.", (string?)goal["how"]);
+
+        game.Hops = 300;
+        Assert.True((bool?)(await ReadAsync())["isDone"]);
+        Assert.Contains("already have Hop to It", (await Assert.ThrowsAsync<InvalidOperationException>(() => book.PinAsync(null, null, 40, default))).Message, StringComparison.Ordinal);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => book.PinAsync(null, null, 41, default));
+    }
+
     [Theory]
     [InlineData("""{"action":"pin","name":"Moon Chair","parts":[]}""", "one to four parts")]
     [InlineData("""{"action":"pin","name":"Moon Chair","parts":[{"kind":"item","name":"Star Nut"}]}""", "no item called Star Nut")]
@@ -108,11 +127,18 @@ public sealed class GoalTests : IDisposable
         public ulong Character { get; set; } = 1;
         public Dictionary<uint, long> Have { get; } = [];
         public HashSet<uint> Owned { get; } = [];
+        public long Hops { get; set; }
         public (int, int) Society { get; set; } = (1, 0);
 
         public override Task<OpenTasks?> GetOpenTasksAsync(CancellationToken ct) => Task.FromResult<OpenTasks?>(new() { Roulettes = [new("Moon", true)], AlliedQuests = 3 });
 
         public override Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct) => Task.FromResult<Belongings?>(new(200, [], Have));
+
+        public override Task<AchievementsNow?> GetAchievementsAsync(IReadOnlyList<uint> asked, CancellationToken ct) =>
+            Task.FromResult<AchievementsNow?>(new([], Hops >= 300 ? asked.ToHashSet() : new HashSet<uint>()));
+
+        public override Task<IReadOnlyDictionary<uint, (long Have, long Need)>> GetAchievementProgressAsync(IReadOnlyList<uint> asked, CancellationToken ct) =>
+            Task.FromResult<IReadOnlyDictionary<uint, (long, long)>>(asked.ToDictionary(id => id, _ => (Hops, 300L)));
 
         public override Task<Standings?> GetStandingsAsync(IReadOnlyList<GameThing> things, CancellationToken ct) => Task.FromResult(
             Character == 0 ? null : new Standings(Character, new Dictionary<uint, (int, int)> { [5] = Society }, things.Where(thing => Owned.Contains(thing.Id)).ToHashSet()));

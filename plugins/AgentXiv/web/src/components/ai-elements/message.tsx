@@ -2,6 +2,7 @@ import { cjk } from "@streamdown/cjk";
 import { type ComponentProps, memo, useMemo } from "react";
 import { defaultRehypePlugins, Streamdown } from "streamdown";
 
+import { ClosestCard } from "@/app/closest-card";
 import { CraftCard } from "@/app/craft-card";
 import { DiaryCard } from "@/app/diary-card";
 import { DutyCard } from "@/app/duty-card";
@@ -11,11 +12,13 @@ import { ItemName } from "@/app/item-name";
 import { OutfitCard } from "@/app/outfit-card";
 import { PartiesCard } from "@/app/parties-card";
 import { PlaceLink } from "@/app/place-link";
+import { ReminderCard } from "@/app/reminders";
 import { StoryCard } from "@/app/story-card";
 import { readTeleport, TeleportButton } from "@/app/teleport-button";
 import { TimeLeft } from "@/app/time-left";
 import { UnlockCard, UnlocksCard } from "@/app/unlock-card";
 import { useItems, useZones } from "@/app/use-game-names";
+import { readClosest } from "@/lib/closest";
 import { readDiary } from "@/lib/diary";
 import { readDuty } from "@/lib/duty";
 import { readGoal } from "@/lib/goals";
@@ -23,6 +26,7 @@ import { linkItems, readCraft, readItem } from "@/lib/items";
 import { readOutfit } from "@/lib/outfit";
 import { readParties } from "@/lib/parties";
 import { linkPlaces, readFlag, repairFlagLinks } from "@/lib/places";
+import { readReminder } from "@/lib/reminders";
 import { readStory } from "@/lib/story";
 import { readTime } from "@/lib/time-left";
 import { foldUnlocks, readUnlock, readUnlocks } from "@/lib/unlock";
@@ -61,6 +65,18 @@ function MessageLink({ children, href }: ComponentProps<"a">) {
   if (unlocks) return <UnlocksCard ids={unlocks}>{children}</UnlocksCard>;
   const goal = readGoal(href);
   if (goal) return goal.isInline ? children : <GoalCard id={goal.id}>{children}</GoalCard>;
+  const reminder = readReminder(href);
+  if (reminder)
+    return reminder.isInline ? children : <ReminderCard id={reminder.id}>{children}</ReminderCard>;
+  const closest = readClosest(href);
+  if (closest)
+    return closest.isInline ? (
+      children
+    ) : (
+      <ClosestCard key={href} id={closest.id}>
+        {children}
+      </ClosestCard>
+    );
   const outfit = readOutfit(href);
   if (outfit)
     return outfit.isInline ? (
