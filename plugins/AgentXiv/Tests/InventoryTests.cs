@@ -74,7 +74,7 @@ public sealed class InventoryTests
             Assert.All(card["items"]!.AsArray(), item => Assert.True((int)item!["after"]!["page"]! >= 0, $"Plan {seed}"));
             var stays = done.Change.Moved.Count(one => Rules.FindProblem(start, one.Item, one.End.Place, one.Start.Place) is not null);
             var after = bags.Now;
-            var back = (await organizer.PutBackAsync(done.Change, default))!.Value;
+            var back = (await organizer.PutBackAsync(Reload(done.Change), default))!.Value;
             Check(after, bags.Now, false, $"Plan {seed} back", true);
             if (back.Stopped is not null)
             {
@@ -394,6 +394,12 @@ public sealed class InventoryTests
     };
 
     /// <summary>Waits only when the made-up game takes a moment, so that a refused move doesn't hold up thousands of plans.</summary>
+    /// <summary>The same change after a restart.</summary>
+    internal static Change Reload(Change change) => Store("").Read(ChangeStore.Write(change));
+
+    internal static ChangeStore Store(string folder) => new(
+        folder, id => EquipTests.Everything.Concat([.. Things, Relic]).FirstOrDefault(kind => kind.Id == id), id => new[] { Rogue, Ninja, Marauder, Warrior }.FirstOrDefault(job => job.Id == id));
+
     internal static Organizer Create(MadeUpBags bags) => new(bags) { Pause = _ => Task.CompletedTask, Patience = bags.Delay > 0 ? TimeSpan.FromSeconds(5) : TimeSpan.Zero };
 
     internal static ItemKind Thing(uint id, string name, string category, int order, int stack = 99) =>

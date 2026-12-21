@@ -103,7 +103,9 @@ public sealed class LiveGame : ILiveGame, IDisposable
         Camera = new Camera(textures, readback, framework);
         var kinds = new ItemKinds(() => data.GameData);
         bags = new LiveBags(this, kinds, playerState, condition, config, data);
-        Organizer = new Organizer(bags, new ItemNotes(pluginInterface.ConfigDirectory.FullName));
+        Organizer = new Organizer(
+            bags, new ItemNotes(pluginInterface.ConfigDirectory.FullName),
+            new ChangeStore(pluginInterface.ConfigDirectory.FullName, kinds.Find, kinds.FindJob, error => log.Warning(error, "A change of the bags couldn't be saved or read")));
         Tools = new GameTools(this).Create();
     }
 

@@ -80,11 +80,15 @@ public sealed class StoringPlan
 
     private static readonly JsonObject Gone = new() { ["problem"] = "This is too long ago. Ask for a new plan." };
 
+    /// <summary>Plans end with the game, but what the player said yes to is still there.</summary>
+    private static JsonObject DescribeGone(Organizer organizer, string id) =>
+        organizer.FindChangeOf(id) is { } change ? new JsonObject { ["change"] = change.Id } : Gone.DeepClone().AsObject();
+
     /// <returns>What the card shows. Null when no character is in the world.</returns>
     public static async Task<JsonObject?> DescribeAsync(Organizer organizer, string id, CancellationToken ct)
     {
         if (organizer.FindPlan(id) is not { } plan)
-            return Gone.DeepClone().AsObject();
+            return DescribeGone(organizer, id);
         if (await organizer.LookAsync(ct).ConfigureAwait(false) is not { } look)
             return null;
         var now = look.Now;
@@ -127,7 +131,7 @@ public sealed class StoringPlan
     public static async Task<JsonObject?> MoveAsync(Organizer organizer, string id, IReadOnlyList<string>? ids, CancellationToken ct)
     {
         if (organizer.FindPlan(id) is not { } plan)
-            return Gone.DeepClone().AsObject();
+            return DescribeGone(organizer, id);
         if (ids is null || ids.Count == 0)
             return new JsonObject { ["problem"] = "Nothing is picked, so nothing moved." };
         if (await organizer.StoreAsync(plan, [.. ids.Distinct()], ct).ConfigureAwait(false) is not { } done)

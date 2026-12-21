@@ -37,7 +37,7 @@ public sealed class MadeUpBags(BagsNow start) : IBags
         return Task.FromResult<BagsNow?>(new BagsNow
         {
             Stacks = now.Stacks.ToDictionary(), Sizes = now.Sizes, Sets = now.Sets, Wearer = now.Wearer, Layout = now.Layout, NotNow = now.NotNow, IsInDuty = now.IsInDuty, IsSettled = settled,
-            KeyItems = now.KeyItems, HasSecondSaddlebag = now.HasSecondSaddlebag,
+            KeyItems = now.KeyItems, HasSecondSaddlebag = now.HasSecondSaddlebag, Character = now.Character,
         });
     }
 
@@ -111,7 +111,7 @@ public sealed class MadeUpBags(BagsNow start) : IBags
     public void Replace(IReadOnlyDictionary<Spot, Stack> stacks, Job? job = null, string? notNow = null) => now = new BagsNow
     {
         Stacks = stacks, Sizes = now.Sizes, Sets = now.Sets, Wearer = job is null ? now.Wearer : now.Wearer with { Job = job }, Layout = now.Layout, NotNow = notNow, IsInDuty = now.IsInDuty,
-        KeyItems = now.KeyItems, HasSecondSaddlebag = now.HasSecondSaddlebag,
+        KeyItems = now.KeyItems, HasSecondSaddlebag = now.HasSecondSaddlebag, Character = now.Character,
     };
 
     /// <summary>A character with full and untidy bags, from the items of the game's files.</summary>

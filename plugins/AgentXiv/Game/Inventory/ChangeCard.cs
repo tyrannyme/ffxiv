@@ -13,7 +13,7 @@ public static class ChangeCard
     private const int Wide = BagsNow.RowSize * 2;
     private const int BlockRows = BagsNow.PageSize / BagsNow.RowSize;
 
-    private static readonly JsonObject Gone = new() { ["problem"] = "This is too long ago to show or to put back." };
+    private static readonly JsonObject Gone = new() { ["problem"] = "Agent XIV no longer has what moved here." };
 
     /// <returns>Null when no character is in the world.</returns>
     public static async Task<JsonObject?> DescribeAsync(Organizer organizer, string id, CancellationToken ct)
@@ -45,7 +45,7 @@ public static class ChangeCard
                     ["picture"] = $"/game/icon/{stack.Value.Kind.Icon}.png",
                     ["hq"] = stack.Value.IsHighQuality ? true : null,
                     ["before"] = Locate(stack.Key, stack.Value.Quantity),
-                    ["after"] = Locate(end, change.After[end]?.Quantity ?? stack.Value.Quantity),
+                    ["after"] = Locate(end, change.CountAt(end)),
                     ["joined"] = joined ? true : null,
                     ["madeRoom"] = !joined && end != stack.Key && change.Asked?.Contains(stack.Key) == false ? true : null,
                 });

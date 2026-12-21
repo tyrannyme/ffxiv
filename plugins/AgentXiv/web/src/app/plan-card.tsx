@@ -16,7 +16,8 @@ import { BagsCard } from "./bags-card";
 import { describeItem, ItemIcon } from "./item-name";
 import { useItems } from "./use-game-names";
 
-type Answer = Plan | { problem: string };
+/** After a restart, only what the plan did is left of it. */
+type Answer = Plan | { change: string; problem?: undefined } | { problem: string };
 const isPlan = (answer: Answer): answer is Plan => "groups" in answer;
 
 /**
@@ -58,6 +59,7 @@ export function PlanCard({
   }, [canMove, look, problem]);
 
   if (!plan) return null;
+  if (!isPlan(plan) && "change" in plan) return <BagsCard id={plan.change} isNew={false} />;
   if (!isPlan(plan)) return <p className="text-sm text-muted-foreground">{plan.problem}</p>;
   const change = moved ?? plan.change;
   const card = <OpenPlan canMove={canMove && !change} onMoved={setMoved} plan={plan} />;

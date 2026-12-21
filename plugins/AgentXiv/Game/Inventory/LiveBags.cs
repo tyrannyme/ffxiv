@@ -92,6 +92,7 @@ internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerSta
             Sizes = sizes,
             Sets = ReadSets(),
             Wearer = ReadWearer(stacks),
+            Character = player.ContentId,
             // The setting for the size of the window. Without it, only words that are right for every size are used.
             Layout = config.TryGet(UiConfigOption.ItemInventryWindowSizeType, out uint size) ? size switch
             {

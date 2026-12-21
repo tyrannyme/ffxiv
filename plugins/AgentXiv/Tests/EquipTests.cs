@@ -55,7 +55,7 @@ public sealed class EquipTests
             var card = (await ChangeCard.DescribeAsync(organizer, done.Change.Id, default))!;
             Assert.All(card["items"]!.AsArray(), item => Assert.True((int)item!["after"]!["page"]! >= 0, $"Outfit {seed}"));
 
-            var back = (await organizer.PutBackAsync(done.Change, default))!.Value;
+            var back = (await organizer.PutBackAsync(Reload(done.Change), default))!.Value;
             Check(start, bags.Now, $"Outfit {seed} back");
             if (back.Stopped is null && back.Stays.Count == 0)
                 Assert.True(Draw(start) == Draw(bags.Now), $"Outfit {seed} didn't go back to what it was");

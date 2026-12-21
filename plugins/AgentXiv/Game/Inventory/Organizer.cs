@@ -61,13 +61,17 @@ public sealed record Said(string Id, string Text = "", bool HasAgreed = false)
 /// Does what was asked, one move at a time. Each is confirmed from the bags before the next, and it stops when anything is
 /// different from what it expects.
 /// </summary>
-public sealed class Organizer(IBags bags, ItemNotes? notes = null)
+/// <param name="store">Without it, changes are gone after a restart.</param>
+public sealed class Organizer(IBags bags, ItemNotes? notes = null, ChangeStore? store = null)
 {
-    private const int Remembered = 20;
+    private const int RememberedPlans = 20;
+    private const int RememberedChanges = 100;
 
     private readonly SemaphoreSlim busy = new(1);
     private readonly Handles handles = new();
-    private readonly LinkedList<Change> changes = [];
+
+    /// <summary>The newest first. Read from the disk when somebody first asks for one.</summary>
+    private readonly Lazy<LinkedList<Change>> changes = new(() => new(store?.Load() ?? []));
     private readonly LinkedList<StoringPlan> plans = [];
     private (string Conversation, HashSet<string> Names) askedToBind = ("", []);
 
@@ -107,7 +111,7 @@ public sealed class Organizer(IBags bags, ItemNotes? notes = null)
         lock (plans)
         {
             plans.AddFirst(plan);
-            if (plans.Count > Remembered)
+            if (plans.Count > RememberedPlans)
                 plans.RemoveLast();
         }
     }
@@ -131,6 +135,8 @@ public sealed class Organizer(IBags bags, ItemNotes? notes = null)
         if (done?.Change is null)
             return done;
         plan.Change = done.Change;
+        done.Change.Plan = plan.Id;
+        store?.Save(done.Change);
         var left = plan.Goes.Where(one => !ids.Contains(one.Id)).Select(one => one.Item.ToString()).ToArray();
         LastPress = (DateTimeOffset.UtcNow, $"said yes on the card of the plan: {goes.Length} of its pieces went to the {plan.To.Describe()}"
             + (left.Length > 0 ? $", and they chose to leave {string.Join(", ", left)}" : "") + (done.Stopped is null ? "." : $". It ended early: {done.Stopped}"));
@@ -195,6 +201,8 @@ public sealed class Organizer(IBags bags, ItemNotes? notes = null)
             var change = new Change(now) { Asked = tidyRest ? null : found.Values.ToHashSet() };
             change.LeftOut = leftOut;
             var stopped = change.Stopped = await RunAsync([.. plan.Joins, .. moves], change, ct).ConfigureAwait(false);
+            if (change.Moves > 0)
+                Remember(change);
             return new Organized(change.Moves == 0 ? null : change, plan.Joins.Count + moves.Count, stopped, leftOut);
         },
         ct);
@@ -203,7 +211,14 @@ public sealed class Organizer(IBags bags, ItemNotes? notes = null)
     public Change? FindChange(string? id)
     {
         lock (changes)
-            return changes.FirstOrDefault(change => id is null ? !change.IsPutBack : change.Id == id);
+            return changes.Value.FirstOrDefault(change => id is null ? !change.IsPutBack : change.Id == id);
+    }
+
+    /// <summary>What the player's yes to a plan did, also when the plan itself is gone.</summary>
+    public Change? FindChangeOf(string plan)
+    {
+        lock (changes)
+            return changes.Value.FirstOrDefault(change => change.Plan == plan);
     }
 
     /// <summary>What of a change still lies where we left it, and can go back.</summary>
@@ -240,7 +255,7 @@ public sealed class Organizer(IBags bags, ItemNotes? notes = null)
                     {
                         if (Planner.Plan(now, way.Goals) is not { } moves)
                             return (CountReturned(change, now), way.Stays, "Your bags are packed to the last slot. Free up one empty slot and it works.");
-                        stopped = await RunAsync(moves, rest, ct, isPuttingBack: true).ConfigureAwait(false);
+                        stopped = await RunAsync(moves, rest, ct).ConfigureAwait(false);
                         now = await ReadAsync(CancellationToken.None).ConfigureAwait(false) ?? now;
                         way = FindWayBack(now, rest);
                     }
@@ -249,6 +264,8 @@ public sealed class Organizer(IBags bags, ItemNotes? notes = null)
                 }
 
                 change.IsPutBack = stopped is null;
+                if (change.IsPutBack)
+                    store?.Save(change);
                 var after = await bags.ReadAsync(CancellationToken.None).ConfigureAwait(false);
                 return (after is null ? 0 : CountReturned(change, after), stays, stopped);
             },
@@ -338,7 +355,7 @@ public sealed class Organizer(IBags bags, ItemNotes? notes = null)
             }, ct);
             var stopped = change.Stopped = await dresser.WearAsync(wish).ConfigureAwait(false);
             change.LeftOut = dresser.LeftOut;
-            change.After = now = dresser.Now;
+            now = dresser.Now;
             var hasChanged = change.Moved.Any();
             if (hasChanged)
                 Remember(change);
@@ -353,6 +370,8 @@ public sealed class Organizer(IBags bags, ItemNotes? notes = null)
     {
         if (change.IsPutBack)
             return new(new Dictionary<Spot, Spot>(), 0, [], "It's all back already.");
+        if (change.Before.Character != now.Character)
+            return new(new Dictionary<Spot, Spot>(), 0, [], "This was on another character. Switch to them to put it back.");
         var goals = new Dictionary<Spot, Spot>();
         var worn = new HashSet<Spot>();
         var stays = new List<(Stack, string)>();
@@ -385,7 +404,7 @@ public sealed class Organizer(IBags bags, ItemNotes? notes = null)
     }
 
     /// <summary>Returns why it ended early, or null. The change has what was really done.</summary>
-    private async Task<string?> RunAsync(IReadOnlyList<Move> moves, Change change, CancellationToken ct, bool isPuttingBack = false)
+    private async Task<string?> RunAsync(IReadOnlyList<Move> moves, Change change, CancellationToken ct)
     {
         string? stopped = null;
         foreach (var move in moves)
@@ -416,13 +435,6 @@ public sealed class Organizer(IBags bags, ItemNotes? notes = null)
             change.Add(move);
         }
 
-        if (change.Moves > 0)
-        {
-            change.After = await bags.ReadAsync(CancellationToken.None).ConfigureAwait(false) ?? change.After;
-            if (!isPuttingBack)
-                Remember(change);
-        }
-
         return stopped;
     }
 
@@ -430,9 +442,13 @@ public sealed class Organizer(IBags bags, ItemNotes? notes = null)
     {
         lock (changes)
         {
-            changes.AddFirst(change);
-            if (changes.Count > Remembered)
-                changes.RemoveLast();
+            changes.Value.AddFirst(change);
+            store?.Save(change);
+            if (changes.Value.Count > RememberedChanges)
+            {
+                store?.Delete(changes.Value.Last!.Value);
+                changes.Value.RemoveLast();
+            }
         }
     }
 

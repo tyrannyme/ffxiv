@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 
 namespace AgentXiv.Game.Inventory;
@@ -13,11 +14,12 @@ public sealed class Change(BagsNow before)
     /// <summary>Stacks that are gone, by where they were, with where the stack was that they went onto.</summary>
     private readonly Dictionary<Spot, Spot> joined = [];
 
-    public string Id { get; } = Guid.NewGuid().ToString("N")[..12];
+    public string Id { get; private init; } = Guid.NewGuid().ToString("N")[..12];
+    public DateTimeOffset At { get; private init; } = DateTimeOffset.UtcNow;
     public BagsNow Before => before;
 
-    /// <summary>The bags right after the last move.</summary>
-    public BagsNow After { get; set; } = before;
+    /// <summary>The plan that the player said yes to for this, or null.</summary>
+    public string? Plan { get; set; }
     public int Moves { get; private set; }
     public int Joined { get; private set; }
     public bool IsPutBack { get; set; }
@@ -46,18 +48,53 @@ public sealed class Change(BagsNow before)
         return (start, false);
     }
 
+    /// <summary>How many lie in a slot where something ended.</summary>
+    public int CountAt(Spot end) => places.TryGetValue(end, out var place) ? place.Item.Quantity : before[end]?.Quantity ?? 0;
+
     /// <summary>What was worn before is no longer, or lies somewhere else.</summary>
     public bool HasWorn => Moved.Any(one => one.Start.Place == Place.Worn || one.End.Place == Place.Worn);
 
     /// <summary>The same, to follow what putting it back does.</summary>
     public Change Copy()
     {
-        var copy = new Change(before) { After = After, Moves = Moves, Joined = Joined };
+        var copy = new Change(before) { Moves = Moves, Joined = Joined };
         foreach (var (spot, place) in places)
             copy.places[spot] = place;
         foreach (var (from, onto) in joined)
             copy.joined[from] = onto;
         return copy;
+    }
+
+    public SavedChange Save() => new()
+    {
+        Id = Id, At = At, Plan = Plan, Character = before.Character, Job = before.Wearer.Job.Id, Level = before.Wearer.Level, Layout = before.Layout, Sizes = before.Sizes,
+        Before = [.. before.Stacks.Select(stack => new SavedSpot(stack.Key.Place, stack.Key.Index, SavedStack.From(stack.Value)))],
+        Places = [.. places.Select(place => new SavedPlace(place.Value.Start, place.Key, SavedStack.From(place.Value.Item)))],
+        Onto = [.. joined.Select(one => new SavedJoin(one.Key, one.Value))],
+        Moves = Moves, Joined = Joined, IsPutBack = IsPutBack, Asked = Asked?.ToArray(), Stopped = Stopped,
+        LeftOut = [.. LeftOut.Select(one => new SavedLeftOut(SavedStack.From(one.Item), one.Reason))],
+    };
+
+    /// <exception cref="InvalidDataException">The game doesn't know one of the items or the job anymore.</exception>
+    public static Change Load(SavedChange saved, Func<uint, ItemKind?> findKind, Func<uint, Job?> findJob)
+    {
+        var change = new Change(new BagsNow
+        {
+            Stacks = saved.Before.ToDictionary(one => new Spot(one.Place, one.Index), one => one.Stack.ToStack(findKind)),
+            Sizes = saved.Sizes,
+            Wearer = new Wearer(findJob(saved.Job) ?? throw new InvalidDataException($"The game has no job {saved.Job}."), saved.Level),
+            Layout = saved.Layout,
+            Character = saved.Character,
+        })
+        {
+            Id = saved.Id, At = saved.At, Plan = saved.Plan, Moves = saved.Moves, Joined = saved.Joined, IsPutBack = saved.IsPutBack, Asked = saved.Asked?.ToHashSet(), Stopped = saved.Stopped,
+            LeftOut = [.. saved.LeftOut.Select(one => (one.Stack.ToStack(findKind), one.Reason))],
+        };
+        foreach (var (start, end, stack) in saved.Places)
+            change.places[end] = (start, stack.ToStack(findKind));
+        foreach (var (from, onto) in saved.Onto)
+            change.joined[from] = onto;
+        return change;
     }
 
     /// <summary>Several items that went somewhere at once, as they do when the player puts something on.</summary>

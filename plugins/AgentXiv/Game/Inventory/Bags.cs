@@ -122,6 +122,9 @@ public sealed class BagsNow
     public required Wearer Wearer { get; init; }
     public BagLayout Layout { get; init; }
 
+    /// <summary>Whose bags these are: the game's number for the character.</summary>
+    public ulong Character { get; init; }
+
     /// <summary>Why nothing can be moved right now, in words for the player.</summary>
     public string? NotNow { get; init; }
 
@@ -163,7 +166,7 @@ public sealed class BagsNow
     public BagsNow With(IReadOnlyDictionary<Spot, Stack> stacks, Wearer? wearer = null) => new()
     {
         Stacks = stacks, Sizes = Sizes, Sets = Sets, Wearer = wearer ?? Wearer, IsInDuty = IsInDuty, Layout = Layout, NotNow = NotNow, IsSettled = IsSettled, KeyItems = KeyItems,
-        HasSecondSaddlebag = HasSecondSaddlebag,
+        HasSecondSaddlebag = HasSecondSaddlebag, Character = Character,
     };
 }
 
