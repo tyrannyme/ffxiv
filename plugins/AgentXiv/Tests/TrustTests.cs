@@ -17,6 +17,7 @@ using AgentXiv.ChatGpt;
 using AgentXiv.Game;
 using AgentXiv.Game.Closest;
 using AgentXiv.Game.Reminders;
+using AgentXiv.Game.Rotations;
 using AgentXiv.Game.Diary;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Story;
@@ -57,7 +58,7 @@ public sealed class TrustTests : IDisposable
         var constructor = typeof(LiveGame).GetConstructors().Single();
         game = (LiveGame)constructor.Invoke([.. constructor.GetParameters().Select(service => Recorder.Create(service.ParameterType, this))]);
         var web = new HttpClient(sites);
-        tools = AgentTools.Create(MadeUpGame.Files, new RaidGuides(MadeUpGame.Files.FightNames, Path.Combine(folder.FullName, "guides")), web, new ItemCards(MadeUpGame.Files, web, game), new CraftTools(MadeUpGame.Files, web, new ItemCards(MadeUpGame.Files, web, game), game), new DiaryBook(MadeUpGame.Files, new DiaryStore(Path.Combine(folder.FullName, "diary")), new PlayerClock()), new UnlockTools(MadeUpGame.Files, game), new StoryTools(MadeUpGame.Files, game), new GoalBook(MadeUpGame.Files, new GoalStore(folder.FullName), new UnlockTools(MadeUpGame.Files, game), new ItemCards(MadeUpGame.Files, web, game), game), new ReminderBook(MadeUpGame.Files, new ReminderStore(folder.FullName), new PlayerClock(), game), new ClosestFinder(MadeUpGame.Files, new ItemCards(MadeUpGame.Files, web, game), game), new PlayerClock(), game, new AgentName());
+        tools = AgentTools.Create(MadeUpGame.Files, new RaidGuides(MadeUpGame.Files.FightNames, Path.Combine(folder.FullName, "guides")), web, new ItemCards(MadeUpGame.Files, web, game), new CraftTools(MadeUpGame.Files, web, new ItemCards(MadeUpGame.Files, web, game), game), new DiaryBook(MadeUpGame.Files, new DiaryStore(Path.Combine(folder.FullName, "diary")), new PlayerClock()), new UnlockTools(MadeUpGame.Files, game), new StoryTools(MadeUpGame.Files, game), new GoalBook(MadeUpGame.Files, new GoalStore(folder.FullName), new UnlockTools(MadeUpGame.Files, game), new ItemCards(MadeUpGame.Files, web, game), game), new ReminderBook(MadeUpGame.Files, new ReminderStore(folder.FullName), new PlayerClock(), game), new ClosestFinder(MadeUpGame.Files, new ItemCards(MadeUpGame.Files, web, game), game), new RotationTools(MadeUpGame.Files, new RotationGuides(web), new RotationStore(folder.FullName), game), new PlayerClock(), game, new AgentName());
     }
 
     public void Dispose()
@@ -103,6 +104,7 @@ public sealed class TrustTests : IDisposable
         Assert.Equal(2, online.Length);
         var gear = tools.Single(tool => tool.Name == "get_best_in_slot");
         var news = tools.Single(tool => tool.Name == "get_news");
+        var rotation = tools.Single(tool => tool.Name == "get_rotation_guide");
         foreach (var hostile in Hostile)
         {
             await RunAsync(online[0], new JsonObject { ["item"] = hostile });
@@ -110,6 +112,8 @@ public sealed class TrustTests : IDisposable
             await RunAsync(gear, new JsonObject { ["job"] = hostile });
             await RunAsync(gear, new JsonObject { ["job"] = "mkn", ["ultimate"] = hostile });
             await RunAsync(news, new JsonObject { ["kind"] = hostile });
+            await RunAsync(rotation, new JsonObject { ["job"] = hostile });
+            await RunAsync(rotation, new JsonObject { ["job"] = "mkn", ["level"] = 100, ["page"] = hostile });
         }
 
         Assert.Empty(sites.Asked);
@@ -119,9 +123,11 @@ public sealed class TrustTests : IDisposable
         await RunAsync(gear, new JsonObject { ["job"] = "moon knight" });
         await RunAsync(gear, new JsonObject { ["job"] = "mkn", ["ultimate"] = "UWU" });
         await RunAsync(news, new JsonObject { ["kind"] = "maintenance" });
+        await RunAsync(rotation, new JsonObject { ["job"] = "mkn", ["level"] = 100 });
         Assert.Equal(
             ["https://www.garlandtools.org/db/doc/item/en/3/101.json", "https://universalis.app/api/v2/North-America/101?listings=8&entries=5",
-                "https://staticbis.xivgear.app/mkn/current.json", "https://staticbis.xivgear.app/mkn/ultimate/uwu.json", "https://staticbis.xivgear.app/mkn/current.json", "https://lodestonenews.com/news/maintenance/current?locale=na"],
+                "https://staticbis.xivgear.app/mkn/current.json", "https://staticbis.xivgear.app/mkn/ultimate/uwu.json", "https://staticbis.xivgear.app/mkn/current.json", "https://lodestonenews.com/news/maintenance/current?locale=na",
+                "https://www.thebalanceffxiv.com/jobs/tanks/moon-knight/openers/"],
             sites.Asked);
     }
 

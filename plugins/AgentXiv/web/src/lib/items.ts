@@ -6,6 +6,7 @@ import { readGoal } from "./goals";
 import { readOutfit } from "./outfit";
 import { readParties } from "./parties";
 import { readReminder } from "./reminders";
+import { readRotation } from "./rotation";
 import { hasContent } from "./gather-list";
 import { gatherStory, readStory } from "./story";
 import { gatherUnlocks, readUnlock, readUnlocks } from "./unlock";
@@ -136,6 +137,7 @@ const isCard = (node: Node) => {
       readOutfit,
       readParties,
       readReminder,
+      readRotation,
       readUnlock,
       readUnlocks,
       readStory,
@@ -205,6 +207,7 @@ function markInline(node: Node) {
     const goal = child.tagName === "a" ? readGoal(href) : undefined;
     const outfit = child.tagName === "a" ? readOutfit(href) : undefined;
     const parties = child.tagName === "a" ? readParties(href) : undefined;
+    const rotation = child.tagName === "a" ? readRotation(href) : undefined;
     const unlock = child.tagName === "a" ? readUnlock(href) : undefined;
     if (id && !isAlone) child.properties = { ...child.properties, href: `/item/${id}/inline` };
     else if (day && !isAlone)
@@ -219,6 +222,8 @@ function markInline(node: Node) {
       child.properties = { ...child.properties, href: `/reminder/${reminder.id}/inline` };
     else if (outfit && !isAlone)
       child.properties = { ...child.properties, href: `/outfit/${outfit.id}/inline` };
+    else if (rotation && !isAlone)
+      child.properties = { ...child.properties, href: `/rotation/${rotation.id}/inline` };
     else if (parties && !isAlone)
       child.properties = { ...child.properties, href: `/parties/${parties.id}/inline` };
     else if (unlock && !isAlone)

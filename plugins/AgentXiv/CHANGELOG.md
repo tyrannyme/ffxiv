@@ -38,6 +38,7 @@
 - "Tell me when the Ruby Dragon is up." It works for fish and nodes, weather, ocean fishing, GATEs and resets, your retainers, squadron and company voyages, an amount of something, a job's level, and any time on your clock. It tells you in the game's chat and on the page, with a sound and a message on your screen unless you're in a fight or a duty. With XIV ntfy it also reaches your phone while the game is in the background. What you wait for stands under your goals.
 - Ask what you're closest to finishing. It compares what you have with every shop in the game, and shows the mounts, minions, emotes and relic steps you can get now or nearly, and your nearly complete achievements. Press one to see where to get it, or its target to make it a goal.
 - Achievements can be goals too.
+- Ask how to play your job: "show me the Paladin rotation". It reads the guide of The Balance for your level, and draws the opener, the burst and the filler as rows of your game's own icons. Point at a skill to see what it does at that level.
 - Come back after a break and ask where you were in the story. A card tells what happened in a few lines, from your own journal, and where it goes on. It never says anything that is still ahead of you.
 - It can read the Party Finder listings.
 - Times in an answer count down, and stay right when you read them later.

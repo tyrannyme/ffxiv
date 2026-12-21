@@ -19,6 +19,7 @@ This is an early version. A welcome tour is still to come.
 - "How do I unlock Rabanastre?"
 - "Which dungeon should I level my Pictomancer in?"
 - "Would any of these parties take me?"
+- "What's the Paladin rotation?"
 - "Where was I in the story?"
 - "What kills people in this dungeon?"
 - "What's in my bags that I can sell?"
@@ -44,6 +45,8 @@ It can tidy your bags, armoury chest and saddlebag, and put gear on for you when
 It can put an outfit together from what you own, and a button shows it on your character in the game's own fitting window. Another button puts the outfit on the glamour plate you have open. Only you can press them, and no glamour changes and no dye is used until you save the plate in the game yourself.
 
 When it suggests a dungeon or a roulette, a button joins the queue and another opens the Duty Finder there. Only you can press them, and when a duty is ready, only you can enter it.
+
+Ask how to play your job, and it draws the opener or the rotation with your game's own icons. The order comes from the guides of [The Balance](https://www.thebalanceffxiv.com/). Point at a skill to see what it does.
 
 Pin what you want, such as a mount or a rank with a tribe. It stands under your character with how far you are and what you can do for it today. Not sure what to go for? Ask what you're closest to finishing.
 

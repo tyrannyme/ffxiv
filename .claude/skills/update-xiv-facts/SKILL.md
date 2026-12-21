@@ -117,15 +117,16 @@ These come from the game's files but are written as numbers, so a new kind is mi
 - `Zones.cs`: the map marker for an aetheryte. Ask for the nearest aetheryte in a zone from the newest patch
 - `web/src/raid/duty-panel.tsx`: the list of expansions, and the levels in the examples on the start page
 
-### Items, gear, prices and news
+### Items, gear, rotations, prices and news
 
-`plugins/AgentXiv/Game/ItemTools.cs`, `GearTool.cs` and `NewsTool.cs`
+`plugins/AgentXiv/Game/ItemTools.cs`, `GearTool.cs`, `NewsTool.cs` and `Rotations/RotationGuides.cs`
 
 For each site, ask for something from the **newest** patch, not only something old:
 
 - Garland Tools: how to get a new item
 - Universalis: a price for a new item on one world in each region
 - xivgear.app: which jobs have a current set, and which patch it is for. Some jobs have none, and then the AI looks on the web and says so
+- thebalanceffxiv.com, in `Rotations/RotationGuides.cs`: whether every job still has its openers page with pictures, which patch each is for, and where the pictures are kept. One from a place that isn't in its list is left out
 - lodestonenews.com and the Lodestone: the newest post and the next maintenance
 - the Lodestone's character search and portraits, in `Portraits.cs`, and the pictures from XIVAPI, in `plugins/XivNtfy/Icons.cs`
 

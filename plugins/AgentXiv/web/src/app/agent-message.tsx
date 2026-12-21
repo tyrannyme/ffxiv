@@ -391,6 +391,8 @@ const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: stri
   get_schedule: ["Checking the clock", "Checked the clock"],
   find_upgrade: ["Looking for better gear", "Looked for better gear"],
   get_item_sources: ["Finding out how to get it", "Found out how to get it"],
+  get_rotation_guide: ["Reading how to play the job", "Read how to play the job"],
+  make_rotation: ["Drawing the rotation", "Drew the rotation"],
   get_raid_guide: ["Reading the raid guide", "Read the raid guide"],
   get_market_prices: ["Checking market prices", "Checked market prices"],
   tell_me_when: ["Setting a reminder", "Took care of your reminders"],

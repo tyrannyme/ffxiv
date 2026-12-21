@@ -30,7 +30,15 @@ public sealed record Tool(
 /// <param name="LastWords">Ends the answer, with this as the last thing the player reads.</param>
 public sealed record ToolResult(string Text, byte[]? Picture = null, string PictureType = "image/jpeg", string? LastWords = null, bool IsPictureForPlayer = true)
 {
+    /// <summary>More of them that only the model needs.</summary>
+    public IReadOnlyList<ToolPicture> Pictures { get; init; } = [];
+
     public static implicit operator ToolResult(string text) => new(text);
+}
+
+public sealed record ToolPicture(byte[] Data, string Type)
+{
+    public string ToDataUrl() => $"data:{Type};base64,{Convert.ToBase64String(Data)}";
 }
 
 /// <summary>What happens while the model answers, in order.</summary>
@@ -199,11 +207,13 @@ public sealed class Agent(HttpClient http, SignIn signIn, OpenAiEndpoints endpoi
             ((string)note["url"]!).Replace("?utm_source=openai", "", StringComparison.Ordinal).Replace("&utm_source=openai", "", StringComparison.Ordinal),
             (string?)note["title"] ?? ""));
 
-    private static JsonNode CreateOutput(ToolResult result) => result.Picture is not { } picture
-        ? result.Text
-        : new JsonArray(
+    private static JsonNode CreateOutput(ToolResult result)
+    {
+        ToolPicture[] pictures = [.. result.Picture is { } picture ? [new ToolPicture(picture, result.PictureType)] : Array.Empty<ToolPicture>(), .. result.Pictures];
+        return pictures.Length == 0 ? result.Text : new JsonArray([
             new JsonObject { ["type"] = "input_text", ["text"] = result.Text },
-            new JsonObject { ["type"] = "input_image", ["image_url"] = $"data:{result.PictureType};base64,{Convert.ToBase64String(picture)}" });
+            .. pictures.Select(one => new JsonObject { ["type"] = "input_image", ["image_url"] = one.ToDataUrl() })]);
+    }
 
     private async Task<(ToolResult Result, bool Failed)> CallAsync(JsonObject call, string arguments, JsonArray conversation, CancellationToken ct)
     {

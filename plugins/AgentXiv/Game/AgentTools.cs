@@ -10,6 +10,7 @@ using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
 using AgentXiv.Game.Looks;
 using AgentXiv.Game.Reminders;
+using AgentXiv.Game.Rotations;
 using AgentXiv.Game.Story;
 using AgentXiv.Game.Unlocks;
 
@@ -21,8 +22,8 @@ namespace AgentXiv.Game;
 /// </summary>
 public static class AgentTools
 {
-    public static IReadOnlyList<Tool> Create(GameFiles files, RaidGuides guides, HttpClient http, ItemCards cards, CraftTools crafts, DiaryBook diary, UnlockTools unlocks, StoryTools story, GoalBook goals, ReminderBook reminders, ClosestFinder closest, PlayerClock clock, ILiveGame? game, AgentName name) =>
-        [.. QuestionTool.Create(), name.CreateTool(), .. files.CreateTools(), .. new ItemTools(files, http).Create(), .. new GearTool(files, http, game).Create(), .. new UpgradeTool(files, http, cards, game).Create(), .. crafts.Create(), diary.CreateTool(), .. unlocks.Create(), .. story.Create(), .. goals.Create(), .. reminders.Create(), .. closest.Create(), .. new NewsTool(http, clock).Create(),
+    public static IReadOnlyList<Tool> Create(GameFiles files, RaidGuides guides, HttpClient http, ItemCards cards, CraftTools crafts, DiaryBook diary, UnlockTools unlocks, StoryTools story, GoalBook goals, ReminderBook reminders, ClosestFinder closest, RotationTools rotations, PlayerClock clock, ILiveGame? game, AgentName name) =>
+        [.. QuestionTool.Create(), name.CreateTool(), .. files.CreateTools(), .. new ItemTools(files, http).Create(), .. new GearTool(files, http, game).Create(), .. new UpgradeTool(files, http, cards, game).Create(), .. crafts.Create(), diary.CreateTool(), .. unlocks.Create(), .. story.Create(), .. goals.Create(), .. reminders.Create(), .. closest.Create(), .. rotations.Create(), .. new NewsTool(http, clock).Create(),
             .. new TimeTools(files, clock, game).Create(), .. new DutyCards(files, game).Create(), .. guides.CreateTools(), .. game?.Tools ?? [],
             .. game?.Organizer is { } organizer ? [.. new InventoryTools(organizer, new GearSheets(files, http)).Create(), .. new StylistTools(files, organizer).Create()] : Array.Empty<Tool>()];
 }

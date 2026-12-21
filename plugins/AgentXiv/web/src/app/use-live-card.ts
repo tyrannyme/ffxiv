@@ -5,6 +5,7 @@ import type { Closest } from "@/lib/closest";
 import type { Duty } from "@/lib/duty";
 import type { Outfit } from "@/lib/outfit";
 import type { Parties } from "@/lib/parties";
+import type { Rotation } from "@/lib/rotation";
 import type { Story } from "@/lib/story";
 import type { Unlock } from "@/lib/unlock";
 
@@ -17,6 +18,7 @@ type Cards = {
   duty: Duty;
   outfit: Outfit;
   parties: Parties;
+  rotation: Rotation;
   story: Story;
   unlock: Unlock;
 };

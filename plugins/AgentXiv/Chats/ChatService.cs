@@ -630,6 +630,8 @@ public sealed class ChatService : IDisposable
                     part["picture"] = run.Pictures[ToDataUrl(tool.Result.PictureType, picture)] = store.SaveFile(picture, tool.Result.PictureType);
                 else if (tool.Result.Picture is { } own)
                     run.Pictures[ToDataUrl(tool.Result.PictureType, own)] = NotKept;
+                foreach (var own in tool.Result.Pictures)
+                    run.Pictures[own.ToDataUrl()] = NotKept;
                 SaveMessage(chatId, run.Answer);
                 break;
             case AgentEvent.StepFinished step:

@@ -13,6 +13,7 @@ import { OutfitCard } from "@/app/outfit-card";
 import { PartiesCard } from "@/app/parties-card";
 import { PlaceLink } from "@/app/place-link";
 import { ReminderCard } from "@/app/reminders";
+import { RotationCard } from "@/app/rotation-card";
 import { StoryCard } from "@/app/story-card";
 import { readTeleport, TeleportButton } from "@/app/teleport-button";
 import { TimeLeft } from "@/app/time-left";
@@ -27,6 +28,7 @@ import { readOutfit } from "@/lib/outfit";
 import { readParties } from "@/lib/parties";
 import { linkPlaces, readFlag, repairFlagLinks } from "@/lib/places";
 import { readReminder } from "@/lib/reminders";
+import { readRotation } from "@/lib/rotation";
 import { readStory } from "@/lib/story";
 import { readTime } from "@/lib/time-left";
 import { foldUnlocks, readUnlock, readUnlocks } from "@/lib/unlock";
@@ -103,6 +105,15 @@ function MessageLink({ children, href }: ComponentProps<"a">) {
       <PartiesCard key={href} id={parties.id}>
         {children}
       </PartiesCard>
+    );
+  const rotation = readRotation(href);
+  if (rotation)
+    return rotation.isInline ? (
+      children
+    ) : (
+      <RotationCard key={href} id={rotation.id}>
+        {children}
+      </RotationCard>
     );
   const story = readStory(href);
   if (story) return <StoryCard ids={story}>{children}</StoryCard>;

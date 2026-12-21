@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -9,6 +10,7 @@ using AgentXiv.Game.Diary;
 using AgentXiv.Game.Duties;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Looks;
+using AgentXiv.Game.Rotations;
 using AgentXiv.Game.Story;
 using AgentXiv.Game.Unlocks;
 using Lumina;
@@ -29,7 +31,7 @@ public sealed record JobMatch(uint Id, string Short, string Name, string Role);
 public sealed record GearMatch(IReadOnlyList<int> Slots, IReadOnlySet<uint> Jobs);
 
 /// <summary>What the game calls things. Markets are the worlds, data centers and regions with a market board to compare.</summary>
-public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null, IReadOnlyDictionary<uint, GearMatch>? Gear = null, IReadOnlyDictionary<uint, int>? Syncs = null, Recipes? Recipes = null, IDiaryNames? Diary = null, IUnlockFiles? Unlocks = null, IStoryFiles? Story = null, IReadOnlyList<Dye>? Dyes = null, IReadOnlyList<Society>? Societies = null, IReadOnlyList<DutyRoulette>? Roulettes = null, IReadOnlyList<Offer>? Offers = null, IReadOnlyList<AchievementMatch>? Achievements = null);
+public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null, IReadOnlyDictionary<uint, GearMatch>? Gear = null, IReadOnlyDictionary<uint, int>? Syncs = null, Recipes? Recipes = null, IDiaryNames? Diary = null, IUnlockFiles? Unlocks = null, IStoryFiles? Story = null, IReadOnlyList<Dye>? Dyes = null, IReadOnlyList<Society>? Societies = null, IReadOnlyList<DutyRoulette>? Roulettes = null, IReadOnlyList<Offer>? Offers = null, IReadOnlyList<AchievementMatch>? Achievements = null, IReadOnlyDictionary<uint, IReadOnlyList<Skill>>? Skills = null);
 
 /// <summary>Reads the player's own copy of the game: its tables and its pictures.</summary>
 public sealed class GameFiles(GameData data, GameNames? madeUp = null)
@@ -229,6 +231,16 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
     private readonly Lazy<Dye[]> dyes = new(() => madeUp is not null ? [.. madeUp.Dyes ?? []] : [.. data.GetExcelSheet<Stain>()!
         .Where(stain => stain.RowId > 0 && !stain.Name.IsEmpty)
         .Select(stain => new Dye(stain.RowId, stain.Name.ExtractText(), stain.Color, [.. stain.Item.Where(item => item.RowId > 0).Select(item => item.RowId)]))]);
+
+    private readonly ConcurrentDictionary<uint, IReadOnlyList<Skill>> skills = new();
+
+    /// <summary>What a job can use in a fight, by the level it comes at.</summary>
+    public IReadOnlyList<Skill> FindSkills(JobMatch job) => madeUp is not null ? madeUp.Skills?.GetValueOrDefault(job.Id) ?? [] : skills.GetOrAdd(job.Id, _ => Skill.ReadAll(data, job));
+
+    /// <summary>The best potion for the stat in this name that works at a level, or null when it isn't the name of one: "Gemdraught of Strength".</summary>
+    public ItemMatch? FindPotion(string name, int level) =>
+        name.LastIndexOf(" of ", StringComparison.OrdinalIgnoreCase) is > 0 and var at
+            ? items.Value.Where(item => item.Category == "Medicine" && item.EquipLevel <= level && item.Name.EndsWith(name[at..].TrimEnd(), StringComparison.OrdinalIgnoreCase)).MaxBy(item => item.ItemLevel) : null;
 
     /// <summary>Every color that clothes can have.</summary>
     public IReadOnlyList<Dye> Dyes => dyes.Value;

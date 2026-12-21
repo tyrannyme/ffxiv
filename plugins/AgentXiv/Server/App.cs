@@ -20,6 +20,7 @@ using AgentXiv.Game.Inventory;
 using AgentXiv.Game.Looks;
 using AgentXiv.Game.Parties;
 using AgentXiv.Game.Reminders;
+using AgentXiv.Game.Rotations;
 using AgentXiv.Game.Story;
 using AgentXiv.Game.Unlocks;
 
@@ -98,6 +99,7 @@ public sealed class App : IDisposable
     private readonly GoalBook goals;
     private readonly ReminderBook reminders;
     private readonly ClosestFinder closest;
+    private readonly RotationTools rotations;
     private readonly CancellationTokenSource closing = new();
     private readonly PlayerClock clock = new();
     private readonly AgentName name;
@@ -123,10 +125,11 @@ public sealed class App : IDisposable
         duties = new DutyCards(options.Files, options.Game);
         goals = new GoalBook(options.Files, new GoalStore(options.DataFolder), unlocks, cards, options.Game);
         closest = new ClosestFinder(options.Files, cards, options.Game);
+        rotations = new RotationTools(options.Files, new RotationGuides(http), new RotationStore(options.DataFolder), options.Game);
         reminders = new ReminderBook(options.Files, new ReminderStore(options.DataFolder), clock, options.Game, options.HasPhone);
         name = new AgentName(options.DataFolder);
         signIn = new SignIn(http, store, options.OpenAi);
-        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, crafts, diary, unlocks, story, goals, reminders, closest, clock, options.Game, name));
+        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, crafts, diary, unlocks, story, goals, reminders, closest, rotations, clock, options.Game, name));
         portraits = new Portraits(http, Path.Combine(options.DataFolder, "portraits"));
         moment = new Moment(clock, options.Files, options.Game, name, goals, reminders);
         chatStore = new ChatStore(options.DataFolder);
@@ -431,6 +434,12 @@ public sealed class App : IDisposable
         if (request.Method == "GET" && request.Path.Split('/') is ["", "api", "closest", var nearly])
         {
             await response.JsonAsync(200, await closest.DescribeAsync(nearly, ct).ConfigureAwait(false)).ConfigureAwait(false);
+            return;
+        }
+
+        if (request.Method == "GET" && request.Path.Split('/') is ["", "api", "rotation", var rotation])
+        {
+            await response.JsonAsync(200, rotations.Describe(rotation)).ConfigureAwait(false);
             return;
         }
 

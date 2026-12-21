@@ -28,6 +28,7 @@ The AI writes words and links. The page makes the rest of them, from the game's 
 | `/goal/<id>` on a line of its own | One thing the player wants: how far each part is, and what is left for it today |
 | `/reminder/<id>` on a line of its own | What the player waits for: when that is, and where |
 | `/closest/<numbers>` on a line of its own, with an `a` in front of an achievement's | What the player nearly has. What they can get now stands first, and the rest has a bar. A row opens to who has it and where, and its target makes it a goal |
+| `/rotation/<id>` on a line of its own | An opener or a rotation, as rows of skills from left to right. Abilities are smaller and stand between the two they go between, a line marks the pull, and a row that repeats ends with an arrow back. The AI gives the order, and pointing at a skill shows what the game says about it |
 | `/parties/<number>` on a line of its own | Parties that fit your job and gear, what their notes mean and why the others don’t fit |
 | A list in which every item starts with `/story/<number>` | One card with those events, and where the story goes on. An event that the player hasn’t reached isn’t shown |
 | A place with coordinates, or `/flag/…` | The game's flag. Pointing shows the map, pressing puts the flag on it |
