@@ -40,6 +40,20 @@ public sealed class GameToolTests
     }
 
     [Fact]
+    public void The_queue_says_what_the_duty_finder_says()
+    {
+        Assert.Equal("Not in a Duty Finder queue.", AgentFormat.Queue(null).Text);
+        Assert.Equal(
+            "In the Duty Finder queue for Duty Roulette: Normal Raids as PCT: waiting for a match. In it for 6:01 (minutes:seconds). Role waiting list: #1. Average wait: 5 minutes or less.",
+            AgentFormat.Queue(new(QueueStep.Waiting, ["Duty Roulette: Normal Raids"], "PCT", new(0, 6, 1), 1, 5)).Text);
+        Assert.Equal(
+            "In the Duty Finder queue for The Moon Vault, The Toad Keep as WHM: waiting for a match. In it for 75:09 (minutes:seconds). Found: tanks 1/1, healers 0/1, DPS 2/2. Average wait: 12 minutes.",
+            AgentFormat.Queue(new(QueueStep.Waiting, ["The Moon Vault", "The Toad Keep"], "WHM", new(1, 15, 9), null, 12, ["tanks 1/1", "healers 0/1", "DPS 2/2"])).Text);
+        Assert.Contains("after #50. Average wait: 30 minutes or more", AgentFormat.Queue(new(QueueStep.Waiting, [], null, null, 51, 30)).Text, System.StringComparison.Ordinal);
+        Assert.Contains("has to accept it in the game now", AgentFormat.Queue(new(QueueStep.Ready, ["The Moon Vault"], "WHM", null)).Text, System.StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Equipment_has_the_stats_that_the_player_chose_and_the_materia()
     {
         EquippedSlotSnapshot Wear(int slot, string name, params EquippedMateriaSnapshot[] materia) =>

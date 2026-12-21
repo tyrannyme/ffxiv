@@ -339,6 +339,17 @@ public sealed record DutySnapshot(
     float? TimeRemainingSeconds,
     IReadOnlyList<DutyObjectiveSnapshot> Objectives);
 
+public enum QueueStep { Joining, Waiting, ReservingServer, Ready, Accepted }
+
+/// <summary>What the Duty Finder says while the player waits. What it doesn't say is null.</summary>
+/// <param name="Duties">The roulette, or up to five duties.</param>
+/// <param name="Job">What they joined as, also when they are something else by now.</param>
+/// <param name="Position">Their place among those with the same role. The game counts to 50.</param>
+/// <param name="AverageMinutes">How long others waited.</param>
+/// <param name="Found">Who is there already: "tanks 1/2".</param>
+public sealed record QueueSnapshot(
+    QueueStep Step, IReadOnlyList<string> Duties, string? Job, TimeSpan? Waited, int? Position = null, int? AverageMinutes = null, IReadOnlyList<string>? Found = null);
+
 public sealed record DutyObjectiveSnapshot(
     string Text,
     int? Current,

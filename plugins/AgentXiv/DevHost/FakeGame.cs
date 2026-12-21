@@ -59,8 +59,8 @@ public sealed class FakeGame(
 
     private Tool[] Canned() =>
     [
-        Canned("ingame_get_situation", "Live snapshot: zone, player status and current target. Call it first when the player may be talking about something they see in the game.",
-            Schema.Object(), $"In Tuliyollal, map 856. Client is {(fight ? "in combat" : "idle")}.\nMossy Quill ({job} {level}) on {world}. HP 250000/250000, MP 10000/10000.\nNo target."),
+        Canned("ingame_get_situation", "Live snapshot: zone, player status, current target, and the Duty Finder queue with how long they have waited. Call it first when the player may be talking about something they see in the game.",
+            Schema.Object(), $"In Tuliyollal, map 856. Client is {(fight ? "in combat" : "idle")}.\nMossy Quill ({job} {level}) on {world}. HP 250000/250000, MP 10000/10000.\nNo target.\nNot in a Duty Finder queue."),
         Canned("ingame_get_player", "The player's character: name, job, HP and MP, position, Free Company, minion and statuses.",
             Schema.Object(), $"Mossy Quill ({job} {level}) on {world}. HP 250000/250000, MP 10000/10000. Statuses: Well Fed."),
         Canned("ingame_get_equipment", "The gear the player wears now: each slot's item, item level, materia and condition, and the average item level.",

@@ -348,6 +348,47 @@ internal static class AgentFormat
         return (string.Join("\n", parts), new { count = parts.Count });
     }
 
+    /// <summary>The Duty Finder's own limits: it counts to #50, and to 5 and 30 minutes.</summary>
+    private const int LastPosition = 50;
+    private const int ShortWait = 5;
+    private const int LongWait = 30;
+
+    public static (string Text, object? Facts) Queue(QueueSnapshot? queue)
+    {
+        if (queue is null)
+            return ("Not in a Duty Finder queue.", null);
+        var step = queue.Step switch
+        {
+            QueueStep.Joining => "joining",
+            QueueStep.ReservingServer => "everyone is found, and the game is reserving a server",
+            QueueStep.Ready => "the duty is ready, and the player has to accept it in the game now",
+            QueueStep.Accepted => "the player accepted, and the others still have to",
+            _ => "waiting for a match",
+        };
+        var position = queue.Position is not { } place ? null : place > LastPosition ? $"after #{LastPosition}" : $"#{place}";
+        var average = queue.AverageMinutes switch
+        {
+            null => null,
+            <= ShortWait => $"{ShortWait} minutes or less",
+            >= LongWait => $"{LongWait} minutes or more",
+            var minutes => $"{minutes} minutes",
+        };
+        string?[] parts =
+        [
+            $"{(queue.Duties.Count > 0 ? string.Join(", ", queue.Duties) : "a duty")}{(queue.Job is { } job ? $" as {job}" : "")}: {step}",
+            queue.Waited is { } waited ? $"In it for {(int)waited.TotalMinutes}:{waited.Seconds:00} (minutes:seconds)" : null,
+            position is null ? null : $"Role waiting list: {position}",
+            queue.Found is null ? null : $"Found: {string.Join(", ", queue.Found)}",
+            average is null ? null : $"Average wait: {average}",
+        ];
+        return (
+            $"In the Duty Finder queue for {string.Join(". ", parts.Where(part => part is not null))}.",
+            new
+            {
+                step = queue.Step.ToString(), duties = queue.Duties, job = queue.Job, waitedSeconds = (int?)queue.Waited?.TotalSeconds, position, averageWait = average, found = queue.Found,
+            });
+    }
+
     public static (string Text, object? Facts) Duty(DutySnapshot d)
     {
         if (d.ContentFinderConditionId == 0 && !d.IsDutyStarted)

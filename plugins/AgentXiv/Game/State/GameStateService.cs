@@ -21,6 +21,7 @@ using Dalamud.Plugin.Services;
 using Dalamud.Utility;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
+using FFXIVClientStructs.FFXIV.Client.Enums;
 using FFXIVClientStructs.FFXIV.Client.System.Framework;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Client.UI.Info;
@@ -28,6 +29,8 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
 using GamepadButtons = Dalamud.Game.ClientState.GamePad.GamepadButtons;
 using NativeAddonToDoList = FFXIVClientStructs.FFXIV.Client.UI.AddonToDoList;
+using NativeContentsFinder = FFXIVClientStructs.FFXIV.Client.Game.UI.ContentsFinder;
+using NativeQueueInfo = FFXIVClientStructs.FFXIV.Client.Game.UI.QueueInfoState;
 using NativeUIState = FFXIVClientStructs.FFXIV.Client.Game.UI.UIState;
 
 namespace AgentXiv.Game.State;
@@ -802,6 +805,64 @@ public sealed class GameStateService : IDisposable
             trackedDutyCompleted,
             ReadDutyTimeRemaining(),
             ReadDutyObjectives());
+    }
+
+    /// <summary>The Duty Finder's queue, or null when the player isn't in one.</summary>
+    public unsafe QueueSnapshot? GetQueue()
+    {
+        var finder = NativeContentsFinder.Instance();
+        if (finder is null)
+            return null;
+        ref var queue = ref finder->QueueInfo;
+        ref var info = ref queue.InfoState;
+        QueueStep? step = queue.QueueState switch
+        {
+            ContentsFinderQueueState.Pending => QueueStep.Joining,
+            ContentsFinderQueueState.Queued => info.IsReservingServer ? QueueStep.ReservingServer : QueueStep.Waiting,
+            ContentsFinderQueueState.Ready => QueueStep.Ready,
+            ContentsFinderQueueState.Accepted => QueueStep.Accepted,
+            _ => null,
+        };
+        if (step is null)
+            return null;
+
+        var duties = new List<string>();
+        if (queue.QueuedContentRouletteId > 0)
+            Add(dataManager.GetExcelSheet<ContentRoulette>().GetRowOrDefault(queue.QueuedContentRouletteId)?.Name.ToString());
+        foreach (var entry in queue.QueuedEntries)
+        {
+            if (entry.Id > 0 && entry.ContentType is ContentsType.Roulette or ContentsType.Regular)
+            {
+                Add(entry.ContentType == ContentsType.Roulette
+                    ? dataManager.GetExcelSheet<ContentRoulette>().GetRowOrDefault(entry.Id)?.Name.ToString()
+                    : dataManager.GetExcelSheet<ContentFinderCondition>().GetRowOrDefault(entry.Id)?.Name.ToString());
+            }
+        }
+
+        var job = dataManager.GetExcelSheet<ClassJob>().GetRowOrDefault(queue.QueuedClassJobId)?.Abbreviation.ToString();
+        var waited = DateTimeOffset.UtcNow - DateTimeOffset.FromUnixTimeSeconds(queue.EnteredQueueTimestamp);
+        // The rest only means something while the game looks for people.
+        var isWaiting = step == QueueStep.Waiting;
+        return new QueueSnapshot(
+            step.Value,
+            duties,
+            string.IsNullOrEmpty(job) ? null : job,
+            queue.EnteredQueueTimestamp > 0 && waited < TimeSpan.FromDays(1) ? TimeSpan.FromSeconds(Math.Max(0, Math.Floor(waited.TotalSeconds))) : null,
+            isWaiting && info is { ContentType: NativeQueueInfo.QueueContentType.PositionAndWaitTime, PositionInQueue: > 0 } ? info.PositionInQueue : null,
+            isWaiting && info is { ContentType: <= NativeQueueInfo.QueueContentType.WaitTime, AverageWaitTime: > 0 } ? info.AverageWaitTime : null,
+            !isWaiting ? null : info.ContentType switch
+            {
+                NativeQueueInfo.QueueContentType.THDAndWaitTime =>
+                    [$"tanks {info.TanksFound}/{info.TanksNeeded}", $"healers {info.HealersFound}/{info.HealersNeeded}", $"DPS {info.DPSFound}/{info.DPSNeeded}"],
+                NativeQueueInfo.QueueContentType.PlayersAndWaitTime => [$"players {info.PlayersFound}/{info.PlayersNeeded}"],
+                _ => null,
+            });
+
+        void Add(string? name)
+        {
+            if (!string.IsNullOrEmpty(name) && !duties.Contains(name))
+                duties.Add(name);
+        }
     }
 
     public IReadOnlyList<DutyUnlockSnapshot> GetDutyUnlocks(IEnumerable<uint> contentFinderConditionIds)

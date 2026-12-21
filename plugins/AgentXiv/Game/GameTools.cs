@@ -19,21 +19,23 @@ internal sealed class GameTools(LiveGame game)
     public IReadOnlyList<Tool> Create() =>
     [
         Read("ingame_get_situation",
-            "Live snapshot: zone, player status and current target. " +
+            "Live snapshot: zone, player status, current target, and the Duty Finder queue with how long they have waited. " +
             "Call it first when the player may be talking about something they see in the game.",
             Schema.Object(), FreshnessKeys.Session, _ => (
                 Session: game.State.GetSession(),
                 Player: game.State.GetPlayer(),
                 Party: game.State.GetParty(),
-                Targets: game.State.GetTargets()),
+                Targets: game.State.GetTargets(),
+                Queue: game.State.GetQueue()),
             now =>
             {
                 var session = AgentFormat.Session(now.Session);
                 var player = AgentFormat.Player(now.Player);
                 var targets = AgentFormat.Targets(now.Targets);
                 var party = now.Party.Length > 0 ? $"\nParty size {now.Party.Length}." : "";
-                return ($"{session.Text}\n{player.Text}{party}\n{targets.Text}",
-                    new { session = session.Facts, player = player.Facts, targets = targets.Facts });
+                var queue = AgentFormat.Queue(now.Queue);
+                return ($"{session.Text}\n{player.Text}{party}\n{targets.Text}\n{queue.Text}",
+                    new { session = session.Facts, player = player.Facts, targets = targets.Facts, queue = queue.Facts });
             }),
 
         Read("ingame_get_player",
