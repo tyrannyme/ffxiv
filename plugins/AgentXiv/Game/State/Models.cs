@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 
 namespace AgentXiv.Game.State;
@@ -108,6 +109,15 @@ public sealed record PlayerSnapshot(
     string? StatusFlags,
     NamedId? Mount,
     NamedId? Minion);
+
+/// <param name="Jobs">Jobs that share their level, as Summoner and Scholar do, are one.</param>
+/// <param name="Percent">Of the way to the next level. Null when there is none.</param>
+public sealed record JobLevelSnapshot(string Jobs, int Level, int? Percent);
+
+/// <param name="Experience">What the job of now has, needs and gets as rested bonus. Null when there is no next level.</param>
+/// <param name="Stats">Of the job of now, as the character window shows them: with gear, food, buffs and level sync.</param>
+public sealed record ProgressSnapshot(
+    IReadOnlyList<JobLevelSnapshot> Levels, IReadOnlyList<string> NotUnlocked, (long Have, long Need, long Rested)? Experience, IReadOnlyList<(string Name, int Value)> Stats);
 
 public sealed record StatusSnapshot(
     uint StatusId,
@@ -412,7 +422,14 @@ public sealed record CurrencySnapshot(
     DateTimeOffset? WeeklyResetAtUtc,
     string? WeeklyResetLocal,
     uint? LimitedTomestoneItemId,
-    string? LimitedTomestoneName);
+    string? LimitedTomestoneName)
+{
+    private const uint Gil = 1;
+
+    /// <summary>What soon goes to waste. Crystals stay full for years, and nobody minds.</summary>
+    public IEnumerable<CurrencyBalanceSnapshot> NearlyFull => Balances.Where(one =>
+        one.ItemId != Gil && one.Container != "Crystals" && one.Capacity is > 1 and var cap && one.Quantity * 10L >= cap * 9L);
+}
 
 public sealed record SocialMemberSnapshot(
     ulong ContentId,

@@ -289,14 +289,19 @@ internal static class ObjectMapper
                 continue;
 
             string? name = null;
+            var isOfCompany = false;
             if (sheet.TryGetRow(status.StatusId, out var row))
+            {
                 name = row.Name.ToString();
+                isOfCompany = row.IsFcBuff;
+            }
 
             result.Add(new StatusSnapshot(
                 status.StatusId,
                 name,
                 status.Param,
-                status.RemainingTime,
+                // The buffs of a Free Company always say 30 seconds, however long they still last.
+                isOfCompany ? 0 : status.RemainingTime,
                 status.SourceId));
         }
 

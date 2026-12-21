@@ -48,6 +48,8 @@
 - It no longer talks to people in the game or presses Yes for you. It still targets, emotes and changes your gear set when you ask, but never targets in a fight, or changes gear in a fight or a duty. Emotes don't write a line in the chat, and a gear set with a missing piece stays off.
 - For a duty without a guide, the AI can write one from pages on the web. It says what it found on one page only.
 - Your email address is blurred everywhere in the app. Press it to see it.
+- Ask what to level next: it knows the level of all your jobs, how far each is to the next one, and your rested EXP. It also sees your stats and how long your food lasts.
+- It knows every currency you have, such as scrips, Bicolor Gemstones, hunt seals and what your Allied Societies pay with. Ask what you have left to do, and it warns you when one is nearly full.
 - Ask how your Duty Finder queue is going: what you're waiting for, how long already, and your place in the list. Joining and accepting stay with you.
 - Ask about maintenance, events and patch news. It reads the Lodestone as it is now.
 - The pages an answer is based on are listed below it.

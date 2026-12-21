@@ -220,7 +220,8 @@ public sealed class LiveGame : ILiveGame, IDisposable
         },
         ct);
 
-    public Task<OpenTasks?> GetOpenTasksAsync(CancellationToken ct) => RunAsync(() => playerState.IsLoaded ? openTasks.Read() : null, ct);
+    public Task<OpenTasks?> GetOpenTasksAsync(CancellationToken ct) => RunAsync(
+        () => playerState.IsLoaded ? openTasks.Read() with { NearlyFull = [.. State.GetCurrency().NearlyFull.Select(AgentFormat.DescribeFull)] } : null, ct);
 
     public Task<JsonObject?> TeleportAsync(uint aetheryte, bool go, CancellationToken ct) =>
         RunAsync(() => !playerState.IsLoaded ? null : go ? teleport.Teleport(aetheryte) : teleport.Describe(aetheryte), ct);

@@ -54,6 +54,21 @@ public sealed class GameToolTests
     }
 
     [Fact]
+    public void Currencies_say_what_is_nearly_full_and_what_there_is_none_of()
+    {
+        CurrencyBalanceSnapshot Have(uint id, string name, int quantity, int? cap, string container = "Other") => new(id, name, quantity, cap, null, null, container);
+        var currency = new CurrencySnapshot(
+            [Have(1, "Gil", 999_000_000, 999_999_999), Have(2, "Moon Shard", 9_999, 9_999, "Crystals"), Have(50, "Moon Gem", 1_350, 1_500), Have(51, "Moon Scrip", 1_349, 1_500), Have(52, "Moon Seal", 0, 4_000)],
+            null, null, null, null);
+
+        Assert.Equal(["Moon Gem 1,350 of 1,500"], currency.NearlyFull.Select(AgentFormat.DescribeFull));
+        var (text, _) = AgentFormat.Currency(currency);
+        Assert.Contains("goes to waste: Moon Gem 1,350 of 1,500.", text, System.StringComparison.Ordinal);
+        Assert.Contains("They have none of these: Moon Seal.", text, System.StringComparison.Ordinal);
+        Assert.Contains("can't be read", text, System.StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Equipment_has_the_stats_that_the_player_chose_and_the_materia()
     {
         EquippedSlotSnapshot Wear(int slot, string name, params EquippedMateriaSnapshot[] materia) =>

@@ -39,8 +39,10 @@ internal sealed class GameTools(LiveGame game)
             }),
 
         Read("ingame_get_player",
-            "The player's character: name, job, HP and MP, position, Free Company, minion and statuses.",
-            Schema.Object(), FreshnessKeys.Player, _ => game.State.GetPlayer(), AgentFormat.Player),
+            "The player's character: name, job, HP and MP, position, Free Company, minion, statuses and how long food and buffs last, " +
+            "the level of every job with how far it is to the next one, rested EXP, and the stats of the job they are. " +
+            "Use it for what to level next and for advice on materia and food.",
+            Schema.Object(), FreshnessKeys.Player, _ => (Player: game.State.GetPlayer(), Progress: game.State.GetProgress()), now => AgentFormat.Progress(now.Player, now.Progress)),
 
         Read("ingame_get_targets",
             "What the player has selected: hard target, soft target, focus and mouseover. " +
@@ -63,7 +65,8 @@ internal sealed class GameTools(LiveGame game)
             AgentFormat.Nearby),
 
         Read("ingame_get_currency",
-            "Gil, Grand Company seals, Allied Seals, Wolf Marks, tomestones with their weekly cap and reset, MGP and crystals.",
+            "Gil, Grand Company seals, Allied and Centurio Seals, Sacks of Nuts, Wolf Marks, tomestones with their weekly cap and reset, scrips, Bicolor Gemstones, Ventures, " +
+            "Allied Society currencies, MGP and crystals, each with its cap, and what is nearly full.",
             Schema.Object(Text("nameContains", "Part of a name, such as seal, Poetics or Fire Crystal.")),
             FreshnessKeys.Currency,
             arguments => game.State.FilterCurrency(game.State.GetCurrency(), arguments.Text("nameContains")),

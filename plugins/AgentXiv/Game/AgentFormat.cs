@@ -100,7 +100,7 @@ internal static class AgentFormat
         if (p.Statuses.Count > 0)
         {
             var names = p.Statuses
-                .Select(s => s.Name ?? $"status {s.StatusId}")
+                .Select(s => $"{s.Name ?? $"status {s.StatusId}"}{DescribeTimeLeft(s.RemainingTime)}")
                 .Take(12);
             sb.Append(" Statuses: ").Append(string.Join(", ", names)).Append('.');
         }
@@ -117,6 +117,39 @@ internal static class AgentFormat
             hp = p.CurrentHp,
             maxHp = p.MaxHp,
             companyTag = p.CompanyTag,
+        });
+    }
+
+    /// <summary>Nothing for what doesn't run out, such as a stance.</summary>
+    private static string DescribeTimeLeft(float seconds) => seconds switch
+    {
+        <= 0 => "",
+        < 60 => $" ({Math.Ceiling(seconds)} s left)",
+        _ => $" ({Math.Floor(seconds / 60)} min left)",
+    };
+
+    public static (string Text, object? Facts) Progress(PlayerSnapshot player, ProgressSnapshot progress)
+    {
+        var me = Player(player);
+        if (!player.IsLoaded)
+            return me;
+        var text = new StringBuilder(me.Text);
+        if (progress.Experience is var (have, need, rested))
+            text.Append($"\nEXP: {have:N0} of {need:N0} to the next level, {need - have:N0} to go. Rested bonus: {(rested > 0 ? $"{rested:N0}" : "none")}.");
+        if (progress.Stats.Count > 0)
+        {
+            text.Append($"\nStats as they are now, with gear, food{(player.IsLevelSynced ? ", buffs and level sync" : " and buffs")}: ")
+                .Append(string.Join(", ", progress.Stats.Select(stat => $"{stat.Name} {stat.Value}"))).Append('.');
+        }
+
+        text.Append($"\nLevels, with how far to the next: {string.Join(", ", progress.Levels.Select(job => $"{job.Jobs} {job.Level}{(job.Percent is { } part ? $" ({part}%)" : "")}"))}.");
+        if (progress.NotUnlocked.Count > 0)
+            text.Append($"\nNot unlocked: {string.Join(", ", progress.NotUnlocked)}.");
+        return (text.ToString(), new
+        {
+            player = me.Facts,
+            levels = progress.Levels.Select(job => new { jobs = job.Jobs, level = job.Level, percent = job.Percent }),
+            stats = progress.Stats.Select(stat => new { name = stat.Name, value = stat.Value }),
         });
     }
 
@@ -467,6 +500,8 @@ internal static class AgentFormat
     }
 
 
+    public static string DescribeFull(CurrencyBalanceSnapshot one) => $"{one.Name} {one.Quantity:N0} of {one.Capacity:N0}";
+
     public static (string Text, object? Facts) Currency(CurrencySnapshot c)
     {
         if (c.Balances.Count == 0)
@@ -477,7 +512,9 @@ internal static class AgentFormat
         }
 
         var sb = new StringBuilder();
-        sb.AppendLine($"Currency & crystals ({c.Balances.Count}):");
+        sb.AppendLine("Currency & crystals:");
+        if (c.NearlyFull.ToArray() is { Length: > 0 } full)
+            sb.AppendLine($"Nearly full, so more of it soon goes to waste: {string.Join(", ", full.Select(DescribeFull))}.");
 
         if (c.WeeklyResetAtUtc is { } reset)
         {
@@ -507,7 +544,7 @@ internal static class AgentFormat
             }
         }
 
-        var ordered = c.Balances
+        var ordered = c.Balances.Where(b => b.Quantity > 0)
             .OrderBy(b => b.Container, StringComparer.OrdinalIgnoreCase)
             .ThenBy(b => b.Name ?? "", StringComparer.OrdinalIgnoreCase);
 
@@ -536,6 +573,9 @@ internal static class AgentFormat
             sb.AppendLine();
         }
 
+        if (c.Balances.Where(b => b.Quantity == 0).Select(b => b.Name).ToArray() is { Length: > 0 } none)
+            sb.AppendLine($"\nThey have none of these: {string.Join(", ", none)}.");
+        sb.AppendLine("\nWhat isn't here can't be read. That is what only counts in one place, such as an island sanctuary or a field operation, and tokens that lie in the bags as items.");
         return (
             sb.ToString().TrimEnd(),
             new

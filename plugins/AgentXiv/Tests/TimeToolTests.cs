@@ -286,6 +286,8 @@ public sealed class TimeToolTests
         })
             Assert.Contains(line, answer, StringComparison.Ordinal);
 
+        Assert.Contains("earn more: Moon Gem 1,400 of 1,500", new OpenTasks { NearlyFull = ["Moon Gem 1,400 of 1,500"] }.Describe(Clock(0), now, withChallenges: false), StringComparison.Ordinal);
+
         // Without a squadron or an entry, there is nothing to say about them, and nothing to look up.
         var none = new OpenTasks().Describe(Clock(0), now, withChallenges: false);
         foreach (var name in new[] { "squadron", "Carnivale", "lottery" })

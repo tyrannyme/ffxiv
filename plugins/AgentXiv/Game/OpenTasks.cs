@@ -62,6 +62,9 @@ public sealed record OpenTasks
     /// <summary>Null when they didn't enter, or when that isn't known.</summary>
     public LotteryEntry? Lottery { get; init; }
 
+    /// <summary>Currencies close to their cap: "Moon Coin 1,900 of 2,000".</summary>
+    public IReadOnlyList<string> NearlyFull { get; init; } = [];
+
     private IEnumerable<string>? OpenRoulettes => Roulettes?.Where(roulette => !roulette.IsDone).Select(roulette => roulette.Name);
     private int? TomestonesLeft => Tomestones is { } stones ? stones.Cap - stones.Have : null;
 
@@ -131,6 +134,9 @@ public sealed record OpenTasks
             Add("Housing lottery", $"entered for {entry.Plot}, with number {entry.Number}. {(entry.HasResults
                 ? "The results are out, so they can look at the placard there" : "No results yet")}, as of when they last opened Timers", "");
         }
+
+        if (NearlyFull.Count > 0)
+            Add("Nearly full, so they should spend some before they earn more", string.Join(", ", NearlyFull), "");
 
         unknown.Add("weekly raid loot, Mini and Jumbo Cactpot tickets, Grand Company supply missions and Fashion Report tries: no reliable reading, so ask them or let them look in the game");
         text.AppendLine("Not known, so never guess these:");

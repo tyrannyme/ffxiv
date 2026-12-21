@@ -31,6 +31,7 @@ using GamepadButtons = Dalamud.Game.ClientState.GamePad.GamepadButtons;
 using NativeAddonToDoList = FFXIVClientStructs.FFXIV.Client.UI.AddonToDoList;
 using NativeContentsFinder = FFXIVClientStructs.FFXIV.Client.Game.UI.ContentsFinder;
 using NativeQueueInfo = FFXIVClientStructs.FFXIV.Client.Game.UI.QueueInfoState;
+using NativePlayerState = FFXIVClientStructs.FFXIV.Client.Game.UI.PlayerState;
 using NativeUIState = FFXIVClientStructs.FFXIV.Client.Game.UI.UIState;
 
 namespace AgentXiv.Game.State;
@@ -505,6 +506,57 @@ public sealed class GameStateService : IDisposable
 
         return snapshot;
     }
+
+    /// <summary>The levels of all jobs, and the stats of the one they are.</summary>
+    public unsafe ProgressSnapshot GetProgress()
+    {
+        var state = NativePlayerState.Instance();
+        var jobs = dataManager.GetExcelSheet<ClassJob>();
+        var growth = dataManager.GetExcelSheet<ParamGrow>();
+        var levels = new List<JobLevelSnapshot>();
+        var locked = new List<string>();
+        // A class and what it becomes have the same place in the list of levels.
+        foreach (var same in jobs.Where(job => job.RowId > 0 && job.ExpArrayIndex >= 0 && !job.Abbreviation.IsEmpty).OrderBy(job => job.UIPriority).GroupBy(job => job.ExpArrayIndex))
+        {
+            var level = (int)playerState.GetClassJobLevel(same.First());
+            var known = same.Where(job => job.JobIndex > 0 && level > 0 && (job.ClassJobParent.RowId == job.RowId || QuestManager.IsQuestComplete(job.UnlockQuest.RowId))).ToArray();
+            var ends = same.Where(job => job.JobIndex > 0).DefaultIfEmpty(same.First()).ToArray();
+            locked.AddRange(ends.Where(job => level == 0 || (job.JobIndex > 0 && known.All(one => one.RowId != job.RowId))).Select(job => job.Abbreviation.ToString()));
+            if (level > 0)
+            {
+                var names = known.Length > 0 ? known : [.. same.Where(job => job.JobIndex == 0)];
+                levels.Add(new(string.Join('/', names.Select(job => job.Abbreviation.ToString())), level, FindNext(same.First(), level) is { } next ? (int)(next.Have * 100 / next.Need) : null));
+            }
+        }
+
+        var mine = playerState.ClassJob.Value;
+        // Only the bar at the bottom of the screen has the rested bonus in full.
+        var hud = AgentHUD.Instance();
+        (long, long, long)? experience = FindNext(mine, playerState.Level) is { } now ? (now.Have, now.Need, hud is null ? 0 : hud->ExpRestedExperience) : null;
+        var stats = dataManager.GetExcelSheet<BaseParam>();
+        return new(levels, locked, experience, [.. FindStats(mine).Select(stat => (stats.GetRow(stat).Name.ToString(), state->Attributes[(int)stat]))]);
+
+        (long Have, long Need)? FindNext(ClassJob job, int level) =>
+            level < state->MaxLevel && growth.GetRowOrDefault((uint)level) is { ExpToNext: > 0 } row && playerState.GetClassJobExperience(job) is var have
+                // A limited job stops earlier than the others, and nothing says where.
+                && !(job.IsLimitedJob && have == 0) ? (have, row.ExpToNext) : null;
+    }
+
+    /// <summary>The numbers of the stats that matter to a job: BaseParam, which the character's list of stats uses too.</summary>
+    private static uint[] FindStats(ClassJob job)
+    {
+        const uint piety = 6, tenacity = 19, defense = 21, directHit = 22, magicDefense = 24, criticalHit = 27, determination = 44, skillSpeed = 45, spellSpeed = 46;
+        const uint intelligence = 4, mind = 5, vitality = 3;
+        if (job.DohDolJobIndex >= 0)
+            return job.RowId < FirstGatherer ? [70, 71, 11] : [72, 73, 10];
+        return
+        [
+            job.PrimaryStat, vitality, criticalHit, determination, directHit, job.PrimaryStat is (byte)intelligence or (byte)mind ? spellSpeed : skillSpeed,
+            .. job.Role switch { 1 => [tenacity], 4 => [piety], _ => Array.Empty<uint>() }, defense, magicDefense,
+        ];
+    }
+
+    private const uint FirstGatherer = 16;
 
     public ConditionSnapshot GetConditions()
     {
@@ -1043,6 +1095,7 @@ public sealed class GameStateService : IDisposable
                 item.ContainerType));
         }
 
+        balances.AddRange(ReadOtherCurrencies());
         var resetUtc = NextWeeklyResetUtc();
         var resetLocal = resetUtc.ToLocalTime().ToString("M/d H:mm", CultureInfo.InvariantCulture);
         return new CurrencySnapshot(
@@ -1051,6 +1104,27 @@ public sealed class GameStateService : IDisposable
             resetLocal,
             limitedId,
             limitedName);
+    }
+
+    /// <summary>Scrips, hunt seals, Ventures, society currencies and the like, which aren't in any container. What only counts on the island or in the field stays out.</summary>
+    private static unsafe List<CurrencyBalanceSnapshot> ReadOtherCurrencies()
+    {
+        var found = new List<CurrencyBalanceSnapshot>();
+        var manager = CurrencyManager.Instance();
+        if (manager is null)
+            return found;
+        foreach (var pair in manager->SpecialItemBucket)
+            Add(pair.Item1, pair.Item2.Count, pair.Item2.MaxCount);
+        foreach (var pair in manager->ItemBucket)
+            Add(pair.Item1, pair.Item2.Count, pair.Item2.IsUnlimited ? 0u : pair.Item2.MaxCount);
+        return found;
+
+        void Add(uint item, uint count, uint most)
+        {
+            // Some are placeholders without a name.
+            if (ObjectMapper.ResolveItemName(item) is { Length: > 0 } name && found.All(one => one.ItemId != item))
+                found.Add(new(item, name, (int)count, most > 0 ? (int)most : null, null, null, "Other"));
+        }
     }
 
     public CurrencySnapshot FilterCurrency(CurrencySnapshot snap, string? nameContains)
