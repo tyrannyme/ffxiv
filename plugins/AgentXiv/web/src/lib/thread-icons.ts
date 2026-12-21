@@ -72,7 +72,9 @@ const ICONS: Readonly<Record<keyof typeof threadIcons, number>> = {
   wing: 72,
 };
 
+/** A chat that is about one thing in the game has the number of that thing's icon instead of a topic. */
 export function getThreadIcon(id: string | null): string {
+  if (id && /^\d+$/u.test(id)) return `/game/icon/${id}.png`;
   const topic = id && Object.hasOwn(ICONS, id) ? (id as keyof typeof ICONS) : "spark";
   return `/game/icon/${ICONS[topic]}.png`;
 }

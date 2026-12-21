@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -40,12 +41,26 @@ public sealed class ChatService : IDisposable
         {ReadIcons()}
         """;
 
+    private static readonly string RenameRequest = $"""
+        Name the conversation again, now that the player's message has its first answer. Answer with two lines and nothing else.
+        Line 1: when it is mostly about one item, job, action, mount, minion or emote, that one's full name exactly as the answer writes it, so that the conversation gets its picture. A question that ends in one recommendation is about what was recommended. When it is about several things or something else, the ID of the one icon that fits best, from the list below.
+        Line 2: a title. Keep the old one, letter for letter, when it still fits. Otherwise 2 to 6 words in title case, in the player's language, that say what it turned out to be about.
+
+        {ReadIcons()}
+        """;
+
+    private static readonly HashSet<string> Topics = [.. ReadTopics().Select(topic => topic.Key)];
+
     private readonly ChatStore store;
     private readonly Agent agent;
     private readonly Func<CancellationToken, Task<string?>> getAccount;
     private readonly string instructions;
     private readonly Func<CancellationToken, Task<string>> describeNow;
     private readonly Action<string, Exception> onError;
+    private readonly Func<string, uint?>? findIcon;
+
+    /// <summary>New chats until their first answer is there, with the player's words and the title that the first naming gave them.</summary>
+    private readonly Dictionary<string, (string Message, Task<string> Title)> unanswered = [];
     private readonly Lock gate = new();
     private readonly Dictionary<string, Run> runs = [];
     private readonly Dictionary<string, List<Queued>> queues = [];
@@ -81,16 +96,18 @@ public sealed class ChatService : IDisposable
 
     /// <param name="describeNow">What the model should know at this moment, such as the time. It goes with each message and isn't kept.</param>
     /// <param name="getAccount">Tells which ChatGPT account answers.</param>
+    /// <param name="findIcon">Finds the icon of something in the game by its name.</param>
     public ChatService(
         ChatStore store,
         Agent agent,
         string instructions,
         Func<CancellationToken, Task<string>> describeNow,
         Func<CancellationToken, Task<string?>> getAccount,
-        Action<string, Exception> onError)
+        Action<string, Exception> onError,
+        Func<string, uint?>? findIcon = null)
     {
-        (this.store, this.agent, this.instructions, this.describeNow, this.getAccount, this.onError) =
-            (store, agent, instructions, describeNow, getAccount, onError);
+        (this.store, this.agent, this.instructions, this.describeNow, this.getAccount, this.onError, this.findIcon) =
+            (store, agent, instructions, describeNow, getAccount, onError, findIcon);
 
         // The game closed while these were being written.
         foreach (var chat in store.List())
@@ -261,7 +278,7 @@ public sealed class ChatService : IDisposable
         SaveMessage(chatId, message);
         PublishQueue(chatId);
         if (existing is null && text.Length > 0)
-            _ = Task.Run(() => NameAsync(chatId, chat.Title, text));
+            unanswered[chatId] = (text, Task.Run(() => NameAsync(chatId, chat.Title, text)));
         Start(chatId, new AgentOptions(model, reasoning, instructions));
     }
 
@@ -307,7 +324,11 @@ public sealed class ChatService : IDisposable
     public async Task DeleteAsync(string chatId)
     {
         lock (gate)
+        {
             ClearQueue(chatId);
+            unanswered.Remove(chatId);
+        }
+
         await StopAsync(chatId).ConfigureAwait(false);
         lock (gate)
         {
@@ -398,6 +419,12 @@ public sealed class ChatService : IDisposable
                 if (state != "done" && run.Answer.Parts is [.., var last] && (string?)last!["type"] == "text")
                     items.Add(new JsonObject { ["role"] = "assistant", ["content"] = (string?)last["text"] });
                 SaveMessage(chatId, run.Answer with { Items = items });
+                // An answer that was cut short may not say yet what it's about, so then the next one counts.
+                if (state == "done" && unanswered.Remove(chatId, out var first))
+                {
+                    var answer = string.Join('\n', run.Answer.Parts.Where(part => (string?)part!["type"] == "text").Select(part => (string?)part!["text"]));
+                    _ = Task.Run(() => NameAgainAsync(chatId, first.Title, first.Message, answer));
+                }
             }
             catch (Exception error)
             {
@@ -492,41 +519,62 @@ public sealed class ChatService : IDisposable
         }
     }
 
-    /// <summary>Gives a new chat a better title than its first words, and an icon. Without them the chat works as well.</summary>
-    private async Task NameAsync(string chatId, string firstTitle, string message)
+    /// <summary>Gives a new chat a better title than its first words, and an icon. Without them the chat works as well. Returns the title it has then.</summary>
+    private async Task<string> NameAsync(string chatId, string firstTitle, string message)
+    {
+        if (await AskForNameAsync(NameRequest, Shorten(message)).ConfigureAwait(false) is not { } name)
+            return firstTitle;
+        var title = name.Title ?? firstTitle;
+        // The player may have typed one meanwhile.
+        Change(chatId, chat => chat with { Icon = name.Icon, Title = chat.Title == firstTitle ? title : chat.Title });
+        return title;
+    }
+
+    /// <summary>The first answer says what a chat is really about: "a better weapon" becomes that weapon, with its own icon.</summary>
+    private async Task NameAgainAsync(string chatId, Task<string> naming, string message, string answer)
+    {
+        var title = await naming.ConfigureAwait(false);
+        var about = $"The old title: {title}\n\nThe player:\n{Shorten(message)}\n\nThe answer:\n{Shorten(answer)}";
+        if (answer.Length == 0 || await AskForNameAsync(RenameRequest, about).ConfigureAwait(false) is not { } name)
+            return;
+        // Only what the game knows gets on the page, and not the model's own words.
+        var icon = Topics.Contains(name.Icon) ? name.Icon : findIcon?.Invoke(name.Icon)?.ToString(CultureInfo.InvariantCulture);
+        Change(chatId, chat => chat with { Icon = icon ?? chat.Icon, Title = chat.Title == title ? name.Title ?? title : chat.Title });
+    }
+
+    private async Task<(string Icon, string? Title)?> AskForNameAsync(string request, string about)
     {
         try
         {
             if ((await agent.GetRecentModelsAsync(unloading.Token).ConfigureAwait(false)).Quick is not { } model)
-                return;
+                return null;
             var answer = await agent.WriteAsync(
-                new AgentOptions(model.Id, model.Reasoning[0], NameRequest),
-                [new JsonObject { ["role"] = "user", ["content"] = message[..Math.Min(message.Length, 2000)] }],
-                unloading.Token).ConfigureAwait(false);
+                new AgentOptions(model.Id, model.Reasoning[0], request), [new JsonObject { ["role"] = "user", ["content"] = about }], unloading.Token).ConfigureAwait(false);
             if (answer.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) is not [var icon, var title, ..])
-                return;
+                return null;
             title = title.Trim('"', '\'', '`', '*', '.', ' ');
-            Change(chatId, chat => chat with
-            {
-                Icon = icon.Trim('`', '.', ' '),
-                // The player may have typed one meanwhile.
-                Title = chat.Title == firstTitle && title.Length is > 0 and <= MaxTitleLength ? title : chat.Title,
-            });
+            return (icon.Trim('`', '*', '.', ' '), title.Length is > 0 and <= MaxTitleLength ? title : null);
         }
         catch (Exception error) when (error is PlanException or OperationCanceledException)
         {
             // The answer itself shows what is wrong.
+            return null;
         }
         catch (Exception error)
         {
             onError("A chat could not be named", error);
+            return null;
         }
     }
 
-    private static string ReadIcons()
+    private static string Shorten(string text) => text[..Math.Min(text.Length, 2000)];
+
+    private static string ReadIcons() => string.Join('\n', ReadTopics().Select(icon => $"{icon.Key}: {icon.Value}"));
+
+    private static JsonObject ReadTopics()
     {
         using var stream = typeof(ChatService).Assembly.GetManifestResourceStream("thread-icons.json")!;
-        return string.Join('\n', JsonNode.Parse(stream)!.AsObject().Select(icon => $"{icon.Key}: {icon.Value}"));
+        return JsonNode.Parse(stream)!.AsObject();
     }
 
     private void SendNextSafely(string chatId)

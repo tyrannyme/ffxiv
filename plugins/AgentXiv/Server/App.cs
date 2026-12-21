@@ -109,7 +109,7 @@ public sealed class App : IDisposable
         moment = new Moment(clock, options.Files, options.Game, name);
         chatStore = new ChatStore(options.DataFolder);
         chats = new ChatService(
-            chatStore, agent, ReadInstructions(), moment.DescribeAsync, async ct => (await store.ReadAsync(ct).ConfigureAwait(false)).ActiveClientId, options.OnError);
+            chatStore, agent, ReadInstructions(), moment.DescribeAsync, async ct => (await store.ReadAsync(ct).ConfigureAwait(false)).ActiveClientId, options.OnError, options.Files.FindOwnIcon);
         name.Changed += custom => chats.Announce(new JsonObject { ["type"] = "name", ["custom"] = custom });
         chats.AnswerFailed += options.OnAnswerFailed;
         server = Listen(options.Port);

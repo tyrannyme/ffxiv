@@ -204,6 +204,25 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
     public uint? FindItemIcon(string name) =>
         FindItem(name)?.Icon;
 
+    /// <summary>The icon of whatever has exactly this name: an item, a job, an action, a mount, a minion or an emote. Null when nothing has.</summary>
+    public uint? FindOwnIcon(string name)
+    {
+        // A number would be taken for the number of an item.
+        if (name.Length == 0 || name.All(char.IsDigit))
+            return null;
+        if (FindItemIcon(name) is > 0 and var item)
+            return item;
+        if (FindJob(name) is { } job)
+            return 62_100 + job.Id;
+        if (madeUp is not null)
+            return null;
+        return data.GetExcelSheet<Lumina.Excel.Sheets.Action>()!.Where(one => one.IsPlayerAction).Select(one => (one.Name, Icon: (uint)one.Icon))
+            .Concat(data.GetExcelSheet<Mount>()!.Select(one => (Name: one.Singular, Icon: (uint)one.Icon)))
+            .Concat(data.GetExcelSheet<Companion>()!.Select(one => (Name: one.Singular, Icon: (uint)one.Icon)))
+            .Concat(data.GetExcelSheet<Emote>()!.Select(one => (one.Name, Icon: (uint)one.Icon)))
+            .FirstOrDefault(one => one.Icon > 0 && one.Name.ExtractText().Equals(name, StringComparison.OrdinalIgnoreCase)) is { Icon: > 0 and var icon } ? icon : null;
+    }
+
     /// <summary>A game icon as PNG, or null when the game has no icon with that number.</summary>
     public byte[]? GetIcon(uint id) =>
         FindIcon(id) is { } path && data.GetFile<TexFile>(path) is { } texture
@@ -230,6 +249,14 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
     public byte[]? GetDutyPicture(uint dutyId) =>
         data.GetExcelSheet<ContentFinderCondition>()!.GetRowOrDefault(dutyId) is { Image: > 0 } duty ? GetIcon(duty.Image) : null;
 
+    /// <summary>The artwork that the game shows while it loads this zone, or null when it has none. The small one, because the large one is made for the whole screen.</summary>
+    public byte[]? GetZonePicture(uint zoneId) =>
+        data.GetExcelSheet<TerritoryType>()!.GetRowOrDefault(zoneId)?.LoadingImage.ValueNullable is { FileName: var name } && !name.IsEmpty
+        && Array.Find([$"ui/loadingimage/{name.ExtractText()}.tex", $"ui/loadingimage/{name.ExtractText()}_hr1.tex"], data.FileExists) is { } path
+        && data.GetFile<TexFile>(path) is { } texture
+            ? Png.Encode(texture.ImageData, texture.Header.Width, texture.Header.Height)
+            : null;
+
     /// <summary>Where an item is worn and by whom, or null when nobody wears it.</summary>
     public GearMatch? FindGear(uint itemId)
     {
@@ -249,14 +276,6 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
     {
         if (madeUp is not null)
             return null;
-    /// <summary>The artwork that the game shows while it loads this zone, or null when it has none. The small one, because the large one is made for the whole screen.</summary>
-    public byte[]? GetZonePicture(uint zoneId) =>
-        data.GetExcelSheet<TerritoryType>()!.GetRowOrDefault(zoneId)?.LoadingImage.ValueNullable is { FileName: var name } && !name.IsEmpty
-        && Array.Find([$"ui/loadingimage/{name.ExtractText()}.tex", $"ui/loadingimage/{name.ExtractText()}_hr1.tex"], data.FileExists) is { } path
-        && data.GetFile<TexFile>(path) is { } texture
-            ? Png.Encode(texture.ImageData, texture.Header.Width, texture.Header.Height)
-            : null;
-
         // Some duties use the map of a city or a field, so those come first.
         foreach (var territory in data.GetExcelSheet<TerritoryType>()!.OrderBy(territory => territory.TerritoryIntendedUse.RowId is 0 or 1 ? 0 : 1))
         {

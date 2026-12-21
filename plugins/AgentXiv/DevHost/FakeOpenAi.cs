@@ -112,6 +112,9 @@ public sealed class FakeOpenAi : IDisposable
     /// <summary>Requests without tools: names for chats, and summaries.</summary>
     public List<JsonObject> SmallRequests { get; } = [];
 
+    /// <summary>The icon and the title of a chat after its first answer.</summary>
+    public string SecondName { get; set; } = "Potion\nShopping For Potions";
+
     /// <summary>Answers the next requests to the Responses API instead of the usual script.</summary>
     public Queue<Func<Response, Task>> NextAnswers { get; } = new();
 
@@ -400,7 +403,7 @@ public sealed class FakeOpenAi : IDisposable
         await response.EventAsync(new JsonObject
         {
             ["type"] = "response.output_text.delta",
-            ["delta"] = isName ? "potion\nShopping For Potions" : "The player wants potions.",
+            ["delta"] = !isName ? "The player wants potions." : body["instructions"]!.ToString().StartsWith("Name the conversation again", StringComparison.Ordinal) ? SecondName : "potion\nShopping For Potions",
         }).ConfigureAwait(false);
         await response.EventAsync(new JsonObject { ["type"] = "response.completed", ["response"] = new JsonObject() }).ConfigureAwait(false);
     }

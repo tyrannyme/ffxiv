@@ -12,6 +12,7 @@ public sealed record Chat
 {
     public required string Id { get; init; }
     public required string Title { get; init; }
+    /// <summary>One of the topics in thread-icons.json, or the number of the icon that something in the game has.</summary>
     public string? Icon { get; init; }
     public bool Pinned { get; init; }
     /// <summary>The player's choice. Empty until they make one: then the account's default answers.</summary>

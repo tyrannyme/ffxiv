@@ -42,7 +42,7 @@ public sealed class ChatTests : IAsyncLifetime
                 ? new ToolResult("""[{"name":"Potion","itemLevel":5}]""")
                 : new ToolResult("""[{"name":"Potion","itemLevel":5}]""", picture)));
         var agent = new Agent(http, signIn, openAi.Endpoints, [tool]) { Wait = (_, _) => Task.CompletedTask };
-        chats = new ChatService(store, agent, "Be kind.", _ => Task.FromResult("It is noon."), async ct => (await credentials.ReadAsync(ct)).ActiveClientId, (message, _) => errors.Add(message));
+        chats = new ChatService(store, agent, "Be kind.", _ => Task.FromResult("It is noon."), async ct => (await credentials.ReadAsync(ct)).ActiveClientId, (message, _) => errors.Add(message), MadeUpGame.Files.FindOwnIcon);
     }
 
     public Task DisposeAsync()
@@ -445,7 +445,30 @@ public sealed class ChatTests : IAsyncLifetime
         await FinishAsync();
         await WaitAsync(() => store.List() is [{ Icon: not null }]);
         Assert.Equal(("Shopping For Potions", "potion"), (store.List()[0].Title, store.List()[0].Icon));
-        Assert.Equal("fake-small", (string?)openAi.SmallRequests.Single()["model"]);
+        Assert.All(openAi.SmallRequests, request => Assert.Equal("fake-small", (string?)request["model"]));
+    }
+
+    [Theory]
+    // What the answer was about, by the name of the thing.
+    [InlineData("Moon Chair\nA Chair For The Harbor", "1", "A Chair For The Harbor")]
+    [InlineData("`Moon Knight`\nShopping For Potions", "62300", "Shopping For Potions")]
+    [InlineData("map\nWhere To Buy", "map", "Where To Buy")]
+    // Nothing in the game has these names, so the first icon stays.
+    [InlineData("Sun Chair\nWhere To Buy", "potion", "Where To Buy")]
+    [InlineData("100\nWhere To Buy", "potion", "Where To Buy")]
+    [InlineData("nonsense", "potion", "Shopping For Potions")]
+    public async Task The_first_answer_says_what_a_chat_is_about(string second, string icon, string title)
+    {
+        openAi.SecondName = second;
+        Send("Where do I buy a potion in Limsa Lominsa if I am a new player in a hurry?");
+        await FinishAsync();
+        await WaitAsync(() => openAi.SmallRequests.Count == 2 && store.List()[0].Icon == icon && store.List()[0].Title == title);
+
+        // The next answers don't change it again.
+        Send("potion");
+        await FinishAsync();
+        await Task.Delay(50);
+        Assert.Equal(2, openAi.SmallRequests.Count);
     }
 
     [Fact]
@@ -454,7 +477,8 @@ public sealed class ChatTests : IAsyncLifetime
         Send("Where do I buy a potion in Limsa Lominsa if I am a new player in a hurry?");
         chats.Change(id, chat => chat with { Title = "Mine" });
         await FinishAsync();
-        await WaitAsync(() => store.List() is [{ Icon: not null }]);
+        await WaitAsync(() => openAi.SmallRequests.Count == 2 && store.List() is [{ Icon: not null }]);
+        await Task.Delay(50);
         Assert.Equal("Mine", store.List()[0].Title);
     }
 
