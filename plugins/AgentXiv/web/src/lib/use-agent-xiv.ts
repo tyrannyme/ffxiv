@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useState } from "react";
 
+import { refreshGoals } from "@/app/use-goals";
 import { changeName, refreshName } from "@/app/use-agent-name";
 import {
   api,
@@ -21,9 +22,9 @@ type Live = {
   loaded: boolean;
   messages: Message[];
   queue: Message[];
-};
   /** The chats with an answer on its way. */
   running: readonly string[];
+};
 
 type Action = StreamEvent | { type: "open"; chatId: string } | { type: "disconnected" };
 
@@ -50,8 +51,8 @@ function applyEvent(live: Live, event: Action): Live {
       return {
         ...live,
         connected: false,
-        // Nobody is writing it any more. What became of it comes with the next snapshot.
         running: [],
+        // Nobody is writing it any more. What became of it comes with the next snapshot.
         messages: live.messages.map((message) =>
           message.state === "running"
             ? { ...message, finishedAt: new Date().toISOString(), state: "steered" }
@@ -66,8 +67,8 @@ function applyEvent(live: Live, event: Action): Live {
         loaded: true,
         messages: event.messages ?? [],
         queue: event.queue ?? [],
-      };
         running: event.running,
+      };
     case "chat":
       return {
         ...live,
@@ -95,9 +96,10 @@ function applyEvent(live: Live, event: Action): Live {
     }
     case "queue":
       return { ...live, queue: event.queue };
-    case "account":
     case "running":
       return { ...live, running: event.running };
+    case "account":
+    case "goals":
     case "name":
       return live;
   }
@@ -165,6 +167,7 @@ export function useAgentXiv(chatId: string) {
       source.addEventListener("message", ({ data }: MessageEvent<string>) => {
         const event = JSON.parse(data) as StreamEvent;
         if (event.type === "account") void refreshAccount();
+        if (event.type === "goals") void refreshGoals().catch(() => undefined);
         if (event.type === "name") changeName({ custom: event.custom });
         dispatch(event);
       });

@@ -4,8 +4,10 @@ import { defaultRehypePlugins, Streamdown } from "streamdown";
 
 import { CraftCard } from "@/app/craft-card";
 import { DiaryCard } from "@/app/diary-card";
+import { GoalCard } from "@/app/goals";
 import { ItemCard } from "@/app/item-card";
 import { ItemName } from "@/app/item-name";
+import { OutfitCard } from "@/app/outfit-card";
 import { PartiesCard } from "@/app/parties-card";
 import { PlaceLink } from "@/app/place-link";
 import { StoryCard } from "@/app/story-card";
@@ -14,7 +16,9 @@ import { TimeLeft } from "@/app/time-left";
 import { UnlockCard, UnlocksCard } from "@/app/unlock-card";
 import { useItems, useZones } from "@/app/use-game-names";
 import { readDiary } from "@/lib/diary";
+import { readGoal } from "@/lib/goals";
 import { linkItems, readCraft, readItem } from "@/lib/items";
+import { readOutfit } from "@/lib/outfit";
 import { readParties } from "@/lib/parties";
 import { linkPlaces, readFlag, repairFlagLinks } from "@/lib/places";
 import { readStory } from "@/lib/story";
@@ -53,6 +57,17 @@ function MessageLink({ children, href }: ComponentProps<"a">) {
     );
   const unlocks = readUnlocks(href);
   if (unlocks) return <UnlocksCard ids={unlocks}>{children}</UnlocksCard>;
+  const goal = readGoal(href);
+  if (goal) return goal.isInline ? children : <GoalCard id={goal.id}>{children}</GoalCard>;
+  const outfit = readOutfit(href);
+  if (outfit)
+    return outfit.isInline ? (
+      children
+    ) : (
+      <OutfitCard key={href} id={outfit.id}>
+        {children}
+      </OutfitCard>
+    );
   const parties = readParties(href);
   if (parties)
     return parties.isInline ? (

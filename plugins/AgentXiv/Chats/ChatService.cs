@@ -626,8 +626,10 @@ public sealed class ChatService : IDisposable
                 part[tool.Failed ? "errorText" : "output"] = tool.Failed ? tool.Result.Text : ParseOrText(tool.Result.Text);
                 if (!tool.Failed && part["output"] is JsonObject found && found["source"] is JsonValue source && source.TryGetValue<string>(out var url))
                     AddSource(url, "");
-                if (tool.Result.Picture is { } picture)
+                if (tool.Result is { Picture: { } picture, IsPictureForPlayer: true })
                     part["picture"] = run.Pictures[ToDataUrl(tool.Result.PictureType, picture)] = store.SaveFile(picture, tool.Result.PictureType);
+                else if (tool.Result.Picture is { } own)
+                    run.Pictures[ToDataUrl(tool.Result.PictureType, own)] = NotKept;
                 SaveMessage(chatId, run.Answer);
                 break;
             case AgentEvent.StepFinished step:
@@ -696,11 +698,12 @@ public sealed class ChatService : IDisposable
                         item.Remove("id");
                     }
 
-                    foreach (var picture in PicturesIn(item))
+                    foreach (var picture in PicturesIn(item).ToArray())
                     {
-                        picture["image_url"] = store.FindFile((string?)picture["image_url"]) is { } path
-                            ? ToDataUrl(path.EndsWith(".png", StringComparison.Ordinal) ? "image/png" : "image/jpeg", File.ReadAllBytes(path))
-                            : EmptyPicture;
+                        if (store.FindFile((string?)picture["image_url"]) is { } path)
+                            picture["image_url"] = ToDataUrl(path.EndsWith(".png", StringComparison.Ordinal) ? "image/png" : "image/jpeg", File.ReadAllBytes(path));
+                        else
+                            picture.ReplaceWith(new JsonObject { ["type"] = "input_text", ["text"] = "[The picture is gone. Use the tool again to see it.]" });
                     }
 
                     conversation.Add(item);
@@ -749,7 +752,8 @@ public sealed class ChatService : IDisposable
         return [.. kept];
     }
 
-    private const string EmptyPicture = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    /// <summary>Stands where a file would, for a picture that only one answer needed.</summary>
+    private const string NotKept = "not-kept";
 
     private static string ToDataUrl(string mediaType, byte[] data) => $"data:{mediaType};base64,{Convert.ToBase64String(data)}";
 
@@ -795,15 +799,15 @@ public sealed class ChatService : IDisposable
             listener.Events.Writer.TryWrite(change);
     }
 
-    private void PublishQueue(string chatId) =>
-        Publish(chatId, new JsonObject { ["type"] = "queue", ["queue"] = DescribeQueue(chatId) });
-
-    private JsonArray DescribeQueue(string chatId) => new([.. queues.GetValueOrDefault(chatId, []).Select(queued => Describe(queued.Message))]);
     /// <summary>The chats with an answer on its way, for the list in every tab.</summary>
     private void PublishRunning() => Publish(null, new JsonObject { ["type"] = "running", ["running"] = DescribeRunning() });
 
     private JsonArray DescribeRunning() => [.. runs.Keys.Select(id => JsonValue.Create(id))];
 
+    private void PublishQueue(string chatId) =>
+        Publish(chatId, new JsonObject { ["type"] = "queue", ["queue"] = DescribeQueue(chatId) });
+
+    private JsonArray DescribeQueue(string chatId) => new([.. queues.GetValueOrDefault(chatId, []).Select(queued => Describe(queued.Message))]);
 
     private static JsonObject Describe(ChatMessage message)
     {

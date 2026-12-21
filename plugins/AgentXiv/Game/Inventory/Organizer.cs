@@ -12,6 +12,12 @@ public interface IBags
     /// <summary>The class or job with this name or these three letters.</summary>
     Job? FindJob(string name);
 
+    /// <summary>What the game's files say about an item, or null when there is none with this number.</summary>
+    ItemKind? FindKind(uint id) => null;
+
+    /// <summary>What of this the character can't wear as this job, because of their race, their gender, their level or their Grand Company.</summary>
+    Task<IReadOnlySet<uint>> FindUnwearableAsync(IReadOnlyList<ItemKind> asked, Job job, CancellationToken ct) => Task.FromResult<IReadOnlySet<uint>>(new HashSet<uint>());
+
     /// <summary>What is in them now, or null when no character is in the world.</summary>
     Task<BagsNow?> ReadAsync(CancellationToken ct);
 
@@ -82,6 +88,10 @@ public sealed class Organizer(IBags bags, ItemNotes? notes = null, ChangeStore? 
     private readonly Dictionary<string, string> asked = new(StringComparer.OrdinalIgnoreCase);
 
     public Job? FindJob(string name) => bags.FindJob(name);
+
+    public ItemKind? FindKind(uint id) => bags.FindKind(id);
+
+    public Task<IReadOnlySet<uint>> FindUnwearableAsync(IReadOnlyList<ItemKind> asked, Job job, CancellationToken ct) => bags.FindUnwearableAsync(asked, job, ct);
 
     public Task<Storage?> ReadStorageAsync(CancellationToken ct) => bags.ReadStorageAsync(ct);
 

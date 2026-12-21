@@ -12,6 +12,7 @@ import {
 } from "@/lib/unlock";
 import { cn } from "@/lib/utils";
 import { GamePicture } from "@/raid/game-picture";
+import { PinGoalButton } from "./goals";
 import { PlaceButtons } from "./place-buttons";
 import { usePlaceOnCard } from "./place-link";
 import { useLiveCard } from "./use-live-card";
@@ -43,12 +44,17 @@ export function UnlockCard({
           />
         </span>
       </span>
-      <span className="block p-4">
-        <span className="block text-xl leading-tight font-bold text-balance">
-          {unlock?.name ?? problem ?? children}
+      <span className="flex gap-3 p-4">
+        <span className="min-w-0 flex-1">
+          <span className="block text-xl leading-tight font-bold text-balance">
+            {unlock?.name ?? problem ?? children}
+          </span>
+          {unlock ? (
+            <span className={cn(quiet, "mt-1 empty:hidden")}>{describeUnlock(unlock)}</span>
+          ) : null}
         </span>
-        {unlock ? (
-          <span className={cn(quiet, "mt-1 empty:hidden")}>{describeUnlock(unlock)}</span>
+        {unlock && !unlock.isOpen ? (
+          <PinGoalButton name={unlock.name} what={{ unlock: `${kind}/${id}` }} />
         ) : null}
       </span>
       <span className={cn("item-card-more", unlock && "item-card-open")}>

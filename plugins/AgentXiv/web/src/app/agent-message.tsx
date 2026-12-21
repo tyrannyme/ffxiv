@@ -17,6 +17,7 @@ import { PictureButton } from "./picture-viewer";
 import { PlacesInAnswer } from "./place-link";
 import { PlanCard } from "./plan-card";
 import { useAgentName } from "./use-agent-name";
+import { AnswerContext } from "./answer-context";
 import { CopyButton, MessageTime, UserMessage } from "./user-message";
 
 type AgentMessageProps = Readonly<{
@@ -31,7 +32,9 @@ export const AgentMessage = memo(function AgentMessage(props: AgentMessageProps)
   return props.message.role === "user" ? (
     <UserMessage message={props.message} />
   ) : (
-    <AnswerMessage {...props} />
+    <AnswerContext value={props.onAnswer}>
+      <AnswerMessage {...props} />
+    </AnswerContext>
   );
 });
 
@@ -369,6 +372,9 @@ const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: stri
   ingame_plan_armoury: ["Checking what you still need", "Checked what you still need"],
   ingame_put_items_back: ["Putting it back", "Put it back"],
   ingame_quest: ["Checking your quests", "Checked your quests"],
+  ingame_goals: ["Looking at your goals", "Looked at your goals"],
+  ingame_look_at_clothes: ["Going through your wardrobe", "Went through your wardrobe"],
+  ingame_make_outfit: ["Putting an outfit together", "Put an outfit together"],
   ingame_screenshot: ["Looking at your game", "Looked at your game"],
   ingame_social: ["Checking your friends", "Checked your friends"],
   ingame_target: ["Changing your target", "Changed your target"],

@@ -5,6 +5,7 @@ Players use it beside the game, on a second monitor or after Alt+Tab. They have 
 ## What it is
 
 - **Your character's companion.** The character stands on top, and their role gives the app its only color: blue for tanks, green for healers, red for damage, teal for crafters and gatherers. Everything else is neutral, without a yellow cast.
+- **What they want stands below it.** Up to five goals, one line each: how far, and the one thing that helps today. A row opens to the rest. A small target on the card of an item or of something to unlock makes it a goal.
 - **The answer comes first.** It stands on the page itself, in full-size text. Only what can be pressed, or what comes from the game, has a box.
 - **The game's own pictures.** Items, jobs, duties and maps come from the player's files while it runs. None of them is in this repository, and nothing is generated.
 - **Few things on screen.** What is rarely needed, such as the model, is small or one press away.
@@ -21,6 +22,8 @@ The AI writes words and links. The page makes the rest of them, from the game's 
 | `/craft/<number>` or `/craft/<number>/<amount>` on a line of its own | A card with what is still missing to make it, and whether to buy, gather or craft each part |
 | `/unlock/duty/<number>`, `/unlock/quest/<number>` or `/unlock/job/<number>` on a line of its own | What you need, where to start and the steps left to unlock it |
 | A list in which every item starts with `/unlock/…`, or several of those on lines of their own | One card with a row for each: the AI says why, the game says how many quests are left and what comes first. A row opens to all the steps |
+| `/outfit/<pieces and dyes>` on a line of its own | An outfit from head to toe: where each piece is, its dyes, and what is missing. Try it on shows it on the character, Another one asks the AI |
+| `/goal/<id>` on a line of its own | One thing the player wants: how far each part is, and what is left for it today |
 | `/parties/<number>` on a line of its own | Parties that fit your job and gear, what their notes mean and why the others don’t fit |
 | A list in which every item starts with `/story/<number>` | One card with those events, and where the story goes on. An event that the player hasn’t reached isn’t shown |
 | A place with coordinates, or `/flag/…` | The game's flag. Pointing shows the map, pressing puts the flag on it |
@@ -43,10 +46,10 @@ Anything that acts in the game starts with a press on a button that says what it
 ## Waiting and trouble
 
 - One line says what it is doing now, in plain words. The steps open under it.
+- In the list of chats, a dot beats where the time was while a chat is being answered. With reduced motion it stands still.
 - A problem says first what helps, then offers the button for it. What the player wrote is never lost.
 - Texts sound like a friend who plays too: short, no rules, no apologies. Say what there is, not what can't be done.
 
-- In the list of chats, a dot beats where the time was while a chat is being answered. With reduced motion it stands still.
 ## Raid Mode
 
 It is the same app, always dark, read from the corner of the eye in a fight. One thing at a time, as large as the window allows. A cast fills the screen. It says before the pull when nobody has checked a guide, and hides what the player hasn't seen yet.

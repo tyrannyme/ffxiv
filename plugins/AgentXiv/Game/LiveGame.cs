@@ -10,7 +10,9 @@ using AgentXiv.ChatGpt;
 using AgentXiv.Game.Actions;
 using AgentXiv.Game.Diary;
 using AgentXiv.Game.Events;
+using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Looks;
 using AgentXiv.Game.Parties;
 using AgentXiv.Game.State;
 using AgentXiv.Game.Unlocks;
@@ -46,6 +48,8 @@ public sealed class LiveGame : ILiveGame, IDisposable
     private readonly WorkshopReader workshop;
     private readonly JourneyReader journey;
     private readonly TeleportService teleport;
+    private readonly FittingRoom fittingRoom;
+    private readonly StandingsReader standings;
     private readonly LiveBags bags;
     private readonly ArmoireKeeper armoire;
     private volatile bool disposed;
@@ -83,6 +87,8 @@ public sealed class LiveGame : ILiveGame, IDisposable
         this.playerState = playerState;
         this.data = data;
         teleport = new TeleportService(aetherytes, condition, data);
+        fittingRoom = new FittingRoom(condition);
+        standings = new StandingsReader(playerState, unlocks, data);
         timers = new TimersReader(clientState, data, scanner, log);
         openTasks = new OpenTasksReader(playerState, data, timers, log);
         workshop = new WorkshopReader(playerState, unlocks, data);
@@ -285,6 +291,12 @@ public sealed class LiveGame : ILiveGame, IDisposable
         var result = await RunAsync(() => Actions.SetMapFlagAt(zone, x, y, openMap: true), ct).ConfigureAwait(false);
         return result.Ok ? null : result.Text;
     }
+
+    public Task<Standings?> GetStandingsAsync(IReadOnlyList<GameThing> things, CancellationToken ct) =>
+        RunAsync(() => playerState.IsLoaded ? standings.Read(things) : null, ct);
+
+    public Task<string?> TryOnAsync(IReadOnlyList<OutfitPiece> pieces, CancellationToken ct) =>
+        RunAsync(() => playerState.IsLoaded ? fittingRoom.Show(pieces) : "Log in first, then you can see it on your character.", ct);
 
     public Task<JsonObject?> GetDutyUnlocksAsync(IReadOnlyList<uint> duties, CancellationToken ct) => RunAsync(
         () => playerState.IsLoaded

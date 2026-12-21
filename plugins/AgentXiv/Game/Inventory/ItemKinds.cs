@@ -99,6 +99,7 @@ public sealed class ItemKinds(Func<GameData> data)
             StackSize = (int)Math.Max(1, item.StackSize),
             ItemLevel = (int)item.LevelItem.RowId,
             EquipLevel = item.LevelEquip,
+            Dyes = item.DyeCount,
             IsUnique = item.IsUnique,
             IsTradable = !item.IsUntradable,
             Armoury = worn.Length > 0 && ArmouryParts.TryGetValue(worn[0], out var part) ? part : null,

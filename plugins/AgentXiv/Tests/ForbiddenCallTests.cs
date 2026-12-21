@@ -20,11 +20,11 @@ public sealed class ForbiddenCallTests
 
     /// <summary>
     /// Every function of the game that the plugin calls to do something and not only to read. There is nothing here that throws away,
-    /// uses, sells, splits, repairs, desynthesizes or glamours an item, or touches its materia. A new line needs the project's owner.
+    /// uses, sells, splits, repairs, desynthesizes or glamours an item, or touches its materia. TryOn only shows clothes in the fitting window. A new line needs the project's owner.
     /// </summary>
     private static readonly string[] Approved =
     [
-        "Achievement.RequestAchievementProgress", "AgentMap.OpenMap", "AgentMap.SetFlagMapMarker", "EmoteManager.ExecuteEmote",
+        "Achievement.RequestAchievementProgress", "AgentMap.OpenMap", "AgentMap.SetFlagMapMarker", "AgentTryon.TryOn", "EmoteManager.ExecuteEmote",
         "InventoryManager.MoveItemSlot", "PlayEmoteOption.set_DisableLogMessage", "RaptureAtkModule.set_IsUiVisible", "RaptureGearsetModule.EquipGearset", "Telepo.Teleport",
     ];
 

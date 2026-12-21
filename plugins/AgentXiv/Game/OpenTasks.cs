@@ -68,6 +68,29 @@ public sealed record OpenTasks
     private IEnumerable<string>? OpenRoulettes => Roulettes?.Where(roulette => !roulette.IsDone).Select(roulette => roulette.Name);
     private int? TomestonesLeft => Tomestones is { } stones ? stones.Cap - stones.Have : null;
 
+    public const string AlliedQuestsSource = "allied_quests";
+
+    /// <summary>The daily and weekly things that can bring a goal closer.</summary>
+    public static readonly IReadOnlyList<string> Sources =
+        ["roulettes", AlliedQuestsSource, "hunt_bills", "treasure_map", "weekly_tomestones", "custom_deliveries", "wondrous_tails", "carnivale"];
+
+    /// <summary>What is left of one of these, in a few words. Null when the game doesn't know, or when the player hasn't unlocked it.</summary>
+    public (string Text, bool IsDone)? Find(string source, DateTimeOffset now) => source switch
+    {
+        "roulettes" when OpenRoulettes?.Count() is { } left => Left(left, "roulette", "today"),
+        AlliedQuestsSource when AlliedQuests is { } left => Left(left, "society quest", "today"),
+        "hunt_bills" when Bills?.Where(bill => !bill.IsWeekly).ToArray() is { Length: > 0 } bills => Left(bills.Count(bill => bill.Killed is not { } killed || killed < bill.Marks), "hunt bill", "today"),
+        "treasure_map" when NextMap is { } map => map > now ? ("Map gathered for today", true) : ("A treasure map to gather", false),
+        "weekly_tomestones" when TomestonesLeft is { } left => Left(left, "tomestone", "this week"),
+        "custom_deliveries" when CustomDeliveries is { } left => Left(left, "custom delivery", "this week", "custom deliveries"),
+        "wondrous_tails" when Journal is { } journal => journal.Seals >= 9 ? ("Wondrous Tails is full", true) : ($"{9 - journal.Seals} seals left in Wondrous Tails", false),
+        "carnivale" when Carnivale is var (novice, moderate, advanced) => Left(new[] { novice, moderate, advanced }.Count(isDone => !isDone), "carnivale target", "this week"),
+        _ => null,
+    };
+
+    private static (string, bool) Left(int left, string one, string when, string? many = null) =>
+        left <= 0 ? ($"All {many ?? $"{one}s"} done {(when == "today" ? "for today" : when)}", true) : ($"{left:N0} {(left == 1 ? one : many ?? $"{one}s")} left {when}", false);
+
     /// <summary>One line for the note that comes with every message, or null when there is nothing to say.</summary>
     public string? Summarize(DateTimeOffset now)
     {

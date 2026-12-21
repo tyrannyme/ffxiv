@@ -127,6 +127,7 @@ export type StreamEvent =
   /** The chats with an answer on its way. */
   | { type: "running"; running: string[] }
   | { type: "account" }
+  | { type: "goals" }
   /** What the player calls the AI, or null for its normal name. */
   | { type: "name"; custom: string | null };
 

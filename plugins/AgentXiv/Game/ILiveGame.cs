@@ -3,7 +3,9 @@ using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
+using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Looks;
 using AgentXiv.Game.Parties;
 using AgentXiv.Game.Unlocks;
 
@@ -45,6 +47,12 @@ public interface ILiveGame
 
     /// <summary>Puts the flag on the map where the player pressed for it, and shows the map. Answers with a problem, or null when it's there.</summary>
     Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct);
+
+    /// <summary>Shows clothes on the character in the game's fitting window, because the player pressed for it. Answers with a problem, or null when they're there.</summary>
+    Task<string?> TryOnAsync(IReadOnlyList<OutfitPiece> pieces, CancellationToken ct);
+
+    /// <summary>What only the running game knows about goals. Null when no character is in the world.</summary>
+    Task<Standings?> GetStandingsAsync(IReadOnlyList<GameThing> things, CancellationToken ct);
 
     /// <summary>Whether the character has unlocked and cleared these duties, by ContentFinderCondition number.</summary>
     Task<JsonObject?> GetDutyUnlocksAsync(IReadOnlyList<uint> duties, CancellationToken ct);

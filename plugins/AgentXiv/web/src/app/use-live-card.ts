@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 
 import { api } from "@/lib/api";
+import type { Outfit } from "@/lib/outfit";
 import type { Parties } from "@/lib/parties";
 import type { Story } from "@/lib/story";
 import type { Unlock } from "@/lib/unlock";
 
 const LOOK_MS = 15_000;
 
-type Cards = { parties: Parties; story: Story; unlock: Unlock };
+type Cards = { outfit: Outfit; parties: Parties; story: Story; unlock: Unlock };
 
 export function useLiveCard<K extends keyof Cards>(kind: K, id: string) {
   const path = `/api/${kind}/${id}`;

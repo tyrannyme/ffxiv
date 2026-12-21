@@ -24,6 +24,8 @@ This is an early version. A welcome tour is still to come.
 - "Organize my inventory, and put the raid stuff in the corner."
 - "It's time for TEA, equip my best gear."
 - "Store all the weapons I don't need in my saddlebag. I'm only doing one ultimate right now."
+- "Make me look like a haunted librarian, with what I already own."
+- "I want that dwarf mount. Make it a goal."
 - "Where did that player get their outfit?"
 - "Take a picture of my game without the interface."
 - "Put a flag on the map where I'm standing."
@@ -36,13 +38,17 @@ It can look at your game when you ask: your character, what's around you, the ga
 
 It can tidy your bags, armoury chest and saddlebag, and put gear on for you when you ask. It only moves things, shows you a plan before weapons or armour leave the armoury chest, and one button puts everything back, also what you wore. It never changes your gear sets. It can't throw away, use, sell, desynthesize or repair anything, and it leaves glamours and materia alone.
 
+It can put an outfit together from what you own, and a button shows it on your character in the game's own fitting window. Only you can press it, and nothing is worn, dyed or glamoured by it.
+
+Pin what you want, such as a mount or a rank with a tribe. It stands under your character with how far you are and what you can do for it today.
+
 It won't play the game for you. It tells you where to go, with a button to teleport to the nearest aetheryte if you press it. The walking, fighting, crafting, buying and chatting are yours.
 
 **It can't open, change or run anything on your computer.** Everything it can do is on [one fixed list](Tests/approved-tools.txt).
 
 ## Where your chats go
 
-Your chats and your diary are saved on your own computer. We don't run a server and never see them. What you ask, and what it sees in your game to answer you, goes to OpenAI.
+Your chats, your diary and your goals are saved on your own computer. We don't run a server and never see them. What you ask, and what it sees in your game to answer you, goes to OpenAI.
 
 ## Something broken?
 

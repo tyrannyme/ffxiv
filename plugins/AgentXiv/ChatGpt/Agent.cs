@@ -26,8 +26,9 @@ public sealed record Tool(
 }
 
 /// <summary>What a tool gives back: text, and sometimes a picture for the model to look at.</summary>
+/// <param name="IsPictureForPlayer">False for one that only the model needs. The chat doesn't show it, and later answers go without it.</param>
 /// <param name="LastWords">Ends the answer, with this as the last thing the player reads.</param>
-public sealed record ToolResult(string Text, byte[]? Picture = null, string PictureType = "image/jpeg", string? LastWords = null)
+public sealed record ToolResult(string Text, byte[]? Picture = null, string PictureType = "image/jpeg", string? LastWords = null, bool IsPictureForPlayer = true)
 {
     public static implicit operator ToolResult(string text) => new(text);
 }

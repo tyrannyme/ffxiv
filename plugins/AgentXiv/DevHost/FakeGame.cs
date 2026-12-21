@@ -10,7 +10,9 @@ using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
 using AgentXiv.Game.Actions;
+using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Looks;
 using AgentXiv.Game.Parties;
 using AgentXiv.Game.State;
 using AgentXiv.Game.Unlocks;
@@ -231,6 +233,11 @@ public sealed class FakeGame(
 
     public Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct) => Task.FromResult(
         files.Zones.Find(zone) is not { } place ? "The game has no zone with that name." : x >= 1 && y >= 1 && x <= place.Size && y <= place.Size ? null : "That is not on the map.");
+
+    /// <summary>Trusted with everybody, and they own nothing that anybody asks about.</summary>
+    public Task<Standings?> GetStandingsAsync(IReadOnlyList<GameThing> things, CancellationToken ct) => Task.FromResult<Standings?>(new(1, files.Societies.ToDictionary(society => society.Id, _ => (4, 320)), new HashSet<GameThing>()));
+
+    public Task<string?> TryOnAsync(IReadOnlyList<OutfitPiece> pieces, CancellationToken ct) => Task.FromResult(fight ? "You're in the middle of a fight. Finish it and the mirror is yours." : null);
 
     private JsonObject[] Bosses => [.. new RaidGuides().Find(duty)!["sections"]!.AsArray().Where(section => (string)section!["kind"]! == "boss").Select(section => section!.AsObject())];
     private int Step => (int)(run.Elapsed / StepTime);

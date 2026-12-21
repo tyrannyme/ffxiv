@@ -1,5 +1,7 @@
 import { readDiary } from "./diary";
 import { linkPhrases, type Node, type Phrase } from "./link-phrases";
+import { readGoal } from "./goals";
+import { readOutfit } from "./outfit";
 import { readParties } from "./parties";
 import { hasContent } from "./gather-list";
 import { gatherStory, readStory } from "./story";
@@ -121,9 +123,17 @@ const isCard = (node: Node) => {
   const href = node.properties?.href as string | undefined;
   return (
     node.tagName === "a" &&
-    [readItem, readCraft, readDiary, readParties, readUnlock, readUnlocks, readStory].some((read) =>
-      read(href),
-    )
+    [
+      readItem,
+      readCraft,
+      readDiary,
+      readGoal,
+      readOutfit,
+      readParties,
+      readUnlock,
+      readUnlocks,
+      readStory,
+    ].some((read) => read(href))
   );
 };
 
@@ -183,11 +193,17 @@ function markInline(node: Node) {
     const craft = child.tagName === "a" ? readCraft(href) : undefined;
     const id = item?.id ?? craft?.id;
     const day = child.tagName === "a" ? readDiary(href) : undefined;
+    const goal = child.tagName === "a" ? readGoal(href) : undefined;
+    const outfit = child.tagName === "a" ? readOutfit(href) : undefined;
     const parties = child.tagName === "a" ? readParties(href) : undefined;
     const unlock = child.tagName === "a" ? readUnlock(href) : undefined;
     if (id && !isAlone) child.properties = { ...child.properties, href: `/item/${id}/inline` };
     else if (day && !isAlone)
       child.properties = { ...child.properties, href: `/diary/${day.id}/inline` };
+    else if (goal && !isAlone)
+      child.properties = { ...child.properties, href: `/goal/${goal.id}/inline` };
+    else if (outfit && !isAlone)
+      child.properties = { ...child.properties, href: `/outfit/${outfit.id}/inline` };
     else if (parties && !isAlone)
       child.properties = { ...child.properties, href: `/parties/${parties.id}/inline` };
     else if (unlock && !isAlone)

@@ -33,6 +33,16 @@ public sealed class MadeUpBags(BagsNow start) : IBags
 
     public Job? FindJob(string name) => Kinds?.FindJob(name);
 
+    public ItemKind? FindKind(uint id) => Kinds?.Find(id) ?? Clothes.FirstOrDefault(kind => kind.Id == id);
+
+    /// <summary>What exists without the game's files.</summary>
+    public IReadOnlyList<ItemKind> Clothes { get; init; } = [];
+
+    /// <summary>What the game refuses to this character, as it does with clothes for others.</summary>
+    public IReadOnlySet<uint> Unwearable { get; init; } = new HashSet<uint>();
+
+    public Task<IReadOnlySet<uint>> FindUnwearableAsync(IReadOnlyList<ItemKind> asked, Job job, CancellationToken ct) => Task.FromResult(Unwearable);
+
     public Task<BagsNow?> ReadAsync(CancellationToken ct)
     {
         var settled = waiting <= 0;
@@ -116,6 +126,16 @@ public sealed class MadeUpBags(BagsNow start) : IBags
         Stacks = stacks, Sizes = now.Sizes, Sets = now.Sets, Wearer = job is null ? now.Wearer : now.Wearer with { Job = job }, Layout = now.Layout, NotNow = notNow, IsInDuty = now.IsInDuty,
         KeyItems = now.KeyItems, HasSecondSaddlebag = now.HasSecondSaddlebag, Character = now.Character,
     };
+
+    /// <summary>Clothes that anybody can wear, for outfits.</summary>
+    private static readonly string[] Wardrobe =
+    [
+        "Ash Mask", "Velveteen Sugarloaf Hat", "Felt Hat", "Cloche", "Minstrel's Spectacles", "Elegant Rimless Glasses", "Thavnairian Headdress",
+        "Woolen Smock", "Vintage Coatee", "Crescent Moon Nightgown", "High House Justaucorps", "Far Eastern Beauty's Robe", "Scion Adventurer's Jacket", "Strife Vest", "Fuga Haori",
+        "Velveteen Dress Gloves", "Coronal Wristband", "Artisan's Fingerstalls", "Tantalus Cuffs",
+        "Velveteen Bottoms", "Eerie Tights", "Field Commander's Slops", "Cropped Flannel Slops", "Faerie Tale Princess's Long Skirt",
+        "Walnut Pattens", "Oak Pattens", "Felt Dress Shoes", "Crescent Moon Slippers", "Guoc",
+    ];
 
     /// <summary>A character with full and untidy bags, from the items of the game's files.</summary>
     /// <param name="job">WAR in raid gear, or a class or job that was just unlocked and wears nothing but its weapon.</param>
@@ -256,7 +276,7 @@ public sealed class MadeUpBags(BagsNow start) : IBags
             Storage = new(
                 [
                     new(StoredIn.Retainer, "the retainer Pebble", [new(Find("Iron Ore"), false, 42), new(Find("Iron Ingot"), true, 7)]),
-                    new(StoredIn.Dresser, "the glamour dresser", [new(Find("Ultimate Anarchy"), false, 1)]),
+                    new(StoredIn.Dresser, "the glamour dresser", [new(Find("Ultimate Anarchy"), false, 1), .. Wardrobe.Select(name => new StoredItem(Find(name), false, 1))]),
                 ],
                 ["the armoire, until they open it once in an inn room"]),
         };

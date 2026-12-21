@@ -5,6 +5,8 @@ using System.Linq;
 using System.Text.Json.Nodes;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game.Diary;
+using AgentXiv.Game.Goals;
+using AgentXiv.Game.Looks;
 using AgentXiv.Game.Story;
 using AgentXiv.Game.Unlocks;
 using Lumina;
@@ -25,7 +27,7 @@ public sealed record JobMatch(uint Id, string Short, string Name, string Role);
 public sealed record GearMatch(IReadOnlyList<int> Slots, IReadOnlySet<uint> Jobs);
 
 /// <summary>What the game calls things. Markets are the worlds, data centers and regions with a market board to compare.</summary>
-public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null, IReadOnlyDictionary<uint, GearMatch>? Gear = null, IReadOnlyDictionary<uint, int>? Syncs = null, Recipes? Recipes = null, IDiaryNames? Diary = null, IUnlockFiles? Unlocks = null, IStoryFiles? Story = null);
+public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null, IReadOnlyDictionary<uint, GearMatch>? Gear = null, IReadOnlyDictionary<uint, int>? Syncs = null, Recipes? Recipes = null, IDiaryNames? Diary = null, IUnlockFiles? Unlocks = null, IStoryFiles? Story = null, IReadOnlyList<Dye>? Dyes = null, IReadOnlyList<Society>? Societies = null);
 
 /// <summary>Reads the player's own copy of the game: its tables and its pictures.</summary>
 public sealed class GameFiles(GameData data, GameNames? madeUp = null)
@@ -200,34 +202,74 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
             .Where(item => FindGear(item.Id) is { } gear && gear.Jobs.Contains(job) && gear.Slots.Any(slots.Contains))
             .OrderByDescending(item => item.ItemLevel)];
 
+    /// <summary>Everything that can be worn and has one of these words in its name.</summary>
+    public IReadOnlyList<uint> FindClothes(IReadOnlyList<string> words) =>
+        [.. items.Value.Where(item => item.IsWorn && words.Any(word => item.Name.Contains(word, StringComparison.OrdinalIgnoreCase))).Select(item => item.Id)];
+
+    private readonly Lazy<Dye[]> dyes = new(() => madeUp is not null ? [.. madeUp.Dyes ?? []] : [.. data.GetExcelSheet<Stain>()!
+        .Where(stain => stain.RowId > 0 && !stain.Name.IsEmpty)
+        .Select(stain => new Dye(stain.RowId, stain.Name.ExtractText(), stain.Color, [.. stain.Item.Where(item => item.RowId > 0).Select(item => item.RowId)]))]);
+
+    /// <summary>Every color that clothes can have.</summary>
+    public IReadOnlyList<Dye> Dyes => dyes.Value;
+
     /// <summary>The icon of the item with exactly this name, or null when there is none.</summary>
     public uint? FindItemIcon(string name) =>
         FindItem(name)?.Icon;
 
-    /// <summary>The icon of whatever has exactly this name: an item, a job, an action, a mount, a minion or an emote. Null when nothing has.</summary>
-    public uint? FindOwnIcon(string name)
+    /// <summary>The icon of whatever has exactly this name, or null when nothing has.</summary>
+    public uint? FindOwnIcon(string name) => FindThing(name)?.Icon;
+
+    /// <summary>Whatever has exactly this name: an item, a job, an action, a mount, a minion or an emote. Null when nothing has.</summary>
+    public GameThing? FindThing(string name)
     {
         // A number would be taken for the number of an item.
         if (name.Length == 0 || name.All(char.IsDigit))
             return null;
-        if (FindItemIcon(name) is > 0 and var item)
-            return item;
+        if (FindItem(name) is { Icon: > 0 } item)
+            return new(ThingKind.Item, item.Id, item.Name, item.Icon);
         if (FindJob(name) is { } job)
-            return 62_100 + job.Id;
+            return new(ThingKind.Job, job.Id, job.Name, 62_100 + job.Id);
         if (madeUp is not null)
             return null;
-        return data.GetExcelSheet<Lumina.Excel.Sheets.Action>()!.Where(one => one.IsPlayerAction).Select(one => (one.Name, Icon: (uint)one.Icon))
-            .Concat(data.GetExcelSheet<Mount>()!.Select(one => (Name: one.Singular, Icon: (uint)one.Icon)))
-            .Concat(data.GetExcelSheet<Companion>()!.Select(one => (Name: one.Singular, Icon: (uint)one.Icon)))
-            .Concat(data.GetExcelSheet<Emote>()!.Select(one => (one.Name, Icon: (uint)one.Icon)))
-            .FirstOrDefault(one => one.Icon > 0 && one.Name.ExtractText().Equals(name, StringComparison.OrdinalIgnoreCase)) is { Icon: > 0 and var icon } ? icon : null;
+        return data.GetExcelSheet<Lumina.Excel.Sheets.Action>()!.Where(one => one.IsPlayerAction).Select(one => (Kind: ThingKind.Action, one.RowId, one.Name, Icon: (uint)one.Icon))
+            .Concat(data.GetExcelSheet<Mount>()!.Select(one => (Kind: ThingKind.Mount, one.RowId, Name: one.Singular, Icon: (uint)one.Icon)))
+            .Concat(data.GetExcelSheet<Companion>()!.Select(one => (Kind: ThingKind.Minion, one.RowId, Name: one.Singular, Icon: (uint)one.Icon)))
+            .Concat(data.GetExcelSheet<Emote>()!.Select(one => (Kind: ThingKind.Emote, one.RowId, one.Name, Icon: (uint)one.Icon)))
+            .Where(one => one.Icon > 0 && one.Name.ExtractText().Equals(name, StringComparison.OrdinalIgnoreCase))
+            .Select(one => new GameThing(one.Kind, one.RowId, Capitalize(one.Name.ExtractText()), one.Icon)).FirstOrDefault();
+    }
+
+    private static string Capitalize(string name) => name.Length == 0 ? name : char.ToUpperInvariant(name[0]) + name[1..];
+
+    private readonly Lazy<Society[]> societies = new(() => madeUp is not null ? [.. madeUp.Societies ?? []] : [.. data.GetExcelSheet<BeastTribe>()!
+        .Where(tribe => tribe.RowId > 0 && !tribe.Name.IsEmpty)
+        .Select(tribe => new Society(tribe.RowId, Capitalize(tribe.Name.ExtractText()), tribe.IconReputation, tribe.MaxRank, tribe.CurrencyItem.RowId))]);
+
+    public IReadOnlyList<Society> Societies => societies.Value;
+
+    private readonly Lazy<SocietyRank[]> societyRanks = new(() => madeUp is not null ? [new("Neutral", 100), new("Recognized", 200), new("Friendly", 0)] : [.. data.GetExcelSheet<BeastReputationRank>()!
+        .Where(rank => rank.RowId > 0).Select(rank => new SocietyRank(rank.Name.ExtractText(), rank.RequiredReputation))]);
+
+    /// <summary>From the lowest, which is number 1.</summary>
+    public IReadOnlyList<SocietyRank> SocietyRanks => societyRanks.Value;
+
+    /// <summary>Which daily and weekly things give this currency, in the words of <see cref="OpenTasks.Sources"/>.</summary>
+    public string[] FindSources(uint item)
+    {
+        if (Societies.Any(society => society.Currency == item && item > 0))
+            return [OpenTasks.AlliedQuestsSource];
+        // Only the ones that duties still give.
+        return madeUp is not null ? [] : data.GetExcelSheet<TomestonesItem>()!.Where(stone => stone.Item.RowId == item && stone.Tomestones.RowId > 0).Take(1)
+            .SelectMany(stone => stone.Tomestones.ValueNullable is { WeeklyLimit: > 0 } ? new[] { "weekly_tomestones", "roulettes" } : ["roulettes"]).ToArray();
     }
 
     /// <summary>A game icon as PNG, or null when the game has no icon with that number.</summary>
-    public byte[]? GetIcon(uint id) =>
-        FindIcon(id) is { } path && data.GetFile<TexFile>(path) is { } texture
-            ? Png.Encode(texture.ImageData, texture.Header.Width, texture.Header.Height)
-            : null;
+    public byte[]? GetIcon(uint id) => ReadIcon(id) is { } icon ? Png.Encode(icon.Bgra, icon.Width, icon.Height) : null;
+
+    /// <summary>The same as it is in the game's files, to draw it on something else.</summary>
+    public Pixels? ReadIcon(uint id) =>
+        madeUp is null && FindIcon(id) is { } path && data.GetFile<TexFile>(path) is { } texture ? new(texture.ImageData, texture.Header.Width, texture.Header.Height) : null;
 
     public bool HasIcon(uint id) => FindIcon(id) is not null;
 

@@ -13,7 +13,9 @@ using AgentXiv.ChatGpt;
 using AgentXiv.Chats;
 using AgentXiv.Game;
 using AgentXiv.Game.Diary;
+using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
+using AgentXiv.Game.Looks;
 using AgentXiv.Game.Parties;
 using AgentXiv.Game.Story;
 using AgentXiv.Game.Unlocks;
@@ -82,6 +84,8 @@ public sealed class App : IDisposable
     private readonly UnlockTools unlocks;
     private readonly StoryTools story;
     private readonly PartyCards parties;
+    private readonly OutfitCards outfits;
+    private readonly GoalBook goals;
     private readonly PlayerClock clock = new();
     private readonly AgentName name;
     private readonly Moment moment;
@@ -102,15 +106,18 @@ public sealed class App : IDisposable
         unlocks = new UnlockTools(options.Files, options.Game);
         story = new StoryTools(options.Files, options.Game);
         parties = new PartyCards(options.Files, options.Game);
+        outfits = new OutfitCards(options.Files, options.Game);
+        goals = new GoalBook(options.Files, new GoalStore(options.DataFolder), unlocks, cards, options.Game);
         name = new AgentName(options.DataFolder);
         signIn = new SignIn(http, store, options.OpenAi);
-        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, crafts, diary, unlocks, story, clock, options.Game, name));
+        agent = new Agent(http, signIn, options.OpenAi, AgentTools.Create(options.Files, guides, http, cards, crafts, diary, unlocks, story, goals, clock, options.Game, name));
         portraits = new Portraits(http, Path.Combine(options.DataFolder, "portraits"));
-        moment = new Moment(clock, options.Files, options.Game, name);
+        moment = new Moment(clock, options.Files, options.Game, name, goals);
         chatStore = new ChatStore(options.DataFolder);
         chats = new ChatService(
             chatStore, agent, ReadInstructions(), moment.DescribeAsync, async ct => (await store.ReadAsync(ct).ConfigureAwait(false)).ActiveClientId, options.OnError, options.Files.FindOwnIcon);
         name.Changed += custom => chats.Announce(new JsonObject { ["type"] = "name", ["custom"] = custom });
+        goals.Changed += () => chats.Announce(new JsonObject { ["type"] = "goals" });
         chats.AnswerFailed += options.OnAnswerFailed;
         server = Listen(options.Port);
     }
@@ -347,6 +354,29 @@ public sealed class App : IDisposable
             return;
         }
 
+        if (request.Path == "/api/goals" || (request.Method == "DELETE" && request.Path.StartsWith("/api/goals/", StringComparison.Ordinal)))
+        {
+            await response.JsonAsync(200, await ChangeGoalsAsync(request, ct).ConfigureAwait(false)).ConfigureAwait(false);
+            return;
+        }
+
+        if (request.Method is "GET" or "POST" && request.Path.Split('/') is ["", "api", "outfit", var clothes])
+        {
+            // As with teleporting, only the player's button on our own page can open the fitting window.
+            JsonObject? outfit = null;
+            try
+            {
+                outfit = request.Method == "GET" ? await outfits.DescribeAsync(clothes, ct).ConfigureAwait(false)
+                    : await outfits.TryOnAsync(clothes, ct).ConfigureAwait(false) is { } trouble ? new JsonObject { ["problem"] = trouble } : new JsonObject { ["shown"] = true };
+            }
+            catch (TimeoutException)
+            {
+            }
+
+            await response.JsonAsync(200, outfit ?? new JsonObject { ["problem"] = "Your game is still busy loading. Try again in a moment." }).ConfigureAwait(false);
+            return;
+        }
+
         if (request.Method == "DELETE" && request.Path.Split('/') is ["", "api", "raid", "guides", var unwanted] && uint.TryParse(unwanted, NumberStyles.None, CultureInfo.InvariantCulture, out var duty))
         {
             guides.Delete(duty);
@@ -370,7 +400,6 @@ public sealed class App : IDisposable
             await ServeFileAsync(request.Path, response, ct).ConfigureAwait(false);
     }
 
-    /// <summary>Who the player is, for the card under the chats. Empty while no character is in the world.</summary>
     /// <summary>What a few tools that only read say about the character now, and how much is stored where.</summary>
     private async Task<string> DescribeReadingsAsync(CancellationToken ct)
     {
@@ -385,9 +414,45 @@ public sealed class App : IDisposable
                 .Concat(storage.Unknown.Select(place => $"Unknown: {place}"))));
         }
 
+        if (await game.GetStandingsAsync([], ct).ConfigureAwait(false) is { } standings)
+        {
+            texts.Add(string.Join('\n', options.Files.Societies.Select(society => (society.Name, At: standings.Societies.GetValueOrDefault(society.Id))).Where(society => society.At.Rank > 0)
+                .Select(society => $"{society.Name}: rank {society.At.Rank}, {options.Files.SocietyRanks[society.At.Rank - 1].Name}, {society.At.Points} reputation")));
+        }
+
         return string.Join("\n\n", texts);
     }
 
+    /// <summary>The player's goals, after what they pressed. With a problem next to them when that didn't work.</summary>
+    private async Task<JsonObject> ChangeGoalsAsync(Request request, CancellationToken ct)
+    {
+        string? problem = null;
+        try
+        {
+            try
+            {
+                if (request.Method == "POST")
+                    await goals.PinAsync((uint?)request.Json()["item"], (string?)request.Json()["unlock"], ct).ConfigureAwait(false);
+                else if (request.Method == "DELETE")
+                    await goals.DropAsync(request.Path["/api/goals/".Length..], ct).ConfigureAwait(false);
+            }
+            catch (InvalidOperationException error)
+            {
+                problem = error.Message;
+            }
+
+            var now = await goals.DescribeAsync(ct).ConfigureAwait(false);
+            if (problem is not null)
+                now["problem"] = problem;
+            return now;
+        }
+        catch (TimeoutException)
+        {
+            return new JsonObject { ["problem"] = "Your game is still busy loading. Try again in a moment." };
+        }
+    }
+
+    /// <summary>Who the player is, for the card under the chats. Empty while no character is in the world.</summary>
     private async Task<JsonObject> DescribeCharacterAsync(CancellationToken ct)
     {
         JsonObject? state = null;

@@ -3,6 +3,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { GamePicture } from "@/raid/game-picture";
+import { PinGoalButton } from "./goals";
 import { FlagButton } from "./flag-button";
 import { usePlaceOnCard } from "./place-link";
 import { type Place, PlaceMap } from "./place-map";
@@ -92,6 +93,11 @@ export function ItemCard({ children, id }: Readonly<{ children: ReactNode; id: s
             {gain > 0 ? ` over your ${item?.yours?.name}` : null}
           </span>
         </span>
+        {item?.name && way ? (
+          <span className="ms-auto -me-1 self-start">
+            <PinGoalButton name={item.name} what={{ item: Number(id) }} />
+          </span>
+        ) : null}
       </span>
 
       <span className={cn("item-card-more", way && "item-card-open")}>

@@ -10,6 +10,7 @@ using AgentXiv.Game.Actions;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
+using FFXIVClientStructs.FFXIV.Component.Exd;
 using Lumina.Excel.Sheets;
 using GamePlayer = FFXIVClientStructs.FFXIV.Client.Game.UI.PlayerState;
 
@@ -24,17 +25,60 @@ internal sealed class LiveBags(LiveGame game, ItemKinds kinds, IPlayerState play
     private const int WornSlots = 14;
     private const ushort FullCondition = 30000;
     private const uint HighQuality = 1_000_000;
+    private const int MostTries = 40;
+    private static readonly TimeSpan BetweenTries = TimeSpan.FromMilliseconds(50);
 
     private static readonly ConditionFlag[] Duty = [ConditionFlag.BoundByDuty, ConditionFlag.BoundByDuty56, ConditionFlag.BoundByDuty95];
 
     /// <summary>The game's answers for the job and level of now.</summary>
     private readonly Dictionary<(uint Item, bool IsHighQuality), string?> refusals = [];
     private (uint Job, int Level) refusalsFor;
+
+    /// <summary>Whether the game was asked about an item it hasn't loaded, since the last try began.</summary>
+    private bool isUnready;
     private readonly StorageReader storage = new(kinds, data);
 
     public Job? FindJob(string name) => kinds.FindJob(name);
 
-    public Task<BagsNow?> ReadAsync(CancellationToken ct) => game.RunAsync(() => player.IsLoaded ? Read().Now : null, ct);
+    public ItemKind? FindKind(uint id) => kinds.Find(id);
+
+    public Task<IReadOnlySet<uint>> FindUnwearableAsync(IReadOnlyList<ItemKind> asked, Job job, CancellationToken ct) => WhenReadyAsync<IReadOnlySet<uint>>(
+        () =>
+        {
+            var level = data.GetExcelSheet<ClassJob>().GetRowOrDefault(job.Id) is { } row ? player.GetClassJobLevel(row) : 0;
+            return asked.Where(kind => IsReady(kind) && AskGame(new Stack(kind, false, 1), (byte)job.Id, level) is not null).Select(kind => kind.Id).ToHashSet();
+        },
+        ct);
+
+    public Task<BagsNow?> ReadAsync(CancellationToken ct) => WhenReadyAsync(() => player.IsLoaded ? Read().Now : null, ct);
+
+    /// <summary>
+    /// Reads again until the game has loaded every item it is asked about. It loads one when it's first asked, over the next frames, and says until
+    /// then that nobody can wear it.
+    /// </summary>
+    private async Task<T> WhenReadyAsync<T>(Func<T> read, CancellationToken ct)
+    {
+        for (var tries = 1; ; tries++)
+        {
+            var (answer, isDone) = await game.RunAsync(
+                () =>
+                {
+                    isUnready = false;
+                    return (read(), !isUnready);
+                },
+                ct).ConfigureAwait(false);
+            if (isDone || tries == MostTries)
+                return answer;
+            await Task.Delay(BetweenTries, ct).ConfigureAwait(false);
+        }
+    }
+
+    private unsafe bool IsReady(ItemKind kind)
+    {
+        var isReady = ExdModule.GetItemRowById(kind.Id) is not null;
+        isUnready |= !isReady;
+        return isReady;
+    }
 
     public async Task<Storage?> ReadStorageAsync(CancellationToken ct)
     {
@@ -245,16 +289,16 @@ internal sealed class LiveBags(LiveGame game, ItemKinds kinds, IPlayerState play
         }
 
         // The game is asked here, on its own thread, and only about what this job could wear.
-        foreach (var stack in stacks.Values.Where(stack => stack.Kind.Jobs.Contains(id) && stack.Kind.EquipLevel <= level && !refusals.ContainsKey((stack.Kind.Id, stack.IsHighQuality))))
+        foreach (var stack in stacks.Values.Where(stack => stack.Kind.Jobs.Contains(id) && stack.Kind.EquipLevel <= level && !refusals.ContainsKey((stack.Kind.Id, stack.IsHighQuality)) && IsReady(stack.Kind)))
             refusals[(stack.Kind.Id, stack.IsHighQuality)] = AskGame(stack);
         // A weapon makes the character its own class, so for those the game is asked about that one.
-        foreach (var stack in stacks.Values.Where(stack => stack.Kind.Slots.Contains(Outfit.MainHand) && !stack.Kind.Jobs.Contains(id) && !refusals.ContainsKey((stack.Kind.Id, stack.IsHighQuality))))
+        foreach (var stack in stacks.Values.Where(stack => stack.Kind.Slots.Contains(Outfit.MainHand) && !stack.Kind.Jobs.Contains(id) && !refusals.ContainsKey((stack.Kind.Id, stack.IsHighQuality)) && IsReady(stack.Kind)))
             refusals[(stack.Kind.Id, stack.IsHighQuality)] = data.GetExcelSheet<ClassJob>().GetRowOrDefault(stack.Kind.WeaponClass) is { } own
                 ? AskGame(stack, (byte)own.RowId, player.GetClassJobLevel(own)) : null;
         var answers = refusals.ToDictionary();
         var levels = data.GetExcelSheet<ClassJob>().ToDictionary(row => row.RowId, row => (int)player.GetClassJobLevel(row));
         return new Wearer(job, level,
-            stack => answers.TryGetValue((stack.Kind.Id, stack.IsHighQuality), out var reason) ? reason : "The game wasn't asked whether you can wear it.",
+            stack => answers.TryGetValue((stack.Kind.Id, stack.IsHighQuality), out var reason) ? reason : "The game hasn't said yet whether you can wear it. Try again.",
             other => levels.GetValueOrDefault(other), kinds.FindJob, item => kinds.Find(item)?.Name);
     }
 

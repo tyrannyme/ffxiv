@@ -29,6 +29,9 @@ public sealed class ItemKind
     public int StackSize { get; init; } = 1;
     public int ItemLevel { get; init; }
     public int EquipLevel { get; init; }
+
+    /// <summary>How many dyes it takes at once: none, one or two.</summary>
+    public int Dyes { get; init; }
     public bool IsUnique { get; init; }
     public bool IsTradable { get; init; }
 

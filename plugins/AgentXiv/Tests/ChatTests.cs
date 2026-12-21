@@ -25,6 +25,7 @@ public sealed class ChatTests : IAsyncLifetime
     private readonly string id = Guid.NewGuid().ToString();
     private ChatService chats = null!;
     private byte[]? picture;
+    private bool isPictureForPlayer = true;
 
     public ChatTests()
     {
@@ -40,7 +41,7 @@ public sealed class ChatTests : IAsyncLifetime
         var tool = new Tool("game", "search_items", "Find items.", new JsonObject { ["type"] = "object" },
             (_, _) => Task.FromResult(picture is null
                 ? new ToolResult("""[{"name":"Potion","itemLevel":5}]""")
-                : new ToolResult("""[{"name":"Potion","itemLevel":5}]""", picture)));
+                : new ToolResult("""[{"name":"Potion","itemLevel":5}]""", picture, IsPictureForPlayer: isPictureForPlayer)));
         var agent = new Agent(http, signIn, openAi.Endpoints, [tool]) { Wait = (_, _) => Task.CompletedTask };
         chats = new ChatService(store, agent, "Be kind.", _ => Task.FromResult("It is noon."), async ct => (await credentials.ReadAsync(ct)).ActiveClientId, (message, _) => errors.Add(message), MadeUpGame.Files.FindOwnIcon);
     }
@@ -258,7 +259,6 @@ public sealed class ChatTests : IAsyncLifetime
         Assert.Empty(errors);
     }
 
-    /// <summary>What waits, as a tab that just opened sees it.</summary>
     [Fact]
     public async Task Every_tab_knows_which_chats_are_being_answered()
     {
@@ -283,6 +283,7 @@ public sealed class ChatTests : IAsyncLifetime
         Assert.Equal([0, 1, 0], seen);
     }
 
+    /// <summary>What waits, as a tab that just opened sees it.</summary>
     private async Task<JsonArray> ReadQueueAsync()
     {
         await foreach (var change in chats.WatchAsync(id, default))
@@ -566,6 +567,25 @@ public sealed class ChatTests : IAsyncLifetime
 
         await chats.DeleteAsync(id);
         Assert.Empty(Directory.GetFiles(Path.Combine(folder, "files")));
+    }
+
+    [Fact]
+    public async Task A_picture_only_the_model_needs_is_gone_after_its_answer()
+    {
+        (picture, isPictureForPlayer) = ([1, 2, 3], false);
+        Send("potion");
+        var part = (await FinishAsync())["parts"]!.AsArray().Single(part => (string?)part!["type"] == "dynamic-tool")!;
+        Assert.Null(part["picture"]);
+        Assert.Contains("AQID", openAi.Requests[1]["input"]!.ToJsonString());
+        Assert.Empty(Directory.GetFiles(Path.Combine(folder, "files")));
+
+        // OpenAI refuses the whole conversation for one picture it can't read, so words stand in for it.
+        Send("thanks");
+        await FinishAsync();
+        var input = openAi.Requests[2]["input"]!.ToJsonString();
+        Assert.Contains("The picture is gone", input);
+        Assert.DoesNotContain("input_image", input);
+        Assert.DoesNotContain("not-kept", input);
     }
 
     [Fact]

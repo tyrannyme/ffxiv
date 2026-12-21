@@ -77,7 +77,7 @@ public sealed class UnlockTools(GameFiles files, ILiveGame? game)
         });
     }
 
-    private async Task<JsonObject> PlanAsync(string asked, CancellationToken ct)
+    internal async Task<JsonObject> PlanAsync(string asked, CancellationToken ct)
     {
         var found = Find(files.Unlocks.All, asked);
         if (found.Count == 0)

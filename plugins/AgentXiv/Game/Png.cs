@@ -11,16 +11,18 @@ public static class Png
     private static readonly uint[] CrcTable = CreateCrcTable();
 
     /// <param name="bgra">Four bytes per pixel, as Lumina decodes a texture.</param>
-    public static byte[] Encode(ReadOnlySpan<byte> bgra, int width, int height)
+    /// <param name="small">Takes a few times as long, for a picture that goes over the internet.</param>
+    public static byte[] Encode(ReadOnlySpan<byte> bgra, int width, int height, bool small = false)
     {
         var stride = width * 4;
         if (width <= 0 || height <= 0 || bgra.Length < stride * height)
             throw new ArgumentException("The picture has fewer pixels than its size says.", nameof(bgra));
 
         using var pixels = new MemoryStream();
-        using (var zip = new ZLibStream(pixels, CompressionLevel.Fastest, leaveOpen: true))
+        using (var zip = new ZLibStream(pixels, small ? CompressionLevel.Optimal : CompressionLevel.Fastest, leaveOpen: true))
         {
             var line = new byte[stride + 1];
+            var above = new byte[stride + 1];
             // "Sub": each byte is the difference from the pixel to its left, which compresses better.
             line[0] = 1;
             for (var y = 0; y < height; y++)
@@ -30,6 +32,16 @@ public static class Png
                 {
                     var value = Channel(row, x);
                     line[x + 1] = (byte)(value - (x >= 4 ? Channel(row, x - 4) : 0));
+                }
+
+                if (small && y > 0)
+                {
+                    // "Up": the difference from the pixel above. Each line gets what leaves the smaller numbers.
+                    above[0] = 2;
+                    for (var x = 0; x < stride; x++)
+                        above[x + 1] = (byte)(Channel(row, x) - Channel(bgra.Slice((y - 1) * stride, stride), x));
+                    zip.Write(Weigh(above) < Weigh(line) ? above : line);
+                    continue;
                 }
 
                 zip.Write(line);
@@ -48,6 +60,14 @@ public static class Png
         WriteChunk(png, "IDAT"u8, pixels.GetBuffer().AsSpan(0, (int)pixels.Length));
         WriteChunk(png, "IEND"u8, []);
         return png.ToArray();
+
+        static int Weigh(byte[] line)
+        {
+            var sum = 0;
+            foreach (var value in line.AsSpan(1))
+                sum += Math.Abs((int)(sbyte)value);
+            return sum;
+        }
 
         // PNG wants red first and the game has blue first.
         static byte Channel(ReadOnlySpan<byte> row, int x) => (x & 3) switch

@@ -12,6 +12,7 @@ using AgentXiv.ChatGpt;
 using AgentXiv.DevHost;
 using AgentXiv.Game;
 using AgentXiv.Game.Diary;
+using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
 using AgentXiv.Game.Story;
 using AgentXiv.Game.Unlocks;
@@ -24,7 +25,7 @@ using Action = Lumina.Excel.Sheets.Action;
 // DevHost check <sqpack folder> [picture folder]                        what the game files give, and how fast
 // DevHost guides <sqpack folder> <guides folder>                         what in the raid guides isn't what the game's files say
 // DevHost find <sqpack folder> <sheet> <pattern>                        the rows of a game sheet that match, or of "all"
-// DevHost ask <sqpack folder> <tool> <json>                             one tool's answer: get_catch_times '{"item":"Coelacanth"}'
+// DevHost ask <sqpack folder> <tool> <json> [picture file]              one tool's answer: get_catch_times '{"item":"Coelacanth"}'
 
 // A typo ends with its message. An unhandled exception would leave a crash dump, and some desktops show a window for it.
 AppDomain.CurrentDomain.UnhandledException += (_, e) =>
@@ -62,8 +63,11 @@ if (mode == "ask")
     var diary = new DiaryStore(folder.FullName);
     MadeUpDiary.Write(diary);
     var character = new FakeGame(files, level: ReadNumber("--level", 100), world: ReadText("--world") ?? "Exampleworld", bags: MakeBags());
-    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new CraftTools(files, sites, new ItemCards(files, sites, character), character), new DiaryBook(files, diary, new PlayerClock()), new UnlockTools(files, character), new StoryTools(files, character), new PlayerClock(), character, new AgentName()).Single(one => one.Name == args[2]);
-    Console.WriteLine((await tool.Run(JsonNode.Parse(args[3])!.AsObject(), CancellationToken.None)).Text);
+    var tool = AgentTools.Create(files, new RaidGuides(files.FightNames), sites, new ItemCards(files, sites, character), new CraftTools(files, sites, new ItemCards(files, sites, character), character), new DiaryBook(files, diary, new PlayerClock()), new UnlockTools(files, character), new StoryTools(files, character), new GoalBook(files, new GoalStore(), new UnlockTools(files, character), new ItemCards(files, sites, character), character), new PlayerClock(), character, new AgentName()).Single(one => one.Name == args[2]);
+    var answer = await tool.Run(JsonNode.Parse(args[3])!.AsObject(), CancellationToken.None);
+    Console.WriteLine(answer.Text);
+    if (answer.Picture is { } picture && args.Length > 4 && !args[4].StartsWith("--", StringComparison.Ordinal))
+        File.WriteAllBytes(args[4], picture);
     folder.Delete(recursive: true);
     return 0;
 }

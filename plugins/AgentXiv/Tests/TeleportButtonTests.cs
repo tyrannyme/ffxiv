@@ -8,15 +8,13 @@ using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
-using AgentXiv.Game.Inventory;
-using AgentXiv.Game.Parties;
-using AgentXiv.Game.Unlocks;
+using AgentXiv.Game.Looks;
 using AgentXiv.Server;
 using Xunit;
 
 namespace AgentXiv.Tests;
 
-/// <summary>The player presses the button. Nothing else may start a teleport.</summary>
+/// <summary>The player presses the button. Nothing else may start a teleport, set the flag or open the fitting window.</summary>
 public sealed class TeleportButtonTests : IDisposable
 {
     private readonly DirectoryInfo folder = Directory.CreateTempSubdirectory("agentxiv-");
@@ -85,6 +83,25 @@ public sealed class TeleportButtonTests : IDisposable
         Assert.Single(game.Asked);
     }
 
+    [Fact]
+    public async Task Only_the_button_on_our_page_shows_an_outfit_on_the_character()
+    {
+        using (var refused = await PostAsync("/api/outfit/100", "https://example.com"))
+            Assert.Equal(HttpStatusCode.Forbidden, refused.StatusCode);
+        // Looking at the card, and clothes and dyes that the game doesn't have.
+        Assert.Contains("Moon Chair", await http.GetStringAsync("/api/outfit/100"), StringComparison.Ordinal);
+        foreach (var unknown in new[] { "101", "100-9", "999", "100.x", "100/100" })
+        {
+            using var answer = await PostAsync($"/api/outfit/{unknown}", app.Address.TrimEnd('/'));
+            Assert.DoesNotContain("shown", await answer.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        }
+
+        Assert.Empty(game.TriedOn);
+        using var shown = await PostAsync("/api/outfit/100-1", app.Address.TrimEnd('/'));
+        Assert.Equal("""{"shown":true}""", await shown.Content.ReadAsStringAsync());
+        Assert.Equal([new OutfitPiece(100, 1)], Assert.Single(game.TriedOn));
+    }
+
     [Theory]
     [InlineData("/teleport/4")]
     [InlineData("/api/teleport/Limsa")]
@@ -110,38 +127,28 @@ public sealed class TeleportButtonTests : IDisposable
         public byte[] Unprotect(byte[] data) => data;
     }
 
-    private sealed class CountingGame : ILiveGame
+    private sealed class CountingGame : QuietGame
     {
         public List<(uint Aetheryte, bool Go)> Asked { get; } = [];
 
-        public IReadOnlyList<Tool> Tools => [];
+        public List<IReadOnlyList<OutfitPiece>> TriedOn { get; } = [];
 
-        public Organizer? Organizer => null;
-
-        public Task<JsonObject?> TeleportAsync(uint aetheryte, bool go, CancellationToken ct)
+        public override Task<JsonObject?> TeleportAsync(uint aetheryte, bool go, CancellationToken ct)
         {
             Asked.Add((aetheryte, go));
             return Task.FromResult<JsonObject?>(new JsonObject { ["name"] = "Harbor Gate", ["gil"] = 400 });
         }
 
-        public Task<Belongings?> GetBelongingsAsync(IReadOnlyList<uint> items, CancellationToken ct) => Task.FromResult<Belongings?>(null);
-
-        public Task<Workshop?> GetWorkshopAsync(CancellationToken ct) => Task.FromResult<Workshop?>(null);
-
-        public Task<Journey?> GetJourneyAsync(IReadOnlyList<uint> quests, IReadOnlyList<uint> duties, CancellationToken ct) => Task.FromResult<Journey?>(null);
-
-        public Task<PartySearch?> GetPartiesAsync(uint duty, CancellationToken ct) => Task.FromResult<PartySearch?>(null);
-
-        public Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct)
+        public override Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct)
         {
             Asked.Add((0, true));
             return Task.FromResult<string?>(zone == "Moon Harbor" ? null : "No such zone.");
         }
 
-        public Task<JsonObject?> GetRaidModeAsync(CancellationToken ct) => Task.FromResult<JsonObject?>(null);
-
-        public Task<OpenTasks?> GetOpenTasksAsync(CancellationToken ct) => Task.FromResult<OpenTasks?>(null);
-
-        public Task<JsonObject?> GetDutyUnlocksAsync(IReadOnlyList<uint> duties, CancellationToken ct) => Task.FromResult<JsonObject?>(null);
+        public override Task<string?> TryOnAsync(IReadOnlyList<OutfitPiece> pieces, CancellationToken ct)
+        {
+            TriedOn.Add(pieces);
+            return Task.FromResult<string?>(null);
+        }
     }
 }

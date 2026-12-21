@@ -30,6 +30,7 @@ import { cn } from "@/lib/utils";
 import { GamePicture } from "@/raid/game-picture";
 import { RAID_ICON } from "@/raid/raid-mode";
 import { CharacterPortrait } from "./character-card";
+import { GoalList } from "./goals";
 
 const NOBODY: readonly string[] = [];
 
@@ -47,8 +48,8 @@ export function ThreadPanel({
   account,
   activeThreadId,
   onCreateThread,
-  searchRef,
   runningThreads,
+  searchRef,
   threads,
   ...actions
 }: ThreadActions &
@@ -56,8 +57,8 @@ export function ThreadPanel({
     account: ReactNode;
     activeThreadId: string;
     onCreateThread: () => void;
-    searchRef?: Ref<HTMLInputElement>;
     runningThreads: readonly string[];
+    searchRef?: Ref<HTMLInputElement>;
     threads: readonly Chat[];
   }>) {
   const [now, setNow] = useState(() => Date.now());
@@ -93,8 +94,8 @@ export function ThreadPanel({
       {shown.map((thread) => (
         <ThreadListItem
           active={thread.id === activeThreadId}
-          key={thread.id}
           isRunning={runningThreads.includes(thread.id)}
+          key={thread.id}
           now={now}
           thread={thread}
           {...actions}
@@ -106,6 +107,7 @@ export function ThreadPanel({
   return (
     <div className="flex min-h-0 w-full flex-1 flex-col gap-2.5 p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
       <CharacterPortrait />
+      <GoalList />
 
       <Button
         className="h-10 w-full shrink-0 justify-start px-3 text-base font-semibold"
@@ -198,9 +200,9 @@ function useMentions(query: string) {
 
 function ThreadListItem({
   active,
+  isRunning,
   now,
   onDeleteThread,
-  isRunning,
   onNavigate,
   onRenameThread,
   onToggleThreadPin,
