@@ -259,6 +259,30 @@ public sealed class ChatTests : IAsyncLifetime
     }
 
     /// <summary>What waits, as a tab that just opened sees it.</summary>
+    [Fact]
+    public async Task Every_tab_knows_which_chats_are_being_answered()
+    {
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        var seen = new List<int>();
+        openAi.NextAnswers.Enqueue(Hang("Hm"));
+        // A tab with another chat open.
+        await foreach (var change in chats.WatchAsync(Guid.NewGuid().ToString(), timeout.Token))
+        {
+            if (change["running"] is not JsonArray running)
+                continue;
+            Assert.All(running, chat => Assert.Equal(id, (string?)chat));
+            seen.Add(running.Count);
+            if (seen.Count == 1)
+                Send("potion");
+            else if (running.Count == 0)
+                break;
+            else
+                _ = chats.StopAsync(id);
+        }
+
+        Assert.Equal([0, 1, 0], seen);
+    }
+
     private async Task<JsonArray> ReadQueueAsync()
     {
         await foreach (var change in chats.WatchAsync(id, default))

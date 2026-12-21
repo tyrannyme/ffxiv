@@ -48,6 +48,7 @@ export function ThreadPanel({
   activeThreadId,
   onCreateThread,
   searchRef,
+  runningThreads,
   threads,
   ...actions
 }: ThreadActions &
@@ -56,6 +57,7 @@ export function ThreadPanel({
     activeThreadId: string;
     onCreateThread: () => void;
     searchRef?: Ref<HTMLInputElement>;
+    runningThreads: readonly string[];
     threads: readonly Chat[];
   }>) {
   const [now, setNow] = useState(() => Date.now());
@@ -92,6 +94,7 @@ export function ThreadPanel({
         <ThreadListItem
           active={thread.id === activeThreadId}
           key={thread.id}
+          isRunning={runningThreads.includes(thread.id)}
           now={now}
           thread={thread}
           {...actions}
@@ -197,11 +200,12 @@ function ThreadListItem({
   active,
   now,
   onDeleteThread,
+  isRunning,
   onNavigate,
   onRenameThread,
   onToggleThreadPin,
   thread,
-}: ThreadActions & Readonly<{ active: boolean; now: number; thread: Chat }>) {
+}: ThreadActions & Readonly<{ active: boolean; isRunning: boolean; now: number; thread: Chat }>) {
   const [renaming, setRenaming] = useState(false);
   const href = threadHref(thread.id);
   const copyLink = async () => {
@@ -263,12 +267,19 @@ function ThreadListItem({
                     src={getThreadIcon(thread.icon)}
                   />
                   <span className="min-w-0 flex-1 truncate">{thread.title}</span>
-                  <time
-                    className="absolute top-1/2 right-2.5 hidden -translate-y-1/2 text-xs font-normal text-muted-foreground tabular-nums md:block md:group-focus-within/thread:opacity-0 md:group-hover/thread:opacity-0"
-                    dateTime={thread.updatedAt}
-                  >
-                    {formatRelativeTime(thread.updatedAt, now)}
-                  </time>
+                  {isRunning ? (
+                    <span className="shrink-0 md:absolute md:top-1/2 md:right-3.5 md:-translate-y-1/2 md:group-focus-within/thread:opacity-0 md:group-hover/thread:opacity-0">
+                      <span className="block size-2 animate-pulse rounded-full bg-brand motion-reduce:animate-none" />
+                      <span className="sr-only">Answering</span>
+                    </span>
+                  ) : (
+                    <time
+                      className="absolute top-1/2 right-2.5 hidden -translate-y-1/2 text-xs font-normal text-muted-foreground tabular-nums md:block md:group-focus-within/thread:opacity-0 md:group-hover/thread:opacity-0"
+                      dateTime={thread.updatedAt}
+                    >
+                      {formatRelativeTime(thread.updatedAt, now)}
+                    </time>
+                  )}
                 </a>
               }
             />

@@ -116,6 +116,7 @@ export type StreamEvent =
       messages: Message[] | null;
       /** What the player wants to ask after the answer. */
       queue: Message[] | null;
+      running: string[];
     }
   | { type: "chat"; chat: Chat }
   | { type: "chat-removed"; id: string }
@@ -123,6 +124,8 @@ export type StreamEvent =
   | { type: "message-removed"; id: string }
   | { type: "delta"; id: string; part: number; delta: string }
   | { type: "queue"; queue: Message[] }
+  /** The chats with an answer on its way. */
+  | { type: "running"; running: string[] }
   | { type: "account" }
   /** What the player calls the AI, or null for its normal name. */
   | { type: "name"; custom: string | null };

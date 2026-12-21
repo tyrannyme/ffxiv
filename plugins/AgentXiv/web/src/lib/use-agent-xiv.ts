@@ -22,10 +22,12 @@ type Live = {
   messages: Message[];
   queue: Message[];
 };
+  /** The chats with an answer on its way. */
+  running: readonly string[];
 
 type Action = StreamEvent | { type: "open"; chatId: string } | { type: "disconnected" };
 
-const initialLive: Live = { connected: true, loaded: false, messages: [], queue: [] };
+const initialLive: Live = { connected: true, loaded: false, messages: [], queue: [], running: [] };
 
 /** The chats that were open since the page was, so that going back to one is instant. */
 const visited = new Map<string, Pick<Live, "messages" | "queue">>();
@@ -49,6 +51,7 @@ function applyEvent(live: Live, event: Action): Live {
         ...live,
         connected: false,
         // Nobody is writing it any more. What became of it comes with the next snapshot.
+        running: [],
         messages: live.messages.map((message) =>
           message.state === "running"
             ? { ...message, finishedAt: new Date().toISOString(), state: "steered" }
@@ -64,6 +67,7 @@ function applyEvent(live: Live, event: Action): Live {
         messages: event.messages ?? [],
         queue: event.queue ?? [],
       };
+        running: event.running,
     case "chat":
       return {
         ...live,
@@ -92,6 +96,8 @@ function applyEvent(live: Live, event: Action): Live {
     case "queue":
       return { ...live, queue: event.queue };
     case "account":
+    case "running":
+      return { ...live, running: event.running };
     case "name":
       return live;
   }

@@ -46,6 +46,7 @@ Anything that acts in the game starts with a press on a button that says what it
 - A problem says first what helps, then offers the button for it. What the player wrote is never lost.
 - Texts sound like a friend who plays too: short, no rules, no apologies. Say what there is, not what can't be done.
 
+- In the list of chats, a dot beats where the time was while a chat is being answered. With reduced motion it stands still.
 ## Raid Mode
 
 It is the same app, always dark, read from the corner of the eye in a fight. One thing at a time, as large as the window allows. A cast fills the screen. It says before the pull when nobody has checked a guide, and hides what the player hasn't seen yet.

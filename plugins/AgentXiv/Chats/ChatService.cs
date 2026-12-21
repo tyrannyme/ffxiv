@@ -158,6 +158,7 @@ public sealed class ChatService : IDisposable
                 ["chats"] = JsonSerializer.SerializeToNode(store.List(), ChatStore.Json),
                 ["messages"] = chatId is null ? null : new JsonArray([.. Messages(chatId).Select(Describe)]),
                 ["queue"] = chatId is null ? null : DescribeQueue(chatId),
+                ["running"] = DescribeRunning(),
             };
             listeners.Add(listener);
         }
@@ -352,6 +353,7 @@ public sealed class ChatService : IDisposable
         var run = new Run(answer);
         runs[chatId] = run;
         SaveMessage(chatId, answer);
+        PublishRunning();
         _ = Task.Run(() => RunAsync(chatId, run, options, earlier));
     }
 
@@ -439,6 +441,7 @@ public sealed class ChatService : IDisposable
             // After a failure the next message would most likely fail too, so it waits for the player.
             if (state != "failed" && !run.IsPaused)
                 SendNextSafely(chatId);
+            PublishRunning();
         }
     }
 
@@ -796,6 +799,11 @@ public sealed class ChatService : IDisposable
         Publish(chatId, new JsonObject { ["type"] = "queue", ["queue"] = DescribeQueue(chatId) });
 
     private JsonArray DescribeQueue(string chatId) => new([.. queues.GetValueOrDefault(chatId, []).Select(queued => Describe(queued.Message))]);
+    /// <summary>The chats with an answer on its way, for the list in every tab.</summary>
+    private void PublishRunning() => Publish(null, new JsonObject { ["type"] = "running", ["running"] = DescribeRunning() });
+
+    private JsonArray DescribeRunning() => [.. runs.Keys.Select(id => JsonValue.Create(id))];
+
 
     private static JsonObject Describe(ChatMessage message)
     {

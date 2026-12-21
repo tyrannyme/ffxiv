@@ -39,7 +39,7 @@ export function Workspace({ search }: Readonly<{ search: URLSearchParams }>) {
   const [draftId, setDraftId] = useState(() => crypto.randomUUID());
   const requestedId = search.get("thread");
   const chatId = requestedId ?? draftId;
-  const { account, chats, connected, loaded, messages, models, modelsProblem, queue } =
+  const { account, chats, connected, loaded, messages, models, modelsProblem, queue, running } =
     useAgentXiv(chatId);
 
   const [newSettings, setNewSettings] = useState(loadSettings);
@@ -121,6 +121,7 @@ export function Workspace({ search }: Readonly<{ search: URLSearchParams }>) {
 
   const threadPanel = (
     <ThreadPanel
+      runningThreads={running}
       account={<AccountMenu account={account} />}
       activeThreadId={chatId}
       onCreateThread={createConversation}

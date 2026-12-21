@@ -19,6 +19,7 @@
 - Answers arrive in finished pieces instead of letter by letter, below one line that says what it is doing.
 - Pictures you send show in the chat as pictures. Press one to see it in full size.
 - Your message shows the moment you send it. If it can't be sent, you get it back.
+- A dot in the list of chats shows which ones are being answered.
 - Enter while it answers changes its course. Ctrl+Enter asks your question after the answer. A question that waits can be changed, removed or sent now, and Stop holds it back.
 - What you wrote but didn't send is still there when you come back to the chat, and a chat opens where you left it.
 - Paste or drop files anywhere in the chat. "Add pictures or files" works again.
