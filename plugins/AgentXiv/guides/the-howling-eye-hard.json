@@ -88,7 +88,7 @@
               "deadly": true,
               "see": "Stacks of stones stand in the middle.",
               "do": "Keep the stone pillars standing.",
-              "say": "Aerial Blast hits harder for each lost stone. With fewer than six left, it wipes the party."
+              "say": "Aerial Blast hits harder for each lost stone. Lose too many and it can wipe the party."
             }
           },
           {

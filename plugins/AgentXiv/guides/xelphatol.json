@@ -38,9 +38,9 @@
             "placement": "lead",
             "when": "After Dotoli Ciloc",
             "severity": "important",
-            "command": "Kill a docking Warballoon before the ground pack.",
+            "command": "Watch the platforms for more enemies.",
             "see": "A Warballoon docks at one of the outer platforms",
-            "detail": "Docked balloons bring more enemies into the pull. Swap to the balloon promptly so the pack does not grow.",
+            "detail": "Warballoons dock at the outer platforms while the area is being cleared, and each can bring more enemies into the fight.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
@@ -171,7 +171,7 @@
             "mechanicName": "Swiftfeather",
             "command": "Stay out from in front of Dotoli.",
             "see": "Dotoli casts Swiftfeather",
-            "detail": "Swiftfeather speeds her up, so the On Low that follows about two seconds later comes almost at once. It is a wide cone in front of her that hurts the tank and can kill anyone else.",
+            "detail": "Swiftfeather speeds her up, so the On Low that follows about two seconds later comes almost at once. It is a wide cone in front of her, to be treated as a tank buster.",
             "cues": ["cleave", "tankbuster"],
             "castActionIds": [6609, 6606],
             "castBar": {
@@ -188,7 +188,7 @@
             "glance": {
               "see": "Dotoli casts Swiftfeather.",
               "do": "Stay out from in front of her.",
-              "say": "A wide cone comes about two seconds later, almost without warning. It can kill anyone who isn’t the tank.",
+              "say": "A wide cone comes about two seconds later, almost without warning. Leave her front to the tank.",
               "roles": {
                 "tank": {
                   "do": "Turn her away and brace.",
@@ -200,7 +200,7 @@
                   "casts": [6606],
                   "see": "Dotoli casts On Low.",
                   "do": "Get out from in front of her.",
-                  "say": "It hits everything in a wide cone in front of her, and it can kill anyone who isn’t the tank.",
+                  "say": "It hits everything in a wide cone in front of her, as hard as a tank buster.",
                   "roles": {
                     "tank": {
                       "do": "Keep her turned away.",
@@ -301,18 +301,18 @@
       {
         "id": "bossmod",
         "title": "BossMod: Xelphatol",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Dungeon/D15Xelphatol",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Heavensward/Dungeon/D15Xelphatol",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Xelphatol",
         "url": "https://ffxiv.consolegameswiki.com/wiki/Xelphatol?oldid=1599359",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1599359"
       },
       {
@@ -320,14 +320,14 @@
         "title": "Xelphatol (Normal)",
         "url": "https://ffxiv.guide/hw/xelphatol",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",
         "title": "Xelphatol - Dungeon Guide",
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/xelphatol",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -336,8 +336,9 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
-    ]
+    ],
+    "checkedOn": "2026-12-21"
   }
 }

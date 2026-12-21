@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -408,7 +408,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/Saint_Mocianne%27s_Arboretum_%28Hard%29?oldid=1489641",
         "kind": "wiki",
         "revision": "oldid 1489641",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "gamerescape",
@@ -442,11 +442,11 @@
       {
         "id": "bossmod",
         "title": "BossMod Reborn: Saint Mocianne's Arboretum (Hard)",
-        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Stormblood/Dungeon/D14SaintMociannesArboretumHard",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/Stormblood/Dungeon/D14SaintMociannesArboretumHard",
         "kind": "code",
         "author": "BossMod Reborn contributors",
-        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -455,7 +455,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

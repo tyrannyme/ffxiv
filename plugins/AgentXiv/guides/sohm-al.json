@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -68,7 +68,7 @@
                   "casts": [5013],
                   "see": "Hornets appear, and a marker is on one of you.",
                   "do": "Kill the hornets before they reach him.",
-                  "say": "Every hornet he eats makes him hit harder. Marked? Stand where no hornet is in line: he pulls in all that’s between you two."
+                  "say": "Every hornet he eats makes him hit harder. Marked? Aim away from the hornets: his pull is a wide cone toward you."
                 },
                 {
                   "casts": [5010],
@@ -270,18 +270,18 @@
       {
         "id": "bossmod",
         "title": "BossMod: Sohm Al",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Dungeon/D02SohmAl",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Heavensward/Dungeon/D02SohmAl",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Sohm Al",
         "url": "https://ffxiv.consolegameswiki.com/wiki/Sohm_Al?oldid=1599328",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1599328"
       },
       {
