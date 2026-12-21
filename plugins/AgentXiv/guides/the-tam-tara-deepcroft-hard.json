@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -48,14 +49,19 @@
             "placement": "lead",
             "mechanicName": "Zombie horde",
             "command": "Kite the zombies; take the red arrow into them.",
-            "see": "Zombies chase a non-tank and a player gains a red arrow marker",
-            "detail": "Do not kill the zombies yourself. The marked player's AoE clears them; direct kills weaken the party with a stacking penalty. Stack near the boss between waves so the marked player can reach the horde quickly.",
+            "see": "Zombies chase a non-tank and someone gets a red arrow marker",
+            "detail": "Don't kill the zombies yourself: each kill leaves a stacking vulnerability on the party. The blast of the red arrow clears them. It hits players too, so only the marked player goes into the horde. Stack on the boss between waves.",
             "cues": ["adds"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gamer-escape", "eorzean-tavern"]
+              "sourceIds": ["cgwiki", "gamer-escape", "ffxiv-info", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "Zombies chase one player and a red arrow marks another.",
+              "do": "Take the red arrow into the zombies.",
+              "say": "Only that blast should kill them: every zombie you kill makes the party take more damage. If the arrow isn’t on you, stay clear of its blast."
             }
           }
         ]
@@ -81,15 +87,21 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Protect Paiyo Reiyo",
-            "command": "Intercept small orbs; burn the two large ones.",
+            "command": "Run into the orbs before they reach the middle.",
             "see": "Purple orbs leave edge portals and drift toward Paiyo in the center",
-            "detail": "Run through Nameless Spirits to detonate them before they hit Paiyo. Kill the slower, larger Nameless Souls. Damage to Paiyo strengthens Spare Body, and his death wipes the party.",
+            "detail": "Run through the small Nameless Spirits so they burst before they reach Paiyo. The large Nameless Souls hit much harder and further: one player takes each while the others keep away. Damage to Paiyo makes Spare Body grow stronger, and the group wipes if he dies.",
             "cues": ["adds"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gamer-escape", "eorzean-tavern"]
+              "sourceIds": ["cgwiki", "gamer-escape", "ffxiv-info", "bossmod"]
+            },
+            "glance": {
+              "see": "Purple orbs drift toward Paiyo in the middle.",
+              "do": "Run into the orbs before they reach him.",
+              "say": "If Paiyo dies, everyone wipes. Share the small ones. A big one hits wide, so one player takes it and the rest stay away.",
+              "deadly": true
             }
           },
           {
@@ -99,17 +111,33 @@
             "mechanicName": "Keep the center clear",
             "command": "Tank at the edge; move ground puddles away from Paiyo.",
             "see": "A large ground puddle targets the tank",
-            "detail": "The puddle inflicts Bleeding and can hit Paiyo. Keep the boss away from the orbs as well: contact with them gives it stacking damage up.",
+            "detail": "The puddle causes Bleeding, so keep it out of the middle where Paiyo is. Keep the boss at the edge and away from the orbs: each one it touches makes it hit harder.",
             "cues": ["poison"],
             "roleNotes": {
-              "tank": "Face the frontal cleave away from the party while staying clear of incoming orbs.",
-              "healer": "Heal Paiyo if needed; his survival is the encounter's fail condition."
+              "tank": "Keep the boss at the edge, facing away from the party, and don't run into orbs while the boss is with you.",
+              "healer": "Heal Paiyo if needed: the group wipes if he dies."
             },
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gamer-escape", "eorzean-tavern"]
+              "sourceIds": ["cgwiki", "gamer-escape", "eorzean-tavern", "bossmod"]
+            },
+            "castActionIds": [2397],
+            "glance": {
+              "see": "A large puddle lands on the tank’s spot.",
+              "do": "Step out of the puddle.",
+              "say": "It makes you bleed. Keep it and the boss away from the middle.",
+              "roles": {
+                "tank": {
+                  "do": "Keep the boss at the edge.",
+                  "say": "Face it away from the party, move out of puddles, and don’t let it touch any orbs."
+                },
+                "healer": {
+                  "do": "Heal Paiyo when he is hurt.",
+                  "say": "The group wipes if he dies."
+                }
+              }
             }
           }
         ]
@@ -140,10 +168,16 @@
             "detail": "Every Groom-to-be that reaches Edda lights a rune and increases the following Red Wedding's party damage. Stop boss damage for the add wave if necessary.",
             "cues": ["adds", "raidwide"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gamer-escape", "eorzean-tavern", "ffxiv-info"]
+              "sourceIds": ["cgwiki", "gamer-escape", "ffxiv-info", "bossmod"]
+            },
+            "glance": {
+              "see": "Zombies crawl from the portals toward the middle.",
+              "do": "Kill the Grooms-to-be first.",
+              "say": "Each one that reaches Edda makes Red Wedding hit everyone harder, and with every rune lit it can wipe the group.",
+              "deadly": true
             }
           },
           {
@@ -153,13 +187,19 @@
             "mechanicName": "Portal pressure",
             "command": "Dodge the portal lines and circles; stay out of Edda's pool.",
             "see": "Untargetable gargoyles appear outside the arena",
-            "detail": "Line and circle AoEs increasingly overlap while the Grooms-to-be spawn. Edda's central pool applies Bleeding, so use the space around it to find safe gaps.",
+            "detail": "Creatures outside the arena fire straight lines and circles, more of them as the fight goes on. The pool around Edda in the middle causes Bleeding.",
             "cues": ["lane", "sequence"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
-              "confidence": "medium",
-              "sourceIds": ["cgwiki", "gamer-escape", "ffxiv-info"]
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gamer-escape", "ffxiv-info", "bossmod"]
+            },
+            "castActionIds": [2406, 2407],
+            "glance": {
+              "see": "Creatures outside the arena fire lines and circles.",
+              "do": "Find the gap between the lines.",
+              "say": "They overlap more as the fight goes on. Stay out of the pool around Edda, it makes you bleed."
             }
           }
         ]
@@ -167,29 +207,20 @@
     ],
     "sources": [
       {
-        "id": "cgwiki",
-        "title": "The Tam-Tara Deepcroft (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Tam-Tara_Deepcroft_(Hard)",
-        "kind": "wiki",
-        "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
         "id": "gamer-escape",
         "title": "The Tam-Tara Deepcroft (Hard)",
         "url": "https://ffxiv.gamerescape.com/wiki/The_Tam-Tara_Deepcroft_(Hard)",
         "kind": "wiki",
-        "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 2467890",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
         "title": "Tam-Tara Deepcroft (Hard) Dungeon Guide",
-        "url": "https://eorzeantavern.com/dungeons/a-realm-reborn/the-tam-tara-deepcroft-hard/",
+        "url": "https://eorzeantavern.com/the-tam-tara-deepcroft-hard/",
         "kind": "article",
         "author": "Eorzean Tavern",
-        "revision": "published 2026-03; retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-info",
@@ -197,8 +228,7 @@
         "url": "https://www.ffxivinfo.com/dungeons/the-tam-tara-deepcroft-hard",
         "kind": "article",
         "author": "Xenor",
-        "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-game-data",
@@ -217,6 +247,32 @@
         "author": "AutoDuty contributors",
         "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Tam-Tara Deepcroft (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D24TamTaraHard",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Tam-Tara Deepcroft (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/the_tam_tara_depocraft_hard.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "The Tam-Tara Deepcroft (Hard)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Tam-Tara_Deepcroft_(Hard)?oldid=1490653",
+        "kind": "wiki",
+        "revision": "oldid 1490653",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

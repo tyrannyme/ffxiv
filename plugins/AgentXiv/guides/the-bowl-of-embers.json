@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -55,7 +56,13 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "An Infernal Nail appears.",
+              "do": "Kill the Nail.",
+              "say": "If it’s still standing when Hellfire goes off, everyone dies. Drop Ifrit and hit the Nail at once."
             }
           },
           {
@@ -72,7 +79,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "Cracks under a player, or red circles.",
+              "do": "Get out of the marked fire.",
+              "say": "Cracks open under someone. Later, big circles fill the middle or the edge, so step to clear floor."
             }
           }
         ]
@@ -82,10 +94,10 @@
       {
         "id": "cgwiki",
         "title": "The Bowl of Embers",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Bowl_of_Embers",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Bowl_of_Embers?oldid=1599573",
         "kind": "wiki",
-        "revision": "oldid 1439245",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599573",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -93,16 +105,16 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-bowl-of-embers",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Bowl of Embers",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Trial/T01IfritN/T01IfritN.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T01IfritN/T01IfritN.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -111,6 +123,15 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Bowl of Embers",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/trial/ifrit-nm.txt",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -55,7 +56,13 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "lodestone-community"]
+              "sourceIds": ["cgwiki", "gameskinny", "gamerescape", "bossmod"]
+            },
+            "castActionIds": [1280],
+            "glance": {
+              "see": "The Hydra runs to the middle and casts Fear Itself.",
+              "do": "Run right up to the Hydra.",
+              "say": "Anyone not right next to it is hit hard and runs off in fear, often through ice and fire on the floor."
             }
           },
           {
@@ -63,15 +70,21 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Ball of Ice / Ball of Fire",
-            "command": "Take the marker to an edge, then leave the puddle.",
-            "see": "A random player is targeted by ice or fire, leaving a ground patch",
-            "detail": "Keep the center clear for Fear Itself. Avoid the lingering ice and fire after the hit; ice inflicts Heavy and fire applies a damaging burn.",
+            "command": "Leave the circle. Keep out of the middle.",
+            "see": "Ball of Ice or Ball of Fire is cast at a random player",
+            "detail": "The circle leaves a long-lasting patch of ice or fire. Stay out of the middle so no patch lands where you need to stand for Fear Itself. Ice inflicts Heavy and fire applies a damaging burn.",
             "cues": ["poison", "spread"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "lodestone-community"]
+              "sourceIds": ["cgwiki", "gameskinny", "gamerescape", "bossmod"]
+            },
+            "castActionIds": [685, 687],
+            "glance": {
+              "see": "A circle of ice or fire lands on a player.",
+              "do": "Leave the circle. Keep the middle clear.",
+              "say": "The patch stays for a long time. Keep the middle clear, because everyone has to go there for Fear Itself."
             }
           },
           {
@@ -87,7 +100,13 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "lodestone-community"]
+              "sourceIds": ["cgwiki", "gameskinny", "gamerescape", "bossmod"]
+            },
+            "castActionIds": [1281],
+            "glance": {
+              "see": "A Wyvern joins the fight.",
+              "do": "Kill the Wyvern first.",
+              "say": "Left alive, it makes the Hydra hit harder with Bravery, and its attacks can poison."
             }
           },
           {
@@ -105,8 +124,44 @@
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
-              "confidence": "medium",
-              "sourceIds": ["cgwiki", "lodestone-community"]
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gameskinny", "gamerescape", "bossmod"]
+            },
+            "castActionIds": [1278],
+            "glance": {
+              "deadly": true,
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Stand together with the other tank.",
+                  "say": "Both of you stay in front. Triumvirate can kill one tank alone and hurts less when it is shared."
+                }
+              },
+              "see": "Triumvirate has almost no cast bar.",
+              "do": "Stay out from in front of the Hydra.",
+              "say": "Its frontal hit can kill one tank alone, and more people in it take less each. Behind it you get its tail."
+            }
+          },
+          {
+            "id": "radiant-breath-get-close",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Radiant Breath",
+            "command": "Get right up to Hydra.",
+            "see": "Hydra casts Radiant Breath",
+            "detail": "It hits hard at middle distance. Right next to Hydra is safe, and so is the far end of casting range.",
+            "cues": ["donut"],
+            "castActionIds": [689],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gameskinny", "gamerescape", "bossmod"]
+            },
+            "glance": {
+              "see": "The Hydra casts Radiant Breath.",
+              "do": "Get right up to the Hydra.",
+              "say": "It hits the middle distance hard. Right next to the Hydra is safe."
             }
           }
         ]
@@ -118,8 +173,8 @@
         "title": "A Relic Reborn: The Hydra",
         "url": "https://ffxiv.consolegameswiki.com/wiki/A_Relic_Reborn%3A_The_Hydra",
         "kind": "wiki",
-        "revision": "oldid 1434835",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599600",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "lodestone-community",
@@ -136,6 +191,49 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: A Relic Reborn: the Hydra",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T07Hydra/T07Hydra.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmodreborn",
+        "title": "BossModReborn: A Relic Reborn: the Hydra",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/RealmReborn/Trial/T15Hydra/T15Hydra.cs",
+        "kind": "code",
+        "author": "BossModReborn contributors",
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "action-sheet",
+        "title": "FFXIV game data: Action sheet",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "revision": "game 2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "gamerescape",
+        "title": "A Relic Reborn: The Hydra",
+        "url": "https://ffxiv.gamerescape.com/wiki/A_Relic_Reborn:_The_Hydra",
+        "kind": "wiki",
+        "author": "Gamer Escape contributors",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "gameskinny",
+        "title": "FFXIV Hydra Fight Guide",
+        "url": "https://www.gameskinny.com/tips/ffxiv-hydra-fight-guide/",
+        "kind": "article",
+        "author": "GabrielKross",
+        "revision": "published 2013-10-25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -39,14 +40,19 @@
             "when": "A Gremlin inflicts Misery",
             "severity": "useful",
             "command": "Use /comfort on the afflicted player.",
-            "see": "A party member gains Misery after Bad-mouth",
-            "detail": "Stand near the afflicted player, target them, and use the /comfort emote to remove Misery.",
+            "see": "A party member gains Misery",
+            "detail": "Target the afflicted player and use the /comfort emote to remove Misery. While they have it, they take more damage.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki-gremlin", "arr-dungeon-quirks"]
+              "sourceIds": ["cgwiki-gremlin", "gamer-escape-comfort"]
+            },
+            "glance": {
+              "see": "A Gremlin leaves someone with Misery.",
+              "do": "Use /comfort on them.",
+              "say": "Target them and do the emote. It takes the debuff off, which makes them take more damage."
             }
           }
         ]
@@ -75,13 +81,19 @@
             "mechanicName": "Devour",
             "command": "Kill the Voracious Maw immediately.",
             "see": "A player is marked Prey, swallowed, and a Maw appears on the boss",
-            "detail": "The swallowed player cannot act and will be killed if the Maw survives too long. Everyone who remains outside should swap to it.",
+            "detail": "The swallowed player can't act and dies if the Maw lives too long, so everyone else switches to it. Before that, stay away from the marked player: the mark passes to someone who runs into them.",
             "cues": ["adds"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki-duty", "ffxivinfo", "eorzea-tavern"]
+              "sourceIds": ["cgwiki-duty", "gamer-escape", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "A marked player is swallowed and a Maw appears.",
+              "do": "Kill the Voracious Maw.",
+              "say": "If it lives too long, the swallowed player dies. While someone is only marked, don’t run into them, or you take the mark.",
+              "deadly": true
             }
           }
         ]
@@ -116,10 +128,22 @@
               "tank": "Stand in each Wamoura death cone so Arioch keeps targeting you."
             },
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki-duty", "ffxivinfo", "eorzea-tavern"]
+              "sourceIds": ["cgwiki-duty", "gamer-escape", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "A Ranch Wamoura dies with a puff of scales in front.",
+              "do": "Leave the scales to the tank.",
+              "say": "The dying add leaves a cone of scales. Arioch goes after whoever has the most, and they make you take more damage.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Stand in front of the dying add.",
+                  "say": "Arioch only comes down for the scales and follows whoever has the most. Kill the next Wamoura before yours run out."
+                }
+              }
             }
           }
         ]
@@ -148,18 +172,23 @@
             "mechanicName": "Ruinous Omen",
             "command": "Open one matched door early; open its twin late.",
             "see": "Door symbols flash at the pull; the long cast begins later",
-            "detail": "Mark one matching pair before the symbols vanish. Open its first door before the cast, then the twin after Ruinous Omen passes halfway so the teleport's Voidbound covers the blast. Each pair is consumed.",
+            "detail": "Mark one matching pair before the symbols vanish. Open its first door before the cast, then the twin a little after the cast passes halfway, not at the very end. The trip gives you Voidbound, so the blast misses. Each pair is used up.",
             "cues": ["raidwide", "sequence"],
             "castActionIds": [1893],
             "castBar": {
               "abilityName": "Ruinous Omen",
-              "sourceIds": ["cgwiki-duty", "ffxivinfo", "eorzea-tavern", "xivapi-actions"]
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki-duty", "ffxivinfo", "eorzea-tavern", "xivapi-actions"]
+              "sourceIds": ["cgwiki-duty", "gamer-escape", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "Door symbols show at the start, then comes a long cast.",
+              "do": "Open the twin door halfway through.",
+              "say": "Open one door of a pair early and remember its twin. Going through the doors makes Ruinous Omen miss. Without it you lose most of your health."
             }
           },
           {
@@ -169,18 +198,45 @@
             "mechanicName": "Graviball",
             "command": "Drop the orb away from doors and party.",
             "see": "Crosshairs mark a player while Diabolos casts Graviball",
-            "detail": "The orb repeatedly detonates when approached and can block the door route with damage and Heavy.",
+            "detail": "The orb stays where it lands and keeps blasting a wide circle. It hurts and gives Heavy, so it mustn't block the way to the doors.",
             "cues": ["spread"],
             "castActionIds": [1890],
             "castBar": {
               "abilityName": "Graviball",
-              "sourceIds": ["cgwiki-duty", "eorzea-tavern", "xivapi-actions"]
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki-duty", "eorzea-tavern", "xivapi-actions"]
+              "sourceIds": ["cgwiki-duty", "gamer-escape", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "Crosshairs mark a player and an orb comes.",
+              "do": "Drop the orb far from doors and party.",
+              "say": "It stays and keeps blasting a wide circle, so leave it where nobody needs to walk."
+            }
+          },
+          {
+            "id": "diabolos-ultimate-terror",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ultimate Terror",
+            "command": "Get right next to Diabolos.",
+            "see": "Diabolos casts Ultimate Terror",
+            "detail": "Everything around him is hit except the spot close to him.",
+            "cues": ["donut"],
+            "castActionIds": [1894],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["gamer-escape", "cgwiki-duty", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "Diabolos casts Ultimate Terror.",
+              "do": "Get right next to Diabolos.",
+              "say": "A ring around him is hit. Only the spot close to him is safe."
             }
           }
         ]
@@ -223,18 +279,18 @@
       {
         "id": "cgwiki-duty",
         "title": "The Lost City of Amdapor",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Lost_City_of_Amdapor",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Lost_City_of_Amdapor?oldid=1490492",
         "kind": "wiki",
-        "revision": "retrieved current page",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1490492",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cgwiki-gremlin",
         "title": "Gremlin (Enemy)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Gremlin_(Enemy)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Gremlin_(Enemy)?oldid=1540759",
         "kind": "wiki",
-        "revision": "oldid 1011622",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1540759",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
@@ -242,21 +298,48 @@
         "url": "https://www.ffxivinfo.com/dungeons/the-lost-city-of-amdapor",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "eorzea-tavern",
         "title": "Lost City of Amdapor Dungeon Guide",
-        "url": "https://eorzeantavern.com/dungeons/a-realm-reborn/the-lost-city-of-amdapor/",
+        "url": "https://eorzeantavern.com/the-lost-city-of-amdapor/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
-        "id": "arr-dungeon-quirks",
-        "title": "ARR dungeon mechanics and unique interactions",
-        "url": "https://www.reddit.com/r/ffxiv/comments/1arev8g/arr_dungeon_mechanics_or_how_arr_dungeons_had_a/",
-        "kind": "community",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "id": "gamer-escape",
+        "title": "The Lost City of Amdapor",
+        "url": "https://ffxiv.gamerescape.com/wiki/The_Lost_City_of_Amdapor",
+        "kind": "wiki",
+        "revision": "oldid 2461274",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "gamer-escape-comfort",
+        "title": "Comfort",
+        "url": "https://ffxiv.gamerescape.com/wiki/Comfort",
+        "kind": "wiki",
+        "revision": "oldid 2241530",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Lost City of Amdapor",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D20LostCityOfAmdapor",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Lost City of Amdapor",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/the_lost_city_of_amdapor.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

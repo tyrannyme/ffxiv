@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -48,33 +49,113 @@
             "mechanicName": "Imp Song → Severe Snort",
             "command": "Imps: take Aqua Breath, then Imp Punch Typhon.",
             "see": "DPS become imps; Typhon moves center and casts Severe Snort",
-            "detail": "Intentionally stand in Ultros's Aqua Breath for Wet Plate, then use the empowered Imp Punch on Typhon. Eight Wet-Plate punches remove his Invigorate stacks and stop the huge knockback; get two stacks each when all four DPS are imps.",
+            "detail": "Stand in Ultros's Aqua Breath for Wet Plate, taking every one you can, then Imp Punch Typhon. Each Wet Plate punched off removes one of his eight Invigorate stacks and all eight stop the cast. If it goes off the knockback is huge: be near the middle, or use Arm's Length or Surecast if you still can.",
             "cues": ["sequence", "knockback"],
             "castBar": {
               "abilityName": "Severe Snort",
-              "sourceIds": ["cgwiki"]
+              "sourceIds": ["cgwiki", "bossmod"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxivinfo", "game-data"]
+              "sourceIds": [
+                "cgwiki",
+                "ffxivinfo",
+                "gamerescape",
+                "bossmod",
+                "bossmodreborn",
+                "game-data"
+              ]
+            },
+            "castActionIds": [3117],
+            "glance": {
+              "deadly": true,
+              "roles": {
+                "tank": {
+                  "do": "Stand in the middle of the platform.",
+                  "say": "If the imps don’t stop the cast, Severe Snort throws you off from further out. Everyone off at once is a wipe."
+                },
+                "healer": {
+                  "do": "Stand in the middle of the platform.",
+                  "say": "If the imps don’t stop the cast, Severe Snort throws you off from further out. Everyone off at once is a wipe."
+                }
+              },
+              "see": "The damage dealers turn into imps. Severe Snort follows.",
+              "do": "Imps: get wet, then punch Typhon.",
+              "say": "Stand in Ultros’s Aqua Breath, then Imp Punch Typhon until the stacks are gone. If he finishes, the knockback can blow the whole party off."
             }
           },
           {
             "id": "snortsault-hold-center",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Snortsault → Snort",
-            "command": "Move to center and keep running inward.",
-            "see": "Typhon moves to the middle for repeated wind knockbacks",
-            "detail": "The late sequence includes a large knockback followed by repeated Snorts. Starting close to the middle leaves room to recover each push; Arm's Length or Surecast can negate a knockback.",
+            "mechanicName": "Snortsault",
+            "command": "Stay out of the two turning wind cones.",
+            "see": "Typhon moves to the middle and casts Snortsault",
+            "detail": "Two cones of wind, in front of him and behind him, turn slowly counterclockwise and throw you far. Walk ahead of them and keep out of the very middle.",
             "cues": ["knockback", "sequence"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxivinfo"]
+              "sourceIds": ["cgwiki", "gamerescape", "bossmod", "bossmodreborn"]
+            },
+            "castActionIds": [3119],
+            "glance": {
+              "see": "Typhon goes to the middle and winds turn around him.",
+              "do": "Walk around, ahead of the two winds.",
+              "say": "They turn counterclockwise and can blow you off the platform. Don’t stand right in the middle either."
+            }
+          },
+          {
+            "id": "snort-run-to-typhon",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Snort",
+            "command": "Start near the middle and run inward.",
+            "see": "Typhon casts Snort in the middle",
+            "detail": "He knocks everyone back several times in a row. Keep running towards him until the Snorts stop.",
+            "cues": ["knockback", "sequence"],
+            "castActionIds": [3159],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "bossmodreborn"]
+            },
+            "glance": {
+              "see": "Typhon casts Snort in the middle.",
+              "do": "Start close and keep running to him.",
+              "say": "He knocks you back several times in a row and can push you off the platform."
+            }
+          },
+          {
+            "id": "fungah-tank-middle-behind",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Fungah",
+            "command": "Tank: put your back to the long side.",
+            "see": "Typhon hits in front of him, with no cast bar",
+            "detail": "Fungah knocks back everyone in front of him. It can throw the tank off the platform, and then Typhon goes after the others. Tank him with the whole platform behind you; everyone else stays out of his front.",
+            "cues": ["knockback", "cleave"],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gamerescape", "bossmodreborn"]
+            },
+            "glance": {
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Keep lots of floor behind your back.",
+                  "say": "Fungah knocks you back far. If you fly off the platform, Typhon goes after the others."
+                }
+              },
+              "see": "Typhon’s front hit has no cast bar and knocks back.",
+              "do": "Stay out from in front of Typhon.",
+              "say": "It can throw you off the platform."
             }
           },
           {
@@ -91,7 +172,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxivinfo"]
+              "sourceIds": ["cgwiki", "ffxivinfo", "gamerescape"]
+            },
+            "glance": {
+              "see": "A knockback throws someone off the round platform.",
+              "do": "Fell off? Jump back up after the stun.",
+              "say": "You’re stunned for a few seconds and can then get back. If the whole party is off at once, the fight is lost."
             }
           }
         ]
@@ -103,8 +189,8 @@
         "title": "The Dragon's Neck",
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Dragon%27s_Neck",
         "kind": "wiki",
-        "revision": "oldid 1439274",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599598",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
@@ -112,7 +198,7 @@
         "url": "https://www.ffxivinfo.com/trials/the-dragons-neck",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -129,6 +215,40 @@
         "kind": "code",
         "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "gamerescape",
+        "title": "The Dragon's Neck",
+        "url": "https://ffxiv.gamerescape.com/wiki/The_Dragon%27s_Neck",
+        "kind": "wiki",
+        "author": "Gamer Escape contributors",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Dragon's Neck",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T09DragonsNeck/T09DragonsNeck.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmodreborn",
+        "title": "BossModReborn: The Dragon's Neck",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/RealmReborn/Trial/T13UltrosTyphon/T13UltrosTyphon.cs",
+        "kind": "code",
+        "author": "BossModReborn contributors",
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "action-sheet",
+        "title": "FFXIV game data: Action sheet",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "revision": "game 2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

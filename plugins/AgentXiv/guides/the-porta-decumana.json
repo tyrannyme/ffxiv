@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -76,12 +77,37 @@
             "see": "Titan descends on a proximity marker, then line and circle AoEs appear",
             "detail": "Run far from Geocrush's landing marker. After Titan lands, prioritize the Landslide line, then take any open floor outside Weight of the Land circles.",
             "cues": ["proximity", "sequence"],
-            "castActionIds": [28999, 29000, 29001],
+            "castActionIds": [28999, 29000, 28981, 29001],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn"]
+            },
+            "glance": {
+              "cases": [
+                {
+                  "casts": [28999],
+                  "see": "Geocrush: Titan is about to land.",
+                  "do": "Get as far from the marker as you can.",
+                  "say": "It hurts less with distance. A line comes right after he lands."
+                },
+                {
+                  "casts": [29000, 28981],
+                  "see": "Landslide, a line on the floor.",
+                  "do": "Step out of the line.",
+                  "say": "It knocks back anyone it hits."
+                },
+                {
+                  "casts": [29001],
+                  "see": "Weight of the Land, many circles.",
+                  "do": "Stand on floor without a circle.",
+                  "say": "Watch for a Landslide line as well."
+                }
+              ],
+              "see": "Titan drops in, then lines and circles.",
+              "do": "Far from Titan’s marker, then dodge.",
+              "say": "Geocrush hurts less the further you are. A line follows at once, from Titan and then from the Weapon, then circles."
             }
           },
           {
@@ -98,7 +124,26 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn"]
+            },
+            "glance": {
+              "cases": [
+                {
+                  "casts": [28980],
+                  "see": "Eye of the Storm covers the outside.",
+                  "do": "Go to the middle.",
+                  "say": "Then watch where Garuda goes."
+                },
+                {
+                  "casts": [28997],
+                  "see": "Mistral Shriek from Garuda at the edge.",
+                  "do": "Get to the far side from Garuda.",
+                  "say": "It reaches far past the middle."
+                }
+              ],
+              "see": "Eye of the Storm, then Garuda moves to the edge.",
+              "do": "Go to the middle, then away from her.",
+              "say": "Eye of the Storm spares only the middle. Mistral Shriek then hits a big circle around Garuda, so cross to the far side."
             }
           },
           {
@@ -106,7 +151,7 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Vulcan Burst → Radiant Plume",
-            "command": "Let the knockback send you out, then return center.",
+            "command": "Get knocked out, then run back to the middle.",
             "see": "Ifrit knocks the party from the center and circles appear at the edge",
             "detail": "Avoid the edge plumes by moving back toward the center after Vulcan Burst. Knockback immunity also prevents the push.",
             "cues": ["knockback", "sequence"],
@@ -115,7 +160,20 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn"]
+            },
+            "glance": {
+              "cases": [
+                {
+                  "casts": [28983],
+                  "see": "Radiant Plume circles on the floor.",
+                  "do": "Get out of the circles.",
+                  "say": "After a knockback they are around the edge, so go back to the middle."
+                }
+              ],
+              "see": "Vulcan Burst, then circles around the edge.",
+              "do": "After the knockback, run to the middle.",
+              "say": "Vulcan Burst throws you from the middle to the edge, where circles follow at once. Arm’s Length or Surecast stops the push."
             }
           },
           {
@@ -123,16 +181,87 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Aetheric Boom → Aetheroplasm",
-            "command": "Soak one orb from each tethered pair.",
-            "see": "A knockback resolves and paired tethered orbs begin drawing together",
-            "detail": "Pop one orb in each pair before the partners collide. Taking an orb hurts but prevents the much larger collision damage; use knockback immunity for Aetheric Boom if available.",
+            "command": "Walk into the orbs before they meet.",
+            "see": "A knockback, then tethered pairs of orbs drawing together",
+            "detail": "Absorb the orbs before the tethered partners collide. Taking an orb hurts but prevents the much larger collision damage; use Arm's Length or Surecast for Aetheric Boom if available.",
             "cues": ["knockback", "adds"],
             "castActionIds": [29015, 29016, 29017],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "fandom", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn"]
+            },
+            "glance": {
+              "see": "A knockback, then tied pairs of orbs.",
+              "do": "Walk into the orbs before they meet.",
+              "say": "Each one hurts whoever takes it, but two that collide hit the whole party much harder."
+            }
+          },
+          {
+            "id": "homing-ray-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Homing Ray",
+            "command": "Spread out.",
+            "see": "Homing Ray, with a circle on every player",
+            "detail": "Each circle hits its player. Overlapping circles stack the damage, so keep apart.",
+            "cues": ["spread"],
+            "castActionIds": [29011, 29012],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn"]
+            },
+            "glance": {
+              "see": "Homing Ray puts a circle on everyone.",
+              "do": "Spread out.",
+              "say": "Keep your circle off everyone else."
+            }
+          },
+          {
+            "id": "laser-focus-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Laser Focus",
+            "command": "Stack on the marked player.",
+            "see": "Laser Focus, with a stack marker on a player",
+            "detail": "The hit is shared, so stand together with the marked player.",
+            "cues": ["stack"],
+            "castActionIds": [29013, 29014],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "bossmodreborn"]
+            },
+            "glance": {
+              "see": "Laser Focus marks a player to stack on.",
+              "do": "Stack on the marked player.",
+              "say": "The hit is shared between everyone in the circle."
+            }
+          },
+          {
+            "id": "explosion-middle",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Explosion",
+            "command": "Go to the middle.",
+            "see": "Proximity markers where gunships come down",
+            "detail": "The further you are from where they crash, the less it hurts. Watch for the Magitek Bits' lines on the way.",
+            "cues": ["proximity"],
+            "castActionIds": [29021],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Markers show where gunships will crash.",
+              "do": "Go to the middle.",
+              "say": "It hurts less the further you are from the crash. Watch which way the small bits face on the way."
             }
           },
           {
@@ -142,7 +271,7 @@
             "mechanicName": "Citadel Buster",
             "command": "Get out of Ultima Weapon's front.",
             "see": "A glowing green line builds in front of the boss",
-            "detail": "There is no orange floor telegraph. The cast faces a player and the line is wide, so move to either flank instead of trusting the floor.",
+            "detail": "There is no orange floor marker, only a green glow. The line is wide, so move to either side.",
             "cues": ["lane"],
             "castActionIds": [29020],
             "castBar": {
@@ -153,7 +282,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "fandom", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn"]
+            },
+            "glance": {
+              "see": "Citadel Buster, with a green glow and no marker.",
+              "do": "Get out from in front of the boss.",
+              "say": "The line is wide and nothing is drawn on the floor. Move well to one side."
             }
           },
           {
@@ -161,20 +295,26 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Ultima",
-            "command": "Use DPS Limit Break as soon as Hydaelyn fills it.",
+            "command": "Damage dealers: Limit Break at once.",
             "see": "The boss centers itself and begins the long Ultima cast",
-            "detail": "This is a hard enrage. Keep attacking, then spend the filled level-3 Limit Break immediately to kill the boss before the cast completes.",
+            "detail": "This is a hard enrage. Use whatever Limit Break you have as the cast starts, then keep attacking and use the full one as soon as Hydaelyn fills the gauge, to kill the boss before the cast ends.",
             "cues": ["raidwide"],
             "castActionIds": [29024],
             "castBar": {
               "abilityName": "Ultima",
-              "sourceIds": ["cgwiki", "thonky", "fandom", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "fandom", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The boss goes to the middle and casts Ultima.",
+              "do": "Damage dealers: use Limit Break now.",
+              "say": "If the cast finishes, everyone dies. Use what you have, then use Limit Break again as soon as Hydaelyn fills the gauge."
             }
           }
         ]
@@ -204,7 +344,8 @@
         "title": "The Porta Decumana",
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Porta_Decumana",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "oldid 1599308"
       },
       {
         "id": "thonky",
@@ -212,7 +353,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-porta-decumana",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "fandom",
@@ -223,12 +364,29 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Porta Decumana modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Trial/T04PortaDecumana",
+        "title": "BossMod: The Porta Decumana",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T04PortaDecumana",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmodreborn",
+        "title": "BossModReborn: The Porta Decumana",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/RealmReborn/Trial/T04PortaDecumana",
+        "kind": "code",
+        "author": "BossModReborn contributors",
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "action-sheet",
+        "title": "FFXIV game data: Action sheet",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "revision": "game 2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

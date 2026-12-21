@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -50,16 +51,33 @@
             "mechanicName": "Slime and Tail Screw",
             "command": "Cleanse Slime before Tail Screw.",
             "see": "Aqua Balls leave the Slime damage-over-time debuff",
-            "detail": "Tail Screw leaves its target at critical health. A player still carrying Slime can die before they can be healed; the healer should remove Slime immediately, starting with themself if needed.",
+            "detail": "Tail Screw leaves its target at almost no health, so a player who still has Slime dies. The healer removes Slime right away. A stun stops Tail Screw.",
             "cues": ["poison"],
             "roleNotes": {
               "healer": "Esuna Slime immediately; keep the tank healthy for Prey."
             },
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxivinfo", "esuna-guide"]
+              "sourceIds": ["cgwiki", "ffxivinfo", "bossmod", "cactbot"]
+            },
+            "castActionIds": [3060],
+            "glance": {
+              "see": "Aqua Balls leave Slime, and Tail Screw follows.",
+              "do": "Cleanse Slime before Tail Screw.",
+              "say": "Tail Screw takes almost all your health, so Slime on you then kills you. Stun it if you can.",
+              "deadly": true,
+              "roles": {
+                "healer": {
+                  "do": "Esuna every Slime right away.",
+                  "say": "Tail Screw leaves its target almost dead, and Slime finishes them off."
+                },
+                "tank": {
+                  "do": "Stun Tail Screw if you can.",
+                  "say": "It leaves its target almost dead, and anyone who still has Slime dies."
+                }
+              }
             }
           }
         ]
@@ -88,13 +106,18 @@
             "mechanicName": "In the Line of Fire",
             "command": "Burn Madison until the gunfire stops.",
             "see": "Madison marks a player and repeatedly fires his gun",
-            "detail": "His damage rises while he keeps firing, and crowd control does not stop it. Switch to Madison even if adds are up; resume add control after the gunfire ends.",
+            "detail": "He keeps shooting the marked player until he has taken enough damage, and he can't be stunned while firing. Switch to Madison even if adds are up, then go back to the adds.",
             "cues": ["sequence"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxivinfo"]
+              "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "Madison marks a player and shoots again and again.",
+              "do": "Hit Madison until the gunfire stops.",
+              "say": "Only enough damage makes him stop, a stun won't. Switch to him even with adds up."
             }
           },
           {
@@ -110,10 +133,42 @@
               "tank": "Keep the Guard packs together for party AoE."
             },
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxivinfo"]
+              "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "Captain’s Guards join in waves.",
+              "do": "Group the adds and burn them down.",
+              "say": "Left alone they pile up and overwhelm you. The last wave stays after Madison leaves, and Limit Break helps there.",
+              "roles": {
+                "tank": {
+                  "do": "Gather the adds in one spot.",
+                  "say": "Bring them together so the party can hit them all at once."
+                }
+              }
+            }
+          },
+          {
+            "id": "madison-captains-slave",
+            "type": "mechanic",
+            "placement": "reference",
+            "mechanicName": "Captain's Slave",
+            "command": "Kill the Slave holding a player.",
+            "see": "A Captain's Slave latches onto a player",
+            "detail": "The held player can't move until the Slave is dead.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod"]
+            },
+            "glance": {
+              "see": "An add latches onto a player.",
+              "do": "Kill the add that holds them.",
+              "say": "The player it grabbed can’t move until that Captain’s Slave is dead."
             }
           }
         ]
@@ -142,13 +197,19 @@
             "mechanicName": "Arms and tentacles",
             "command": "Kill Kraken's Arms · ignore Tentacles.",
             "see": "Kraken's Arms and Tentacles rise around the Kraken",
-            "detail": "Keep damage on the Kraken whenever arms are absent. Arms that live too long use World's End on a player and nearby allies; tentacles continually return and are low priority.",
+            "detail": "Keep damage on the Kraken while there are no Arms. Arms still alive when Stranger Tides calls the next wave bring Waterspouts, whose World's End hits a player and those nearby and can't be dodged. Tentacles keep coming back and are low priority.",
             "cues": ["adds"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxivinfo"]
+              "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "castActionIds": [3266],
+            "glance": {
+              "see": "Arms and Tentacles rise around the Kraken.",
+              "do": "Kill the Arms and ignore the Tentacles.",
+              "say": "Arms left alive too long bring World’s End on a player and anyone near. With no Arms up, hit the Kraken."
             }
           },
           {
@@ -157,17 +218,29 @@
             "placement": "support",
             "mechanicName": "Ink Jet",
             "command": "Step out of Ink Jet; cleanse Blind if hit.",
-            "see": "The Kraken covers a wide area in black ink",
+            "see": "The Kraken sprays black ink in a wide cone in front",
             "detail": "Tentacles can throw a player into the ink. Blind reduces accuracy, so a healer should Esuna it when the party needs reliable damage on the Kraken or arms.",
             "cues": ["cleave"],
             "roleNotes": {
               "healer": "Esuna Blind after Ink Jet when it affects damage dealers."
             },
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
-              "confidence": "medium",
-              "sourceIds": ["ffxivinfo", "cgwiki"]
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "castActionIds": [3069],
+            "glance": {
+              "see": "A wide cone of ink comes out in front of the Kraken.",
+              "do": "Get out of the ink.",
+              "say": "It blinds you. A Tentacle can throw you into its path.",
+              "roles": {
+                "healer": {
+                  "do": "Esuna Blind off damage dealers.",
+                  "say": "Blind makes them miss. Ink Jet leaves it on anyone it hits."
+                }
+              }
             }
           }
         ]
@@ -177,9 +250,10 @@
       {
         "id": "cgwiki",
         "title": "Sastasha (Hard)",
-        "url": "https://consolegameswiki.com/wiki/Sastasha_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Sastasha_%28Hard%29?oldid=1531160",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1531160",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
@@ -187,7 +261,7 @@
         "url": "https://www.ffxivinfo.com/dungeons/sastasha-seagrot-hard",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "esuna-guide",
@@ -204,6 +278,24 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Sastasha (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D27SastashaHard",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: Sastasha (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/sastasha_hard.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

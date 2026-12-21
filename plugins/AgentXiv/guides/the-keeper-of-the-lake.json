@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -47,16 +48,51 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Resounding Screech",
-            "command": "Leave the glowing red tanks · Dodge the cannon",
+            "command": "Get away from the glowing red tanks.",
             "see": "Small Einhanders drop tanks, then some tanks glow red",
-            "detail": "The glowing tanks explode in large circles. At the same time, keep out of Einhander's cannon line; after the first tanks explode, more can begin glowing.",
-            "cues": ["sequence", "lane"],
-            "castActionIds": [29270, 29271, 29272, 29275],
+            "detail": "The glowing tanks explode in large circles. After the first ones go off, more can start glowing, and Einhander fires its cannon at the same time.",
+            "cues": ["sequence", "proximity"],
+            "castActionIds": [29270, 29275],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Small Einhanders drop tanks, and some glow red.",
+              "do": "Get away from the glowing tanks.",
+              "say": "Each explodes in a wide circle. After the first ones go off, more can light up, so look again."
+            }
+          },
+          {
+            "id": "einhander-cannons",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Quick-firing Cannon and Mini Cannon",
+            "command": "Line: step out. Mini Cannon: get far.",
+            "see": "Einhander moves to the side and casts a cannon",
+            "detail": "Quick-firing Cannon is a narrow line down the platform. Mini Cannon is a blast that hits harder the closer you are to it, so get to the edge.",
+            "cues": ["lane", "proximity"],
+            "castActionIds": [29271, 29272],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Einhander goes to the side and aims a cannon.",
+              "do": "Step out of the line.",
+              "say": "The cannon fires down the platform. Keep clear of glowing tanks while you move.",
+              "cases": [
+                {
+                  "casts": [29272],
+                  "see": "Einhander casts Mini Cannon.",
+                  "do": "Get to the edge, away from the middle.",
+                  "say": "A blast from the middle that is weaker the farther you stand. Keep clear of glowing tanks."
+                }
+              ]
             }
           }
         ]
@@ -88,10 +124,19 @@
             "cues": ["cleave"],
             "castActionIds": [3389, 3390],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "castBar": {
+              "abilityName": "Flame Thrower",
+              "sourceIds": ["bossmod"]
+            },
+            "glance": {
+              "see": "A large cone is marked toward a player.",
+              "do": "Leave the cone and stay out.",
+              "say": "The fire keeps burning for several seconds after the first hit, so don’t walk back into it."
             }
           },
           {
@@ -104,10 +149,15 @@
             "detail": "Return to the gunship once the add is down; still move out of its visible line and cone attacks.",
             "cues": ["adds"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
-              "confidence": "medium",
+              "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A 6th Cohort soldier joins the gunship.",
+              "do": "Kill the soldier, then the gunship.",
+              "say": "Signifers and Vanguards both count. Keep out of the lines and cones they mark."
             }
           }
         ]
@@ -135,14 +185,28 @@
             "mechanicName": "Animadversion",
             "command": "Kill both Mirage Dragons before the gauge fills",
             "see": "Midgardsormr becomes untargetable and an Aether gauge begins filling",
-            "detail": "The targetable dragons are the priority. A full gauge causes the incoming Animadversion to wipe the party; partial gauge still makes the hit stronger.",
+            "detail": "Kill the two Mirage Dragons while the gauge fills. A full gauge makes Animadversion wipe the party, and a fuller one makes it hit harder.",
             "cues": ["adds", "raidwide"],
             "castActionIds": [29281],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Midgardsormr leaves and an Aether gauge starts filling.",
+              "do": "Kill both Mirage Dragons.",
+              "say": "If the gauge fills up, everyone dies. The sooner they are dead, the weaker the hit that follows.",
+              "deadly": true,
+              "cases": [
+                {
+                  "casts": [29281],
+                  "see": "Midgardsormr casts Animadversion.",
+                  "do": "Heal up for a hit on everyone.",
+                  "say": "It hits everyone, harder the more the gauge had filled."
+                }
+              ]
             }
           },
           {
@@ -151,15 +215,61 @@
             "placement": "support",
             "mechanicName": "Antipathy",
             "command": "Stand in the middle ring, then move center",
-            "see": "Fire blooms center first, then expands through two rings",
-            "detail": "Wait in the safe middle ring for the center fire to vanish, then move into the center before the outer ring resolves.",
+            "see": "Fire blooms in the center, then spreads outward in two rings",
+            "detail": "Wait in the middle ring while the center burns. Then step into the center before the middle ring goes off. The outer ring follows.",
             "cues": ["sequence"],
             "castActionIds": [29286, 29287, 29288],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Fire starts in the middle and spreads outward in rings.",
+              "do": "Start in the middle ring, then go in.",
+              "say": "Stand in the second band while the center burns. As soon as its fire is gone, step into the center.",
+              "scene": {
+                "floor": "round",
+                "danger": [
+                  {
+                    "shape": "circle",
+                    "x": 50,
+                    "y": 50,
+                    "r": 14
+                  }
+                ],
+                "soft": [
+                  {
+                    "shape": "ring",
+                    "x": 50,
+                    "y": 50,
+                    "r": 46,
+                    "inner": 28
+                  }
+                ],
+                "safe": [
+                  {
+                    "shape": "ring",
+                    "x": 50,
+                    "y": 50,
+                    "r": 28,
+                    "inner": 14
+                  }
+                ],
+                "marks": [
+                  {
+                    "kind": "you",
+                    "x": 50,
+                    "y": 71
+                  }
+                ],
+                "path": [
+                  [50, 71],
+                  [50, 53]
+                ],
+                "note": "Seen from above. The first blast is in red, and then you step into its place."
+              }
             }
           },
           {
@@ -173,10 +283,15 @@
             "cues": ["stack"],
             "castActionIds": [29283, 29284],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "A stack marker appears on one player.",
+              "do": "Stack and stay until the hits stop.",
+              "say": "It hits several times in a row, so don’t leave after the first one."
             }
           },
           {
@@ -184,16 +299,47 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Phantom Kin",
-            "command": "Stay out of the boss and phantom line attacks",
+            "command": "Dodge the boss, then the two dragon lines.",
             "see": "Two untargetable Mirage Dragons appear beside the arena",
-            "detail": "The dragons fire follow-up Admonishment lines while Midgardsormr layers a close or outer attack. Re-check the dragon facings before moving.",
+            "detail": "Midgardsormr casts a wide line, a circle around himself or an outer attack. The two dragons then fire a line each in the direction they face.",
             "cues": ["lane", "sequence"],
             "castActionIds": [29277, 29280, 29290, 29278, 29279],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
-              "confidence": "medium",
+              "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Two dragons you can’t target appear beside the floor.",
+              "do": "Stay out from in front of both dragons.",
+              "say": "Each fires a line the way it faces, after Midgardsormr’s own attack. Look at them before you pick a spot.",
+              "cases": [
+                {
+                  "casts": [29280],
+                  "see": "Midgardsormr casts Phantom Admonishment.",
+                  "do": "Get out of the wide line.",
+                  "say": "His line goes first, then one from each dragon. Don’t end up in front of either."
+                },
+                {
+                  "casts": [29278],
+                  "see": "Midgardsormr casts Phantom Inner Turmoil.",
+                  "do": "Get far from Midgardsormr.",
+                  "say": "A wide circle around him goes first, then a line from each dragon."
+                },
+                {
+                  "casts": [29279],
+                  "see": "Midgardsormr casts Phantom Outer Turmoil.",
+                  "do": "Get close to Midgardsormr.",
+                  "say": "The far side is hit first, then a line from each dragon."
+                },
+                {
+                  "casts": [29290],
+                  "see": "The dragons start their own lines.",
+                  "do": "Leave the dragons’ lines.",
+                  "say": "Each one fires straight ahead."
+                }
+              ]
             }
           }
         ]
@@ -203,10 +349,10 @@
       {
         "id": "cgwiki",
         "title": "The Keeper of the Lake",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Keeper_of_the_Lake",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Keeper_of_the_Lake?oldid=1599345",
         "kind": "wiki",
-        "revision": "oldid 1490473",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599345",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -214,16 +360,16 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-keeper-of-the-lake",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Keeper of the Lake modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D29TheKeeperoftheLake",
+        "title": "BossMod: The Keeper of the Lake",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D29TheKeeperoftheLake",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

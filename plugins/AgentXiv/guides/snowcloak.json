@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -54,13 +55,18 @@
             "castActionIds": [3080, 3079],
             "castBar": {
               "abilityName": "Snow Drift",
-              "sourceIds": ["cgwiki", "thonky"]
+              "sourceIds": ["bossmod"]
             },
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Wandil casts Snow Drift.",
+              "do": "Keep moving until the hit lands.",
+              "say": "It lands a moment after the cast bar ends. Standing still then gives you Frozen, and four stacks freeze you solid."
             }
           },
           {
@@ -73,10 +79,42 @@
             "detail": "An unchecked bomb uses Hypothermal Combustion, adding party damage and another Frozen stack.",
             "cues": ["adds", "raidwide"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "castActionIds": [3085],
+            "castBar": {
+              "abilityName": "Hypothermal Combustion",
+              "sourceIds": ["bossmod"]
+            },
+            "glance": {
+              "see": "Frost Bombs appear around the arena.",
+              "do": "Kill the Frost Bombs.",
+              "say": "A bomb that blows itself up hits the whole party and adds a stack of Frozen. Four stacks freeze you solid."
+            }
+          },
+          {
+            "id": "wandil-tundra",
+            "type": "mechanic",
+            "placement": "reference",
+            "mechanicName": "Tundra",
+            "command": "Stay off the outer edge.",
+            "see": "Wandil casts Tundra and ice rings the edge of the floor",
+            "detail": "The ring stays around the edge. Standing in it gives Frozen, and four stacks freeze you solid.",
+            "cues": ["donut"],
+            "castActionIds": [3082],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Ice spreads around the edge of the floor.",
+              "do": "Stay off the ice at the edge.",
+              "say": "Standing in it gives you Frozen, and four stacks freeze you solid. The fight has less room from now on."
             }
           }
         ]
@@ -109,13 +147,18 @@
             "castActionIds": [29586, 29591],
             "castBar": {
               "abilityName": "Spin",
-              "sourceIds": ["cgwiki", "thonky"]
+              "sourceIds": ["bossmod"]
             },
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Yeti winds up a Spin.",
+              "do": "Get out, then back in close.",
+              "say": "A circle around Yeti hits first, then a ring around it. Step back in close as soon as the circle has gone off."
             }
           },
           {
@@ -127,10 +170,42 @@
             "see": "An ice marker appears over every player",
             "cues": ["spread"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "castActionIds": [25583],
+            "castBar": {
+              "abilityName": "Frozen Spike",
+              "sourceIds": ["bossmod"]
+            },
+            "glance": {
+              "see": "An ice marker appears over every player.",
+              "do": "Spread out.",
+              "say": "Each marker blows up in a circle. Don’t let yours touch anyone else."
+            }
+          },
+          {
+            "id": "yeti-snowballs",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Heavy Snow",
+            "command": "Get far from the big snowballs.",
+            "see": "After Northerlies, snowballs appear and some grow large",
+            "detail": "A large snowball hits a very wide circle around itself. A small one only hits right next to it.",
+            "cues": ["proximity"],
+            "castActionIds": [29589],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Snowballs appear and Yeti makes some of them big.",
+              "do": "Get far from the big snowballs.",
+              "say": "A big one hits a very wide circle. A small one only hits right next to it."
             }
           }
         ]
@@ -163,13 +238,27 @@
             "castActionIds": [29599, 29648, 29601],
             "castBar": {
               "abilityName": "Lunar Cry",
-              "sourceIds": ["cgwiki", "thonky"]
+              "sourceIds": ["bossmod"]
             },
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Icicles fall and Fenrir casts Lunar Cry.",
+              "do": "Hide behind a blue icicle, then run.",
+              "say": "Out in the open it takes you out. Some icicles turn pink and shatter, so use the one that stays blue. That one bursts when the cast ends.",
+              "deadly": true,
+              "cases": [
+                {
+                  "casts": [29601],
+                  "see": "The icicle you hid behind is about to burst.",
+                  "do": "Run away from the icicle.",
+                  "say": "It bursts in a circle. Caught in it, you freeze solid."
+                }
+              ]
             }
           },
           {
@@ -179,18 +268,23 @@
             "mechanicName": "Heavensward Roar",
             "command": "Move to Fenrir's side or rear",
             "see": "Fenrir faces a player and begins casting Heavensward Roar",
-            "detail": "The long frontal cone has no floor telegraph.",
+            "detail": "A long cone in front of Fenrir.",
             "cues": ["cleave"],
             "castActionIds": [29593],
             "castBar": {
               "abilityName": "Heavensward Roar",
-              "sourceIds": ["cgwiki", "thonky"]
+              "sourceIds": ["bossmod"]
             },
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
-              "confidence": "medium",
+              "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Fenrir casts Heavensward Roar.",
+              "do": "Get to Fenrir’s side or back.",
+              "say": "A long cone hits everything in front of him. It reaches very far, so distance doesn’t help."
             }
           }
         ]
@@ -200,10 +294,10 @@
       {
         "id": "cgwiki",
         "title": "Snowcloak",
-        "url": "https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Snowcloak&oldid=1438977",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Snowcloak?oldid=1599319",
         "kind": "wiki",
-        "revision": "oldid 1438977",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599319",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -211,16 +305,16 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/snowcloak",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "bossmod",
-        "title": "BossMod: Snowcloak modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D26Snowcloak",
+        "title": "BossMod: Snowcloak",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D26Snowcloak",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

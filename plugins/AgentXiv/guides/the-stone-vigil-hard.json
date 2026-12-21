@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -47,15 +48,44 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Vigil Heirs",
-            "command": "Kill adds away from Gorynich",
+            "command": "Kill the adds far from Gorynich.",
             "see": "Vigil Heirs appear and run toward the healer",
-            "detail": "Their death attacks can grant Gorynich Haste and Damage Up if he is in range. Keep the boss separated and let a DPS take the adds away before finishing them.",
+            "detail": "A dying Vigil Heir uses Agony, a huge circle or cone, so get out of it. If Gorynich is close when they die, he gets Haste and Damage Up. Keep the boss apart and let a DPS take the adds away.",
             "cues": ["adds", "sequence"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "game-skinny"]
+              "sourceIds": ["console-games-wiki", "gamer-escape", "game-skinny", "bossmod"]
+            },
+            "castActionIds": [2296, 2297],
+            "roleNotes": {
+              "tank": "Don't pull the adds, keep Gorynich away from where they die."
+            },
+            "glance": {
+              "see": "Vigil Heirs appear and run for the healer.",
+              "do": "Kill the adds far from Gorynich.",
+              "say": "If one dies near him, he gets faster and hits harder. They die with a big attack, so be ready to move.",
+              "roles": {
+                "tank": {
+                  "do": "Keep Gorynich away from the adds.",
+                  "say": "Leave the adds to the damage dealers. An add dying near him makes him stronger."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [2297],
+                  "see": "A dying add casts a huge circle.",
+                  "do": "Get far from the dying add.",
+                  "say": "Its last attack is a very wide circle around it."
+                },
+                {
+                  "casts": [2296],
+                  "see": "A dying add casts a long cone.",
+                  "do": "Get out of the add’s cone.",
+                  "say": "Its last attack is a long cone in front of it."
+                }
+              ]
             }
           },
           {
@@ -65,13 +95,29 @@
             "mechanicName": "Swinge",
             "command": "Move to Gorynich's flank or rear",
             "see": "He moves to an edge and faces into the room",
-            "detail": "The following frontal cone is much wider than the adds' version.",
+            "detail": "A very large cone in front of him.",
             "cues": ["cleave"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "game-skinny"]
+              "sourceIds": [
+                "console-games-wiki",
+                "gamer-escape",
+                "game-skinny",
+                "bossmod",
+                "cactbot"
+              ]
+            },
+            "castActionIds": [2295],
+            "castBar": {
+              "abilityName": "Swinge",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "Gorynich walks to an edge and faces the room.",
+              "do": "Get to his side or behind him.",
+              "say": "Swinge is a huge cone in front of him that reaches most of the room."
             }
           }
         ]
@@ -102,10 +148,21 @@
             "detail": "Assign two cannon users to alternate the 30-second stun. If every allied NPC dies, the unstunnable version wipes the party.",
             "cues": ["raidwide"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "game-skinny"]
+              "sourceIds": ["console-games-wiki", "game-skinny", "bossmod"]
+            },
+            "castActionIds": [2299],
+            "castBar": {
+              "abilityName": "Hard Stomp",
+              "sourceIds": ["bossmod"]
+            },
+            "glance": {
+              "see": "Cuca Fera casts Hard Stomp.",
+              "do": "Stun it with Spindly Finger.",
+              "say": "Two cannon users take turns, since it needs 30 seconds to come back. Keep the knights alive: if all die, the Stomp can’t be stunned and wipes you.",
+              "deadly": true
             }
           },
           {
@@ -113,15 +170,42 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Cannons and Diamondback",
-            "command": "Fire Iron Kiss at adds and the unshielded boss",
+            "command": "Man a cannon and shoot with Iron Kiss.",
             "see": "Cuca Fera glows red during Diamondback",
-            "detail": "Do not shoot the red shield: it reflects cannon fire. Cannons cannot hit nearby targets, so aim toward teammates to clear adds closing on them.",
+            "detail": "Don't shoot while the red shield is up: it reflects cannon fire. Cannons can't hit targets close to themselves, so shoot the adds that close in on your teammates. Don't let the knights die.",
             "cues": ["adds"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "game-skinny"]
+              "sourceIds": ["console-games-wiki", "game-skinny", "bossmod"]
+            },
+            "castActionIds": [2300],
+            "glance": {
+              "see": "Man the cannons. A red shield means Diamondback.",
+              "do": "Don’t shoot the boss while it glows red.",
+              "say": "The shield sends your shots back. Shoot the adds instead, mostly those closing on a teammate, since your own cannon can’t reach near itself."
+            }
+          },
+          {
+            "id": "cuca-fera-fire-spin",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Fire spin",
+            "command": "Leave your cannon and walk away.",
+            "see": "Cuca Fera catches fire and spins toward a cannon",
+            "detail": "The spinning boss rolls at one of the cannons. Step off the cannon and get out of its path.",
+            "cues": ["lane"],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["console-games-wiki", "game-skinny", "bossmod"]
+            },
+            "glance": {
+              "see": "Cuca Fera catches fire and spins at a cannon.",
+              "do": "Leave the cannon and clear its path.",
+              "say": "Walk out of its path, then go back to a cannon when it has passed."
             }
           }
         ]
@@ -147,15 +231,41 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Random attacks",
-            "command": "Stay at a flank and watch its body",
+            "command": "Stay at its side and watch its body.",
             "see": "It lowers a shoulder, raises its tail, or raises a forepaw",
-            "detail": "Those tells precede the charge, rear cone, and frontal cone. Giruveganaus ignores enmity, and its hits apply Infirmity, so everyone must react.",
+            "detail": "A lowered shoulder means a charge, a raised tail a rear cone, a raised paw a front cone. Giruveganaus ignores enmity and its hits leave Infirmity, so everyone watches. After the clone appears, both also breathe fire forward with no warning.",
             "cues": ["cleave", "knockback"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "game-skinny"]
+              "sourceIds": ["console-games-wiki", "gamer-escape", "game-skinny", "bossmod"]
+            },
+            "castActionIds": [2314, 2313, 2310],
+            "glance": {
+              "see": "It lowers a shoulder, lifts its tail or raises a paw.",
+              "do": "Stay at its side and watch.",
+              "say": "It picks targets at random. Its sides are the safest place, away from both the front swipe and the tail.",
+              "cases": [
+                {
+                  "casts": [2314],
+                  "see": "Giruveganaus lowers a shoulder.",
+                  "do": "Get out of its charge line.",
+                  "say": "It rushes straight ahead and throws back whoever it hits."
+                },
+                {
+                  "casts": [2313],
+                  "see": "Giruveganaus raises its tail.",
+                  "do": "Get away from behind it.",
+                  "say": "The tail hits a wide cone at the back."
+                },
+                {
+                  "casts": [2310],
+                  "see": "Giruveganaus raises a paw.",
+                  "do": "Get away from in front of it.",
+                  "say": "The claws hit a cone in front."
+                }
+              ]
             }
           },
           {
@@ -168,10 +278,15 @@
             "detail": "The clone brings the same attacks; there is no simultaneous-kill requirement.",
             "cues": ["adds"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "game-skinny"]
+              "sourceIds": ["console-games-wiki", "gamer-escape", "game-skinny", "bossmod"]
+            },
+            "glance": {
+              "see": "A second Giruveganaus appears at full health.",
+              "do": "Finish the hurt one first.",
+              "say": "The new one has the same attacks. They don’t need to die together."
             }
           }
         ]
@@ -181,10 +296,10 @@
       {
         "id": "console-games-wiki",
         "title": "The Stone Vigil (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Stone_Vigil_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Stone_Vigil_%28Hard%29?oldid=1490637",
         "kind": "wiki",
-        "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1490637",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-skinny",
@@ -193,7 +308,7 @@
         "kind": "article",
         "author": "GabrielKross",
         "revision": "2014-07-10",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -202,6 +317,32 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "gamer-escape",
+        "title": "The Stone Vigil (Hard)",
+        "url": "https://ffxiv.gamerescape.com/wiki/The_Stone_Vigil_(Hard)",
+        "kind": "wiki",
+        "revision": "oldid 2242375",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Stone Vigil (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D25StoneVigilHard",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Stone Vigil (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/the_stone_vigil_hard.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

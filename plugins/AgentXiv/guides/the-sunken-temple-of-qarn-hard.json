@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -48,14 +49,19 @@
             "placement": "lead",
             "mechanicName": "Glowing Core",
             "command": "Destroy the limb with the bright red orb.",
-            "see": "One targetable limb briefly shows a bright red orb",
+            "see": "One targetable limb shows a bright red orb",
             "detail": "Ignore the body and wrong limbs. Breaking the glowing limb collapses the boss; clear the spawned adds, then repeat until its limbs are gone.",
             "cues": ["adds"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "pocket-guide", "ffxiv-info", "gameskinny"]
+              "sourceIds": ["cgwiki", "pocket-guide", "ffxiv-info", "bossmod"]
+            },
+            "glance": {
+              "see": "One of the boss’s limbs shows a red orb.",
+              "do": "Attack the limb with the red orb.",
+              "say": "Hitting the body or other limbs is wasted. When it breaks, kill the adds, then look for the next orb."
             }
           },
           {
@@ -65,13 +71,40 @@
             "mechanicName": "Shifting Sands",
             "command": "Step out of the sand whirlpool immediately.",
             "see": "A sand whirlpool opens under you",
-            "detail": "It pulls you under and eventually kills you. If you receive the orange arrow for Dust to Dust, place its lingering sand sphere at the arena edge.",
-            "cues": ["poison"],
+            "detail": "It slowly pulls you under and kills you if you stay.",
+            "cues": [],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "pocket-guide", "ffxiv-info", "gameskinny"]
+              "sourceIds": ["cgwiki", "pocket-guide", "ffxiv-info", "bossmod"]
+            },
+            "glance": {
+              "see": "A sand whirlpool opens under you.",
+              "do": "Run out of the whirlpool.",
+              "say": "It drags you down, and if you stay in it you die.",
+              "deadly": true
+            }
+          },
+          {
+            "id": "adjudicator-dust-to-dust",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dust to Dust",
+            "command": "Take the arrow to the edge.",
+            "see": "An arrow marker appears over your head",
+            "detail": "A sphere of sand appears where you stand and keeps hitting a circle around itself, so leave it at the edge and walk away.",
+            "cues": ["spread"],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxiv-info", "bossmod"]
+            },
+            "glance": {
+              "see": "An arrow marker appears over your head.",
+              "do": "Take it to the edge of the floor.",
+              "say": "It leaves a ball of sand that keeps blasting around it. Put it out of the way, then move off."
             }
           }
         ]
@@ -97,24 +130,30 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "100,000 Needles",
-            "command": "Burn the boss; kill Guardia first if she is shielded.",
+            "command": "Hit the boss. Kill a Guardia first.",
             "see": "Sabotender Emperatriz begins casting 100,000 Needles",
             "detail": "Enough damage interrupts this party wipe. During the Guardia wave, kill Sabotender Guardia to remove Cactguard before returning to the boss; other adds can wait.",
             "cues": ["adds", "raidwide"],
             "castActionIds": [3105],
             "castBar": {
               "abilityName": "100,000 Needles",
-              "sourceIds": ["cgwiki", "pocket-guide", "game-data"]
+              "sourceIds": ["bossmod"]
             },
             "roleNotes": {
               "tank": "Keep loose adds controlled while everyone swaps for the cast.",
-              "healer": "Keep the boss on focus; the cast demands an immediate damage swap."
+              "healer": "Set the boss as your focus target so you see the cast start."
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "pocket-guide", "ffxiv-info", "gameskinny", "game-data"]
+              "sourceIds": ["cgwiki", "pocket-guide", "ffxiv-info", "bossmod"]
+            },
+            "glance": {
+              "see": "Sabotender Emperatriz casts 100,000 Needles.",
+              "do": "Hit the boss until the cast stops.",
+              "say": "If the cast ends, everyone dies. A Guardia shields her, so kill it as soon as it appears.",
+              "deadly": true
             }
           }
         ]
@@ -145,10 +184,15 @@
             "detail": "A hit adds Curse of the Mummy. At four stacks you lose control and can spread the curse to others, so watch the arena edge and avoid mummified players too.",
             "cues": ["lane"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "pocket-guide", "ffxiv-info", "gameskinny", "game-data"]
+              "sourceIds": ["cgwiki", "pocket-guide", "ffxiv-info", "bossmod"]
+            },
+            "glance": {
+              "see": "Rows of mummies walk out from the walls.",
+              "do": "Stand in a gap between the mummies.",
+              "say": "Each touch is a curse stack, and at four you turn into a mummy. Keep clear of players who already are one."
             }
           },
           {
@@ -156,19 +200,52 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Curse tether",
-            "command": "Stun the boss when it tethers a player.",
+            "command": "Stun the boss when it tethers someone.",
             "see": "A tether connects the boss to a party member",
-            "detail": "The tether repeatedly adds Curse of the Mummy to its target. Also sidestep Light of Anathema rather than taking another stack.",
-            "cues": ["cleave"],
+            "detail": "The tether keeps adding Curse of the Mummy to its target until they turn into a mummy. A stun stops it.",
+            "cues": [],
             "roleNotes": {
-              "tank": "Save a stun for the tether if no one else can stop it.",
-              "melee": "Use your stun when the tether appears if the tank's is unavailable."
+              "tank": "Save a stun for the tether.",
+              "melee": "Use your stun when the tether appears if the tank's is not ready."
             },
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "pocket-guide", "ffxiv-info", "gameskinny"]
+              "sourceIds": ["cgwiki", "pocket-guide", "ffxiv-info", "gameskinny", "bossmod"]
+            },
+            "glance": {
+              "see": "A tether links the boss to a player.",
+              "do": "Stun the boss.",
+              "say": "The tether adds curse stacks until the player turns into a mummy. A stun breaks it off.",
+              "roles": {
+                "tank": {
+                  "do": "Stun the boss.",
+                  "say": "Keep a stun ready for the tether, which curses a player until they turn into a mummy."
+                }
+              }
+            }
+          },
+          {
+            "id": "vicegerent-light-of-anathema",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Light of Anathema",
+            "command": "Get out of the straight line.",
+            "see": "The boss turns to a player and casts Light of Anathema",
+            "detail": "A straight line in front of him gives Curse of the Mummy to whoever it hits.",
+            "cues": ["lane"],
+            "castActionIds": [3110],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxiv-info", "gameskinny", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "The boss aims Light of Anathema at a player.",
+              "do": "Get out of the straight line.",
+              "say": "Being hit gives you a curse stack, and four turn you into a mummy."
             }
           }
         ]
@@ -195,18 +272,17 @@
       {
         "id": "cgwiki",
         "title": "The Sunken Temple of Qarn (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Sunken_Temple_of_Qarn_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Sunken_Temple_of_Qarn_%28Hard%29?oldid=1439444",
         "kind": "wiki",
-        "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1439444",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "pocket-guide",
         "title": "The Sunken Temple of Qarn (Hard)",
         "url": "https://ffxiv.guide/arr/the-sunken-temple-of-qarn-hard",
         "kind": "article",
-        "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-info",
@@ -214,8 +290,7 @@
         "url": "https://www.ffxivinfo.com/dungeons/the-sunken-temple-of-qarn-hard-2",
         "kind": "article",
         "author": "Xenor",
-        "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "gameskinny",
@@ -223,8 +298,26 @@
         "url": "https://www.gameskinny.com/tips/ffxiv-sunken-temple-of-qarn-hard-dungeon-guide/",
         "kind": "article",
         "author": "GabrielKross",
-        "revision": "2014-10-30; retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "2014-10-30",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Sunken Temple of Qarn (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D28QarnHard",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Sunken Temple of Qarn (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/the_sunken_temple_of_quarn_hard.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

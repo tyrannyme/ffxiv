@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -48,20 +49,47 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Prototype Laser Alpha",
-            "command": "Take a clear corner and let both circle sets pass.",
-            "see": "Circle AoEs appear near the center, then spread outward",
-            "detail": "The inner set resolves before the outer set. A corner remains clear of the expanding pattern; hold there instead of threading between circles.",
+            "command": "Get out of the first circles, then the next.",
+            "see": "Circles appear near the middle, then further out",
+            "detail": "The inner set goes off first and the outer set two seconds later. Move out of each in turn.",
             "cues": ["sequence"],
             "castActionIds": [28468],
             "castBar": {
               "abilityName": "Prototype Laser Alpha",
-              "sourceIds": ["cgwiki", "thonky", "bossmod", "game-data-actions"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "action-sheet"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "bossmod", "game-data-actions"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn", "action-sheet"]
+            },
+            "glance": {
+              "see": "Prototype Laser Alpha: circles from the middle out.",
+              "do": "Dodge the inner set, then the outer.",
+              "say": "Circles near the middle go off first, and a second set further out goes off two seconds later."
+            }
+          },
+          {
+            "id": "colossus-prototype-laser-beta",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Prototype Laser Beta",
+            "command": "Spread out.",
+            "see": "A circle on every player",
+            "detail": "Every player gets a circle. Keep yours off the others.",
+            "cues": ["spread"],
+            "castActionIds": [28471, 28472],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn", "action-sheet"]
+            },
+            "glance": {
+              "see": "Prototype Laser Beta puts a circle on everyone.",
+              "do": "Spread out.",
+              "say": "Keep your circle off the others."
             }
           }
         ]
@@ -95,19 +123,18 @@
             "castActionIds": [28479, 28480],
             "castBar": {
               "abilityName": "Activate",
-              "sourceIds": ["cgwiki", "thonky", "bossmod", "game-data-actions"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "action-sheet"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": [
-                "cgwiki",
-                "thonky",
-                "final-fantasy-insider",
-                "bossmod",
-                "game-data-actions"
-              ]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn", "action-sheet"]
+            },
+            "glance": {
+              "see": "A Death Claw appears and ties itself to a player.",
+              "do": "Kill the claw. Tied: keep away from it.",
+              "say": "Its hit knocks you a very long way, usually into the electric ring around the floor."
             }
           },
           {
@@ -122,19 +149,18 @@
             "castActionIds": [28476],
             "castBar": {
               "abilityName": "Augmented Suffering",
-              "sourceIds": ["cgwiki", "thonky", "bossmod", "game-data-actions"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "action-sheet"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": [
-                "cgwiki",
-                "thonky",
-                "final-fantasy-insider",
-                "bossmod",
-                "game-data-actions"
-              ]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn", "action-sheet"]
+            },
+            "glance": {
+              "see": "Nero jumps to the middle. Augmented Suffering.",
+              "do": "Stand close to him.",
+              "say": "The knockback from the middle can put you in the electric ring. Arm’s Length or Surecast stops it."
             }
           },
           {
@@ -150,13 +176,32 @@
             "castBar": {
               "abilityName": "Augmented Shatter",
               "followupAbilityNames": ["Wheel of Suffering"],
-              "sourceIds": ["cgwiki", "thonky", "bossmod", "game-data-actions"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "action-sheet"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "bossmod", "game-data-actions"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn", "action-sheet"]
+            },
+            "glance": {
+              "cases": [
+                {
+                  "casts": [28477],
+                  "see": "Augmented Shatter marks a player.",
+                  "do": "Stack on the marked player.",
+                  "say": "The hit is shared. Get ready to leave Nero afterwards."
+                },
+                {
+                  "casts": [28481],
+                  "see": "Wheel of Suffering around Nero.",
+                  "do": "Get away from Nero.",
+                  "say": "It knocks back anyone it hits."
+                }
+              ],
+              "see": "A stack marker, then Nero’s own circle.",
+              "do": "Stack, then get away from Nero.",
+              "say": "Share Augmented Shatter. Wheel of Suffering follows around Nero and knocks back those it hits."
             }
           }
         ]
@@ -187,12 +232,18 @@
             "see": "Four targetable phantoms appear and Blade Energy starts charging",
             "detail": "Gaius stores energy while any phantom survives. If the gauge reaches full, Veni Vidi Vici wipes the party; keep dodging the repeated lane and circle patterns while changing targets.",
             "cues": ["adds", "raidwide"],
-            "castActionIds": [28497, 28499, 28500],
+            "castActionIds": [28497, 28500],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "bossmod", "game-data-actions"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn", "action-sheet"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four Phantom Gaiuses appear.",
+              "do": "Kill all four phantoms fast.",
+              "say": "Gaius charges while any of them lives. If he fills up, Veni Vidi Vici kills the whole party. Keep dodging meanwhile."
             }
           },
           {
@@ -208,13 +259,18 @@
             "castBar": {
               "abilityName": "Phantasmata",
               "followupAbilityNames": ["Terminus Est"],
-              "sourceIds": ["cgwiki", "thonky", "bossmod", "game-data-actions"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "action-sheet"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "bossmod", "game-data-actions"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn", "action-sheet"]
+            },
+            "glance": {
+              "see": "Copies of Gaius make flaming Xs.",
+              "do": "Stand between the lines.",
+              "say": "Each X fires a straight line across the floor. Look which way the Xs face and pick a gap."
             }
           },
           {
@@ -222,20 +278,69 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Ductus",
-            "command": "Start ahead of the inner row, then move outside.",
-            "see": "Three rows of circles begin moving along the platform",
-            "detail": "The inner row moves opposite the two outer rows. Begin at the end the inner row is moving toward; once its circles pass, step into a cleared outer row.",
+            "command": "Stay out of the moving circles.",
+            "see": "Rows of circles move along the platform",
+            "detail": "The circles travel in lines from one end to the other. Move off their path, or onto floor they have already passed.",
             "cues": ["sequence", "lane"],
             "castActionIds": [29051, 29052],
             "castBar": {
               "abilityName": "Ductus",
-              "sourceIds": ["cgwiki", "thonky", "bossmod", "game-data-actions"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "action-sheet"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "bossmod", "game-data-actions"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn", "action-sheet"]
+            },
+            "glance": {
+              "see": "Ductus: rows of circles move along the floor.",
+              "do": "Get out of the circles’ path.",
+              "say": "They travel along the platform. Floor they have already hit is safe to move onto."
+            }
+          },
+          {
+            "id": "gaius-festina-lente",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Festina Lente",
+            "command": "Stack on the marked player.",
+            "see": "A stack marker on a player",
+            "detail": "The hit is shared, so stand together with the marked player.",
+            "cues": ["stack"],
+            "castActionIds": [28493],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn", "action-sheet"]
+            },
+            "glance": {
+              "see": "Festina Lente marks a player.",
+              "do": "Stack on the marked player.",
+              "say": "The hit is shared between everyone in the circle."
+            }
+          },
+          {
+            "id": "gaius-hand-of-the-empire",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hand of the Empire",
+            "command": "Spread out.",
+            "see": "A circle on every player",
+            "detail": "Every player gets a circle. Keep yours off the others.",
+            "cues": ["spread"],
+            "castActionIds": [28491, 28492],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "bossmodreborn", "action-sheet"]
+            },
+            "glance": {
+              "see": "Hand of the Empire puts a circle on everyone.",
+              "do": "Spread out.",
+              "say": "Keep your circle off the others."
             }
           }
         ]
@@ -265,8 +370,8 @@
         "title": "The Praetorium",
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Praetorium",
         "kind": "wiki",
-        "revision": "oldid 1439396",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599307",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -274,8 +379,8 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-praetorium",
         "kind": "article",
         "author": "Thonky",
-        "revision": "current four-player guide retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "four-player guide",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "final-fantasy-insider",
@@ -288,12 +393,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Praetorium modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D14Praetorium",
+        "title": "BossMod: The Praetorium",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D15Praetorium",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data-duty",
@@ -321,6 +426,23 @@
         "author": "XIVAPI",
         "revision": "game version c3f948214b90e498",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmodreborn",
+        "title": "BossModReborn: The Praetorium",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/RealmReborn/Dungeon/D14Praetorium",
+        "kind": "code",
+        "author": "BossModReborn contributors",
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "action-sheet",
+        "title": "FFXIV game data: Action sheet",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "revision": "game 2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

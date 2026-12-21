@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -37,20 +38,25 @@
             "type": "mechanic",
             "placement": "lead",
             "mechanicName": "Banish III",
-            "command": "Stun or interrupt Banish III.",
-            "see": "A Corrupted Sprite begins the long party-wide cast",
-            "detail": "Focus the Sprite if crowd control is unavailable. Letting the cast finish can overwhelm a synced party, especially during a large pull.",
+            "command": "Get out of the Banish III circle.",
+            "see": "A Corrupted Sprite begins the long Banish III cast",
+            "detail": "The cast is long, and it lands in a wide circle.",
             "cues": ["raidwide", "adds"],
             "castActionIds": [1664],
             "castBar": {
               "abilityName": "Banish III",
-              "sourceIds": ["pocket-guide", "xivapi-actions", "sqex-forum", "current-roulette"]
+              "sourceIds": ["pocket-guide"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["pocket-guide", "xivapi-actions", "sqex-forum", "current-roulette"]
+              "sourceIds": ["pocket-guide"]
+            },
+            "glance": {
+              "see": "A Corrupted Sprite casts Banish III.",
+              "do": "Get out of the wide circle.",
+              "say": "The cast is long, so you have time to leave. The circle is wide, so start moving early."
             }
           }
         ]
@@ -81,10 +87,21 @@
             "detail": "Three stacks explode around you and give nearby players Vulnerability Up. Kill Zombie War Hounds quickly because their attacks add more stacks.",
             "cues": ["spread", "adds"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "pocket-guide"]
+              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "Your Corrupted Crystal reaches three stacks.",
+              "do": "At three stacks, run from everyone.",
+              "say": "The crystal bursts and hurts everyone near you, leaving them weaker. Kill the War Hounds fast, their attacks add stacks.",
+              "roles": {
+                "healer": {
+                  "do": "Watch for three stacks.",
+                  "say": "A burst on a player hits everyone close to them, so stay apart."
+                }
+              }
             }
           },
           {
@@ -99,13 +116,40 @@
             "castActionIds": [1501],
             "castBar": {
               "abilityName": "Crystalline Shot",
-              "sourceIds": ["pocket-guide", "xivapi-actions"]
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "pocket-guide", "xivapi-actions"]
+              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "Crystal puddles land and grow.",
+              "do": "Stay clear of the growing puddles.",
+              "say": "One in the middle means go to the edge. With two, split between the safe spots. Touching one gives you a crystal stack."
+            }
+          },
+          {
+            "id": "symond-giga-slash",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Giga Slash",
+            "command": "Don’t get knocked into a puddle.",
+            "see": "Symond casts Giga Slash",
+            "detail": "A large circle around him that throws back whoever it hits. Stand so the throw doesn't carry you into a crystal puddle.",
+            "cues": ["knockback"],
+            "castActionIds": [1502],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gamerescape", "bossmod"]
+            },
+            "glance": {
+              "see": "Symond casts Giga Slash.",
+              "do": "Don’t get thrown into a puddle.",
+              "say": "It throws you away from him. Pick a spot with no crystal puddle behind you, or get out of its reach."
             }
           }
         ]
@@ -138,20 +182,19 @@
             "castActionIds": [1545],
             "castBar": {
               "abilityName": "Hatch",
-              "sourceIds": ["pocket-guide", "xivapi-actions"]
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": [
-                "cgwiki",
-                "gamerescape",
-                "ffxivinfo",
-                "pocket-guide",
-                "xivapi-actions",
-                "current-roulette"
-              ]
+              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "Some eggs glow as they are about to hatch.",
+              "do": "Break one glowing egg at most.",
+              "say": "Breaking more makes Zu slam players, hard enough to kill. Pick a spotted one, and keep wide attacks off the other eggs.",
+              "deadly": true
             }
           }
         ]
@@ -184,13 +227,24 @@
             "castActionIds": [1674],
             "castBar": {
               "abilityName": "Bombination",
-              "sourceIds": ["pocket-guide", "xivapi-actions"]
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "pocket-guide", "xivapi-actions"]
+              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "Tyrant casts a circle around itself.",
+              "do": "Get out of the circle.",
+              "say": "Tyrant goes down fast, so keep hitting it and catch the sailors with the same attacks.",
+              "roles": {
+                "tank": {
+                  "do": "Gather the sailors by Tyrant.",
+                  "say": "Face Tyrant away from the party and leave the circle when it casts Bombination."
+                }
+              }
             }
           }
         ]
@@ -219,7 +273,7 @@
             "command": "Heal the afflicted player to full before it ends.",
             "see": "One player gains the Siren Song debuff",
             "detail": "If the effect expires before the target is fully healed, they become Confused and attack the party. Treat this as the healer's first priority, even when adds are active.",
-            "cues": ["raidwide"],
+            "cues": [],
             "roleNotes": {
               "healer": "Top the target completely; partial healing does not satisfy the mechanic."
             },
@@ -227,7 +281,20 @@
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "pocket-guide"]
+              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "bossmod"]
+            },
+            "castActionIds": [1483],
+            "glance": {
+              "see": "A player gets Siren Song.",
+              "do": "Heal that player to full.",
+              "say": "If it runs out before they are full, they turn on the party.",
+              "job": "healer",
+              "roles": {
+                "healer": {
+                  "do": "Heal the Siren Song player to full.",
+                  "say": "This comes first. Part of the way is not enough, and they attack the party when it runs out."
+                }
+              }
             }
           },
           {
@@ -240,10 +307,15 @@
             "detail": "A Sergeant that reaches its target applies Death Throes, preventing movement and actions until the add dies. Privates can be tanked normally; Sergeants take priority.",
             "cues": ["adds"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "pocket-guide"]
+              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "A zombie crawls toward one player.",
+              "do": "Kill the crawling Sergeant.",
+              "say": "If it reaches its target, that player can’t move or act until it dies."
             }
           },
           {
@@ -263,19 +335,32 @@
             "castActionIds": [1485],
             "castBar": {
               "abilityName": "Lunatic Voice",
-              "sourceIds": ["cgwiki", "eorzea-tavern", "xivapi-actions"]
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": [
-                "cgwiki",
-                "eorzea-tavern",
-                "ffxivinfo",
-                "pocket-guide",
-                "xivapi-actions"
-              ]
+              "sourceIds": ["cgwiki", "ffxivinfo", "eorzea-tavern", "bossmod"]
+            },
+            "glance": {
+              "see": "Siren casts Lunatic Voice.",
+              "do": "Interrupt it.",
+              "say": "If it gets through, healing works worse on everyone and Siren Song gets harder to beat. Esuna takes it off.",
+              "roles": {
+                "tank": {
+                  "do": "Interrupt Lunatic Voice.",
+                  "say": "Interject stops it."
+                },
+                "healer": {
+                  "do": "Esuna it if it gets through.",
+                  "say": "It lowers the healing your party gets, which makes Siren Song harder."
+                },
+                "ranged": {
+                  "do": "Interrupt Lunatic Voice.",
+                  "say": "Head Graze stops it."
+                }
+              }
             }
           },
           {
@@ -285,19 +370,38 @@
             "mechanicName": "Deathly Cadenza / Feral Lunge",
             "command": "Center: stay inside. Edge: leave the center lane.",
             "see": "Siren vanishes, then reappears at the center or arena edge",
-            "detail": "A center reappearance casts a large donut whose safe area is the metal grate around Siren. An edge reappearance charges straight through the middle instead.",
+            "detail": "In the middle she casts a huge ring around herself that leaves only the metal grate safe and gives Siren Song to anyone hit. From an edge she charges straight through the middle.",
             "cues": ["donut", "lane"],
             "castActionIds": [1487, 1484],
             "castBar": {
               "abilityName": "Deathly Cadenza",
               "alternateAbilityNames": ["Feral Lunge"],
-              "sourceIds": ["pocket-guide", "xivapi-actions"]
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "pocket-guide", "xivapi-actions"]
+              "sourceIds": ["cgwiki", "gamerescape", "ffxivinfo", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "Siren vanishes.",
+              "do": "Wait near the middle and watch.",
+              "say": "If she shows up in the middle, stay right by her. If she shows up at an edge, get out of the middle lane.",
+              "cases": [
+                {
+                  "casts": [1487],
+                  "see": "Siren casts Deathly Cadenza in the middle.",
+                  "do": "Get close to Siren.",
+                  "say": "Only the metal grate around her is safe. Being hit gives you Siren Song."
+                },
+                {
+                  "casts": [1484],
+                  "see": "Siren casts Feral Lunge from an edge.",
+                  "do": "Get out of the middle lane.",
+                  "say": "She charges straight across the middle of the floor."
+                }
+              ]
             }
           }
         ]
@@ -342,24 +446,23 @@
         "title": "Pharos Sirius (Normal) action and status reference",
         "url": "https://ffxivguide.akurosia.org/arr/pharos-sirius.html",
         "kind": "game-data",
-        "revision": "updated 2026-06-02",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Pharos Sirius",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Pharos_Sirius",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Pharos_Sirius?oldid=1599315",
         "kind": "wiki",
-        "revision": "retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599315",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "gamerescape",
         "title": "Pharos Sirius",
         "url": "https://ffxiv.gamerescape.com/wiki/Pharos_Sirius",
         "kind": "wiki",
-        "revision": "retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 2461269",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
@@ -367,32 +470,32 @@
         "url": "https://www.ffxivinfo.com/dungeons/pharos-sirius",
         "kind": "article",
         "author": "Xenor",
-        "revision": "retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "eorzea-tavern",
         "title": "Pharos Sirius Dungeon Guide",
-        "url": "https://eorzeantavern.com/dungeons/a-realm-reborn/pharos-sirius/",
+        "url": "https://eorzeantavern.com/pharos-sirius/",
         "kind": "article",
-        "revision": "2026 encounter archive",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
-        "id": "sqex-forum",
-        "title": "Appreciation Topic: Pharos Sirius",
-        "url": "https://forum.square-enix.com/ffxiv/threads/471123",
-        "kind": "community",
-        "revision": "2022-09 practitioner discussion",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "id": "bossmod",
+        "title": "BossMod: Pharos Sirius",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D17PharosSirius",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
-        "id": "current-roulette",
-        "title": "Current Duty Finder report: Banish III and Zu eggs",
-        "url": "https://www.reddit.com/r/TalesFromDF/comments/1q2zfzb/tank_tells_me_to_shut_the_fuck_up_after_i_explain/",
-        "kind": "community",
-        "revision": "2026 Duty Finder account",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "id": "cactbot",
+        "title": "cactbot: Pharos Sirius",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/dungeon/pharos_sirius.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

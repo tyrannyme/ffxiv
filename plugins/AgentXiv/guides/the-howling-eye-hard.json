@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -82,6 +83,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Stacks of stones stand in the middle.",
+              "do": "Keep the stone pillars standing.",
+              "say": "Aerial Blast hits harder for each lost stone. With fewer than six left, it wipes the party."
             }
           },
           {
@@ -104,6 +111,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Garuda vanishes and casts a Mistral attack.",
+              "do": "Hide behind a stone pillar.",
+              "say": "It hits everyone she can see, and it can kill. Put a pillar between you and her."
             }
           },
           {
@@ -120,6 +133,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "A Satin Plume appears with the others.",
+              "do": "Kill the Satin Plume first.",
+              "say": "It can put the whole party to sleep. Take it before the Razor Plumes."
             }
           },
           {
@@ -129,7 +147,7 @@
             "mechanicName": "Chirada and Suparna",
             "command": "Kill the green-tether clone first.",
             "see": "Chirada and Suparna spawn with green and red tethers to Garuda",
-            "detail": "The green tether heals Garuda; the red tether raises her damage. Tanks separate and face the surviving clone away from the party while everyone burns the green tether.",
+            "detail": "The green tether heals Garuda; the red tether raises her damage. Tanks separate and face the surviving clone away from the party while everyone burns the green tether. A clone left alive too long starts casting Mistral Shriek.",
             "cues": ["adds", "sequence"],
             "roleNotes": {
               "tank": "Pick up and face the non-focus clone away from the group.",
@@ -140,6 +158,47 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "Two clones appear, tied to her by beams.",
+              "do": "Kill the clone with the green beam.",
+              "say": "Green heals Garuda, red makes her hit harder. A clone left too long starts Mistral Shriek.",
+              "roles": {
+                "tank": {
+                  "do": "Turn your clone away from the party.",
+                  "say": "Tank the clones apart from the group. The red one waits while the party kills the green one."
+                },
+                "healer": {
+                  "do": "Watch the tanks.",
+                  "say": "The red beam makes her hit harder, so this is the heaviest damage on the tank."
+                }
+              }
+            }
+          },
+          {
+            "id": "eye-of-the-storm-ring",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Eye of the Storm",
+            "command": "Stay in the middle, inside the ring of wind.",
+            "see": "After Aerial Blast a ring of wind covers the edge of the arena",
+            "detail": "Only the middle is clear. Great Whirlwind tornadoes also appear in this half of the fight and hit hard.",
+            "cues": ["donut"],
+            "castActionIds": [1387],
+            "castBar": {
+              "abilityName": "Eye of the Storm",
+              "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "A ring of wind covers the edge.",
+              "do": "Get to the middle.",
+              "say": "The wind at the edge hurts badly. Keep out of the tornadoes too."
             }
           }
         ]
@@ -149,9 +208,10 @@
       {
         "id": "cgwiki",
         "title": "The Howling Eye (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Howling_Eye_(Hard)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Howling_Eye_(Hard)?oldid=1586623",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "oldid 1586623"
       },
       {
         "id": "ffxivinfo",
@@ -159,16 +219,16 @@
         "url": "https://www.ffxivinfo.com/trials/garuda-hard",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Howling Eye (Hard)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Trial/T06GarudaH/T06GarudaH.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T12GarudaH/T12GarudaH.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",

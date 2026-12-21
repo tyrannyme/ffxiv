@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -79,14 +80,26 @@
             "cues": ["adds", "raidwide"],
             "roleNotes": {
               "melee": "Use the saved melee Limit Break on the Tear when it appears.",
-              "ranged": "Stay on the Tear; do not leave it to soak meteors.",
-              "caster": "Stay on the Tear; do not leave it to soak meteors."
+              "ranged": "Stay on the Tear and leave the far meteors to the tanks.",
+              "caster": "Stay on the Tear and leave the far meteors to the tanks."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gameskinny", "square-enix-forum"]
+              "sourceIds": ["cgwiki", "gameskinny", "gamerescape", "bossmod", "square-enix-forum"]
+            },
+            "glance": {
+              "deadly": true,
+              "roles": {
+                "melee": {
+                  "do": "Use the Limit Break on the Tear.",
+                  "say": "Use it as soon as the Tear appears. A huge meteor wipes the party if the Tear lives."
+                }
+              },
+              "see": "In the meteor room, an Aetherial Tear appears.",
+              "do": "Kill the Tear. Use the Limit Break.",
+              "say": "A huge meteor is falling in the middle. If the Tear still lives when it lands, everyone dies. Save the Limit Break for a melee to use here."
             }
           },
           {
@@ -96,7 +109,7 @@
             "mechanicName": "Meteor interception",
             "command": "Tanks: soak each small meteor alone; keep moving.",
             "see": "Small meteor landing circles keep appearing around the meteor room",
-            "detail": "An unsoaked meteor deals heavy party-wide damage, but non-tanks can die soaking one. One tank per circle is enough; use mitigation and move to the next open landing circle while the party kills the Tear.",
+            "detail": "An unsoaked meteor deals heavy party-wide damage, and non-tanks can die soaking one while Blight is still on them. One tank per circle is enough; use mitigation and move to the next open landing circle while the party kills the Tear.",
             "cues": ["proximity", "sequence"],
             "roleNotes": {
               "tank": "Use mitigation and Sprint after the first meteor; rotate to the next empty circle.",
@@ -106,7 +119,19 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gameskinny", "square-enix-forum"]
+              "sourceIds": ["cgwiki", "gameskinny", "gamerescape", "bossmod", "square-enix-forum"]
+            },
+            "glance": {
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Stand in each circle, one tank each.",
+                  "say": "A meteor nobody takes hits the whole party hard. Use a cooldown and go on to the next circle."
+                }
+              },
+              "see": "Small circles show where meteors land.",
+              "do": "Leave the circles to the tanks.",
+              "say": "Each needs one person in it, or the whole party is hit hard. With Blight still on you, soaking one can kill you."
             }
           },
           {
@@ -114,15 +139,20 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Portal pull",
-            "command": "Use damage and defensive buffs before the pull completes.",
+            "command": "Wait out Blight, buff, then go in.",
             "see": "The floor turns red and the party is pulled into the meteor room",
-            "detail": "Buff and debuff durations active before the pull are greatly extended inside. Use burst buffs before entering; tanks also enter with mitigation and Sprint, and healers can pre-apply regens to tanks.",
+            "detail": "Timers running as you are pulled in last ten times as long inside, and that includes Blight. Keep away from the vortex until Blight is gone. Then use damage and defensive buffs, tanks also mitigation and Sprint, and healers regens on the tanks.",
             "cues": ["sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gameskinny", "square-enix-forum"]
+              "sourceIds": ["cgwiki", "gameskinny", "gamerescape", "bossmod"]
+            },
+            "glance": {
+              "see": "The floor turns red and a vortex pulls you in.",
+              "do": "Keep away until Blight is off you.",
+              "say": "Buffs and debuffs you bring in last ten times as long, Blight too. When it’s gone, use your buffs and Sprint, then go in."
             }
           },
           {
@@ -138,7 +168,47 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gameskinny"]
+              "sourceIds": ["cgwiki", "gameskinny", "gamerescape", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Nabriales goes to the middle and orbs fly to him.",
+              "do": "Catch orbs, taking colors in turn.",
+              "say": "Each color leaves a weakness, and the same color again and again can kill you. Orbs that reach him make his Dark IV stronger."
+            }
+          },
+          {
+            "id": "double-triple-spark",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Double / Triple + Spark",
+            "command": "Heal and mitigate the next Spark.",
+            "see": "Double or Triple, followed by Spark",
+            "detail": "The next Spark hits two or three times. Triple can easily kill the main tank without heals or shields. Tanks can swap.",
+            "cues": ["tankbuster", "sequence"],
+            "castActionIds": [3443, 3444],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gameskinny", "gamerescape", "bossmod", "square-enix-forum"]
+            },
+            "glance": {
+              "deadly": true,
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Use a cooldown, or swap.",
+                  "say": "The next Spark hits you two or three times. It can kill you without one."
+                },
+                "healer": {
+                  "do": "Keep healing the tank through Spark.",
+                  "say": "Start your heal before the first hit and don’t stop. It hits two or three times."
+                }
+              },
+              "see": "Double or Triple is cast, then Spark.",
+              "do": "Get ready to heal the tank.",
+              "say": "The next Spark hits two or three times and can kill the tank."
             }
           }
         ]
@@ -166,8 +236,8 @@
         "title": "The Chrysalis",
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Chrysalis",
         "kind": "wiki",
-        "revision": "oldid 1439250",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599595",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "gameskinny",
@@ -176,7 +246,7 @@
         "kind": "article",
         "author": "GabrielKross",
         "revision": "2015-01-23",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "square-enix-forum",
@@ -185,7 +255,41 @@
         "kind": "community",
         "author": "FFXIV Official Forums community",
         "revision": "2015-06-23",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "gamerescape",
+        "title": "The Chrysalis",
+        "url": "https://ffxiv.gamerescape.com/wiki/The_Chrysalis",
+        "kind": "wiki",
+        "author": "Gamer Escape contributors",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Chrysalis",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T05Nabriales/T05Nabriales.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmodreborn",
+        "title": "BossModReborn: The Chrysalis",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/RealmReborn/Trial/T12Nabriales/T12Nabriales.cs",
+        "kind": "code",
+        "author": "BossModReborn contributors",
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "action-sheet",
+        "title": "FFXIV game data: Action sheet",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "revision": "game 2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

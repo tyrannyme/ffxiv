@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -47,10 +48,15 @@
               "healer": "Move with the group so the Stalker's instant stab cannot catch you behind."
             },
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "game8-jp", "nyacchi", "autoduty"]
+              "sourceIds": ["cgwiki", "game8-jp", "nyacchi"]
+            },
+            "glance": {
+              "see": "A giant Tonberry follows the party.",
+              "do": "Keep moving and don’t fight it.",
+              "say": "You can’t kill it, and it stabs hard if it gets close. Take the oil from small Tonberries, and leave Treasure Hunters alive to hold it up."
             }
           }
         ]
@@ -91,6 +97,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["xivapi-actions", "bossmod", "cgwiki", "game8-jp", "nyacchi"]
+            },
+            "glance": {
+              "see": "Keeper of Halidom turns and casts Inhale.",
+              "do": "Get out of the cone in front.",
+              "say": "Inhale pulls you to it, and a poison cloud follows around it. If you get pulled in, run out right away."
             }
           }
         ]
@@ -126,6 +137,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["bossmod", "cgwiki", "game8-jp", "nyacchi", "ravens"]
+            },
+            "glance": {
+              "see": "A marker is on a player and the boss chases them.",
+              "do": "If it chases you, run away.",
+              "say": "It hits hard when it catches you. Keep your distance until it goes back to the tank."
             }
           },
           {
@@ -133,9 +149,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Bavarois adds",
-            "command": "Group and kill every spawned Bavarois.",
+            "command": "Kill the adds, White and Purple first.",
             "see": "Several colored slimes join the fight",
-            "detail": "The adds cast elemental spells; White can inflict Heavy and Purple can inflict Paralysis. Use area damage instead of relying on an uncertain color priority, and cleanse disruptive debuffs when needed.",
+            "detail": "The adds cast elemental spells. White can inflict Heavy and Purple can inflict Paralysis, which makes them the most dangerous. Cleanse those debuffs when you can.",
             "cues": ["adds"],
             "roleNotes": {
               "healer": "Esuna Paralysis or Heavy when it prevents the party from handling the fixate."
@@ -145,6 +161,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["bossmod", "xivapi-actions", "cgwiki"]
+            },
+            "glance": {
+              "see": "Small coloured slimes join the fight.",
+              "do": "Kill the White and Purple ones first.",
+              "say": "White slows you down and Purple can paralyse you. Cleanse those off players when you can.",
+              "roles": {
+                "healer": {
+                  "do": "Esuna Paralysis and Heavy.",
+                  "say": "Those come from the Purple and White adds, and they get in the way of running from the boss."
+                }
+              }
             }
           }
         ]
@@ -188,6 +215,21 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["xivapi-actions", "bossmod", "cgwiki", "game8-jp", "nyacchi", "ravens"]
+            },
+            "glance": {
+              "see": "Small Tonberries walk in toward the boss.",
+              "do": "Leave the small Tonberries alive.",
+              "say": "Each one that dies makes the next Everyone’s Grudge hit the tank harder. Hit the king instead.",
+              "roles": {
+                "tank": {
+                  "do": "Stay in melee range and brace.",
+                  "say": "Keep him near the middle. Use a cooldown for Everyone’s Grudge, more so if Tonberries have died."
+                },
+                "healer": {
+                  "do": "Watch the tank during the Grudge.",
+                  "say": "It hits harder for every Tonberry that died."
+                }
+              }
             }
           },
           {
@@ -204,6 +246,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["bossmod", "xivapi-actions", "cgwiki", "ravens"]
+            },
+            "glance": {
+              "see": "Big Tonberries appear at the edge and close in.",
+              "do": "Move inward and hit only the king.",
+              "say": "Don’t attack or go near them, they hit very hard. Finish the king before the safe space is gone."
             }
           }
         ]
@@ -245,12 +292,12 @@
       },
       {
         "id": "bossmod",
-        "title": "BossMod: The Wanderer's Palace modules",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Dungeon/D15WanderersPalace",
+        "title": "BossMod: The Wanderer's Palace",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D13WanderersPalace",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "autoduty",
@@ -264,10 +311,10 @@
       {
         "id": "cgwiki",
         "title": "The Wanderer's Palace",
-        "url": "https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=The_Wanderer%27s_Palace&oldid=1490693",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Wanderer%27s_Palace?oldid=1490693",
         "kind": "wiki",
         "revision": "oldid 1490693",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game8-jp",
@@ -276,7 +323,7 @@
         "kind": "article",
         "author": "Game8 FF14 Strategy Team",
         "revision": "2025-11-20",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "nyacchi",
@@ -285,7 +332,7 @@
         "kind": "article",
         "author": "Nyacchi",
         "revision": "2024-06-07",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ravens",
@@ -293,8 +340,7 @@
         "url": "https://ravensreminders.com/tldrguide/wanderers-palace-the/",
         "kind": "article",
         "author": "Raven's Reminders",
-        "revision": "retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

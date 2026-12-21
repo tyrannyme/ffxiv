@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T11:20:02.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -54,7 +55,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["thonky", "final-fantasy-insider", "bossmod"]
+              "sourceIds": ["thonky", "cgwiki", "pocket-guide", "bossmod"]
+            },
+            "glance": {
+              "see": "Razor Plumes appear near the rocks.",
+              "do": "Kill the Razor Plumes.",
+              "say": "They wreck the rocks, and you need those to hide behind. Keep Garuda away from the rocks too."
             }
           },
           {
@@ -62,8 +68,8 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Mistral Song",
-            "command": "Hide behind a remaining rock.",
-            "see": "Garuda vanishes, then reappears at one side of the arena",
+            "command": "Hide behind a rock. Without rocks, get behind her.",
+            "see": "Garuda vanishes, then reappears at one side of the arena, or later in the middle",
             "detail": "Use the stones as line-of-sight cover for the first Song. Once Aerial Blast has destroyed them, move to Garuda's side or behind her instead.",
             "cues": ["cleave"],
             "castActionIds": [660, 667],
@@ -71,7 +77,52 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["thonky", "bossmod"]
+              "sourceIds": ["thonky", "cgwiki", "pocket-guide", "bossmod"]
+            },
+            "glance": {
+              "see": "Garuda vanishes and comes back somewhere else.",
+              "do": "Hide behind a rock, or get behind her.",
+              "say": "While rocks stand, put one between you and her. Once they are gone, get behind her.",
+              "cases": [
+                {
+                  "casts": [667],
+                  "see": "Garuda casts Mistral Song while the rocks stand.",
+                  "do": "Hide behind a rock.",
+                  "say": "It hits hard on anyone she can see. Put a rock between you and her."
+                },
+                {
+                  "casts": [660],
+                  "see": "She casts Mistral Song with the rocks gone.",
+                  "do": "Get behind her.",
+                  "say": "The wind blows out in front of her. Behind her or right at her side you are safe."
+                }
+              ]
+            }
+          },
+          {
+            "id": "mistral-shriek-run-away",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mistral Shriek",
+            "command": "Get as far from her as you can.",
+            "see": "After Aerial Blast, Garuda appears at one side of the arena",
+            "detail": "A large circle around her. Run to the far side, and do not step into the purple wind at the edge.",
+            "cues": ["proximity"],
+            "castActionIds": [661],
+            "castBar": {
+              "abilityName": "Mistral Shriek",
+              "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "pocket-guide", "bossmod"]
+            },
+            "glance": {
+              "see": "Garuda appears at one side of the arena.",
+              "do": "Get as far from her as you can.",
+              "say": "It hurts everyone around her. Run to the other side, and stop before the purple wind."
             }
           },
           {
@@ -95,7 +146,18 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["thonky", "final-fantasy-insider", "bossmod"]
+              "sourceIds": ["thonky", "cgwiki", "pocket-guide", "bossmod"]
+            },
+            "glance": {
+              "see": "Garuda casts Slipstream.",
+              "do": "Get out from in front of her.",
+              "say": "It stuns whoever it hits. Step to the side, or interrupt the cast.",
+              "roles": {
+                "tank": {
+                  "do": "Interrupt it, or turn her away.",
+                  "say": "Keep her facing away from the party. An interrupt stops the cast."
+                }
+              }
             }
           },
           {
@@ -112,7 +174,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["thonky", "final-fantasy-insider", "bossmod"]
+              "sourceIds": ["thonky", "cgwiki", "pocket-guide", "bossmod"]
+            },
+            "glance": {
+              "see": "Purple wind swirls around the arena.",
+              "do": "Stay in the middle.",
+              "say": "The wind at the edge hurts badly, and it stays for the rest of the fight."
             }
           }
         ]
@@ -125,24 +192,16 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-howling-eye",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T11:20:02.000Z"
-      },
-      {
-        "id": "final-fantasy-insider",
-        "title": "Garuda FFXIV Guide",
-        "url": "https://finalfaninsider.com/game-guides/garuda-ffxiv-guide/",
-        "kind": "article",
-        "author": "Candela Maldonado",
-        "retrievedAt": "2026-08-09T11:20:02.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Howling Eye",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Trial/T03GarudaN/T03GarudaN.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T03GarudaN/T03GarudaN.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T11:20:02.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -151,6 +210,22 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T11:20:02.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "The Howling Eye",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Howling_Eye?oldid=1599577",
+        "kind": "wiki",
+        "revision": "oldid 1599577",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "pocket-guide",
+        "title": "The Howling Eye (Normal)",
+        "url": "https://ffxiv.guide/arr/garuda",
+        "kind": "article",
+        "author": "FFXIV Pocket Guide",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

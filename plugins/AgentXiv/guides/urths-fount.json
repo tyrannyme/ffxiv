@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -55,7 +56,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gameskinny"]
+              "sourceIds": ["cgwiki", "gameskinny", "bossmod"]
+            },
+            "glance": {
+              "see": "Three players get large red circles.",
+              "do": "Drop circles at the edge. Kill spears.",
+              "say": "Keep the circles apart. Each one leaves a spear, and while the spears stand the whole party bleeds."
             }
           },
           {
@@ -73,13 +79,30 @@
             },
             "castBar": {
               "abilityName": "Sanngetall",
-              "sourceIds": ["cgwiki"]
+              "sourceIds": ["cgwiki", "bossmod"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gameskinny"]
+              "sourceIds": ["cgwiki", "gameskinny", "bossmod"]
+            },
+            "castActionIds": [3141],
+            "glance": {
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Use a cooldown, or swap after it.",
+                  "say": "To swap, the other tank uses Provoke after the hit and you give them Shirk."
+                },
+                "healer": {
+                  "do": "Heal the tank up.",
+                  "say": "Sanngetall is a very heavy hit on the tank."
+                }
+              },
+              "see": "Sanngetall is cast.",
+              "do": "Get ready for a big hit on the tank.",
+              "say": "It hurts the tank a lot."
             }
           },
           {
@@ -93,13 +116,42 @@
             "cues": ["raidwide"],
             "castBar": {
               "abilityName": "Shin-Zantetsuken",
-              "sourceIds": ["cgwiki"]
+              "sourceIds": ["cgwiki", "bossmod"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gameskinny"]
+              "sourceIds": ["cgwiki", "gameskinny", "bossmod"]
+            },
+            "castActionIds": [3155],
+            "glance": {
+              "deadly": true,
+              "see": "Shin-Zantetsuken starts a very long cast.",
+              "do": "Kill Odin before the cast ends.",
+              "say": "You have about 30 seconds. If it finishes, everyone dies."
+            }
+          },
+          {
+            "id": "hall-of-stone-petrify",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hall of Stone",
+            "command": "Step out of the circles.",
+            "see": "Hall of Stone and circles under players",
+            "detail": "Anyone caught is petrified for 8 seconds and it can't be cleansed. A second set of circles can follow right away, so keep moving one way.",
+            "cues": ["sequence"],
+            "castActionIds": [3147],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gameskinny", "bossmod"]
+            },
+            "glance": {
+              "see": "Hall of Stone puts circles under players.",
+              "do": "Run out of the circle and keep going.",
+              "say": "Caught, you turn to stone for 8 seconds and nobody can cleanse it. A second set can follow at once."
             }
           }
         ]
@@ -112,7 +164,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/Urth%27s_Fount",
         "kind": "wiki",
         "revision": "oldid 1439670",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "gameskinny",
@@ -120,7 +172,8 @@
         "url": "https://www.gameskinny.com/tips/ffxiv-urths-fount-odin-primal-battle-guide/",
         "kind": "article",
         "author": "GabrielKross",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "published 2015-01-28"
       },
       {
         "id": "game-data",
@@ -129,6 +182,32 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Urth's Fount",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T18UrthsFount/T18UrthsFount.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmodreborn",
+        "title": "BossModReborn: Urth's Fount",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/RealmReborn/Trial/T18UrthsFount/T18UrthsFount.cs",
+        "kind": "code",
+        "author": "BossModReborn contributors",
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "action-sheet",
+        "title": "FFXIV game data: Action sheet",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "revision": "game 2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

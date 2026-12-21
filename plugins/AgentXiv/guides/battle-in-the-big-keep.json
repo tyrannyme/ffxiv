@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -36,8 +37,8 @@
           "enterWhen": [
             {
               "type": "target",
-              "names": ["Gilgamesh"],
-              "nameIds": [2665, 7573, 7577]
+              "names": ["Gilgamesh", "Enkidu"],
+              "nameIds": [2665, 7573, 7577, 3304]
             }
           ]
         },
@@ -58,7 +59,18 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "mrhappy", "game-data"]
+              "sourceIds": ["cgwiki", "ravens", "thegamer", "bossmod", "game-data"]
+            },
+            "glance": {
+              "roles": {
+                "tank": {
+                  "do": "Take one boss each, far apart.",
+                  "say": "Keep them on opposite sides of the room. The party works on Enkidu."
+                }
+              },
+              "see": "Gilgamesh and Enkidu fight together.",
+              "do": "Kill Enkidu first, away from Gilgamesh.",
+              "say": "Enkidu heals Gilgamesh. When Enkidu dies the fight moves inside, and damage done to Gilgamesh is undone."
             }
           },
           {
@@ -74,7 +86,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "mrhappy"]
+              "sourceIds": ["cgwiki", "ravens", "thegamer", "bossmod"]
+            },
+            "glance": {
+              "see": "A tether joins two players and makes them tiny.",
+              "do": "Tethered: run to your partner.",
+              "say": "While tiny you deal less damage and take more. Coming together ends it."
             }
           },
           {
@@ -90,7 +107,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "mrhappy"]
+              "sourceIds": ["cgwiki", "ravens", "thegamer", "bossmod"]
+            },
+            "glance": {
+              "see": "You turn into a chicken. Tornadoes are on the floor.",
+              "do": "As a chicken, run into the tornadoes.",
+              "say": "A chicken takes no damage from them, only the toss into the air. That clears them for the others. Everyone else keeps out."
             }
           },
           {
@@ -106,7 +128,19 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "mrhappy"]
+              "sourceIds": ["cgwiki", "thegamer", "bossmod"]
+            },
+            "castActionIds": [3335],
+            "glance": {
+              "roles": {
+                "tank": {
+                  "do": "Pull Gilgamesh away from the chain.",
+                  "say": "The chain takes less damage when he is close to it. Then help break it."
+                }
+              },
+              "see": "Enchain: a player is chained to Gilgamesh.",
+              "do": "Break the Iron Chain.",
+              "say": "The chained player can’t move and bleeds. The chain is harder to break near Gilgamesh, so get him and it apart."
             }
           },
           {
@@ -114,15 +148,41 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Dragon's Heads",
-            "command": "Burn at least three Dragon's Heads quickly.",
+            "command": "Kill at least three Dragon's Heads.",
             "see": "Four Dragon's Heads circle the arena edge",
-            "detail": "Heads left alive fly away and each adds to the incoming Dragonstrike raidwide. Their Dragonfire lines are hazards, but the priority is removing enough heads before the deadline.",
+            "detail": "Each head still alive after about 50 seconds adds to a Dragonstrike raidwide. Their Dragonfire lines are hazards, but the priority is removing enough heads before the deadline.",
             "cues": ["adds", "raidwide"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "mrhappy"]
+              "sourceIds": ["cgwiki", "thegamer", "bossmod"]
+            },
+            "glance": {
+              "see": "Four Dragon’s Heads float around the edge.",
+              "do": "Kill at least three of the heads.",
+              "say": "You have about 50 seconds. Each head left alive hits the whole party with Dragonstrike. Stay out of their fire lines."
+            }
+          },
+          {
+            "id": "giga-jump-masamune",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Giga Jump / Masamune",
+            "command": "Don't stand between Gilgamesh and the tank.",
+            "see": "Inside the keep, Gilgamesh leaps at a player",
+            "detail": "Giga Jump hits everyone around the player he leaps to. Right after, Masamune charges from there back to the tank through anyone in the way.",
+            "cues": ["spread", "lane"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "thegamer", "bossmodreborn"]
+            },
+            "glance": {
+              "see": "Inside, Gilgamesh leaps at a player.",
+              "do": "Then clear his path back to the tank.",
+              "say": "Give the leap room. Right after it he charges back to the tank and hits everyone in between."
             }
           }
         ]
@@ -134,8 +194,8 @@
         "title": "Battle in the Big Keep",
         "url": "https://ffxiv.consolegameswiki.com/wiki/Battle_in_the_Big_Keep",
         "kind": "wiki",
-        "revision": "oldid 1435316",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599596",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "mrhappy",
@@ -161,6 +221,48 @@
         "kind": "code",
         "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "thegamer",
+        "title": "How To Beat Gilgamesh And Enkidu In Final Fantasy XIV",
+        "url": "https://www.thegamer.com/final-fantasy-14-xiv-battle-in-the-big-keep-trial-guide/",
+        "kind": "article",
+        "author": "TheGamer",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "ravens",
+        "title": "Battle in the Big Keep",
+        "url": "https://ravensreminders.com/tldrguide/battle-in-the-big-keep/",
+        "kind": "article",
+        "author": "Raven's Reminders",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Battle in the Big Keep",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T10BigKeep/T102Gilgamesh.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmodreborn",
+        "title": "BossModReborn: Battle in the Big Keep",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/RealmReborn/Trial/T17BigKeep/T17BigKeep.cs",
+        "kind": "code",
+        "author": "BossModReborn contributors",
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "action-sheet",
+        "title": "FFXIV game data: Action sheet",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "revision": "game 2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

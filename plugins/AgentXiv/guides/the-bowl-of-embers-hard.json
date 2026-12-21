@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -57,6 +58,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Four Infernal Nails appear.",
+              "do": "Kill all four Nails.",
+              "say": "If even one is still standing when Hellfire goes off, everyone dies."
             }
           },
           {
@@ -64,9 +71,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Crimson Cyclone",
-            "command": "Get out of each charge lane; follow the opening.",
-            "see": "Ifrit lands at the arena edge in a sprinting pose; later, copies line up",
-            "detail": "The left-most Ifrit charges first when copies appear. Move through the lane it vacates, then use each newly opened space for the remaining charges.",
+            "command": "Get out of the line in front of each Ifrit.",
+            "see": "Ifrit stands at the arena edge in a sprinting pose; later there are several Ifrits",
+            "detail": "He dashes forward and hits hard along a straight lane. Later, copies dash too. Watch each one and stay out of every lane that has not been run yet.",
             "cues": ["lane", "sequence"],
             "castActionIds": [457],
             "trust": {
@@ -74,16 +81,21 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "Ifrit stands at the edge, ready to run.",
+              "do": "Get out of the line in front of him.",
+              "say": "He dashes straight ahead and hits hard. Later there are several Ifrits, so watch each one’s line."
             }
           },
           {
             "id": "late-radiant-plume-safe-patch",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Zone-wide Radiant Plume",
-            "command": "Stack in the small clear patch by Ifrit.",
-            "see": "Red Plume circles cover nearly the entire arena after Hellfire",
-            "detail": "The late Plume leaves a small safe area close to Ifrit. Do not use an old outer/inner Plume position; identify the clear patch as the circles appear.",
+            "mechanicName": "Radiant Plume",
+            "command": "Get out of the red circles.",
+            "see": "Red circles appear on the floor, at the edge, in the middle, or nearly everywhere",
+            "detail": "Early sets cover the outside and then the middle. After Hellfire one set covers nearly the whole arena and leaves a small clear patch behind Ifrit.",
             "cues": ["sequence"],
             "castActionIds": [1356, 1359],
             "trust": {
@@ -91,6 +103,11 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "Red circles appear on the floor.",
+              "do": "Get out of the red circles.",
+              "say": "After Hellfire, one set covers nearly everything. The small clear patch is behind Ifrit."
             }
           }
         ]
@@ -100,10 +117,10 @@
       {
         "id": "cgwiki",
         "title": "The Bowl of Embers (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Bowl_of_Embers_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Bowl_of_Embers_%28Hard%29?oldid=1439247",
         "kind": "wiki",
         "revision": "oldid 1439247",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
@@ -111,16 +128,16 @@
         "url": "https://www.ffxivinfo.com/trials/ifrit-hard",
         "kind": "article",
         "author": "FFXIV Info",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Bowl of Embers (Hard)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Trial/T05IfritH/T05IfritH.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T11IfritH/T11IfritH.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",

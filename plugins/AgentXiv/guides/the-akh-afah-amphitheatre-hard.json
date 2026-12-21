@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,7 +50,7 @@
             "mechanicName": "Sword Stance: Icebrand",
             "command": "Tank: face her away and mitigate immediately.",
             "see": "Shiva equips a sword and shield",
-            "detail": "Icebrand follows the stance switch without a cast bar. In Hard mode it is not a shared hit: anyone in front of Shiva can be killed, so keep her pointed away from the party throughout sword stance.",
+            "detail": "Icebrand follows the stance switch without a cast bar. In Hard mode it is not a shared hit: anyone in front of Shiva can be killed, so keep her pointed away from the party throughout sword stance. In sword stance Heavenly Strike also knocks everyone back a little; after Diamond Dust keep away from the ice wall.",
             "cues": ["tankbuster", "cleave"],
             "castActionIds": [2454],
             "roleNotes": {
@@ -60,7 +61,19 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "tavern", "game-data"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "cactbot", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Shiva takes up a sword and shield.",
+              "do": "Don’t stand in front of her.",
+              "say": "Icebrand has no cast bar and can kill. Her knockback follows, so late on keep off the ice wall.",
+              "roles": {
+                "tank": {
+                  "do": "Turn her away and use a cooldown.",
+                  "say": "Icebrand comes right after the sword, with no cast bar. Nobody else can share it with you."
+                }
+              }
             }
           },
           {
@@ -72,15 +85,32 @@
             "see": "Shiva moves to the center and four Ice Soldiers appear",
             "detail": "Keep Shiva faced away while the off-tank gathers the soldiers for party damage. If a soldier remains when Shiva leaves, Diamond Dust wipes the party; with them dead, prepare for its heavy raidwide damage after Deep Freeze.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [2466],
             "roleNotes": {
               "tank": "Off-tank: gather the soldiers while the main tank keeps Shiva faced away.",
               "healer": "Prepare party recovery for Diamond Dust once the adds are dead."
+            },
+            "castBar": {
+              "abilityName": "Diamond Dust",
+              "sourceIds": ["bossmod"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "tavern", "game-data"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "cactbot", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Ice Soldiers appear around the arena.",
+              "do": "Kill all four Ice Soldiers.",
+              "say": "If one still lives when she disappears, Diamond Dust wipes the party.",
+              "roles": {
+                "tank": {
+                  "do": "Gather the soldiers for the party.",
+                  "say": "One tank keeps Shiva turned away while the other brings the soldiers together."
+                }
+              }
             }
           },
           {
@@ -97,7 +127,38 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "tavern", "game-data"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "She casts Permafrost and the floor freezes.",
+              "do": "Stop moving until the ice is gone.",
+              "say": "Be still before it freezes. A step slides you far, into the wall that traps you in ice."
+            }
+          },
+          {
+            "id": "shiva-hailstorm-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Hailstorm",
+            "command": "Spread out so the circles do not overlap.",
+            "see": "Shiva holds a staff and ice circles appear on players",
+            "detail": "In staff stance, random players get a circle that follows them. Keep it off others and stay out of theirs.",
+            "cues": ["spread"],
+            "castActionIds": [2455, 2456],
+            "castBar": {
+              "abilityName": "Hailstorm",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "thonky", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "Ice circles follow some players.",
+              "do": "Spread out.",
+              "say": "Keep your circle off others, and stay out of circles that aren’t yours."
             }
           }
         ]
@@ -107,10 +168,10 @@
       {
         "id": "cgwiki",
         "title": "The Akh Afah Amphitheatre (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Akh_Afah_Amphitheatre_(Hard)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Akh_Afah_Amphitheatre_(Hard)?oldid=1599590",
         "kind": "wiki",
-        "revision": "oldid 1439230",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599590",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -118,23 +179,33 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/akh-afah-amphitheatre-hard",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
-        "id": "tavern",
-        "title": "The Akh Afah Amphitheatre (Hard) Trial Guide",
-        "url": "https://eorzeantavern.com/the-akh-afah-amphitheatre-hard/",
-        "kind": "article",
-        "author": "Eorzean Tavern",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
-        "title": "FFXIV datamining: ContentFinderCondition, BNpcName, and Action sheets",
+        "title": "FFXIV game data: the Action sheet of the installed game",
         "url": "https://github.com/xivapi/ffxiv-datamining",
         "kind": "game-data",
-        "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Akh Afah Amphitheatre (Hard)",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T17ShivaH/T17ShivaH.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Akh Afah Amphitheatre (Hard)",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/trial/shiva-hm.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

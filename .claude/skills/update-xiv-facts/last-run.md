@@ -4,8 +4,8 @@ Each group keeps the patch and date of its own last check. The patch is the game
 
 | Group | Patch | Date | Checked against |
 | --- | --- | --- | --- |
-| Raid guides: names and numbers | 2026.11.25 | 2026-12-21 | The game's files, with `DevHost guides`: 55 differences, all fine |
-| Raid guides: the advice | 2026.11.25 | 2026-12-21 | 270 of 297 guides, card by card, see [below](#raid-guides-where-the-check-stopped) |
+| Raid guides: names and numbers | 2026.11.25 | 2026-12-21 | The game's files, with `DevHost guides`: 61 differences, all fine |
+| Raid guides: the advice | 2026.11.25 | 2026-12-21 | All 297 guides, card by card, see [below](#raid-guides-where-the-check-stopped) |
 | Fish | 2026.11.25 | 2026-12-15 | Carbuncle Plushy at `f5a51e5`, 1106 compared with GatherBuddy at `a33f3af`: 16 fixed, 6 disputed. GatherBuddy doesn't have 43903 to 43906 |
 | Boats, weather and timed nodes | 2026.11.25 | 2026-12-15 | Boats: priestkos/ocean-fishing and GatherBuddy agree on all 144 for both lines, and two dated voyages match published schedules. Weather: 77 zones match eorzea-weather.com. Nodes: the hours of all 219 timed nodes in Garland Tools |
 | Fixed times | 2026.11.25 | 2026-12-15 | The game's own texts, for all of them |
@@ -18,13 +18,9 @@ Each group keeps the patch and date of its own last check. The patch is the game
 
 ## Raid guides: where the check stopped
 
-Every card of 270 guides was compared, the way [guides.md](guides.md) says. In the first 257, of 1485 old cards 590 needed a fix, from a missing cast number to a wrong safe side. With 150 of them somebody could have died. 731 cards are new. The sources were BossMod at `ca33ad6`, BossModReborn at `7a157cc`, cactbot at `36b206c`, the game's files, and written guides, which each guide names. `checkedOn` in a guide is the day on which all of its cards had proof.
+Every card of all 297 guides was compared, the way [guides.md](guides.md) says. In the first 257, of 1485 old cards 590 needed a fix, from a missing cast number to a wrong safe side. With 150 of them somebody could have died. 731 cards are new. The sources were BossMod at `ca33ad6`, BossModReborn at `7a157cc`, cactbot at `36b206c`, the game's files, and written guides, which each guide names. `checkedOn` in a guide is the day on which all of its cards had proof.
 
-**Not checked yet**, 27 guides. They have no `checkedOn`:
-
-a-relic-reborn-the-chimera, a-relic-reborn-the-hydra, battle-in-the-big-keep, battle-on-the-big-bridge, pharos-sirius, sastasha-hard, snowcloak, the-akh-afah-amphitheatre-hard, the-bowl-of-embers-hard, the-bowl-of-embers, the-chrysalis, the-dragons-neck, the-howling-eye-hard, the-howling-eye, the-keeper-of-the-lake, the-lost-city-of-amdapor, the-navel, the-porta-decumana, the-praetorium, the-stone-vigil-hard, the-striking-tree-hard, the-sunken-temple-of-qarn-hard, the-tam-tara-deepcroft-hard, the-wanderers-palace, the-whorleater-hard, thornmarch-hard, urths-fount
-
-**One card without proof**, so no `checkedOn` either:
+**One card without proof**, so no `checkedOn`:
 
 | Guide | What nobody could prove |
 | --- | --- |
@@ -38,6 +34,8 @@ a-relic-reborn-the-chimera, a-relic-reborn-the-hydra, battle-in-the-big-keep, ba
 
 The 13 raids of the Coil of Bahamut were compared on 2026-12-21. BossMod has only turns 1, 2, 4 and 5 of the first Coil, so the others rest on cactbot, the `Action` sheet and written guides. A different agent then compared the main claims of the last turn of each Coil and of the-final-coil-of-bahamut-turn-3 with the wiki and a player's notes, and found nothing wrong. The other nine had no second look.
 
+The last 27 guides, trials and dungeons of A Realm Reborn, were compared on 2026-12-21 too. A different agent then read eight of them and compared the riskiest cards of five with BossMod or the wiki: the-dragons-neck, the-keeper-of-the-lake, the-whorleater-hard, a-relic-reborn-the-chimera and the-chrysalis. It found nothing wrong. The others had no second look. For the-porta-decumana and the-praetorium nobody found a written guide of the current fight that doesn't copy the wiki, so those two rest on BossMod and BossModReborn.
+
 Take a sample of two or three for every six of these:
 
 alexander-the-arm-of-the-father, alexander-the-arm-of-the-son, alexander-the-breath-of-the-creator, alexander-the-burden-of-the-father, alexander-the-burden-of-the-son, alexander-the-cuff-of-the-father, alexander-the-cuff-of-the-son, alexander-the-eyes-of-the-creator, alexander-the-fist-of-the-father, alexander-the-fist-of-the-son, alexander-the-heart-of-the-creator, alexander-the-soul-of-the-creator, alphascape-v1, alphascape-v2, alphascape-v4, amdapor-keep-hard, baelsars-wall, brayfloxs-longstop, brayfloxs-longstop-hard, castrum-fluminis, castrum-meridianum, containment-bay-p1t6, containment-bay-s1t7, containment-bay-z1t9, copperbell-mines, copperbell-mines-hard, cutters-cry, dzemael-darkhold, emanation, halatali, halatali-hard, haukke-manor, haukke-manor-hard, hells-kier, hells-lid, hullbreaker-isle, hullbreaker-isle-hard, kugane-castle, kugane-ohashi, neverreap, pharos-sirius-hard, saint-mociannes-arboretum, saint-mociannes-arboretum-hard, sastasha, sigmascape-v4, sohm-al, sohm-al-hard, sohr-khai, the-aery, the-aetherochemical-research-facility, the-antitower, the-aurum-vale, the-burn, the-cloud-deck, the-drowned-city-of-skalla, the-dusk-vigil, the-dying-gasp, the-final-steps-of-faith, the-fractal-continuum, the-fractal-continuum-hard, the-great-gubal-library, the-great-gubal-library-hard, the-great-hunt, the-jade-stoa, the-limitless-blue-hard, the-lost-city-of-amdapor-hard, the-pool-of-tribute, the-royal-menagerie, the-seat-of-sacrifice, the-singularity-reactor, the-stone-vigil, the-sunken-temple-of-qarn, the-tam-tara-deepcroft, the-thousand-maws-of-toto-rak, the-vault, the-wreath-of-snakes, thok-ast-thok-hard, xelphatol
@@ -48,9 +46,9 @@ alexander-the-arm-of-the-father, alexander-the-arm-of-the-son, alexander-the-bre
 
 ## Differences that are fine
 
-The guide check lists 55. None is a wrong fact.
+The guide check lists 61. None is a wrong fact.
 
-- 47 times "the card never says the name of its cast". The card has the number of the cast, and its name says what players call it: Bomb Boulders instead of Burst.
+- 53 times "the card never says the name of its cast". The card has the number of the cast, and its name says what players call it: Bomb Boulders instead of Burst.
 - 8 times "enemy has another name". The section is named after a group, a place or the duty: alexander-the-cuff-of-the-father, castrum-marinum-extreme, cinder-drift-extreme, edens-verse-furor, jeuno-the-first-walk, san-doria-the-second-walk, the-meso-terminal and the-puppets-bunker.
 
 Look closely when a new one has another number of a boss, or a cast with the name of something else.
@@ -61,7 +59,7 @@ Some articles about the housing lottery are a day off. Ours follows the Lodeston
 
 ## Waiting
 
-- Go on with the raid guides where [the check stopped](#raid-guides-where-the-check-stopped), then ask Agent XIV the ten questions and release. Neither was done in this run.
+- Give the guides without one [a second look](#raid-guides-where-the-check-stopped), then ask Agent XIV the ten questions and release. Neither was done in this run.
 - Compare what the player has left with the game's own windows. Least sure: hunt bills, and when the next treasure map can be gathered. Only the player can do that: Showby ask 1913, not answered yet.
 - Six disputed fish: 4918, 14218, 23055, 23056, 24203 and 44344. Their times aren't shown.
 - 88 lines "no guide": mostly savage and ultimate raids, and variant and criterion dungeons.

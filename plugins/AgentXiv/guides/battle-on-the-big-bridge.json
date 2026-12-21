@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -55,7 +56,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gameskinny", "gil-hunters"]
+              "sourceIds": ["cgwiki", "gameskinny", "gil-hunters", "bossmod"]
+            },
+            "glance": {
+              "see": "You turn into a toad and Enkidu comes for you.",
+              "do": "Run from Enkidu until it wears off.",
+              "say": "As a toad you can’t do anything and Enkidu hits hard. It lasts 20 seconds. Later several players are toads at once."
             }
           },
           {
@@ -74,7 +80,19 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gameskinny", "gil-hunters"]
+              "sourceIds": ["cgwiki", "gameskinny", "gil-hunters", "bossmod"]
+            },
+            "glance": {
+              "roles": {
+                "healer": {
+                  "do": "Heal the Confused player to full.",
+                  "say": "Only full health ends it early. Esuna does nothing to it."
+                }
+              },
+              "job": "healer",
+              "see": "Rocket Punch leaves a player attacking their own.",
+              "do": "Keep away until they’re healed up.",
+              "say": "The Confusion ends when their health is full. Esuna does nothing to it."
             }
           },
           {
@@ -82,19 +100,67 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Minimum",
-            "command": "If Mini, run from Gilgamesh's repeated cleaves.",
-            "see": "You become tiny and Heavy while Gilgamesh follows you",
-            "detail": "Minimum slows you for 20 seconds. Gilgamesh chases the affected player with Bitter End, so use the bridge length to stay away from his front.",
+            "command": "Stay out of Gilgamesh's front.",
+            "see": "Gilgamesh winds up Bitter End, or you turn tiny",
+            "detail": "Bitter End is a cone in front of him. Minimum makes you tiny and Heavy for 20 seconds, and he chases you with repeated Bitter Ends: use the length of the bridge to stay away from his front.",
             "cues": ["cleave"],
             "castBar": {
               "abilityName": "Bitter End",
-              "sourceIds": ["cgwiki"]
+              "sourceIds": ["cgwiki", "bossmod"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "gil-hunters"]
+              "sourceIds": ["cgwiki", "gil-hunters", "bossmod"]
+            },
+            "castActionIds": [2111],
+            "glance": {
+              "see": "Gilgamesh winds up Bitter End, or you turn tiny.",
+              "do": "Stay out from in front of him.",
+              "say": "Bitter End hits a cone ahead of him. If you’re tiny, he chases you with it for 20 seconds, so keep moving."
+            }
+          },
+          {
+            "id": "giga-jump-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Giga Jump",
+            "command": "Marked: move away from the others.",
+            "see": "A player gets a marker in the second room",
+            "detail": "About six seconds later Gilgamesh leaps onto the marked player and hits everyone around them.",
+            "cues": ["spread"],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "gil-hunters", "bossmod"]
+            },
+            "glance": {
+              "see": "A player is marked, in the second room.",
+              "do": "Keep away from the marked player.",
+              "say": "Gilgamesh leaps onto them and hits everyone close. If it’s you, move away from the others."
+            }
+          },
+          {
+            "id": "whirlwinds-do-not-touch",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Whirlwinds",
+            "command": "Don't walk into the small tornadoes.",
+            "see": "Small tornadoes stay on the floor in the second room",
+            "detail": "A tornado bursts on whoever walks into it and knocks them into the air. Watch for them especially while you run as a toad.",
+            "cues": ["sequence"],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Small tornadoes stay on the floor.",
+              "do": "Don’t touch the tornadoes.",
+              "say": "One bursts when you walk into it and throws you into the air. Watch for them while you run as a toad."
             }
           }
         ]
@@ -106,7 +172,8 @@
         "title": "Battle on the Big Bridge",
         "url": "https://ffxiv.consolegameswiki.com/wiki/Battle_on_the_Big_Bridge",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "oldid 1599597"
       },
       {
         "id": "gameskinny",
@@ -114,14 +181,15 @@
         "url": "https://www.gameskinny.com/tips/ffxiv-battle-on-the-big-bridge-gilgamesh-fight/",
         "kind": "article",
         "author": "GabrielKross",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "published 2014-03-29"
       },
       {
         "id": "gil-hunters",
         "title": "Battle on the Big Bridge Trial Guide for FFXIV Gil Hunters",
         "url": "https://finalfantasy14account.com/ffxiv-gil-gilgamesh-trial-guide/",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -138,6 +206,32 @@
         "kind": "code",
         "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: Battle on the Big Bridge",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T08BigBridge/T08BigBridge.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmodreborn",
+        "title": "BossModReborn: Battle on the Big Bridge",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/RealmReborn/Trial/T16Gilgamesh/T16Gilgamesh.cs",
+        "kind": "code",
+        "author": "BossModReborn contributors",
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "action-sheet",
+        "title": "FFXIV game data: Action sheet",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "revision": "game 2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

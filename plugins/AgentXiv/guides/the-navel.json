@@ -20,6 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "phased-single-boss"
@@ -74,7 +75,7 @@
             "mechanicName": "Landslide",
             "command": "Leave the line before the cast finishes.",
             "see": "A fiery line targets a player from Titan",
-            "detail": "Getting hit knocks you toward the missing edge of the platform.",
+            "detail": "Getting hit knocks you far back, which can throw you off the platform and kill you.",
             "cues": ["lane", "knockback"],
             "castActionIds": [650],
             "castBar": {
@@ -85,7 +86,13 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "pocket-guide", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "pocket-guide", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A fiery line runs out from Titan.",
+              "do": "Get out of the line.",
+              "say": "It knocks you a long way back, right off the platform. There is time to move."
             }
           },
           {
@@ -102,7 +109,13 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "pocket-guide", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "pocket-guide", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Titan jumps away and a red ring appears.",
+              "do": "Stand just inside the red ring.",
+              "say": "The floor under the ring falls away. Nearer the middle the landing hurts more."
             }
           },
           {
@@ -118,7 +131,13 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "pocket-guide", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "pocket-guide", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "You can’t target Titan, and his Heart appears.",
+              "do": "Kill the Heart.",
+              "say": "If it is still alive when Earthen Fury goes off, everyone dies."
             }
           },
           {
@@ -128,13 +147,23 @@
             "mechanicName": "Granite Gaol",
             "command": "Break the Gaol to free the trapped player.",
             "see": "A party member is enclosed in a targetable rock",
-            "detail": "The trapped player cannot act; swap briefly to the Gaol, then resume the Heart when it is active.",
+            "detail": "The trapped player cannot act. Break the Gaol before its Granite Sepulchre cast ends, which hits them hard enough to kill, then go back to what you were doing.",
             "cues": ["adds"],
+            "castActionIds": [28799],
+            "castBar": {
+              "abilityName": "Granite Sepulchre",
+              "sourceIds": ["bossmod"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "pocket-guide", "bossmod"]
+            },
+            "glance": {
+              "see": "Someone is sealed inside a rock.",
+              "do": "Break the rock.",
+              "say": "They can’t act in there. Break it before its Granite Sepulchre cast ends, or they may die."
             }
           }
         ]
@@ -144,10 +173,10 @@
       {
         "id": "cgwiki",
         "title": "The Navel",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Navel",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Navel?oldid=1599576",
         "kind": "wiki",
-        "revision": "oldid 1439383",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599576",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",
@@ -155,7 +184,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-navel",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "pocket-guide",
@@ -163,16 +192,25 @@
         "url": "https://ffxiv.guide/arr/titan",
         "kind": "article",
         "author": "FFXIV Pocket Guide",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Navel",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Trial/T02TitanN/T02TitanN.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T02TitanN/T02TitanN.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Navel",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/trial/titan-nm.txt",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

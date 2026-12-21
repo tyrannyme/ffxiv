@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -36,8 +37,17 @@
           "enterWhen": [
             {
               "type": "target",
-              "names": ["Good King Moggle Mog XII"],
-              "nameIds": [725, 2752]
+              "names": [
+                "Good King Moggle Mog XII",
+                "Whiskerwall Kupdi Koop",
+                "Ruffletuft Kupta Kapa",
+                "Furryfoot Kupli Kipp",
+                "Woolywart Kupqu Kogi",
+                "Pukla Puki the Pomburner",
+                "Puksi Piko the Shaggysong",
+                "Pukna Pako the Tailturner"
+              ],
+              "nameIds": [725, 2752, 718, 719, 720, 721, 722, 723, 724]
             }
           ]
         },
@@ -61,6 +71,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Four red circles appear.",
+              "do": "Put one player in every circle.",
+              "say": "A circle left empty lets the meteor hit the ground, and everyone takes the damage."
             }
           },
           {
@@ -78,6 +93,37 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "cgwiki"]
+            },
+            "glance": {
+              "see": "New Mogglesguard jump in.",
+              "do": "Kill each group as it comes.",
+              "say": "No set kill order is needed. Once the King arrives, stay on him: the guards can’t be targeted."
+            }
+          },
+          {
+            "id": "mograin-of-death-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mograin of Death",
+            "command": "Spread out so the circles do not overlap.",
+            "see": "Circles appear on players",
+            "detail": "The bow moogle marks players, first as a guard and again in the King’s first decree. Keep your circle off other people.",
+            "cues": ["spread"],
+            "castActionIds": [29191, 29192],
+            "castBar": {
+              "abilityName": "Mograin of Death",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["thonky", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Circles appear on players.",
+              "do": "Spread out.",
+              "say": "Keep your circle off everyone else, and stay out of theirs."
             }
           },
           {
@@ -87,7 +133,7 @@
             "mechanicName": "Moogle-Go-Round",
             "command": "Stand in the last circle, then follow the cleared circle.",
             "see": "Huge circle AoEs appear in sequence during the second decree",
-            "detail": "The circles resolve one at a time. Start in the final circle to appear, then step into the neighboring space as it clears; leave room to run from the follow-up line attack.",
+            "detail": "The circles resolve one at a time. Start in the final circle to appear, then step into the neighboring space as it clears. The harp moogle’s cone comes into that safe spot next.",
             "cues": ["sequence"],
             "castActionIds": [29196, 29197],
             "castBar": {
@@ -99,6 +145,11 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["thonky", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Huge circles appear one after another.",
+              "do": "Start in the circle that appears last.",
+              "say": "When the first one has gone off, step into where it was. Then get out of the harp moogle’s cone."
             }
           },
           {
@@ -106,9 +157,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Pom Stone III",
-            "command": "After a circle clears, move into its cleared band.",
-            "see": "The center and outer edge are marked, then a second donut follows",
-            "detail": "Wait for either the center or outer marker to resolve, then use the space it vacated before the middle donut hits.",
+            "command": "Wait in the ring between, then step into the middle.",
+            "see": "The middle and the outer edge are marked, then the ring between them",
+            "detail": "The middle and the outer edge go off first, then the ring between them. Stand in that ring, and move into the middle once its blast has gone off.",
             "cues": ["donut", "sequence"],
             "castActionIds": [29200, 29201, 29202, 29619],
             "castBar": {
@@ -120,6 +171,109 @@
               "editorial": "ai-synthesized",
               "confidence": "medium",
               "sourceIds": ["thonky", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "The middle and the outer edge light up.",
+              "do": "Stand between, then go to the middle.",
+              "say": "A second blast fills that ring. Once the middle has gone off, step into it.",
+              "scene": {
+                "floor": "round",
+                "danger": [
+                  {
+                    "shape": "circle",
+                    "x": 50,
+                    "y": 50,
+                    "r": 22
+                  },
+                  {
+                    "shape": "ring",
+                    "x": 50,
+                    "y": 50,
+                    "r": 46,
+                    "inner": 43
+                  }
+                ],
+                "safe": [
+                  {
+                    "shape": "ring",
+                    "x": 50,
+                    "y": 50,
+                    "r": 42,
+                    "inner": 23
+                  }
+                ],
+                "marks": [
+                  {
+                    "kind": "you",
+                    "x": 50,
+                    "y": 82
+                  }
+                ],
+                "path": [
+                  [50, 82],
+                  [50, 55]
+                ],
+                "note": "Seen from above. The first blast. Once the middle has gone off, go there."
+              }
+            }
+          },
+          {
+            "id": "mog-stone-iv-two-stacks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mog Stone IV",
+            "command": "Stack with a marked player and keep the two stacks apart.",
+            "see": "Two players get stack markers",
+            "detail": "The King marks two players. Share the hit with one of them, and do not merge the two groups.",
+            "cues": ["stack"],
+            "castActionIds": [29203, 29204],
+            "castBar": {
+              "abilityName": "Mog Stone IV",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["thonky", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "see": "Two players get stack markers.",
+              "do": "Stack with a marked player.",
+              "say": "Keep the two groups apart. Don’t leave a marked player alone."
+            }
+          },
+          {
+            "id": "twin-pom-meteor-tanks-share",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Twin Pom Meteor",
+            "command": "Tanks stack together. Everyone else stays out.",
+            "see": "A shared tank hit is marked on a tank",
+            "detail": "It is a tank buster two tanks share.",
+            "cues": ["tankbuster", "stack"],
+            "castActionIds": [29205, 29206],
+            "castBar": {
+              "abilityName": "Twin Pom Meteor",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["thonky", "cgwiki", "bossmod"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "A stack marker appears on a tank.",
+              "do": "Leave it to the tanks.",
+              "say": "It is a heavy hit meant to be shared by both tanks.",
+              "roles": {
+                "tank": {
+                  "do": "Stack with the other tank.",
+                  "say": "Share it between you. One tank alone takes it very hard."
+                }
+              }
             }
           }
         ]
@@ -131,23 +285,24 @@
         "title": "Thornmarch (Hard) - Trial Guide",
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/thornmarch-hard",
         "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Thornmarch (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Thornmarch_%28Hard%29",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Thornmarch_%28Hard%29?oldid=1599583",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "oldid 1599583"
       },
       {
         "id": "bossmod",
         "title": "BossMod: Thornmarch (Hard)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Trial/T08ThornmarchH/T08ThornmarchH.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T14ThornmarchH/T14ThornmarchH.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",

@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -56,6 +57,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "ravens", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "The Elemental Converter can be used.",
+              "do": "Use the Elemental Converter.",
+              "say": "Without it Tidal Wave wipes the party. Gyre Spumes drain its charge, so kill them."
             }
           },
           {
@@ -63,15 +70,20 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Body Slam / Spinning Dive",
-            "command": "Run to the end opposite the water plume.",
+            "command": "Get away from the water plume, to the far end or side.",
             "see": "A large water plume rises at one end or side of the ship",
-            "detail": "The plume marks where Leviathan will strike. Get clear before Body Slam; during the later dive sequence, the same cue precedes Spinning Dive and its knockback.",
+            "detail": "The plume marks where Leviathan will strike. Before a Body Slam go to the other end; before a Spinning Dive go to the other side of the ship. Both throw or slide you.",
             "cues": ["knockback", "lane"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "eorzean-tavern", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Water rises beside the ship.",
+              "do": "Get as far from the water as you can.",
+              "say": "Go to the other end before a Body Slam, and to the other side before a Spinning Dive."
             }
           },
           {
@@ -92,7 +104,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "thonky", "eorzean-tavern", "bossmod"]
+              "sourceIds": ["cgwiki", "thonky", "bossmod"]
+            },
+            "glance": {
+              "see": "Gyre Spumes or a Wavetooth Sahagin appear.",
+              "do": "Kill Spumes, then Wavetooth Sahagins.",
+              "say": "Spumes drain the converter. Stay out of Wavetooth circles: they make you run around helplessly."
             }
           },
           {
@@ -108,6 +125,29 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "thonky", "ravens", "bossmod"]
+            },
+            "glance": {
+              "see": "His head and tail come up at two ends.",
+              "do": "Don’t hit the part that reflects you.",
+              "say": "Magic goes on the head, physical ranged on the tail. Melee can hit either.",
+              "roles": {
+                "caster": {
+                  "do": "Attack the head.",
+                  "say": "The tail reflects magic back at you."
+                },
+                "healer": {
+                  "do": "Put your attacks on the head.",
+                  "say": "The tail reflects magic back at you."
+                },
+                "ranged": {
+                  "do": "Attack the tail.",
+                  "say": "The head reflects physical ranged attacks back at you."
+                },
+                "melee": {
+                  "do": "Attack the tail.",
+                  "say": "Your positionals work there. Hitting the head does not reflect on you either."
+                }
+              }
             }
           }
         ]
@@ -117,9 +157,10 @@
       {
         "id": "cgwiki",
         "title": "The Whorleater (Hard)",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Whorleater_(Hard)",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Whorleater_(Hard)?oldid=1599586",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "oldid 1599586"
       },
       {
         "id": "thonky",
@@ -127,7 +168,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-whorleater-hard",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ravens",
@@ -135,23 +176,16 @@
         "url": "https://ravensreminders.com/tldrguide/whorleater-the-hard/",
         "kind": "community",
         "author": "Raven's Reminders",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
-        "id": "eorzean-tavern",
-        "title": "The Whorleater (Hard) Trial Guide — Leviathan Mechanics",
-        "url": "https://eorzeantavern.com/the-whorleater-hard/",
-        "kind": "article",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Whorleater (Hard)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Trial/T09WhorleaterH/T09WhorleaterH.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T15WhorleaterH/T15WhorleaterH.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",

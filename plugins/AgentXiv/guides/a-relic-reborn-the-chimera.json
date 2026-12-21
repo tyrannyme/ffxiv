@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,7 +50,7 @@
             "mechanicName": "The Ram's Voice / The Dragon's Voice",
             "command": "Ram: get out. Dragon: get in.",
             "see": "The Ram's Voice or The Dragon's Voice on the cast bar",
-            "detail": "Ram's Voice is the heavy point-blank ice hit; Dragon's Voice is the heavy lightning donut. Tanks and physical ranged can Interject either flashing cast, but everyone should make the matching move instead of relying on an interrupt.",
+            "detail": "Ram's Voice is the heavy point-blank ice hit; Dragon's Voice is the heavy lightning donut. Once the ram head is charged, its Ram's Voice reaches 50 yalms and can't be outrun. Tanks can Interject a flashing Voice, but everyone should make the matching move instead of relying on an interrupt.",
             "cues": ["donut", "proximity"],
             "castBar": {
               "abilityName": "The Ram's Voice",
@@ -57,14 +58,46 @@
               "sourceIds": ["current-wiki", "interrupt-forum"]
             },
             "roleNotes": {
-              "tank": "Interject either flashing Voice cast if it is available; still move for it.",
-              "ranged": "Physical ranged can Interject either flashing Voice cast; still move for it."
+              "tank": "Interject either flashing Voice cast if it is available; still move for it."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["current-wiki", "interrupt-forum", "action-data"]
+              "sourceIds": [
+                "current-wiki",
+                "interrupt-forum",
+                "action-sheet",
+                "bossmod",
+                "gamerescape",
+                "gameskinny"
+              ]
+            },
+            "castActionIds": [1104, 1105, 1338, 1285],
+            "glance": {
+              "cases": [
+                {
+                  "casts": [1104],
+                  "see": "The Ram’s Voice is cast.",
+                  "do": "Get away from the Chimera.",
+                  "say": "It hits everyone who is close to it."
+                },
+                {
+                  "casts": [1105, 1338],
+                  "see": "The Dragon’s Voice is cast.",
+                  "do": "Get right up to the Chimera.",
+                  "say": "It hits everything further out. It has a slow cast and a much quicker one."
+                },
+                {
+                  "casts": [1285],
+                  "see": "A Ram’s Voice from the charged ram head.",
+                  "do": "Don’t run. Heal through this one.",
+                  "say": "This one reaches 50 yalms, so you can’t get out of it."
+                }
+              ],
+              "see": "The Ram’s Voice or the Dragon’s Voice is cast.",
+              "do": "Ram: get out. Dragon: get in.",
+              "say": "The Ram’s Voice hits close around the Chimera. The Dragon’s Voice hits far out and spares only the spot right by it."
             }
           },
           {
@@ -72,15 +105,20 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Cacophony",
-            "command": "Orb target: move away from everyone.",
-            "see": "An electrical orb heads toward a player",
-            "detail": "The orb explodes on its target and nearby players, dealing heavy damage and Paralysis. Keep enough space that only its target is hit; healers remove lingering debuffs promptly.",
+            "command": "Orb on you: run from it and from everyone.",
+            "see": "An orb appears and goes after a player",
+            "detail": "The orb explodes on its target and nearby players, dealing heavy damage and Paralysis. It also bursts on its own after a short time. The target keeps away from it and from the others; healers remove lingering debuffs promptly.",
             "cues": ["spread"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["current-wiki"]
+              "sourceIds": ["current-wiki", "bossmod", "gamerescape", "gameskinny"]
+            },
+            "glance": {
+              "see": "An orb appears and goes after a player.",
+              "do": "If it’s after you, run away from all.",
+              "say": "Keep away from the orb. It bursts on you and on anyone close, and paralyses. Esuna takes the Paralysis off."
             }
           }
         ]
@@ -92,8 +130,8 @@
         "title": "A Relic Reborn: The Chimera — Final Fantasy XIV Online Wiki",
         "url": "https://ffxiv.consolegameswiki.com/wiki/A_Relic_Reborn%3A_The_Chimera",
         "kind": "wiki",
-        "revision": "Last edited 2026-07-22",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1599599",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "interrupt-forum",
@@ -102,7 +140,7 @@
         "kind": "community",
         "author": "FFXIV Official Forums contributors",
         "revision": "2019-08-09 discussion",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "action-data",
@@ -111,6 +149,49 @@
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "action-sheet",
+        "title": "FFXIV game data: Action sheet",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "revision": "game 2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: A Relic Reborn: the Chimera",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Trial/T06Chimera/T06Chimera.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmodreborn",
+        "title": "BossModReborn: A Relic Reborn: the Chimera",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/RealmReborn/Trial/T14Chimera/T14Chimera.cs",
+        "kind": "code",
+        "author": "BossModReborn contributors",
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "gamerescape",
+        "title": "A Relic Reborn: The Chimera",
+        "url": "https://ffxiv.gamerescape.com/wiki/A_Relic_Reborn:_The_Chimera",
+        "kind": "wiki",
+        "author": "Gamer Escape contributors",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "gameskinny",
+        "title": "FFXIV: Dhorme Chimera Fight Guide",
+        "url": "https://www.gameskinny.com/tips/ffxiv-dhorme-chimera-fight-guide/",
+        "kind": "article",
+        "author": "GabrielKross",
+        "revision": "published 2013-10-09",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }
