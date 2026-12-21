@@ -47,6 +47,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
     private readonly JourneyReader journey;
     private readonly TeleportService teleport;
     private readonly LiveBags bags;
+    private readonly ArmoireKeeper armoire;
     private volatile bool disposed;
 
     public LiveGame(
@@ -102,7 +103,9 @@ public sealed class LiveGame : ILiveGame, IDisposable
         Quests = new QuestService(data, Zones, log);
         Camera = new Camera(textures, readback, framework);
         var kinds = new ItemKinds(() => data.GameData);
-        bags = new LiveBags(this, kinds, playerState, condition, config, data);
+        var armoires = new ArmoireStore(pluginInterface.ConfigDirectory.FullName, error => log.Warning(error, "The armoire couldn't be saved or read"));
+        armoire = new ArmoireKeeper(armoires, playerState, data, framework);
+        bags = new LiveBags(this, kinds, playerState, condition, config, data, armoires);
         Organizer = new Organizer(
             bags, new ItemNotes(pluginInterface.ConfigDirectory.FullName),
             new ChangeStore(pluginInterface.ConfigDirectory.FullName, kinds.Find, kinds.FindJob, error => log.Warning(error, "A change of the bags couldn't be saved or read")));
@@ -129,6 +132,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
         timers.Dispose();
         recorder?.Dispose();
         diary.Dispose();
+        armoire.Dispose();
         Camera.Dispose();
         Watcher.Dispose();
         Events.Dispose();
@@ -232,7 +236,7 @@ public sealed class LiveGame : ILiveGame, IDisposable
             return null;
         try
         {
-            return mine with { Kept = Kept.From(await bags.ReadAsync(ct).ConfigureAwait(false)) };
+            return mine with { Kept = Kept.From(await bags.ReadAsync(ct).ConfigureAwait(false), await bags.ReadStorageAsync(ct).ConfigureAwait(false)) };
         }
         catch (InvalidOperationException)
         {
@@ -261,8 +265,9 @@ public sealed class LiveGame : ILiveGame, IDisposable
         },
         ct);
 
-    public Task<Workshop?> GetWorkshopAsync(CancellationToken ct) =>
-        RunAsync(() => playerState.IsLoaded ? workshop.Read(State.GetPlayer().CurrentWorld.Name) : null, ct);
+    public async Task<Workshop?> GetWorkshopAsync(CancellationToken ct) =>
+        await RunAsync(() => playerState.IsLoaded ? workshop.Read(State.GetPlayer().CurrentWorld.Name) : null, ct).ConfigureAwait(false) is { } found
+            ? found with { OnRetainers = (await bags.ReadStorageAsync(ct).ConfigureAwait(false))?.CountOnRetainers() } : null;
 
     public Task<Journey?> GetJourneyAsync(IReadOnlyList<uint> quests, IReadOnlyList<uint> duties, CancellationToken ct) =>
         RunAsync(() => playerState.IsLoaded ? journey.Read(quests, State.GetDutyUnlocks(duties), State.GetPlayer(), State.GetEquipment().AverageItemLevel) : null, ct);

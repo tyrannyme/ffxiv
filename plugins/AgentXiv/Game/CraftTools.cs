@@ -107,6 +107,7 @@ public sealed class CraftTools(GameFiles files, HttpClient http, ItemCards cards
             {
                 ["item"] = line["name"]!.DeepClone(),
                 ["missing"] = line["missing"]!.DeepClone(),
+                ["canFetch"] = line["elsewhere"]?.DeepClone(),
                 ["for"] = line["for"]?.DeepClone(),
                 ["best"] = line["how"]!.DeepClone(),
                 ["cost"] = line["cost"]?.DeepClone(),
@@ -213,6 +214,7 @@ public sealed class CraftTools(GameFiles files, HttpClient http, ItemCards cards
             ["have"] = line.Bags,
             ["saddlebag"] = line.Saddlebag > 0 ? line.Saddlebag : null,
             ["missing"] = line.Missing,
+            ["elsewhere"] = line.Missing > 0 ? workshop.OnRetainers?.GetValueOrDefault(line.Item) : null,
             ["for"] = line.Missing > 0 && line.For.Count > 0 ? string.Join(" and ", line.For.Select(one => files.FindItem(one)?.Name)) : null,
             ["how"] = line.How.ToString().ToLowerInvariant(),
             ["cost"] = line.How is How.Merchant or How.Market or How.Craft ? line.Cost : null,
@@ -244,7 +246,13 @@ public sealed class CraftTools(GameFiles files, HttpClient http, ItemCards cards
     }
 
     private static string? NotSeen(Workshop workshop) =>
-        workshop.Saddlebag is null ? "The saddlebag can't be seen until they open it once after logging in, and retainers are never looked at." : "Retainers weren't looked at.";
+        (workshop.Saddlebag, workshop.OnRetainers) switch
+        {
+            (null, null) => "The saddlebag can't be seen until they open it once after logging in, and nobody looked at the retainers.",
+            (null, _) => "The saddlebag can't be seen until they open it once after logging in. What is with retainers isn't counted.",
+            (_, null) => "Retainers weren't looked at.",
+            _ => "What is with retainers isn't counted.",
+        };
 
     private string JobName(Recipe recipe) => files.FindJob(recipe.Job)?.Name ?? "Crafter";
     private string Crafter(Recipe recipe) => $"{JobName(recipe)} {recipe.Level}";

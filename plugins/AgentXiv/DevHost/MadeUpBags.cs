@@ -27,6 +27,9 @@ public sealed class MadeUpBags(BagsNow start) : IBags
     public Func<MadeUpBags, int, string?>? Meddle { get; set; }
 
     public ItemKinds? Kinds { get; init; }
+    public Storage? Storage { get; init; }
+
+    public Task<Storage?> ReadStorageAsync(CancellationToken ct) => Task.FromResult(Storage);
 
     public Job? FindJob(string name) => Kinds?.FindJob(name);
 
@@ -247,7 +250,16 @@ public sealed class MadeUpBags(BagsNow start) : IBags
             }, FindJob: kinds.FindJob, NameOf: id => kinds.Find(id)?.Name),
             Layout = layout,
             KeyItems = [new Stack(new ItemKind { Id = 2_000_001, Name = "Moon Harbor Pass", Category = "Key item" }, false, 1)],
-        }) { Kinds = kinds };
+        })
+        {
+            Kinds = kinds,
+            Storage = new(
+                [
+                    new(StoredIn.Retainer, "the retainer Pebble", [new(Find("Iron Ore"), false, 42), new(Find("Iron Ingot"), true, 7)]),
+                    new(StoredIn.Dresser, "the glamour dresser", [new(Find("Ultimate Anarchy"), false, 1)]),
+                ],
+                ["the armoire, until they open it once in an inn room"]),
+        };
 
         ItemKind Find(string name) => files.FindItem(name) is { } item && kinds.Find(item.Id) is { } kind ? kind : throw new InvalidOperationException($"The game has no {name}.");
 

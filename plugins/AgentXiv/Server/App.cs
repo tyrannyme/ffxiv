@@ -200,7 +200,7 @@ public sealed class App : IDisposable
                     // To compare with the game's own windows: what the AI gets with a message, and what is left to do.
                     var left = options.Game is { } running ? await running.GetOpenTasksAsync(ct).ConfigureAwait(false) : null;
                     await response.BytesAsync(200, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes(
-                        $"{await moment.DescribeAsync(ct).ConfigureAwait(false)}\n\n{left?.Describe(clock, DateTimeOffset.UtcNow, withChallenges: true)}")).ConfigureAwait(false);
+                        $"{await moment.DescribeAsync(ct).ConfigureAwait(false)}\n\n{left?.Describe(clock, DateTimeOffset.UtcNow, withChallenges: true)}\n\n{await DescribeReadingsAsync(ct).ConfigureAwait(false)}")).ConfigureAwait(false);
                     return;
                 case ("GET", "/api/map"):
                     // A spot at (x, y) is (x - 1) / size of the width from the left, and (y - 1) / size of the height from the top.
@@ -371,6 +371,23 @@ public sealed class App : IDisposable
     }
 
     /// <summary>Who the player is, for the card under the chats. Empty while no character is in the world.</summary>
+    /// <summary>What a few tools that only read say about the character now, and how much is stored where.</summary>
+    private async Task<string> DescribeReadingsAsync(CancellationToken ct)
+    {
+        if (options.Game is not { } game)
+            return "";
+        var texts = new List<string>();
+        foreach (var tool in game.Tools.Where(tool => tool.Name is "ingame_get_situation" or "ingame_get_player" or "ingame_get_currency"))
+            texts.Add($"{tool.Name}\n{(string?)JsonNode.Parse((await tool.Run([], ct).ConfigureAwait(false)).Text)?["text"]}");
+        if (game.Organizer is { } organizer && await organizer.ReadStorageAsync(ct).ConfigureAwait(false) is { } storage)
+        {
+            texts.Add(string.Join('\n', storage.Places.Select(place => $"{place.Name}: {place.Items.Count} stacks, such as {string.Join(", ", place.Items.Take(place.Items.Count > 100 ? 6 : 100).Concat(place.Items.Where(item => item.Role is not null).Take(3)))}")
+                .Concat(storage.Unknown.Select(place => $"Unknown: {place}"))));
+        }
+
+        return string.Join("\n\n", texts);
+    }
+
     private async Task<JsonObject> DescribeCharacterAsync(CancellationToken ct)
     {
         JsonObject? state = null;

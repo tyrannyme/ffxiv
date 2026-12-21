@@ -166,7 +166,7 @@ public sealed class FakeGame(
             .Select(one => new WornItem(
                 Array.IndexOf(SlotNames, one.Groups["slot"].Value), one.Groups["name"].Value, int.Parse(one.Groups["level"].Value, CultureInfo.InvariantCulture),
                 one.Groups["stats"] is { Success: true } stats ? stats.Value.Trim() : null, one.Groups["materia"] is { Success: true } materia ? materia.Value.Trim() : null));
-        return Task.FromResult<Belongings?>(new(files.FindJob(job)!.Id, [.. worn], items.ToDictionary(item => item, Count), level, world, Stand()) { Kept = bags is null ? null : Kept.From(bags.Now) });
+        return Task.FromResult<Belongings?>(new(files.FindJob(job)!.Id, [.. worn], items.ToDictionary(item => item, Count), level, world, Stand()) { Kept = bags is null ? null : Kept.From(bags.Now, bags.Storage) });
 
         Standing? Stand()
         {
@@ -189,7 +189,10 @@ public sealed class FakeGame(
             parts.ToDictionary(item => item, item => (long)(item < 20 ? 20 + (item * 13 % 80) : item * 7 % 11 % 5)),
             parts.Where(item => item % 9 == 0).ToDictionary(item => item, _ => 2L),
             Enumerable.Range(8, 11).ToDictionary(id => (uint)id, id => id switch { 13 => 84, 17 => 92, 18 => 0, _ => 100 }),
-            new HashSet<uint>()) { Gil = 1_842_300 });
+            new HashSet<uint>())
+        {
+            Gil = 1_842_300, OnRetainers = parts.Where(item => item % 4 == 0).ToDictionary(item => item, item => $"{item % 30 + 1} with the retainer Pebble"),
+        });
     }
 
     /// <summary>They have finished the story up to their level, and of the other quests only the easier ones.</summary>

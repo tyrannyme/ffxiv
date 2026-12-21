@@ -27,15 +27,16 @@ public sealed class InventoryTools(Organizer organizer, IPublishedSets sets)
     public IReadOnlyList<Tool> Create() =>
     [
         new Tool("game", "ingame_get_inventory",
-            "What the player carries: bags, armoury chest, saddlebags and what they wear, one line for each stack. " +
+            "What the player has: bags, armoury chest, saddlebags and what they wear, one line for each stack, and also what is with their retainers, in the glamour dresser and in the armoire. " +
             "Shows where each is, whether it's on a gear set, who can wear it and whether it can still be sold. " +
-            "Each line starts with a short name, such as kt12, that the other inventory tools take. " +
+            "Each line starts with a short name, such as kt12, that the other inventory tools take. What is with retainers, in the dresser or in the armoire has none, because only the player can move that. " +
+            "Use it for \"do I already have this?\". " +
             "For gil, seals, tomestones, MGP or crystals use ingame_get_currency.",
             Schema.Object(
                 Schema.Text("nameContains", "Part of an item's name or kind, such as tincture, meal or ring. Looks everywhere, unless a place is given. For a wider group, such as junk, raid things or crafting materials, leave it empty and choose from the whole place."),
-                Schema.Choice("place", "bags when neither is given.", "bags", "armoury", "saddlebags", "worn", "everywhere")),
+                Schema.Choice("place", "bags when neither is given.", "bags", "armoury", "saddlebags", "worn", "retainers", "glamour_dresser", "armoire", "everywhere")),
             async (arguments, ct) => await organizer.LookAsync(ct).ConfigureAwait(false) is { } look
-                ? Answer(Describe(look.Now, look.NameOf, arguments.Text("nameContains"), arguments.Text("place")), new JsonObject())
+                ? Answer(Describe(look.Now, look.NameOf, await organizer.ReadStorageAsync(ct).ConfigureAwait(false), arguments.Text("nameContains"), arguments.Text("place")), new JsonObject())
                 : LiveGame.NoCharacter),
 
         new Tool("game", "ingame_organize_items",
@@ -444,7 +445,7 @@ public sealed class InventoryTools(Organizer organizer, IPublishedSets sets)
 
     private static string DescribeWorn(Stack item, int slot) => $"{item} i{item.Kind.ItemLevel} ({Outfit.SlotNames[slot]})";
 
-    private string Describe(BagsNow now, Func<Spot, string> nameOf, string? words, string? where)
+    private string Describe(BagsNow now, Func<Spot, string> nameOf, Storage? storage, string? words, string? where)
     {
         where ??= words is null ? "bags" : "everywhere";
         var text = new StringBuilder();
@@ -458,7 +459,9 @@ public sealed class InventoryTools(Organizer organizer, IPublishedSets sets)
         text.AppendLine(string.Join(", ", now.Sizes.OrderBy(size => size.Key).Where(size => size.Key != Place.Worn)
             .Select(size => $"{size.Key.Describe().Replace("armoury chest, ", "", StringComparison.Ordinal)} {now.Stacks.Keys.Count(spot => spot.Place == size.Key)}/{size.Value}")) + " used.");
         if (!now.Sizes.ContainsKey(Place.Saddlebag) && where is "saddlebags" or "everywhere")
-            text.AppendLine("The saddlebag is unknown until the player opens it once after logging in: ask them to, when it matters.");
+            text.AppendLine(storage?.Places.Any(place => place.In == StoredIn.Saddlebag) == true
+                ? "The saddlebag wasn't opened since they logged in, so what it had last is shown. To move something in or out, ask them to open it once."
+                : "The saddlebag is unknown until the player opens it once after logging in: ask them to, when it matters.");
         if (now.NotNow is { } reason)
             text.AppendLine($"Nothing can be moved right now: {reason}");
 
@@ -475,9 +478,48 @@ public sealed class InventoryTools(Organizer organizer, IPublishedSets sets)
             text.AppendLine($"…and {found.Length - MostLines} more. Ask for a place or a name.");
         if (words is not null && where == "everywhere" && now.KeyItems.Where(item => Matches(Place.Bags, item, words)).ToArray() is { Length: > 0 } keys)
             text.AppendLine($"\nKey items, which can't be moved: {string.Join(", ", keys.Select(item => item.ToString()))}.");
-        if (found.Length == 0)
+        var stored = DescribeStorage(text, now, storage, words, where, Math.Max(0, MostLines - found.Length));
+        if (found.Length == 0 && stored == 0)
             text.AppendLine(words is null ? "Nothing is there." : $"Nothing there has \"{words}\" in its name or kind.");
         return text.ToString().TrimEnd();
+    }
+
+    /// <summary>Returns how many stacks there are.</summary>
+    private static int DescribeStorage(StringBuilder text, BagsNow now, Storage? storage, string? words, string where, int room)
+    {
+        if (where is "bags" or "armoury" or "worn")
+            return 0;
+        if (storage is null)
+        {
+            if (where != "saddlebags")
+                text.AppendLine("\nWhat is with retainers, in the glamour dresser or in the armoire can't be read right now.");
+            return 0;
+        }
+
+        var found = storage.Without(now).Where(place => where == "everywhere" || where == place.In switch
+        {
+            StoredIn.Retainer => "retainers",
+            StoredIn.Dresser => "glamour_dresser",
+            StoredIn.Armoire => "armoire",
+            _ => "saddlebags",
+        }).Select(place => (Place: place, Items: place.Items.Where(item => words is null || MatchesWords(item.Kind, place.Name, words)).ToArray())).Where(one => words is null || one.Items.Length > 0).ToArray();
+        if (found.Length > 0)
+            text.AppendLine($"\nThese places are {Storage.Age}. Only the player can move what is there.");
+        foreach (var (place, items) in found)
+        {
+            text.AppendLine($"\n{char.ToUpperInvariant(place.Name[0])}{place.Name[1..]}, {items.Length} {(words is null ? "in all" : "found")}:");
+            foreach (var item in items.Take(room))
+                text.AppendLine($"{item} · {item.Kind.Category}{(item.Kind.Slots.Count > 0 ? $" i{item.Kind.ItemLevel} lv{item.Kind.EquipLevel} {item.Kind.Wearers}" : "")}");
+            if (items.Length > room)
+                text.AppendLine($"…and {items.Length - room} more. Ask for a place or a name.");
+            room = Math.Max(0, room - items.Length);
+        }
+
+        if (where != "saddlebags" && storage.Unknown.Count > 0)
+            text.AppendLine($"\nCan't be seen: {string.Join("; ", storage.Unknown)}. So don't say that nothing is there.");
+        if (where is not ("saddlebags" or "armoire" or "glamour_dresser"))
+            text.AppendLine("What retainers sell on the market isn't listed.");
+        return found.Sum(one => one.Items.Length);
     }
 
     private static bool IsIn(Place place, string where) => where switch
@@ -486,12 +528,15 @@ public sealed class InventoryTools(Organizer organizer, IPublishedSets sets)
         "saddlebags" => place.IsSaddlebag(),
         "worn" => place == Place.Worn,
         "everywhere" => true,
+        "retainers" or "glamour_dresser" or "armoire" => false,
         _ => place == Place.Bags,
     };
 
-    private static bool Matches(Place place, Stack stack, string words) => words.Split(' ', StringSplitOptions.RemoveEmptyEntries).All(word =>
-        stack.Kind.Name.Contains(word, StringComparison.OrdinalIgnoreCase) || stack.Kind.Category.Contains(word, StringComparison.OrdinalIgnoreCase)
-        || place.Describe().Contains(word, StringComparison.OrdinalIgnoreCase)) || stack.Kind.Id.ToString(CultureInfo.InvariantCulture) == words;
+    private static bool Matches(Place place, Stack stack, string words) => MatchesWords(stack.Kind, place.Describe(), words);
+
+    private static bool MatchesWords(ItemKind kind, string place, string words) => words.Split(' ', StringSplitOptions.RemoveEmptyEntries).All(word =>
+        kind.Name.Contains(word, StringComparison.OrdinalIgnoreCase) || kind.Category.Contains(word, StringComparison.OrdinalIgnoreCase)
+        || place.Contains(word, StringComparison.OrdinalIgnoreCase)) || kind.Id.ToString(CultureInfo.InvariantCulture) == words;
 
     internal static string DescribePage(Spot spot, BagLayout layout) => (spot.Place, layout) switch
     {

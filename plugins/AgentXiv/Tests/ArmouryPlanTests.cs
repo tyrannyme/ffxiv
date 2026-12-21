@@ -306,7 +306,7 @@ public sealed class ArmouryPlanTests
         Stats = new Dictionary<uint, int> { [stat] = itemLevel }, Renown = renown, Wearers = job.Short,
     };
 
-    private sealed class MadeUpSets : IPublishedSets
+    internal sealed class MadeUpSets : IPublishedSets
     {
         public IReadOnlyList<Fight> Fights => [Heron, Moon, Toad];
         public int HighestLevel => 100;

@@ -11,7 +11,24 @@ public sealed record Kept(IReadOnlyDictionary<uint, string> Items, string Unseen
     private const string Elsewhere = "Their retainers and glamour dresser weren't looked at.";
 
     /// <param name="now">Null when the bags can't be read.</param>
-    public static Kept From(BagsNow? now)
+    /// <param name="storage">What lies elsewhere, or null when nobody looked there.</param>
+    public static Kept From(BagsNow? now, Storage? storage = null)
+    {
+        var kept = From(now);
+        if (storage is null)
+            return kept;
+        var places = storage.Without(now).ToArray();
+        var elsewhere = places.SelectMany(place => place.Items.Select(item => (item.Kind.Id, Where: $"{(place.In == StoredIn.Retainer ? "with" : "in")} {place.Name}{(item.Role is null ? "" : $", {item.Role}")}")));
+        var isKnown = places.Any(place => place.In == StoredIn.Saddlebag);
+        var unknown = isKnown || now?.Sizes.ContainsKey(Place.Saddlebag) == true ? storage.Unknown : [.. storage.Unknown, "the saddlebag, until they open it once"];
+        return new(
+            kept.Items.Select(one => (Id: one.Key, Where: one.Value)).Concat(elsewhere).GroupBy(one => one.Id).ToDictionary(same => same.Key, same => string.Join(" and ", same.Select(one => one.Where).Distinct())),
+            $"{(now is null ? "Nobody looked in their bags and armoury chest." : "Their bags and armoury chest were looked at.")}"
+            + (places.Length > 0 ? $" Known {Storage.Age}: {string.Join("; ", places.Select(place => place.Name))}." : "")
+            + (unknown.Count > 0 ? $" Can't be seen: {string.Join("; ", unknown)}. Don't say that they don't have an item: say where it wasn't, and what they can open once to know." : ""));
+    }
+
+    private static Kept From(BagsNow? now)
     {
         if (now is null)
             return new(new Dictionary<uint, string>(), $"Nobody looked in the saddlebag. {Elsewhere} Don't say that they don't have an item: say where you looked, and that the saddlebag is missing.");

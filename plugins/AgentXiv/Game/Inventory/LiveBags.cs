@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using AgentXiv.Game.State;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Config;
 using AgentXiv.Game.Actions;
@@ -18,7 +19,7 @@ namespace AgentXiv.Game.Inventory;
 /// The running game's bags, in the order the player sees. That order is the game's own list of which real slot each shown slot
 /// stands for. Sorting changes it, and so can a slot becoming empty, so it's read again for every move.
 /// </summary>
-internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerState player, ICondition condition, IGameConfig config, IDataManager data) : IBags
+internal sealed class LiveBags(LiveGame game, ItemKinds kinds, IPlayerState player, ICondition condition, IGameConfig config, IDataManager data, ArmoireStore armoires) : IBags
 {
     private const int WornSlots = 14;
     private const ushort FullCondition = 30000;
@@ -29,10 +30,18 @@ internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerSta
     /// <summary>The game's answers for the job and level of now.</summary>
     private readonly Dictionary<(uint Item, bool IsHighQuality), string?> refusals = [];
     private (uint Job, int Level) refusalsFor;
+    private readonly StorageReader storage = new(kinds, data);
 
     public Job? FindJob(string name) => kinds.FindJob(name);
 
     public Task<BagsNow?> ReadAsync(CancellationToken ct) => game.RunAsync(() => player.IsLoaded ? Read().Now : null, ct);
+
+    public async Task<Storage?> ReadStorageAsync(CancellationToken ct)
+    {
+        var character = await game.RunAsync(() => player.IsLoaded ? player.ContentId : 0, ct).ConfigureAwait(false);
+        var armoire = character == 0 ? null : armoires.Read(character);
+        return await game.RunAsync(() => player.IsLoaded && player.ContentId == character ? storage.Read(armoire) : null, ct).ConfigureAwait(false);
+    }
 
     public Task<string?> MoveAsync(Move move, CancellationToken ct) => game.RunAsync(() => Act(now => ItemMover.Move(now.Now, now.Slots, move)), ct);
 
@@ -45,7 +54,7 @@ internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerSta
     private string? Act(Func<(BagsNow Now, Dictionary<Spot, (InventoryType, ushort)> Slots), string?> act) =>
         player.IsLoaded ? act(Read()) : "No character is in the world.";
 
-    private (BagsNow Now, Dictionary<Spot, (InventoryType Type, ushort Slot)> Slots) Read()
+    private unsafe (BagsNow Now, Dictionary<Spot, (InventoryType Type, ushort Slot)> Slots) Read()
     {
         var manager = InventoryManager.Instance();
         var order = ItemOrderModule.Instance();
@@ -136,7 +145,7 @@ internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerSta
     }
 
     /// <summary>Whether the server hasn't answered an earlier move yet.</summary>
-    private static bool IsWaiting(InventoryManager* manager)
+    private static unsafe bool IsWaiting(InventoryManager* manager)
     {
         foreach (ref var operation in manager->PendingOperations)
         {
@@ -147,7 +156,7 @@ internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerSta
         return false;
     }
 
-    private Stack? ReadStack(InventoryItem* item)
+    private unsafe Stack? ReadStack(InventoryItem* item)
     {
         var isLink = item->IsSymbolic;
         if (isLink)
@@ -171,7 +180,7 @@ internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerSta
     }
 
     /// <summary>The game stores them as materia that is no item.</summary>
-    private string ReadChosenStats(InventoryItem* item)
+    private unsafe string ReadChosenStats(InventoryItem* item)
     {
         var stats = new SortedDictionary<string, int>(StringComparer.Ordinal);
         for (var slot = 0; slot < item->Materia.Length; slot++)
@@ -188,7 +197,7 @@ internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerSta
 
     private const uint EternityRing = 8575;
 
-    private List<Stack> ReadKeyItems(InventoryManager* manager)
+    private unsafe List<Stack> ReadKeyItems(InventoryManager* manager)
     {
         var items = new List<Stack>();
         var container = manager->GetInventoryContainer(InventoryType.KeyItems);
@@ -202,7 +211,7 @@ internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerSta
         return items;
     }
 
-    private static List<GearSet> ReadSets()
+    private static unsafe List<GearSet> ReadSets()
     {
         var sets = new List<GearSet>();
         var module = RaptureGearsetModule.Instance();
@@ -224,7 +233,7 @@ internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerSta
         return sets;
     }
 
-    private Wearer ReadWearer(Dictionary<Spot, Stack> stacks)
+    private unsafe Wearer ReadWearer(Dictionary<Spot, Stack> stacks)
     {
         var id = player.ClassJob.RowId;
         var job = kinds.FindJob(id) ?? throw new InvalidOperationException("The game isn't ready.");
@@ -249,7 +258,7 @@ internal sealed unsafe class LiveBags(LiveGame game, ItemKinds kinds, IPlayerSta
             other => levels.GetValueOrDefault(other), kinds.FindJob, item => kinds.Find(item)?.Name);
     }
 
-    private string? AskGame(Stack stack, byte? job = null, int level = 0)
+    private unsafe string? AskGame(Stack stack, byte? job = null, int level = 0)
     {
         var state = GamePlayer.Instance();
         var reason = InventoryManager.CanEquip(stack.Kind.Id + (stack.IsHighQuality ? HighQuality : 0), state->Race, state->Sex, (ushort)(job is null ? state->CurrentLevel : level),

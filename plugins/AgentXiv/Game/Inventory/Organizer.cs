@@ -15,6 +15,9 @@ public interface IBags
     /// <summary>What is in them now, or null when no character is in the world.</summary>
     Task<BagsNow?> ReadAsync(CancellationToken ct);
 
+    /// <summary>What the player keeps elsewhere, as the game remembers it. Null when that isn't known.</summary>
+    Task<Storage?> ReadStorageAsync(CancellationToken ct) => Task.FromResult<Storage?>(null);
+
     /// <summary>Asks the game for one move. Returns why not, or null when the game took it.</summary>
     Task<string?> MoveAsync(Move move, CancellationToken ct);
 
@@ -79,6 +82,8 @@ public sealed class Organizer(IBags bags, ItemNotes? notes = null, ChangeStore? 
     private readonly Dictionary<string, string> asked = new(StringComparer.OrdinalIgnoreCase);
 
     public Job? FindJob(string name) => bags.FindJob(name);
+
+    public Task<Storage?> ReadStorageAsync(CancellationToken ct) => bags.ReadStorageAsync(ct);
 
     public ItemNotes Notes { get; } = notes ?? new();
 

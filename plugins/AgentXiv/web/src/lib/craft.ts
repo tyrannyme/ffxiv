@@ -8,6 +8,8 @@ export type CraftLine = {
   have: number;
   saddlebag?: number;
   missing: number;
+  /** What retainers have of it, which isn't counted: "12 with the retainer Pebble". */
+  elsewhere?: string;
   /** What it goes into, when that is another part. */
   for?: string;
   how: "have" | "merchant" | "market" | "craft" | "gather" | "other";

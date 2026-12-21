@@ -275,6 +275,7 @@ function Details({
     canCraft,
     craft,
     crafter,
+    elsewhere,
     gather,
     have,
     how,
@@ -297,6 +298,7 @@ function Details({
         {have + (saddlebag ?? 0) > 0
           ? `You have ${number.format(have + (saddlebag ?? 0))} of ${number.format(need)}${stored}. `
           : null}
+        {elsewhere ? `Not counted: ${elsewhere}. ` : null}
         {buy !== undefined && missing > 1 && how !== "craft"
           ? `About ${number.format(Math.round(buy / missing))} each. `
           : null}

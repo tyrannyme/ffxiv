@@ -12,6 +12,9 @@ public sealed record Workshop(
 {
     public long Gil { get; init; }
 
+    /// <summary>What is with the retainers, as text: "12 with the retainer Pebble". It isn't counted, because it has to be fetched. Null when nobody looked.</summary>
+    public IReadOnlyDictionary<uint, string>? OnRetainers { get; init; }
+
     /// <summary>The crafters the player is a specialist in.</summary>
     public IReadOnlySet<uint> Specialties { get; init; } = new HashSet<uint>();
 
