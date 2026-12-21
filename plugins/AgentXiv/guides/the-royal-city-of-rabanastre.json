@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -296,7 +296,7 @@
             "mechanicName": "Sand Spheres",
             "command": "Kill your alliance's Sand Sphere before To Dust.",
             "see": "Three Sand Spheres spawn at the alliance sectors",
-            "detail": "Each alliance takes one. A Sphere that completes To Dust causes a raid wipe; return to the Command Tower after it dies.",
+            "detail": "Each alliance takes one. A Sphere that completes To Dust hits everyone very hard and can wipe the raid; return to the Command Tower after it dies.",
             "cues": ["adds", "raidwide"],
             "castActionIds": [9673],
             "trust": {
@@ -309,7 +309,7 @@
               "deadly": true,
               "see": "Three Sand Spheres appear and start a long cast.",
               "do": "Kill the Sphere of your alliance.",
-              "say": "One for each alliance. If a single one finishes its cast, everyone dies. After that go back to the tower, if it still stands."
+              "say": "One for each alliance. Kill them all before their cast ends, or it can kill everyone. After that go back to the tower, if it still stands."
             }
           },
           {
@@ -763,7 +763,7 @@
             "castBar": {
               "abilityName": "Royal Blood",
               "alternateAbilityNames": ["Unholy Sacrifice"],
-              "sourceIds": ["bossmod"]
+              "sourceIds": ["bossmod", "bossmod-reborn", "seagm"]
             },
             "trust": {
               "facts": "corroborated",
@@ -774,7 +774,7 @@
             "glance": {
               "see": "Shades appear, each tied to a player.",
               "do": "Kill the Shades fast.",
-              "say": "If one finishes its cast, it hits everyone hard and counts like a command you got wrong. Bring them together and hit them all."
+              "say": "If one finishes its cast, it hits everyone hard and counts like a command you got wrong. Don’t bring two linked Shades together."
             }
           },
           {
@@ -875,7 +875,7 @@
         "title": "The Royal City of Rabanastre",
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Royal_City_of_Rabanastre?oldid=1579954",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1579954"
       },
       {
@@ -883,23 +883,23 @@
         "title": "The Royal City of Rabanastre (Normal)",
         "url": "https://ffxiv.guide/sb/the-royal-city-of-rabanastre",
         "kind": "community",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cavendish",
         "title": "Return to Ivalice",
         "url": "https://cavendishquests.wordpress.com/instances/alliance-raids/return-to-ivalice/",
         "kind": "community",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Royal City of Rabanastre",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Alliance",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Stormblood/Alliance",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -908,7 +908,24 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod-reborn",
+        "title": "BossModReborn: The Royal City of Rabanastre",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/Stormblood/Alliance",
+        "kind": "code",
+        "author": "The Combat Reborn Team",
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "seagm",
+        "title": "FFXIV: The Royal City of Rabanastre Guide",
+        "url": "https://news.seagm.com/ffxiv-the-royal-city-of-rabanastre-guide/",
+        "kind": "article",
+        "author": "SEAGM",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-gamerescape",

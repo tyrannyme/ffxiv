@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -182,7 +182,7 @@
             "glance": {
               "see": "Half of the floor turns white, the other half red.",
               "do": "Stand on the other color this time.",
-              "say": "White is in front of him, red behind. Each one marks you, and the same color again hurts more every time. The first one is free."
+              "say": "White is in front of him, red behind. Each one marks you. The same color twice hurts a lot, and three times in a row kills."
             }
           },
           {
@@ -703,7 +703,7 @@
             },
             "glance": {
               "see": "The boss is gone and comes back at another side.",
-              "do": "Get out of the middle, to her side.",
+              "do": "Get out from in front of her.",
               "say": "She fires a huge beam straight ahead, through the middle. Nothing on the floor shows it, and the cast takes under 3 seconds."
             }
           },
@@ -749,9 +749,10 @@
               "sourceIds": ["bossmod", "cgwiki", "thonky"]
             },
             "glance": {
+              "deadly": true,
               "see": "Yellow circles appear and comets fall slowly.",
               "do": "Stand in an empty circle.",
-              "say": "One player in each is enough and takes only a small hit. Every empty one hits all three groups."
+              "say": "One player in each is enough and takes only a small hit. Every empty one hits all three groups, and several wipe the raid."
             }
           }
         ]
@@ -771,7 +772,7 @@
         "title": "The World of Darkness",
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_World_of_Darkness?oldid=1596440",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1596440"
       },
       {
@@ -779,7 +780,7 @@
         "title": "The World of Darkness — Alliance Raid Guide",
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/the-world-of-darkness-duty",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "final-fantasy-insider",
@@ -791,11 +792,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: The World of Darkness",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Alliance",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Alliance",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -804,14 +805,14 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "latetothepartyfinder",
         "title": "latetothepartyfinder.com: The World of Darkness",
         "url": "https://latetothepartyfinder.com/2021-first-timers-guide-world-of-darkness/",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -113,7 +113,7 @@
             "mechanicName": "Ventilator buttons",
             "command": "Clear the Knot, then use buttons only to purge poison.",
             "see": "A Pagan's Knot survives long enough to poison the air",
-            "detail": "Each group covers its button. The poison stops when all three are pressed.",
+            "detail": "Each group covers its button. The poison stops when all three are pressed. A button with static on it kills whoever stands on it.",
             "cues": ["poison", "sequence"],
             "trust": {
               "facts": "corroborated",
@@ -122,9 +122,9 @@
               "sourceIds": ["console-games-wiki", "lodestone-guide"]
             },
             "glance": {
-              "see": "A Pagan’s Knot grows at the foot of the trees.",
+              "see": "A Pagan’s Knot among the monsters.",
               "do": "Kill the Knot before anything else.",
-              "say": "Left alone, it poisons the air for everyone. If that happens, each group stands on its own button until the poison is gone."
+              "say": "Left alone, it poisons the air. Then each group stands on its own button until it clears. Never on one with static: that kills."
             }
           }
         ]
@@ -304,7 +304,7 @@
             "mechanicName": "Void Pact",
             "command": "Kill the Foobars before he can eat them.",
             "see": "Black portals open over the platforms, and Foobars come out",
-            "detail": "Beckon pulls everything in a wide cone to his mouth. Every Foobar he eats makes Pestilence, the hit on everyone, much harder.",
+            "detail": "Beckon pulls everything in a wide cone to his mouth. Every Foobar he eats makes Pestilence, the hit on everyone, much harder. A raised platform softens Pestilence.",
             "cues": ["adds", "sequence"],
             "castActionIds": [5183, 5184, 5188],
             "castBar": {
@@ -331,14 +331,14 @@
                 {
                   "casts": [5184],
                   "see": "A wide cone appears in front of him.",
-                  "do": "Get out, and take the Foobars along.",
+                  "do": "Get out of the cone.",
                   "say": "Everything in the cone is pulled to his mouth. Every Foobar he eats makes the next big hit on everyone harder."
                 },
                 {
                   "casts": [5188],
                   "see": "Pestilence in his cast bar.",
-                  "do": "Heal up, he hits everyone.",
-                  "say": "It hits the whole room, and much harder if he has eaten Foobars."
+                  "do": "Get up on a raised platform.",
+                  "say": "It hits the whole room, far harder if he has eaten Foobars. Up on a platform it hurts less."
                 }
               ]
             }
@@ -523,7 +523,7 @@
         "title": "The Void Ark",
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Void_Ark?oldid=1550960",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1550960"
       },
       {
@@ -531,7 +531,7 @@
         "title": "Final Fantasy XIV Raid Visual Guide: Void Ark",
         "url": "https://www.ffxiv100.com/2015/11/16/final-fantasy-xiv-raid-visual-guide-void-ark/",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "lodestone-guide",
@@ -550,11 +550,20 @@
       {
         "id": "bossmod",
         "title": "BossMod: The Void Ark",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Alliance",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Heavensward/Alliance",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmodreborn",
+        "title": "BossModReborn: The Void Ark",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/Heavensward/Alliance",
+        "kind": "code",
+        "author": "BossModReborn contributors",
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game8",
@@ -568,7 +577,7 @@
         "title": "gameranbu.jp: The Void Ark",
         "url": "https://gameranbu.jp/ff14/b516f0972776a4cf0e95",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

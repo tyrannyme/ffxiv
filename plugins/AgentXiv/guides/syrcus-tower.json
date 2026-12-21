@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -115,7 +115,7 @@
               "deadly": true,
               "see": "Scylla starts a very long cast of Daybreak.",
               "do": "Stand on your group’s lit platform.",
-              "say": "Most of your group has to be on it, or no shield comes up. Without the shield you all turn to stone."
+              "say": "Everybody in your group gets on it. Without the shield you all turn to stone."
             }
           }
         ]
@@ -305,7 +305,7 @@
               "deadly": true,
               "see": "Xande is gone, and circles appear as targets.",
               "do": "Kill the edge ones, then the middle.",
-              "say": "Each group takes the one on its side, then all hit the middle one. If the big meteor lands there, everybody dies."
+              "say": "Each group takes those on its side, then all hit the middle one. If the big meteor lands there, everybody dies."
             }
           },
           {
@@ -366,10 +366,10 @@
       {
         "id": "cgwiki",
         "title": "Syrcus Tower",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/Syrcus_Tower?oldid=1439163",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/Syrcus_Tower?oldid=1600807",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
-        "revision": "oldid 1439163"
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "oldid 1600807"
       },
       {
         "id": "gamer-escape",
@@ -384,7 +384,7 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/syrcus-tower-duty",
         "kind": "article",
         "revision": "2025-01-01",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "gamefaqs",
@@ -396,25 +396,25 @@
       {
         "id": "bossmod",
         "title": "BossMod: Syrcus Tower",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Alliance",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Alliance",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
         "title": "ffxivinfo.com: Syrcus Tower",
         "url": "https://www.ffxivinfo.com/?p=2611",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "latetothepartyfinder",
         "title": "latetothepartyfinder.com: Syrcus Tower",
         "url": "https://latetothepartyfinder.com/2021-first-timers-guide-syrcus-tower/",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

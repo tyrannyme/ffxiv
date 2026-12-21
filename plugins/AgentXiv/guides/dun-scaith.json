@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -94,7 +94,7 @@
             "glance": {
               "see": "One or two players get Doom.",
               "do": "Doom on you? Stay near a healer.",
-              "say": "Only a healer can take it off you, and you die when its timer runs out.",
+              "say": "A healer or a bard has to take it off you, or you die when its timer runs out.",
               "job": "healer",
               "roles": {
                 "healer": {
@@ -305,6 +305,83 @@
               "do": "Turn your back to it.",
               "say": "If you look at it when the cast ends, you turn to stone and can’t dodge what comes next."
             }
+          },
+          {
+            "id": "ferdiad-jesters-reward",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Jester’s Reward",
+            "command": "Get out of the half of the room in front of him.",
+            "see": "Ferdiad casts Jester’s Reward after the fools",
+            "detail": "He hits half of the room in front of him, and whoever is caught there dies.",
+            "cues": ["cleave"],
+            "castActionIds": [7331],
+            "castBar": {
+              "abilityName": "Jester’s Reward",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "console-wiki", "pocket-guide"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Jester’s Reward in his cast bar.",
+              "do": "Get to the half behind him.",
+              "say": "He hits half the room in front of him, and anyone caught there dies. The cast takes 8 seconds."
+            }
+          }
+        ]
+      },
+      {
+        "id": "proto-ultima",
+        "order": 25,
+        "kind": "boss",
+        "name": "Proto Ultima",
+        "bossNameId": 3780,
+        "watch": {
+          "objectiveIndex": 3,
+          "enterWhen": [
+            {
+              "type": "target",
+              "names": ["Proto Ultima"],
+              "nameIds": [3780]
+            }
+          ]
+        },
+        "cards": [
+          {
+            "id": "proto-ultima-aether-collectors",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Supernova and Aether Collectors",
+            "command": "Destroy the three Aether Collectors.",
+            "see": "Proto Ultima can’t be targeted, three Aether Collectors stand and Supernova casts",
+            "detail": "All three collectors have to be destroyed to make the boss open to attacks again. If the long Supernova finishes first, the raid wipes.",
+            "cues": ["adds", "raidwide"],
+            "castActionIds": [7593, 7581],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "bossmodreborn", "cactbot", "console-wiki"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three Aether Collectors, and Supernova casts.",
+              "do": "Destroy the three Aether Collectors.",
+              "say": "The boss can’t be hurt until they are gone. If the long Supernova finishes, everyone dies.",
+              "cases": [
+                {
+                  "casts": [7581],
+                  "see": "A short Supernova cast.",
+                  "do": "Heal up, it hits everyone.",
+                  "say": "This short one hits the whole room. Only the long one, with the collectors out, wipes everyone."
+                }
+              ]
+            }
           }
         ]
       },
@@ -396,6 +473,14 @@
               "see": "A marker in the arena, then Connla appears there.",
               "do": "Get away from the marker, then kill her.",
               "say": "The closer you are when it lands, the more it hurts. Keep her far from Scathach, and kill her first, or she can wipe everyone.",
+              "cases": [
+                {
+                  "casts": [7378],
+                  "see": "Connla casts Full Swing.",
+                  "do": "Kill Connla now.",
+                  "say": "It hits the whole room. Left alive, she can wipe everyone."
+                }
+              ],
               "roles": {
                 "tank": {
                   "do": "Pull Connla away from Scathach.",
@@ -545,7 +630,7 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Diabolic Gate",
-            "command": "Enter the glowing gate and kill Shadow Dahak.",
+            "command": "Send a group through the gate to kill Shadow Dahak.",
             "see": "A large central Diabolic Gate opens with a glowing circle",
             "detail": "Send a group through while the rest kill the outside Deathgates. Failure to kill the add inside wipes the raid; the portal arena's outer edge is lethal.",
             "cues": ["adds", "sequence"],
@@ -559,14 +644,14 @@
             "glance": {
               "deadly": true,
               "see": "A big gate with a glowing circle in the middle.",
-              "do": "Step in and kill the dragon inside.",
-              "say": "If it isn’t dead in time, everyone dies. Inside, don’t touch the outer edge, it kills you. The others kill the small gates outside.",
+              "do": "Some go in, the rest kill small gates.",
+              "say": "If the dragon inside isn’t dead in time, everyone dies. Inside, don’t touch the outer edge, it kills you.",
               "cases": [
                 {
                   "casts": [7189],
                   "see": "A big gate with a glowing circle in the middle.",
-                  "do": "Step in and kill the dragon inside.",
-                  "say": "You have 28 seconds, or everyone dies. Inside, don’t touch the outer edge, it kills you. The others kill the small gates outside."
+                  "do": "Some go in, the rest kill small gates.",
+                  "say": "Those inside have 28 seconds to kill the dragon, or everyone dies. Don’t touch the outer edge in there, it kills you."
                 },
                 {
                   "casts": [7188],
@@ -666,7 +751,7 @@
         "title": "Dun Scaith",
         "url": "https://ffxiv.consolegameswiki.com/wiki/Dun_Scaith?oldid=1536722",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1536722"
       },
       {
@@ -674,7 +759,7 @@
         "title": "Dun Scaith (Normal)",
         "url": "https://ffxiv.guide/hw/dun-scaith",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ravens-reminders",
@@ -682,7 +767,7 @@
         "url": "https://ravensreminders.com/tldrguide/dun-scaith/",
         "kind": "article",
         "author": "Raven's Reminders",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -694,13 +779,22 @@
         "retrievedAt": "2026-08-09T00:00:00.000Z"
       },
       {
+        "id": "bossmodreborn",
+        "title": "BossModReborn: Dun Scaith",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/Heavensward/Alliance",
+        "kind": "code",
+        "author": "BossModReborn contributors",
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
         "id": "bossmod",
         "title": "BossMod: Dun Scaith",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Alliance",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Heavensward/Alliance",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -709,7 +803,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

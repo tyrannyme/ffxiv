@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -278,7 +278,7 @@
             "mechanicName": "Time Bomb",
             "command": "Step into a circle to turn its hand away from the group.",
             "see": "Four circles with a clock hand appear around the middle",
-            "detail": "Each circle hits a quarter of the arena where its hand points. The hand turns by a quarter each time somebody steps in, but not while somebody already stands there. Standing in the circle itself doesn’t hurt.",
+            "detail": "Each circle hits a wide cone where its hand points. The hand turns by a quarter each time somebody steps in, but not while somebody already stands there. Standing in the circle itself doesn’t hurt.",
             "cues": ["cleave"],
             "castActionIds": [11494, 11495],
             "castBar": {
@@ -463,25 +463,25 @@
                   "casts": [11466],
                   "see": "He casts Divide by Three.",
                   "do": "Make 3, 6, 9 or 12 with your HP.",
-                  "say": "With 1, 4 or 7 HP go to circle 2. With 2, 5 or 8 HP go to circle 1. With 3 or 6 HP stay out of all the circles."
+                  "say": "With 1, 4 or 7 HP go to circle 2. With 2, 5 or 8 HP go to circle 1. With 3, 6 or 9 HP stay out of all the circles."
                 },
                 {
                   "casts": [11468],
                   "see": "He casts Divide by Four.",
                   "do": "Make 4, 8 or 12 with your HP.",
-                  "say": "With 1 or 5 HP go to circle 3. With 2 or 6 HP go to circle 2. With 3 or 7 HP go to circle 1. With 4 or 8 HP stay out of all of them."
+                  "say": "With 1, 5 or 9 HP go to circle 3. With 2 or 6 HP go to circle 2. With 3 or 7 HP go to circle 1. With 4 or 8 HP stay out of all of them."
                 },
                 {
                   "casts": [11469],
                   "see": "He casts Divide by Five.",
                   "do": "Make 5 or 10 with your HP.",
-                  "say": "With 1 or 6 HP go to circle 4. With 2 or 7 go to circle 3. With 3 or 8 go to circle 2. With 4 go to circle 1. With 5 stay out."
+                  "say": "With 1 or 6 HP go to circle 4. With 2 or 7 go to circle 3. With 3 or 8 go to circle 2. With 4 or 9 go to circle 1. With 5 stay out."
                 },
                 {
                   "casts": [11470],
                   "see": "He casts Indivisible.",
                   "do": "Make 2, 3, 5, 7 or 11 with your HP.",
-                  "say": "With 1, 4 or 6 HP go to circle 1. With 8 HP go to circle 3. With 2, 3, 5 or 7 HP stay out. The number 1 doesn’t count."
+                  "say": "With 1, 4 or 6 HP go to circle 1. With 9 go to circle 2. With 8 go to circle 3. With 2, 3, 5 or 7 HP stay out. The number 1 doesn’t count."
                 },
                 {
                   "casts": [11464, 11613],
@@ -694,7 +694,7 @@
             "mechanicName": "Rake",
             "command": "Keep out of his path. Arrows show his next turn.",
             "see": "A big arrow appears at Yiazmat, and he leaps across the arena",
-            "detail": "He jumps several times straight ahead and hits 10 yalms around each landing. Arrows that spin around him show which way he turns next. A hit throws you back, maybe into the next landing. Without the arrow, Rake is a heavy hit on the tank.",
+            "detail": "He jumps several times straight ahead and hits 10 yalms around each landing. Arrows that spin around him show which way he turns next. A hit hurts and lowers your damage. Without the arrow, Rake is a heavy hit on the tank.",
             "cues": ["lane", "sequence", "tankbuster"],
             "castActionIds": [11324, 11826, 11302, 11598],
             "castBar": {
@@ -809,7 +809,7 @@
         "title": "The Ridorana Lighthouse",
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Ridorana_Lighthouse?oldid=1588336",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1588336"
       },
       {
@@ -817,7 +817,7 @@
         "title": "The Ridorana Lighthouse (Normal)",
         "url": "https://ffxiv.guide/sb/the-ridorana-lighthouse",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "lodestone",
@@ -825,7 +825,7 @@
         "url": "https://na.finalfantasyxiv.com/lodestone/character/1039312/blog/4025957/",
         "kind": "community",
         "author": "Tiercel Noire",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "gameskinny",
@@ -846,11 +846,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: The Ridorana Lighthouse",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Stormblood/Alliance",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Stormblood/Alliance",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -859,7 +859,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-gamerescape",

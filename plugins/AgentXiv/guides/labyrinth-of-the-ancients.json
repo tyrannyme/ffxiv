@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence",
@@ -266,10 +266,10 @@
             "id": "allagan-bomb-napalms",
             "type": "lead",
             "placement": "lead",
-            "mechanicName": "Allagan Napalms",
-            "command": "Kill Napalms before they reach the center bomb.",
-            "see": "Small Napalms move from each lane toward the middle",
-            "detail": "Napalms explode when they reach the central Allagan Bomb. The bomb remains invulnerable while any Vassago lives, so return to your lane's Vassago after stopping the adds.",
+            "mechanicName": "Balloons and Napalms",
+            "command": "Kill Balloons and Napalms before the bomb.",
+            "see": "Balloons and Napalms appear and head for the middle",
+            "detail": "Balloons and Napalms explode at the central Allagan Bomb, and if enough reach it the raid wipes. The bomb remains invulnerable while any Vassago lives, so return to your lane's Vassago after stopping the adds.",
             "cues": ["adds", "raidwide"],
             "roleNotes": {
               "tank": "Keep your Vassago in its lane and face it away from players."
@@ -278,16 +278,17 @@
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "late-party-finder", "bossmod"]
+              "sourceIds": ["cgwiki", "late-party-finder", "bossmod", "dindeen"]
             },
             "glance": {
+              "deadly": true,
               "see": "Small bombs head for the big one in the middle.",
               "do": "Kill them before they get there.",
-              "say": "Each one that gets there explodes. Then go back to your own Vassago, because the big bomb can’t be hurt while one lives.",
+              "say": "If enough get there, everybody dies. Then go back to your own Vassago, because the big bomb can’t be hurt while one lives.",
               "roles": {
                 "tank": {
                   "do": "Keep your Vassago in its lane.",
-                  "say": "Turn it away from the others, because it hits in front without a warning. The damage dealers take the small bombs."
+                  "say": "Turn it away from the others, because it hits in front without a warning."
                 }
               }
             }
@@ -360,7 +361,7 @@
               "roles": {
                 "tank": {
                   "do": "Turn the Iron Giants from the rocks.",
-                  "say": "Their swings break the comets, and without a comet everybody dies to Ecliptic Meteor. Marked yourself? Drop yours outside his ring."
+                  "say": "They break comets, and without a comet everybody dies to Ecliptic Meteor. Marked yourself? Drop yours outside his ring."
                 }
               }
             }
@@ -408,7 +409,7 @@
               "deadly": true,
               "see": "Phlegethon walks to the middle and casts.",
               "do": "Run to your own group’s platform.",
-              "say": "You have about 7 seconds. Each platform needs most of its group on it, or no shield comes up and everybody dies."
+              "say": "You have about 7 seconds. With too few players on a platform, no shield comes up and everybody dies."
             }
           },
           {
@@ -457,7 +458,7 @@
         "title": "The Labyrinth of the Ancients",
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Labyrinth_of_the_Ancients?oldid=1598965",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1598965"
       },
       {
@@ -467,16 +468,33 @@
         "kind": "article",
         "author": "Banesworth",
         "revision": "2021-08-16",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Labyrinth of the Ancients",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Alliance",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Alliance",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "thonky",
+        "title": "The Labyrinth of the Ancients — Alliance Raid Guide",
+        "url": "https://thonky.com/final-fantasy-xiv/duties/the-labyrinth-of-the-ancients",
+        "kind": "article",
+        "author": "Thonky",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "dindeen",
+        "title": "FFXIV ARR: Labyrinth of the Ancients Crystal Tower Guide",
+        "url": "https://dindeen.wordpress.com/2014/02/06/ffxiv-ct/",
+        "kind": "article",
+        "author": "Dindeen",
+        "revision": "2014-02-06",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }
