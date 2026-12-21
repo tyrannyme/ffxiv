@@ -3,6 +3,7 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
+using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.DevHost;
@@ -106,6 +107,46 @@ public sealed class OutfitTests
         Assert.Equal((12 * 84, 2 * 84), ReadSize(sheet));
         // Up to 1 MB each would be sent with every step of an answer.
         Assert.True(sheet.Length < 20_000);
+    }
+
+    [Fact]
+    public async Task Each_piece_has_its_place_on_a_plate()
+    {
+        var ring = InventoryTests.Gear(57, "Moon Ring", Place.Rings, 11);
+        var band = new GameFiles(null!, new GameNames([new ItemMatch(53, "Moon Skirt", 1, "", 1, 1, true, IsWorn: true), new ItemMatch(57, "Moon Ring", 1, "", 1, 1, true, IsWorn: true)],
+            new Dictionary<uint, string>(), [], [], Gear: new Dictionary<uint, GearMatch> { [53] = new([6], Skirt.Jobs), [57] = new([11, 12], ring.Jobs) }, Dyes: []));
+        var game = new PlateGame();
+        Assert.True((bool)(await new OutfitCards(band, game).FillPlateAsync("57.53.57", default))["filled"]!);
+        // A plate has no belt, and the second ring goes on the other hand.
+        Assert.Equal([10, 5, 11], game.Pieces.Select(piece => piece.Slot));
+        Assert.NotNull((await new OutfitCards(band, game).FillPlateAsync("57.57.57", default))["problem"]);
+    }
+
+    [Fact]
+    public void A_plate_takes_the_piece_that_needs_the_fewest_dyes()
+    {
+        var (black, red) = (Files.Dyes[0], Files.Dyes[1]);
+        PlateSource Has(PlateSourceIn place, uint id, uint first = 0, uint second = 0) => new(place, id, 51, [first, second]);
+        uint? Choose(Dye? first, Dye? second, params PlateSource[] sources) => new PlatePiece(3, 51, "Moon Gown", [first, second]).Choose(sources)?.Id;
+
+        Assert.Null(Choose(null, null));
+        Assert.Equal(2u, Choose(black, red, Has(PlateSourceIn.Dresser, 1, 2, 1), Has(PlateSourceIn.Dresser, 2, 1), Has(PlateSourceIn.Armoire, 3)));
+        // Without a dye, one that was never dyed.
+        Assert.Equal(3u, Choose(null, null, Has(PlateSourceIn.Dresser, 1, 2), Has(PlateSourceIn.Armoire, 3)));
+        Assert.Equal(1u, Choose(red, null, Has(PlateSourceIn.Armoire, 3), Has(PlateSourceIn.Dresser, 1)));
+        // What was saved on the plate already uses up nothing.
+        Assert.Equal(9u, Choose(red, null, Has(PlateSourceIn.Dresser, 1, 2), Has(PlateSourceIn.Plate, 9, 2)));
+    }
+
+    private sealed class PlateGame : QuietGame
+    {
+        public IReadOnlyList<PlatePiece> Pieces { get; private set; } = [];
+
+        public override Task<PlateResult> FillPlateAsync(IReadOnlyList<PlatePiece> pieces, CancellationToken ct)
+        {
+            Pieces = pieces;
+            return Task.FromResult(new PlateResult(null, []));
+        }
     }
 
     private static Task<ToolResult> AskAsync(string tool, string arguments) =>

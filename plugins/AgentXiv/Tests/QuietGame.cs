@@ -35,6 +35,8 @@ internal class QuietGame : ILiveGame
 
     public virtual Task<string?> SetFlagAsync(string zone, float x, float y, CancellationToken ct) => Task.FromResult<string?>("Not now.");
 
+    public virtual Task<PlateResult> FillPlateAsync(IReadOnlyList<PlatePiece> pieces, CancellationToken ct) => Task.FromResult(new PlateResult("Not now.", []));
+
     public virtual Task<string?> TryOnAsync(IReadOnlyList<OutfitPiece> pieces, CancellationToken ct) => Task.FromResult<string?>("Not now.");
 
     public virtual Task<Standings?> GetStandingsAsync(IReadOnlyList<GameThing> things, CancellationToken ct) => Task.FromResult<Standings?>(null);

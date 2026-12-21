@@ -11,13 +11,16 @@ namespace AgentXiv.Game.Looks;
 /// <summary>The card of an outfit in an answer. The AI chose the pieces, and everything the card says about them is from the game.</summary>
 public sealed class OutfitCards(GameFiles files, ILiveGame? game)
 {
+    private const string NoOutfit = "The game has no such outfit.";
+    private const string NoGame = "Your game is still busy loading. Try again in a moment.";
+
     /// <summary>Worn slots, from top to bottom as somebody looks at a person.</summary>
     private static readonly int[] Order = [2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 0, 1];
 
     public async Task<JsonObject> DescribeAsync(string code, CancellationToken ct)
     {
         if (OutfitPiece.Read(code) is not { } pieces || pieces.Any(piece => files.FindItem(piece.Item) is null))
-            return new JsonObject { ["problem"] = "The game has no such outfit." };
+            return new JsonObject { ["problem"] = NoOutfit };
 
         var now = game?.Organizer is { } organizer && await organizer.LookAsync(ct).ConfigureAwait(false) is { } look ? look.Now : null;
         var storage = now is null ? null : await game!.Organizer!.ReadStorageAsync(ct).ConfigureAwait(false);
@@ -55,11 +58,37 @@ public sealed class OutfitCards(GameFiles files, ILiveGame? game)
     /// <summary>The player pressed the button. Answers with a problem, or null when the outfit is in the game's fitting window.</summary>
     public async Task<string?> TryOnAsync(string code, CancellationToken ct)
     {
-        // What goes to the game are numbers of clothes and dyes from its own files.
-        if (OutfitPiece.Read(code) is not { } pieces || pieces.Any(piece => files.FindGear(piece.Item) is null || new[] { piece.First, piece.Second }.Any(dye => dye > 0 && Find(dye) is null)))
-            return "The game has no such outfit.";
-        return game is null ? "Your game is still busy loading. Try again in a moment." : await game.TryOnAsync(pieces, ct).ConfigureAwait(false);
+        if (Check(code) is not { } pieces)
+            return NoOutfit;
+        return game is null ? NoGame : await game.TryOnAsync(pieces, ct).ConfigureAwait(false);
     }
+
+    /// <summary>The player pressed the button. Puts the outfit on the glamour plate they have open, and leaves saving it to them.</summary>
+    public async Task<JsonObject> FillPlateAsync(string code, CancellationToken ct)
+    {
+        if (Check(code) is not { } pieces)
+            return new JsonObject { ["problem"] = NoOutfit };
+        if (game is null)
+            return new JsonObject { ["problem"] = NoGame };
+
+        List<PlatePiece> places = [];
+        foreach (var piece in pieces)
+        {
+            // The second ring goes on the other hand.
+            if (files.FindGear(piece.Item)!.Slots.Select(PlatePiece.FindSlot).Where(slot => places.All(other => other.Slot != slot)).Cast<int?>().FirstOrDefault() is not { } free || free >= PlatePiece.Slots)
+                return new JsonObject { ["problem"] = NoOutfit };
+            places.Add(new(free, piece.Item, files.FindItem(piece.Item)!.Name, [Find(piece.First), Find(piece.Second)]));
+        }
+
+        var result = await game.FillPlateAsync(places, ct).ConfigureAwait(false);
+        return result.Problem is { } problem ? new JsonObject { ["problem"] = problem }
+            : new JsonObject { ["filled"] = true, ["notes"] = new JsonArray([.. result.Notes.Select(note => JsonValue.Create(note))]) };
+    }
+
+    /// <summary>What goes to the game are numbers of clothes and dyes from its own files. Null for anything else.</summary>
+    private IReadOnlyList<OutfitPiece>? Check(string code) =>
+        OutfitPiece.Read(code) is { } pieces && pieces.All(piece => files.FindGear(piece.Item) is not null && files.FindItem(piece.Item) is not null
+            && new[] { piece.First, piece.Second }.All(dye => dye == 0 || Find(dye) is not null)) ? pieces : null;
 
     private Dye? Find(uint id) => files.Dyes.FirstOrDefault(dye => dye.Id == id);
 }

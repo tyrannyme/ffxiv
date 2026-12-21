@@ -22,7 +22,7 @@ The AI writes words and links. The page makes the rest of them, from the game's 
 | `/craft/<number>` or `/craft/<number>/<amount>` on a line of its own | A card with what is still missing to make it, and whether to buy, gather or craft each part |
 | `/unlock/duty/<number>`, `/unlock/quest/<number>` or `/unlock/job/<number>` on a line of its own | What you need, where to start and the steps left to unlock it |
 | A list in which every item starts with `/unlock/…`, or several of those on lines of their own | One card with a row for each: the AI says why, the game says how many quests are left and what comes first. A row opens to all the steps |
-| `/outfit/<pieces and dyes>` on a line of its own | An outfit from head to toe: where each piece is, its dyes, and what is missing. Try it on shows it on the character, Another one asks the AI |
+| `/outfit/<pieces and dyes>` on a line of its own | An outfit from head to toe: where each piece is, its dyes, and what is missing. Try it on shows it on the character, Put it on a plate fills the glamour plate that is open and says what is different, Another one asks the AI |
 | `/goal/<id>` on a line of its own | One thing the player wants: how far each part is, and what is left for it today |
 | `/parties/<number>` on a line of its own | Parties that fit your job and gear, what their notes mean and why the others don’t fit |
 | A list in which every item starts with `/story/<number>` | One card with those events, and where the story goes on. An event that the player hasn’t reached isn’t shown |
@@ -33,7 +33,7 @@ The AI writes words and links. The page makes the rest of them, from the game's 
 | A tool's `facts.plan` | What would move, as icons. Lit moves, dim stays |
 | A tool's `facts.change` | The bags before and after, with Put it back. An arrow folds it down to its title |
 
-Anything that acts in the game starts with a press on a button that says what it does. Nothing presses it for the player, and no key that could be hit while typing does.
+Anything that acts in the game starts with a press on a button that says what it does, with the game's own picture for it. A button that asks the AI has a plain icon. What keeps or saves something comes last. Nothing presses it for the player, and no key that could be hit while typing does.
 
 ## Motion
 

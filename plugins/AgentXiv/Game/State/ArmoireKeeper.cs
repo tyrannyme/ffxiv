@@ -38,10 +38,14 @@ internal sealed unsafe class ArmoireKeeper : IDisposable
     public static IReadOnlyList<uint>? Read(IDataManager data) =>
         IsLoaded() ? [.. data.GetExcelSheet<Cabinet>().Where(row => row.Item.RowId != 0 && IsStored(row.RowId)).Select(row => row.Item.RowId)] : null;
 
+    /// <summary>The game's number for this item in the armoire, or null when it isn't there or nobody knows. Use it on the framework thread.</summary>
+    public static uint? FindPlace(IDataManager data, uint item) =>
+        IsLoaded() ? data.GetExcelSheet<Cabinet>().Where(row => row.Item.RowId == item && IsStored(row.RowId)).Select(row => (uint?)row.RowId).FirstOrDefault() : null;
+
     private static bool IsStored(uint row) => UIState.Instance()->Cabinet.IsItemInCabinet(row);
 
     /// <summary>It comes in two parts, and each has a state. The second one, right behind the first, has no name yet.</summary>
-    private static bool IsLoaded()
+    public static bool IsLoaded()
     {
         var armoire = &UIState.Instance()->Cabinet;
         return armoire->IsCabinetLoaded() && *((int*)armoire + 1) == *(int*)armoire;

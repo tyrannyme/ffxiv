@@ -51,6 +51,9 @@ public interface ILiveGame
     /// <summary>Shows clothes on the character in the game's fitting window, because the player pressed for it. Answers with a problem, or null when they're there.</summary>
     Task<string?> TryOnAsync(IReadOnlyList<OutfitPiece> pieces, CancellationToken ct);
 
+    /// <summary>Puts clothes on the glamour plate that is open, because the player pressed for it. Saving it is up to them.</summary>
+    Task<PlateResult> FillPlateAsync(IReadOnlyList<PlatePiece> pieces, CancellationToken ct);
+
     /// <summary>What only the running game knows about goals. Null when no character is in the world.</summary>
     Task<Standings?> GetStandingsAsync(IReadOnlyList<GameThing> things, CancellationToken ct);
 

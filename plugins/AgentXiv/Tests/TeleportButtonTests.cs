@@ -102,6 +102,26 @@ public sealed class TeleportButtonTests : IDisposable
         Assert.Equal([new OutfitPiece(100, 1)], Assert.Single(game.TriedOn));
     }
 
+    [Fact]
+    public async Task Only_the_button_on_our_page_puts_an_outfit_on_a_plate()
+    {
+        using (var refused = await PostAsync("/api/outfit/100/plate", "https://example.com"))
+            Assert.Equal(HttpStatusCode.Forbidden, refused.StatusCode);
+        using (var looked = await http.GetAsync("/api/outfit/100/plate"))
+            Assert.False(looked.IsSuccessStatusCode);
+        foreach (var unknown in new[] { "101/plate", "100-9/plate", "999/plate", "100/save", "100/plate/1" })
+        {
+            using var answer = await PostAsync($"/api/outfit/{unknown}", app.Address.TrimEnd('/'));
+            Assert.DoesNotContain("filled", await answer.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        }
+
+        Assert.Empty(game.OnThePlate);
+        using var filled = await PostAsync("/api/outfit/100-1/plate", app.Address.TrimEnd('/'));
+        Assert.Equal("""{"filled":true,"notes":["Moon Chair keeps the dye it has."]}""", await filled.Content.ReadAsStringAsync());
+        Assert.Equal((100u, "Moon Chair", 1u), Assert.Single(game.OnThePlate) is var piece ? (piece.Item, piece.Name, piece.Dyes[0]!.Id) : default);
+        Assert.Empty(game.TriedOn);
+    }
+
     [Theory]
     [InlineData("/teleport/4")]
     [InlineData("/api/teleport/Limsa")]
@@ -143,6 +163,14 @@ public sealed class TeleportButtonTests : IDisposable
         {
             Asked.Add((0, true));
             return Task.FromResult<string?>(zone == "Moon Harbor" ? null : "No such zone.");
+        }
+
+        public List<PlatePiece> OnThePlate { get; } = [];
+
+        public override Task<PlateResult> FillPlateAsync(IReadOnlyList<PlatePiece> pieces, CancellationToken ct)
+        {
+            OnThePlate.AddRange(pieces);
+            return Task.FromResult(new PlateResult(null, ["Moon Chair keeps the dye it has."]));
         }
 
         public override Task<string?> TryOnAsync(IReadOnlyList<OutfitPiece> pieces, CancellationToken ct)

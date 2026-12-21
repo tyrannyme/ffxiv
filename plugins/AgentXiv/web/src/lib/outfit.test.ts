@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { linkItems } from "./items";
 import type { Node } from "./link-phrases";
-import { findOnePlace, readOutfit } from "./outfit";
+import { describePress, findOnePlace, readOutfit } from "./outfit";
 import { removeAppLinks } from "./places";
 
 const piece = (where?: string) => ({ id: 1, isMissing: !where, name: "Hat", picture: "", where });
@@ -39,4 +39,14 @@ void test("says once where everything is, also when a piece is missing", () => {
     undefined,
   );
   assert.equal(findOnePlace({ pieces: [piece()] }), undefined);
+});
+
+void test("the card says what the game did, and what is different from the outfit", () => {
+  assert.deepEqual(describePress({ problem: "Not now." }), ["Not now."]);
+  assert.deepEqual(describePress({ shown: true }), ["It’s on you, in the game."]);
+  assert.deepEqual(describePress({ filled: true, notes: ["The hat keeps its dye."] }), [
+    "It’s on the plate. If you like it, save it in the game.",
+    "The hat keeps its dye.",
+  ]);
+  assert.deepEqual(describePress({}), []);
 });

@@ -1,18 +1,32 @@
-import { ChevronRightIcon } from "lucide-react";
+import { ChevronRightIcon, EyeIcon, ShuffleIcon } from "lucide-react";
 import { type ReactNode, useContext, useId, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
-import { findOnePlace, type Outfit, type OutfitPiece } from "@/lib/outfit";
+import {
+  describePress,
+  findOnePlace,
+  type Outfit,
+  type OutfitPiece,
+  type Pressed,
+} from "@/lib/outfit";
 import { cn } from "@/lib/utils";
+import { GamePicture } from "@/raid/game-picture";
 import { AnswerContext } from "./answer-context";
 import { ItemCard } from "./item-card";
 import { ItemIcon } from "./item-name";
 import { useLiveCard } from "./use-live-card";
 
+/** The pictures on the game's own Cast Glamour and Glamour Plate. */
+const TRY_ON_ICON = "/game/icon/119.png";
+const PLATE_ICON = "/game/icon/125.png";
+/** As the teleport button: the game's picture says that it does something in the game. */
+const IN_GAME = "h-10 gap-2.5 rounded-xl pr-3.5 pl-1.5 text-base";
+const TO_AI = "h-10 gap-2 rounded-xl px-3.5 text-base";
+
 /**
  * An outfit, piece by piece. The AI chose it and gave it its name (`children`), and the game says where everything is.
- * Only the player's press shows it on their character: nothing else on the page may send the POST.
+ * Only the player's press shows it on their character or puts it on a glamour plate: nothing else on the page may send the POST.
  */
 export function OutfitCard({ children, id }: Readonly<{ children: ReactNode; id: string }>) {
   const { card, data: outfit, problem } = useLiveCard("outfit", id);
@@ -132,47 +146,75 @@ function Mirror({ id }: Readonly<{ id: string }>) {
   const answer = useContext(AnswerContext);
   const [isBusy, setIsBusy] = useState(false);
   const [isShown, setIsShown] = useState(false);
-  const [problem, setProblem] = useState<string>();
+  const [words, setWords] = useState<readonly string[]>([]);
 
-  const tryOn = async () => {
+  const press = async (address: string) => {
     setIsBusy(true);
-    const result = await api<{ shown?: true; problem?: string }>("POST", `/api/outfit/${id}`).catch(
-      (error: Error) => ({ problem: error.message, shown: undefined }),
+    const result = await api<Pressed>("POST", address).catch(
+      (error: Error): Pressed => ({
+        problem: error.message,
+      }),
     );
-    setProblem(result.problem);
-    setIsShown(result.shown === true);
+    if (result.shown) setIsShown(true);
+    setWords(describePress(result));
     setIsBusy(false);
   };
 
   return (
     <span className="flex flex-wrap items-center gap-2 p-4">
       <Button
+        className={IN_GAME}
         disabled={isBusy}
-        onClick={tryOn}
+        onClick={() => void press(`/api/outfit/${id}`)}
         // The keyboard stays with the composer, so a space typed after a click can't press this again.
         onMouseDown={(event) => event.preventDefault()}
         type="button"
       >
+        <GamePicture className="size-7 rounded-md" src={TRY_ON_ICON} />
         Try it on
       </Button>
       {answer ? (
         <>
           {isShown ? (
             <Button
+              className={TO_AI}
               onClick={() => answer("I’m trying it on. How does it look?")}
               type="button"
               variant="secondary"
             >
+              <EyeIcon aria-hidden="true" />
               How does it look?
             </Button>
           ) : null}
-          <Button onClick={() => answer("Show me another one")} type="button" variant="ghost">
+          <Button
+            className={TO_AI}
+            onClick={() => answer("Show me another one")}
+            type="button"
+            variant="ghost"
+          >
+            <ShuffleIcon aria-hidden="true" />
             Another one
           </Button>
         </>
       ) : null}
-      <span className="text-sm text-muted-foreground empty:absolute" role="status">
-        {problem ?? (isShown ? "It’s on you, in the game." : null)}
+      {/* What keeps the outfit comes last, after looking at it. */}
+      <Button
+        className={cn(IN_GAME, "sm:ml-auto")}
+        disabled={isBusy}
+        onClick={() => void press(`/api/outfit/${id}/plate`)}
+        onMouseDown={(event) => event.preventDefault()}
+        type="button"
+        variant="secondary"
+      >
+        <GamePicture className="size-7 rounded-md" src={PLATE_ICON} />
+        Put it on a plate
+      </Button>
+      <span className="w-full text-sm text-muted-foreground empty:absolute" role="status">
+        {words.map((sentence) => (
+          <span className="block" key={sentence}>
+            {sentence}
+          </span>
+        ))}
       </span>
     </span>
   );

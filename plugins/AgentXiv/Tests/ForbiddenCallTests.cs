@@ -20,11 +20,13 @@ public sealed class ForbiddenCallTests
 
     /// <summary>
     /// Every function of the game that the plugin calls to do something and not only to read. There is nothing here that throws away,
-    /// uses, sells, splits, repairs, desynthesizes or glamours an item, or touches its materia. TryOn only shows clothes in the fitting window. A new line needs the project's owner.
+    /// uses, sells, splits, repairs, desynthesizes or glamours an item, or touches its materia. TryOn only shows clothes in the fitting window.
+    /// The ones for a glamour plate change what is on the open plate and nothing else: saving it is another function, which only the game's own button calls. A new line needs the project's owner.
     /// </summary>
     private static readonly string[] Approved =
     [
-        "Achievement.RequestAchievementProgress", "AgentMap.OpenMap", "AgentMap.SetFlagMapMarker", "AgentTryon.TryOn", "EmoteManager.ExecuteEmote",
+        "Achievement.RequestAchievementProgress", "AgentMap.OpenMap", "AgentMap.SetFlagMapMarker",
+        "AgentMiragePrismMiragePlate.ClearItemData", "AgentMiragePrismMiragePlate.SetSelectedItemData", "AgentMiragePrismMiragePlate.SetSelectedItemStains", "AgentTryon.TryOn", "EmoteManager.ExecuteEmote",
         "InventoryManager.MoveItemSlot", "PlayEmoteOption.set_DisableLogMessage", "RaptureAtkModule.set_IsUiVisible", "RaptureGearsetModule.EquipGearset", "Telepo.Teleport",
     ];
 
@@ -39,6 +41,10 @@ public sealed class ForbiddenCallTests
     [Fact]
     public void Only_one_small_class_moves_items() => Assert.Equal(
         ["AgentXiv.Game.Inventory.ItemMover"], Calls.Where(call => call.Method == "MoveItemSlot").Select(call => call.Caller).Distinct());
+
+    [Fact]
+    public void Only_the_button_on_an_outfit_reaches_a_glamour_plate() => Assert.Equal(
+        ["AgentXiv.Game.Looks.PlateFiller"], Calls.Where(call => call.Type.Contains("AgentMiragePrismMiragePlate", StringComparison.Ordinal)).Select(call => call.Caller).Distinct());
 
     [Fact]
     public void There_is_no_way_around_that() => Assert.Empty(Calls.Where(call =>

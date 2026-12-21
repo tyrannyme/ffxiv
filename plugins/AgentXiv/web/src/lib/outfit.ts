@@ -31,3 +31,12 @@ export function findOnePlace({ pieces }: Outfit) {
   const places = new Set(pieces.filter(({ isMissing }) => !isMissing).map(({ where }) => where));
   return places.size === 1 ? [...places][0] : undefined;
 }
+
+/** What the game did after a press on one of the card's buttons. */
+export type Pressed = { shown?: true; filled?: true; notes?: string[]; problem?: string };
+
+export function describePress({ filled, notes = [], problem, shown }: Pressed): string[] {
+  if (problem) return [problem];
+  if (shown) return ["It’s on you, in the game."];
+  return filled ? ["It’s on the plate. If you like it, save it in the game.", ...notes] : [];
+}

@@ -298,6 +298,16 @@ public sealed class LiveGame : ILiveGame, IDisposable
     public Task<string?> TryOnAsync(IReadOnlyList<OutfitPiece> pieces, CancellationToken ct) =>
         RunAsync(() => playerState.IsLoaded ? fittingRoom.Show(pieces) : "Log in first, then you can see it on your character.", ct);
 
+    public async Task<PlateResult> FillPlateAsync(IReadOnlyList<PlatePiece> pieces, CancellationToken ct)
+    {
+        var filler = new PlateFiller(pieces, data);
+        if (await RunAsync(() => playerState.IsLoaded ? filler.Start() : "Log in first, then open a glamour plate.", ct).ConfigureAwait(false) is { } problem)
+            return new(problem, []);
+        for (var tries = 0; tries < 40 && !await RunAsync(filler.Continue, ct).ConfigureAwait(false); tries++)
+            await Task.Delay(50, ct).ConfigureAwait(false);
+        return await RunAsync(filler.Finish, ct).ConfigureAwait(false);
+    }
+
     public Task<JsonObject?> GetDutyUnlocksAsync(IReadOnlyList<uint> duties, CancellationToken ct) => RunAsync(
         () => playerState.IsLoaded
             ? JsonSerializer.SerializeToNode(AgentFormat.DutyUnlocks(State.GetDutyUnlocks(duties)).Facts, Json) as JsonObject

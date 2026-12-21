@@ -360,13 +360,14 @@ public sealed class App : IDisposable
             return;
         }
 
-        if (request.Method is "GET" or "POST" && request.Path.Split('/') is ["", "api", "outfit", var clothes])
+        if (request.Path.Split('/') is ["", "api", "outfit", var clothes, .. var button] && ((request.Method is "GET" or "POST" && button is []) || (request.Method == "POST" && button is ["plate"])))
         {
-            // As with teleporting, only the player's button on our own page can open the fitting window.
+            // As with teleporting, only the player's buttons on our own page can open the fitting window or put something on a glamour plate.
             JsonObject? outfit = null;
             try
             {
                 outfit = request.Method == "GET" ? await outfits.DescribeAsync(clothes, ct).ConfigureAwait(false)
+                    : button is ["plate"] ? await outfits.FillPlateAsync(clothes, ct).ConfigureAwait(false)
                     : await outfits.TryOnAsync(clothes, ct).ConfigureAwait(false) is { } trouble ? new JsonObject { ["problem"] = trouble } : new JsonObject { ["shown"] = true };
             }
             catch (TimeoutException)

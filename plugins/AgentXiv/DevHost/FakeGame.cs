@@ -239,6 +239,9 @@ public sealed class FakeGame(
 
     public Task<string?> TryOnAsync(IReadOnlyList<OutfitPiece> pieces, CancellationToken ct) => Task.FromResult(fight ? "You're in the middle of a fight. Finish it and the mirror is yours." : null);
 
+    public Task<PlateResult> FillPlateAsync(IReadOnlyList<PlatePiece> pieces, CancellationToken ct) => Task.FromResult(fight ? new PlateResult("Open a glamour plate at a glamour dresser first, then press this again.", [])
+        : new(null, [$"{pieces[^1].Name} isn't in your glamour dresser or armoire. Put it in there, then press this again."]));
+
     private JsonObject[] Bosses => [.. new RaidGuides().Find(duty)!["sections"]!.AsArray().Where(section => (string)section!["kind"]! == "boss").Select(section => section!.AsObject())];
     private int Step => (int)(run.Elapsed / StepTime);
 
