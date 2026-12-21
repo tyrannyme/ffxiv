@@ -386,6 +386,16 @@ internal static class AgentFormat
     private const int ShortWait = 5;
     private const int LongWait = 30;
 
+    public static string? DescribePosition(QueueSnapshot queue) => queue.Position is not { } place ? null : place > LastPosition ? $"after #{LastPosition}" : $"#{place}";
+
+    public static string? DescribeAverage(QueueSnapshot queue) => queue.AverageMinutes switch
+    {
+        null => null,
+        <= ShortWait => $"{ShortWait} minutes or less",
+        >= LongWait => $"{LongWait} minutes or more",
+        var minutes => $"{minutes} minutes",
+    };
+
     public static (string Text, object? Facts) Queue(QueueSnapshot? queue)
     {
         if (queue is null)
@@ -398,14 +408,7 @@ internal static class AgentFormat
             QueueStep.Accepted => "the player accepted, and the others still have to",
             _ => "waiting for a match",
         };
-        var position = queue.Position is not { } place ? null : place > LastPosition ? $"after #{LastPosition}" : $"#{place}";
-        var average = queue.AverageMinutes switch
-        {
-            null => null,
-            <= ShortWait => $"{ShortWait} minutes or less",
-            >= LongWait => $"{LongWait} minutes or more",
-            var minutes => $"{minutes} minutes",
-        };
+        var (position, average) = (DescribePosition(queue), DescribeAverage(queue));
         string?[] parts =
         [
             $"{(queue.Duties.Count > 0 ? string.Join(", ", queue.Duties) : "a duty")}{(queue.Job is { } job ? $" as {job}" : "")}: {step}",

@@ -17,6 +17,7 @@ This is an early version. A welcome tour is still to come.
 - "What can I craft to make some gil?"
 - "What did I do last night?"
 - "How do I unlock Rabanastre?"
+- "Which dungeon should I level my Pictomancer in?"
 - "Would any of these parties take me?"
 - "Where was I in the story?"
 - "What kills people in this dungeon?"
@@ -39,6 +40,8 @@ It can look at your game when you ask: your character, what's around you, the ga
 It can tidy your bags, armoury chest and saddlebag, and put gear on for you when you ask. It only moves things, shows you a plan before weapons or armour leave the armoury chest, and one button puts everything back, also what you wore. It never changes your gear sets. It can't throw away, use, sell, desynthesize or repair anything, and it leaves glamours and materia alone.
 
 It can put an outfit together from what you own, and a button shows it on your character in the game's own fitting window. Another button puts the outfit on the glamour plate you have open. Only you can press them, and no glamour changes and no dye is used until you save the plate in the game yourself.
+
+When it suggests a dungeon or a roulette, a button joins the queue and another opens the Duty Finder there. Only you can press them, and when a duty is ready, only you can enter it.
 
 Pin what you want, such as a mount or a rank with a tribe. It stands under your character with how far you are and what you can do for it today.
 

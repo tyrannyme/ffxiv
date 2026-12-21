@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using AgentXiv.Game.Duties;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
@@ -14,7 +15,7 @@ namespace AgentXiv.Game.State;
 /// Reads what the player has left today and this week. It only looks: the game asks the server for some of this when
 /// the player opens a window, and nothing here does that for them. Must be used on the framework thread.
 /// </summary>
-internal sealed unsafe class OpenTasksReader(IPlayerState player, IDataManager data, TimersReader timers, IPluginLog log)
+internal sealed unsafe class OpenTasksReader(IPlayerState player, IDataManager data, Lazy<DutyRoulette[]> roulettes, TimersReader timers, IPluginLog log)
 {
     public OpenTasks Read() => new()
     {
@@ -66,14 +67,9 @@ internal sealed unsafe class OpenTasksReader(IPlayerState player, IDataManager d
     private OpenTasks.Roulette[] ReadRoulettes()
     {
         var level = data.GetExcelSheet<ClassJob>().Max(job => player.GetClassJobLevel(job));
-        // Chocobo races and Crystalline Conflict are in the same list, but have no daily bonus.
-        return [.. data.GetExcelSheet<Lumina.Excel.Sheets.ContentRoulette>()
-            .Where(roulette => roulette is { IsInDutyFinder: true, CompletionArrayIndex: >= 0 } && roulette.RequiredLevel <= level)
-            // Mentor.
-            .Where(roulette => roulette.RowId != 9 || player.IsBattleMentor)
-            .OrderBy(roulette => roulette.SortKey)
-            .Select(roulette => new OpenTasks.Roulette(
-                roulette.Category.ExtractText(), InstanceContent.Instance()->IsRouletteComplete((byte)roulette.RowId)))];
+        return [.. roulettes.Value
+            .Where(roulette => roulette.HasBonus && roulette.Level <= level && (roulette.Id != DutyRoulette.Mentor || player.IsBattleMentor))
+            .Select(roulette => new OpenTasks.Roulette(roulette.Name, InstanceContent.Instance()->IsRouletteComplete(roulette.Id), roulette.Id))];
     }
 
     private static OpenTasks.WondrousTails? ReadJournal()

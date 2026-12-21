@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game;
 using AgentXiv.Game.Actions;
+using AgentXiv.Game.Duties;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
 using AgentXiv.Game.Looks;
@@ -29,9 +30,10 @@ namespace AgentXiv.DevHost;
 /// <param name="fight">They are fighting, and the tools that then refuse do.</param>
 /// <param name="world">Where the character is. A real world makes prices and times work.</param>
 /// <param name="bags">What the character carries.</param>
+/// <param name="setting">What is on in the settings of the Duty Finder.</param>
 public sealed class FakeGame(
     GameFiles files, uint duty = 0, string world = "Exampleworld", string? gear = null, string job = "WAR", int level = 100, string at = "Tuliyollal/13.9/13.4",
-    IReadOnlyList<uint>? has = null, MadeUpBags? bags = null, bool fight = false) : ILiveGame
+    IReadOnlyList<uint>? has = null, MadeUpBags? bags = null, bool fight = false, string? setting = null) : ILiveGame
 {
     private static readonly string[] SlotNames = ["Main Hand", "Off Hand", "Head", "Body", "Hands", "", "Legs", "Feet", "Ears", "Neck", "Wrists", "Right Ring", "Left Ring"];
 
@@ -122,7 +124,7 @@ public sealed class FakeGame(
 
     public Task<OpenTasks?> GetOpenTasksAsync(CancellationToken ct) => Task.FromResult<OpenTasks?>(new OpenTasks
     {
-        Roulettes = [new("Expert", true), new("Level Cap Dungeons", false), new("Leveling", false), new("Trials", true), new("Alliance Raids", false), new("Normal Raids", false)],
+        Roulettes = [.. files.Roulettes.Where(roulette => roulette.HasBonus && roulette.Id != DutyRoulette.Mentor).Select(roulette => new OpenTasks.Roulette(roulette.Name, Taken.Contains(roulette.Id), roulette.Id))],
         AlliedQuests = 9,
         Leves = 87,
         NextMap = DateTimeOffset.UtcNow.AddHours(5),
@@ -203,9 +205,11 @@ public sealed class FakeGame(
         var mine = files.FindJob(job)!.Id;
         var done = quests.Where(id => files.Unlocks.FindQuest(id) is { } quest && quest.Level < (quest.IsStory ? level : level * 7 / 10) && quest.Jobs?.Name is null).ToHashSet();
         return Task.FromResult<Journey?>(new(
-            done, new Dictionary<uint, byte>(), Enumerable.Range(1, 43).ToDictionary(id => (uint)id, id => id == mine ? level : id % 5 * level / 5), mine, level == 100 ? 780 : level, 1,
-            duties.Where(id => files.Unlocks.FindDuty(id) is { } duty && duty.Quests.Any(done.Contains)).ToHashSet(),
-            duties.Where(id => files.Unlocks.FindDuty(id) is { } duty && duty.Quests.Any(done.Contains)).ToHashSet(), null));
+            done, new Dictionary<uint, byte>(), Enumerable.Range(1, 43).ToDictionary(id => (uint)id, id => id == mine ? level : id % 5 * level / 5), mine, level == 100 ? 780 : level > 70 ? 400 : level, 1,
+            duties.Where(IsOpen).ToHashSet(), duties.Where(id => IsOpen(id) && (quests.Count > 0 || id % 2 == 0)).ToHashSet(), null));
+
+        // Nobody asks about quests for the Duty Finder. There they have most of what their level can enter.
+        bool IsOpen(uint id) => files.Unlocks.FindDuty(id) is { } duty && (quests.Count > 0 ? duty.Quests.Any(done.Contains) : duty.Level <= level && id % 7 != 0);
     }
 
     private PartySeeker Seeker => new(job, 780, new HashSet<uint>());
@@ -236,6 +240,42 @@ public sealed class FakeGame(
 
     /// <summary>Trusted with everybody, and they own nothing that anybody asks about.</summary>
     public Task<Standings?> GetStandingsAsync(IReadOnlyList<GameThing> things, CancellationToken ct) => Task.FromResult<Standings?>(new(1, files.Societies.ToDictionary(society => society.Id, _ => (4, 320)), new HashSet<GameThing>()));
+
+    private static readonly HashSet<uint> Taken = [5, 6];
+    private (QueuePick Pick, DateTimeOffset Since)? queue;
+
+    /// <summary>The duty is ready 20 seconds after they joined, and 20 seconds later they have missed it.</summary>
+    public Task<FinderState?> GetDutyFinderAsync(CancellationToken ct)
+    {
+        if (queue is { } old && DateTimeOffset.UtcNow - old.Since > TimeSpan.FromSeconds(40))
+            queue = null;
+        return Task.FromResult<FinderState?>(new(Read(), setting is null ? [] : [setting], fight ? "You left a duty early, so the Duty Finder is closed to you for 12 more minutes." : null, Taken));
+
+        QueueSnapshot? Read()
+        {
+            if (queue is not var (pick, since))
+                return null;
+            var waited = DateTimeOffset.UtcNow - since;
+            string[] names = pick.Roulette > 0 ? [$"Duty Roulette: {files.Roulettes.First(roulette => roulette.Id == pick.Roulette).Name}"] : [.. pick.Duties.Select(id => files.Unlocks.FindDuty(id)!.Name)];
+            var step = waited < TimeSpan.FromSeconds(20) ? QueueStep.Waiting : QueueStep.Ready;
+            return pick.Roulette > 0 ? new(step, names, job, waited, step == QueueStep.Waiting ? 7 : null, step == QueueStep.Waiting ? 5 : null, null, pick)
+                : new(step, names, job, waited, null, step == QueueStep.Waiting ? 12 : null, step == QueueStep.Waiting ? ["tanks 1/1", "healers 0/1", waited.TotalSeconds < 10 ? "DPS 1/2" : "DPS 2/2"] : null, pick);
+        }
+    }
+
+    public Task<string?> JoinQueueAsync(QueuePick pick, CancellationToken ct)
+    {
+        queue = (pick, DateTimeOffset.UtcNow);
+        return Task.FromResult<string?>(null);
+    }
+
+    public Task<string?> LeaveQueueAsync(CancellationToken ct)
+    {
+        queue = null;
+        return Task.FromResult<string?>(null);
+    }
+
+    public Task<string?> OpenDutyFinderAsync(QueuePick pick, CancellationToken ct) => Task.FromResult<string?>(null);
 
     public Task<string?> TryOnAsync(IReadOnlyList<OutfitPiece> pieces, CancellationToken ct) => Task.FromResult(fight ? "You're in the middle of a fight. Finish it and the mirror is yours." : null);
 

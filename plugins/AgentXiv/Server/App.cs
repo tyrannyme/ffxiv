@@ -13,6 +13,7 @@ using AgentXiv.ChatGpt;
 using AgentXiv.Chats;
 using AgentXiv.Game;
 using AgentXiv.Game.Diary;
+using AgentXiv.Game.Duties;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
 using AgentXiv.Game.Looks;
@@ -85,6 +86,7 @@ public sealed class App : IDisposable
     private readonly StoryTools story;
     private readonly PartyCards parties;
     private readonly OutfitCards outfits;
+    private readonly DutyCards duties;
     private readonly GoalBook goals;
     private readonly PlayerClock clock = new();
     private readonly AgentName name;
@@ -107,6 +109,7 @@ public sealed class App : IDisposable
         story = new StoryTools(options.Files, options.Game);
         parties = new PartyCards(options.Files, options.Game);
         outfits = new OutfitCards(options.Files, options.Game);
+        duties = new DutyCards(options.Files, options.Game);
         goals = new GoalBook(options.Files, new GoalStore(options.DataFolder), unlocks, cards, options.Game);
         name = new AgentName(options.DataFolder);
         signIn = new SignIn(http, store, options.OpenAi);
@@ -375,6 +378,28 @@ public sealed class App : IDisposable
             }
 
             await response.JsonAsync(200, outfit ?? new JsonObject { ["problem"] = "Your game is still busy loading. Try again in a moment." }).ConfigureAwait(false);
+            return;
+        }
+
+        if (request.Path.Split('/') is ["", "api", "duty", var picked, .. var pressed] && (request.Method, pressed) is ("GET", []) or ("POST", ["join" or "leave" or "open"]))
+        {
+            // As with teleporting, only the player's buttons on our own page can join or leave a queue or open the game's window.
+            JsonObject? queue = null;
+            try
+            {
+                queue = await (pressed switch
+                {
+                    [] => duties.DescribeAsync(picked, ct),
+                    ["join"] => duties.JoinAsync(picked, ct),
+                    ["leave"] => duties.LeaveAsync(ct),
+                    _ => duties.OpenAsync(picked, ct),
+                }).ConfigureAwait(false);
+            }
+            catch (TimeoutException)
+            {
+            }
+
+            await response.JsonAsync(200, queue ?? new JsonObject { ["problem"] = "Your game is still busy loading. Try again in a moment." }).ConfigureAwait(false);
             return;
         }
 

@@ -84,7 +84,7 @@ using var app = new App(new AppOptions
     Files = files,
     Game = args.Contains("--no-game") ? null : new FakeGame(files, (uint)ReadNumber("--duty", 0), ReadText("--world") ?? "Exampleworld",
         ReadText("--gear") is { } gear ? File.ReadAllText(gear) : null, ReadText("--job") ?? "WAR", (int)ReadNumber("--level", 100), ReadText("--at") ?? "Tuliyollal/13.9/13.4",
-            ReadText("--has")?.Split(',').Select(uint.Parse).ToArray(), MakeBags(), args.Contains("--fight")),
+            ReadText("--has")?.Split(',').Select(uint.Parse).ToArray(), MakeBags(), args.Contains("--fight"), ReadText("--setting")),
     OnError = (message, error) => Console.Error.WriteLine($"{message}: {error}"),
     Port = port,
     OpenAi = fake?.Endpoints ?? new OpenAiEndpoints(),

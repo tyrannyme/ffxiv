@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using AgentXiv.Game.Duties;
 
 namespace AgentXiv.Game;
 
@@ -12,7 +13,8 @@ namespace AgentXiv.Game;
 /// </summary>
 public sealed record OpenTasks
 {
-    public sealed record Roulette(string Name, bool IsDone);
+    /// <param name="Id">Its number, for a card that can join it.</param>
+    public sealed record Roulette(string Name, bool IsDone, byte Id = 0);
 
     /// <param name="ClaimableSeals">Duties they did and have no seal for yet.</param>
     public sealed record WondrousTails(int Seals, int ClaimableSeals, int SecondChances, DateTimeOffset Deadline);
@@ -65,7 +67,7 @@ public sealed record OpenTasks
     /// <summary>Currencies close to their cap: "Moon Coin 1,900 of 2,000".</summary>
     public IReadOnlyList<string> NearlyFull { get; init; } = [];
 
-    private IEnumerable<string>? OpenRoulettes => Roulettes?.Where(roulette => !roulette.IsDone).Select(roulette => roulette.Name);
+    private IEnumerable<Roulette>? OpenRoulettes => Roulettes?.Where(roulette => !roulette.IsDone);
     private int? TomestonesLeft => Tomestones is { } stones ? stones.Cap - stones.Have : null;
 
     public const string AlliedQuestsSource = "allied_quests";
@@ -120,7 +122,7 @@ public sealed record OpenTasks
 
         text.AppendLine($"Today, until the daily reset {clock.Describe(FixedTimes.DailyReset.NextAfter(now), now)}:");
         Add("Duty roulettes", OpenRoulettes?.ToArray() is not { } open ? null : open.Length == 0 ? "all bonuses taken"
-            : $"bonus left for {string.Join(", ", open)}. The character has the level for these, but may not have unlocked each", "can't be read right now");
+            : $"bonus left for {string.Join(", ", open.Select(roulette => roulette.Id > 0 ? $"{roulette.Name} (card {new QueuePick(roulette.Id, []).Address})" : roulette.Name))}. The character has the level for these, but may not have unlocked each", "can't be read right now");
         Add("Allied Society quests", AlliedQuests is { } quests ? $"{quests} of 12 left" : null, "none unlocked, or not loaded");
         Add("Hunt bills", DescribeBills(weekly: false), "none unlocked, or not loaded");
         Add("Treasure map", NextMap is not { } map ? null : map > now ? $"the next can be gathered {clock.Describe(map, now)}"

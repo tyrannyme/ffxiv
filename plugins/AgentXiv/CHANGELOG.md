@@ -55,7 +55,7 @@
 - Ask what to level next: it knows the level of all your jobs, how far each is to the next one, and your rested EXP. It also sees your stats and how long your food lasts.
 - It knows every currency you have, such as scrips, Bicolor Gemstones, hunt seals and what your Allied Societies pay with. Ask what you have left to do, and it warns you when one is nearly full.
 - "Do I already have this?" now looks in your retainers, glamour dresser and armoire too, as they were when you last opened them. It only looks: taking things out is up to you. When you craft, it says which retainer has a part you're missing.
-- Ask how your Duty Finder queue is going: what you're waiting for, how long already, and your place in the list. Joining and accepting stay with you.
+- Ask what to queue for, such as the best dungeon to level a job in or a roulette that's left today. A card says what it is and what's still in the way, with one button that joins the queue and one that opens the Duty Finder there. In the queue, it shows how long you've waited, your place in the list and who's still missing. It tells you when Unrestricted Party or another setting is still on. Only you can press the buttons, and accepting the duty stays with you in the game.
 - Ask about maintenance, events and patch news. It reads the Lodestone as it is now.
 - The pages an answer is based on are listed below it.
 

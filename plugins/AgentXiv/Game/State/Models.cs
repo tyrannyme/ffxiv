@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AgentXiv.Game.Duties;
 
 namespace AgentXiv.Game.State;
 
@@ -357,8 +358,9 @@ public enum QueueStep { Joining, Waiting, ReservingServer, Ready, Accepted }
 /// <param name="Position">Their place among those with the same role. The game counts to 50.</param>
 /// <param name="AverageMinutes">How long others waited.</param>
 /// <param name="Found">Who is there already: "tanks 1/2".</param>
+/// <param name="Pick">The same as Duties, by their numbers.</param>
 public sealed record QueueSnapshot(
-    QueueStep Step, IReadOnlyList<string> Duties, string? Job, TimeSpan? Waited, int? Position = null, int? AverageMinutes = null, IReadOnlyList<string>? Found = null);
+    QueueStep Step, IReadOnlyList<string> Duties, string? Job, TimeSpan? Waited, int? Position = null, int? AverageMinutes = null, IReadOnlyList<string>? Found = null, QueuePick? Pick = null);
 
 public sealed record DutyObjectiveSnapshot(
     string Text,

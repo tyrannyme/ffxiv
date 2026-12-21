@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game.Actions;
 using AgentXiv.Game.Diary;
+using AgentXiv.Game.Duties;
 using AgentXiv.Game.Events;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
@@ -49,6 +50,8 @@ public sealed class LiveGame : ILiveGame, IDisposable
     private readonly JourneyReader journey;
     private readonly TeleportService teleport;
     private readonly FittingRoom fittingRoom;
+    private readonly DutyFinder dutyFinder;
+    private readonly Lazy<DutyRoulette[]> roulettes;
     private readonly StandingsReader standings;
     private readonly LiveBags bags;
     private readonly ArmoireKeeper armoire;
@@ -88,9 +91,11 @@ public sealed class LiveGame : ILiveGame, IDisposable
         this.data = data;
         teleport = new TeleportService(aetherytes, condition, data);
         fittingRoom = new FittingRoom(condition);
+        dutyFinder = new DutyFinder(condition, party, playerState);
+        roulettes = new(() => DutyRoulette.ReadAll(data.GameData));
         standings = new StandingsReader(playerState, unlocks, data);
         timers = new TimersReader(clientState, data, scanner, log);
-        openTasks = new OpenTasksReader(playerState, data, timers, log);
+        openTasks = new OpenTasksReader(playerState, data, roulettes, timers, log);
         workshop = new WorkshopReader(playerState, unlocks, data);
         journey = new JourneyReader(clientState, playerState, data);
         State = new GameStateService(
@@ -307,6 +312,32 @@ public sealed class LiveGame : ILiveGame, IDisposable
             await Task.Delay(50, ct).ConfigureAwait(false);
         return await RunAsync(filler.Finish, ct).ConfigureAwait(false);
     }
+
+    public Task<FinderState?> GetDutyFinderAsync(CancellationToken ct) =>
+        RunAsync(() => playerState.IsLoaded ? dutyFinder.Look(State.GetQueue(), roulettes.Value.Select(roulette => (uint)roulette.Id)) : null, ct);
+
+    public async Task<string?> JoinQueueAsync(QueuePick pick, CancellationToken ct)
+    {
+        if (await RunAsync(() => playerState.IsLoaded ? dutyFinder.Join(pick) : LoginFirst, ct).ConfigureAwait(false) is { } problem)
+            return problem;
+        // The server answers within a moment, and can say no. The game then writes the reason in its chat.
+        for (var tries = 0; tries < 30; tries++)
+        {
+            await Task.Delay(100, ct).ConfigureAwait(false);
+            if (await RunAsync(State.GetQueue, ct).ConfigureAwait(false) is not { } queue)
+                return "The game said no. The reason is in its chat.";
+            if (queue.Step != QueueStep.Joining)
+                break;
+        }
+
+        return null;
+    }
+
+    public Task<string?> LeaveQueueAsync(CancellationToken ct) => RunAsync(() => playerState.IsLoaded ? dutyFinder.Leave() : LoginFirst, ct);
+
+    public Task<string?> OpenDutyFinderAsync(QueuePick pick, CancellationToken ct) => RunAsync(() => playerState.IsLoaded ? dutyFinder.Open(pick) : LoginFirst, ct);
+
+    private const string LoginFirst = "Log in first, then this works.";
 
     public Task<JsonObject?> GetDutyUnlocksAsync(IReadOnlyList<uint> duties, CancellationToken ct) => RunAsync(
         () => playerState.IsLoaded

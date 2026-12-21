@@ -22,6 +22,7 @@ The AI writes words and links. The page makes the rest of them, from the game's 
 | `/craft/<number>` or `/craft/<number>/<amount>` on a line of its own | A card with what is still missing to make it, and whether to buy, gather or craft each part |
 | `/unlock/duty/<number>`, `/unlock/quest/<number>` or `/unlock/job/<number>` on a line of its own | What you need, where to start and the steps left to unlock it |
 | A list in which every item starts with `/unlock/…`, or several of those on lines of their own | One card with a row for each: the AI says why, the game says how many quests are left and what comes first. A row opens to all the steps |
+| `/duty/<number>`, `/duty/<number>.<number>` or `/duty/r<number>` for a roulette, with `-PCT` when it is for one job, on a line of its own | What to queue for, what is in the way, and what is on in the Duty Finder's settings. Join the queue joins it, and then the card shows the wait and who is still missing. Commence is only in the game |
 | `/outfit/<pieces and dyes>` on a line of its own | An outfit from head to toe: where each piece is, its dyes, and what is missing. Try it on shows it on the character, Put it on a plate fills the glamour plate that is open and says what is different, Another one asks the AI |
 | `/goal/<id>` on a line of its own | One thing the player wants: how far each part is, and what is left for it today |
 | `/parties/<number>` on a line of its own | Parties that fit your job and gear, what their notes mean and why the others don’t fit |

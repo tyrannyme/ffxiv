@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text.Json.Nodes;
 using AgentXiv.ChatGpt;
 using AgentXiv.Game.Diary;
+using AgentXiv.Game.Duties;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Looks;
 using AgentXiv.Game.Story;
@@ -27,7 +28,7 @@ public sealed record JobMatch(uint Id, string Short, string Name, string Role);
 public sealed record GearMatch(IReadOnlyList<int> Slots, IReadOnlySet<uint> Jobs);
 
 /// <summary>What the game calls things. Markets are the worlds, data centers and regions with a market board to compare.</summary>
-public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null, IReadOnlyDictionary<uint, GearMatch>? Gear = null, IReadOnlyDictionary<uint, int>? Syncs = null, Recipes? Recipes = null, IDiaryNames? Diary = null, IUnlockFiles? Unlocks = null, IStoryFiles? Story = null, IReadOnlyList<Dye>? Dyes = null, IReadOnlyList<Society>? Societies = null);
+public sealed record GameNames(IReadOnlyList<ItemMatch> Items, IReadOnlyDictionary<uint, string> Places, IReadOnlyList<string> Markets, IReadOnlyList<JobMatch> Jobs, Almanac? Almanac = null, IReadOnlyList<Zone>? Zones = null, IFightNames? FightNames = null, IReadOnlyDictionary<uint, GearMatch>? Gear = null, IReadOnlyDictionary<uint, int>? Syncs = null, Recipes? Recipes = null, IDiaryNames? Diary = null, IUnlockFiles? Unlocks = null, IStoryFiles? Story = null, IReadOnlyList<Dye>? Dyes = null, IReadOnlyList<Society>? Societies = null, IReadOnlyList<DutyRoulette>? Roulettes = null);
 
 /// <summary>Reads the player's own copy of the game: its tables and its pictures.</summary>
 public sealed class GameFiles(GameData data, GameNames? madeUp = null)
@@ -87,6 +88,11 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
 
     /// <summary>What happens in the main story.</summary>
     public IStoryFiles Story => story ??= madeUp?.Story ?? new StoryFiles(data, Unlocks);
+
+    private readonly Lazy<DutyRoulette[]> roulettes = new(() => madeUp is not null ? [.. madeUp.Roulettes ?? []] : DutyRoulette.ReadAll(data));
+
+    /// <summary>The roulettes of the Duty Finder, in its order.</summary>
+    public IReadOnlyList<DutyRoulette> Roulettes => roulettes.Value;
 
     private readonly Lazy<Recipes> recipes = new(() => madeUp is not null ? madeUp.Recipes ?? new([], new HashSet<uint>()) : Recipes.Read(data));
 

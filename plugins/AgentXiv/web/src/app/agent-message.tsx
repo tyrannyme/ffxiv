@@ -345,6 +345,7 @@ const TOOL_TITLES: Readonly<Record<string, readonly [running: string, done: stri
   ingame_achievement: ["Checking achievements", "Checked achievements"],
   ingame_equip_items: ["Putting gear on", "Put gear on"],
   ingame_emote: ["Using an emote", "Emotes"],
+  ingame_find_duties: ["Looking through the Duty Finder", "Looked through the Duty Finder"],
   ingame_gearset: ["Checking gearsets", "Gearsets"],
   ingame_get_aetherytes: ["Checking aetherytes", "Checked aetherytes"],
   ingame_get_appearance: ["Looking at their outfit", "Looked at their outfit"],

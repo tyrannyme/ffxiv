@@ -45,6 +45,15 @@ public sealed record DutyNode(uint Id, string Name)
     public int ItemLevel { get; init; }
     public JobGroup? Jobs { get; init; }
 
+    /// <summary>The Duty Finder has it, and not only the Raid Finder or a person.</summary>
+    public bool IsInFinder { get; init; }
+
+    /// <summary>The leveling roulette has it, so it gives a job of its level much experience.</summary>
+    public bool IsForLeveling { get; init; }
+
+    /// <summary>The picture of its kind.</summary>
+    public uint Icon { get; init; }
+
     /// <summary>The quests that open it, the likeliest first. One is enough.</summary>
     public IReadOnlyList<uint> Quests { get; init; } = [];
 

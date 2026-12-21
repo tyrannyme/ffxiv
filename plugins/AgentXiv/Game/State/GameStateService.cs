@@ -879,6 +879,8 @@ public sealed class GameStateService : IDisposable
             return null;
 
         var duties = new List<string>();
+        var roulette = queue.QueuedContentRouletteId;
+        var ids = new List<uint>();
         if (queue.QueuedContentRouletteId > 0)
             Add(dataManager.GetExcelSheet<ContentRoulette>().GetRowOrDefault(queue.QueuedContentRouletteId)?.Name.ToString());
         foreach (var entry in queue.QueuedEntries)
@@ -888,6 +890,10 @@ public sealed class GameStateService : IDisposable
                 Add(entry.ContentType == ContentsType.Roulette
                     ? dataManager.GetExcelSheet<ContentRoulette>().GetRowOrDefault(entry.Id)?.Name.ToString()
                     : dataManager.GetExcelSheet<ContentFinderCondition>().GetRowOrDefault(entry.Id)?.Name.ToString());
+                if (entry.ContentType == ContentsType.Roulette)
+                    roulette = (byte)entry.Id;
+                else
+                    ids.Add(entry.Id);
             }
         }
 
@@ -908,7 +914,8 @@ public sealed class GameStateService : IDisposable
                     [$"tanks {info.TanksFound}/{info.TanksNeeded}", $"healers {info.HealersFound}/{info.HealersNeeded}", $"DPS {info.DPSFound}/{info.DPSNeeded}"],
                 NativeQueueInfo.QueueContentType.PlayersAndWaitTime => [$"players {info.PlayersFound}/{info.PlayersNeeded}"],
                 _ => null,
-            });
+            },
+            roulette > 0 ? new(roulette, []) : new(0, ids));
 
         void Add(string? name)
         {

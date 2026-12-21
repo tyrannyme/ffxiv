@@ -4,6 +4,7 @@ import { defaultRehypePlugins, Streamdown } from "streamdown";
 
 import { CraftCard } from "@/app/craft-card";
 import { DiaryCard } from "@/app/diary-card";
+import { DutyCard } from "@/app/duty-card";
 import { GoalCard } from "@/app/goals";
 import { ItemCard } from "@/app/item-card";
 import { ItemName } from "@/app/item-name";
@@ -16,6 +17,7 @@ import { TimeLeft } from "@/app/time-left";
 import { UnlockCard, UnlocksCard } from "@/app/unlock-card";
 import { useItems, useZones } from "@/app/use-game-names";
 import { readDiary } from "@/lib/diary";
+import { readDuty } from "@/lib/duty";
 import { readGoal } from "@/lib/goals";
 import { linkItems, readCraft, readItem } from "@/lib/items";
 import { readOutfit } from "@/lib/outfit";
@@ -67,6 +69,15 @@ function MessageLink({ children, href }: ComponentProps<"a">) {
       <OutfitCard key={href} id={outfit.id}>
         {children}
       </OutfitCard>
+    );
+  const duty = readDuty(href);
+  if (duty)
+    return duty.isInline ? (
+      children
+    ) : (
+      <DutyCard key={href} id={duty.id}>
+        {children}
+      </DutyCard>
     );
   const parties = readParties(href);
   if (parties)

@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using AgentXiv.ChatGpt;
+using AgentXiv.Game.Duties;
 using AgentXiv.Game.Goals;
 using AgentXiv.Game.Inventory;
 using AgentXiv.Game.Looks;
@@ -53,6 +54,18 @@ public interface ILiveGame
 
     /// <summary>Puts clothes on the glamour plate that is open, because the player pressed for it. Saving it is up to them.</summary>
     Task<PlateResult> FillPlateAsync(IReadOnlyList<PlatePiece> pieces, CancellationToken ct);
+
+    /// <summary>The Duty Finder now: the queue, its settings, and whether the player can join one. Null when no character is in the world.</summary>
+    Task<FinderState?> GetDutyFinderAsync(CancellationToken ct);
+
+    /// <summary>Joins the queue, because the player pressed for it. Answers with a problem, or null when they're in it. Accepting the duty is up to them.</summary>
+    Task<string?> JoinQueueAsync(QueuePick pick, CancellationToken ct);
+
+    /// <summary>Leaves the queue, because the player pressed for it. Answers with a problem or null.</summary>
+    Task<string?> LeaveQueueAsync(CancellationToken ct);
+
+    /// <summary>Opens the game's Duty Finder there, because the player pressed for it. Answers with a problem or null.</summary>
+    Task<string?> OpenDutyFinderAsync(QueuePick pick, CancellationToken ct);
 
     /// <summary>What only the running game knows about goals. Null when no character is in the world.</summary>
     Task<Standings?> GetStandingsAsync(IReadOnlyList<GameThing> things, CancellationToken ct);

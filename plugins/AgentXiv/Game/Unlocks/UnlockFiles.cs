@@ -18,6 +18,8 @@ public sealed partial class UnlockFiles(GameData data, Zones zones, Func<string,
     private const int StoryIcon = 61412;
     private const byte AnyIsEnough = 2;
     private const byte UnlockedByQuest = 1;
+    private const uint Dungeons = 2;
+    private const uint Guildhests = 3;
     private const uint Trials = 4;
     private const uint Raids = 5;
     private const uint Ultimates = 28;
@@ -151,6 +153,9 @@ public sealed partial class UnlockFiles(GameData data, Zones zones, Func<string,
             Level = row.ClassJobLevelRequired,
             ItemLevel = row.ItemLevelRequired,
             Jobs = FindGroup(row.AcceptClassJobCategory.RowId),
+            IsInFinder = row is { IsInDutyFinder: true, HighEndDuty: false, ContentType.RowId: Dungeons or Guildhests or Trials or Raids },
+            IsForLeveling = row.LevelingRoulette,
+            Icon = row.ContentType.ValueNullable?.Icon ?? 0,
             Quests = openers.GetValueOrDefault(row.RowId) ?? [],
             Person = people.GetValueOrDefault(row.RowId),
             IsMachine = row.Content.Is<InstanceContent>() && AtTerminal.Contains(row.Content.RowId),
@@ -164,8 +169,8 @@ public sealed partial class UnlockFiles(GameData data, Zones zones, Func<string,
 
     private static string? DescribeKind(ContentFinderCondition row) => row.ContentType.RowId switch
     {
-        2 => "Dungeon",
-        3 => "Guildhest",
+        Dungeons => "Dungeon",
+        Guildhests => "Guildhest",
         Trials => "Trial",
         Raids => row.AllianceRoulette ? "Alliance raid" : "Raid",
         6 => "PvP",
