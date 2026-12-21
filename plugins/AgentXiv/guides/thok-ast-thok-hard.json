@@ -20,7 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -275,7 +275,7 @@
         "title": "Thok ast Thok (Hard)",
         "url": "https://ffxiv.consolegameswiki.com/wiki/Thok_ast_Thok_%28Hard%29?oldid=1599604",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1599604"
       },
       {
@@ -283,14 +283,14 @@
         "title": "Thok ast Thok (Hard)",
         "url": "https://ffxiv.guide/hw/ravana",
         "kind": "community",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",
         "title": "Thok ast Thok (Hard) - Trial Guide",
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/thok-ast-thok-hard",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -302,11 +302,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: Thok ast Thok (Hard)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Heavensward/Trial/T01Ravana.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Heavensward/Trial/T01Ravana.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-gamerescape",

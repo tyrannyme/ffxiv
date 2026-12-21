@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -289,7 +289,7 @@
               "roles": {
                 "healer": {
                   "do": "Heal the marked player after each blast.",
-                  "say": "There are three, and the second one kills if you don't heal in between. Put a shield on before the first."
+                  "say": "There are three, so heal them up in between. Put a shield on before the first."
                 }
               }
             }
@@ -312,7 +312,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Heart_of_the_Creator?oldid=1335449",
         "kind": "wiki",
         "revision": "oldid 1335449",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cavendish",
@@ -333,11 +333,11 @@
       {
         "id": "bossmod",
         "title": "BossMod Reborn: Alexander - The Heart of the Creator",
-        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid/A11NCruiseChaser/A11NCruiseChaser.cs",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/Heavensward/Raid/A11NCruiseChaser/A11NCruiseChaser.cs",
         "kind": "code",
         "author": "BossMod Reborn contributors",
-        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-gamerescape",

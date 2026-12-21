@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -251,16 +251,16 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Fist_of_the_Son?oldid=1335447",
         "kind": "wiki",
         "revision": "oldid 1335447",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod Reborn: Alexander - The Fist of the Son",
-        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid/A5NRatfinxTwinkledinks/A5NRatfinxTwinkledinks.cs",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/Heavensward/Raid/A5NRatfinxTwinkledinks/A5NRatfinxTwinkledinks.cs",
         "kind": "code",
         "author": "BossMod Reborn contributors",
-        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-gamerescape",

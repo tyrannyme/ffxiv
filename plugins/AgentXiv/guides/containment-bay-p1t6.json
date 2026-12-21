@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -241,7 +241,7 @@
         "title": "Sophia (Normal) strategy and timeline",
         "url": "https://gameranbu.jp/ff14/e0cfb9fa73ca0c785966",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "final-fantasy-insider",
@@ -262,11 +262,11 @@
       {
         "id": "bossmod",
         "title": "BossMod Reborn: Containment Bay P1T6",
-        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Trial/T06Sophia/T06Sophia.cs",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/Heavensward/Trial/T06Sophia/T06Sophia.cs",
         "kind": "code",
         "author": "BossMod Reborn contributors",
-        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
@@ -274,7 +274,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/Containment_Bay_P1T6?oldid=1435695",
         "kind": "wiki",
         "revision": "oldid 1435695",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-gamerescape",

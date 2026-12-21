@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -133,12 +134,13 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "eorzean-tavern"]
+              "sourceIds": ["cgwiki", "eorzean-tavern", "lodestone-zakkun", "lodestone-haribo"]
             },
             "glance": {
+              "deadly": true,
               "see": "Four adds run from him to four portals.",
               "do": "Follow one add in and kill it fast.",
-              "say": "One player for each portal. When your add is dead, go and help next door."
+              "say": "One player for each portal. If one add is left alive, everyone dies. When yours is dead, go and help next door."
             }
           },
           {
@@ -229,7 +231,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Soul_of_the_Creator?oldid=1338767",
         "kind": "wiki",
         "revision": "oldid 1338767",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "eorzean-tavern",
@@ -250,11 +252,11 @@
       {
         "id": "bossmod",
         "title": "BossMod Reborn: Alexander - The Soul of the Creator",
-        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/7a157cc18bafd99d133f6f8d35faf909a70e27b8/BossMod/Modules/Heavensward/Raid/A12NAlexanderPrime/A12NAlexanderPrime.cs",
+        "url": "https://github.com/FFXIV-CombatReborn/BossmodReborn/blob/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod/Modules/Heavensward/Raid/A12NAlexanderPrime/A12NAlexanderPrime.cs",
         "kind": "code",
         "author": "BossMod Reborn contributors",
-        "revision": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -263,7 +265,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-gamerescape",
@@ -278,6 +280,22 @@
         "url": "https://blue-academy.pages.dev/savage-guides/alexander/a12s",
         "kind": "article",
         "retrievedAt": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "id": "lodestone-zakkun",
+        "title": "Lodestone diary of a run of Alexander - The Soul of the Creator",
+        "url": "https://jp.finalfantasyxiv.com/lodestone/character/34239203/blog/5660228/",
+        "kind": "community",
+        "author": "Zakkun Saitama",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "lodestone-haribo",
+        "title": "Lodestone diary of a run of Alexander - The Soul of the Creator",
+        "url": "https://jp.finalfantasyxiv.com/lodestone/character/59705876/blog/5737956/",
+        "kind": "community",
+        "author": "Haribo Twilight",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }
