@@ -40,7 +40,7 @@
 - Ask for a better weapon or any other piece of gear: it finds the next one for your job and level that you can pay for now, in a few seconds.
 - It sees the stats you put on your relic weapon, so it knows when your gear is already the best.
 - A beastmaster's average item level counts the shield.
-- Ask it to organize your inventory in your own words, such as "put the raid stuff in the corner". It only moves things. A card shows your bags before and after, and one button puts everything back.
+- Ask it to organize your inventory in your own words, such as "put the raid stuff in the corner". It only moves things. A card shows your bags before and after, and one button puts everything back. The card folds away.
 - Ask it to make room in your armoury chest, or to store the weapons you don't need. Tell it which ultimates you do, and it keeps what those and your other jobs need. A card shows what would go, what has no room and what it isn't sure about. Point at an item to see why, press it to change your mind, and nothing moves until you press the button. It remembers what you say about your items.
 - Items in an answer have their icon from the game. Point at one to see its item level and who wears it.
 - The game won't let you change jobs because your armoury chest is full? Ask it to make room. It finds the part that's full, and when your saddlebag is full too, it brings materials and the like from there to your bags.

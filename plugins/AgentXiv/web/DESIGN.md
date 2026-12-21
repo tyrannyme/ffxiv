@@ -27,7 +27,7 @@ The AI writes words and links. The page makes the rest of them, from the game's 
 | `/teleport/<number>` | A button with the price |
 | `/time/<seconds>` | The time on the player's clock, and how long until then |
 | A tool's `facts.plan` | What would move, as icons. Lit moves, dim stays |
-| A tool's `facts.change` | The bags before and after, with Put it back |
+| A tool's `facts.change` | The bags before and after, with Put it back. An arrow folds it down to its title |
 
 Anything that acts in the game starts with a press on a button that says what it does. Nothing presses it for the player, and no key that could be hit while typing does.
 

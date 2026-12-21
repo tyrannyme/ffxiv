@@ -1,5 +1,5 @@
-import { Undo2Icon } from "lucide-react";
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { ChevronDownIcon, Undo2Icon } from "lucide-react";
+import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
@@ -30,6 +30,8 @@ export function BagsCard({
   isNew: boolean;
 }>) {
   const [change, setChange] = useState<BagChange | { problem: string }>();
+  // Kept here, because the card starts over when it is put back.
+  const [isOpen, setIsOpen] = useState(true);
 
   useEffect(() => {
     let stopped = false;
@@ -55,10 +57,29 @@ export function BagsCard({
 
   if (!change) return children;
   if ("problem" in change) return <p className="text-sm text-muted-foreground">{change.problem}</p>;
-  return <LoadedCard change={change} isNew={isNew} key={`${change.putBack.done}`} />;
+  return (
+    <LoadedCard
+      change={change}
+      isNew={isNew}
+      isOpen={isOpen}
+      key={`${change.putBack.done}`}
+      onOpenChange={setIsOpen}
+    />
+  );
 }
 
-export function LoadedCard({ change, isNew }: Readonly<{ change: BagChange; isNew: boolean }>) {
+export function LoadedCard({
+  change,
+  isNew,
+  isOpen,
+  onOpenChange,
+}: Readonly<{
+  change: BagChange;
+  isNew: boolean;
+  isOpen: boolean;
+  onOpenChange: (isOpen: boolean) => void;
+}>) {
+  const details = useId();
   // Until the player has seen it happen, or presses something.
   const [isWaiting, setIsWaiting] = useState(isNew && !change.putBack.done);
   const [moment, setMoment] = useState<Moment>(isNew || change.putBack.done ? "before" : "after");
@@ -97,34 +118,54 @@ export function LoadedCard({ change, isNew }: Readonly<{ change: BagChange; isNe
   }, [isWaiting, show]);
 
   return (
-    <div
-      className="my-2 flex w-full flex-wrap gap-x-6 gap-y-4 rounded-2xl border border-border bg-card p-4"
-      ref={card}
-    >
-      <BagsBoard
-        change={change}
-        moment={moment}
-        onPoint={setPointed}
-        pointed={pointed}
-        room={window.matchMedia("(min-width: 40rem)").matches ? 21 : 10}
-      />
-      <div
-        className={cn(
-          "flex flex-1 flex-col items-start gap-4",
-          // Beside one page, and below two.
-          change.pages.length > 1
-            ? "min-w-full sm:flex-row sm:items-center sm:justify-between sm:*:mt-0"
-            : "min-w-56",
-        )}
-      >
-        <div>
-          <p className="text-xl leading-tight font-bold whitespace-nowrap">{title}</p>
+    <div className="my-2 w-full rounded-2xl border border-border bg-card p-4" ref={card}>
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <p className="text-xl leading-tight font-bold">{title}</p>
           {more ? <p className="mt-1 text-sm text-muted-foreground">{more}</p> : null}
           {change.stopped ? <p className="mt-1 text-sm text-warn">{change.stopped}</p> : null}
         </div>
-        <MomentSwitch moment={moment} onChange={show} />
-        <Pointed item={pointed} moment={moment} />
-        <PutBack back={back} change={change} />
+        <Button
+          aria-controls={details}
+          aria-expanded={isOpen}
+          aria-label={isOpen ? "Hide the bags" : "Show the bags"}
+          className="-my-1 shrink-0 aria-expanded:bg-transparent aria-expanded:hover:bg-muted"
+          onClick={() => onOpenChange(!isOpen)}
+          size="icon-sm"
+          title={isOpen ? "Hide the bags" : "Show the bags"}
+          type="button"
+          variant="ghost"
+        >
+          <ChevronDownIcon
+            aria-hidden="true"
+            className={cn(
+              "transition-transform motion-reduce:transition-none",
+              isOpen && "rotate-180",
+            )}
+          />
+        </Button>
+      </div>
+      <div className={cn("mt-4 flex flex-wrap gap-x-6 gap-y-4", !isOpen && "hidden")} id={details}>
+        <BagsBoard
+          change={change}
+          moment={moment}
+          onPoint={setPointed}
+          pointed={pointed}
+          room={window.matchMedia("(min-width: 40rem)").matches ? 21 : 10}
+        />
+        <div
+          className={cn(
+            "flex flex-1 flex-col items-start gap-4",
+            // Beside one page, and below two.
+            change.pages.length > 1
+              ? "min-w-full sm:flex-row sm:items-center sm:justify-between sm:*:mt-0"
+              : "min-w-56",
+          )}
+        >
+          <MomentSwitch moment={moment} onChange={show} />
+          <Pointed item={pointed} moment={moment} />
+          <PutBack back={back} change={change} />
+        </div>
       </div>
     </div>
   );
