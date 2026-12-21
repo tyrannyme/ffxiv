@@ -23,7 +23,7 @@ public sealed class UnlockTools(GameFiles files, ILiveGame? game)
         new Tool("game", "plan_unlock",
             "Everything left until the player can enter a duty, take up a job, do a quest or use an emote or action: the quests in order, what they have finished, who starts the next one and where. " +
             "Use it for \"how do I unlock X?\", \"why can't I enter X?\" and \"what's left until X?\". For anything else, such as flying, retainers or a tribe, pass the name of the quest that opens it. " +
-            "End with a link to its `card` on a line of its own: the card has every step, place and level, so say only how far they are and what comes first.",
+            "End with a link to its `card` on a line of its own: the card has every step, place and level, so say only how far they are and what comes first. For several things, make a list in which every item starts with a link to its `card`: that becomes one card.",
             Schema.Object(Schema.Text("what", "The name of the duty, job, quest, emote or action, as the game writes it.").Required()),
             async (arguments, ct) => (await PlanAsync(arguments.Need("what"), ct).ConfigureAwait(false)).ToJsonString()),
     ];
@@ -54,7 +54,8 @@ public sealed class UnlockTools(GameFiles files, ILiveGame? game)
         {
             ["name"] = duty?.Name ?? (kind == UnlockKind.Job ? files.FindJob(id)?.Name : null) ?? opens?.Name,
             ["kind"] = duty is not null ? duty.Kind : kind == UnlockKind.Job ? "Job" : opens is { Gives.Count: > 0 } ? $"Quest for {string.Join(" and ", opens.Gives.Take(3))}" : "Quest",
-            ["picture"] = duty is not null ? $"/game/duty/{duty.Id}.png" : opens is { Picture: > 0 } ? $"/game/icon/{opens.Picture}.png" : null,
+            ["picture"] = duty is not null ? $"/game/duty/{duty.Id}.png" : opens is { Picture: > 0 } ? $"/game/icon/{opens.Picture}.png"
+                : plan.Steps.Select(step => step.Place).OfType<QuestPlace>().Select(place => files.Zones.Find(place.Zone)).FirstOrDefault(zone => zone is not null) is { } first ? $"/game/zone/{first.Id}.png" : null,
             ["level"] = (duty?.Level ?? opens?.Level) is > 0 and var level ? level : null,
             ["itemLevel"] = duty?.ItemLevel is > 0 and var itemLevel ? itemLevel : null,
             ["isOpen"] = isOpen ? true : null,

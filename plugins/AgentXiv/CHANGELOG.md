@@ -30,6 +30,7 @@
 - Ask what you can craft, or what you still need for something. A card lists every part you're missing, whether it's cheaper to buy it or make it yourself on your world, and what the finished item sells for. It counts your bags, and your saddlebag once you have opened it.
 - A diary of what you do: duties and how many tries they took, levels, quests, new mounts and minions, and gil. Ask what you did last night, where you left off, or when you first cleared something. It writes itself while you play, and stays on your computer.
 - Ask how to unlock a duty, a job, an emote or anything else a quest opens. A card lists what is left in order, from your next quest to the person who opens a Savage fight, with a flag and the nearest aetheryte for the first step. It reads what you have done from your game, and doesn't name story quests beyond your next one.
+- Ask what you forgot to unlock. One card shows each idea with a picture, how many quests are left and where the next one starts. Press one for all its steps.
 - Open Party Finder, then ask whether a party would take you. A card puts the best one first, with the free places, the time left and what the short words in it mean, and says why the others don't fit.
 - Come back after a break and ask where you were in the story. A card tells what happened in a few lines, from your own journal, and where it goes on. It never says anything that is still ahead of you.
 - It can read the Party Finder listings.

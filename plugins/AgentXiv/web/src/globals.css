@@ -211,6 +211,32 @@
   }
 }
 
+/* A list of links on one card: the title, and what the AI says about it. */
+.listed-title,
+.listed-text {
+  display: block;
+}
+.listed-title {
+  font-weight: 600;
+}
+.listed-text {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.listed-text:empty {
+  display: none;
+}
+.pick-words .listed-title {
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+.pick-words .listed-text {
+  margin-top: 0.125rem;
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.375;
+}
+
 /* The game's map is brown paper, so it takes the colors of the page. */
 .place-map {
   position: absolute;

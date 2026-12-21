@@ -11,7 +11,7 @@ import { PlaceLink } from "@/app/place-link";
 import { StoryCard } from "@/app/story-card";
 import { readTeleport, TeleportButton } from "@/app/teleport-button";
 import { TimeLeft } from "@/app/time-left";
-import { UnlockCard } from "@/app/unlock-card";
+import { UnlockCard, UnlocksCard } from "@/app/unlock-card";
 import { useItems, useZones } from "@/app/use-game-names";
 import { readDiary } from "@/lib/diary";
 import { linkItems, readCraft, readItem } from "@/lib/items";
@@ -19,7 +19,7 @@ import { readParties } from "@/lib/parties";
 import { linkPlaces, readFlag, repairFlagLinks } from "@/lib/places";
 import { readStory } from "@/lib/story";
 import { readTime } from "@/lib/time-left";
-import { readUnlock } from "@/lib/unlock";
+import { foldUnlocks, readUnlock, readUnlocks } from "@/lib/unlock";
 import { cn } from "@/lib/utils";
 import { MessagePicture } from "./message-picture";
 
@@ -51,6 +51,8 @@ function MessageLink({ children, href }: ComponentProps<"a">) {
         {children}
       </UnlockCard>
     );
+  const unlocks = readUnlocks(href);
+  if (unlocks) return <UnlocksCard ids={unlocks}>{children}</UnlocksCard>;
   const parties = readParties(href);
   if (parties)
     return parties.isInline ? (
@@ -104,7 +106,7 @@ export const MessageResponse = memo(
         rehypePlugins={rehypePlugins}
         {...props}
       >
-        {children && repairFlagLinks(children)}
+        {children && foldUnlocks(repairFlagLinks(children))}
       </Streamdown>
     );
   },

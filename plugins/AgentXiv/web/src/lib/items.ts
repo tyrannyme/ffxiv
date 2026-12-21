@@ -1,8 +1,9 @@
 import { readDiary } from "./diary";
 import { linkPhrases, type Node, type Phrase } from "./link-phrases";
 import { readParties } from "./parties";
+import { hasContent } from "./gather-list";
 import { gatherStory, readStory } from "./story";
-import { readUnlock } from "./unlock";
+import { gatherUnlocks, readUnlock, readUnlocks } from "./unlock";
 
 /** From `/api/items`: the number, the icon, the item level when it is worn, its place in `kinds`, and whether something else has its name. */
 export type ItemList = {
@@ -116,10 +117,58 @@ export function linkItems({ items }: { items?: Items }) {
   };
 }
 
+const isCard = (node: Node) => {
+  const href = node.properties?.href as string | undefined;
+  return (
+    node.tagName === "a" &&
+    [readItem, readCraft, readDiary, readParties, readUnlock, readUnlocks, readStory].some((read) =>
+      read(href),
+    )
+  );
+};
+
+/** The AI often leaves out the empty line above a card. Then the card is on a line of its own, but in the paragraph of the words. */
+function freeCards(node: Node): Node[] {
+  if (node.tagName !== "p" || !node.children?.some(isCard)) return [node];
+  const lines: Node[][] = [[]];
+  for (const child of node.children) {
+    if (child.tagName === "br") lines.push([]);
+    else if (child.type === "text")
+      for (const [index, value] of (child.value ?? "").split("\n").entries()) {
+        if (index > 0) lines.push([]);
+        if (value) lines.at(-1)?.push({ ...child, value });
+      }
+    else lines.at(-1)?.push(child);
+  }
+  const isAlone = (line: Node[]) => {
+    const [first, ...more] = line.filter(hasContent);
+    return first !== undefined && !more.length && isCard(first);
+  };
+  const full = lines.filter((line) => line.some(hasContent));
+  if (full.length < 2 || !full.some(isAlone)) return [node];
+
+  const parts: Node[] = [];
+  let words: Node[] | undefined;
+  for (const line of full) {
+    if (isAlone(line)) {
+      parts.push({ ...node, children: line.filter(hasContent) });
+      words = undefined;
+    } else if (words) {
+      words.push({ type: "element", tagName: "br", properties: {}, children: [] }, ...line);
+    } else {
+      words = [...line];
+      parts.push({ ...node, children: words });
+    }
+  }
+  return parts;
+}
+
 /** Only a link that the AI put on a line of its own becomes a card. */
 function markInline(node: Node) {
   const isAlone = node.tagName === "p" && node.children?.filter(hasContent).length === 1;
-  node.children = node.children?.map((child) => gatherStory(child) ?? child);
+  node.children = node.children
+    ?.flatMap(freeCards)
+    .map((child) => gatherStory(child) ?? gatherUnlocks(child) ?? child);
   for (const child of node.children ?? []) {
     // In the middle of a sentence an event is only its words.
     if (
@@ -149,8 +198,6 @@ function markInline(node: Node) {
     else markInline(child);
   }
 }
-
-const hasContent = (node: Node) => !isText(node) || node.value?.trim() !== "";
 
 function makeRows(node: Node) {
   const { children } = node;

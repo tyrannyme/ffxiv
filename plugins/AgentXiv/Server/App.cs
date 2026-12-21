@@ -610,7 +610,7 @@ public sealed class App : IDisposable
         ["email"] = credentials.Active?.Email,
     };
 
-    /// <summary>Serves /game/icon/{number}.png, /game/duty/{number}.png and /game/item-icon?name={name}.</summary>
+    /// <summary>Serves /game/icon/{number}.png, /game/duty/{number}.png, /game/zone/{number}.png, /game/map/{number}.png and /game/item-icon?name={name}.</summary>
     private async Task ServeGamePictureAsync(Request request, Response response)
     {
         var parts = request.Path.Split('/');
@@ -618,6 +618,7 @@ public sealed class App : IDisposable
         {
             [_, _, "icon", var file] when ReadNumber(file) is { } id => options.Files.GetIcon(id),
             [_, _, "duty", var file] when ReadNumber(file) is { } id => options.Files.GetDutyPicture(id),
+            [_, _, "zone", var file] when ReadNumber(file) is { } id => options.Files.GetZonePicture(id),
             [_, _, "map", var file] when ReadNumber(file) is { } id => options.Files.GetMap(id),
             [_, _, "item-icon"] when options.Files.FindItemIcon(request.Query.GetValueOrDefault("name") ?? "") is { } id => options.Files.GetIcon(id),
             _ => null,

@@ -249,6 +249,14 @@ public sealed class GameFiles(GameData data, GameNames? madeUp = null)
     {
         if (madeUp is not null)
             return null;
+    /// <summary>The artwork that the game shows while it loads this zone, or null when it has none. The small one, because the large one is made for the whole screen.</summary>
+    public byte[]? GetZonePicture(uint zoneId) =>
+        data.GetExcelSheet<TerritoryType>()!.GetRowOrDefault(zoneId)?.LoadingImage.ValueNullable is { FileName: var name } && !name.IsEmpty
+        && Array.Find([$"ui/loadingimage/{name.ExtractText()}.tex", $"ui/loadingimage/{name.ExtractText()}_hr1.tex"], data.FileExists) is { } path
+        && data.GetFile<TexFile>(path) is { } texture
+            ? Png.Encode(texture.ImageData, texture.Header.Width, texture.Header.Height)
+            : null;
+
         // Some duties use the map of a city or a field, so those come first.
         foreach (var territory in data.GetExcelSheet<TerritoryType>()!.OrderBy(territory => territory.TerritoryIntendedUse.RowId is 0 or 1 ? 0 : 1))
         {

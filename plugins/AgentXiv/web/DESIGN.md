@@ -20,6 +20,7 @@ The AI writes words and links. The page makes the rest of them, from the game's 
 | `/item/<number>` on a line of its own | A card with what it costs, where it is and what you wear now |
 | `/craft/<number>` or `/craft/<number>/<amount>` on a line of its own | A card with what is still missing to make it, and whether to buy, gather or craft each part |
 | `/unlock/duty/<number>`, `/unlock/quest/<number>` or `/unlock/job/<number>` on a line of its own | What you need, where to start and the steps left to unlock it |
+| A list in which every item starts with `/unlock/…`, or several of those on lines of their own | One card with a row for each: the AI says why, the game says how many quests are left and what comes first. A row opens to all the steps |
 | `/parties/<number>` on a line of its own | Parties that fit your job and gear, what their notes mean and why the others don’t fit |
 | A list in which every item starts with `/story/<number>` | One card with those events, and where the story goes on. An event that the player hasn’t reached isn’t shown |
 | A place with coordinates, or `/flag/…` | The game's flag. Pointing shows the map, pressing puts the flag on it |
