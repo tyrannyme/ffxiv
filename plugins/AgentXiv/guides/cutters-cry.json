@@ -20,7 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -329,11 +329,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: Cutter's Cry",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D09Cutter",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D09Cutter",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "current-changes",
@@ -350,7 +350,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/Cutter%27s_Cry?oldid=1486464",
         "kind": "wiki",
         "revision": "oldid 1486464",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game8-jp",
@@ -359,7 +359,7 @@
         "kind": "article",
         "author": "Game8 FF14 Strategy Team",
         "revision": "2025-11-20",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "pocket-guide",
@@ -367,7 +367,7 @@
         "url": "https://ffxivguide.akurosia.org/arr/cutters-cry.html",
         "kind": "game-data",
         "revision": "retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "sqex-forum",
@@ -384,7 +384,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

@@ -123,6 +123,36 @@
         ]
       },
       {
+        "id": "gowrow",
+        "order": 15,
+        "kind": "trash",
+        "name": "Gowrow and the cannons",
+        "cards": [
+          {
+            "id": "gowrow-cannons",
+            "type": "duty-note",
+            "placement": "lead",
+            "when": "Gowrow appears outside the wall",
+            "severity": "useful",
+            "command": "Fire the cannon level with Gowrow.",
+            "see": "A Gowrow shows up outside the room, where nobody can target it",
+            "detail": "Only the three cannons along the wall reach it. Use the one level with it once it lights up. The way stays shut and more monsters come until the cannons have beaten it.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "ffxivinfo"]
+            },
+            "glance": {
+              "see": "A Gowrow appears outside the wall.",
+              "do": "Fire the cannon level with it.",
+              "say": "You can’t attack it yourself. Monsters keep coming until the cannons have beaten it."
+            }
+          }
+        ]
+      },
+      {
         "id": "cuca-fera",
         "order": 20,
         "kind": "boss",
@@ -234,7 +264,7 @@
             "command": "Stay at its side and watch its body.",
             "see": "It lowers a shoulder, raises its tail, or raises a forepaw",
             "detail": "A lowered shoulder means a charge, a raised tail a rear cone, a raised paw a front cone. Giruveganaus ignores enmity and its hits leave Infirmity, so everyone watches. After the clone appears, both also breathe fire forward with no warning.",
-            "cues": ["cleave", "knockback"],
+            "cues": ["cleave"],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
@@ -251,7 +281,7 @@
                   "casts": [2314],
                   "see": "Giruveganaus lowers a shoulder.",
                   "do": "Get out of its charge line.",
-                  "say": "It rushes straight ahead and throws back whoever it hits."
+                  "say": "It rushes straight ahead and hits everyone in its way."
                 },
                 {
                   "casts": [2313],
@@ -342,6 +372,13 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "ffxivinfo",
+        "title": "ffxivinfo.com: The Stone Vigil (Hard)",
+        "url": "https://www.ffxivinfo.com/stone-vigil-hard",
+        "kind": "article",
         "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]

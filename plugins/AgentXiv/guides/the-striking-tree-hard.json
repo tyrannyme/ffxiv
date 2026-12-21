@@ -52,7 +52,7 @@
             "see": "Three Grey Arbiters appear around the arena",
             "detail": "This is the wipe check. Their thin lightning lines are active while you burn them; if any is alive when Judgment Bolt resolves, the party dies. With all three dead it is only damage to heal through.",
             "cues": ["adds", "raidwide"],
-            "castActionIds": [2279],
+            "castActionIds": [2279, 2282],
             "roleNotes": {
               "tank": "Keep Ramuh controlled while the party burns the Arbiters.",
               "healer": "Plan recovery for Judgment Bolt after the last Arbiter dies.",

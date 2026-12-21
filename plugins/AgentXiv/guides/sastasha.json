@@ -20,7 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T10:33:19.000Z",
     "tracking": {
       "mode": "sequence",
@@ -259,12 +259,12 @@
       },
       {
         "id": "action-sheet",
-        "title": "XIVAPI: Action 26709 (Charged Whisker)",
-        "url": "https://v2.xivapi.com/api/sheet/Action/26709?fields=Name,Cast100ms,CastType,EffectRange,Range,Omen",
+        "title": "XIVAPI: Action 351 (Charged Whisker)",
+        "url": "https://v2.xivapi.com/api/sheet/Action/351?fields=Name,Cast100ms,CastType,EffectRange,Range,Omen",
         "kind": "game-data",
         "author": "XIVAPI",
-        "revision": "game version c3f948214b90e498",
-        "retrievedAt": "2026-08-09T10:33:19.000Z"
+        "revision": "game version 2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
@@ -272,7 +272,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/Sastasha?oldid=1599286",
         "kind": "wiki",
         "revision": "oldid 1599286",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
@@ -308,11 +308,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: Sastasha",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D01Sastasha",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D01Sastasha",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

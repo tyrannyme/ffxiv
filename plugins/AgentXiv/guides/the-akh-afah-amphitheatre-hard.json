@@ -40,6 +40,20 @@
               "names": ["Shiva"],
               "nameIds": [2994, 9353]
             }
+          ],
+          "phases": [
+            {
+              "id": "ice-soldiers",
+              "order": 1,
+              "name": "Ice Soldiers → Diamond Dust",
+              "enterWhen": [
+                {
+                  "type": "target",
+                  "names": ["Ice Soldier"],
+                  "nameIds": [2995]
+                }
+              ]
+            }
           ]
         },
         "cards": [
@@ -110,7 +124,15 @@
                   "do": "Gather the soldiers for the party.",
                   "say": "One tank keeps Shiva turned away while the other brings the soldiers together."
                 }
-              }
+              },
+              "cases": [
+                {
+                  "casts": [2466],
+                  "see": "Shiva casts Diamond Dust.",
+                  "do": "Heal up, it hits everyone.",
+                  "say": "With all four Ice Soldiers dead, the group lives through it."
+                }
+              ]
             }
           },
           {

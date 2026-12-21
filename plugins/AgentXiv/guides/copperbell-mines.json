@@ -20,7 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T10:30:00.000Z",
     "tracking": {
       "mode": "sequence",
@@ -263,18 +263,18 @@
       {
         "id": "bossmod",
         "title": "BossMod: Copperbell Mines",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D03Copperbell",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D03Copperbell",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
         "title": "Copperbell Mines",
         "url": "https://ffxiv.consolegameswiki.com/wiki/Copperbell_Mines?oldid=1494325",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1494325"
       },
       {
@@ -292,14 +292,14 @@
         "url": "https://www.thonky.com/final-fantasy-xiv/duties/copperbell-mines",
         "kind": "article",
         "author": "Thonky",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ff14beginnersite",
         "title": "ff14beginnersite.com: Copperbell Mines",
         "url": "https://ff14beginnersite.com/dungeons-copperbell/",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

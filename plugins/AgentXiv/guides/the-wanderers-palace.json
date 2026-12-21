@@ -101,7 +101,15 @@
             "glance": {
               "see": "Keeper of Halidom turns and casts Inhale.",
               "do": "Get out of the cone in front.",
-              "say": "Inhale pulls you to it, and a poison cloud follows around it. If you get pulled in, run out right away."
+              "say": "Inhale pulls you to it, and a poison cloud follows around it. If you get pulled in, run out right away.",
+              "cases": [
+                {
+                  "casts": [942],
+                  "see": "A poison cloud comes out all around it.",
+                  "do": "Run away from the boss.",
+                  "say": "It reaches everyone close to the boss and poisons them."
+                }
+              ]
             }
           }
         ]

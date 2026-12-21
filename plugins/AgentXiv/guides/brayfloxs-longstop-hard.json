@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -150,9 +151,9 @@
             "placement": "lead",
             "when": "An Illuminati Footman joins the final trash pull",
             "severity": "important",
-            "command": "Kill the Footman before more Gobbie Beaks arrive.",
-            "see": "Gobbie Beaks keep joining while the Footman lives",
-            "detail": "The Footman repeatedly calls additional Gobbie Beaks. Focus it before clearing the summoned enemies so the pull stops growing.",
+            "command": "Be ready for Gobbie Beaks that join late.",
+            "see": "Gobbie Beaks appear after the fight has started",
+            "detail": "Gobbie Beaks show up after the pull has begun, so the fight gets bigger than it first looks.",
             "cues": ["adds"],
             "trust": {
               "facts": "corroborated",
@@ -248,14 +249,14 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/Brayflox%27s_Longstop_%28Hard%29?oldid=1486074",
         "kind": "wiki",
         "revision": "oldid 1486074",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "gamerescape",
         "title": "Brayflox's Longstop (Hard)",
         "url": "https://ffxiv.gamerescape.com/wiki/Brayflox%27s_Longstop_%28Hard%29",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game8-jp",
@@ -264,7 +265,7 @@
         "kind": "article",
         "author": "Game8 FFXIV strategy team",
         "revision": "2025-11-20",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "beginner-jp",
@@ -272,7 +273,7 @@
         "url": "https://ff14beginnersite.com/dungeons-brayfloxs-longstop-hard/",
         "kind": "article",
         "author": "FF14 Beginner Strategy Summary",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "lodestone-community",
@@ -280,7 +281,7 @@
         "url": "https://jp.finalfantasyxiv.com/lodestone/character/1302030/blog/1015695",
         "kind": "community",
         "author": "Aji Nira",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "xivapi-bnpc",
@@ -301,25 +302,25 @@
       {
         "id": "bossmod",
         "title": "BossMod: Brayflox's Longstop (Hard)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D22BrayfloxHard",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D22BrayfloxHard",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
         "title": "ffxivinfo.com: Brayflox's Longstop (Hard)",
         "url": "https://www.ffxivinfo.com/?p=2606",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-gamerescape",
         "title": "ffxiv.gamerescape.com: Brayflox's Longstop (Hard)",
         "url": "https://ffxiv.gamerescape.com",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "web archive 2024"
       },
       {

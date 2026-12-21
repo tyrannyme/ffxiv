@@ -217,9 +217,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Nerve Gas",
-            "command": "Move into the uncovered cone; do not cross the boss.",
+            "command": "Dodge each cone anew; do not cross the boss.",
             "see": "Successive wide cone attacks cover most of the arena",
-            "detail": "Watch the first safe side, then keep using the open sector as the 90-degree and rear 180-degree cones resolve. In phase three, the first cone targets a random player, so tether pairs should move together rather than split around Kaliya.",
+            "detail": "One cone covers 90 degrees and two cover half the floor each, on different sides, so ground that was safe from one can be hit by the next. Move again for each, around Kaliya and not through it. In phase three, the narrow cone comes first and targets a random player, so tether pairs should move together rather than split around Kaliya.",
             "cues": ["cleave", "sequence"],
             "castActionIds": [2924, 2925, 2926],
             "trust": {
@@ -230,8 +230,8 @@
             },
             "glance": {
               "see": "Three big cones, one after another.",
-              "do": "Move to the side that was just safe.",
-              "say": "One cone is narrow and two cover half the floor each. In the last phase the narrow one aims at anyone, so tether pairs move the same way."
+              "do": "Move again for each cone, around Kaliya.",
+              "say": "One is narrow, two cover half the floor, so safe ground can be hit next. In the last phase the narrow one aims at anyone: tether pairs move the same way."
             }
           },
           {

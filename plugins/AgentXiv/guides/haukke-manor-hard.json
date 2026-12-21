@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -50,12 +51,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
-              "sourceIds": ["ff14-beginner", "gamer-escape"]
+              "sourceIds": ["ff14-beginner", "gamer-escape", "game8-jp", "gameranbu-jp"]
             },
             "glance": {
               "see": "A long corridor with purple lights in the walls.",
               "do": "Run to the corner, don't stop.",
-              "say": "More enemies come out of both sides while you run. Fight them at the corner, not in the corridor.",
+              "say": "The walls shoot lines that hurt, and enemies come out of both sides. Fight them at the corner, not in the corridor.",
               "roles": {
                 "tank": {
                   "do": "Run, and grab what you can.",
@@ -208,7 +209,7 @@
             "mechanicName": "Fatal Allure → Blood Rain",
             "command": "Drop every add; stop boss damage during each wave.",
             "see": "Adds appear as Halicarnassus reaches 80%, 60%, and 40%",
-            "detail": "An absorbed add's remaining HP powers Blood Rain. At 40%, stop on Halicarnassus and burst Lady Amandine—use DPS Limit Break if available—before pushing the boss lower.",
+            "detail": "An absorbed add's remaining HP powers Blood Rain. At 40%, stop on Halicarnassus and burst Lady Amandine—use DPS Limit Break if available—before pushing the boss lower. With the two Maidservants, bring one to zero health first, then the other: if she takes one at full health, the group wipes.",
             "cues": ["adds", "raidwide"],
             "castActionIds": [1762, 1720, 1721, 1722],
             "roleNotes": {
@@ -231,7 +232,7 @@
               "deadly": true,
               "see": "Halicarnassus calls helpers at 80, 60 and 40 percent.",
               "do": "Stop on the boss, kill the helpers.",
-              "say": "She absorbs them, and the more health they have left, the harder Blood Rain hits. Amandine at 40 percent can wipe you: use limit break.",
+              "say": "She absorbs them: more health left, harder Blood Rain. Of the two maids, drop one to zero first. Amandine at 40% can wipe you: limit break.",
               "roles": {
                 "healer": {
                   "do": "Everyone healthy before Blood Rain.",
@@ -309,7 +310,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/Haukke_Manor_%28Hard%29?oldid=1487968",
         "kind": "wiki",
         "revision": "oldid 1487968",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "gamer-escape",
@@ -326,7 +327,7 @@
         "kind": "article",
         "author": "FF14 Beginner Strategy",
         "revision": "2026 page retrieved 2026-08-09",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-info",
@@ -335,7 +336,7 @@
         "kind": "article",
         "author": "Xenor",
         "revision": "current page retrieved 2026-08-09",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "official-forum",
@@ -375,11 +376,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: Haukke Manor (Hard)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D19HaukkeManorHard",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D19HaukkeManorHard",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -388,7 +389,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "iggm",
@@ -412,6 +413,22 @@
         "kind": "article",
         "retrievedAt": "2026-12-15T00:00:00.000Z",
         "revision": "web archive"
+      },
+      {
+        "id": "game8-jp",
+        "title": "game8: ハウケタ御用邸 (Hard)",
+        "url": "https://game8.jp/ff14/328096",
+        "kind": "article",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "2025-11-20"
+      },
+      {
+        "id": "gameranbu-jp",
+        "title": "gameranbu: ハウケタ御用邸 (Hard)",
+        "url": "https://gameranbu.jp/ff14/91a63b16c56a2d00beb2",
+        "kind": "article",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "2020-08-18"
       }
     ]
   }

@@ -20,7 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T10:32:19.000Z",
     "tracking": {
       "mode": "sequence"
@@ -234,7 +234,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Thousand_Maws_of_Toto-Rak?oldid=1599291",
         "kind": "wiki",
         "revision": "oldid 1599291",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "icy-veins",
@@ -260,7 +260,7 @@
         "kind": "code",
         "author": "BossMod contributors",
         "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ff14beginnersite",

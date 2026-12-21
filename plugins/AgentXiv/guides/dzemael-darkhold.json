@@ -20,7 +20,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -291,7 +291,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/Dzemael_Darkhold?oldid=1496621",
         "kind": "wiki",
         "revision": "oldid 1496621",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "post-74-field-notes",
@@ -316,7 +316,7 @@
         "url": "https://ffxivguide.akurosia.org/arr/dzemael-darkhold.html",
         "kind": "game-data",
         "revision": "current Dawntrail data retrieved 2026-08-09",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -339,18 +339,18 @@
       {
         "id": "bossmod",
         "title": "BossMod: Dzemael Darkhold",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D11DzemaelDarkhold",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Dungeon/D11DzemaelDarkhold",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "gameranbu",
         "title": "gameranbu.jp: Dzemael Darkhold",
         "url": "https://gameranbu.jp/ff14/345c8dee0902ecfebe09",
         "kind": "article",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

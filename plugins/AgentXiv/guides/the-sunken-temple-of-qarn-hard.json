@@ -179,7 +179,7 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Wall of the Mummy",
-            "command": "Move into the gap before the mummy line crosses.",
+            "command": "Get out of the mummy row’s path before it crosses.",
             "see": "Mummies emerge from the arena-edge sarcophagi",
             "detail": "A hit adds Curse of the Mummy. At four stacks you lose control and can spread the curse to others, so watch the arena edge and avoid mummified players too.",
             "cues": ["lane"],
@@ -191,8 +191,8 @@
             },
             "glance": {
               "see": "Rows of mummies walk out from the walls.",
-              "do": "Stand in a gap between the mummies.",
-              "say": "Each touch is a curse stack, and at four you turn into a mummy. Keep clear of players who already are one."
+              "do": "Get out of the path of the rows.",
+              "say": "A row has no holes to stand in. Each touch is a curse stack, and four turn you into a mummy. Keep clear of player mummies."
             }
           },
           {
