@@ -23,34 +23,9 @@
     "reviewState": "unreviewed",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
-      "mode": "single-boss",
-      "prepSectionId": "sync-scope"
+      "mode": "single-boss"
     },
     "sections": [
-      {
-        "id": "sync-scope",
-        "order": 5,
-        "kind": "prep",
-        "name": "Synced scope",
-        "cards": [
-          {
-            "id": "unsynced-skips",
-            "type": "duty-note",
-            "placement": "reference",
-            "when": "Running unsynced",
-            "severity": "useful",
-            "command": "Expect damage to skip mechanics and the add phase.",
-            "detail": "The boss cards describe a synced or minimum-item-level pull. An unrestricted party can defeat Bahamut before later thresholds, including the add intermission, so do not use an unsynced run as the encounter timeline.",
-            "cues": ["sequence"],
-            "trust": {
-              "facts": "corroborated",
-              "editorial": "ai-synthesized",
-              "confidence": "high",
-              "sourceIds": ["console-games-wiki", "icy-veins"]
-            }
-          }
-        ]
-      },
       {
         "id": "bahamut-prime",
         "order": 10,
@@ -76,6 +51,7 @@
             "see": "Bahamut begins the long Teraflare cast after the final divebomb",
             "detail": "Keep the Neurolink dropped by the Storm of Meracydia available. The party must be inside it for Teraflare, and Tank Limit Break 3 is the standard synced survival plan; missing either is a wipe.",
             "cues": ["sequence", "raidwide"],
+            "castActionIds": [3009],
             "castBar": {
               "abilityName": "Teraflare",
               "sourceIds": ["console-games-wiki", "ffxiv-guild"]
@@ -84,7 +60,96 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-guild"]
+              "sourceIds": [
+                "console-games-wiki",
+                "ffxiv-guild",
+                "action-sheet",
+                "cactbot",
+                "bossmod"
+              ]
+            },
+            "glance": {
+              "see": "Bahamut casts Teraflare after the adds.",
+              "do": "Stand in the Neurolink puddle.",
+              "say": "The Storm of Meracydia leaves the puddle when it dies. You need it and a level 3 tank Limit Break together, or you die.",
+              "deadly": true,
+              "roles": {
+                "tank": {
+                  "do": "Use tank Limit Break 3 late in the cast.",
+                  "say": "Stand in the Neurolink. Wait until about four seconds are left: the shield lasts only a short while."
+                }
+              }
+            }
+          },
+          {
+            "id": "megaflare",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Megaflare",
+            "command": "Spread; ringed players then stack together.",
+            "see": "Bahamut casts Megaflare",
+            "detail": "Spread out. Players who get a ring of crystals must share their hit with another ringed player. Everyone without a ring stays away from them. Walk out of the circles on the floor.",
+            "cues": ["spread", "stack"],
+            "castActionIds": [2991, 2993],
+            "castBar": {
+              "abilityName": "Megaflare",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "cactbot", "action-sheet"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "cactbot", "action-sheet"]
+            },
+            "glance": {
+              "see": "Bahamut casts Megaflare.",
+              "do": "Spread, and ringed players then stack.",
+              "say": "With a ring, meet another ringed player or you die. Without one, keep away from them. Walk out of the floor circles.",
+              "deadly": true
+            }
+          },
+          {
+            "id": "megaflare-tower",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Megaflare towers",
+            "command": "Fill every tower until it goes off.",
+            "see": "A tower appears during Megaflare",
+            "detail": "From the second phase Megaflare leaves a tower under a player, two in the last phase. An empty tower wipes the party. A player without a ring stands in it and stays until it has exploded.",
+            "cues": ["proximity"],
+            "castActionIds": [2995],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "cactbot", "action-sheet"]
+            },
+            "glance": {
+              "see": "A tower appears during Megaflare.",
+              "do": "Unringed: fill the tower and stay in.",
+              "say": "An empty tower wipes the party. Leave only after it has exploded. In the last phase there are two.",
+              "deadly": true
+            }
+          },
+          {
+            "id": "earth-shaker",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Earth Shaker",
+            "command": "Marked players go out to opposite sides.",
+            "see": "Two players get brown line markers",
+            "detail": "Bahamut fires at both marked players three times and leaves a puddle each time. They go out to opposite sides and put the puddles at the edge, without touching the wall, which kills. Everyone else stays behind Bahamut. In the last phase Tempest Wing tethers come with it.",
+            "cues": ["lane", "cleave"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "cactbot"]
+            },
+            "glance": {
+              "see": "Two players get brown line markers.",
+              "do": "Marked: go to opposite sides, far out.",
+              "say": "Three shots leave puddles that slow and hurt, so lay them at the edge. Do not touch the wall. Without a marker, stay behind Bahamut."
             }
           },
           {
@@ -92,15 +157,47 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Flare Star",
-            "command": "Pop one orb alone; spread Suffocated Will stacks.",
+            "command": "Pop one orb alone; share the stacks out.",
             "see": "Dark Aether orbs tether to random players and start chasing them",
             "detail": "Do not let an orb's small explosion hit another player. Give each non-main-tank player at most one stack where possible; extra stacks make the following Rage of Bahamut much harder to survive.",
             "cues": ["spread", "sequence"],
+            "castActionIds": [3003],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "icy-veins"]
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "action-sheet", "cactbot"]
+            },
+            "glance": {
+              "see": "Orbs tether to players and follow them.",
+              "do": "Take one orb, away from others.",
+              "say": "Each burst leaves a stack that makes Rage of Bahamut hit harder. One each, and none for the main tank. They speed up, so take yours soon."
+            }
+          },
+          {
+            "id": "divebombs",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Divebombs",
+            "command": "Stack in the middle, then leave both dive lines.",
+            "see": "Bahamut leaves and marks appear on two players",
+            "detail": "Stack in the middle until the red and then the green marker have shown. The two dragons dive in straight lines at where the marked players stood, and knock back. Get out of both lines, then spread for Megaflare.",
+            "cues": ["lane", "knockback", "sequence"],
+            "castActionIds": [3008, 3016],
+            "castBar": {
+              "abilityName": "Megaflare Dive",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "cactbot", "action-sheet"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "cactbot", "action-sheet"]
+            },
+            "glance": {
+              "see": "Bahamut leaves, then a red and a green mark show.",
+              "do": "Stack mid, then leave both dive lines.",
+              "say": "The dives aim where the marked stood when marked. Being hit can throw you into the deadly wall. Megaflare follows: spread, then ringed players stack."
             }
           },
           {
@@ -110,13 +207,24 @@
             "mechanicName": "Sin of Meracydia",
             "command": "Burn the blue Sins before they cast Evil Eye.",
             "see": "Blue Sin of Meracydia adds appear during the add intermission",
-            "detail": "Their Evil Eye damage scales with their remaining health and can wipe the group. Prioritize both Sins while tanks keep the other adds separated, especially Gusts away from Bloods.",
+            "detail": "Their Evil Eye damage scales with their remaining health and can wipe the group. Prioritize both Sins while tanks keep the other adds separated, especially the Gusts away from the Pain of Meracydia, which eats them and grows stronger.",
             "cues": ["adds", "sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-guild"]
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "pain-wiki"]
+            },
+            "glance": {
+              "see": "Blue Sin of Meracydia adds appear.",
+              "do": "Kill the Sins before Evil Eye.",
+              "say": "Evil Eye hits as hard as the health the Sin has left and can wipe you. Keep Gusts away from the dragon with claws and tail, which eats them.",
+              "roles": {
+                "tank": {
+                  "do": "Keep Gusts away from the big clawed add.",
+                  "say": "The Pain of Meracydia eats them and grows stronger. Face its claws and tail away from the party."
+                }
+              }
             }
           },
           {
@@ -131,6 +239,7 @@
             "roleNotes": {
               "tank": "Be the closest player to the main tank at resolution; plan later invulnerability uses before the pull."
             },
+            "castActionIds": [3010],
             "castBar": {
               "abilityName": "Akh Morn",
               "sourceIds": ["console-games-wiki"]
@@ -139,7 +248,52 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki"]
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "action-sheet", "cactbot"]
+            },
+            "glance": {
+              "see": "Bahamut casts Akh Morn.",
+              "do": "Off-tank, stack on the main tank.",
+              "say": "It hits several times, one more each cast, and the two share it. Later ones need invulnerability. Others keep away.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Stand closest to the main tank.",
+                  "say": "You share every hit. Plan mitigation and invulnerability for the later casts."
+                },
+                "healer": {
+                  "do": "Keep both tanks up through every hit.",
+                  "say": "Each Akh Morn has one hit more than the last."
+                }
+              }
+            }
+          },
+          {
+            "id": "tempest-wing",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Tempest Wing",
+            "command": "Tanks take both tethers away from the party.",
+            "see": "Two tethers run from Bahamut to players",
+            "detail": "In the last phase Tempest Wing tethers two players, with Megaflare or Earth Shaker. Each tank takes one tether and carries it away from everyone, also from the other tank. A burst near others can kill them or knock them into the wall.",
+            "cues": ["tankbuster", "knockback"],
+            "castActionIds": [3012],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "cactbot"]
+            },
+            "glance": {
+              "see": "Two tethers run from Bahamut to players.",
+              "do": "Stay away from the tethered players.",
+              "say": "The tanks take the tethers. The burst can kill or throw you into the wall.",
+              "job": "tank",
+              "roles": {
+                "tank": {
+                  "do": "Take one tether and carry it far off.",
+                  "say": "One each. Stay away from the other tank and the party."
+                }
+              }
             }
           }
         ]
@@ -149,9 +303,10 @@
       {
         "id": "console-games-wiki",
         "title": "The Final Coil of Bahamut - Turn 4",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Final_Coil_of_Bahamut_-_Turn_4",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Final_Coil_of_Bahamut_-_Turn_4?oldid=1580003",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "oldid 1580003"
       },
       {
         "id": "ffxiv-guild",
@@ -160,16 +315,7 @@
         "kind": "article",
         "author": "FFXIV Guild",
         "revision": "2014-12-01",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
-        "id": "icy-veins",
-        "title": "Blue Mage Bahamut Raid Guide",
-        "url": "https://www.icy-veins.com/ffxiv/blue-mage-bahamut-raid-guide",
-        "kind": "article",
-        "author": "Liam Galt",
-        "revision": "2023-07-10",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -179,7 +325,43 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Final Coil of Bahamut - Turn 4",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/raid/t13.txt",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "action-sheet",
+        "title": "FFXIV data sheets: Action, game version 2026.11.25",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "author": "Square Enix",
+        "revision": "2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "pain-wiki",
+        "title": "The Pain of Meracydia",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Pain_of_Meracydia?oldid=1570429",
+        "kind": "wiki",
+        "revision": "oldid 1570429",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: tank Limit Break duration",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod/ActionQueue/Tanks/PLD.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
-    ]
+    ],
+    "checkedOn": "2026-12-21"
   }
 }

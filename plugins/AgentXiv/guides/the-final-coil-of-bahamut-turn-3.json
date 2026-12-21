@@ -51,6 +51,7 @@
             "see": "Phoenix becomes untargetable and casts Flames of Rebirth",
             "detail": "The phase is a race against escalating raid damage. Each Flames of Rebirth revives dead Bennu, and a revive buffs nearby living birds. Move a living Bennu clear before its corpse revives, then finish the revived bird; touching Phoenix's flame ring is fatal.",
             "cues": ["adds", "raidwide"],
+            "castActionIds": [2968, 2969, 2970],
             "castBar": {
               "abilityName": "Flames of Rebirth",
               "sourceIds": ["console-games-wiki", "ffxiv-guild"]
@@ -59,7 +60,54 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "action-sheet", "cactbot"]
+            },
+            "glance": {
+              "see": "Phoenix casts Flames of Rebirth and cannot be targeted.",
+              "do": "Kill the revived Bennu away from bodies.",
+              "say": "Each cast revives dead birds, up to twice each, and a revival near a living bird makes it stronger. Do not touch the fire ring: it kills.",
+              "deadly": true,
+              "roles": {
+                "tank": {
+                  "do": "Pull living Bennu away from bodies.",
+                  "say": "Move before the next Flames of Rebirth. A bird revived beside a living one buffs it."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [2970],
+                  "see": "Flames of Rebirth again, in the last phase.",
+                  "do": "Heal up: it hits the whole party.",
+                  "say": "It gets stronger with each Rise of the Phoenix stack the boss has."
+                }
+              ]
+            }
+          },
+          {
+            "id": "bennu-kill-apart",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Bennu",
+            "command": "Kill each Bennu far from the other bodies.",
+            "see": "A Bennu appears early on, then about every minute",
+            "detail": "Bennu bodies stay and come back to life later. Kill each one in its own place around the arena, away from earlier bodies, and kill it fast: a Bennu left alive feeds Phoenix Rise of the Phoenix stacks.",
+            "cues": ["adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv-guild"]
+            },
+            "glance": {
+              "see": "A Bennu appears, then more about every minute.",
+              "do": "Kill it far from the other bodies.",
+              "say": "The bodies revive later, and birds revived close together grow strong enough to wipe you. Kill it fast, or Phoenix gets stronger.",
+              "roles": {
+                "tank": {
+                  "do": "Drag each Bennu to a new, empty side.",
+                  "say": "Never let two die near each other."
+                }
+              }
             }
           },
           {
@@ -68,14 +116,21 @@
             "placement": "support",
             "mechanicName": "Blackfire → Whitefire",
             "command": "Drop Blackfires far apart, then hit each with Whitefire.",
-            "see": "Blackfire markers appear, followed by Whitefire spread circles",
+            "see": "Phoenix casts Blackfire, then fires appear and Whitefire circles follow",
             "detail": "Keep the three Blackfires separated and do not step on one: close or untouched fires repeatedly explode and can wipe the party. Use the following Whitefire circles to weaken the nearby fires, then destroy them promptly.",
             "cues": ["spread", "sequence"],
+            "castActionIds": [2956],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-guild"]
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "action-sheet", "cactbot"]
+            },
+            "glance": {
+              "see": "Phoenix casts Blackfire.",
+              "do": "Drop the fires far apart, then leave.",
+              "say": "Never step on a fire. If Whitefire marks you, catch one fire in your circle, clear of the other circles. Then kill the fires fast.",
+              "deadly": true
             }
           },
           {
@@ -85,13 +140,27 @@
             "mechanicName": "Bluefire → Redfire",
             "command": "Place Bluefire away, then intercept the Redfire orb with it.",
             "see": "A player receives the blue-white fire marker, then an orb tethers to a player",
-            "detail": "Do not place the Bluefire puddle by Phoenix: it must remain available. A designated mobile player takes the puddle's Bluefire debuff after Redfire purges it near the boss, then collides with the tethered orb. An unbuffed collision is a heavy raid hit, DoT, and Phoenix damage stack.",
+            "detail": "Do not place the Bluefire puddle by Phoenix: it must remain available. One mobile player takes the puddle's Bluefire debuff, stays away from Phoenix until the Redfire cast ends, then runs into the tethered orb. An orb that reaches a player without Bluefire means a heavy raid hit, a DoT and a Rise of the Phoenix stack.",
             "cues": ["sequence", "proximity"],
+            "castActionIds": [2962, 2963],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki"]
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "action-sheet", "cactbot"]
+            },
+            "glance": {
+              "see": "A blue-white fire marker appears on a player.",
+              "do": "Marked: drop your circle far off.",
+              "say": "It leaves a pool. Do not drop it near Phoenix, or the pool is lost. One player needs it for the Redfire orb.",
+              "cases": [
+                {
+                  "casts": [2963],
+                  "see": "Phoenix casts Redfire, then an orb chases a player.",
+                  "do": "Run into the orb with Bluefire.",
+                  "say": "Take the pool, stay away from Phoenix until the cast ends, then meet the orb. An orb that hits someone without Bluefire hurts everyone badly."
+                }
+              ]
             }
           },
           {
@@ -103,26 +172,112 @@
             "see": "A fiery puddle tethers toward Phoenix",
             "detail": "Standing in the fountain intercepts its pulses but stacks increasing damage; agree on an order and change players before the stacks become lethal. If nobody intercepts it, Phoenix gains Rise of the Phoenix stacks. During bird lines and tethers, keep their paths away from the party.",
             "cues": ["sequence", "lane"],
+            "castActionIds": [2972],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-guild"]
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "action-sheet", "cactbot"]
+            },
+            "glance": {
+              "see": "A fiery puddle tethers to Phoenix.",
+              "do": "Take turns standing in the fountain.",
+              "say": "It pulses eight times, hurting you more each time. A tank takes about four, others about two. Pulses nobody takes make Phoenix stronger."
             }
           },
           {
-            "id": "synced-expectation",
-            "type": "duty-note",
-            "placement": "reference",
-            "when": "Party settings",
-            "severity": "useful",
-            "command": "Unsynced damage may skip later phase mechanics.",
-            "detail": "This guide assumes the level 50, item-level 120 Duty Finder encounter. An Undersized Party can overpower Phoenix before the add, rebirth, and fountain sequences, so it is not a dependable rehearsal for a synced clear.",
+            "id": "brand-flames-unforgiveness",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Brand of Purgatory and Flames of Unforgiveness",
+            "command": "Pass the Brand before Flames of Unforgiveness ends.",
+            "see": "Phoenix casts Flames of Unforgiveness while a player has the Brand",
+            "detail": "Flames of Unforgiveness kills the player who held the Brand when the cast began, unless they pass it by touching another player before it ends. Passing it bursts on those nearby and the first holder is hit again, so heal them. Otherwise keep away from the holder so it does not move by accident.",
+            "cues": ["sequence"],
+            "castActionIds": [2955, 2952],
+            "castBar": {
+              "abilityName": "Flames of Unforgiveness",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "cactbot", "action-sheet"]
+            },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
-              "confidence": "medium",
-              "sourceIds": ["game-data", "console-games-wiki"]
+              "confidence": "high",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "cactbot", "action-sheet"]
+            },
+            "glance": {
+              "see": "Phoenix casts Flames of Unforgiveness.",
+              "do": "Brand holder: touch a player to pass it.",
+              "say": "The Brand kills its holder if the cast ends. Pick who takes it beforehand. Others stay clear: the swap bursts, and the first holder needs healing.",
+              "deadly": true,
+              "roles": {
+                "healer": {
+                  "do": "Pass the Brand, then heal the first one.",
+                  "say": "The player who gave it away takes one more hit after the swap. If another has the Brand, shield them and take it over."
+                }
+              },
+              "cases": [
+                {
+                  "casts": [2952],
+                  "see": "Phoenix casts Brand of Purgatory.",
+                  "do": "Stand apart so it does not jump.",
+                  "say": "It moves to whoever the marked player touches. Get it to whoever your party picked, with nobody else near."
+                }
+              ]
+            }
+          },
+          {
+            "id": "revelation-swap",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Revelation",
+            "command": "Swap tanks between Revelations.",
+            "see": "Phoenix casts Revelation on the main tank",
+            "detail": "Revelation hits a small circle around its target and leaves Revelation Resistance Down, which makes a second one deadly. The other tank takes the next one. Everyone else stays away from the target.",
+            "cues": ["tankbuster"],
+            "castActionIds": [2951],
+            "castBar": {
+              "abilityName": "Revelation",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "cactbot", "action-sheet"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "cactbot", "action-sheet"]
+            },
+            "glance": {
+              "see": "Phoenix casts Revelation.",
+              "do": "Stay away from the tank it targets.",
+              "say": "It bursts around the target.",
+              "roles": {
+                "tank": {
+                  "do": "Do not take two Revelations in a row.",
+                  "say": "The debuff makes the second one kill you. Swap, and mitigate each one."
+                }
+              }
+            }
+          },
+          {
+            "id": "scorched-pinion",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Scorched Pinion",
+            "command": "Point your tether away from the party.",
+            "see": "Small Phoenix birds fly around, with lines and tethers",
+            "detail": "The small birds hit along lines across the arena. Two of their dives follow a tether: aim yours away from the others, and dodge the lines on the floor. Avoid a tether while you soak the fountain.",
+            "cues": ["lane"],
+            "castActionIds": [2976],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "action-sheet", "cactbot"]
+            },
+            "glance": {
+              "see": "A small bird tethers to a player.",
+              "do": "Aim your tether away from the others.",
+              "say": "The bird dives along it, right across the arena. Stay out of the other lines too, and be careful while standing in the fountain."
             }
           }
         ]
@@ -132,9 +287,10 @@
       {
         "id": "console-games-wiki",
         "title": "The Final Coil of Bahamut - Turn 3",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Final_Coil_of_Bahamut_-_Turn_3",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Final_Coil_of_Bahamut_-_Turn_3?oldid=1580002",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "oldid 1580002"
       },
       {
         "id": "ffxiv-guild",
@@ -143,7 +299,7 @@
         "kind": "community",
         "author": "FFXIV Guild",
         "revision": "2014-12-12",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -155,13 +311,24 @@
         "retrievedAt": "2026-08-09T00:00:00.000Z"
       },
       {
-        "id": "autoduty-route",
-        "title": "AutoDuty The Final Coil of Bahamut - Turn 3 route",
-        "url": "https://github.com/ffxivcode/AutoDuty/blob/master/AutoDuty/Paths/(195)%20The%20Final%20Coil%20of%20Bahamut%20-%20Turn%203.json",
+        "id": "cactbot",
+        "title": "cactbot: The Final Coil of Bahamut - Turn 3",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/raid/t12.txt",
         "kind": "code",
-        "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "action-sheet",
+        "title": "FFXIV data sheets: Action, game version 2026.11.25",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "author": "Square Enix",
+        "revision": "2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
-    ]
+    ],
+    "checkedOn": "2026-12-21"
   }
 }

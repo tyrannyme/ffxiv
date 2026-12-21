@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -49,18 +50,31 @@
             "mechanicName": "Blighted Bouquet",
             "command": "Stop completely until Blighted Bouquet resolves.",
             "see": "Rafflesia begins casting Blighted Bouquet",
-            "detail": "Do not move, attack, or use abilities as the cast finishes. The attack kills players who are still taking an action, so set your position and sheathe if needed.",
+            "detail": "Do not move, attack, heal or use abilities as the cast finishes. It kills anyone still acting, so stop early enough that your auto-attack has stopped too: sheathe or drop your target.",
             "cues": ["sequence"],
             "castActionIds": [1949],
             "castBar": {
               "abilityName": "Blighted Bouquet",
-              "sourceIds": ["console-games-wiki", "gamerescape", "game-data"]
+              "sourceIds": ["cgwiki", "game-data"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "gamerescape", "game-data"]
+              "sourceIds": [
+                "cgwiki",
+                "ffxivguild",
+                "ffxiv-info",
+                "raid-notes",
+                "cactbot",
+                "game-data"
+              ]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Rafflesia casts Blighted Bouquet.",
+              "do": "Stop doing anything at all.",
+              "say": "Moving, attacking or casting when it lands gets you killed. Sheathe your weapon or drop your target so your auto-attack stops too."
             }
           },
           {
@@ -72,12 +86,17 @@
             "see": "Thorny vine tethers link party members",
             "detail": "The tethers deal continuous damage until stretched beyond their starting length. Stack before the mechanic so every pair has room to separate; avoid pulling through briar patches.",
             "cues": ["spread"],
-            "castActionIds": [1944],
+            "castActionIds": [2169],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "gamerescape", "game-data"]
+              "sourceIds": ["cgwiki", "raid-notes", "ffxiv-info", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Thorn vines tie players together.",
+              "do": "Run apart until your vine snaps.",
+              "say": "It hurts until it breaks, and it only breaks when stretched. With a line laser at the same time, stretch it toward or away from the boss."
             }
           },
           {
@@ -85,16 +104,21 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Floral Trap → Devour",
-            "command": "Break tethers, then stay out of Rafflesia's melee.",
+            "command": "Get out from in front of her until Devour ends.",
             "see": "A player receives the yellow Floral Trap marker",
-            "detail": "Floral Trap pulls players toward Rafflesia, then Devour immediately eats anyone in melee range and grants the boss Damage Up. The marked player uses a briar patch or knockback resistance to avoid the pull; everyone else moves across the boss and waits for Devour to finish.",
+            "detail": "Floral Trap inhales players in front of Rafflesia toward the marked player's side, and Devour then eats anyone close, giving the boss a lasting Damage Up. The marked player stands in a briar patch, or uses knockback resistance, to avoid the pull; everyone else goes to the other side of the boss and waits for Devour to finish. A player with Honey lets themselves be eaten instead.",
             "cues": ["sequence"],
             "castActionIds": [1945, 1946],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "gamerescape", "game-data"]
+              "sourceIds": ["cgwiki", "raid-notes", "ffxivguild", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Rafflesia marks a player with a yellow sign.",
+              "do": "Get away from her front. Honey stays.",
+              "say": "She sucks in the marked side and eats whoever is close, which makes her stronger. Marked: stand in briar. With Honey, let her eat you."
             }
           },
           {
@@ -104,29 +128,65 @@
             "mechanicName": "Viscid Emission",
             "command": "Kill the hornet; get the Honey target devoured.",
             "see": "Viscid Emission marks a player with Honey and a hornet appears",
-            "detail": "The hornet follows its Honey target and eventually kills them with Sharp Sting. Kill it promptly. During the next Devour, let the Honey target be eaten so Devour removes Honey; heal after Spit releases them.",
+            "detail": "The hornet follows its Honey target and kills them if it lives too long. Kill it quickly. At the next Devour, the Honey target lets themselves be eaten, which removes Honey; Spit releases them again. Do this before 40%, because nothing removes Honey in the last phase.",
             "cues": ["adds", "sequence"],
             "castActionIds": [1948, 1955],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "gamerescape", "game-data"]
+              "sourceIds": ["cgwiki", "ffxiv-info", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A player gets Honey and a hornet appears.",
+              "do": "Kill the hornet.",
+              "say": "It kills the player with Honey if left alive. At the next Devour that player gets eaten on purpose, which removes it. Do that before 40%."
             }
           },
           {
-            "id": "synced-expectation",
-            "type": "duty-note",
-            "placement": "reference",
-            "when": "Party settings",
-            "severity": "useful",
-            "command": "Later tells may never appear in an unsynced burn.",
-            "detail": "The guide assumes level 50 and minimum item level 90 sync. An Undersized Party can defeat Rafflesia before later mechanics appear, so its timing is not a reliable rehearsal for a synced clear.",
+            "id": "rotten-stench-share",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Rotten Stench",
+            "command": "Line up with the marked player to share the laser.",
+            "see": "A blue marker appears over one player, usually while vines are out",
+            "detail": "Rotten Stench is a line attack aimed at the marked player and shared by everyone in the line. Alone, the marked player takes all of it. With a Thorn Whip at the same time, break the vine by moving forward or back along the line, not sideways.",
+            "cues": ["stack"],
+            "castActionIds": [1954],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
-              "confidence": "medium",
-              "sourceIds": ["game-data", "console-games-wiki"]
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxiv-info", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A blue marker appears over one player.",
+              "do": "Line up with the marked player.",
+              "say": "The beam is split among everyone in the line, and one player alone dies to it. Have a vine too? Break it forward or back, not sideways."
+            }
+          },
+          {
+            "id": "leafstorm-slugs-honey",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Leafstorm / Acidic Honey",
+            "command": "Kill or hold the slugs away from the honey, then burn Rafflesia.",
+            "see": "Leafstorm, then three slugs and blobs of Acidic Honey",
+            "detail": "Do not let the slugs eat the honey freely: a fed slug grows much stronger. While honey is alive the party gains Potent Acid stacks, and around ten of them wipe the group, so finish Rafflesia quickly. Groups either kill the slugs at once (a caster limit break does it) or have the off tank pull them aside.",
+            "cues": ["adds", "sequence"],
+            "castActionIds": [1950],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxiv-info", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Three slugs and blobs of honey appear.",
+              "do": "Keep the slugs off the honey.",
+              "say": "A fed slug gets far stronger. Kill them or pull them aside, then burn the boss: the acid stacking up on everyone wipes the group in the end."
             }
           }
         ]
@@ -134,27 +194,52 @@
     ],
     "sources": [
       {
-        "id": "console-games-wiki",
+        "id": "cgwiki",
         "title": "The Second Coil of Bahamut - Turn 1",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Second_Coil_of_Bahamut_-_Turn_1",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Second_Coil_of_Bahamut_-_Turn_1?oldid=1579994",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1579994",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
-        "id": "gamerescape",
-        "title": "The Second Coil of Bahamut - Turn 1",
-        "url": "https://ffxiv.gamerescape.com/wiki/The_Second_Coil_of_Bahamut_-_Turn_1",
-        "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "id": "ffxivguild",
+        "title": "FFXIV Turn 6: Rafflesia guide",
+        "url": "https://ffxivguild.com/ffxiv-rafflesia-turn-6-scob-t1-guide/",
+        "kind": "article",
+        "author": "FFXIV Guild",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "ffxiv-info",
+        "title": "Second Coil of Bahamut Turn 1 Raid",
+        "url": "https://www.ffxivinfo.com/second-coil-of-bahamut-turn1",
+        "kind": "article",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "raid-notes",
+        "title": "The Binding Coil of Bahamut: raid notes",
+        "url": "https://www.ocf.berkeley.edu/~abackus/raid/binding_coil.txt",
+        "kind": "article",
+        "author": "abackus",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Second Coil of Bahamut - Turn 1",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/raid/t6.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
-        "title": "FFXIV data sheets: ContentFinderCondition, TerritoryType, BNpcName, and Action",
-        "url": "https://github.com/xivapi/ffxiv-datamining/tree/76998d66d140c7232ea13d753dc602d5d4dd3cbc/csv/en",
+        "title": "FFXIV game data: Action sheet",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
         "kind": "game-data",
-        "author": "xivapi/ffxiv-datamining contributors",
-        "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

@@ -41,13 +41,18 @@
             "severity": "important",
             "command": "Synced: clear each wave before the next arrives.",
             "see": "New clockwork adds land while earlier adds are still alive",
-            "detail": "The six waves are timed and can overlap in a synced run. An unrestricted party will usually burn through the waves before the later mechanics matter; this guide's priorities are for synced or minimum-item-level play.",
+            "detail": "Each wave comes about a minute after the last, or sooner once a wave is cleared, so unfinished waves overlap.",
             "cues": ["adds", "sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "lodestone-guide", "bossmod"]
+              "sourceIds": ["tales", "ffxivinfo", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "The terminal starts the waves of clockwork.",
+              "do": "Clear each wave before the next.",
+              "say": "A new one lands within about a minute even if the last still stands."
             }
           }
         ]
@@ -108,45 +113,93 @@
             "castActionIds": [1237],
             "castBar": {
               "abilityName": "Pox",
-              "sourceIds": ["bossmod", "lodestone-guide", "tales"]
+              "sourceIds": ["bossmod", "cactbot"]
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["bossmod", "lodestone-guide", "tales"]
+              "sourceIds": ["bossmod", "lodestone-guide", "tales", "cactbot"]
+            },
+            "glance": {
+              "see": "A Spinner-rook casts Pox on you.",
+              "do": "Run through it to its back.",
+              "say": "Pox cuts your maximum health and stacks. It misses if you are behind the rook when the cast ends. Kill the rooks first."
             }
           },
           {
             "id": "dreadnaught-bot-retrieval",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Bug consumption",
-            "command": "Kill or pull bugs clear of the Dreadnaught.",
+            "mechanicName": "Clockwork Dreadnaught",
+            "command": "Keep Bugs from a hurt Dreadnaught, and stay behind it.",
             "see": "Clockwork Bugs reach a Clockwork Dreadnaught",
-            "detail": "A Dreadnaught can consume a nearby bug, restoring health and gaining damage. Keep its frontal Rotoswipe away from the party while removing bugs; this is a synced-run danger and normally disappears in an unsynced burn.",
+            "detail": "A Dreadnaught eats a nearby Bug, healing and hitting harder. Many parties feed it on purpose while it is still at full health. Its front takes a heavy cleave, so only its tank stands there.",
             "cues": ["adds", "cleave"],
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["bossmod", "lodestone-guide", "tales"]
+              "sourceIds": ["cgwiki", "lodestone-guide", "tales", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "see": "A Clockwork Dreadnaught lands.",
+              "do": "Stay out from in front of it.",
+              "say": "It cleaves hard. It also eats Bugs, which heals it and makes it hit harder, so don’t let a hurt one reach any.",
+              "roles": {
+                "tank": {
+                  "do": "Turn it away from the party.",
+                  "say": "Its cleave is heavy. Keep a hurt one away from Bugs. If the party feeds it early, while it is full, have cooldowns ready."
+                }
+              }
             }
           },
           {
             "id": "clockwork-knight-reflect",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Magic reflection",
-            "command": "Stop direct-cast magic on Clockwork Knights.",
-            "see": "Your direct spell targets a Clockwork Knight",
-            "detail": "A Knight's magic barrier reflects direct magical attacks. Switch targets until its barrier breaks or use an attack that does not directly target the Knight; this check is usually skipped by unrestricted damage.",
+            "mechanicName": "Stoneskin",
+            "command": "Magic on Soldiers, physical attacks on Knights.",
+            "see": "Clockwork Soldiers and Knights arrive with a barrier",
+            "detail": "A Knight’s barrier reflects direct magical attacks back at the caster. A Soldier’s barrier absorbs physical damage. Each is stunned once its barrier breaks.",
             "cues": ["adds"],
             "trust": {
-              "facts": "corroborated",
+              "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "medium",
-              "sourceIds": ["lodestone-guide", "tales", "square-forum"]
+              "sourceIds": ["cgwiki", "ffxivinfo", "tales", "lodestone-guide", "cactbot"]
+            },
+            "glance": {
+              "see": "Clockwork Soldiers and Knights arrive.",
+              "do": "Magic on Soldiers, weapons on Knights.",
+              "say": "A Knight’s barrier throws direct spells back at you. A Soldier’s soaks up weapon hits.",
+              "roles": {
+                "caster": {
+                  "do": "Don’t aim spells at a Knight.",
+                  "say": "Its barrier throws them back at you. Hit the Soldier."
+                }
+              }
+            }
+          },
+          {
+            "id": "emergency-override",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Emergency Override",
+            "command": "Finish the enemies while healing through the room.",
+            "see": "About seven minutes in, the whole party keeps taking damage",
+            "detail": "The soft enrage hits everyone every few seconds until the fight ends. Group up for area heals and use everything left on the last enemies.",
+            "cues": ["raidwide"],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["tales", "ffxivinfo", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "Lightning starts hitting the whole party.",
+              "do": "Burn down what’s left.",
+              "say": "This is the time limit. It repeats every few seconds, so bunch up for healing and use every cooldown."
             }
           }
         ]
@@ -156,19 +209,18 @@
       {
         "id": "cgwiki",
         "title": "The Binding Coil of Bahamut - Turn 4",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Binding_Coil_of_Bahamut_-_Turn_4",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Binding_Coil_of_Bahamut_-_Turn_4?oldid=1335676",
         "kind": "wiki",
-        "revision": "retrieved 2026-08-09",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1335676",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
-        "id": "bossmod",
-        "title": "BossMod: T04 Gauntlet",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Raid/T04Gauntlet/T04Gauntlet.cs",
-        "kind": "code",
-        "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "id": "ffxivinfo",
+        "title": "Binding Coil of Bahamut Turn 4 Raid",
+        "url": "https://www.ffxivinfo.com/raids/binding-coil-of-bahamut-turn4",
+        "kind": "article",
+        "author": "Xenor",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "lodestone-guide",
@@ -177,7 +229,7 @@
         "kind": "community",
         "author": "Denzyne Starweaver",
         "revision": "2013-10-16",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "tales",
@@ -186,16 +238,27 @@
         "kind": "article",
         "author": "Tales of Binding Coil",
         "revision": "2013-10-24",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
-        "id": "square-forum",
-        "title": "Egocentric's Guide: Binding Coil of Bahamut - Turn 4",
-        "url": "https://forum.square-enix.com/ffxiv/threads/106786-Egocentric-s-Guide-Binding-Coil-of-Bahamut-Turn-4",
-        "kind": "community",
-        "revision": "2013-10-16",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "id": "bossmod",
+        "title": "BossMod: T04 Gauntlet",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Raid/T04Gauntlet/T04Gauntlet.cs",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Binding Coil of Bahamut - Turn 4",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/raid/t4.txt",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
-    ]
+    ],
+    "checkedOn": "2026-12-21"
   }
 }

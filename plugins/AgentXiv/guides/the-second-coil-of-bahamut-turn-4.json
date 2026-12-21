@@ -21,6 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -48,34 +49,21 @@
             "placement": "lead",
             "mechanicName": "Stardust",
             "command": "Place each comet apart; never overlap two drops.",
-            "see": "Your yellow or purple Stardust marker appears",
-            "detail": "Move the marked drop away from the party and every existing comet, then leave its landing point. Nearby comets explode and wipe the party; the arena also loses room as the phase continues.",
+            "see": "A comet marker appears over your head",
+            "detail": "Carry the marker away from the party and from every comet already down, and step off the spot when the marker vanishes: the comet hits there. Two comets close together wipe the party. The wall around the arena kills anyone who touches it.",
             "cues": ["proximity"],
+            "castActionIds": [2167],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxivguild", "icyveins"]
-            }
-          },
-          {
-            "id": "meteor-stream-spread-tank-separate",
-            "type": "mechanic",
-            "placement": "support",
-            "mechanicName": "Meteor Stream and Dalamud Dive",
-            "command": "Spread for Meteor Stream; keep the tank alone after.",
-            "see": "Purple spread arrows mark several players",
-            "detail": "Do not overlap the marked hits. Dalamud Dive follows and is lethal to non-tanks, so the tank stays clear of allies for the follow-up.",
-            "cues": ["spread", "sequence"],
-            "roleNotes": {
-              "tank": "After the spreads, move clear before Dalamud Dive lands on you.",
-              "healer": "Prepare raid recovery when Meteor Stream repeats in quick succession."
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot", "game-data"]
             },
-            "trust": {
-              "facts": "corroborated",
-              "editorial": "ai-synthesized",
-              "confidence": "high",
-              "sourceIds": ["cgwiki", "icyveins"]
+            "glance": {
+              "deadly": true,
+              "see": "A comet marker appears over your head.",
+              "do": "Drop it far from other comets.",
+              "say": "Two comets close together wipe the party. When the marker vanishes, leave that spot: the comet lands there. Touching the wall kills too."
             }
           },
           {
@@ -83,9 +71,9 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Dalamud Spawn cleanup",
-            "command": "Separate the Spawns; clear every comet before Megaflare.",
-            "see": "Three green comets become red, blue, and green Dalamud Spawns",
-            "detail": "Keep the Spawns from absorbing each other or four comets. Deliberately feed nearby comets without overfeeding, then defeat every Spawn; surviving Spawns or comets wipe the raid at Megaflare.",
+            "command": "Keep the golems apart; let them eat every comet before Megaflare.",
+            "see": "Three green comets turn into red, blue and green golems",
+            "detail": "A golem that absorbs another golem, or four comets, turns huge and wipes the party. Keep them apart, lead each to nearby comets without overfeeding it, and kill them all. Any golem or comet left when Megaflare comes wipes the party. The golems swap colours from time to time, and a second set follows the first.",
             "cues": ["adds", "sequence"],
             "roleNotes": {
               "tank": "Hold the green Spawn; its heavy attacks quickly kill a non-tank."
@@ -94,7 +82,238 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "icyveins"]
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Three golems rise from green comets.",
+              "do": "Keep golems apart. Clear all comets.",
+              "say": "Feed each golem a few comets, never four, then kill it. A golem or comet left at Megaflare wipes you, and so does two golems merging.",
+              "roles": {
+                "tank": {
+                  "do": "Hold the green golem away.",
+                  "say": "Its hits quickly kill anyone but a tank. Keep the golems apart, and never let one eat four comets."
+                }
+              }
+            }
+          },
+          {
+            "id": "heavensfall",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Heavensfall",
+            "command": "Stand near the middle but not in it, then dodge the floor cones.",
+            "see": "A tower falls onto the middle of the arena",
+            "detail": "The tower kills anyone at the centre and throws everyone outward; from too far out you land in the wall and die. It then fires cones across the floor that damage and paralyse, in a harder pattern each time.",
+            "cues": ["knockback", "proximity"],
+            "castActionIds": [2107, 2020],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Nael calls a tower down onto the middle.",
+              "do": "Stand near the middle, not in it.",
+              "say": "The middle kills, and from too far out the push throws you into the deadly wall. Then dodge the floor cones: they paralyze."
+            }
+          },
+          {
+            "id": "ravensbeak-raven-blight",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Ravensbeak",
+            "command": "Tanks swap; the tank with Raven Blight stands apart when it runs out.",
+            "see": "Nael casts Ravensbeak on the tank",
+            "detail": "Ravensbeak is a heavy tank hit that leaves Raven Blight. After 12 seconds the Blight explodes, hurting its carrier and everyone nearby. Use mitigation, swap tanks, and keep the carrier out of stacks.",
+            "cues": ["tankbuster", "sequence"],
+            "castActionIds": [2006],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Nael casts Ravensbeak on the tank.",
+              "do": "Keep away from the Blighted tank.",
+              "say": "The hit leaves Raven Blight, which bursts 12 seconds later and hurts everyone close to that tank.",
+              "roles": {
+                "tank": {
+                  "do": "Swap. With Blight, stand apart.",
+                  "say": "Brace for the hit. The Blight it leaves bursts after 12 seconds, so keep it away from the group."
+                },
+                "healer": {
+                  "do": "Heal the Blighted tank.",
+                  "say": "The hit is heavy and the Blight bursts 12 seconds later. Stay away from that tank when it does."
+                }
+              }
+            }
+          },
+          {
+            "id": "iron-chariot",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Iron Chariot",
+            "command": "Get away from Nael when Iron Chariot starts.",
+            "see": "Nael dives onto a player and casts Iron Chariot",
+            "detail": "A circle around Nael that knocks back. Move out from under it, not so near the wall that the push reaches it. In the first phase a Thermionic Beam stack follows at once.",
+            "cues": ["knockback", "sequence"],
+            "castActionIds": [2008],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Nael casts Iron Chariot around herself.",
+              "do": "Get out from under her.",
+              "say": "The circle around her throws you, so keep room to the wall. A stack marker usually follows: move toward it once you are out."
+            }
+          },
+          {
+            "id": "thermionic-beam",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Thermionic Beam",
+            "command": "Stack on the marked player.",
+            "see": "A red stack marker on a player",
+            "detail": "The beam is shared by everyone in the stack. The tank with Raven Blight stays out. In the last phase Super Nova comes first: stay spread until the third is placed, then run together.",
+            "cues": ["stack"],
+            "castActionIds": [2015],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "A red marker appears on one player.",
+              "do": "Stack on the marked player.",
+              "say": "The beam is split among everyone there. A tank with Raven Blight stays out. In the last phase, wait for the black holes to drop first."
+            }
+          },
+          {
+            "id": "lunar-dynamo",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Lunar Dynamo",
+            "command": "Run in close to Nael.",
+            "see": "Nael casts Lunar Dynamo",
+            "detail": "A ring around Nael that is safe up close. Damage it does to players heals her. In the first phase Meteor Stream follows, so spread once it ends. In the last phase the player with Thunderstruck keeps apart from the others while the group stays close.",
+            "cues": ["sequence"],
+            "castActionIds": [2010],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Nael casts Lunar Dynamo.",
+              "do": "Run in close to Nael.",
+              "say": "It hits a ring around her, and what it hits heals her. Spread again after. With Thunderstruck, stay close but away from the others."
+            }
+          },
+          {
+            "id": "meteor-stream-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Meteor Stream",
+            "command": "Spread so no two blasts overlap.",
+            "see": "Spread markers on several players",
+            "detail": "Keep the marked blasts from overlapping. It can come twice in a row. A Dalamud Dive on the tank often follows.",
+            "cues": ["spread", "sequence"],
+            "roleNotes": {
+              "healer": "Be ready to heal when Meteor Stream comes twice in quick succession."
+            },
+            "castActionIds": [2014],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Several players get spread markers.",
+              "do": "Spread out from each other.",
+              "say": "Two blasts on one player can kill. It can come twice in a row, and a dive on the tank often follows."
+            }
+          },
+          {
+            "id": "dalamud-dive",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Dalamud Dive",
+            "command": "Keep away from the tank for Dalamud Dive.",
+            "see": "After Meteor Stream, and as the third phase begins",
+            "detail": "A much stronger dive onto the main tank that kills anyone else caught in it. The tank stands away from the group.",
+            "cues": ["tankbuster", "sequence"],
+            "castActionIds": [2012],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Nael is about to dive onto the main tank.",
+              "do": "Keep away from the tank.",
+              "say": "The dive kills anyone but a tank who is caught in it.",
+              "roles": {
+                "tank": {
+                  "do": "Take the dive away from everyone.",
+                  "say": "It lands on the main tank and kills others near you. Move off on your own before it."
+                }
+              }
+            }
+          },
+          {
+            "id": "earthshock-interrupt",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Earthshock",
+            "command": "Interrupt the blue golem's Earthshock.",
+            "see": "The blue golem casts Earthshock",
+            "detail": "If it goes off, everyone is paralysed for a long time.",
+            "cues": ["interrupt"],
+            "castActionIds": [2037],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "The blue golem casts Earthshock.",
+              "do": "Interrupt the blue golem.",
+              "say": "If the cast finishes, everyone is paralyzed for a long time, which can lose the fight."
+            }
+          },
+          {
+            "id": "super-nova",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Super Nova",
+            "command": "Drop black holes outward and keep away from them.",
+            "see": "Black holes drop on a few players",
+            "detail": "Each hit leaves a black hole that arms a few seconds later. Anyone who goes near an armed one takes heavy damage and is slowed or paralysed, and then cannot dodge the tower's cones. Marked players drop them away from where the group needs to move.",
+            "cues": ["proximity"],
+            "castActionIds": [2016],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Black holes drop on a few players.",
+              "do": "Drop them far out, then keep clear.",
+              "say": "A moment after landing they arm. Going near one hurts badly and leaves you unable to dodge or stack in time."
             }
           },
           {
@@ -103,31 +322,86 @@
             "placement": "support",
             "mechanicName": "Garrote Twist",
             "command": "If debuffed, claim a white circle after the ghost dies.",
-            "see": "You receive Garrote Twist during the Ghost of Meracydia phase",
-            "detail": "The debuff accumulates Garrote stacks and kills at nine. Escape the ghost's death blast, then use one of its white circles to clear the debuff and stacks before the next phase.",
+            "see": "Nael's Binding Coil gives you Garrote Twist",
+            "detail": "Garrote Twist keeps adding Garrote stacks, and nine kill. Kill the Ghost of Meracydia fast and get away from its death blast, which adds more. It leaves three one-use white circles; only players with Garrote Twist step on them, before the next Heavensfall.",
             "cues": ["adds", "sequence"],
+            "castActionIds": [2018],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki"]
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Garrote Twist starts stacking Garrote.",
+              "do": "Twist: step into a white circle.",
+              "say": "Nine stacks kill. The ghost leaves three one-use circles when it dies: only Twist players take them. Get clear of its death blast first."
             }
           },
           {
-            "id": "synced-versus-unsynced",
-            "type": "duty-note",
-            "placement": "reference",
-            "when": "Running synced or minimum-item-level",
-            "severity": "important",
-            "command": "Unsynced damage may skip later tells entirely.",
-            "see": "The party is entering with level sync or minimum item level enabled",
-            "detail": "This guide covers the original synced mechanics. An unrestricted high-level party can push Nael through phase thresholds before many mechanics resolve; do not treat skipped mechanics as the synced timeline.",
-            "cues": ["sequence"],
+            "id": "dragon-fireball",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Fireball",
+            "command": "First and third tethered player goes out, second and fourth comes in.",
+            "see": "A dragon tethers a player after Bahamut's Favor",
+            "detail": "Fireball leaves Scorched, and a second one while Scorched kills. The iceballs leave Frostbitten, and a second one while Frostbitten kills. Each removes the other. So fireballs alternate: the first is taken away from everyone, the next is shared with the group to thaw them, and so on. A Scorched player stays out of it.",
+            "cues": ["sequence", "stack"],
+            "castActionIds": [2043],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "icyveins"]
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "A dragon outside ties a line to a player.",
+              "do": "1st and 3rd go out, 2nd and 4th in.",
+              "say": "Fire removes ice and ice removes fire, but two of the same kill. Join the shared fire to thaw. If you are still Scorched, stay out of it."
+            }
+          },
+          {
+            "id": "dragon-thunderstruck",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Chain Lightning",
+            "command": "Move away from the group when you are Thunderstruck.",
+            "see": "You get Thunderstruck",
+            "detail": "After about five seconds it bursts around you. It does not paralyse you, but everyone close is paralysed for a long time.",
+            "cues": ["spread"],
+            "castActionIds": [2045],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot"]
+            },
+            "glance": {
+              "see": "A player gets Thunderstruck.",
+              "do": "Thunderstruck: step away from all.",
+              "say": "It bursts after 5 seconds and paralyzes everyone near that player, though not the player."
+            }
+          },
+          {
+            "id": "dragon-cauterize",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Cauterize",
+            "command": "When marked, aim the dive along the edge, not through the group.",
+            "see": "A dark green circle marks a player",
+            "detail": "A dragon charges in a line at the spot where the marked player stood when the circle vanished, with heavy damage and a knockback. Two players are marked one after the other. Each goes to the edge spot the group chose for that dragon layout, so that the dive skims the arena instead of crossing it, while the others stay in the middle.",
+            "cues": ["lane", "knockback"],
+            "castActionIds": [2047, 2048, 2049],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivguild", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "A dark green circle marks a player.",
+              "do": "Marked: aim the dive past the group.",
+              "say": "A dragon charges at where you stand. Use the edge spot your group set, so it skims the side. A dive across the middle knocks people into the wall."
             }
           }
         ]
@@ -137,9 +411,10 @@
       {
         "id": "cgwiki",
         "title": "The Second Coil of Bahamut - Turn 4",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Second_Coil_of_Bahamut_-_Turn_4",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Second_Coil_of_Bahamut_-_Turn_4?oldid=1579997",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1579997",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxivguild",
@@ -147,23 +422,32 @@
         "url": "https://ffxivguild.com/ffxiv-turn-9-nael-deus-darnus-guide/",
         "kind": "article",
         "author": "FFXIV Guild",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
-        "id": "icyveins",
-        "title": "Blue Mage Raid Guide for Nael deus Darnus (T9)",
-        "url": "https://www.icy-veins.com/ffxiv/blue-mage-nael-deus-darnus-raid-guide",
+        "id": "raid-notes",
+        "title": "The Binding Coil of Bahamut: raid notes",
+        "url": "https://www.ocf.berkeley.edu/~abackus/raid/binding_coil.txt",
         "kind": "article",
-        "author": "Liam Galt",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "author": "abackus",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Second Coil of Bahamut - Turn 4",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/raid/t9.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
-        "title": "FFXIV game data: ContentFinderCondition 101 and BNpcName 2612",
-        "url": "https://github.com/xivapi/ffxiv-datamining",
+        "title": "FFXIV game data: Action sheet",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
         "kind": "game-data",
-        "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

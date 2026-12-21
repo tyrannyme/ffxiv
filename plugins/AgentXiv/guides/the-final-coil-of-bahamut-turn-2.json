@@ -23,33 +23,9 @@
     "reviewState": "unreviewed",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
-      "mode": "single-boss",
-      "prepSectionId": "sync-scope"
+      "mode": "single-boss"
     },
     "sections": [
-      {
-        "id": "sync-scope",
-        "order": 5,
-        "kind": "prep",
-        "name": "Synced scope",
-        "cards": [
-          {
-            "id": "unsynced-skips",
-            "type": "duty-note",
-            "placement": "reference",
-            "when": "Running unsynced",
-            "severity": "useful",
-            "command": "Expect high damage to skip the node and tether phases.",
-            "detail": "The boss cards describe the synced encounter. Unsynced damage can end the fight before its 60% node transition or before later phase-three combinations.",
-            "trust": {
-              "facts": "corroborated",
-              "editorial": "ai-synthesized",
-              "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-info"]
-            }
-          }
-        ]
-      },
       {
         "id": "kaliya",
         "order": 10,
@@ -71,9 +47,9 @@
             "type": "lead",
             "placement": "lead",
             "mechanicName": "Node transition",
-            "command": "Keep nodes apart; kill Weapons and Gravity together.",
+            "command": "Leave the middle; kill Weapons and Gravity together.",
             "see": "Kaliya becomes untargetable at centre and three Nodes appear",
-            "detail": "At 60%, tanks take the Weapons and Gravity Nodes and keep them separated from each other and the rotating Electric Node. If nodes meet, they merge and become much harder to kill. Bring Weapons and Gravity low together so neither can absorb Electric; finish Electric last.",
+            "detail": "At 60% Kaliya moves to the middle, and whoever stands there dies. Tanks take the Weapons and Gravity Nodes and keep them apart from each other and from the circling Electric Node. If Nodes meet, they merge and become much harder to kill. Bring Weapons and Gravity low together so neither can absorb Electric; finish Electric last, from melee range. Dodge the lines fired from the middle.",
             "cues": ["adds", "sequence"],
             "roleNotes": {
               "tank": "Take one of the two targetable Nodes and kite it away from the other Nodes."
@@ -82,7 +58,40 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-info"]
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "ffxiv-info"]
+            },
+            "glance": {
+              "see": "Kaliya goes to the middle and three Nodes appear.",
+              "do": "Leave the middle, keep the Nodes apart.",
+              "say": "The field in the middle kills. Nodes that meet merge. Kill Weapons and Gravity together, then Electric. Dodge the lines shot from the middle.",
+              "deadly": true,
+              "roles": {
+                "tank": {
+                  "do": "Kite your Node away from the other two.",
+                  "say": "Electric circles the room on its own, so keep moving ahead of it. Never stand in the middle."
+                }
+              }
+            }
+          },
+          {
+            "id": "repelling-cannons-forked-lightning",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Repelling Cannons and Forked Lightning",
+            "command": "Stack by the Weapons Node; step out with lightning.",
+            "see": "The Weapons Node is up, and Forked Lightning marks a player",
+            "detail": "The Weapons Node's Repelling Cannons is shared between everyone close to it, so most of the party stands with it, behind. A player with Forked Lightning from the Electric Node moves out before it runs out: it hurts and paralyses those nearby.",
+            "cues": ["stack", "spread"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "ffxiv-info"]
+            },
+            "glance": {
+              "see": "The Weapons Node is up among the three Nodes.",
+              "do": "Stack behind the Weapons Node.",
+              "say": "Its cannon hit is shared by everyone close. If Forked Lightning marks you, step away until it has burst."
             }
           },
           {
@@ -94,11 +103,17 @@
             "see": "A damaging field surrounds Kaliya",
             "detail": "The field persists after its first use. Crossing it gives damage, Heavy, and Vulnerability Up, which commonly turns the following Nerve Gas sequence lethal.",
             "cues": ["poison"],
+            "castActionIds": [2927],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-info"]
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "ffxiv-info", "action-sheet"]
+            },
+            "glance": {
+              "see": "A damaging field surrounds Kaliya.",
+              "do": "Go around Kaliya, never through.",
+              "say": "The field stays for the rest of the fight. Stepping in hurts, slows you and leaves a vulnerability, and then the next cones are hard to escape."
             }
           },
           {
@@ -114,7 +129,39 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-info"]
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "ffxiv-info"]
+            },
+            "glance": {
+              "see": "Kaliya's heads fire a blue and a red orb.",
+              "do": "Blue first: stack. Red first: spread.",
+              "say": "Then do the other one. A red line on a player means the stack comes first. The stack hit goes to one player, the spread hits to two."
+            }
+          },
+          {
+            "id": "resonance-share",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Resonance",
+            "command": "Both tanks stand together in front.",
+            "see": "Kaliya keeps hitting a wide area in front of it",
+            "detail": "Resonance is a shared tank cleave with no marker. Both tanks stand together in front of Kaliya and everyone else stays behind. It comes often, among other things right after the three Nerve Gas cones.",
+            "cues": ["tankbuster", "cleave"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "ffxiv-info", "cactbot"]
+            },
+            "glance": {
+              "see": "Kaliya cleaves in front, with no marker.",
+              "do": "Stay out of the front.",
+              "say": "Both tanks share this hit, and it is deadly to others. It often comes right after the third Nerve Gas cone.",
+              "roles": {
+                "tank": {
+                  "do": "Stand together in front of Kaliya.",
+                  "say": "The two of you split the hit. Keep everyone else behind the boss."
+                }
+              }
             }
           },
           {
@@ -124,11 +171,12 @@
             "mechanicName": "Secondary & Main Head",
             "command": "Off-tank Provoke during Secondary Head.",
             "see": "Kaliya begins casting Secondary Head on the main tank",
-            "detail": "Secondary Head stuns and debuffs the main tank; Main Head then kills that tank if it remains on them. Provoke after Secondary Head starts, not before it, to take the follow-up safely.",
+            "detail": "Kaliya stuns the main tank, then casts Secondary Head, which leaves a debuff; Main Head then kills that tank if it remains on them. Provoke after Secondary Head starts, not before it, to take the follow-up safely.",
             "cues": ["tankbuster", "sequence"],
             "roleNotes": {
-              "tank": "Both tanks share Resonate in front; the off-tank swaps only during Secondary Head."
+              "tank": "Both tanks share Resonance in front; the off-tank swaps only during Secondary Head."
             },
+            "castActionIds": [2930],
             "castBar": {
               "abilityName": "Secondary Head",
               "followupAbilityNames": ["Main Head"],
@@ -138,7 +186,30 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-info"]
+              "sourceIds": [
+                "console-games-wiki",
+                "ffxiv-guild",
+                "ffxiv-info",
+                "cactbot",
+                "action-sheet"
+              ]
+            },
+            "glance": {
+              "see": "Kaliya stuns the main tank and casts Secondary Head.",
+              "do": "Off-tank, Provoke during the cast.",
+              "say": "Main Head follows and kills a tank who has the debuff. Provoke before the cast starts and you get both.",
+              "deadly": true,
+              "job": "tank",
+              "roles": {
+                "healer": {
+                  "do": "Heal the tank who takes Main Head.",
+                  "say": "The off-tank takes over during Secondary Head and gets a hard hit right after."
+                },
+                "tank": {
+                  "do": "Off-tank, Provoke during the cast.",
+                  "say": "Not before it starts, or you take the debuff and die to Main Head. Use mitigation for the hit."
+                }
+              }
             }
           },
           {
@@ -150,11 +221,17 @@
             "see": "Successive wide cone attacks cover most of the arena",
             "detail": "Watch the first safe side, then keep using the open sector as the 90-degree and rear 180-degree cones resolve. In phase three, the first cone targets a random player, so tether pairs should move together rather than split around Kaliya.",
             "cues": ["cleave", "sequence"],
+            "castActionIds": [2924, 2925, 2926],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-info"]
+              "sourceIds": ["console-games-wiki", "ffxiv-info", "ffxiv-guild", "action-sheet"]
+            },
+            "glance": {
+              "see": "Three big cones, one after another.",
+              "do": "Move to the side that was just safe.",
+              "say": "One cone is narrow and two cover half the floor each. In the last phase the narrow one aims at anyone, so tether pairs move the same way."
             }
           },
           {
@@ -166,6 +243,7 @@
             "see": "Kaliya begins casting Nerve Cloud after the Nodes die",
             "detail": "The first Nerve Cloud critically hits because Kaliya inherits Critical Strikes from the Nodes. At minimum item level, coordinate party mitigation and healing before it resolves; later casts repeat on a timer.",
             "cues": ["raidwide"],
+            "castActionIds": [2937],
             "castBar": {
               "abilityName": "Nerve Cloud",
               "sourceIds": ["console-games-wiki"]
@@ -174,7 +252,18 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-info"]
+              "sourceIds": ["console-games-wiki", "ffxiv-info", "ffxiv-guild", "cactbot"]
+            },
+            "glance": {
+              "see": "Kaliya begins casting Nerve Cloud.",
+              "do": "Mitigate and heal it.",
+              "say": "It hits everyone. The first one, right after the Nodes die, always crits. Later ones come about every two minutes.",
+              "roles": {
+                "tank": {
+                  "do": "Use party mitigation before it lands.",
+                  "say": "The first one after the Nodes is the hardest."
+                }
+              }
             }
           },
           {
@@ -183,14 +272,21 @@
             "placement": "support",
             "mechanicName": "Nanospore Jet",
             "command": "Stay close to your tether; keep the pairs apart.",
-            "see": "Two close tethers link two pairs of players",
-            "detail": "A stretched tether repeatedly damages its pair and adds Vulnerability Up; overlapping the two pairs damages all four. If a tether partner dies, their partner dies too. Tanks are always tethered together, so the other pair can use the rear; otherwise put the two pairs on opposite sides.",
+            "see": "Two tethers link two pairs of players",
+            "detail": "A stretched tether repeatedly damages its pair and adds Vulnerability Up; overlapping the two pairs damages all four. If a tether partner dies, their partner dies too. A tethered tank is paired with the other tank. When the tanks are the tethered pair, the other pair can use the rear; otherwise put the two pairs on opposite sides.",
             "cues": ["sequence", "spread"],
+            "castActionIds": [2939],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-info"]
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "ffxiv-info", "action-sheet"]
+            },
+            "glance": {
+              "see": "Tethers link two pairs of players.",
+              "do": "Stay by your partner, clear of the pair.",
+              "say": "Too far from your partner, or too near the other pair, hurts again and again. If your partner dies, you die.",
+              "deadly": true
             }
           }
         ]
@@ -200,9 +296,19 @@
       {
         "id": "console-games-wiki",
         "title": "The Final Coil of Bahamut - Turn 2",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Final_Coil_of_Bahamut_-_Turn_2",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Final_Coil_of_Bahamut_-_Turn_2?oldid=1580000",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "oldid 1580000"
+      },
+      {
+        "id": "ffxiv-guild",
+        "title": "FFXIV T11: Kaliya Strategy Guide (FCoB T2)",
+        "url": "https://ffxivguild.com/ffxiv-kaliya-turn-11-fcob2-strategy-guide/",
+        "kind": "article",
+        "author": "FFXIV Guild",
+        "revision": "2014-12-03",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-info",
@@ -210,7 +316,7 @@
         "url": "https://www.ffxivinfo.com/raids/final-coil-of-bahamut-turn2",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -220,7 +326,26 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Final Coil of Bahamut - Turn 2",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/raid/t11.txt",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "action-sheet",
+        "title": "FFXIV data sheets: Action, game version 2026.11.25",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "author": "Square Enix",
+        "revision": "2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
-    ]
+    ],
+    "checkedOn": "2026-12-21"
   }
 }

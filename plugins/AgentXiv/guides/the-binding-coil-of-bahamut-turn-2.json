@@ -61,7 +61,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "tavern", "bossmod"]
+              "sourceIds": ["cgwiki", "tales", "ffxivinfo"]
+            },
+            "glance": {
+              "see": "The party picks which Nodes to fight.",
+              "do": "Agree on the route before you start.",
+              "say": "A Node you kill takes its attack from ADS, but buffs the rest. The usual routes leave Quarantine alone: killing it speeds them all up."
             }
           },
           {
@@ -76,13 +81,18 @@
             "castActionIds": [1216],
             "castBar": {
               "abilityName": "High Voltage",
-              "sourceIds": ["cgwiki", "tavern", "bossmod"]
+              "sourceIds": ["cgwiki", "bossmod"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "tavern", "bossmod"]
+              "sourceIds": ["cgwiki", "ffxivinfo", "tales", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "A Node starts casting High Voltage.",
+              "do": "Interrupt it every time.",
+              "say": "If it goes off, the whole party is paralyzed. Two players take turns."
             }
           },
           {
@@ -92,14 +102,20 @@
             "mechanicName": "Quarantine Node: Allagan Rot",
             "command": "Pass Rot before it expires; rotate immune players.",
             "see": "A player receives the Allagan Rot countdown",
-            "detail": "Rot transfers by contact. Expiry or the carrier's death causes a massive raidwide explosion; the previous carrier gains temporary immunity, so use a pre-agreed rotation rather than passing it back immediately.",
+            "detail": "Rot transfers by contact. If it expires, it explodes and wipes the party. The previous carrier gains temporary immunity, so use a pre-agreed rotation of about five players and pass it with around 5 seconds left.",
             "cues": ["sequence", "raidwide"],
             "castActionIds": [1218],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxivinfo", "tales", "bossmod"]
+              "sourceIds": ["cgwiki", "ffxivinfo", "tales", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Quarantine Node puts Allagan Rot on a player.",
+              "do": "Pass Rot on before it runs out.",
+              "say": "You have 15 seconds. With about 5 left, touch the next player in your order. Whoever just had it can’t take it for a while. If it runs out, you all die."
             }
           },
           {
@@ -119,7 +135,23 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
-              "sourceIds": ["cgwiki", "tavern", "tales", "bossmod"]
+              "sourceIds": ["cgwiki", "ffxivinfo", "tales", "bossmod"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "The tank’s Vulnerability Up keeps stacking.",
+              "do": "Stay out from in front of it.",
+              "say": "The Node cleaves forward, and each hit makes the target take more damage.",
+              "roles": {
+                "tank": {
+                  "do": "Swap at about four stacks.",
+                  "say": "Each cleave makes you take more damage. Let the other tank take over, and take it back once yours has worn off."
+                },
+                "healer": {
+                  "do": "Watch the tank’s stacks.",
+                  "say": "Damage on the tank climbs with each stack until the tanks swap."
+                }
+              }
             }
           }
         ]
@@ -147,14 +179,20 @@
             "mechanicName": "Conditional: Allagan Rot",
             "command": "If Rot appears, pass it on schedule; never let it expire.",
             "see": "A player gains Allagan Rot because Quarantine Node survived",
-            "detail": "This occurs only when Quarantine Node remains alive. Use the established handoff order and account for the former carrier's immunity. An expired Rot, or a dead carrier, can wipe the party.",
+            "detail": "This occurs only when Quarantine Node remains alive. Use the established handoff order and account for the former carrier’s immunity. A Rot that expires wipes the party.",
             "cues": ["sequence", "raidwide"],
             "castActionIds": [1218],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "tavern", "ffxivinfo", "bossmod"]
+              "sourceIds": ["cgwiki", "ffxivinfo", "tales", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A player gets Allagan Rot from ADS.",
+              "do": "Pass Rot on before it runs out.",
+              "say": "You have 15 seconds. With about 5 left, touch the next player in your order. Whoever just had it can’t take it for a while. If it runs out, you all die."
             }
           },
           {
@@ -170,7 +208,44 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "tavern", "tales", "bossmod"]
+              "sourceIds": ["cgwiki", "tales", "ffxivinfo"]
+            },
+            "glance": {
+              "see": "ADS drops to 75%, 50% or 25% health.",
+              "do": "Expect a new attack.",
+              "say": "Each comes from a Node you left alive. If Quarantine lived, Allagan Rot comes first, at 75%."
+            }
+          },
+          {
+            "id": "ads-cleave-swaps",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Stacking cleaves",
+            "command": "Tanks swap before Vulnerability Up stacks too high.",
+            "see": "The active tank’s Vulnerability Up keeps stacking",
+            "detail": "ADS uses uncast frontal cleaves that add Vulnerability Up. Keep it faced away from the party and swap at about four stacks.",
+            "cues": ["tankbuster", "cleave"],
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxivinfo", "tales", "bossmod"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "The tank’s Vulnerability Up keeps stacking.",
+              "do": "Stay out from in front of it.",
+              "say": "The boss cleaves forward, and each hit makes the target take more damage.",
+              "roles": {
+                "tank": {
+                  "do": "Swap at about four stacks.",
+                  "say": "Each cleave makes you take more damage. Let the other tank take over, and take it back once yours has worn off."
+                },
+                "healer": {
+                  "do": "Watch the tank’s stacks.",
+                  "say": "Damage on the tank climbs with each stack until the tanks swap."
+                }
+              }
             }
           },
           {
@@ -179,14 +254,20 @@
             "placement": "support",
             "mechanicName": "Gauntlet enrage",
             "command": "Finish ADS before the route timer expires.",
-            "see": "The timed gauntlet's clicks continue after the route begins",
-            "detail": "Attacking Monitoring Node starts the route countdown. At expiry ADS enrages with repeated unavoidable raidwide damage that wipes the party; minimize route delays and save damage for the final burn when needed.",
+            "see": "ADS is still alive late in the run",
+            "detail": "Attacking Monitoring Node starts the run’s countdown. At expiry ADS enrages with repeated unavoidable raidwide damage that wipes the party; minimize route delays and save damage for the final burn.",
             "cues": ["raidwide"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "tavern"]
+              "sourceIds": ["cgwiki", "ffxivinfo", "tales"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "ADS is still alive late in the run.",
+              "do": "Kill ADS before time runs out.",
+              "say": "The clock starts when you attack the first Node. When it ends, ADS hits everyone again and again until the party wipes."
             }
           },
           {
@@ -201,13 +282,18 @@
             "castActionIds": [1216],
             "castBar": {
               "abilityName": "High Voltage",
-              "sourceIds": ["cgwiki", "tavern", "bossmod"]
+              "sourceIds": ["cgwiki", "bossmod"]
             },
             "trust": {
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "tavern", "bossmod"]
+              "sourceIds": ["cgwiki", "ffxivinfo", "tales", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "ADS starts casting High Voltage.",
+              "do": "Interrupt it every time.",
+              "say": "It paralyzes the whole party, and a paralyzed player can fail to pass Rot on in time."
             }
           }
         ]
@@ -217,17 +303,10 @@
       {
         "id": "cgwiki",
         "title": "The Binding Coil of Bahamut - Turn 2",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Binding_Coil_of_Bahamut_-_Turn_2",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Binding_Coil_of_Bahamut_-_Turn_2?oldid=1536703",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
-        "id": "tavern",
-        "title": "Turn 2 – ADS Raid Guide",
-        "url": "https://eorzeantavern.com/turn-2/",
-        "kind": "article",
-        "author": "Eorzean Tavern",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1536703",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
@@ -235,25 +314,36 @@
         "url": "https://www.ffxivinfo.com/raids/binding-coil-of-bahamut-turn2",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "tales",
         "title": "Analysis: Turn 2 ADS and Nodes",
         "url": "https://talesofbindingcoil.wordpress.com/2013/10/22/analysis-turn-2-ads/",
         "kind": "article",
-        "author": "bmkffxivblog",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "author": "Tales of Binding Coil",
+        "revision": "2013-10-22",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: The Binding Coil of Bahamut - Turn 2",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Raid/T02MultiADS/T02MultiADS.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Raid/T02MultiADS",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Binding Coil of Bahamut - Turn 2",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/raid/t2.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
-    ]
+    ],
+    "checkedOn": "2026-12-21"
   }
 }

@@ -46,7 +46,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
-              "sourceIds": ["cgwiki", "ffwiki"]
+              "sourceIds": ["ffwiki", "tales-trash"]
+            },
+            "glance": {
+              "see": "A wall of light blocks the way to Caduceus.",
+              "do": "Kill the Dark Matter Golems.",
+              "say": "Both fields on the way open only when their Golems die, so running past them doesn’t work."
             }
           }
         ]
@@ -85,7 +90,12 @@
               "facts": "verified",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxivinfo", "bossmod", "game-data"]
+              "sourceIds": ["cgwiki", "ffxivinfo", "bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "ADS starts casting High Voltage.",
+              "do": "Interrupt it every time.",
+              "say": "If it goes off, the whole party is paralyzed. It comes back faster than one interrupt, so two players take turns."
             }
           },
           {
@@ -95,7 +105,7 @@
             "mechanicName": "Attack, Defense, or Patrol Node",
             "command": "Off-tank: keep Nodes away from ADS.",
             "see": "A Node appears at the south entrance of ADS's room",
-            "detail": "Do not let a Node reach ADS: it is absorbed, heals ADS, and grants Damage Up. If the party cannot burn ADS before the timer, kill or control the Nodes as assigned.",
+            "detail": "Do not let a Node reach ADS: it is absorbed, heals ADS, and grants Damage Up. ADS has little health, so damage dealers can usually stay on it.",
             "cues": ["adds"],
             "roleNotes": {
               "tank": "Pick up each Node and hold it away from ADS while the party finishes the boss."
@@ -105,6 +115,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "bossmod"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "A small Node appears at the entrance.",
+              "do": "Keep the Nodes away from ADS.",
+              "say": "A Node that reaches it heals it and makes it hit harder. ADS has little health, so damage dealers can usually stay on it.",
+              "roles": {
+                "tank": {
+                  "do": "Off-tank, hold Nodes far from ADS.",
+                  "say": "They come in at the south entrance. Pick each one up and keep it there."
+                }
+              }
             }
           },
           {
@@ -113,14 +135,20 @@
             "placement": "reference",
             "mechanicName": "ADS timer",
             "command": "Finish ADS before its self-destruct timer expires.",
-            "see": "ADS remains alive as the room's click timer runs down",
+            "see": "ADS is still alive about four minutes into the fight",
             "detail": "After roughly four minutes, ADS begins its wipe sequence. Do not trade the boss kill for unnecessary Node damage late in the fight.",
             "cues": ["raidwide"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "medium",
-              "sourceIds": ["cgwiki", "gamerescape", "bossmod"]
+              "sourceIds": ["cgwiki", "tales-ads", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "ADS is still alive after about three minutes.",
+              "do": "Put all damage on ADS.",
+              "say": "At about four minutes it starts blowing up the room and the party wipes. Leave the Nodes."
             }
           }
         ]
@@ -159,6 +187,17 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "ffxivguild", "tales", "bossmod"]
+            },
+            "glance": {
+              "see": "Floor tiles glow after Caduceus gains Steel Scales.",
+              "do": "Stay off glowing tiles unless assigned.",
+              "say": "Whoever stands on one spawns a slime. Wear it down without killing it and let Caduceus eat it, which takes one stack of its damage buff away.",
+              "roles": {
+                "ranged": {
+                  "do": "If it’s your job, fetch a slime.",
+                  "say": "Stand on a glowing tile, stay close to your slime, get it low without killing it and lead it to the side of Caduceus."
+                }
+              }
             }
           },
           {
@@ -175,6 +214,12 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivguild", "tales", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A Dark Matter Slime chases the player who spawned it.",
+              "do": "Stay close to your slime.",
+              "say": "If you get too far from it, it blows up and kills everyone nearby."
             }
           },
           {
@@ -195,6 +240,18 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["cgwiki", "ffxivinfo", "ffxivguild", "tales", "bossmod"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "Caduceus splits in two.",
+              "do": "Keep them apart and kill them together.",
+              "say": "If they get close they merge and grow strong. If one dies well before the other, the one left grows strong fast and can wipe you.",
+              "roles": {
+                "tank": {
+                  "do": "Take one to the other side.",
+                  "say": "Provoke the new one at once and drag it far from the first. Keep their heads turned away from the party."
+                }
+              }
             }
           }
         ]
@@ -211,60 +268,6 @@
         "retrievedAt": "2026-08-09T00:00:00.000Z"
       },
       {
-        "id": "cgwiki",
-        "title": "The Binding Coil of Bahamut - Turn 1",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Binding_Coil_of_Bahamut_-_Turn_1",
-        "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
-        "id": "ffwiki",
-        "title": "The Binding Coil of Bahamut - Turn 1",
-        "url": "https://finalfantasy.fandom.com/wiki/The_Binding_Coil_of_Bahamut_-_Turn_1",
-        "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
-        "id": "gamerescape",
-        "title": "The Binding Coil of Bahamut - Turn 1",
-        "url": "https://ffxiv.gamerescape.com/wiki/The_Binding_Coil_of_Bahamut_-_Turn_1",
-        "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
-        "id": "ffxivinfo",
-        "title": "Binding Coil of Bahamut Turn 1 Raid",
-        "url": "https://www.ffxivinfo.com/raids/binding-coil-of-bahamut-turn1",
-        "kind": "article",
-        "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
-        "id": "ffxivguild",
-        "title": "FFXIV Caduceus Strategy Guide (Coils Turn 1)",
-        "url": "https://ffxivguild.com/ff14-caduceus-guide-binding-coils-of-bahamut-turn-1/",
-        "kind": "article",
-        "author": "FFXIV Guild",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
-        "id": "tales",
-        "title": "Analysis: Turn 1 Caduceus",
-        "url": "https://talesofbindingcoil.wordpress.com/2013/10/21/analysis-turn-1-caduceus/",
-        "kind": "article",
-        "author": "Tales of Binding Coil",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
-        "id": "bossmod",
-        "title": "BossMod: The Binding Coil of Bahamut - Turn 1",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/9892d815b520f0f9501ac4fee2d3241b7d13e31d/BossMod/Modules/RealmReborn/Raid/T01Caduceus",
-        "kind": "code",
-        "author": "BossMod contributors",
-        "revision": "9892d815b520f0f9501ac4fee2d3241b7d13e31d",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
         "id": "game-data",
         "title": "FFXIV data sheets: ContentFinderCondition, BNpcName, and Action",
         "url": "https://github.com/xivapi/ffxiv-datamining/tree/76998d66d140c7232ea13d753dc602d5d4dd3cbc/csv/en",
@@ -272,7 +275,85 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cgwiki",
+        "title": "The Binding Coil of Bahamut - Turn 1",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Binding_Coil_of_Bahamut_-_Turn_1?oldid=1579992",
+        "kind": "wiki",
+        "revision": "oldid 1579992",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "ffwiki",
+        "title": "The Binding Coil of Bahamut - Turn 1",
+        "url": "https://finalfantasy.fandom.com/wiki/The_Binding_Coil_of_Bahamut_-_Turn_1?oldid=3873666",
+        "kind": "wiki",
+        "revision": "oldid 3873666",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "ffxivinfo",
+        "title": "Binding Coil of Bahamut Turn 1 Raid",
+        "url": "https://www.ffxivinfo.com/raids/binding-coil-of-bahamut-turn1",
+        "kind": "article",
+        "author": "Xenor",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "ffxivguild",
+        "title": "FFXIV Caduceus Strategy Guide (Coils Turn 1)",
+        "url": "https://ffxivguild.com/ff14-caduceus-guide-binding-coils-of-bahamut-turn-1/",
+        "kind": "article",
+        "author": "FFXIV Guild",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "tales",
+        "title": "Analysis: Turn 1 Caduceus",
+        "url": "https://talesofbindingcoil.wordpress.com/2013/10/21/analysis-turn-1-caduceus/",
+        "kind": "article",
+        "author": "Tales of Binding Coil",
+        "revision": "2013-10-21",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "tales-ads",
+        "title": "Analysis: Turn 1 ADS",
+        "url": "https://talesofbindingcoil.wordpress.com/2013/10/21/analysis-turn-1-ads/",
+        "kind": "article",
+        "author": "Tales of Binding Coil",
+        "revision": "2013-10-21",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "tales-trash",
+        "title": "Analysis: Turn 1 Trash",
+        "url": "https://talesofbindingcoil.wordpress.com/2013/10/21/analysis-turn-1-trash/",
+        "kind": "article",
+        "author": "Tales of Binding Coil",
+        "revision": "2013-10-21",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "bossmod",
+        "title": "BossMod: The Binding Coil of Bahamut - Turn 1",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/RealmReborn/Raid/T01Caduceus",
+        "kind": "code",
+        "author": "BossMod contributors",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Binding Coil of Bahamut - Turn 1",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/raid/t1.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
-    ]
+    ],
+    "checkedOn": "2026-12-21"
   }
 }

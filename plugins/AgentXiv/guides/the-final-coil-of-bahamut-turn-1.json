@@ -23,33 +23,9 @@
     "reviewState": "unreviewed",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
-      "mode": "single-boss",
-      "prepSectionId": "sync-scope"
+      "mode": "single-boss"
     },
     "sections": [
-      {
-        "id": "sync-scope",
-        "order": 5,
-        "kind": "prep",
-        "name": "Synced scope",
-        "cards": [
-          {
-            "id": "unsynced-skips",
-            "type": "duty-note",
-            "placement": "reference",
-            "when": "Running unsynced",
-            "severity": "useful",
-            "command": "Unsynced damage may skip later phase mechanics.",
-            "detail": "The cards below describe the synced encounter. High unsynced damage can skip add phases and later combinations, so do not expect a fixed sequence.",
-            "trust": {
-              "facts": "corroborated",
-              "editorial": "ai-synthesized",
-              "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-guild"]
-            }
-          }
-        ]
-      },
       {
         "id": "imdugud",
         "order": 10,
@@ -78,11 +54,24 @@
             "roleNotes": {
               "tank": "Off-tank, use mitigation at the front. Main tank, keep the boss faced away from the line."
             },
+            "castActionIds": [2907],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv-guild"]
+            },
+            "glance": {
+              "see": "A blue circle marks a player.",
+              "do": "Line up between the boss and the marked.",
+              "say": "The marked one goes far out. The off-tank stands in front, as only a tank lives there. Not if Heat Lightning hit you. Stay out of the puddle.",
+              "deadly": true,
+              "roles": {
+                "tank": {
+                  "do": "Off-tank, stand in front of the line.",
+                  "say": "If Heat Lightning hit the off-tank, swap tanks and let the other one block. The main tank keeps the cleave off the line."
+                }
+              }
             }
           },
           {
@@ -102,6 +91,19 @@
               "editorial": "ai-synthesized",
               "confidence": "high",
               "sourceIds": ["console-games-wiki", "ffxiv-guild"]
+            },
+            "glance": {
+              "see": "A red orb and Prey marker appear over a player.",
+              "do": "Get a shield on the red-marked player.",
+              "say": "Its small first hit must not get through. If it does, a second, heavy hit comes later with a long paralysis. In add phases two can be marked.",
+              "deadly": true,
+              "job": "healer",
+              "roles": {
+                "healer": {
+                  "do": "Shield every red-marked player now.",
+                  "say": "Stop any damage from the small first hit. With two marks, split them between the healers."
+                }
+              }
             }
           },
           {
@@ -111,16 +113,28 @@
             "mechanicName": "Electrocharge adds",
             "command": "Split the pairs; kill Daughters before Sons.",
             "see": "Imdugud becomes invulnerable and Sons and Daughters appear",
-            "detail": "Each tank keeps one Son and one Daughter apart from the matching pair. Same-type adds that meet gain defensive and damage buffs. Kill a Daughter first, then place the Son's death puddle at the edge.",
+            "detail": "Each tank keeps one Son and one Daughter apart from the matching pair. Same-type adds that meet gain defensive and damage buffs. Kill a Daughter first, then place the Son's death puddle at the edge. In the second add phase a third pair comes later, so kill one pair quickly.",
             "cues": ["adds", "poison"],
             "roleNotes": {
               "tank": "Take one Son and one Daughter; face their wide cleaves away from the group."
             },
+            "castActionIds": [2909],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-guild"]
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "cactbot"]
+            },
+            "glance": {
+              "see": "Imdugud is invulnerable and Sons and Daughters appear.",
+              "do": "Kill each Daughter before her Son.",
+              "say": "Two Sons or two Daughters close together grow strong, so keep the pairs apart. Sons leave a puddle: kill them at the edge.",
+              "roles": {
+                "tank": {
+                  "do": "Hold one Son and one Daughter.",
+                  "say": "Keep them far from the other tank's pair and face the cleaves away from the party."
+                }
+              }
             }
           },
           {
@@ -132,6 +146,7 @@
             "see": "Imdugud begins casting Heat Lightning",
             "detail": "Three non-main-tank players receive small AoEs and Vulnerability Up. Spread before it resolves; anyone with that debuff stays out of the next Wild Charge or Cyclonic Chaos stack.",
             "cues": ["spread", "sequence"],
+            "castActionIds": [2911],
             "castBar": {
               "abilityName": "Heat Lightning",
               "sourceIds": ["console-games-wiki"]
@@ -140,7 +155,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-guild"]
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "action-sheet", "cactbot"]
+            },
+            "glance": {
+              "see": "Imdugud begins casting Heat Lightning.",
+              "do": "Spread out from each other.",
+              "say": "It hits three players and leaves a vulnerability. If it hit you, stay out of the Wild Charge line or tether stack that follows."
             }
           },
           {
@@ -150,13 +170,19 @@
             "mechanicName": "Cyclonic Chaos",
             "command": "Stack with the tether target; do not double-hit.",
             "see": "An electric tether links Imdugud to a player",
-            "detail": "In the final phase, Cyclonic Chaos always combines with Heat Lightning or Wild Charge. Assign clean players to the tether stack and the others to the paired mechanic; a player hit by Heat Lightning should not also take the tether stack.",
+            "detail": "In the final phase, Cyclonic Chaos always combines with Heat Lightning or Wild Charge. Assign clean players to the tether stack and the others to the paired mechanic; a player hit by Heat Lightning should not also take the tether stack. With Wild Charge, share the tether first, then the players who stayed out of it line up for the charge.",
             "cues": ["stack", "sequence"],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-guild"]
+              "sourceIds": ["console-games-wiki", "ffxiv-guild", "cactbot"]
+            },
+            "glance": {
+              "see": "An electric tether links Imdugud to a player.",
+              "do": "Stack on the tethered player.",
+              "say": "Join only without Heat Lightning's vulnerability, in the middle. With Wild Charge, share this first and let others make the charge line after.",
+              "deadly": true
             }
           }
         ]
@@ -166,9 +192,10 @@
       {
         "id": "console-games-wiki",
         "title": "The Final Coil of Bahamut - Turn 1",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Final_Coil_of_Bahamut_-_Turn_1",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Final_Coil_of_Bahamut_-_Turn_1?oldid=1579998",
         "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "oldid 1579998"
       },
       {
         "id": "ffxiv-guild",
@@ -177,7 +204,7 @@
         "kind": "article",
         "author": "FFXIV Guild",
         "revision": "2014-12-01",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -187,7 +214,26 @@
         "author": "xivapi/ffxiv-datamining contributors",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Final Coil of Bahamut - Turn 1",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/raid/t10.txt",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "action-sheet",
+        "title": "FFXIV data sheets: Action, game version 2026.11.25",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "author": "Square Enix",
+        "revision": "2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
-    ]
+    ],
+    "checkedOn": "2026-12-21"
   }
 }

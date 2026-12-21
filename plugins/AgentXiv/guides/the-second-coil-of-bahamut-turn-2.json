@@ -21,35 +21,12 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
-      "mode": "single-boss",
-      "prepSectionId": "unsynced"
+      "mode": "single-boss"
     },
     "sections": [
-      {
-        "id": "unsynced",
-        "order": 1,
-        "kind": "prep",
-        "name": "Unsynced shortcut",
-        "cards": [
-          {
-            "id": "unsynced-burn",
-            "type": "duty-note",
-            "placement": "reference",
-            "when": "Entering with Undersized Party enabled",
-            "severity": "useful",
-            "command": "Burn Melusine; only solve mechanics that actually appear.",
-            "detail": "This shortcut is intentionally separate from the synced plan below. An overleveled party can skip later thresholds, but do not assume a skipped mechanic if the fight is taking longer than expected.",
-            "trust": {
-              "facts": "corroborated",
-              "editorial": "ai-synthesized",
-              "confidence": "high",
-              "sourceIds": ["cgwiki"]
-            }
-          }
-        ]
-      },
       {
         "id": "melusine",
         "order": 10,
@@ -75,11 +52,17 @@
             "see": "Your Cursed Voice countdown appears",
             "detail": "The expiring debuff fires a cone from you. Never hit the party, Melusine, or a lamia: the latter gain permanent Damage Up. Keep a Renaud petrified for Shriek, then never damage it while it is Stone Cursed.",
             "cues": ["cleave", "adds"],
+            "castActionIds": [1964],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxiv-info", "game-data"]
+              "sourceIds": ["cgwiki", "ffxiv-info", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Cursed Voice: a countdown on three players.",
+              "do": "Face away from the party and boss.",
+              "say": "When it ends, a cone in front of you petrifies. Aim at a wall, or at a loose Renaud. Hitting Melusine or a lamia makes them stronger."
             }
           },
           {
@@ -87,15 +70,43 @@
             "type": "mechanic",
             "placement": "support",
             "mechanicName": "Cursed Shriek",
-            "command": "Stand behind the stone Renaud, outside its hitbox.",
+            "command": "Put a stone Renaud between the Shriek and the party.",
             "see": "Your Cursed Shriek countdown appears after 80%",
-            "detail": "Shriek petrifies through the arena unless the stone Renaud blocks line of sight. Leave a small gap from its target circle; standing inside it does not block the effect. The party should also avoid the Shriek line.",
+            "detail": "When the countdown ends, Shriek petrifies the whole arena unless a stone Renaud blocks line of sight. The player with it goes behind the Renaud, with a small gap: standing inside its target circle blocks nothing. Everyone else stays on the other side of that Renaud.",
             "cues": ["sequence"],
+            "castActionIds": [1967],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxiv-info", "game-data"]
+              "sourceIds": ["cgwiki", "ffxiv-info", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Cursed Shriek: a countdown on one player.",
+              "do": "Put a stone Renaud between you and them.",
+              "say": "With Shriek on you, hide behind a stone Renaud, a step outside its circle. Everyone else stays on its other side, or turns to stone."
+            }
+          },
+          {
+            "id": "melusine-renaud",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Renaud",
+            "command": "Never let a Renaud reach anyone; petrify it with a Voice.",
+            "see": "A cyclops called Renaud walks in from the edge",
+            "detail": "A Renaud follows the first player who damages it and kills whoever it reaches. One assigned ranged player leads it around until a Cursed Voice turns it to stone. Any damage after that kills it, so leave one standing as the wall for Cursed Shriek.",
+            "cues": ["adds", "sequence"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "ffxiv-info", "raid-notes", "cactbot"]
+            },
+            "glance": {
+              "deadly": true,
+              "see": "A Renaud walks in from the edge.",
+              "do": "Don’t let a Renaud reach you.",
+              "say": "It kills whoever it catches. One ranged player leads it until a Voice turns it to stone. Then nobody damages it: you hide behind it from Shriek."
             }
           },
           {
@@ -111,31 +122,67 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxiv-info"]
+              "sourceIds": ["cgwiki", "ffxiv-info", "raid-notes", "cactbot"]
+            },
+            "glance": {
+              "see": "Lamia adds come, and a floor ring turns purple.",
+              "do": "Kill the lamias. Leave purple rings.",
+              "say": "At 80% the off tank faces each Deathdancer away. At 60% burn the four archers down fast. A purple ring bursts after a while, so don’t stay on it."
             }
           },
           {
-            "id": "melusine-petrifaction-and-venom",
+            "id": "melusine-petrifaction",
             "type": "mechanic",
             "placement": "support",
-            "mechanicName": "Petrifaction / Allagan Venom",
-            "command": "Turn away from Petrifaction; Esuna Allagan Venom.",
-            "see": "The Prosector, then Melusine, casts Petrifaction",
-            "detail": "The Lamia Prosector begins at 35%; kill it quickly. Its death gives Melusine the gaze. Healers remove Allagan Venom promptly because its damage continues on the entire party until cleansed.",
-            "cues": ["poison", "tankbuster"],
-            "castActionIds": [1969],
+            "mechanicName": "Petrifaction",
+            "command": "Turn your back to the caster until Petrifaction ends.",
+            "see": "The Lamia Prosector, later Melusine, casts Petrifaction",
+            "detail": "Anyone looking at the caster when the cast ends is petrified. The Lamia Prosector appears at 35%; kill it quickly. Once it is dead, Melusine uses Petrifaction herself.",
+            "cues": ["sequence"],
+            "castActionIds": [1969, 1979],
             "castBar": {
               "abilityName": "Petrifaction",
               "sourceIds": ["cgwiki", "game-data"]
-            },
-            "roleNotes": {
-              "healer": "Esuna the Venom target promptly while keeping gaze victims covered."
             },
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["cgwiki", "ffxiv-info", "game-data"]
+              "sourceIds": ["cgwiki", "ffxiv-info", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "see": "Petrifaction is being cast.",
+              "do": "Turn your back to the caster.",
+              "say": "Anyone looking when the cast ends turns to stone. It comes from the Lamia Prosector after 35%, and from Melusine once the Prosector is dead."
+            }
+          },
+          {
+            "id": "melusine-venomous-tail",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Venomous Tail",
+            "command": "Esuna the player with Allagan Venom at once.",
+            "see": "Melusine casts Venomous Tail near the end of the fight",
+            "detail": "Allagan Venom damages the whole party until it is removed with Esuna.",
+            "cues": ["poison"],
+            "castActionIds": [1970],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "raid-notes", "cactbot", "game-data"]
+            },
+            "glance": {
+              "job": "healer",
+              "see": "Melusine casts Venomous Tail.",
+              "do": "Get the Allagan Venom cleansed.",
+              "say": "The poison on one player hurts the whole party until a healer removes it.",
+              "roles": {
+                "healer": {
+                  "do": "Esuna the Allagan Venom at once.",
+                  "say": "It keeps hurting everyone in the party until you remove it from the poisoned player."
+                }
+              }
             }
           }
         ]
@@ -143,20 +190,12 @@
     ],
     "sources": [
       {
-        "id": "game-data",
-        "title": "FFXIV datamining: Content Finder, BNpcName, and Action sheets",
-        "url": "https://github.com/xivapi/ffxiv-datamining",
-        "kind": "game-data",
-        "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
         "id": "cgwiki",
         "title": "The Second Coil of Bahamut - Turn 2",
-        "url": "https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=The_Second_Coil_of_Bahamut_-_Turn_2&oldid=1467197",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Second_Coil_of_Bahamut_-_Turn_2?oldid=1579995",
         "kind": "wiki",
-        "revision": "oldid 1467197",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "revision": "oldid 1579995",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxiv-info",
@@ -164,7 +203,32 @@
         "url": "https://www.ffxivinfo.com/raids/second-coil-of-bahamut-turn2",
         "kind": "article",
         "author": "Xenor",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "raid-notes",
+        "title": "The Binding Coil of Bahamut: raid notes",
+        "url": "https://www.ocf.berkeley.edu/~abackus/raid/binding_coil.txt",
+        "kind": "article",
+        "author": "abackus",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "cactbot",
+        "title": "cactbot: The Second Coil of Bahamut - Turn 2",
+        "url": "https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/02-arr/raid/t7.ts",
+        "kind": "code",
+        "author": "cactbot contributors",
+        "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "game-data",
+        "title": "FFXIV game data: Action sheet",
+        "url": "https://v2.xivapi.com/api/sheet/Action",
+        "kind": "game-data",
+        "revision": "2026.11.25",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

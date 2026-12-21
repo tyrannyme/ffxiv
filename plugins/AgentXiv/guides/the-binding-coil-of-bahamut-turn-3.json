@@ -41,7 +41,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["current-wiki", "community-turn-3-guide", "autoduty-route"]
+              "sourceIds": ["current-wiki", "community-turn-3-guide"]
+            },
+            "glance": {
+              "see": "A jump pad, and a blue ring below.",
+              "do": "Point the pad at the blue ring.",
+              "say": "Stand on a lit circle at the edge to aim it, then step to the middle to jump. The blue rings lead down."
             }
           },
           {
@@ -57,7 +62,12 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["community-turn-3-guide", "autoduty-route"]
+              "sourceIds": ["community-turn-3-guide", "ffwiki"]
+            },
+            "glance": {
+              "see": "A platform won’t take you farther down.",
+              "do": "Use the Silent Terminal nearby.",
+              "say": "It switches the next platform on. Golems often guard them."
             }
           }
         ]
@@ -73,37 +83,39 @@
         "retrievedAt": "2026-08-09T00:00:00.000Z"
       },
       {
-        "id": "current-wiki",
-        "title": "The Binding Coil of Bahamut - Turn 3 — Final Fantasy XIV Online Wiki",
-        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Binding_Coil_of_Bahamut_-_Turn_3",
-        "kind": "wiki",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
-        "id": "community-turn-3-guide",
-        "title": "Turn 3 Trash and Trampolines — Tales of Binding Coil",
-        "url": "https://talesofbindingcoil.wordpress.com/2013/10/24/analysis-turn-3-trash-and-trampolines/",
-        "kind": "community",
-        "author": "bmkffxivblog",
-        "revision": "2013-10-24",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
-        "id": "autoduty-route",
-        "title": "AutoDuty Turn 3 route",
-        "url": "https://github.com/ffxivcode/AutoDuty/blob/master/AutoDuty/Paths/(243)%20The%20Binding%20Coil%20of%20Bahamut%20-%20Turn%203.json",
-        "kind": "code",
-        "revision": "b0547001a582587ded977d08cb4c54fce7d42df7",
-        "retrievedAt": "2026-08-09T00:00:00.000Z"
-      },
-      {
         "id": "game-data",
         "title": "FFXIV data mining — Content Finder Condition sheet",
         "url": "https://github.com/xivapi/ffxiv-datamining/blob/master/csv/en/ContentFinderCondition.csv",
         "kind": "game-data",
         "revision": "76998d66d140c7232ea13d753dc602d5d4dd3cbc",
         "retrievedAt": "2026-08-09T00:00:00.000Z"
+      },
+      {
+        "id": "current-wiki",
+        "title": "The Binding Coil of Bahamut - Turn 3",
+        "url": "https://ffxiv.consolegameswiki.com/wiki/The_Binding_Coil_of_Bahamut_-_Turn_3?oldid=1490335",
+        "kind": "wiki",
+        "revision": "oldid 1490335",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "ffwiki",
+        "title": "The Binding Coil of Bahamut - Turn 3",
+        "url": "https://finalfantasy.fandom.com/wiki/The_Binding_Coil_of_Bahamut_-_Turn_3?oldid=3928701",
+        "kind": "wiki",
+        "revision": "oldid 3928701",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "community-turn-3-guide",
+        "title": "Turn 3 Trash and Trampolines — Tales of Binding Coil",
+        "url": "https://talesofbindingcoil.wordpress.com/2013/10/24/analysis-turn-3-trash-and-trampolines/",
+        "kind": "community",
+        "author": "Tales of Binding Coil",
+        "revision": "2013-10-24",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
-    ]
+    ],
+    "checkedOn": "2026-12-21"
   }
 }
