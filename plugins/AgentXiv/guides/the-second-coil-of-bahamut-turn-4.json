@@ -172,7 +172,7 @@
             "glance": {
               "see": "Nael casts Iron Chariot around herself.",
               "do": "Get out from under her.",
-              "say": "The circle around her throws you, so keep room to the wall. A stack marker usually follows: move toward it once you are out."
+              "say": "The circle throws you, so keep room to the wall. Then join any stack marker, in the last phase only once the black holes have dropped."
             }
           },
           {
@@ -216,7 +216,7 @@
             "glance": {
               "see": "Nael casts Lunar Dynamo.",
               "do": "Run in close to Nael.",
-              "say": "It hits a ring around her, and what it hits heals her. Spread again after. With Thunderstruck, stay close but away from the others."
+              "say": "It hits a ring around her, and what it hits heals her. In the first phase, spread after. With Thunderstruck, stay close but away from the others."
             }
           },
           {
@@ -402,6 +402,39 @@
               "see": "A dark green circle marks a player.",
               "do": "Marked: aim the dive past the group.",
               "say": "A dragon charges at where you stand. Use the edge spot your group set, so it skims the side. A dive across the middle knocks people into the wall."
+            }
+          },
+          {
+            "id": "bahamuts-favor-claw",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Bahamut's Favor / Bahamut's Claw",
+            "command": "Tank: brace for five hits in a row.",
+            "see": "Nael casts Bahamut's Favor in the last phase",
+            "detail": "Bahamut's Favor makes Nael stronger for good. Bahamut's Claw always follows at once: five fast, heavy hits on the main tank that can kill twice over without mitigation. Use strong mitigation or an invulnerability, or swap tanks between the hits.",
+            "cues": ["tankbuster"],
+            "castActionIds": [2022],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["cgwiki", "cactbot", "game-data"]
+            },
+            "glance": {
+              "job": "tank",
+              "see": "Nael casts Bahamut's Favor.",
+              "do": "Leave the next hits to the tank.",
+              "say": "Five fast, heavy hits on the main tank follow at once. She also hits harder for the rest of the fight.",
+              "roles": {
+                "tank": {
+                  "do": "Use your strongest mitigation now.",
+                  "say": "Five hits in a row can kill you twice over. An invulnerability works too, or a swap between the hits."
+                },
+                "healer": {
+                  "do": "Shield the tank, then heal hard.",
+                  "say": "Five heavy hits come in a row, and without help they kill the tank."
+                }
+              }
             }
           }
         ]

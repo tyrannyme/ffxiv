@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -71,6 +71,32 @@
                   "say": "A mud ball stays at each one. Soon everyone is tied to a ball and has to send it into a drain, so look which corners are open."
                 }
               ]
+            }
+          },
+          {
+            "id": "mudman-falling-rock",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Falling Rock",
+            "command": "Stack with the marked player.",
+            "see": "A stack marker appears on one player",
+            "detail": "Mudman drops a rock on the marked player. Group up to share the damage.",
+            "cues": ["stack"],
+            "castActionIds": [21652, 21651],
+            "castBar": {
+              "abilityName": "Falling Rock",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A stack marker appears on one player.",
+              "do": "Stand together with that player.",
+              "say": "A rock falls on the marked player, and everyone standing close shares the hit."
             }
           },
           {
@@ -325,7 +351,7 @@
         "title": "Matoya's Relict",
         "url": "https://ffxiv.consolegameswiki.com/wiki/Matoya%27s_Relict?oldid=1488671",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1488671"
       },
       {
@@ -361,7 +387,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

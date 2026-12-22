@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -333,7 +333,7 @@
         "title": "The Grand Cosmos",
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Grand_Cosmos?oldid=1599500",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1599500"
       },
       {

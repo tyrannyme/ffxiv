@@ -20,29 +20,15 @@ Each group keeps the patch and date of its own last check. The patch is the game
 
 Every card of all 297 guides was compared, the way [guides.md](guides.md) says. In the first 257, of 1485 old cards 590 needed a fix, from a missing cast number to a wrong safe side. With 150 of them somebody could have died. 731 cards are new. The sources were BossMod at `ca33ad6`, BossModReborn at `7a157cc`, cactbot at `36b206c`, the game's files, and written guides, which each guide names. `checkedOn` in a guide is the day on which all of its cards had proof.
 
-**One card without proof**, so no `checkedOn`:
+**One guide without `checkedOn`**: origenics. Its card about the first pull comes from a player who ran it (`player-reviewed`), and of the written guides only Icy Veins says the same. Don't cut a card like that: ask the owner.
 
-| Guide | What nobody could prove |
-| --- | --- |
-| origenics | That the enemies of the first pull hit the tank extra hard |
-| xelphatol | That the Warballoon has to die before the enemies on the ground |
-| alexander-the-soul-of-the-creator | That one add that lives in the Time Gate wipes the party in normal |
-| brayfloxs-longstop-hard | That the Footman calls the Gobbie Beaks |
-| haukke-manor-hard | That the purple lights on the wall shoot lines |
+**Second look.** Every guide had one by 2026-12-21, card by card, by a different agent than the first: 112 on 2026-12-15 and 185 on 2026-12-21, with BossMod at `f078ceb` and BossModReborn at `2b65158`. It kept finding things that could kill, also in guides whose batch had passed with a sample of two or three.
 
-**Second look.** A different agent compared every extreme and the chaotic raid again, and a sample of the others: 121 guides. In about a third of them it still found something that could kill, and that is fixed. The last nine were the alliance raids of A Realm Reborn, Heavensward and Stormblood, on 2026-12-21, with BossMod at `f078ceb` and BossModReborn at `2b65158`. From these batches nobody looked at any guide twice.
-
-The 13 raids of the Coil of Bahamut were compared on 2026-12-21. BossMod has only turns 1, 2, 4 and 5 of the first Coil, so the others rest on cactbot, the `Action` sheet and written guides. A different agent then compared the main claims of the last turn of each Coil and of the-final-coil-of-bahamut-turn-3 with the wiki and a player's notes, and found nothing wrong. The other nine had no second look.
-
-The last 27 guides, trials and dungeons of A Realm Reborn, were compared on 2026-12-21 too. A different agent then read eight of them and compared the riskiest cards of five with BossMod or the wiki: the-dragons-neck, the-keeper-of-the-lake, the-whorleater-hard, a-relic-reborn-the-chimera and the-chrysalis. It found nothing wrong. The others had no second look. For the-porta-decumana and the-praetorium nobody found a written guide of the current fight that doesn't copy the wiki, so those two rest on BossMod and BossModReborn.
-
-Take a sample of two or three for every six of these:
-
-alexander-the-arm-of-the-father, alexander-the-arm-of-the-son, alexander-the-breath-of-the-creator, alexander-the-burden-of-the-father, alexander-the-burden-of-the-son, alexander-the-cuff-of-the-father, alexander-the-cuff-of-the-son, alexander-the-eyes-of-the-creator, alexander-the-fist-of-the-father, alexander-the-fist-of-the-son, alexander-the-heart-of-the-creator, alexander-the-soul-of-the-creator, alphascape-v1, alphascape-v2, alphascape-v4, amdapor-keep-hard, baelsars-wall, brayfloxs-longstop, brayfloxs-longstop-hard, castrum-fluminis, castrum-meridianum, containment-bay-p1t6, containment-bay-s1t7, containment-bay-z1t9, copperbell-mines, copperbell-mines-hard, cutters-cry, dzemael-darkhold, emanation, halatali, halatali-hard, haukke-manor, haukke-manor-hard, hells-kier, hells-lid, hullbreaker-isle, hullbreaker-isle-hard, kugane-castle, kugane-ohashi, neverreap, pharos-sirius-hard, saint-mociannes-arboretum, saint-mociannes-arboretum-hard, sastasha, sigmascape-v4, sohm-al, sohm-al-hard, sohr-khai, the-aery, the-aetherochemical-research-facility, the-antitower, the-aurum-vale, the-burn, the-cloud-deck, the-drowned-city-of-skalla, the-dusk-vigil, the-dying-gasp, the-final-steps-of-faith, the-fractal-continuum, the-fractal-continuum-hard, the-great-gubal-library, the-great-gubal-library-hard, the-great-hunt, the-jade-stoa, the-limitless-blue-hard, the-lost-city-of-amdapor-hard, the-pool-of-tribute, the-royal-menagerie, the-seat-of-sacrifice, the-singularity-reactor, the-stone-vigil, the-sunken-temple-of-qarn, the-tam-tara-deepcroft, the-thousand-maws-of-toto-rak, the-vault, the-wreath-of-snakes, thok-ast-thok-hard, xelphatol
+**Thin proof.** BossMod has nothing for turn 3 of the first Coil, for Second Coil and for Final Coil: those rest on cactbot, the `Action` sheet and written guides. For the-porta-decumana and the-praetorium nobody found a written guide of the current fight that doesn't copy the wiki. The self-detonating colossus of the-ghimlyt-dark is only in BossMod, so its card is marked unverified.
 
 **Small bosses without a section**: the Dark Crusader in the-orbonne-monastery, Xun-Zi and Meng-Zi (9921) in the-tower-at-paradigms-breach, the lions (11294) in aglaia, and the Demon Walls before Ferdiad in amdapor-keep-hard.
 
-**Open questions**, left out of the cards: where to stand under Kraken's arm at Clearout in hullbreaker-isle, whether Gobbieboom can wipe the group in alexander-the-breath-of-the-creator, and whether the faster pair of planets crashes first in the-minstrels-ballad-endsingers-aria. Deathstream in syrcus-tower kills in the middle, but only written guides say so. In the-orbonne-monastery, whether a tank with Crush Helm on dies when nobody cleanses it. In labyrinth-of-the-ancients, whether the Iron Giants of Atomos wipe the raid when a lane has too few players.
+**Open questions**, left out of the cards: where to stand under Kraken's arm at Clearout in hullbreaker-isle, whether Gobbieboom can wipe the group in alexander-the-breath-of-the-creator, and whether the faster pair of planets crashes first in the-minstrels-ballad-endsingers-aria. Deathstream in syrcus-tower kills in the middle, but only written guides say so. In the-orbonne-monastery, whether a tank with Crush Helm on dies when nobody cleanses it. In labyrinth-of-the-ancients, whether the Iron Giants of Atomos wipe the raid when a lane has too few players. In containment-bay-p1t6 the card says to go where there are fewer meteors, but the wiki says blue ones weigh as much as three, and nothing else shows blue ones in normal. In the-howling-eye-hard, whether the pillars still stand when Garuda's sisters cast Mistral Shriek in the second phase. In alexander-the-cuff-of-the-son, whether to share Compressed Water or carry it away. In dohn-mheg, whether Toad Choir is 150 or 120 degrees wide. In sigmascape-v2, what cast 10246 is: the game names it Possession, no code has it. In edens-promise-eternity, whether Titan's small boulders come once or twice. In brayfloxs-longstop-hard, whether Oversurge itself sets off the puddles: the wiki says so, BossMod says it doesn't. In the-dragons-neck, whether Snortsault in the last phase is cast 3119: the wiki describes one huge push and four Snorts there, so the card about rotating winds would be wrong.
 
 ## Differences that are fine
 
@@ -59,7 +45,7 @@ Some articles about the housing lottery are a day off. Ours follows the Lodeston
 
 ## Waiting
 
-- Give the guides without one [a second look](#raid-guides-where-the-check-stopped), then ask Agent XIV the ten questions and release. Neither was done in this run.
+- Ask Agent XIV the ten questions and release. Neither was done in this run.
 - Compare what the player has left with the game's own windows. Least sure: hunt bills, and when the next treasure map can be gathered. Only the player can do that: Showby ask 1913, not answered yet.
 - Six disputed fish: 4918, 14218, 23055, 23056, 24203 and 44344. Their times aren't shown.
 - 88 lines "no guide": mostly savage and ultimate raids, and variant and criterion dungeons.

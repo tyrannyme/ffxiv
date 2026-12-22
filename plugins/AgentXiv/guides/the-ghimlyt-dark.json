@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence",
@@ -58,6 +58,32 @@
               "see": "Kan-E-Senna calls you, and a colossus starts a long cast.",
               "do": "Get under Kan-E-Senna’s barrier.",
               "say": "The blast covers the whole area and hits hard. Only under her barrier are you safe, so drop your own cast and go."
+            }
+          },
+          {
+            "id": "rubricatus-self-detonate",
+            "type": "duty-note",
+            "placement": "support",
+            "when": "Schola Colossus Rubricatus: Self-detonate",
+            "severity": "important",
+            "command": "Kill the colossus before its cast ends.",
+            "see": "The colossus starts a very long Self-detonate cast",
+            "detail": "A long last cast with a wide circle around the colossus. Finish it off before the cast completes.",
+            "cues": ["raidwide"],
+            "castBar": {
+              "abilityName": "Self-detonate",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "unverified",
+              "editorial": "ai-synthesized",
+              "confidence": "medium",
+              "sourceIds": ["bossmod"]
+            },
+            "glance": {
+              "see": "The colossus starts a very long cast, Self-detonate.",
+              "do": "Kill the colossus before it ends.",
+              "say": "If the cast finishes, it blows up and hits a huge area around itself. Put everything on it."
             }
           }
         ]
@@ -363,7 +389,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Ghimlyt_Dark?oldid=1599399",
         "kind": "wiki",
         "revision": "oldid 1599399",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "gamerescape",
@@ -389,7 +415,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",

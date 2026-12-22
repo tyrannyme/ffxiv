@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -84,7 +84,7 @@
                   "casts": [22623],
                   "see": "The purple crystal is tied to her.",
                   "do": "Get away from her.",
-                  "say": "A circle around her, 10 yalms wide. Nothing else is hit."
+                  "say": "A circle that reaches 10 yalms from her. Nothing else is hit."
                 },
                 {
                   "casts": [22621],
@@ -160,6 +160,27 @@
               "see": "A line runs through the crystal. Two players are marked.",
               "do": "Stand in the line together.",
               "say": "Everyone shares the hit. If you are marked, go to one side first and aim your cone away from the group and the crystal, then join."
+            }
+          },
+          {
+            "id": "classical-sculpture-stacks",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Classical Sculpture",
+            "command": "Stack on a marker.",
+            "see": "On the second memory platform two players get stack markers",
+            "detail": "Each marker is a light shared hit, after which a statue appears there. The two groups may stand together.",
+            "cues": ["stack", "adds"],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "medium",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "Two of you get stack markers.",
+              "do": "Stack on a marked player.",
+              "say": "The hits are shared and light, and both stacks may overlap. A statue appears at each: defeat them."
             }
           },
           {
@@ -364,7 +385,7 @@
         "title": "Eden's Promise: Eternity",
         "url": "https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Promise:_Eternity?oldid=1594969",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1594969"
       },
       {
@@ -394,11 +415,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: Eden's Promise: Eternity",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Shadowbringers/Raid/E12EdensPromise.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Shadowbringers/Raid/E12EdensPromise.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -407,7 +428,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "primagames",

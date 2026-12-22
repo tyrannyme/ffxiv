@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -249,7 +249,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Wanderer%27s_Palace_%28Hard%29?oldid=1536671",
         "kind": "wiki",
         "revision": "oldid 1536671",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "ffxivinfo",
@@ -289,11 +289,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: The Wanderer's Palace (Hard)",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/RealmReborn/Dungeon/D30WanderersPalaceHard",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/2b65158d18c15c8f6f6ebc3009ed14f73a8cc824/BossMod.Modules/RealmReborn/Dungeon/D30WanderersPalaceHard",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "2b65158d18c15c8f6f6ebc3009ed14f73a8cc824",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",

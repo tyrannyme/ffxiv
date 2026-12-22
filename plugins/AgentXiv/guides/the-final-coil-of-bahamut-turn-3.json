@@ -49,7 +49,7 @@
             "mechanicName": "Bennu rebirth",
             "command": "Kill Bennu twice; keep living birds from every corpse.",
             "see": "Phoenix becomes untargetable and casts Flames of Rebirth",
-            "detail": "The phase is a race against escalating raid damage. Each Flames of Rebirth revives dead Bennu, and a revive buffs nearby living birds. Move a living Bennu clear before its corpse revives, then finish the revived bird; touching Phoenix's flame ring is fatal.",
+            "detail": "The phase is a race against escalating raid damage. Each Flames of Rebirth revives dead Bennu, and a revive buffs nearby living birds. Move a living Bennu clear before its corpse revives, then finish the revived bird. A bird revived twice grows large and links with another large one, so keep only one of those up. Touching Phoenix's flame ring is fatal.",
             "cues": ["adds", "raidwide"],
             "castActionIds": [2968, 2969, 2970],
             "castBar": {
@@ -60,12 +60,18 @@
               "facts": "corroborated",
               "editorial": "ai-synthesized",
               "confidence": "high",
-              "sourceIds": ["console-games-wiki", "ffxiv-guild", "action-sheet", "cactbot"]
+              "sourceIds": [
+                "console-games-wiki",
+                "ffxiv-guild",
+                "action-sheet",
+                "cactbot",
+                "raid-notes"
+              ]
             },
             "glance": {
               "see": "Phoenix casts Flames of Rebirth and cannot be targeted.",
               "do": "Kill the revived Bennu away from bodies.",
-              "say": "Each cast revives dead birds, up to twice each, and a revival near a living bird makes it stronger. Do not touch the fire ring: it kills.",
+              "say": "Dead birds revive, twice each at most. Keep living birds off the bodies, and only one big twice-revived bird up. The fire ring kills.",
               "deadly": true,
               "roles": {
                 "tank": {
@@ -317,6 +323,14 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "raid-notes",
+        "title": "The Binding Coil of Bahamut: raid notes",
+        "url": "https://www.ocf.berkeley.edu/~abackus/raid/binding_coil.txt",
+        "kind": "article",
+        "author": "abackus",
         "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {

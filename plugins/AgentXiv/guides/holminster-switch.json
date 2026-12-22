@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -286,6 +286,32 @@
             }
           },
           {
+            "id": "philia-into-the-light",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Into the Light",
+            "command": "Stand in the line with the marked player.",
+            "see": "A line stack marker points at one player",
+            "detail": "Philia fires a wide, long line at the marked player. Everyone standing in it shares the hit.",
+            "cues": ["line-stack"],
+            "castActionIds": [17232],
+            "castBar": {
+              "abilityName": "Into the Light",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "trust": {
+              "facts": "verified",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "A line marker points at one of you.",
+              "do": "Stand in the line with them.",
+              "say": "The boss fires a straight line at the marked player, and everyone in it shares the hit. So line up in front of or behind them."
+            }
+          },
+          {
             "id": "philia-fierce-beating",
             "type": "mechanic",
             "placement": "support",
@@ -325,7 +351,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/Holminster_Switch?oldid=1488077",
         "kind": "wiki",
         "revision": "oldid 1488077",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "twinfinite",
@@ -360,7 +386,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

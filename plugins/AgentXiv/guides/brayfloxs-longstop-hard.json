@@ -101,7 +101,7 @@
             "mechanicName": "Oversurge",
             "command": "Pull onto clean ground; leave every blue puddle.",
             "see": "Oversurge begins while blue ceruleum puddles cover the floor",
-            "detail": "Oversurge hits a small circle around the boss. The puddles blow up too, about 8 yalms wide each, and one sets off the next; a circle that a Glider throws on them is enough. Leave the boss and the blue floor, kill the adds and keep moving the boss onto dry floor.",
+            "detail": "Oversurge hits a small circle around the boss. The puddles blow up too, each about 8 yalms to every side, and one sets off the next; a circle that a Glider throws on them is enough. Leave the boss and the blue floor, kill the adds and keep moving the boss onto dry floor.",
             "cues": ["sequence", "adds"],
             "castActionIds": [2177, 1921],
             "castBar": {
@@ -120,7 +120,7 @@
             "glance": {
               "see": "The boss casts Oversurge, with blue puddles around.",
               "do": "Away from the boss and the blue floor.",
-              "say": "The puddles blow up, and one sets off the next. Kill the Gliders too: their bombs are enough to start it.",
+              "say": "Each puddle blows up 8 yalms to every side and sets off the next. Kill the Gliders too: their bombs are enough to start it.",
               "roles": {
                 "tank": {
                   "do": "Leave his circle and the blue floor.",

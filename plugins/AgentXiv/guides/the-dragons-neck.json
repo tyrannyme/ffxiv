@@ -155,7 +155,15 @@
               },
               "see": "Typhon’s front hit has no cast bar and knocks back.",
               "do": "Stay out from in front of Typhon.",
-              "say": "It can throw you off the platform."
+              "say": "It can throw you off the platform.",
+              "cases": [
+                {
+                  "casts": [3122],
+                  "see": "Typhon casts FUNGAH and marks one player.",
+                  "do": "Keep away from the marked player.",
+                  "say": "Everyone near the marked one is blown away, maybe off the platform. Marked? Move clear of the others."
+                }
+              ]
             }
           },
           {
