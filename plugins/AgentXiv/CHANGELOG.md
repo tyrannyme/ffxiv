@@ -8,7 +8,7 @@
 ## 0.2.0
 
 - Raid Mode: a guide for 297 duties that follows you from boss to boss. Before the pull it shows what kills people and what your role does. In the fight it says one thing at a time, large enough to read from the corner of your eye, and the screen fills up while the boss casts.
-- The guides are checked twice against the game and what players wrote, all but one. Hundreds of cards were wrong and are fixed, and many mechanics that can kill you have a card now. Raid Mode says before the pull when nobody has checked a guide yet.
+- The guides are checked twice against the game and what players wrote. Hundreds of cards were wrong and are fixed, and many mechanics that can kill you have a card now. Raid Mode says before the pull when nobody has checked a guide yet.
 - A new look. Your character stands on top of your chats, and the app takes the color of your role.
 - Chats have the game's own icons. Once an answer is there, a chat about one thing gets that thing's icon, such as the weapon you asked for. Rename one with a double click, and find one with Ctrl+K.
 - Searching your chats also finds what was said in them.

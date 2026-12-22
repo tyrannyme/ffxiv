@@ -20,7 +20,7 @@ Each group keeps the patch and date of its own last check. The patch is the game
 
 Every card of all 297 guides was compared, the way [guides.md](guides.md) says. In the first 257, of 1485 old cards 590 needed a fix, from a missing cast number to a wrong safe side. With 150 of them somebody could have died. 731 cards are new. The sources were BossMod at `ca33ad6`, BossModReborn at `7a157cc`, cactbot at `36b206c`, the game's files, and written guides, which each guide names. `checkedOn` in a guide is the day on which all of its cards had proof.
 
-**One guide without `checkedOn`**: origenics. Its card about the first pull comes from a player who ran it (`player-reviewed`), and of the written guides only Icy Veins says the same. Don't cut a card like that: ask the owner.
+**The first pull of origenics** kills tanks who don't expect it. Of the written guides only Icy Veins says so, but the owner confirmed it on 2026-12-21. Don't cut a card marked `player-reviewed`: ask the owner.
 
 **Second look.** Every guide had one by 2026-12-21, card by card, by a different agent than the first: 112 on 2026-12-15 and 185 on 2026-12-21, with BossMod at `f078ceb` and BossModReborn at `2b65158`. It kept finding things that could kill, also in guides whose batch had passed with a sample of two or three.
 
