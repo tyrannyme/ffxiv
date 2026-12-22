@@ -273,8 +273,8 @@ public sealed class TimeTools(GameFiles files, PlayerClock clock, ILiveGame? gam
 
         if (needs is null)
             return;
-        if (needs.Bait.Count > 0)
-            text.AppendLine($"Bait: {string.Join(", then mooch ", needs.Bait.Select(step => string.Join(" or ", step.Select(NameItem))))}.");
+        if (DescribeBait(needs) is { Length: > 0 } bait)
+            text.AppendLine(bait);
         foreach (var (id, count) in needs.First)
         {
             // Spearfishing has two kinds: fish from another spot make this one appear, and fish from this spot give the status.
@@ -283,7 +283,7 @@ public sealed class TimeTools(GameFiles files, PlayerClock clock, ILiveGame? gam
                 : $"in the same zone, so that {best.Spot} appears as a swimming shadow. Truth of Oceans finds it";
             text.AppendLine($"First catch {count} × {NameItem(id)} {reason}. "
                 + (almanac.Fish.GetValueOrDefault(id) is { Disputed: false } other
-                    ? $"For {NameItem(id)}: {DescribeTimes(almanac, other, almanac.FishingPlaces.FirstOrDefault(place => place.Id == other.Spot && place.Fish.Contains(id)) ?? best, now, 2)}"
+                    ? $"For {NameItem(id)}: {DescribeTimes(almanac, other, almanac.FishingPlaces.FirstOrDefault(place => place.Id == other.Spot && place.Fish.Contains(id)) ?? best, now, 2)} {DescribeBait(other)} {DescribeHelp(other)}".TrimEnd()
                     : ""));
         }
 
@@ -291,13 +291,23 @@ public sealed class TimeTools(GameFiles files, PlayerClock clock, ILiveGame? gam
         [
             .. needs.Tug.Length > 0 ? [$"{needs.Tug} tug"] : Array.Empty<string>(),
             .. needs.Hookset.Length > 0 ? [$"{needs.Hookset} Hookset"] : Array.Empty<string>(),
-            .. needs.Snagging ? ["needs Snagging"] : Array.Empty<string>(),
-            .. needs.Lure.Length > 0 ? [$"needs {needs.Lure} Lure"] : Array.Empty<string>(),
         ];
         if (hints.Length > 0)
             text.AppendLine($"{string.Join(", ", hints)}.");
+        if (DescribeHelp(needs) is { Length: > 0 } help)
+            text.AppendLine(help);
         text.AppendLine("The conditions are what players found out, from Carbuncle Plushy's fish tracker.");
     }
+
+    private string DescribeBait(FishNeeds fish) => fish.Bait.Count == 0 ? ""
+        : $"Bait: {string.Join(", then mooch ", fish.Bait.Select(step => string.Join(" or ", step.Select(NameItem))))}.";
+
+    /// <summary>The actions without which a fish doesn't bite.</summary>
+    private static string DescribeHelp(FishNeeds fish) => string.Join(" ",
+    [
+        .. fish.Snagging ? ["Needs Snagging."] : Array.Empty<string>(),
+        .. fish.Lure.Length > 0 ? [$"Needs {fish.Lure} Lure."] : Array.Empty<string>(),
+    ]);
 
     /// <summary>What a fish needs and when that is next, in one line.</summary>
     private string DescribeTimes(Almanac almanac, FishNeeds fish, FishingPlace? place, DateTimeOffset now, int count)

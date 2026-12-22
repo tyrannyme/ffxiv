@@ -33,7 +33,7 @@ public sealed class TimeToolTests
         new[]
         {
             "103\t0\t22\t3.5\t1\t7\t101\t104x2\t60\tPrecision\tlight\t0\t\t10",
-            "104\t0\t0\t24\t\t\t101|102 103\t\t\tPowerful\theavy\t0\t\t10",
+            "104\t0\t0\t24\t\t\t101|102 103\t\t\tPowerful\theavy\t0\tAmbitious\t10",
             "105\t1\t0\t24\t\t\t101\t\t\t\t\t0\t\t10",
         }.Select(FishNeeds.Parse).ToDictionary(fish => fish.Id),
         new HashSet<uint> { 104 });
@@ -185,7 +185,10 @@ public sealed class TimeToolTests
         Assert.Contains("Long Pier, Moon Harbor (5.0, 6.0), level 20", eel, StringComparison.Ordinal);
         Assert.Contains("Needs 22:00 to 03:30 in Eorzea, Clear Skies, right after Rain. Next: ", eel, StringComparison.Ordinal);
         Assert.Contains("First catch 2 × Moon Carp for Fisher's Intuition, which lasts 60 seconds. For Moon Carp: It needs no certain time", eel, StringComparison.Ordinal);
-        Assert.Contains("Bait: Moon Nut or Moon Plank, then mooch Moon Eel.", Tools.DescribeCatch("104", Midnight), StringComparison.Ordinal);
+        Assert.Contains("needs no certain time or weather. Bait: Moon Nut or Moon Plank, then mooch Moon Eel. Needs Ambitious Lure.", eel, StringComparison.Ordinal);
+        var carp = Tools.DescribeCatch("104", Midnight);
+        Assert.Contains("Bait: Moon Nut or Moon Plank, then mooch Moon Eel.", carp, StringComparison.Ordinal);
+        Assert.Contains("Needs Ambitious Lure.", carp, StringComparison.Ordinal);
     }
 
     [Fact]
