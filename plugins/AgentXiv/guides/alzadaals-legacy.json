@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T13:19:02.000Z",
     "tracking": {
       "mode": "sequence"
@@ -253,6 +253,28 @@
               "do": "Stand under a rope of the other color.",
               "say": "He ties himself to one rope, and every rope of that color explodes. Look at his line, not at the closest rope."
             }
+          },
+          {
+            "id": "kapikulu-magnitude-opus",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Magnitude Opus",
+            "command": "Stack on the marked player.",
+            "see": "A stack marker appears on one player after the ropes",
+            "detail": "The hit is shared between everyone in the circle.",
+            "cues": ["stack"],
+            "castActionIds": [28526, 28527],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot"]
+            },
+            "glance": {
+              "see": "A stack mark on one player.",
+              "do": "Stack on the marked player.",
+              "say": "The hit is shared, so everyone joins the circle."
+            }
           }
         ]
       }
@@ -301,11 +323,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: Alzadaal's Legacy",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Endwalker/Dungeon/D09AlzadaalsLegacy",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Endwalker/Dungeon/D09AlzadaalsLegacy",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
@@ -322,7 +344,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "nowff14-blogspot",

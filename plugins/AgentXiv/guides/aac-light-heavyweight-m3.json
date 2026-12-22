@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -141,7 +141,7 @@
             "glance": {
               "see": "Four towers appear around him.",
               "do": "Fill each tower with one person.",
-              "say": "It throws you far. Stand on his side of the tower to fly across the middle, not into the fire. Arm’s Length and Surecast stop it."
+              "say": "It throws you far: stand on his side of the tower to cross the middle. An empty one hits everyone. Arm’s Length and Surecast stop it."
             }
           },
           {
@@ -163,6 +163,32 @@
               "see": "One of his arms glows at the edge of the arena.",
               "do": "Go far to the side of his dark arm.",
               "say": "His charge hits more than half the arena. In Lariat Combo he comes right back, so look at his arms again. It can be either side."
+            }
+          },
+          {
+            "id": "brutal-burn-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Brutal Burn",
+            "command": "Stack on the marked player.",
+            "see": "One player gets a stack marker",
+            "detail": "A heavy magic hit that the players standing together share.",
+            "cues": ["stack"],
+            "castActionIds": [37928, 37929],
+            "castBar": {
+              "abilityName": "Brutal Burn",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "console-games-wiki"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stack on the marked player.",
+              "say": "It is a heavy hit that is shared, so stand together in the circle."
             }
           },
           {
@@ -203,7 +229,7 @@
         "title": "AAC Light-heavyweight M3",
         "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M3?oldid=1583408",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1583408"
       },
       {
@@ -227,11 +253,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: AAC Light-heavyweight M3",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Raid/RM03NBruteBomber.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Dawntrail/Raid/RM03NBruteBomber.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -240,7 +266,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "icy-veins",

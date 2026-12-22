@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -300,10 +300,10 @@
                   "say": "It pushes you across half of the arena. If there's fire too, let it push you onto the squares that burn first."
                 },
                 {
-                  "casts": [36303],
+                  "casts": [36303, 36304, 36305],
                   "see": "Squares around a red tablet are about to burn.",
                   "do": "Wait beside them, then step in.",
-                  "say": "The fire spreads outward in three waves. Afterwards everyone gets a circle, so spread out."
+                  "say": "The fire spreads in three waves, then you spread out. With water, let it push you onto the squares that burn first."
                 },
                 {
                   "casts": [36310, 39074],
@@ -394,7 +394,7 @@
         "title": "Worqor Zormor",
         "url": "https://ffxiv.consolegameswiki.com/wiki/Worqor_Zormor?oldid=1599538",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1599538"
       },
       {
@@ -417,11 +417,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: Worqor Zormor",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D02WorqorZormor",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Dawntrail/Dungeon/D02WorqorZormor",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -430,7 +430,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",

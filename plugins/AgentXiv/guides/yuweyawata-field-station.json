@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -144,9 +144,9 @@
             "mechanicName": "Dark II + Soul Douse",
             "command": "Dodge the first cones, then stack where they were.",
             "see": "Cones cover every other slice of the room and one player gets a stack marker",
-            "detail": "The second set of cones fills the gaps about two seconds after the first. Wait in a gap, then move together into a slice that just went off, with the marked player.",
+            "detail": "The first Dark II comes without a stack marker and is followed by spread circles. The second set of cones fills the gaps about two seconds after the first. Wait in a gap, then move together into a slice that just went off, with the marked player.",
             "cues": ["cleave", "stack", "sequence"],
-            "castActionIds": [40651],
+            "castActionIds": [40651, 40654, 40656, 40657],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -156,7 +156,15 @@
             "glance": {
               "see": "Cones on the floor, and one player to share with.",
               "do": "Stack up in a cone that just went off.",
-              "say": "The first cones go off, then new ones hit the gaps. Move over together, because the marked player needs everyone."
+              "say": "The first cones go off, then new ones hit the gaps. Move over together, because the marked player needs everyone.",
+              "cases": [
+                {
+                  "casts": [40654, 40656, 40657],
+                  "see": "Cones cover every other slice of the floor.",
+                  "do": "Step into a cone that has gone off.",
+                  "say": "New cones fill the gaps about two seconds later. If one player has a stack mark, move there together with them."
+                }
+              ]
             }
           }
         ]
@@ -256,6 +264,28 @@
               "do": "Run to the outer edge.",
               "say": "The middle turns into a hole and stays one. Whoever falls in is dead. From now on only the ring at the edge is floor."
             }
+          },
+          {
+            "id": "lunipyati-turali-stone",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Turali Stone IV",
+            "command": "Stack on the marked player.",
+            "see": "A stack marker appears on one player after the spread circles",
+            "detail": "The hit is shared between everyone in the circle.",
+            "cues": ["stack"],
+            "castActionIds": [40616],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A stack mark on one player.",
+              "do": "Stack on the marked player.",
+              "say": "The hit is shared, so everyone joins the circle. Stay on the ring."
+            }
           }
         ]
       }
@@ -266,7 +296,7 @@
         "title": "Yuweyawata Field Station",
         "url": "https://ffxiv.consolegameswiki.com/wiki/Yuweyawata_Field_Station?oldid=1599911",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1599911"
       },
       {
@@ -286,10 +316,10 @@
       {
         "id": "bossmod",
         "title": "BossMod: Yuweyawata Field Station",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D09Yuweyawata",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Dawntrail/Dungeon/D09Yuweyawata",
         "kind": "code",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "author": "BossMod contributors"
       },
       {
@@ -299,7 +329,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",

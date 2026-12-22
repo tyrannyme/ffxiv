@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -102,8 +102,8 @@
             "glance": {
               "deadly": true,
               "see": "Small circles appear on parts of the floor.",
-              "do": "Stand where there are no circles.",
-              "say": "Snakes wrap those parts, and they break off with everyone on them. Afterwards, dodge the lines from the dragon heads, then spread out."
+              "do": "Get off every slab that has a circle.",
+              "say": "The whole slab around a circle breaks off with everyone on it. Afterwards, dodge the lines from the dragon heads, then spread out."
             }
           },
           {
@@ -187,7 +187,7 @@
         "title": "AAC Heavyweight M4",
         "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Heavyweight_M4?oldid=1588591",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1588591"
       },
       {
@@ -202,11 +202,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: AAC Heavyweight M4",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Raid/RM12NTheLindwurm.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Dawntrail/Raid/RM12NTheLindwurm.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -215,7 +215,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game8",

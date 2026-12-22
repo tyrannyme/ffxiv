@@ -107,7 +107,7 @@
             "mechanicName": "Writhing Riot",
             "command": "Remember the three sweeps and dodge them in that order.",
             "see": "Three big shapes flash around the boss, one after the other",
-            "detail": "The marks are gone when the hits come, two seconds apart. Two sweeps take the left and the right side with a piece of the front and back; the third takes only the back.",
+            "detail": "The marks are gone when the hits come, two seconds apart. Two sweeps take the left and the right side with a piece of the front and back; the rear one takes only the back.",
             "cues": ["cleave", "sequence"],
             "castActionIds": [36463],
             "castBar": {
@@ -456,7 +456,7 @@
         "title": "Origenics",
         "url": "https://ffxiv.consolegameswiki.com/wiki/Origenics?oldid=1599546",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1599546"
       },
       {
@@ -486,11 +486,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: Origenics",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules",
         "kind": "code",
         "author": "BossMod contributors",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f"
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6"
       },
       {
         "id": "cactbot",
@@ -499,7 +499,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",

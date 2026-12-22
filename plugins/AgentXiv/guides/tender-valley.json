@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -76,7 +76,7 @@
             "mechanicName": "Tender Drop + Barrel Breaker",
             "command": "Get knocked toward a bare cactus",
             "see": "Flowered and bare cacti land before a center knockback",
-            "detail": "Bare cacti leave the smaller point-blank blast. The flowered, spined cacti leave much less room; knockback immunity also works from a bare cactus.",
+            "detail": "Bare cacti leave the smaller point-blank blast. The flowered, spined cacti leave much less room; knockback immunity also works from a bare cactus. Later Tender Drop comes with Heavyweight Needles and no push: take a gap between the cones by a bare cactus.",
             "cues": ["knockback", "sequence"],
             "castActionIds": [37387, 37390],
             "castBar": {
@@ -92,8 +92,16 @@
             },
             "glance": {
               "see": "Cacti land, most with a flower and two without.",
-              "do": "Get pushed toward a plain cactus.",
-              "say": "The push comes from the center. Then every cactus explodes, the ones with a flower almost twice as wide. Stand clear of the small one's circle."
+              "do": "Work your way to a plain cactus.",
+              "say": "Flowered cacti explode much wider. If a push comes from the center, let it carry you there. If cones come, take a gap near a plain one.",
+              "cases": [
+                {
+                  "casts": [37390],
+                  "see": "A push is coming from the center.",
+                  "do": "Get pushed toward a plain cactus.",
+                  "say": "Then every cactus explodes, the ones with a flower almost twice as wide. Stand clear of the small one’s circle."
+                }
+              ]
             }
           },
           {
@@ -121,6 +129,28 @@
               "see": "A marker covers one half of the room.",
               "do": "Stand at the middle of the other side.",
               "say": "The marker grows before it hits. Only a narrow wedge straight across from it stays safe, so standing just outside isn't enough."
+            }
+          },
+          {
+            "id": "barreltender-succulent-stomp",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Succulent Stomp",
+            "command": "Stack on the marked player.",
+            "see": "A stack marker appears and the boss jumps on that player",
+            "detail": "The hit is shared between everyone in the circle.",
+            "cues": ["stack"],
+            "castActionIds": [37391],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "wiki"]
+            },
+            "glance": {
+              "see": "The boss marks one player and jumps at them.",
+              "do": "Stack on the marked player.",
+              "say": "The hit is shared, so everyone joins the circle."
             }
           }
         ]
@@ -165,6 +195,28 @@
               "see": "Two grey arrows and a yellow one, three times over.",
               "do": "Find the spot that both miss.",
               "say": "Grey ones explode where they land. The yellow one shoots out of wall holes with the same shape as its well. Both at once. Spread for the third set."
+            }
+          },
+          {
+            "id": "anthracite-burning-coals",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Burning Coals",
+            "command": "Stack on the marked player.",
+            "see": "A stack marker appears on one player",
+            "detail": "The hit is shared between everyone in the circle.",
+            "cues": ["stack"],
+            "castActionIds": [36554, 36555],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "wiki"]
+            },
+            "glance": {
+              "see": "A stack mark on one player.",
+              "do": "Stack on the marked player.",
+              "say": "The hit is shared, so everyone joins the circle."
             }
           }
         ]
@@ -258,6 +310,28 @@
               "do": "Stand close to that corner.",
               "say": "It throws you across the room, and the edge makes you bleed. Pick a line that doesn't end in a puddle. Arm's Length or Surecast stops it."
             }
+          },
+          {
+            "id": "greatest-serpent-mighty-blorp",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Mighty Blorp",
+            "command": "Stack three times, stepping off each puddle.",
+            "see": "A small serpent jumps at one player, three times",
+            "detail": "Three shared hits, each smaller than the last, and each leaves a puddle that hurts over time.",
+            "cues": ["stack", "sequence"],
+            "castActionIds": [36751, 36752, 36753],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "wiki"]
+            },
+            "glance": {
+              "see": "A serpent aims a stack mark at one player.",
+              "do": "Stack on the mark, then step off.",
+              "say": "It comes three times, each hit shared. Move off each puddle before you stack again."
+            }
           }
         ]
       }
@@ -286,7 +360,7 @@
         "title": "Tender Valley",
         "url": "https://ffxiv.consolegameswiki.com/wiki/Tender_Valley?oldid=1490264",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1490264"
       },
       {
@@ -301,11 +375,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: Tender Valley",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D07TenderValley",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Dawntrail/Dungeon/D07TenderValley",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }

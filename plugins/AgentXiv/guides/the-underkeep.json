@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -74,7 +74,7 @@
             "see": "Sand spheres appear, followed by circular markers on players",
             "detail": "Avoid both waves from the sand spheres before placing the marked circles apart. This can overlap Aerial Ambush, so retain the charge lane first.",
             "cues": ["sequence", "spread"],
-            "castActionIds": [42544, 43135, 43160],
+            "castActionIds": [42544, 42545, 43135, 43160],
             "trust": {
               "facts": "corroborated",
               "editorial": "ai-synthesized",
@@ -87,7 +87,7 @@
               "say": "They blow up in two waves. Later everyone gets a circle, so spread out then. Watch where the boss goes, too.",
               "cases": [
                 {
-                  "casts": [42544, 43135],
+                  "casts": [42544, 42545, 43135],
                   "see": "Sand balls appear around the room.",
                   "do": "Stand in a gap between the balls.",
                   "say": "They blow up in two waves. Keep an eye on the boss, because it can crawl off and charge across the room."
@@ -354,11 +354,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: The Underkeep",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D10Underkeep",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Dawntrail/Dungeon/D10Underkeep",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game-data",
@@ -374,7 +374,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Underkeep?oldid=1599557",
         "kind": "wiki",
         "revision": "oldid 1599557",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -383,7 +383,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",

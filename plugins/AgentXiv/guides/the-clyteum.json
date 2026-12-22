@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -89,6 +89,28 @@
               "do": "Go to the side it turns away from.",
               "say": "The head keeps turning until the cast ends. If the cone hits you, you turn to stone. Later you also dodge circles while you watch it."
             }
+          },
+          {
+            "id": "eye-penetrator-missile",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Penetrator Missile",
+            "command": "Stack on the marked player.",
+            "see": "A stack marker appears on one player",
+            "detail": "The hit is shared between everyone in the circle.",
+            "cues": ["stack"],
+            "castActionIds": [48901],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A stack mark on one player.",
+              "do": "Stack on the marked player.",
+              "say": "The hit is shared, so everyone joins the circle."
+            }
           }
         ]
       },
@@ -126,8 +148,17 @@
             "glance": {
               "see": "Chort starts to spin.",
               "do": "Get out from in front of him.",
-              "say": "He rolls round the edge and charges through the middle, later twice. After that go to the middle, or you get thrown into the ring."
-            }
+              "say": "He rolls round the edge and charges through the middle, later twice. After that go to the middle, or you get thrown into the ring.",
+              "cases": [
+                {
+                  "casts": [48878],
+                  "see": "The middle is about to push you away.",
+                  "do": "Stand near the middle.",
+                  "say": "It throws you outward from the middle, into the damaging ring if you start too far out."
+                }
+              ]
+            },
+            "castActionIds": [48870, 50400, 48876, 48878]
           },
           {
             "id": "bodyweight-exorcism-towers",
@@ -148,6 +179,29 @@
               "see": "Four towers appear one after another.",
               "do": "All go into the same tower.",
               "say": "Each one needs all four of you. Stay together and take them in the order they appeared."
+            },
+            "castActionIds": [48879, 48882]
+          },
+          {
+            "id": "chort-profane-pressure",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Profane Pressure",
+            "command": "Stack on the marked player.",
+            "see": "A stack marker appears on the healer",
+            "detail": "The hit is shared between everyone in the circle.",
+            "cues": ["stack"],
+            "castActionIds": [48886, 48887],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A stack mark on one player.",
+              "do": "Stack on the marked player.",
+              "say": "It lands on the healer and is shared, so everyone joins them."
             }
           }
         ]
@@ -245,6 +299,28 @@
               "do": "Keep moving until it is over.",
               "say": "If you stand still when it goes off, you attack your own friends for a while. Small steps are enough."
             }
+          },
+          {
+            "id": "malphas-gluttonous-wire",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Gluttonous Wire",
+            "command": "Stack on the marked player.",
+            "see": "A stack marker appears on the healer",
+            "detail": "The hit is shared between everyone in the circle.",
+            "cues": ["stack"],
+            "castActionIds": [48929, 48930],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A stack mark on one player.",
+              "do": "Stack on the marked player.",
+              "say": "It lands on the healer and is shared, so everyone joins them."
+            }
           }
         ]
       }
@@ -255,7 +331,7 @@
         "title": "The Clyteum",
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Clyteum?oldid=1599567",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1599567"
       },
       {
@@ -277,11 +353,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: The Clyteum",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D13Clyteum",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Dawntrail/Dungeon/D13Clyteum",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "nowff14-blogspot",

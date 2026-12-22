@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -119,6 +119,32 @@
               "see": "Her claws glow, one after the other.",
               "do": "Start on the side that glows second.",
               "say": "Each claw hits half the arena. Cross over right after the first hit. If she leaps, she keeps facing the same way, so judge it from where she lands."
+            }
+          },
+          {
+            "id": "clawful-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Clawful",
+            "command": "Stack on the marked player.",
+            "see": "One player gets a stack marker",
+            "detail": "The hit is shared by the players standing together in the circle.",
+            "cues": ["stack"],
+            "castActionIds": [37692, 37693],
+            "castBar": {
+              "abilityName": "Clawful",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cactbot", "cgwiki"]
+            },
+            "glance": {
+              "see": "One player gets a stack marker.",
+              "do": "Stack on the marked player.",
+              "say": "The hit is shared, so stand together in the circle."
             }
           },
           {
@@ -241,11 +267,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: AAC Light-heavyweight M1",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Raid/RM01NBlackCat.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Dawntrail/Raid/RM01NBlackCat.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -254,7 +280,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cgwiki",
@@ -262,7 +288,7 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/AAC_Light-heavyweight_M1?oldid=1583399",
         "kind": "wiki",
         "revision": "oldid 1583399",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "game8-2",

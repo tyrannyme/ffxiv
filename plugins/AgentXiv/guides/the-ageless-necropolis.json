@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "single-boss"
@@ -214,6 +214,32 @@
             }
           },
           {
+            "id": "grand-cross-small-floor",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Grand Cross",
+            "command": "Go to the middle; finish on a diagonal.",
+            "see": "Necron casts Grand Cross",
+            "detail": "The floor shrinks to a small circle. Lines of light turn across it and small circles appear. At the end a plus-shaped hit leaves the diagonals weakest.",
+            "cues": ["raidwide", "lane"],
+            "castActionIds": [44533],
+            "castBar": {
+              "abilityName": "Grand Cross",
+              "sourceIds": ["bossmod"]
+            },
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "Necron casts Grand Cross.",
+              "do": "Go to the middle.",
+              "say": "The floor shrinks to a small circle. Turning lines of light cross it, so keep out of them. At the end, go to a diagonal."
+            }
+          },
+          {
             "id": "icy-hands-gauge",
             "type": "mechanic",
             "placement": "support",
@@ -231,7 +257,8 @@
             "glance": {
               "see": "Necron is gone and a gauge starts to fill.",
               "do": "Kill the hands.",
-              "say": "The gauge keeps rising while they live, so don’t let it fill up. They still hit a line the way they point."
+              "say": "If the gauge reaches 100, the whole party dies. The hands still hit a line the way they point.",
+              "deadly": true
             }
           },
           {
@@ -332,7 +359,7 @@
         "title": "The Ageless Necropolis",
         "url": "https://ffxiv.consolegameswiki.com/wiki/The_Ageless_Necropolis?oldid=1599561",
         "kind": "wiki",
-        "retrievedAt": "2026-12-15T00:00:00.000Z",
+        "retrievedAt": "2026-12-21T00:00:00.000Z",
         "revision": "oldid 1599561"
       },
       {
@@ -354,11 +381,11 @@
       {
         "id": "bossmod",
         "title": "BossMod: The Ageless Necropolis",
-        "url": "https://github.com/awgil/ffxiv_bossmod/blob/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Trial/T05Necron.cs",
+        "url": "https://github.com/awgil/ffxiv_bossmod/blob/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Dawntrail/Trial/T05Necron.cs",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "thonky",

@@ -21,7 +21,7 @@
     "variant": "duty-finder",
     "origin": "generated",
     "reviewState": "unreviewed",
-    "checkedOn": "2026-12-15",
+    "checkedOn": "2026-12-21",
     "createdAt": "2026-08-09T00:00:00.000Z",
     "tracking": {
       "mode": "sequence"
@@ -162,6 +162,28 @@
               "do": "Wait just outside, then step in.",
               "say": "The middle goes first, then the rings around it. Once the middle has hit, it stays safe."
             }
+          },
+          {
+            "id": "superbolt-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Superbolt",
+            "command": "Stack on the marked player.",
+            "see": "A stack marker appears on one player",
+            "detail": "The hit is shared between everyone in the circle.",
+            "cues": ["stack"],
+            "castActionIds": [36332, 36333],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A stack mark on one player.",
+              "do": "Stack on the marked player.",
+              "say": "The hit is shared, so everyone joins the circle."
+            }
           }
         ]
       },
@@ -264,6 +286,50 @@
               "do": "Stand just outside it, then spread.",
               "say": "It throws you 15 yalms, and the edge of the floor hurts. After that, everyone gets a line of their own."
             }
+          },
+          {
+            "id": "overexposure-line-stack",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Overexposure",
+            "command": "Line up with the marked player.",
+            "see": "A line stack aims at one player",
+            "detail": "A line is fired at one player and shared by everyone in it. Light of Devotion, while the generators are up, is the same.",
+            "cues": ["line-stack"],
+            "castActionIds": [36779, 36785],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A line aims at one player.",
+              "do": "Line up with the marked player.",
+              "say": "The hit is shared, so stand in the line with them. Light of Devotion is the same."
+            }
+          },
+          {
+            "id": "electray-spread",
+            "type": "mechanic",
+            "placement": "support",
+            "mechanicName": "Electray",
+            "command": "Spread after the half-room hit.",
+            "see": "Circles appear on all players after the robot and the sword",
+            "detail": "Each circle leaves a Lightning Resistance Down, so two on one player can kill.",
+            "cues": ["spread"],
+            "castActionIds": [39243],
+            "trust": {
+              "facts": "corroborated",
+              "editorial": "ai-synthesized",
+              "confidence": "high",
+              "sourceIds": ["bossmod", "cgwiki"]
+            },
+            "glance": {
+              "see": "A circle on every player.",
+              "do": "Spread out.",
+              "say": "Each circle makes you weak to lightning, so two on one player can kill."
+            }
           }
         ]
       }
@@ -293,16 +359,16 @@
         "url": "https://ffxiv.consolegameswiki.com/wiki/Alexandria?oldid=1599549",
         "kind": "wiki",
         "revision": "oldid 1599549",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "bossmod",
         "title": "BossMod: Alexandria",
-        "url": "https://github.com/awgil/ffxiv_bossmod/tree/ca33ad66f3c2d02ffa30d33c5a092d851484654f/BossMod.Modules/Dawntrail/Dungeon/D06Alexandria",
+        "url": "https://github.com/awgil/ffxiv_bossmod/tree/f078ceb299fa9513e9fea13dd7e705fbdd81cbe6/BossMod.Modules/Dawntrail/Dungeon/D06Alexandria",
         "kind": "code",
         "author": "BossMod contributors",
-        "revision": "ca33ad66f3c2d02ffa30d33c5a092d851484654f",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "revision": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       },
       {
         "id": "cactbot",
@@ -311,7 +377,7 @@
         "kind": "code",
         "author": "cactbot contributors",
         "revision": "36b206c78a6615bbedfaa9e0b74be24e0d2a9175",
-        "retrievedAt": "2026-12-15T00:00:00.000Z"
+        "retrievedAt": "2026-12-21T00:00:00.000Z"
       }
     ]
   }
