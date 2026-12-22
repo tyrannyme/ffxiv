@@ -45,7 +45,7 @@ Some articles about the housing lottery are a day off. Ours follows the Lodeston
 
 ## Waiting
 
-- Release. Agent XIV was asked the ten questions on 2026-12-21. Eight answers were right. One left out that the fish to catch first needs Ambitious Lure, because the tool didn't say so, and that is fixed. The gear for White Mage came from the web, and its set exists, but the names it gave couldn't be confirmed.
+- Released as Agent XIV 0.2.0 on 2026-12-21. The ten questions, asked the same day: eight answers were right. One left out that the fish to catch first needs Ambitious Lure, because the tool didn't say so, and that is fixed. The gear for White Mage came from the web, and its set exists, but the names it gave couldn't be confirmed.
 - Compare what the player has left with the game's own windows. Least sure: hunt bills, and when the next treasure map can be gathered. Only the player can do that: Showby ask 1913, not answered yet.
 - Six disputed fish: 4918, 14218, 23055, 23056, 24203 and 44344. Their times aren't shown.
 - 88 lines "no guide": mostly savage and ultimate raids, and variant and criterion dungeons.
